@@ -2644,8 +2644,8 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "feeb56525e5106af9fda3c7af4ecc12ac248bb02346b29a88d978db929a72d30",
-          "basis": "Source inspection of the installed debugger service and its focused tests"
+          "sha256": "d37cd2c81eaf052d9ea2ec93afe9724e90ca428abc9aba2b83646fbb4763d6cd",
+          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -5401,8 +5401,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "975e47297a61771ff6fb7107a7ace37c68b373ad65fb21302b2d64c3f12ef772",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
+          "sha256": "407bfc97f9292856e97b65652093040b3aa5f33f374b3bfab514e627d1c6a4fc",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -5844,6 +5844,75 @@
           "basis": "Actual PostgreSQL original-attempt replay and changed-manifest conflict."
         }
       ]
+    },
+    {
+      "id": "native-inventory-metadata",
+      "owners": [
+        "U01",
+        "U02",
+        "U04",
+        "U07",
+        "U16"
+      ],
+      "status": "implemented_unqualified",
+      "code": [
+        {
+          "path": "src/potbot/tools/inventory_details.py",
+          "symbol": "MetadataInspection",
+          "sha256": "6080648aa70bd7f529cdb8128de36af0add282ded4b65fce202a2cfba501d6e7",
+          "basis": "Bounded allowlisted sidecars and package headers; payloads and commands are not executed."
+        },
+        {
+          "path": "src/potbot/domain/inventory_details.py",
+          "symbol": "project_metadata",
+          "sha256": "5eab2b54ebea3aca752c6497e5cd9db41fcbd818abe70e11beb38764ba46b0c9",
+          "basis": "Public metadata projection refuses inconsistent completeness and omits unknown fields."
+        },
+        {
+          "path": "src/potbot/controller/settings.py",
+          "symbol": "SettingsService",
+          "sha256": "4b9c72a061564197511b1880fef01045cea584b1487d6ee70a46180d420f0cc9",
+          "basis": "Existing workspace authorization and inventory APIs, with an explicit bounded response subset."
+        },
+        {
+          "path": "src/potbot/desktop_settings.py",
+          "symbol": "create_settings_widget",
+          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/unit/test_inventory_details.py",
+          "symbol": "test_model_metadata_and_missing_shards_never_read_weight_bytes",
+          "sha256": "bc84c98757d176aaa4c72d2208ceff742ab74747dda2d985eadcde9d42f26a8f",
+          "basis": "Real temporary files and explicit no-execution guards; not model loading."
+        },
+        {
+          "path": "tests/unit/test_inventory_response_bound.py",
+          "symbol": "test_large_metadata_is_a_bounded_subset_that_the_native_client_accepts",
+          "sha256": "4f9055dac1e65212fc1262cf6e671901b8d08d014b20c790f81a64673959c5e1",
+          "basis": "Both model and tool response limits retain a valid native projection."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
+          "sha256": "53914831b2761e6a06b525fa815f6e0a4733582f7c95b5c3425b791493ed463f",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport."
+        },
+        {
+          "path": "tests/integration/test_desktop_settings.py",
+          "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
+          "sha256": "a98e6fecba9236164e3cf4e57ae47577d4713f23d188e33b05cbffafb76dd5c8",
+          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately."
+        }
+      ],
+      "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission.",
+      "support_scope": "84 local Windows cases and eight existing web projection cases passed. Required Windows/Linux Qt and genuine PostgreSQL lanes retain their own executed receipts. Source evidence and fixture captures do not qualify inference, installed production nodes or remote transport.",
+      "remaining": [
+        "Reviewed artifact registration, execution probes and installation remain separate native lifecycle work; manual accessibility and installed-host acceptance remain open."
+      ],
+      "next_action": "Inspect exact-source native and PostgreSQL CI receipts, then extend the existing reviewed model/tool lifecycle owners."
     }
   ],
   "sources": [
@@ -79842,14 +79911,16 @@
     },
     {
       "path": "docs/startup.md",
-      "sha256": "0610be0d783274ed635e9b8e276f5914769540d0cd7e98ff7d909d2892778038",
+      "sha256": "93f6991df4eee96c531495f5b176264b0fcc6cfe7d07495f2cf1ace6d260344b",
       "families": [
         "recovery",
         "models",
-        "downloads"
+        "downloads",
+        "devices",
+        "syn-release"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates.",
+      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates.",
       "narrative": [
         {
           "locator": "line:1-12",
@@ -79858,61 +79929,90 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "# Startup, dependency downloads and credentials\n\n**Default launch now starts the complete application** (backend, worker and\nNext.js GUI) and opens <http://127.",
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
-          "locator": "line:13-47",
-          "sha256": "0ec315d6053134208f249928d3fee7b7aad0b876d4b17ef63918b865be11c4d5",
+          "locator": "line:13-60",
+          "sha256": "1e6e5ea675fed686a731e667280f6c03000c4f6fb476287d1a55c2858446f12a",
+          "excerpt": "## Starting the application\n\n| Platform | Entry point |\n| --- | --- |\n| Windows Command Prompt | `start.bat` |\n| Windows PowerShell 5.1 or PowerShell 7 | `.\\sta",
           "families": [
             "recovery",
             "models",
-            "downloads"
-          ]
+            "downloads",
+            "devices",
+            "syn-release"
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
-          "locator": "line:48-102",
+          "locator": "line:61-157",
+          "sha256": "8b0f1ee1d3a42d62d7134668b483aff4eb4e38ec8d7e1ec22ad6dbfd851dffe0",
+          "excerpt": "## Windows firewall and instance control\n\n`start.bat` and `start.ps1` check the Windows Firewall when the managed custody\nauthority is listening. The check uses",
+          "families": [
+            "recovery",
+            "models",
+            "downloads",
+            "devices",
+            "syn-release"
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
+        },
+        {
+          "locator": "line:158-212",
           "sha256": "0d1f9f21169bf862c2128defcdb6884970763bb8a2c07fb4ee11235101d8831a",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## PostgreSQL on first startup\n\nThe default launcher now configures the application rather than printing CLI help.\nIt uses a stored PostgreSQL admin connection ",
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
-          "locator": "line:103-137",
+          "locator": "line:213-247",
           "sha256": "cfb337c2297abc971da39a6cfb4c0e5025dea281ea0f35bc3eaf18e3c6bf3401",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Integrated model downloader\n\nThe initial download profile is the already qualified standard embedding model:\n`Qwen/Qwen3-Embedding-0.6B`, revision\n`97b0c614b",
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
-          "locator": "line:138-161",
+          "locator": "line:248-271",
           "sha256": "258a0a8ca24ff6468d6a78c4aecdb901cc857c31e56320a608b219ec062450a3",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Host services and platform qualification\n\nuv installs Python and Python packages. It cannot provision an operating-system\ncredential service, PostgreSQL serv",
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
-          "locator": "line:162-175",
+          "locator": "line:272-285",
           "sha256": "d5cead59adff211b3811f257cd9044a36cc88cdc0e1b8475fdd8d5882287b267",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Implementation boundaries\n\n`credentials.py` owns the OS-vault adapter, credential selection, hidden prompts and\nsanitized connectivity probe. `startup.py` ow",
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
-          "locator": "line:176-201",
+          "locator": "line:286-311",
           "sha256": "9941250c63ef16e8aa229bdf5576659068a60c725b74258eae7a328932f86ef0",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Diagnose a rejected PostgreSQL connection\n\nA failed first connection is not saved. The public error now includes a fixed\ndiagnostic label while keeping the c",
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current main 4a5f7c1 startup guidance adds per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         }
       ]
     },
@@ -82922,6 +83022,73 @@
             "models",
             "native-remote-workspaces"
           ]
+        }
+      ]
+    },
+    {
+      "path": "docs/images/native-inventory-details-models.png",
+      "sha256": "de89b76dd285e24e2ce19209dbf1e8e52e8afe0c972e67ef95c4474312504125",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "implemented_unqualified_inventory_metadata",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "narrative": []
+    },
+    {
+      "path": "docs/images/native-inventory-details-tools.png",
+      "sha256": "4c1c93e202337fa778decd8939a3828e49f97b2d8aab6c64060361fec12dc64f",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "implemented_unqualified_inventory_metadata",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "sha256": "93ee5e94dddf583c8f40ba1c8e27103926bf1c68ea9d473bda20616e26f67f38",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "implemented_unqualified_inventory_metadata",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "narrative": [
+        {
+          "locator": "line:1-14",
+          "sha256": "7d6aa8b90820217b4a382791da5b6403d261a5b2bc405fd2d03e5b4bb0283db6",
+          "excerpt": "# Model file sets and installed tool details in the Python GUI\n\nOpen **Models** or **Tools** in the Python desktop and choose **Refresh**. The\nselected workspac",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+        },
+        {
+          "locator": "line:15-34",
+          "sha256": "4df470219d32b3cc992255e1ded56a596778e3758dcb6798496159c66a0e90aa",
+          "excerpt": "## Model details\n\nFor GGUF, Safetensors, ONNX and PyTorch `.bin` file observations, an adjacent\n`config.json` can report model type, architecture names, dtype, ",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+        },
+        {
+          "locator": "line:35-53",
+          "sha256": "0ceaff041c7cc4b61fe186289d8a4e930daaa4205736fb48b3a675eec76e49d0",
+          "excerpt": "## Tool details\n\n![Declared Python dependencies and command names](../images/native-inventory-details-tools.png)\n\n*Actual Qt fixture capture from the same Windo",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+        },
+        {
+          "locator": "line:54-95",
+          "sha256": "06ab501dffe614b058a2ea81748ea39cc3281bb06ff23efbb80f3b045c0b3be4",
+          "excerpt": "## Inspection boundaries and API compatibility\n\nThe native operator still supplies the existing workspace-bound\n`potbot-local-inventory/v1` profile to the backe",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
         }
       ]
     }
@@ -91904,7 +92071,7 @@
       },
       {
         "path": ".github/workflows/ci.yml",
-        "sha256": "3e1101cde112e0680eb08cc462a3cb2d1fc92f7af1309f22a85f687560465771",
+        "sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
         "name": "Potbot verification",
         "state": "active",
         "scope": [
@@ -92526,14 +92693,117 @@
       },
       {
         "path": ".github/workflows/native-settings.yml",
-        "sha256": "3f5819c204f06a57a3300d4ce98120cad3d14f70c58605751f4221d531c9a619",
+        "sha256": "97bdf74367b2a172ccc0812c4fafdec90e43581d84cdd5ef55c0ff936ab656d1",
         "name": "Native Python settings and swarm UI",
         "state": "active",
         "at_reviewed_base": false,
         "scope": [
           "Required Windows/Linux offscreen Qt interaction, scope and recovery tests",
           "Native Qt actions through HTTP handlers and disposable PostgreSQL",
-          "No skipped native/database acceptance; labelled Qt fixture captures"
+          "No skipped native/database acceptance; labelled Qt fixture captures",
+          " ",
+          "C",
+          "F",
+          "G",
+          "0",
+          "4",
+          " ",
+          "a",
+          "l",
+          "s",
+          "o",
+          " ",
+          "r",
+          "e",
+          "q",
+          "u",
+          "i",
+          "r",
+          "e",
+          "s",
+          " ",
+          "b",
+          "o",
+          "u",
+          "n",
+          "d",
+          "e",
+          "d",
+          " ",
+          "m",
+          "e",
+          "t",
+          "a",
+          "d",
+          "a",
+          "t",
+          "a",
+          "/",
+          "r",
+          "e",
+          "s",
+          "p",
+          "o",
+          "n",
+          "s",
+          "e",
+          " ",
+          "c",
+          "a",
+          "s",
+          "e",
+          "s",
+          " ",
+          "a",
+          "n",
+          "d",
+          " ",
+          "r",
+          "e",
+          "a",
+          "l",
+          " ",
+          "m",
+          "o",
+          "d",
+          "e",
+          "l",
+          "/",
+          "t",
+          "o",
+          "o",
+          "l",
+          " ",
+          "Q",
+          "t",
+          " ",
+          "d",
+          "e",
+          "t",
+          "a",
+          "i",
+          "l",
+          "s",
+          " ",
+          "t",
+          "h",
+          "r",
+          "o",
+          "u",
+          "g",
+          "h",
+          " ",
+          "P",
+          "o",
+          "s",
+          "t",
+          "g",
+          "r",
+          "e",
+          "S",
+          "Q",
+          "L",
+          "."
         ],
         "qualification_limit": "Only an actual inspected current-head run establishes execution. These fixtures do not qualify an installed production host, model or remote node."
       },
@@ -97465,6 +97735,69 @@
           "basis": "Owner-only live overrides and session-bound live review journals; app INSERT/UPDATE and DELETE of native facts are denied separately while claim/review row-lock reads remain available."
         }
       ]
+    },
+    {
+      "id": "CFG04/native-inventory-metadata",
+      "implementation_base": "4a5f7c138b8863b03a9a3ac7d2509477a8eb5b1f",
+      "source_commit": "2dc7e68f44ea71e577ff602bb9863217e7cc4b0a",
+      "reviewed_on": "2026-11-28",
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "review_family": "native-inventory-metadata",
+      "runtime_qualified": false,
+      "evidence_boundary": "84 local Windows cases and eight existing web projection cases passed. Required Windows/Linux Qt and genuine PostgreSQL lanes retain their own executed receipts. Source evidence and fixture captures do not qualify inference, installed production nodes or remote transport.",
+      "code_evidence": [
+        {
+          "path": "src/potbot/tools/inventory_details.py",
+          "symbol": "MetadataInspection",
+          "sha256": "6080648aa70bd7f529cdb8128de36af0add282ded4b65fce202a2cfba501d6e7",
+          "basis": "Bounded allowlisted sidecars and package headers; payloads and commands are not executed."
+        },
+        {
+          "path": "src/potbot/domain/inventory_details.py",
+          "symbol": "project_metadata",
+          "sha256": "5eab2b54ebea3aca752c6497e5cd9db41fcbd818abe70e11beb38764ba46b0c9",
+          "basis": "Public metadata projection refuses inconsistent completeness and omits unknown fields."
+        },
+        {
+          "path": "src/potbot/controller/settings.py",
+          "symbol": "SettingsService",
+          "sha256": "4b9c72a061564197511b1880fef01045cea584b1487d6ee70a46180d420f0cc9",
+          "basis": "Existing workspace authorization and inventory APIs, with an explicit bounded response subset."
+        },
+        {
+          "path": "src/potbot/desktop_settings.py",
+          "symbol": "create_settings_widget",
+          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
+        }
+      ],
+      "test_evidence": [
+        {
+          "path": "tests/unit/test_inventory_details.py",
+          "symbol": "test_model_metadata_and_missing_shards_never_read_weight_bytes",
+          "sha256": "bc84c98757d176aaa4c72d2208ceff742ab74747dda2d985eadcde9d42f26a8f",
+          "basis": "Real temporary files and explicit no-execution guards; not model loading."
+        },
+        {
+          "path": "tests/unit/test_inventory_response_bound.py",
+          "symbol": "test_large_metadata_is_a_bounded_subset_that_the_native_client_accepts",
+          "sha256": "4f9055dac1e65212fc1262cf6e671901b8d08d014b20c790f81a64673959c5e1",
+          "basis": "Both model and tool response limits retain a valid native projection."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
+          "sha256": "53914831b2761e6a06b525fa815f6e0a4733582f7c95b5c3425b791493ed463f",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport."
+        },
+        {
+          "path": "tests/integration/test_desktop_settings.py",
+          "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
+          "sha256": "a98e6fecba9236164e3cf4e57ae47577d4713f23d188e33b05cbffafb76dd5c8",
+          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately."
+        }
+      ],
+      "next_action": "Inspect exact-source native and PostgreSQL CI receipts, then extend the existing reviewed model/tool lifecycle owners."
     }
   ],
   "current_delivery_order": {
