@@ -2224,7 +2224,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "b34755935847d8af52ebe99bf27317680f45c87d7c4deafa2850e0cdec5309f0",
+          "sha256": "345a38ac52a7e92c2dd295e696c3fe0d9b42fc83fd3237429788e246040656a3",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
