@@ -63,7 +63,7 @@ jobs:
           version: "0.12.23"
           enable-cache: true
       - name: Verify conditional firewall elevation and database handoff
-        run: uv run --locked python -m pytest -q tests/unit/test_custody_firewall.py tests/unit/test_windows_database_handoff.py
+        run: uv run --locked --extra postgres python -m pytest -q tests/unit/test_custody_firewall.py tests/unit/test_windows_database_handoff.py
       - name: Verify Windows temporary files, child readback and cleanup
         run: uv run --locked --extra security --extra semantics python -m pytest -q tests/unit/test_temporary.py tests/unit/test_pytest_temp_isolation.py tests/unit/test_check_runner.py tests/unit/test_syn_export.py tests/unit/test_identity_cli.py tests/unit/test_artifact_ranges.py tests/unit/test_artifact_uploads.py tests/unit/test_syn_operator_deployment.py
       - name: Verify WSL kernel bundles and activation transactions
