@@ -169,15 +169,17 @@ progress "core-packages"
 apt-get install --yes --no-install-recommends \
   ca-certificates curl python3.12 python3.12-venv python3.12-dev \
   xauth bubblewrap uidmap libseccomp2 strace build-essential python3-dbus-next \
-  skopeo umoci jq util-linux xserver-xorg-video-dummy python3-gi-cairo
+  skopeo umoci jq util-linux xserver-xorg-video-dummy python3-gi-cairo libx264-164
 
 progress "xpra-packages"
 xpra_version="6.5.5-r0-1"
+xpra_web_version="21-r1-1"
 xpra_installed() {
   test "$(dpkg-query -W -f='${db:Status-Status} ${Version}' "$1" 2>/dev/null)" \
-    = "installed $xpra_version"
+    = "installed $2"
 }
-if ! xpra_installed xpra || ! xpra_installed xpra-x11; then
+if ! xpra_installed xpra "$xpra_version" || ! xpra_installed xpra-x11 "$xpra_version" \
+  || ! xpra_installed xpra-html5 "$xpra_web_version"; then
   cleanup_path="$(mktemp -d /var/tmp/potbot-xpra.XXXXXX)"
   chmod 0755 "$cleanup_path"
   curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
@@ -198,13 +200,15 @@ EOF
     install --yes --no-install-recommends \
     "xpra=$xpra_version" "xpra-x11=$xpra_version" "xpra-common=$xpra_version" \
     "xpra-client=$xpra_version" "xpra-client-gtk3=$xpra_version" \
-    "xpra-server=$xpra_version" "xpra-codecs=$xpra_version"
+    "xpra-server=$xpra_version" "xpra-codecs=$xpra_version" \
+    "xpra-html5=$xpra_web_version"
   rm -f "$cleanup_path/xpra.asc" "$cleanup_path/xpra.sources"
   rmdir "$cleanup_path"
   cleanup_path=""
 fi
-xpra_installed xpra
-xpra_installed xpra-x11
+xpra_installed xpra "$xpra_version"
+xpra_installed xpra-x11 "$xpra_version"
+xpra_installed xpra-html5 "$xpra_web_version"
 command -v xpra >/dev/null
 command -v bwrap >/dev/null
 command -v xauth >/dev/null
