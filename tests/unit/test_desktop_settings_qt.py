@@ -28,6 +28,7 @@ from PySide6.QtWidgets import QApplication, QListWidget, QMainWindow
 from potbot.desktop_settings import create_settings_widget
 from potbot.desktop_settings_client import NativeConnection, NativeSettingsClient
 from potbot.desktop_settings_state import RevocationJournal
+from tests.native_qt_cleanup import dispose_qt_widgets
 
 
 class FixtureAPI:
@@ -157,11 +158,7 @@ def native(application, tmp_path):
         return widget, api
 
     yield make
-    for widget in widgets:
-        widget.close()
-        assert widget.pool.waitForDone(6000)
-        widget.deleteLater()
-    QApplication.processEvents()
+    dispose_qt_widgets(widgets)
 
 
 def capture(widget, name):
@@ -333,8 +330,7 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
             errors.append(error)
         finally:
             if owned:
-                owned.close()
-                owned.settings_panel.pool.waitForDone(6000)
+                dispose_qt_widgets([owned])
             application.quit()
 
     timer = QTimer()
@@ -413,3 +409,20 @@ def test_native_metadata_filters_and_details_use_real_bounded_files(native, tmp_
     assert not row.isHidden() and widget.inventory_details.toPlainText()
     capture(widget, "native-inventory-details-" + section)
     assert not any(method != "GET" for method, _resource, _value in api.calls)
+
+
+def test_native_owned_widgets_are_destroyed_on_the_gui_thread(application, tmp_path):
+    from shiboken6 import isValid
+
+    api = FixtureAPI()
+    widget = create_settings_widget(
+        client_loader=lambda: [api.client()],
+        journal=RevocationJournal(tmp_path / "private/revocations"),
+    )
+    widget.show()
+    until(lambda: widget._catalogue and not widget._busy)
+    destroyed_on = []
+    widget.destroyed.connect(lambda _object: destroyed_on.append(threading.get_ident()))
+    dispose_qt_widgets([widget])
+    assert not isValid(widget)
+    assert destroyed_on == [threading.get_ident()]

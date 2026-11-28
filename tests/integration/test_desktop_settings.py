@@ -40,6 +40,7 @@ from potbot.domain.errors import (
 from potbot.persistence.database import admin_connection
 from potbot.tools.local_inventory import InventoryProfile
 from tests.integration.test_ui_settings import seed
+from tests.native_qt_cleanup import dispose_qt_widgets
 
 pytestmark = pytest.mark.postgres
 TOKEN = "native-api-fixture-" * 3
@@ -264,8 +265,5 @@ def test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledge
             capture.mkdir(parents=True, exist_ok=True)
             assert widget.grab().save(str(capture / "native-postgres-applied.png"))
     finally:
-        widget.close()
-        assert widget.pool.waitForDone(6000)
-        widget.deleteLater()
-        QApplication.processEvents()
+        dispose_qt_widgets([widget])
         http.close()
