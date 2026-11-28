@@ -185,7 +185,9 @@ def test_actual_probe_hides_driver_error_details():
     )
     assert result.returncode == 1
     record = json.loads(result.stdout)
-    assert record == {"ready": False, "error_type": "OperationalError", "sqlstate": None}
+    # A blocked loopback port can time out on Windows instead of refusing immediately.
+    assert record["error_type"] in {"OperationalError", "ConnectionTimeout"}
+    assert record == {"ready": False, "error_type": record["error_type"], "sqlstate": None}
     assert "do-not-print" not in result.stdout + result.stderr
 
 
