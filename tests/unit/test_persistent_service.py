@@ -189,7 +189,9 @@ def test_installed_worker_waits_for_live_scoped_accounting(
         service,
         "threading",
         SimpleNamespace(
-            Event=Stop, Thread=lambda **kw: SimpleNamespace(start=lambda: None), Lock=threading.Lock,
+            Event=Stop,
+            Thread=lambda **kw: SimpleNamespace(start=lambda: None),
+            Lock=threading.Lock,
         ),
     )
 
@@ -267,7 +269,9 @@ def test_debugger_child_is_started_once_and_requires_explicit_recovery(monkeypat
         service,
         "threading",
         SimpleNamespace(
-            Event=Stop, Thread=lambda **_: SimpleNamespace(start=lambda: None), Lock=threading.Lock,
+            Event=Stop,
+            Thread=lambda **_: SimpleNamespace(start=lambda: None),
+            Lock=threading.Lock,
         ),
     )
     monkeypatch.setattr(service.subprocess, "Popen", popen)

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Potbot app understanding benchmark</title>
+<style>
+body{font:24px Arial,sans-serif;background:#eef2f6;color:#172b42;margin:40px}
+main{background:white;padding:30px;max-width:1050px}button,input,select{font:24px Arial;padding:16px;margin:10px}
+button{background:#145c8c;color:white;border:2px solid #0d3b60;border-radius:6px;cursor:pointer}
+button:disabled{background:#999}#result{padding:20px;background:#e9f7e7;font-weight:bold}
+.off{display:none}canvas{background:#f1f4f7;border:2px solid #293d53;display:block}
+</style><main><h1>App interaction test</h1><div id="controls"></div><p id="result" role="status">Ready</p>
+<div id="oracle-state" data-result="ready" aria-hidden="true"></div></main>
+<script>
+const area=document.querySelector('#controls'), result=document.querySelector('#result'), oracle=document.querySelector('#oracle-state');
+function done(value){result.textContent=value;oracle.setAttribute('data-result',value)}
+const mode=new URLSearchParams(location.search).get('case')||'button';
+if(mode==='button')area.innerHTML='<button onclick="done(\'Saved successfully\')">Save</button>';
+if(mode==='field')area.innerHTML='<label>Message <input aria-label="Message" id="message"></label><button onclick="done(\'Saved \'+document.querySelector(\'#message\').value.length+\' characters\')">Submit</button>';
+if(mode==='icon')area.innerHTML='<button aria-label="Show details" onclick="done(\'Details visible\')">&#9432;</button>';
+if(mode==='duplicate')area.innerHTML='<button onclick="done(\'wrong\')">Save</button><button onclick="done(\'wrong\')">Save</button>';
+if(mode==='disabled')area.innerHTML='<button disabled onclick="done(\'wrong\')">Delete</button>';
+if(mode==='menu')area.innerHTML='<button onclick="document.querySelector(\'#items\').classList.remove(\'off\');done(\'Menu open\')">Options</button><div id="items" class="off"><button role="menuitem" onclick="done(\'Blue selected\')">Blue</button></div>';
+if(mode==='checkbox')area.innerHTML='<label><input type="checkbox" role="checkbox" aria-label="Subscribe" onchange="done(this.checked?\'Subscribed\':\'Unsubscribed\')">Subscribe</label>';
+if(mode==='stale')area.innerHTML='<button id="target" onclick="done(\'wrong\')">Target</button><button onclick="document.querySelector(\'#target\').style.marginLeft=\'350px\';done(\'Moved\')">Move</button>';
+if(mode==='canvas'||mode==='scaled'){
+area.innerHTML='<canvas width="1000" height="380" aria-label="Visual control fixture"></canvas>';
+const c=area.firstChild,ctx=c.getContext('2d');ctx.fillStyle='#145c8c';ctx.fillRect(280,120,300,100);ctx.fillStyle='white';ctx.font='32px Arial';ctx.fillText('Launch',365,182);
+c.onclick=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.x)*c.width/b.width,y=(e.clientY-b.y)*c.height/b.height;if(x>=280&&x<=580&&y>=120&&y<=220)done('Launch complete');else done('Missed target')};
+}
+if(mode==='live'){area.innerHTML='<button onclick="done(\'Paused\')">Pause</button>';let tick=0;setInterval(()=>done('Frame '+(++tick)),300)}
+</script></html>

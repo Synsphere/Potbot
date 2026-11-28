@@ -2662,8 +2662,8 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "feeb56525e5106af9fda3c7af4ecc12ac248bb02346b29a88d978db929a72d30",
-          "basis": "Source inspection of the installed debugger service and its focused tests"
+          "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
+          "basis": "Source inspection of the installed debugger service and its focused tests Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -3266,6 +3266,12 @@
           "symbol": "ModelRouteCanaries",
           "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "src/potbot/tools/app_understanding.py",
+          "symbol": "AppObserver",
+          "sha256": "172b7eaba5cbd05e51d3b6cd16c23bdca9494293890d527b2697e627f6781e47",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
       "tests": [
@@ -3364,6 +3370,12 @@
           "symbol": "test_rollback_fences_queued_candidate_and_keeps_lost_reply_indeterminate",
           "sha256": "048321f3ddd8d49f839a03eaf834f2c5b0da63ff4951d07cfc1b6e18f83d11e8",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "tests/integration/test_app_understanding_pixels.py",
+          "symbol": "test_actual_window_ocr_maps_to_its_logical_viewport",
+          "sha256": "1a9ce3e6f60c614646ab72243b9c45b4b41912b2e6bf6df0a9cad6f2bcc161b2",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
       "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts.",
@@ -4512,6 +4524,18 @@
           "symbol": "SynBrowserRoute",
           "sha256": "0957709bab895bbbb41c29a202ea3e37474a21793d664180771d952b28f5d3f2",
           "basis": "Reviewed signed delivery and result collection under the selected workspace and operator boot."
+        },
+        {
+          "path": "src/potbot/tools/app_understanding.py",
+          "symbol": "AppInteractionWorkflow",
+          "sha256": "172b7eaba5cbd05e51d3b6cd16c23bdca9494293890d527b2697e627f6781e47",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
+        },
+        {
+          "path": "src/potbot/tools/app_window_stream.py",
+          "symbol": "WindowAnalysisStream",
+          "sha256": "33c2a449412570798568e41cd42e348bf5ca30c0a5eba599395d113ddc45251e",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
       "tests": [
@@ -4538,9 +4562,15 @@
           "symbol": "test_capture_timeout_fences_subsequent_requests",
           "sha256": "70d27849644faa1b8f525a80a3367037bff17d99ad305d64df30bc6babf55d17",
           "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open."
+        },
+        {
+          "path": "tests/unit/test_app_understanding.py",
+          "symbol": "test_uncertain_action_is_fenced_and_never_replayed",
+          "sha256": "6420e2bb8c0d394d8d8c8ffa3db50527b867ad9ecb93655a1984abc9dca4da0d",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
-      "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main.",
+      "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. PixelCue follow-on composes persistent per-window observations, unique control selection, stale-target refusal, admitted input once and explicit outcome verification. The original app-understanding skill and opt-in Xpra/Xorg/Bubblewrap fixtures do not auto-activate a production operator.",
       "support_scope": "Same-session identity, no-replay capture/action and controlled input/network contracts; no fabricated screenshots or live external workflow.",
       "remaining": [
         "Qualify real multi-agent Xpra, child-worker context/provenance, admitted egress and lifecycle recovery",
@@ -5419,8 +5449,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "975e47297a61771ff6fb7107a7ace37c68b373ad65fb21302b2d64c3f12ef772",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
+          "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -79864,14 +79894,14 @@
     },
     {
       "path": "docs/startup.md",
-      "sha256": "0610be0d783274ed635e9b8e276f5914769540d0cd7e98ff7d909d2892778038",
+      "sha256": "93f6991df4eee96c531495f5b176264b0fcc6cfe7d07495f2cf1ace6d260344b",
       "families": [
         "recovery",
         "models",
         "downloads"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates.",
+      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current startup text reconciled after main-branch instance/progress, firewall-diagnostic and database-handoff updates. Documentation is not a new runtime witness.",
       "narrative": [
         {
           "locator": "line:1-12",
@@ -79880,61 +79910,78 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "# Startup, dependency downloads and credentials\n\n**Default launch now starts the complete application** (backend, worker and\nNext.js GUI) and opens <http://127."
         },
         {
-          "locator": "line:13-47",
-          "sha256": "0ec315d6053134208f249928d3fee7b7aad0b876d4b17ef63918b865be11c4d5",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "locator": "line:13-60",
+          "sha256": "1e6e5ea675fed686a731e667280f6c03000c4f6fb476287d1a55c2858446f12a",
+          "excerpt": "## Starting the application\n\n| Platform | Entry point |\n| --- | --- |\n| Windows Command Prompt | `start.bat` |\n| Windows PowerShell 5.1 or PowerShell 7 | `.\\sta"
         },
         {
-          "locator": "line:48-102",
+          "families": [
+            "recovery",
+            "models",
+            "downloads"
+          ],
+          "locator": "line:61-157",
+          "sha256": "8b0f1ee1d3a42d62d7134668b483aff4eb4e38ec8d7e1ec22ad6dbfd851dffe0",
+          "excerpt": "## Windows firewall and instance control\n\n`start.bat` and `start.ps1` check the Windows Firewall when the managed custody\nauthority is listening. The check uses"
+        },
+        {
+          "locator": "line:158-212",
           "sha256": "0d1f9f21169bf862c2128defcdb6884970763bb8a2c07fb4ee11235101d8831a",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## PostgreSQL on first startup\n\nThe default launcher now configures the application rather than printing CLI help.\nIt uses a stored PostgreSQL admin connection "
         },
         {
-          "locator": "line:103-137",
+          "locator": "line:213-247",
           "sha256": "cfb337c2297abc971da39a6cfb4c0e5025dea281ea0f35bc3eaf18e3c6bf3401",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Integrated model downloader\n\nThe initial download profile is the already qualified standard embedding model:\n`Qwen/Qwen3-Embedding-0.6B`, revision\n`97b0c614b"
         },
         {
-          "locator": "line:138-161",
+          "locator": "line:248-271",
           "sha256": "258a0a8ca24ff6468d6a78c4aecdb901cc857c31e56320a608b219ec062450a3",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Host services and platform qualification\n\nuv installs Python and Python packages. It cannot provision an operating-system\ncredential service, PostgreSQL serv"
         },
         {
-          "locator": "line:162-175",
+          "locator": "line:272-285",
           "sha256": "d5cead59adff211b3811f257cd9044a36cc88cdc0e1b8475fdd8d5882287b267",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Implementation boundaries\n\n`credentials.py` owns the OS-vault adapter, credential selection, hidden prompts and\nsanitized connectivity probe. `startup.py` ow"
         },
         {
-          "locator": "line:176-201",
+          "locator": "line:286-311",
           "sha256": "9941250c63ef16e8aa229bdf5576659068a60c725b74258eae7a328932f86ef0",
           "families": [
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "excerpt": "## Diagnose a rejected PostgreSQL connection\n\nA failed first connection is not saved. The public error now includes a fixed\ndiagnostic label while keeping the c"
         }
       ]
     },
@@ -83017,6 +83064,175 @@
             "configuration",
             "models",
             "native-remote-workspaces"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/app-understanding.md",
+      "sha256": "5c3a67aff4a09f05d70ff2708dffe5e69ab968aafb3c06cf92e0930328dcabf5",
+      "families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ],
+      "disposition": "reviewed_optional_app_workflow_with_runtime_limits",
+      "assessment": "Optional app understanding, live sampling and existing admitted control-owner composition; original chroot benchmark media is fixture evidence, not general native or production operator qualification.",
+      "narrative": [
+        {
+          "locator": "line:1-19",
+          "sha256": "842f396ad8adb070861cd291c65474c429b7d8c7d519bbfc0c1b6381a76cb46e",
+          "excerpt": "# Understand and interact with app windows\n\nPotbot's bundled `app-understanding` skill combines PixelCue observations with\nthe existing admitted app capture and",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        },
+        {
+          "locator": "line:20-63",
+          "sha256": "9d80b0bc7dc34f100eac013942dbbd17b6773ede5993a95d258028a6c280f84d",
+          "excerpt": "## Compose the existing owners\n\n`AppObserver` uses PixelCue's persistent live-frame API. Start with OCR; add\nobject detection, whole-image categories or documen",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        },
+        {
+          "locator": "line:64-83",
+          "sha256": "c9f958c97fe4e83f0bf2d5ed263cb9cc8596d509101e74384cfa90edeface543",
+          "excerpt": "## Selection and verification\n\n`find()` requires a unique enabled name, optionally constrained by role.\nSemantic candidates take precedence over overlapping OCR",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        },
+        {
+          "locator": "line:84-107",
+          "sha256": "0f4c20e65a925c48eb137465f3e4b46fe5f4621061f9a5235e2b33f97fffc573",
+          "excerpt": "## Continuous analysis\n\n```python\nfrom potbot.tools.app_window_stream import WindowAnalysisStream\n\nwith WindowAnalysisStream(\n    observer, capture=admitted_cap",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        },
+        {
+          "locator": "line:108-153",
+          "sha256": "4ff14edc3eebb70aa1ba6b1ea9ea536c790998ed1d686e3243db603580bf370f",
+          "excerpt": "## Reproduce the confined benchmarks\n\nThe opt-in harness requires a real operator-selected read-only rootfs containing\nthe existing Chromium worker runtime, a L",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/images/app-understanding-canvas.jpg",
+      "sha256": "97261d48dc2934b92a157fe2d008c4670fd732ddeb23e5bcdb053cd3c6315d26",
+      "families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ],
+      "disposition": "reviewed_optional_app_workflow_with_runtime_limits",
+      "assessment": "Actual original confined app/stream capture; retained asset identity is distinct from general production acceptance.",
+      "narrative": []
+    },
+    {
+      "path": "docs/images/app-understanding-live.mp4",
+      "sha256": "dbad844ae85f0425cc3c4bbfabb63bf1868de333c4f49f730087ae64d630d43e",
+      "families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ],
+      "disposition": "reviewed_optional_app_workflow_with_runtime_limits",
+      "assessment": "Actual original confined app/stream capture; retained asset identity is distinct from general production acceptance.",
+      "narrative": []
+    },
+    {
+      "path": "docs/images/app-understanding-native.png",
+      "sha256": "01aca24a198ffeb4b45e18bf2e236a250ff9f1527f6c9d4e602332ad47f955c6",
+      "families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ],
+      "disposition": "reviewed_optional_app_workflow_with_runtime_limits",
+      "assessment": "Actual original confined app/stream capture; retained asset identity is distinct from general production acceptance.",
+      "narrative": []
+    },
+    {
+      "path": "skills/app-understanding/SKILL.md",
+      "sha256": "95689e3511e93fb603ac05ff9026507f513d48ee8eb3d301a5dcb02efa1c743b",
+      "families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ],
+      "disposition": "reviewed_optional_app_workflow_with_runtime_limits",
+      "assessment": "Optional app understanding, live sampling and existing admitted control-owner composition; original chroot benchmark media is fixture evidence, not general native or production operator qualification.",
+      "narrative": [
+        {
+          "locator": "line:1-5",
+          "sha256": "d5afe27ec5241c7fb7a7404592de785c816dd82cfcc659fd88dae6a47173a1b2",
+          "excerpt": "---\nname: app-understanding\ndescription: Understand and interact with an already admitted app window using PixelCue pixels, available semantic controls and veri",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        },
+        {
+          "locator": "line:6-44",
+          "sha256": "1f34e5e00688c0c7dc9b1f268b43ccef0c37cb40899da77c3bc9dd6aa82f8d6c",
+          "excerpt": "# Understand an admitted app\n\nUse this procedure for a specific app/window in the existing Potbot chroot.\nThe trusted capture and input owner selects the sessio",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skills/app-understanding/references/runtime.md",
+      "sha256": "f1d94ad233ee01c8ec873d5214360c4ba1b934e0f6fa333e89876b3683b31000",
+      "families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ],
+      "disposition": "reviewed_optional_app_workflow_with_runtime_limits",
+      "assessment": "Optional app understanding, live sampling and existing admitted control-owner composition; original chroot benchmark media is fixture evidence, not general native or production operator qualification.",
+      "narrative": [
+        {
+          "locator": "line:1-71",
+          "sha256": "45480becec319ff225646bf7aeadfbbf223066871a926bac928591385718e534",
+          "excerpt": "# Runtime composition and benchmarks\n\n`potbot.tools.app_understanding` provides `WindowFrame`, `AppObserver` and\n`AppInteractionWorkflow`. `potbot.tools.app_win",
+          "families": [
+            "browser",
+            "models",
+            "sandbox",
+            "skills"
           ]
         }
       ]
@@ -92000,7 +92216,7 @@
       },
       {
         "path": ".github/workflows/ci.yml",
-        "sha256": "3e1101cde112e0680eb08cc462a3cb2d1fc92f7af1309f22a85f687560465771",
+        "sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
         "name": "Potbot verification",
         "state": "active",
         "scope": [
@@ -92644,15 +92860,15 @@
           "Exact published PixelCue wheel digest, actual OCR/video worker process, missing-model and confined-path cases"
         ],
         "latest_inspected_run": {
-          "id": 45517415480,
-          "html_url": "https://github.com/Synsphere/Potbot/actions/runs/45517415480",
-          "head_sha": "c234e96423cc0de2e7fc7203f9c8f44d52d11cf9",
+          "id": 45523349743,
+          "html_url": "https://github.com/Synsphere/Potbot/actions/runs/45523349743",
+          "head_sha": "47201328e613003a5a053b5c685d9cc94f63b5a3",
           "status": "completed",
-          "conclusion": "failure",
+          "conclusion": "success",
           "event": "pull_request"
         },
         "at_reviewed_base": false,
-        "qualification_limit": "Windows/Linux contract jobs passed at the recorded head; the installed-adapter job could not resolve the newly published version through its index. The following source pins the verified official wheel URL and SHA-256; its new execution result is not inferred from this source record. Worker-process adapter acceptance does not establish native Syn/image/production host qualification or pretrained semantic accuracy."
+        "qualification_limit": "Windows/Linux contracts and the hash-pinned published PixelCue 0.9.3 worker process, OCR/video, missing-model and confinement cases passed at this exact head. This does not qualify production image/Syn dispatch or pretrained accuracy. The app live-capture workflow separately uses published PixelCue 0.9.4."
       },
       {
         "path": ".github/workflows/live-controls.yml",
@@ -92666,6 +92882,18 @@
           "Actual existing restricted jobs worker restart with empty queue and Qt/HTTP/SQL/process receipt"
         ],
         "qualification_limit": "Only inspected exact-source executed results establish these contracts. Fixtures do not qualify production hosts, remote transports or inference."
+      },
+      {
+        "path": ".github/workflows/app-understanding.yml",
+        "sha256": "0d7057c07e23e9579255f3133fd929c4d1dafcc1d06dbf50a853ceedc4faaace",
+        "name": "App understanding and live-window contracts",
+        "state": "active",
+        "at_reviewed_base": false,
+        "scope": [
+          "Windows/Linux state-machine admission with explicit doubles",
+          "Real Tesseract OCR on original retained canvas/native captures and logical viewport mapping using hash-pinned PixelCue 0.9.4"
+        ],
+        "qualification_limit": "Only inspected exact-head CI establishes execution. The separately retained twelve-case real chroot fixture run is not inferred from this workflow; installed native Syn/operator activation remains separate."
       }
     ],
     "baseline_checks": {

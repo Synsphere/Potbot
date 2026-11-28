@@ -123,7 +123,10 @@ def _xpra_status(path: Path, workspace: str) -> tuple[bool, str, bool]:
             return True, "", False
         detail = _XPRA_MESSAGES.get(str(stage), "")
         failed = str(stage).endswith("-failed") or stage in {
-            "restart-limit", "startup-timeout", "stopped", "host-bridge-unreachable",
+            "restart-limit",
+            "startup-timeout",
+            "stopped",
+            "host-bridge-unreachable",
             "custody-firewall-declined",
             "database-firewall-declined",
         }

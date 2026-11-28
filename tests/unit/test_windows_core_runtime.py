@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from potbot.dependencies import project_root
-from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
+from potbot.domain.errors import StateMismatchError
 from potbot.windows_core_runtime import (
     _MAX_PROCESS_LOG_BYTES,
     _ROOT_BOOTSTRAP,
@@ -446,11 +446,14 @@ def test_wsl_finalize_refreshes_qualification_without_treating_it_as_image_chang
 @pytest.mark.parametrize("scenario", ["missing", "disabled", "legacy", "foreign", "failed-stop"])
 def test_retire_legacy_user_service(monkeypatch, scenario):
     from types import SimpleNamespace
+
     from potbot import wsl_core_runtime as runtime
 
     service = SimpleNamespace(pw_uid=1000, pw_name="synoperator", pw_dir="/home/synoperator")
     fields = {
-        "LoadState": "loaded", "ActiveState": "active", "UnitFileState": "enabled",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "UnitFileState": "enabled",
         "FragmentPath": "/home/synoperator/.config/systemd/user/potbot.service",
         "ExecStart": "{ argv[]=/srv/potbot-debugger/venv/bin/python -m potbot.startup service run ; }",
     }
@@ -464,7 +467,9 @@ def test_retire_legacy_user_service(monkeypatch, scenario):
 
     def show(command, **kwargs):
         assert command[-3:-1] == ["show", "potbot.service"]
-        return SimpleNamespace(returncode=0, stdout="\n".join(f"{k}={v}" for k, v in fields.items()))
+        return SimpleNamespace(
+            returncode=0, stdout="\n".join(f"{k}={v}" for k, v in fields.items())
+        )
 
     def disable(command, **kwargs):
         calls.append(command[-3:])

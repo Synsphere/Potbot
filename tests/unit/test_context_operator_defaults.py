@@ -204,8 +204,10 @@ def _wsl_scope(rig, monkeypatch, **changes):
     import json
 
     value = {
-        "profile": "potbot.operator-context/1", "workspace_id": str(rig.workspace),
-        "principal_id": str(rig.principal), "schema": "wsl_schema",
+        "profile": "potbot.operator-context/1",
+        "workspace_id": str(rig.workspace),
+        "principal_id": str(rig.principal),
+        "schema": "wsl_schema",
     }
     value.update(changes)
     path = rig.private / "operator-context.json"
@@ -221,7 +223,8 @@ def test_wsl_scope_uses_private_receipt_without_native_service_config(bootstrap_
     rig = bootstrap_rig
     _wsl_scope(rig, monkeypatch)
     monkeypatch.setattr(
-        sys.modules["potbot.service"], "config_path",
+        sys.modules["potbot.service"],
+        "config_path",
         lambda: pytest.fail("Managed WSL must not load native Windows service configuration"),
     )
     manager = bootstrap.default_context_manager(rig.paths)
@@ -237,7 +240,9 @@ def test_wsl_scope_uses_private_receipt_without_native_service_config(bootstrap_
 @pytest.mark.skipif(os.name != "posix", reason="Managed WSL scope uses POSIX custody")
 def test_wsl_scope_cannot_override_manifest_or_cli_scope(bootstrap_rig, monkeypatch, mismatch):
     rig = bootstrap_rig
-    _wsl_scope(rig, monkeypatch, **({"workspace_id": str(uuid4())} if mismatch == "workspace" else {}))
+    _wsl_scope(
+        rig, monkeypatch, **({"workspace_id": str(uuid4())} if mismatch == "workspace" else {})
+    )
     options = {}
     if mismatch == "principal":
         options["principal_id"] = uuid4()

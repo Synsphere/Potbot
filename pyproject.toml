@@ -74,6 +74,7 @@ exclude = [
 packages = ["src/potbot"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"skills/app-understanding" = "potbot/context/bundled_skills/app-understanding"
 "vocab" = "potbot/semantics/data"
 "native/potbot-identity/Cargo.toml" = "potbot/security/native_source/Cargo.toml"
 "native/potbot-identity/Cargo.lock" = "potbot/security/native_source/Cargo.lock"

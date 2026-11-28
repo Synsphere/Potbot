@@ -15,11 +15,16 @@ from potbot.tools import operator_cli
 def _raiser(filename: str, exception: Exception):
     namespace = {"failure": exception}
     # An ordinary traceback formatter could copy the source text or locals.
-    exec(compile(
-        "def fail(*args, **kwargs):\n"
-        "    password = 'LOCAL-SECRET-DO-NOT-LOG'\n"
-        "    raise failure\n", filename, "exec",
-    ), namespace)
+    exec(
+        compile(
+            "def fail(*args, **kwargs):\n"
+            "    password = 'LOCAL-SECRET-DO-NOT-LOG'\n"
+            "    raise failure\n",
+            filename,
+            "exec",
+        ),
+        namespace,
+    )
     return namespace["fail"]
 
 
@@ -30,7 +35,8 @@ def test_context_startup_reports_safe_type_stage_and_package_location(monkeypatc
     monkeypatch.setattr(operator_cli, "parse_manifest", lambda _: paths)
     filename = str(Path(operator_bootstrap.__file__))
     monkeypatch.setattr(
-        operator_bootstrap, "default_context_manager",
+        operator_bootstrap,
+        "default_context_manager",
         _raiser(filename, ModuleNotFoundError("postgresql://user:DSN-SECRET@host/database")),
     )
     assert operator_cli.main(["run", "--manifest", "/private/ARGUMENT-SECRET.json"]) == 1
@@ -42,17 +48,30 @@ def test_context_startup_reports_safe_type_stage_and_package_location(monkeypatc
     assert event["stage"] == "context-bootstrap"
     assert event["exception_type"] == "ModuleNotFoundError"
     assert event["frames"][-1] == {
-        "file": "potbot/context/operator_bootstrap.py", "function": "fail", "line": 3,
+        "file": "potbot/context/operator_bootstrap.py",
+        "function": "fail",
+        "line": 3,
     }
     assert not event["frames_truncated"]
-    assert all(value not in output.err for value in (
-        "DSN-SECRET", "LOCAL-SECRET", "ARGUMENT-SECRET", "postgresql://", filename,
-    ))
+    assert all(
+        value not in output.err
+        for value in (
+            "DSN-SECRET",
+            "LOCAL-SECRET",
+            "ARGUMENT-SECRET",
+            "postgresql://",
+            filename,
+        )
+    )
 
 
-@pytest.mark.parametrize("exception", [
-    InvalidInputError("secret manifest path"), StateMismatchError("secret lease metadata"),
-])
+@pytest.mark.parametrize(
+    "exception",
+    [
+        InvalidInputError("secret manifest path"),
+        StateMismatchError("secret lease metadata"),
+    ],
+)
 def test_all_domain_failures_keep_their_existing_error_code(monkeypatch, capsys, exception):
     monkeypatch.setattr(operator_cli, "parse_manifest", _raiser("/private/SECRET.py", exception))
     assert operator_cli.main(["--manifest", "/private/manifest.json"]) == 1
@@ -74,7 +93,9 @@ def test_runtime_failure_never_calls_exception_string_or_repr(monkeypatch, capsy
     monkeypatch.setattr(operator_cli, "parse_manifest", lambda _: SimpleNamespace())
     monkeypatch.setattr(operator_cli.signal, "signal", lambda *args: None)
     monkeypatch.setattr(
-        operator_cli, "run_operator", _raiser("/private/SECRET.py", PrivateError("secret")),
+        operator_cli,
+        "run_operator",
+        _raiser("/private/SECRET.py", PrivateError("secret")),
     )
     assert operator_cli.main(["--manifest", "/manifest.json", "--without-context"]) == 1
     event = json.loads(capsys.readouterr().err)
@@ -85,12 +106,16 @@ def test_runtime_failure_never_calls_exception_string_or_repr(monkeypatch, capsy
 
 def test_frame_count_and_output_size_are_bounded():
     namespace = {}
-    exec(compile(
-        "def recurse(depth):\n"
-        "    if depth: return recurse(depth - 1)\n"
-        "    raise RuntimeError('SECRET')\n",
-        str(Path(operator_cli.__file__)), "exec",
-    ), namespace)
+    exec(
+        compile(
+            "def recurse(depth):\n"
+            "    if depth: return recurse(depth - 1)\n"
+            "    raise RuntimeError('SECRET')\n",
+            str(Path(operator_cli.__file__)),
+            "exec",
+        ),
+        namespace,
+    )
     try:
         namespace["recurse"](30)
     except RuntimeError as error:
@@ -120,7 +145,9 @@ def test_oversized_code_filename_cannot_overflow_the_supervisor_console_record()
 
 
 def test_success_event_and_exit_code_remain_unchanged(monkeypatch, capsys):
-    monkeypatch.setattr(operator_cli, "parse_manifest", lambda _: SimpleNamespace(workspace_id="ws"))
+    monkeypatch.setattr(
+        operator_cli, "parse_manifest", lambda _: SimpleNamespace(workspace_id="ws")
+    )
     monkeypatch.setattr(operator_cli.signal, "signal", lambda *args: None)
     monkeypatch.setattr(operator_cli, "run_operator", lambda *args, **kwargs: None)
     assert operator_cli.main(["--manifest", "/manifest.json", "--without-context"]) == 0

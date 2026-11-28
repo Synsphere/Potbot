@@ -108,6 +108,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/app-understanding.md",
+      "sha256": "5c3a67aff4a09f05d70ff2708dffe5e69ab968aafb3c06cf92e0930328dcabf5",
+      "bytes": 7643,
+      "kind": "narrative_text",
+      "text_sha256": "5c3a67aff4a09f05d70ff2708dffe5e69ab968aafb3c06cf92e0930328dcabf5",
+      "characters": 7637,
+      "lines": 153,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/benchmarks/offline-fixture-summary.csv",
       "sha256": "845d4b45fb8b833274f8717219d8b2b5cdbf5ccb87832f9b4eeb257d0f25015a",
       "bytes": 282,
@@ -216,6 +226,27 @@
       "characters": 17028,
       "lines": 325,
       "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/images/app-understanding-canvas.jpg",
+      "sha256": "97261d48dc2934b92a157fe2d008c4670fd732ddeb23e5bcdb053cd3c6315d26",
+      "bytes": 19747,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/app-understanding-live.mp4",
+      "sha256": "dbad844ae85f0425cc3c4bbfabb63bf1868de333c4f49f730087ae64d630d43e",
+      "bytes": 455451,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/app-understanding-native.png",
+      "sha256": "01aca24a198ffeb4b45e18bf2e236a250ff9f1527f6c9d4e602332ad47f955c6",
+      "bytes": 10872,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
     },
     {
       "path": "docs/images/live-configuration.png",
@@ -2506,12 +2537,12 @@
     },
     {
       "path": "docs/startup.md",
-      "sha256": "0610be0d783274ed635e9b8e276f5914769540d0cd7e98ff7d909d2892778038",
-      "bytes": 10626,
+      "sha256": "93f6991df4eee96c531495f5b176264b0fcc6cfe7d07495f2cf1ace6d260344b",
+      "bytes": 17352,
       "kind": "narrative_text",
-      "text_sha256": "0610be0d783274ed635e9b8e276f5914769540d0cd7e98ff7d909d2892778038",
-      "characters": 10626,
-      "lines": 201,
+      "text_sha256": "93f6991df4eee96c531495f5b176264b0fcc6cfe7d07495f2cf1ace6d260344b",
+      "characters": 17352,
+      "lines": 311,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2682,6 +2713,26 @@
       "text_sha256": "a271fc12f35cf9cb20a1b5bf824384b3430fe7bce4ca7db0aad23b648b0418b0",
       "characters": 17024,
       "lines": 150,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "skills/app-understanding/SKILL.md",
+      "sha256": "95689e3511e93fb603ac05ff9026507f513d48ee8eb3d301a5dcb02efa1c743b",
+      "bytes": 2821,
+      "kind": "narrative_text",
+      "text_sha256": "95689e3511e93fb603ac05ff9026507f513d48ee8eb3d301a5dcb02efa1c743b",
+      "characters": 2821,
+      "lines": 44,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "skills/app-understanding/references/runtime.md",
+      "sha256": "f1d94ad233ee01c8ec873d5214360c4ba1b934e0f6fa333e89876b3683b31000",
+      "bytes": 3506,
+      "kind": "narrative_text",
+      "text_sha256": "f1d94ad233ee01c8ec873d5214360c4ba1b934e0f6fa333e89876b3683b31000",
+      "characters": 3506,
+      "lines": 71,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36476,12 +36527,12 @@
     },
     {
       "path": "scripts/check.py",
-      "sha256": "23762c049eb4268799ca2e41683a3482c01db8d43f7a00c524c1e68240db3945",
-      "bytes": 17639,
+      "sha256": "f645039397aa5227d5785bc07c608ce0811167774f747bd30951ba73085511a6",
+      "bytes": 17986,
       "kind": "narrative_text",
-      "text_sha256": "23762c049eb4268799ca2e41683a3482c01db8d43f7a00c524c1e68240db3945",
-      "characters": 17639,
-      "lines": 392,
+      "text_sha256": "f645039397aa5227d5785bc07c608ce0811167774f747bd30951ba73085511a6",
+      "characters": 17986,
+      "lines": 396,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36797,6 +36848,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": ".github/workflows/app-understanding.yml",
+      "sha256": "0d7057c07e23e9579255f3133fd929c4d1dafcc1d06dbf50a853ceedc4faaace",
+      "bytes": 2617,
+      "kind": "narrative_text",
+      "text_sha256": "0d7057c07e23e9579255f3133fd929c4d1dafcc1d06dbf50a853ceedc4faaace",
+      "characters": 2617,
+      "lines": 65,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": ".github/workflows/artifact-controller-s45.yml",
       "sha256": "3600683e133005438b05c32ca99dd5e680e664b28beb5237307d91f0bd8c9239",
       "bytes": 3930,
@@ -36878,12 +36939,12 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "3e1101cde112e0680eb08cc462a3cb2d1fc92f7af1309f22a85f687560465771",
-      "bytes": 23569,
+      "sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
+      "bytes": 24446,
       "kind": "narrative_text",
-      "text_sha256": "3e1101cde112e0680eb08cc462a3cb2d1fc92f7af1309f22a85f687560465771",
-      "characters": 23567,
-      "lines": 475,
+      "text_sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
+      "characters": 24444,
+      "lines": 489,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37327,7 +37388,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "693c13b925b56b909a2ce0413eb22b7351c0e0f9f094acdc6f0b17530eaa90e7",
+  "review_sha256": "6428f95278f12a63d69e9059d8863fad2e48300cf4d0e5d27df2c4092190332f",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -110986,6 +111047,66 @@
       ]
     },
     {
+      "source": "docs/app-understanding.md",
+      "locator": "line:1-19",
+      "sha256": "842f396ad8adb070861cd291c65474c429b7d8c7d519bbfc0c1b6381a76cb46e",
+      "excerpt": "# Understand and interact with app windows\n\nPotbot's bundled `app-understanding` skill combines PixelCue observations with\nthe existing admitted app capture and",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
+      "source": "docs/app-understanding.md",
+      "locator": "line:20-63",
+      "sha256": "9d80b0bc7dc34f100eac013942dbbd17b6773ede5993a95d258028a6c280f84d",
+      "excerpt": "## Compose the existing owners\n\n`AppObserver` uses PixelCue's persistent live-frame API. Start with OCR; add\nobject detection, whole-image categories or documen",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
+      "source": "docs/app-understanding.md",
+      "locator": "line:64-83",
+      "sha256": "c9f958c97fe4e83f0bf2d5ed263cb9cc8596d509101e74384cfa90edeface543",
+      "excerpt": "## Selection and verification\n\n`find()` requires a unique enabled name, optionally constrained by role.\nSemantic candidates take precedence over overlapping OCR",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
+      "source": "docs/app-understanding.md",
+      "locator": "line:84-107",
+      "sha256": "0f4c20e65a925c48eb137465f3e4b46fe5f4621061f9a5235e2b33f97fffc573",
+      "excerpt": "## Continuous analysis\n\n```python\nfrom potbot.tools.app_window_stream import WindowAnalysisStream\n\nwith WindowAnalysisStream(\n    observer, capture=admitted_cap",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
+      "source": "docs/app-understanding.md",
+      "locator": "line:108-153",
+      "sha256": "4ff14edc3eebb70aa1ba6b1ea9ea536c790998ed1d686e3243db603580bf370f",
+      "excerpt": "## Reproduce the confined benchmarks\n\nThe opt-in harness requires a real operator-selected read-only rootfs containing\nthe existing Chromium worker runtime, a L",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
       "source": "docs/benchmarks/offline-fixture-summary.csv",
       "locator": "line:1-7",
       "sha256": "7cfc44106e49e66ac2e2ed0e06f345c420c8b0db90d29a73acfed2a5f94350ce",
@@ -125511,8 +125632,8 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:13-47",
-      "sha256": "0ec315d6053134208f249928d3fee7b7aad0b876d4b17ef63918b865be11c4d5",
+      "locator": "line:13-60",
+      "sha256": "1e6e5ea675fed686a731e667280f6c03000c4f6fb476287d1a55c2858446f12a",
       "excerpt": "## Starting the application\n\n| Platform | Entry point |\n| --- | --- |\n| Windows Command Prompt | `start.bat` |\n| Windows PowerShell 5.1 or PowerShell 7 | `.\\sta",
       "review_families": [
         "recovery",
@@ -125522,7 +125643,18 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:48-102",
+      "locator": "line:61-157",
+      "sha256": "8b0f1ee1d3a42d62d7134668b483aff4eb4e38ec8d7e1ec22ad6dbfd851dffe0",
+      "excerpt": "## Windows firewall and instance control\n\n`start.bat` and `start.ps1` check the Windows Firewall when the managed custody\nauthority is listening. The check uses",
+      "review_families": [
+        "recovery",
+        "models",
+        "downloads"
+      ]
+    },
+    {
+      "source": "docs/startup.md",
+      "locator": "line:158-212",
       "sha256": "0d1f9f21169bf862c2128defcdb6884970763bb8a2c07fb4ee11235101d8831a",
       "excerpt": "## PostgreSQL on first startup\n\nThe default launcher now configures the application rather than printing CLI help.\nIt uses a stored PostgreSQL admin connection ",
       "review_families": [
@@ -125533,7 +125665,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:103-137",
+      "locator": "line:213-247",
       "sha256": "cfb337c2297abc971da39a6cfb4c0e5025dea281ea0f35bc3eaf18e3c6bf3401",
       "excerpt": "## Integrated model downloader\n\nThe initial download profile is the already qualified standard embedding model:\n`Qwen/Qwen3-Embedding-0.6B`, revision\n`97b0c614b",
       "review_families": [
@@ -125544,7 +125676,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:138-161",
+      "locator": "line:248-271",
       "sha256": "258a0a8ca24ff6468d6a78c4aecdb901cc857c31e56320a608b219ec062450a3",
       "excerpt": "## Host services and platform qualification\n\nuv installs Python and Python packages. It cannot provision an operating-system\ncredential service, PostgreSQL serv",
       "review_families": [
@@ -125555,7 +125687,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:162-175",
+      "locator": "line:272-285",
       "sha256": "d5cead59adff211b3811f257cd9044a36cc88cdc0e1b8475fdd8d5882287b267",
       "excerpt": "## Implementation boundaries\n\n`credentials.py` owns the OS-vault adapter, credential selection, hidden prompts and\nsanitized connectivity probe. `startup.py` ow",
       "review_families": [
@@ -125566,7 +125698,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:176-201",
+      "locator": "line:286-311",
       "sha256": "9941250c63ef16e8aa229bdf5576659068a60c725b74258eae7a328932f86ef0",
       "excerpt": "## Diagnose a rejected PostgreSQL connection\n\nA failed first connection is not saved. The public error now includes a fixed\ndiagnostic label while keeping the c",
       "review_families": [
@@ -127103,6 +127235,42 @@
       "excerpt": "## Primary references\n\n- [CIP-3 Icarus derivation and published vectors](https://cips.cardano.org/cip/CIP-3/annex/Icarus).\n- [Ed25519-BIP32 provider and changel",
       "review_families": [
         "identity"
+      ]
+    },
+    {
+      "source": "skills/app-understanding/SKILL.md",
+      "locator": "line:1-5",
+      "sha256": "d5afe27ec5241c7fb7a7404592de785c816dd82cfcc659fd88dae6a47173a1b2",
+      "excerpt": "---\nname: app-understanding\ndescription: Understand and interact with an already admitted app window using PixelCue pixels, available semantic controls and veri",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
+      "source": "skills/app-understanding/SKILL.md",
+      "locator": "line:6-44",
+      "sha256": "1f34e5e00688c0c7dc9b1f268b43ccef0c37cb40899da77c3bc9dd6aa82f8d6c",
+      "excerpt": "# Understand an admitted app\n\nUse this procedure for a specific app/window in the existing Potbot chroot.\nThe trusted capture and input owner selects the sessio",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
+      ]
+    },
+    {
+      "source": "skills/app-understanding/references/runtime.md",
+      "locator": "line:1-71",
+      "sha256": "45480becec319ff225646bf7aeadfbbf223066871a926bac928591385718e534",
+      "excerpt": "# Runtime composition and benchmarks\n\n`potbot.tools.app_understanding` provides `WindowFrame`, `AppObserver` and\n`AppInteractionWorkflow`. `potbot.tools.app_win",
+      "review_families": [
+        "browser",
+        "models",
+        "sandbox",
+        "skills"
       ]
     },
     {
@@ -129871,8 +130039,8 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "feeb56525e5106af9fda3c7af4ecc12ac248bb02346b29a88d978db929a72d30",
-          "basis": "Source inspection of the installed debugger service and its focused tests"
+          "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
+          "basis": "Source inspection of the installed debugger service and its focused tests Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -130475,6 +130643,12 @@
           "symbol": "ModelRouteCanaries",
           "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "src/potbot/tools/app_understanding.py",
+          "symbol": "AppObserver",
+          "sha256": "172b7eaba5cbd05e51d3b6cd16c23bdca9494293890d527b2697e627f6781e47",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
       "tests": [
@@ -130573,6 +130747,12 @@
           "symbol": "test_rollback_fences_queued_candidate_and_keeps_lost_reply_indeterminate",
           "sha256": "048321f3ddd8d49f839a03eaf834f2c5b0da63ff4951d07cfc1b6e18f83d11e8",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "tests/integration/test_app_understanding_pixels.py",
+          "symbol": "test_actual_window_ocr_maps_to_its_logical_viewport",
+          "sha256": "1a9ce3e6f60c614646ab72243b9c45b4b41912b2e6bf6df0a9cad6f2bcc161b2",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
       "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts.",
@@ -131721,6 +131901,18 @@
           "symbol": "SynBrowserRoute",
           "sha256": "0957709bab895bbbb41c29a202ea3e37474a21793d664180771d952b28f5d3f2",
           "basis": "Reviewed signed delivery and result collection under the selected workspace and operator boot."
+        },
+        {
+          "path": "src/potbot/tools/app_understanding.py",
+          "symbol": "AppInteractionWorkflow",
+          "sha256": "172b7eaba5cbd05e51d3b6cd16c23bdca9494293890d527b2697e627f6781e47",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
+        },
+        {
+          "path": "src/potbot/tools/app_window_stream.py",
+          "symbol": "WindowAnalysisStream",
+          "sha256": "33c2a449412570798568e41cd42e348bf5ca30c0a5eba599395d113ddc45251e",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
       "tests": [
@@ -131747,9 +131939,15 @@
           "symbol": "test_capture_timeout_fences_subsequent_requests",
           "sha256": "70d27849644faa1b8f525a80a3367037bff17d99ad305d64df30bc6babf55d17",
           "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open."
+        },
+        {
+          "path": "tests/unit/test_app_understanding.py",
+          "symbol": "test_uncertain_action_is_fenced_and_never_replayed",
+          "sha256": "6420e2bb8c0d394d8d8c8ffa3db50527b867ad9ecb93655a1984abc9dca4da0d",
+          "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
-      "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main.",
+      "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. PixelCue follow-on composes persistent per-window observations, unique control selection, stale-target refusal, admitted input once and explicit outcome verification. The original app-understanding skill and opt-in Xpra/Xorg/Bubblewrap fixtures do not auto-activate a production operator.",
       "support_scope": "Same-session identity, no-replay capture/action and controlled input/network contracts; no fabricated screenshots or live external workflow.",
       "remaining": [
         "Qualify real multi-agent Xpra, child-worker context/provenance, admitted egress and lifecycle recovery",
@@ -132628,8 +132826,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "975e47297a61771ff6fb7107a7ace37c68b373ad65fb21302b2d64c3f12ef772",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
+          "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
