@@ -21,6 +21,7 @@ from typing import Any
 from uuid import UUID
 
 from potbot.domain.configuration import DEFAULTS
+from potbot.domain.inventory_details import project_metadata
 from potbot.domain.remote_workspaces import CONTROL_PERMISSIONS
 from potbot.domain.settings_catalogue import CATEGORIES, FEATURES, PREFERENCE_DESCRIPTORS
 
@@ -302,8 +303,15 @@ def project_document(
                     )
                 ):
                     raise ValueError
+                if "metadata" in row and not native:
+                    raise ValueError
                 items.append(
                     {
+                        **(
+                            {"metadata": project_metadata(row["metadata"], resource)}
+                            if "metadata" in row
+                            else {}
+                        ),
                         "id": identity,
                         "name": _text(row["name"]),
                         "version": _text(row["version"], 100, True),

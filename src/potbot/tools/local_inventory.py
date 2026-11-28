@@ -9,7 +9,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import re
 import stat
 import time
 from dataclasses import dataclass
@@ -19,6 +18,7 @@ from uuid import UUID
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import content_hash
+from potbot.tools.inventory_details import INDEX_FORMATS, MetadataInspection
 
 _SKIP = {".git", "node_modules", "__pycache__", ".cache", "build", "dist", "target"}
 _MODEL_SUFFIXES = (".gguf", ".safetensors", ".onnx", ".bin")
@@ -129,38 +129,6 @@ class InventoryProfile:
         )
 
 
-def _metadata(path: Path) -> tuple[str, str] | None:
-    """Read only a bounded regular METADATA file, never a FIFO or symlink."""
-    info = path.lstat()
-    if _link(info) or not stat.S_ISREG(info.st_mode):
-        return None
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    descriptor = os.open(path, flags)
-    try:
-        opened = os.fstat(descriptor)
-        if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (
-            info.st_dev,
-            info.st_ino,
-        ):
-            return None
-        raw = os.read(descriptor, 16384)
-    finally:
-        os.close(descriptor)
-    # Only standard public distribution headers, not arbitrary metadata/body text.
-    lines = (
-        raw.decode("utf-8", errors="replace").replace("\r\n", "\n").split("\n\n", 1)[0].splitlines()
-    )
-    names = [line[6:].strip() for line in lines if line.startswith("Name: ")]
-    versions = [line[9:].strip() for line in lines if line.startswith("Version: ")]
-    if len(names) != 1 or len(versions) != 1:
-        return None
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", names[0]) or not re.fullmatch(
-        r"[A-Za-z0-9][A-Za-z0-9_.+!-]{0,79}", versions[0]
-    ):
-        return None
-    return names[0], versions[0]
-
-
 def inspect_local(profile: InventoryProfile | None, kind: str) -> dict[str, Any]:
     if kind not in {"models", "tools"}:
         raise InvalidInputError("Unknown local inventory kind")
@@ -180,9 +148,13 @@ def inspect_local(profile: InventoryProfile | None, kind: str) -> dict[str, Any]
     unavailable = 0
     truncated = False
     deadline = time.monotonic() + MAX_SECONDS
+    details = MetadataInspection(profile.project_root, deadline)
 
     def safe_root(relative: str) -> Path:
         current = profile.project_root
+        info = current.lstat()
+        if _link(info) or not stat.S_ISDIR(info.st_mode):
+            raise OSError("Unusable project root")
         for part in PurePosixPath(relative).parts:
             current = current / part
             info = current.lstat()
@@ -215,14 +187,34 @@ def inspect_local(profile: InventoryProfile | None, kind: str) -> dict[str, Any]
                         path = Path(entry.path)
                         if stat.S_ISDIR(info.st_mode):
                             if kind == "tools" and entry.name.endswith(".dist-info"):
-                                metadata = _metadata(path / "METADATA")
+                                metadata = details.package(path)
                                 if metadata:
-                                    add(path, metadata[0], metadata[1], "package_metadata", None)
+                                    add(
+                                        path,
+                                        metadata[0],
+                                        metadata[1],
+                                        "package_metadata",
+                                        None,
+                                        metadata[2],
+                                    )
                                 else:
                                     unavailable += 1
                             elif kind == "models":
                                 walk(path, depth + 1)
                         elif kind == "models" and stat.S_ISREG(info.st_mode):
+                            if entry.name in INDEX_FORMATS:
+                                index_details = details.model(path)
+                                files = index_details["fileSet"]
+                                if files["status"] == "incomplete" and files["presentFiles"] == 0:
+                                    add(
+                                        path,
+                                        entry.name,
+                                        "",
+                                        "local_file",
+                                        info.st_size,
+                                        index_details,
+                                    )
+                                continue
                             lower = entry.name.lower()
                             partial = lower.endswith((".part", ".partial", ".incomplete"))
                             if (
@@ -242,14 +234,24 @@ def inspect_local(profile: InventoryProfile | None, kind: str) -> dict[str, Any]
         except OSError:
             unavailable += 1
 
-    def add(path: Path, name: str, version: str, origin: str, size: int | None) -> None:
+    def add(
+        path: Path,
+        name: str,
+        version: str,
+        origin: str,
+        size: int | None,
+        metadata: dict[str, Any] | None = None,
+    ) -> None:
         relative = path.relative_to(profile.project_root).as_posix()
         identity = hashlib.sha256((kind + ":" + relative).encode()).hexdigest()
         if identity in seen:
             return
         seen.add(identity)
+        if origin == "local_file":
+            metadata = details.model(path)
         items.append(
             {
+                **({"metadata": metadata} if metadata is not None else {}),
                 "id": "local:" + identity,
                 "name": _text(name, 240),
                 "version": version,
@@ -263,6 +265,8 @@ def inspect_local(profile: InventoryProfile | None, kind: str) -> dict[str, Any]
                 "permission": "not_evaluated",
                 "detail": "Package metadata present; import/execution not checked."
                 if origin == "package_metadata"
+                else "Shard index observed; all indexed payloads missing or unavailable. Identity and loading not checked."
+                if path.name in INDEX_FORMATS
                 else "File observed; identity and loading not checked.",
             }
         )
@@ -275,6 +279,7 @@ def inspect_local(profile: InventoryProfile | None, kind: str) -> dict[str, Any]
             walk(safe_root(relative), 0)
         except OSError:
             unavailable += 1
+    truncated = truncated or details.limited
     return {
         "status": "partial" if unavailable or truncated else "observed",
         "nodeLabel": profile.node_label,

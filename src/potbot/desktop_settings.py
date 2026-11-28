@@ -11,6 +11,9 @@ import threading
 from collections.abc import Callable
 from typing import Any
 
+from potbot.desktop_inventory import details as inventory_details
+from potbot.desktop_inventory import matches as inventory_matches
+from potbot.desktop_inventory import summary as inventory_summary
 from potbot.desktop_settings_client import (
     NativeSettingsClient,
     NativeSettingsError,
@@ -81,6 +84,7 @@ def create_settings_widget(
         QLineEdit,
         QPlainTextEdit,
         QPushButton,
+        QSplitter,
         QStackedWidget,
         QTabWidget,
         QTreeWidget,
@@ -299,7 +303,14 @@ def create_settings_widget(
                 ("Needs checks", "attention"),
             ):
                 self.inventory_filter.addItem(title, value)
-            inventory_layout.addWidget(self.inventory_filter)
+            self.inventory_facet = QComboBox()
+            self.inventory_facet.setObjectName("inventoryFacetFilter")
+            self.inventory_facet.setAccessibleName("File format or command interface")
+            self.inventory_facet.addItem("All formats and interfaces", "all")
+            inventory_filters = QHBoxLayout()
+            inventory_filters.addWidget(self.inventory_filter)
+            inventory_filters.addWidget(self.inventory_facet)
+            inventory_layout.addLayout(inventory_filters)
             self.inventory = self.tree(
                 [
                     "Name",
@@ -310,14 +321,22 @@ def create_settings_widget(
                     "Recorded health",
                     "Task permission",
                     "Bytes",
+                    "Metadata",
                 ],
                 "inventoryTree",
             )
-            inventory_layout.addWidget(self.inventory, 3)
+            self.inventory_splitter = QSplitter(Qt.Orientation.Vertical)
+            self.inventory_splitter.setChildrenCollapsible(False)
+            self.inventory_splitter.addWidget(self.inventory)
             self.inventory_details = QPlainTextEdit()
             self.inventory_details.setReadOnly(True)
             self.inventory_details.setAccessibleName("Inventory observation details")
-            inventory_layout.addWidget(self.inventory_details, 1)
+            self.inventory_details.setMinimumHeight(150)
+            self.inventory_splitter.addWidget(self.inventory_details)
+            self.inventory_splitter.setStretchFactor(0, 2)
+            self.inventory_splitter.setStretchFactor(1, 3)
+            self.inventory_splitter.setSizes([220, 330])
+            inventory_layout.addWidget(self.inventory_splitter, 1)
             inventory_layout.addWidget(
                 self.label(
                     "Refresh uses the existing backend inventory API. It loads no models and executes no discovered tools. Registration and metadata do not establish runtime readiness or task permission.",
@@ -385,6 +404,7 @@ def create_settings_widget(
             self.refresh.clicked.connect(self.reload)
             self.search.textChanged.connect(self._filter)
             self.inventory_filter.currentIndexChanged.connect(self._filter)
+            self.inventory_facet.currentIndexChanged.connect(self._filter)
             self.inventory.itemSelectionChanged.connect(self._inventory_selected)
             for tree in (self.nodes, self.deployments, self.grants, self.requests):
                 tree.itemSelectionChanged.connect(self._swarm_selected)
@@ -675,6 +695,26 @@ def create_settings_widget(
                         local["unavailableRoots"]
                     )
                 self.inventory_status.setText(text)
+                previous_facet = self.inventory_facet.currentData()
+                with QSignalBlocker(self.inventory_facet):
+                    self.inventory_facet.clear()
+                    self.inventory_facet.addItem("All formats and interfaces", "all")
+                    choices = (
+                        [
+                            ("GGUF", "gguf"),
+                            ("Safetensors", "safetensors"),
+                            ("ONNX", "onnx"),
+                            ("PyTorch bin", "pytorch_bin"),
+                            ("Incomplete shard sets", "incomplete"),
+                        ]
+                        if self._section == "models"
+                        else [("Console commands", "console"), ("GUI commands", "gui")]
+                    )
+                    for title, value in choices:
+                        self.inventory_facet.addItem(title, value)
+                    self.inventory_facet.setCurrentIndex(
+                        max(0, self.inventory_facet.findData(previous_facet))
+                    )
                 for row in data["items"]:
                     self.add(
                         self.inventory,
@@ -690,7 +730,8 @@ def create_settings_widget(
                                 "permission",
                                 "bytes",
                             )
-                        ],
+                        ]
+                        + [inventory_summary(row)],
                         row,
                     )
                 if not data["items"]:
@@ -901,7 +942,9 @@ def create_settings_widget(
                             item.data(0, Qt.ItemDataRole.UserRole),
                             self.inventory_filter.currentData(),
                         )
-                        visible = visible and (
+                        visible = inventory_matches(
+                            row, needle, self.inventory_facet.currentData()
+                        ) and (
                             selected == "all"
                             or selected == "observed"
                             and row["presence"] == "observed"
@@ -913,11 +956,14 @@ def create_settings_widget(
                             )
                         )
                     item.setHidden(not visible)
+            self._inventory_selected()
 
         def _inventory_selected(self) -> None:
             item = self.inventory.currentItem()
             self.inventory_details.setPlainText(
-                json.dumps(item.data(0, Qt.ItemDataRole.UserRole), indent=2) if item else ""
+                inventory_details(item.data(0, Qt.ItemDataRole.UserRole))
+                if item and not item.isHidden()
+                else ""
             )
 
         def _swarm_selected(self, *_args: Any) -> None:

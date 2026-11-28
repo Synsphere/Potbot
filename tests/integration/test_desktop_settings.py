@@ -63,8 +63,27 @@ def test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledge
     (project / "models").mkdir(parents=True)
     package = project / "packages/native-1.dist-info"
     package.mkdir(parents=True)
-    (project / "models/native-fixture.gguf").write_bytes(b"Synthetic fixture; not model weights")
-    (package / "METADATA").write_text("Name: native-fixture\nVersion: 1.0\n\nprivate description")
+    (project / "models/native-fixture.safetensors").write_bytes(
+        b"Synthetic fixture; not model weights"
+    )
+    (project / "models/config.json").write_text(
+        json.dumps(
+            {
+                "model_type": "native-fixture",
+                "architectures": ["FixtureForCausalLM"],
+                "max_position_embeddings": 8192,
+            }
+        )
+    )
+    (project / "models/model.safetensors.index.json").write_text(
+        json.dumps({"weight_map": {"a": "native-fixture.safetensors", "b": "missing.safetensors"}})
+    )
+    (package / "METADATA").write_text(
+        "Name: native-fixture\nVersion: 1.0\nRequires-Python: >=3.12\nRequires-Dist: fixture-dependency @ https://user:PRIVATE_TOKEN@fixture.invalid/a\n\nprivate description"
+    )
+    (package / "entry_points.txt").write_text(
+        "[console_scripts]\nfixture-command=private.module:PRIVATE_TARGET\n"
+    )
     profile = InventoryProfile(
         app_env.context.workspace_id, project, "PostgreSQL fixture host", ("models",), ("packages",)
     )
@@ -145,7 +164,10 @@ def test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledge
         wait_until(lambda: widget._draft().base["revision"] == 3 and not widget._busy)
         assert api.read("preferences")["settings"] == {"theme": "light", "graphDisplay": "list"}
 
-        for section, expected in (("models", "native-fixture.gguf"), ("tools", "native-fixture")):
+        for section, expected in (
+            ("models", "native-fixture.safetensors"),
+            ("tools", "native-fixture"),
+        ):
             widget.open_section(section)
             wait_until(
                 lambda expected_section=section: (
@@ -158,6 +180,27 @@ def test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledge
             assert widget.inventory.topLevelItem(0).text(3) == "observed"
             assert widget.inventory.topLevelItem(0).text(4) == "unknown"
             widget.inventory.setCurrentItem(widget.inventory.topLevelItem(0))
+            metadata = widget._document["items"][0]["metadata"]
+            view = widget.inventory_details.toPlainText()
+            if section == "models":
+                assert metadata["fileSet"]["status"] == "incomplete"
+                assert "missing.safetensors" in view and "FixtureForCausalLM" in view
+                widget.inventory_facet.setCurrentIndex(
+                    widget.inventory_facet.findData("incomplete")
+                )
+            else:
+                assert metadata["consoleScripts"] == ["fixture-command"]
+                assert metadata["dependencyNames"] == ["fixture-dependency"]
+                assert "PRIVATE_TOKEN" not in view and "PRIVATE_TARGET" not in view
+                widget.search.setText("fixture-command")
+            assert not widget.inventory.topLevelItem(0).isHidden()
+            if os.environ.get("POTBOT_NATIVE_UI_CAPTURE_DIR"):
+                capture = Path(os.environ["POTBOT_NATIVE_UI_CAPTURE_DIR"])
+                capture.mkdir(parents=True, exist_ok=True)
+                assert widget.grab().save(
+                    str(capture / ("native-postgres-metadata-" + section + ".png"))
+                )
+            widget.search.clear()
             visible = " ".join(label.text() for label in widget.findChildren(QLabel)) + " ".join(
                 view.toPlainText() for view in widget.findChildren(QPlainTextEdit)
             )
@@ -207,6 +250,8 @@ def test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledge
                     "workspaceId": str(app_env.context.workspace_id),
                     "exchanges": exchanges,
                     "preferencesRevision": 3,
+                    "modelFileSet": "incomplete",
+                    "declaredConsoleScripts": ["fixture-command"],
                     "grantState": "revoked",
                     "requestState": "applied",
                 },

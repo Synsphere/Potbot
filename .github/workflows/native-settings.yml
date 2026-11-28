@@ -4,6 +4,12 @@ on:
     paths:
       - 'src/potbot/desktop*.py'
       - 'tests/unit/test_desktop*.py'
+      - 'src/potbot/tools/local_inventory.py'
+      - 'src/potbot/tools/inventory_details.py'
+      - 'src/potbot/domain/inventory_details.py'
+      - 'tests/unit/test_inventory_details.py'
+      - 'tests/unit/test_inventory_response_bound.py'
+      - 'src/potbot/controller/settings.py'
       - 'tests/integration/test_desktop_settings.py'
       - 'tests/fixtures/mypy-native-headless.toml'
       - '.github/workflows/native-settings.yml'
@@ -44,7 +50,8 @@ jobs:
         run: >-
           uv run --locked --extra desktop --extra credentials python -m pytest -q
           tests/unit/test_desktop.py tests/unit/test_desktop_settings_client.py
-          tests/unit/test_desktop_settings_qt.py
+          tests/unit/test_desktop_settings_qt.py tests/unit/test_inventory_details.py
+          tests/unit/test_inventory_response_bound.py
           --junitxml=artifacts/native-settings/qt.xml
       - name: Require actual native tests without skips
         shell: bash
@@ -52,7 +59,7 @@ jobs:
           uv run --locked --extra desktop --extra credentials python - <<'PY'
           from xml.etree import ElementTree
           cases = list(ElementTree.parse('artifacts/native-settings/qt.xml').iter('testcase'))
-          if len(cases) < 30 or any(case.find(tag) is not None for case in cases
+          if len(cases) < 63 or any(case.find(tag) is not None for case in cases
                                    for tag in ('skipped', 'failure', 'error')):
               raise SystemExit('Native Qt acceptance must execute without skips')
           print(f'{len(cases)} actual native/HTTP contract cases passed')
@@ -60,9 +67,9 @@ jobs:
       - name: Verify formatting and types against the installed Qt runtime
         shell: bash
         run: |
-          files='src/potbot/desktop.py src/potbot/desktop_settings.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py'
-          uv run --locked --extra desktop --extra credentials ruff check $files tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
-          uv run --locked --extra desktop --extra credentials ruff format --check $files tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
+          files='src/potbot/desktop.py src/potbot/desktop_settings.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py src/potbot/desktop_inventory.py src/potbot/domain/inventory_details.py src/potbot/tools/inventory_details.py src/potbot/tools/local_inventory.py src/potbot/controller/settings.py'
+          uv run --locked --extra desktop --extra credentials ruff check $files tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
+          uv run --locked --extra desktop --extra credentials ruff format --check $files tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
           uv run --locked --extra desktop --extra credentials mypy $files
           uv run --locked --extra desktop --extra credentials mypy --config-file tests/fixtures/mypy-native-headless.toml --cache-dir .potbot/native-settings/mypy-headless $files
       - name: Retain native fixture captures and test results

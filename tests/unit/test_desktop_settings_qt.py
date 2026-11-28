@@ -10,7 +10,7 @@ import os
 import threading
 import time
 from pathlib import Path
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 
@@ -216,7 +216,7 @@ def test_native_inventory_is_a_real_searchable_tree_with_separate_evidence(nativ
     assert widget.inventory.topLevelItemCount() >= 1
     row = widget.inventory.topLevelItem(0)
     widget.inventory.setCurrentItem(row)
-    assert "not_evaluated" in widget.inventory_details.toPlainText()
+    assert "not evaluated" in widget.inventory_details.toPlainText()
     assert "unknown" in widget.inventory_details.toPlainText()
     widget.search.setText("no such record")
     assert row.isHidden()
@@ -348,3 +348,68 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
     assert len(starts) == 1
     assert starts[0]["open_browser"] is False
     assert isinstance(starts[0]["stop_event"], threading.Event)
+
+
+@pytest.mark.parametrize("section", ["models", "tools"])
+def test_native_metadata_filters_and_details_use_real_bounded_files(native, tmp_path, section):
+    from potbot.tools.local_inventory import InventoryProfile, inspect_local
+
+    project = tmp_path / "metadata-fixture"
+    (project / "models").mkdir(parents=True)
+    (project / "packages/fixture.dist-info").mkdir(parents=True)
+    (project / "models/a.safetensors").write_bytes(b"Synthetic fixture; not weights")
+    (project / "models/config.json").write_text(
+        json.dumps(
+            {
+                "model_type": "fixture",
+                "architectures": ["FixtureForCausalLM"],
+                "max_position_embeddings": 8192,
+            }
+        )
+    )
+    (project / "models/model.safetensors.index.json").write_text(
+        json.dumps({"weight_map": {"a": "a.safetensors", "b": "missing.safetensors"}})
+    )
+    (project / "packages/fixture.dist-info/METADATA").write_text(
+        "Name: fixture-tool\nVersion: 1.0\nRequires-Python: >=3.12\nRequires-Dist: fixture-dependency>=1\n\nPRIVATE DESCRIPTION"
+    )
+    (project / "packages/fixture.dist-info/entry_points.txt").write_text(
+        "[console_scripts]\nfixture-command=private.module:PRIVATE_TARGET\n[gui_scripts]\nfixture-window=private.gui:PRIVATE_TARGET\n"
+    )
+    api = FixtureAPI()
+    profile = InventoryProfile(
+        UUID(api.wire["catalogue"]["workspaceId"]),
+        project,
+        "Metadata fixture node",
+        ("models",),
+        ("packages",),
+    )
+    inspected = inspect_local(profile, section)
+    api.wire[section]["local"] = {key: value for key, value in inspected.items() if key != "items"}
+    api.wire[section]["items"] = inspected["items"]
+    widget, _api = native(api=api)
+    widget.open_section(section)
+    until(lambda: widget._document and widget._document.get("kind") == section and not widget._busy)
+    row = widget.inventory.topLevelItem(0)
+    widget.inventory.setCurrentItem(row)
+    view = widget.inventory_details.toPlainText()
+    assert "PRIVATE" not in view and str(project) not in view
+    if section == "models":
+        assert "FixtureForCausalLM" in view and "1 of 2" in view
+        assert "missing.safetensors" in view
+        widget.inventory_facet.setCurrentIndex(widget.inventory_facet.findData("incomplete"))
+        assert not row.isHidden()
+        widget.search.setText("fixtureforcausallm")
+        assert not row.isHidden()
+    else:
+        assert "fixture-dependency" in view and "fixture-command" in view
+        widget.inventory_facet.setCurrentIndex(widget.inventory_facet.findData("console"))
+        widget.search.setText("fixture-command")
+        assert not row.isHidden()
+        assert "not been checked" in view
+    widget.search.setText("no such metadata")
+    assert row.isHidden() and widget.inventory_details.toPlainText() == ""
+    widget.search.clear()
+    assert not row.isHidden() and widget.inventory_details.toPlainText()
+    capture(widget, "native-inventory-details-" + section)
+    assert not any(method != "GET" for method, _resource, _value in api.calls)
