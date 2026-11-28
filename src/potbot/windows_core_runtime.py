@@ -195,7 +195,10 @@ Signed-By: $cleanup_path/xpra.asc
 EOF
   apt-get -o "Dir::Etc::sourcelist=$cleanup_path/xpra.sources" update
   apt-get -o "Dir::Etc::sourcelist=$cleanup_path/xpra.sources" \
-    install --yes --no-install-recommends "xpra=$xpra_version" "xpra-x11=$xpra_version"
+    install --yes --no-install-recommends \
+    "xpra=$xpra_version" "xpra-x11=$xpra_version" "xpra-common=$xpra_version" \
+    "xpra-client=$xpra_version" "xpra-client-gtk3=$xpra_version" \
+    "xpra-server=$xpra_version" "xpra-codecs=$xpra_version"
   rm -f "$cleanup_path/xpra.asc" "$cleanup_path/xpra.sources"
   rmdir "$cleanup_path"
   cleanup_path=""

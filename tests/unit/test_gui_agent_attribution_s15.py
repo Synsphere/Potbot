@@ -19,6 +19,8 @@ def test_agent_identity_must_be_verified(monkeypatch, tmp_path):
         (tmp_path / name).write_bytes(b"bin")
 
     class Config:
+        scoped_launcher = None
+
         def __init__(self):
             for k in ("audit_root", "cgroup_root", "strace", "cgroup_join"):
                 setattr(self, k, tmp_path / k.removesuffix("_root"))

@@ -294,7 +294,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 "Backend / managed WSL · " + self._label(status.backend)
             )
             self.status_labels["xpra"].setText(
-                "Xpra applications · " + self._label(
+                "Xpra applications · "
+                + self._label(
                     status.xpra, "failed/unreachable" if status.xpra_failed else "starting"
                 )
             )
@@ -311,7 +312,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 )
             else:
                 self.app_message.setText(
-                    status.xpra_detail or (
+                    status.xpra_detail
+                    or (
                         "Xpra is still starting. The workspace remains available while application "
                         "services come online."
                     )

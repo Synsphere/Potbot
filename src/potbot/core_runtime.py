@@ -14,12 +14,12 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from potbot.dependencies import project_root
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
+from potbot.tools.temporary import TemporaryDirectory
 
 if TYPE_CHECKING:
     from potbot.service import ServiceConfig
@@ -98,7 +98,7 @@ def ensure_xpra_html5(root: Path | None = None) -> Path:
         raise CapabilityUnavailableError("Pinned Xpra HTML5 revision is unavailable")
     # Prepare and validate the new tree before touching an installed client.
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".xpra-html5-", dir=output.parent) as temporary:
+    with TemporaryDirectory(prefix=".xpra-html5-", dir=output.parent) as temporary:
         staged = Path(temporary) / "new"
         prepared = subprocess.run(
             [sys.executable, str(script), "--upstream", str(source), "--output", str(staged)],
