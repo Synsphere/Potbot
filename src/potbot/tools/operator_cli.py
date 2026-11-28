@@ -86,7 +86,9 @@ def _failure_event(error: Exception, stage: str) -> dict[str, object]:
             function = code.co_name
             if not _DIAGNOSTIC_IDENTIFIER.fullmatch(function):
                 function = "<code>"
-            frames.append({"file": "potbot/" + source, "function": function, "line": trace.tb_lineno})
+            frames.append(
+                {"file": "potbot/" + source, "function": function, "line": trace.tb_lineno}
+            )
             count += 1
         trace = trace.tb_next
     return {

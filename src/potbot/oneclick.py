@@ -430,10 +430,17 @@ def _xpra_readiness(config: Any) -> tuple[bool, str]:
     except (DomainError, OSError, ValueError):
         return False, ""
     terminal = {
-        _XPRA_MESSAGES[stage] for stage in (
-            "custody-tcp-failed", "custody-auth-failed", "custody-firewall-failed",
-            "custody-firewall-declined", "restart-limit", "startup-timeout",
-            "database-firewall-declined", "database-firewall-failed", "database-failed",
+        _XPRA_MESSAGES[stage]
+        for stage in (
+            "custody-tcp-failed",
+            "custody-auth-failed",
+            "custody-firewall-failed",
+            "custody-firewall-declined",
+            "restart-limit",
+            "startup-timeout",
+            "database-firewall-declined",
+            "database-firewall-failed",
+            "database-failed",
         )
     }
     # runtime-failed still has a supervisor retry budget; bridge forwarding can
@@ -668,7 +675,9 @@ def _start_owned(root: Path, lease: InstanceLease, *, open_browser: bool) -> int
 
 
 def start_services(
-    *, open_browser: bool = False, stop_event: threading.Event | None = None,
+    *,
+    open_browser: bool = False,
+    stop_event: threading.Event | None = None,
 ) -> int:
     """Start/upgrade the supervised stack for a native local client."""
     return _start(open_browser=open_browser, stop_event=stop_event)

@@ -37324,7 +37324,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d810228204ce2832a5428779b1f553810569094b38bbd6f1396d97b4d68a73ad",
+  "review_sha256": "b308a0751c5dc37e05d6e16d41313bacf8896ae0b50b910d845de27002cc2492",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129844,8 +129844,8 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "d37cd2c81eaf052d9ea2ec93afe9724e90ca428abc9aba2b83646fbb4763d6cd",
-          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification."
+          "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
+          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -132601,8 +132601,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "407bfc97f9292856e97b65652093040b3aa5f33f374b3bfab514e627d1c6a4fc",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification."
+          "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",

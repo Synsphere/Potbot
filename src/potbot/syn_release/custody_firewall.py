@@ -45,7 +45,10 @@ def _encode_command(source: str) -> str:
 
 
 def _encoded_script(
-    request: dict[str, Any], mode: str, *, result_pipe: str | None = None,
+    request: dict[str, Any],
+    mode: str,
+    *,
+    result_pipe: str | None = None,
 ) -> str:
     if mode not in {"Inspect", "Repair"}:
         raise ValueError("Unknown custody firewall operation")
@@ -61,14 +64,26 @@ def _encoded_script(
 
 
 def _run(
-    powershell: str, source: str, *, timeout: float, command: bool = False,
+    powershell: str,
+    source: str,
+    *,
+    timeout: float,
+    command: bool = False,
 ) -> subprocess.CompletedProcess[str]:
     from .host import windows_environment
 
-    argv = [powershell, "-NoLogo", "-NoProfile", "-NonInteractive",
-            "-Command" if command else "-EncodedCommand", source]
+    argv = [
+        powershell,
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command" if command else "-EncodedCommand",
+        source,
+    ]
     if len(subprocess.list2cmdline(argv)) >= 32760:
-        raise CapabilityUnavailableError("Windows Firewall helper exceeds the process command limit")
+        raise CapabilityUnavailableError(
+            "Windows Firewall helper exceeds the process command limit"
+        )
     return subprocess.run(
         argv,
         stdin=subprocess.DEVNULL,
@@ -105,7 +120,9 @@ def _inspect(powershell: str, request: dict[str, Any]) -> dict[str, Any]:
             raise ValueError
         return dict(plan)
     except (KeyError, TypeError, ValueError):
-        raise CapabilityUnavailableError("Windows Firewall returned an invalid check result") from None
+        raise CapabilityUnavailableError(
+            "Windows Firewall returned an invalid check result"
+        ) from None
 
 
 def _elevate(powershell: str, request: dict[str, Any]) -> int:
@@ -146,7 +163,8 @@ def _elevate(powershell: str, request: dict[str, Any]) -> int:
         if result.returncode:
             raise CapabilityUnavailableError(
                 f"Windows Firewall {purpose} administrator repair failed "
-                f"(exit {result.returncode}): " + (detail or "the elevated helper returned no diagnostic")
+                f"(exit {result.returncode}): "
+                + (detail or "the elevated helper returned no diagnostic")
             ) from None
         raise CapabilityUnavailableError(
             f"Windows Firewall {purpose} administrator repair returned no valid completion result"
@@ -166,8 +184,13 @@ def _programs(python: Path) -> list[str]:
     from .host import windows_environment
 
     result = subprocess.run(
-        [str(python), "-I", "-B", "-c",
-         "import json,sys;print(json.dumps([sys.executable,sys._base_executable]))"],
+        [
+            str(python),
+            "-I",
+            "-B",
+            "-c",
+            "import json,sys;print(json.dumps([sys.executable,sys._base_executable]))",
+        ],
         stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
@@ -195,9 +218,17 @@ def _programs(python: Path) -> list[str]:
 
 
 def ensure_custody_firewall(
-    manager: WslOperatorHost, *, python: Path, host: str, guest: str, port: int,
-    authority_pid: int, controller_created: int, tcp_probe: Callable[[], bool],
-    stage: Callable[[str], None], purpose: Literal["custody", "database"] = "custody",
+    manager: WslOperatorHost,
+    *,
+    python: Path,
+    host: str,
+    guest: str,
+    port: int,
+    authority_pid: int,
+    controller_created: int,
+    tcp_probe: Callable[[], bool],
+    stage: Callable[[str], None],
+    purpose: Literal["custody", "database"] = "custody",
 ) -> None:
     """Inspect a managed Python listener; elevate only after a failed WSL probe.
 
@@ -226,9 +257,14 @@ def ensure_custody_firewall(
     try:
         request = {
             "purpose": purpose,
-            "installation_id": identity, "host_address": host, "guest_address": guest,
-            "port": port, "authority_pid": authority_pid, "controller_pid": os.getpid(),
-            "controller_created": str(controller_created), "programs": _programs(python),
+            "installation_id": identity,
+            "host_address": host,
+            "guest_address": guest,
+            "port": port,
+            "authority_pid": authority_pid,
+            "controller_pid": os.getpid(),
+            "controller_created": str(controller_created),
+            "programs": _programs(python),
         }
         problem: CapabilityUnavailableError | None = None
         try:
@@ -248,12 +284,16 @@ def ensure_custody_firewall(
             )
         details = (
             f"Inspect effective Windows policy and repair only matching {purpose} rules. "
-            if problem is not None else
-            f"Allow TCP from {guest} to {host} for {plan['program']}; "
+            if problem is not None
+            else f"Allow TCP from {guest} to {host} for {plan['program']}; "
             f"repair {len(plan['blocks'])} matching local application block rule(s). "
         )
-        print(f"[Potbot {purpose}] Windows Firewall repair requires administrator approval. "
-              + details + "Approve the Windows UAC prompt to continue.", flush=True)
+        print(
+            f"[Potbot {purpose}] Windows Firewall repair requires administrator approval. "
+            + details
+            + "Approve the Windows UAC prompt to continue.",
+            flush=True,
+        )
         stage(prefix + "-admin")
         result = _elevate(powershell, request)
         if result == 1223:
@@ -272,8 +312,11 @@ def ensure_custody_firewall(
         # verified effective policy and returned a matching completion receipt.
         # A second, unelevated inspection can disagree with that result. As
         # before elevation, the live TCP path must decide whether we can proceed.
-        print(f"[Potbot {purpose}] Administrator firewall verification completed; "
-              f"checking WSL TCP from {guest} to {host}:{port}.", flush=True)
+        print(
+            f"[Potbot {purpose}] Administrator firewall verification completed; "
+            f"checking WSL TCP from {guest} to {host}:{port}.",
+            flush=True,
+        )
         # Give the real connection a bounded retry after policy verification.
         for attempt in range(3):
             if tcp_probe():
@@ -292,13 +335,14 @@ def ensure_custody_firewall(
             detail = (
                 " The non-administrator policy check still requests repair, despite "
                 "the administrator helper's successful verification."
-                if after["repair"] else
-                " The follow-up policy check also permits this connection."
+                if after["repair"]
+                else " The follow-up policy check also permits this connection."
             )
         raise CapabilityUnavailableError(
             "Windows Firewall was verified by the administrator helper, but "
             f"WSL-to-Windows {purpose} TCP still fails from {guest} to {host}:{port}."
-            + detail + " Check effective Windows policy, VPN/third-party filtering and the WSL network."
+            + detail
+            + " Check effective Windows policy, VPN/third-party filtering and the WSL network."
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         stage(prefix + "-failed")

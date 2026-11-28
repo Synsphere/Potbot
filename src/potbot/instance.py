@@ -207,7 +207,10 @@ def _write(path: Path, value: dict[str, Any]) -> None:
 
 class InstanceLease:
     def __init__(
-        self, role: str, *, root: Path | None = None,
+        self,
+        role: str,
+        *,
+        root: Path | None = None,
         stop_event: threading.Event | None = None,
     ) -> None:
         self.role = _role(role)
@@ -234,9 +237,14 @@ class InstanceLease:
                 owner = _receipt(self.home, self.role)
                 raise InstanceBusy(f"Potbot {self.role} is already running from {owner['root']}.")
             try:
-                _write(self.home / (self.role + ".json"), {
-                    "role": self.role, "root": str(self.root), "generation": self.generation,
-                })
+                _write(
+                    self.home / (self.role + ".json"),
+                    {
+                        "role": self.role,
+                        "root": str(self.root),
+                        "generation": self.generation,
+                    },
+                )
             except BaseException:
                 lock.close()
                 raise
@@ -263,7 +271,9 @@ class InstanceLease:
             _RETAINED.append(self)
 
     def __exit__(
-        self, kind: type[BaseException] | None, error: BaseException | None,
+        self,
+        kind: type[BaseException] | None,
+        error: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
         if self._retained:

@@ -114,19 +114,29 @@ def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
     """Retire only the standalone API/worker unit in the owned WSL distro."""
     runtime = f"/run/user/{service.pw_uid}"
     command = [
-        "/usr/sbin/runuser", "-u", service.pw_name, "--", "/usr/bin/env",
+        "/usr/sbin/runuser",
+        "-u",
+        service.pw_name,
+        "--",
+        "/usr/bin/env",
         f"XDG_RUNTIME_DIR={runtime}",
         f"DBUS_SESSION_BUS_ADDRESS=unix:path={runtime}/bus",
-        "/usr/bin/systemctl", "--user",
+        "/usr/bin/systemctl",
+        "--user",
     ]
 
     def query() -> dict[str, str]:
         result = subprocess.run(
-            command + [
-                "show", "potbot.service",
+            command
+            + [
+                "show",
+                "potbot.service",
                 "--property=LoadState,ActiveState,UnitFileState,FragmentPath,ExecStart",
             ],
-            capture_output=True, text=True, check=False, timeout=30,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
         )
         fields = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
         if fields.get("LoadState") == "not-found":
@@ -141,18 +151,20 @@ def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
     if fields.get("ActiveState") == "inactive" and fields.get("UnitFileState") == "disabled":
         return
     expected = Path(service.pw_dir) / ".config/systemd/user/potbot.service"
-    if (
-        fields.get("FragmentPath") != str(expected)
-        or "-m potbot.startup service run" not in fields.get("ExecStart", "")
-    ):
-        raise CapabilityUnavailableError("Unexpected Potbot user unit; refusing automatic migration")
+    if fields.get("FragmentPath") != str(
+        expected
+    ) or "-m potbot.startup service run" not in fields.get("ExecStart", ""):
+        raise CapabilityUnavailableError(
+            "Unexpected Potbot user unit; refusing automatic migration"
+        )
     _run(command + ["disable", "--now", "potbot.service"], timeout=60)
     fields = query()
     if fields.get("ActiveState") != "inactive" or fields.get("UnitFileState") != "disabled":
         raise CapabilityUnavailableError("Legacy Potbot user service did not stop and disable")
     print(
         "[Potbot WSL] Retired legacy API/worker service; data retained",
-        file=sys.stderr, flush=True,
+        file=sys.stderr,
+        flush=True,
     )
 
 
@@ -959,7 +971,9 @@ def _secret_service_command(source: Path) -> list[str]:
     except OSError:
         valid = False
     if not valid:
-        raise CapabilityUnavailableError("Staged Secret Service source package is missing or invalid")
+        raise CapabilityUnavailableError(
+            "Staged Secret Service source package is missing or invalid"
+        )
     code = (
         "import sys;"
         "sys.path.insert(0,sys.argv[1]);"
@@ -1246,15 +1260,21 @@ def main(argv: list[str] | None = None) -> int:
             return _finalize(args)
         return _run_core(args)
     except (
-        CapabilityUnavailableError, InvalidInputError, OSError, ValueError, KeyError,
+        CapabilityUnavailableError,
+        InvalidInputError,
+        OSError,
+        ValueError,
+        KeyError,
         subprocess.TimeoutExpired,
     ) as error:
         if args.action == "run":
             _core_stage("runtime-failed")
         print(
             "Managed WSL operation timed out"
-            if isinstance(error, subprocess.TimeoutExpired) else str(error),
-            file=sys.stderr, flush=True,
+            if isinstance(error, subprocess.TimeoutExpired)
+            else str(error),
+            file=sys.stderr,
+            flush=True,
         )
         return 1
 

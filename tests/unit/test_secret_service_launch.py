@@ -47,13 +47,22 @@ def _isolated_proxy(tmp_path):
     # Ubuntu. A checkout editable install must not hide the wrong import path.
     site = subprocess.check_output(
         [str(python), "-I", "-B", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
-        text=True, timeout=10,
+        text=True,
+        timeout=10,
     ).strip()
     shutil.copytree(Path(dbus.origin).parent, Path(site) / "dbus_next")
     absent = subprocess.run(
-        [str(python), "-I", "-B", "-c",
-         "import importlib.util; assert importlib.util.find_spec('potbot') is None"],
-        capture_output=True, text=True, timeout=10, check=False,
+        [
+            str(python),
+            "-I",
+            "-B",
+            "-c",
+            "import importlib.util; assert importlib.util.find_spec('potbot') is None",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
     )
     assert absent.returncode == 0, absent.stderr
 
@@ -74,8 +83,13 @@ def test_isolated_command_imports_actual_proxy_without_installed_potbot(tmp_path
         "PYTHONPATH": str(tmp_path / "ignored-PYTHONPATH"),
     }
     result = subprocess.run(
-        command, env=environment, cwd=tmp_path,
-        capture_output=True, text=True, timeout=10, check=False,
+        command,
+        env=environment,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
     )
     assert result.returncode == 1, result.stderr
     assert result.stderr.startswith("Parent Secret Service proxy failed: "), result.stderr
@@ -84,12 +98,20 @@ def test_isolated_command_imports_actual_proxy_without_installed_potbot(tmp_path
     # Execute the exact bootstrap probe too, with real dbus-next decorators.
     from potbot.windows_core_runtime import _ROOT_BOOTSTRAP
 
-    probe = next(line.strip().strip("'") for line in _ROOT_BOOTSTRAP.splitlines()
-                 if "sys.path.insert(0, sys.argv[1])" in line).removesuffix(" \\")
+    probe = next(
+        line.strip().strip("'")
+        for line in _ROOT_BOOTSTRAP.splitlines()
+        if "sys.path.insert(0, sys.argv[1])" in line
+    ).removesuffix(" \\")
     probe = probe.strip("'")
     checked = subprocess.run(
         [command[0], "-I", "-B", "-c", probe, str(stage / "src")],
-        env=environment, cwd=tmp_path, capture_output=True, text=True, timeout=10, check=False,
+        env=environment,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
     )
     assert checked.returncode == 0, checked.stderr
 
@@ -104,7 +126,9 @@ def test_isolated_system_style_interpreter_starts_actual_proxy(monkeypatch, tmp_
         with socket.socket(socket.AF_UNIX):
             pass
     except PermissionError:
-        pytest.skip("This environment prohibits Unix-domain sockets; isolated import runs separately")
+        pytest.skip(
+            "This environment prohibits Unix-domain sockets; isolated import runs separately"
+        )
     stage, command = _isolated_proxy(tmp_path)
     # A private bus has no user credentials and no existing Secret Service.
     address = "unix:abstract=potbot-secret-service-test-" + uuid4().hex
@@ -112,7 +136,8 @@ def test_isolated_system_style_interpreter_starts_actual_proxy(monkeypatch, tmp_
     environment["PYTHONPATH"] = str(tmp_path / "ignored-PYTHONPATH")
     bus = subprocess.Popen(
         [daemon, "--session", "--nofork", "--address=" + address],
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
     )
     proxy = None
     try:
@@ -121,8 +146,12 @@ def test_isolated_system_style_interpreter_starts_actual_proxy(monkeypatch, tmp_
             if bus.poll() is not None:
                 pytest.fail("Private D-Bus daemon exited: " + repr(bus.communicate()[1]))
             probe = subprocess.run(
-                [busctl, "--user", "--quiet", "list"], env=environment,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=2, check=False,
+                [busctl, "--user", "--quiet", "list"],
+                env=environment,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=2,
+                check=False,
             )
             if probe.returncode == 0:
                 break
@@ -134,9 +163,22 @@ def test_isolated_system_style_interpreter_starts_actual_proxy(monkeypatch, tmp_
         proxy = runtime._start_secret_service(stage, environment, threading.Event())
         assert proxy.poll() is None
         owner = subprocess.run(
-            [busctl, "--user", "call", "org.freedesktop.DBus", "/org/freedesktop/DBus",
-             "org.freedesktop.DBus", "GetConnectionUnixProcessID", "s", "org.freedesktop.secrets"],
-            env=environment, capture_output=True, text=True, timeout=5, check=False,
+            [
+                busctl,
+                "--user",
+                "call",
+                "org.freedesktop.DBus",
+                "/org/freedesktop/DBus",
+                "org.freedesktop.DBus",
+                "GetConnectionUnixProcessID",
+                "s",
+                "org.freedesktop.secrets",
+            ],
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
         )
         assert owner.returncode == 0, owner.stderr
         assert owner.stdout.strip() == f"u {proxy.pid}"
