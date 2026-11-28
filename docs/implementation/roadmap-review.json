@@ -91913,7 +91913,7 @@
       },
       {
         "path": ".github/workflows/ci.yml",
-        "sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
+        "sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
         "name": "Potbot verification",
         "state": "active",
         "scope": [

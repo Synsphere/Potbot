@@ -165,7 +165,7 @@ def test_host_only_clean_agent_stop_and_reattachment_inventory():
     assert host.agent_sessions(uuid4()) == []
     with pytest.raises(ScopeDeniedError):
         host.terminate_agent_browser(uuid4(), app.id)
-    host._terminate = lambda current: setattr(current.process, "exit", 0)
+    host._terminate = lambda current, **kwargs: setattr(current.process, "exit", 0)
     host._settle = lambda: None
     stopped = host.terminate_agent_browser(agent, app.id)
     assert stopped["state"] == "exited"
