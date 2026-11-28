@@ -2,15 +2,80 @@
 
 from __future__ import annotations
 
+import signal
+import sys
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
 from queue import Empty, SimpleQueue
 from typing import Any
 
 from potbot.desktop_state import WEB_UI_URL, DesktopStatus, probe_status
 from potbot.domain.errors import CapabilityUnavailableError, DomainError
+from potbot.instance import InstanceBusy, InstanceLease, StartupCancelled, request_stop
+
+
+@dataclass
+class _DesktopInterrupt:
+    requested: bool = False
+    dispatched: bool = False
+
+    def handle(self, _signum: int, _frame: object) -> None:
+        # Python can deliver this inside a Qt callback or a lock operation.
+        # Defer event locks, file I/O and every Qt call to the normal timer.
+        self.requested = True
+
+    def dispatch(self, lease: InstanceLease) -> None:
+        if not self.requested or self.dispatched:
+            return
+        self.dispatched = True
+        lease.stopped.set()
+        try:
+            # Wake a foreground worker's cleanup and a manager-owned service.
+            # The full stop after Qt exits also covers a queued task that does
+            # not yet own a service lease at the time of this early request.
+            request_stop("service", root=lease.root)
+        except (DomainError, OSError):
+            # Final stop reports and verifies failures outside the Qt callback.
+            pass
+
+
+@contextmanager
+def _capture_interrupt() -> Iterator[_DesktopInterrupt]:
+    if threading.current_thread() is not threading.main_thread():
+        raise CapabilityUnavailableError("The native desktop must run on the main thread.")
+    interrupt = _DesktopInterrupt()
+    previous = signal.signal(signal.SIGINT, interrupt.handle)
+    try:
+        yield interrupt
+    finally:
+        signal.signal(signal.SIGINT, previous)
 
 
 def main() -> int:
+    try:
+        with _capture_interrupt() as interrupt:
+            with InstanceLease("desktop") as lease:
+                result = _run_desktop(lease, interrupt)
+            if interrupt.requested:
+                # _stop waits for the desktop lease, so release it first. Keep
+                # SIGINT trapped while the existing stop path verifies tasks,
+                # WSL and PostgreSQL instead of interrupting that cleanup.
+                from potbot.oneclick import main as oneclick_main
+
+                stopped = oneclick_main(["stop"])
+                return 130 if stopped == 0 else stopped
+            return result
+    except InstanceBusy as error:
+        print("[Potbot] " + str(error), file=sys.stderr, flush=True)
+        return 1
+    except StartupCancelled as error:
+        print("[Potbot] " + str(error), file=sys.stderr, flush=True)
+        return 130
+
+
+def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
     try:
         from PySide6.QtCore import Qt, QTimer, QUrl
         from PySide6.QtGui import QDesktopServices
@@ -176,10 +241,19 @@ def main() -> int:
             self.setStyleSheet(native_stylesheet(str(settings.get("theme", "system")), system_dark))
 
         def closeEvent(self, event: Any) -> None:
+            if self._starter is not None and self._starter.is_alive():
+                # Preserve ownership until the setup worker acknowledges this.
+                # The shared event also covers a worker not yet inside _start.
+                lease.stopped.set()
+                self.banner.setText("Cancelling Potbot startup…")
+                event.ignore()
+                return
             self.settings_panel.close()
             super().closeEvent(event)
 
         def start_stack(self, _checked: bool = False) -> None:
+            if lease.stopped.is_set():
+                return
             if self._starter is not None and self._starter.is_alive():
                 return
             self._startup_error = ""
@@ -187,7 +261,7 @@ def main() -> int:
 
             def worker() -> None:
                 try:
-                    code = start_services(open_browser=False)
+                    code = start_services(open_browser=False, stop_event=lease.stopped)
                     if code:
                         messages.put(("error", "Potbot startup returned a non-zero status."))
                     else:
@@ -219,7 +293,11 @@ def main() -> int:
             self.status_labels["backend"].setText(
                 "Backend / managed WSL · " + self._label(status.backend)
             )
-            self.status_labels["xpra"].setText("Xpra applications · " + self._label(status.xpra))
+            self.status_labels["xpra"].setText(
+                "Xpra applications · " + self._label(
+                    status.xpra, "failed/unreachable" if status.xpra_failed else "starting"
+                )
+            )
             self.status_labels["web"].setText("Remote web interface · " + self._label(status.web))
             self.web_button.setEnabled(status.web)
             if status.backend and not self._settings_backend_ready:
@@ -233,11 +311,25 @@ def main() -> int:
                 )
             else:
                 self.app_message.setText(
-                    "Xpra is still starting. The workspace remains available while application "
-                    "services come online."
+                    status.xpra_detail or (
+                        "Xpra is still starting. The workspace remains available while application "
+                        "services come online."
+                    )
                 )
 
         def _refresh(self) -> None:
+            interrupt.dispatch(lease)
+            if lease.stopped.is_set():
+                self.retry_button.setEnabled(False)
+                self.banner.setText("Stopping Potbot…")
+                # Keep the desktop lease until its startup thread finishes so
+                # stop cannot report success while setup is still running.
+                if self._starter is None or not self._starter.is_alive():
+                    self.close()
+                    application = QApplication.instance()
+                    if application is not None:
+                        application.quit()
+                return
             while True:
                 try:
                     kind, message = messages.get_nowait()

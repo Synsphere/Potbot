@@ -45,6 +45,116 @@ uv sync --locked --extra postgres --extra semantics --extra credentials --dev
 lock deliberately; the launcher does not silently resolve a new dependency set.
 The scripts propagate failed installation and application exit codes.
 
+Startup reports readiness only after the authenticated backend, GUI and Xpra
+bridge are ready. Xpra status must belong to the live supervisor and current
+workspace. A terminal custody error or exhausted Xpra restart budget ends the
+startup wait with a diagnostic. During WSL preparation, the launcher also checks
+that the system Python interpreter can import the staged Secret Service package
+and construct its D-Bus interfaces as the service account.
+
+The WSL production environment includes the PostgreSQL driver and checks its
+native adapter before starting the operator. Workspace, principal and schema
+are handed over in a private `operator-context.json` beside the WSL controller
+ledger. This receipt contains no credentials; the operator still verifies its
+restricted database login and workspace membership.
+
+## Windows firewall and instance control
+
+`start.bat` and `start.ps1` check the Windows Firewall when the managed custody
+authority is listening. The check uses the live listener, the custody virtualenv
+and base Python executable, and the current WSL host and guest IPv4 addresses.
+Custody continues to use its authenticated TCP connection to the Windows DPAPI
+authority.
+
+If the WSL TCP probe succeeds, startup does not request administrator access.
+When a repair is needed, only a separate firewall helper requests UAC elevation.
+The desktop, service and keystore authority keep the original user's identity.
+The helper rechecks the live endpoint and effective firewall policy after UAC
+approval. It can disable ordinary local inbound TCP application block rules
+matching the actual listener executable, and creates or updates a Potbot rule
+allowing only that executable from the current WSL guest to its Windows host
+address. The rule permits TCP ports for that executable/address pair because
+custody selects a fresh port each launch; a port change alone needs no new UAC
+prompt. An interpreter or WSL address change can require another repair.
+
+Custom, generic or centrally managed block rules are reported for administrator
+review. Firewall profiles and the default inbound policy are not disabled.
+Declining UAC reports a specific failure and does not produce a prompt loop.
+On Windows PowerShell 5.1, the launcher waits on the elevated helper's process
+handle instead of using `Start-Process -Wait` across the UAC boundary. The helper
+returns its final result through a temporary local diagnostic pipe. Errors,
+including the failing operation, PowerShell error identifier and HRESULT, appear
+in Potbot's main service log even after the elevated window closes. The result
+channel carries firewall diagnostics only. It connects before any repair, so
+accepting an abandoned prompt cannot start a new firewall update.
+Cancelled pipe operations receive at most one second of cleanup time; their
+completion event stays alive until the background callback has signaled it.
+Effective-policy verification has a bounded retry, and a failed repair reports
+its original error together with any rollback errors.
+After a verified administrator result, startup retries the actual WSL TCP
+connection before performing any further unelevated policy inspection. A
+disagreeing policy view cannot reject a working connection. If all three TCP
+attempts fail, the error identifies the host, port and WSL peer and includes the
+follow-up policy result, or explains why that inspection was unavailable.
+Startup still requires WSL TCP connectivity and the existing authenticated
+custody health response before admitting the WSL runtime.
+
+For Potbot's managed native database, Windows keeps PostgreSQL on
+`127.0.0.1:55436`. The core supervisor provides a temporary TCP relay on the
+current WSL host interface, accepting only the current WSL guest and forwarding
+only to that fixed database endpoint. It verifies the owned cluster and its
+SCRAM authentication configuration first. A separate `Potbot WSL Database`
+firewall rule uses the same live-listener check and conditional UAC repair.
+The restricted application connection is tested from WSL before the operator
+starts, and the relay remains available until the guest's shutdown completes.
+
+An explicitly configured remote database retains its connection parameters.
+Service files, Unix sockets and multiple-host database configurations are not
+accepted by this managed WSL handoff. The original connection stays in the
+Windows vault; only the per-run WSL environment receives the relay address.
+
+Operator failures include a startup stage, exception class and bounded code
+locations in the service log. These diagnostics omit exception messages,
+local variables, passwords, connection strings and absolute file paths.
+
+Stop from either Command Prompt or PowerShell, including when startup is incomplete:
+
+```powershell
+.\stop.bat
+# Equivalent:
+.\stop.ps1
+```
+
+`start.bat stop` uses the same stop script. Stopping uses the installed
+`.venv\Scripts\python.exe`; it does not download Python, run `uv sync`, or build
+the frontend. The optional `stop.ps1 -TimeoutSeconds 90` controls how long it
+waits for the launcher. An in-flight dependency installation is allowed to finish
+its current command, then cancelled before the application starts.
+
+Ctrl+C in the native desktop's launch terminal requests the same complete stop
+after the desktop releases its instance lock. Repeated Ctrl+C does not interrupt
+that cleanup.
+
+Shutdown signals the startup worker, desktop and service before waiting for them
+to release their OS locks. It also handles a verified older scheduled task and
+its process tree, closes the owned `Potbot-SynOperator` WSL distribution, and
+stops Potbot's managed PostgreSQL through `pg_ctl`. It does not unregister WSL,
+delete PostgreSQL data, or change stored credentials. Other WSL distributions
+and unidentified processes are not stopped. If a live owner or listener remains,
+the command fails with a diagnostic instead of claiming that shutdown completed.
+
+Windows launch, desktop and service ownership is per user, across checkouts.
+Run stop from the checkout that owns the instance. Duplicate starts are refused
+before a second supervisor can run, including direct `service run` invocations.
+Kernel locks are released after a crash, so stale PID files cannot block startup
+or cause another process to be killed. A Windows process job contains supervised
+descendants; a separate empty lifetime pipe tells the WSL core to clean up when
+its Windows owner disappears. That pipe carries no keystore requests or secrets.
+
+For an upgrade while an old version is running, apply the patch, run `stop.bat`,
+and start again only after stop succeeds. If an unrelated application occupies
+a required port, stop identifies the port and leaves that application alone.
+
 ## PostgreSQL on first startup
 
 The default launcher now configures the application rather than printing CLI help.
