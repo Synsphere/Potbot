@@ -36965,12 +36965,12 @@
     },
     {
       "path": ".github/workflows/live-controls.yml",
-      "sha256": "ae9b7a12960b44e97bd0b51c9bfb301bc7d00bdcf752d499d8745725bfb155c0",
-      "bytes": 8038,
+      "sha256": "3c96ce16f1f5baa1933058e9aa56cccfea4a2a472c6872c3f62c7908704d84a4",
+      "bytes": 8102,
       "kind": "narrative_text",
-      "text_sha256": "ae9b7a12960b44e97bd0b51c9bfb301bc7d00bdcf752d499d8745725bfb155c0",
-      "characters": 8038,
-      "lines": 143,
+      "text_sha256": "3c96ce16f1f5baa1933058e9aa56cccfea4a2a472c6872c3f62c7908704d84a4",
+      "characters": 8102,
+      "lines": 144,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36995,12 +36995,12 @@
     },
     {
       "path": ".github/workflows/native-settings.yml",
-      "sha256": "97bdf74367b2a172ccc0812c4fafdec90e43581d84cdd5ef55c0ff936ab656d1",
-      "bytes": 8350,
+      "sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
+      "bytes": 8441,
       "kind": "narrative_text",
-      "text_sha256": "97bdf74367b2a172ccc0812c4fafdec90e43581d84cdd5ef55c0ff936ab656d1",
-      "characters": 8350,
-      "lines": 149,
+      "text_sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
+      "characters": 8441,
+      "lines": 150,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37324,7 +37324,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "3c3b80c7a8acfcf3b4dfefc86873f625889d8228f883d8880c1b762ebdbbebee",
+  "review_sha256": "d94bdfb057c44ebc7917fd356b0c35ce256a57461350ce2fbdb3b4e3d9d50eab",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133097,18 +133097,18 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "53914831b2761e6a06b525fa815f6e0a4733582f7c95b5c3425b791493ed463f",
-          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport."
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
         },
         {
           "path": "tests/integration/test_desktop_settings.py",
           "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
-          "sha256": "a98e6fecba9236164e3cf4e57ae47577d4713f23d188e33b05cbffafb76dd5c8",
-          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately."
+          "sha256": "6a1ab1148f0704a3c70b3c6b6b81ce50862558647ca7a289406bc4c91273bd2a",
+          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
         }
       ],
       "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission.",
-      "support_scope": "84 local Windows cases and eight existing web projection cases passed. Required Windows/Linux Qt and genuine PostgreSQL lanes retain their own executed receipts. Source evidence and fixture captures do not qualify inference, installed production nodes or remote transport.",
+      "support_scope": "112 combined inventory/live-control Windows cases passed under Python 3.12.13; 85 inventory/desktop cases passed under Python 3.14. Eight web projections also passed. The original Python 3.12 worker-thread GC crash was reproduced before the fixture fix. Exact-head Windows/Linux and genuine PostgreSQL CI receipts remain separate, as do installed-host and inference qualification.",
       "remaining": [
         "Reviewed artifact registration, execution probes and installation remain separate native lifecycle work; manual accessibility and installed-host acceptance remain open."
       ],
