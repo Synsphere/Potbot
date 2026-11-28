@@ -168,8 +168,40 @@ apt-get update
 progress "core-packages"
 apt-get install --yes --no-install-recommends \
   ca-certificates curl python3.12 python3.12-venv python3.12-dev \
-  xpra xauth bubblewrap uidmap libseccomp2 strace build-essential python3-dbus-next \
-  skopeo umoci jq util-linux
+  xauth bubblewrap uidmap libseccomp2 strace build-essential python3-dbus-next \
+  skopeo umoci jq util-linux xserver-xorg-video-dummy python3-gi-cairo
+
+progress "xpra-packages"
+xpra_version="6.5.5-r0-1"
+xpra_installed() {
+  test "$(dpkg-query -W -f='${db:Status-Status} ${Version}' "$1" 2>/dev/null)" \
+    = "installed $xpra_version"
+}
+if ! xpra_installed xpra || ! xpra_installed xpra-x11; then
+  cleanup_path="$(mktemp -d /var/tmp/potbot-xpra.XXXXXX)"
+  chmod 0755 "$cleanup_path"
+  curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
+    https://xpra.org/xpra.asc -o "$cleanup_path/xpra.asc"
+  printf '%s  %s\n' \
+    4df3209ea4b759f0b5838b60baedb6893ec62df7abad9046462176a6e6a7ed7d \
+    "$cleanup_path/xpra.asc" | sha256sum --check --status
+  chmod 0644 "$cleanup_path/xpra.asc"
+  cat > "$cleanup_path/xpra.sources" <<EOF
+Types: deb
+URIs: https://xpra.org
+Suites: noble
+Components: main
+Signed-By: $cleanup_path/xpra.asc
+EOF
+  apt-get -o "Dir::Etc::sourcelist=$cleanup_path/xpra.sources" update
+  apt-get -o "Dir::Etc::sourcelist=$cleanup_path/xpra.sources" \
+    install --yes --no-install-recommends "xpra=$xpra_version" "xpra-x11=$xpra_version"
+  rm -f "$cleanup_path/xpra.asc" "$cleanup_path/xpra.sources"
+  rmdir "$cleanup_path"
+  cleanup_path=""
+fi
+xpra_installed xpra
+xpra_installed xpra-x11
 command -v xpra >/dev/null
 command -v bwrap >/dev/null
 command -v xauth >/dev/null

@@ -79,6 +79,14 @@ public static class FakeUv {
             Environment.GetEnvironmentVariable("TMPDIR"), Environment.GetEnvironmentVariable("POTBOT_TEMP_ROOT") });
         if (args[0] == Environment.GetEnvironmentVariable("POTBOT_FAIL_STAGE"))
             return int.Parse(Environment.GetEnvironmentVariable("POTBOT_FAIL_CODE"));
+        if (args[0] == "python" && args[1] == "find") {
+            Console.WriteLine(Path.Combine(Environment.GetEnvironmentVariable("POTBOT_PROJECT_ROOT"), ".potbot", "runtime", "uv", "uv.exe"));
+            return 0;
+        }
+        if (args[0] == "-I") {
+            Console.WriteLine(Path.Combine(Environment.GetEnvironmentVariable("POTBOT_PROJECT_ROOT"), ".potbot", "runtime", "uv", "python.exe"));
+            return 0;
+        }
         if (args[0] == "run") {
             Record("I", new string[] { Console.In.ReadToEnd() });
             Record("E", new string[] {
@@ -93,6 +101,8 @@ public static class FakeUv {
     }
 }
 '@
+    $FakeVersionedPython = Join-Path (Split-Path -Parent $FakeUv) 'python.exe'
+    Copy-Item -LiteralPath $FakeUv -Destination $FakeVersionedPython
     $env:POTBOT_LAUNCH_LOG = $Log
     $env:POTBOT_APPLICATION_CODE = '23'
     $env:POTBOT_FAIL_STAGE = $null
@@ -103,17 +113,20 @@ public static class FakeUv {
     $Result = Invoke-Launcher $Shell (($LauncherArguments | ForEach-Object { Quote-Native $_ }) -join ' ')
     Assert-True ($Result.Code -eq 23) ('PowerShell exit code was not preserved: ' + $Result.Err)
     $Calls = Get-Records 'A'
-    Assert-True ($Calls.Count -eq 3) 'Expected Python install, locked sync, then application startup.'
+    Assert-True ($Calls.Count -eq 5) 'Expected Python install and resolution, locked sync, then application startup.'
     Assert-True (($Calls[0] -join '|') -eq 'python|install|3.12|--no-bin|--no-registry') 'Managed Python was not installed.'
-    $ExpectedSync = @('sync', '--project', $Project, '--locked', '--all-extras', '--no-dev', '--python', '3.12', '--managed-python')
-    Assert-True (($Calls[1] -join [char]0) -ceq ($ExpectedSync -join [char]0)) 'Expected locked all-extras/no-dev synchronization.'
+    Assert-True (($Calls[1] -join '|') -eq 'python|find|--system|--no-project|--managed-python|--no-python-downloads|3.12') 'Expected managed interpreter resolution.'
+    Assert-True ($Calls[2][0] -eq '-I' -and $Calls[2][-1] -like '*realpath*') 'Expected canonical interpreter resolution.'
+    $ExpectedSync = @('sync', '--project', $Project, '--locked', '--all-extras', '--no-dev', '--python', $FakeVersionedPython, '--managed-python')
+    Assert-True (($Calls[3] -join [char]0) -ceq ($ExpectedSync -join [char]0)) 'Expected locked all-extras/no-dev synchronization.'
     $ExpectedRun = @('run', '--project', $Project, '--no-sync', 'python', '-m', 'potbot.startup') + $Original
-    Assert-True (($Calls[2] -join [char]0) -ceq ($ExpectedRun -join [char]0)) 'PowerShell failed to preserve arguments.'
+    Assert-True (($Calls[4] -join [char]0) -ceq ($ExpectedRun -join [char]0)) 'PowerShell failed to preserve arguments.'
     $InputRecords = Get-Records 'I'
     Assert-True ($InputRecords[0][0].Trim() -eq 'credential prompt input') 'PowerShell failed to preserve stdin.'
     $EnvironmentRecords = Get-Records 'E'
-    $ExpectedEnvironment = @($Project, (Join-Path $Project '.venv'), (Join-Path $Project '.potbot\cache\uv'), (Join-Path $Project '.potbot\runtime\python'))
-    Assert-True (($EnvironmentRecords[0] -join [char]0) -ceq ($ExpectedEnvironment -join [char]0)) 'Runtime paths were not project-local.'
+    $LocalAppData = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
+    $ExpectedEnvironment = @($Project, (Join-Path $Project '.venv'), (Join-Path $Project '.potbot\cache\uv'), (Join-Path $LocalAppData 'Potbot\runtime\python'))
+    Assert-True (($EnvironmentRecords[0] -join [char]0) -ceq ($ExpectedEnvironment -join [char]0)) 'Unexpected project environment or per-user Python path.'
     $ExpectedTemporaryRoot = Join-Path $Project '.potbot\temporary'
     foreach ($Record in (Get-Records 'T')) {
         Assert-True (($Record -join [char]0) -ceq ((@($ExpectedTemporaryRoot) * 4) -join [char]0)) 'Child temporary files were not project-local.'
@@ -124,18 +137,20 @@ public static class FakeUv {
     $env:POTBOT_FAIL_CODE = '31'
     $Result = Invoke-Launcher $Shell (($LauncherArguments | ForEach-Object { Quote-Native $_ }) -join ' ')
     Assert-True ($Result.Code -eq 31) 'Synchronization error code was not preserved.'
-    Assert-True ((Get-Records 'A').Count -eq 2) 'Application started after failed synchronization.'
+    Assert-True ((Get-Records 'A').Count -eq 4) 'Application started after failed synchronization.'
 
     Remove-Item -LiteralPath $Log
     $env:POTBOT_FAIL_STAGE = $null
     $env:POTBOT_TEMP_ROOT = $TemporaryRoot
+    $env:UV_PYTHON_INSTALL_DIR = Join-Path $TemporaryRoot 'custom Python path'
     $BatchCommand = '/d /s /c ""' + (Join-Path $Project 'start.bat') + '" dependencies status "two words" "literal & value""'
     $Result = Invoke-Launcher $env:ComSpec $BatchCommand
     Assert-True ($Result.Code -eq 23) ('BAT exit code was not preserved: ' + $Result.Err)
     $Calls = Get-Records 'A'
     $ExpectedBatch = @('run', '--project', $Project, '--no-sync', 'python', '-m', 'potbot.startup', 'dependencies', 'status', 'two words', 'literal & value')
-    Assert-True (($Calls[2] -join [char]0) -ceq ($ExpectedBatch -join [char]0)) 'BAT failed to preserve quoted arguments.'
+    Assert-True (($Calls[4] -join [char]0) -ceq ($ExpectedBatch -join [char]0)) 'BAT failed to preserve quoted arguments.'
     Assert-True ((Get-Records 'I')[0][0].Trim() -eq 'credential prompt input') 'BAT failed to preserve stdin.'
+    Assert-True ((Get-Records 'E')[0][3] -ceq $env:UV_PYTHON_INSTALL_DIR) 'Explicit Python install directory was not preserved.'
     foreach ($Record in (Get-Records 'T')) {
         Assert-True (($Record -join [char]0) -ceq ((@($TemporaryRoot) * 4) -join [char]0)) 'Explicit temporary root was not forwarded.'
     }

@@ -114,19 +114,29 @@ def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
     """Retire only the standalone API/worker unit in the owned WSL distro."""
     runtime = f"/run/user/{service.pw_uid}"
     command = [
-        "/usr/sbin/runuser", "-u", service.pw_name, "--", "/usr/bin/env",
+        "/usr/sbin/runuser",
+        "-u",
+        service.pw_name,
+        "--",
+        "/usr/bin/env",
         f"XDG_RUNTIME_DIR={runtime}",
         f"DBUS_SESSION_BUS_ADDRESS=unix:path={runtime}/bus",
-        "/usr/bin/systemctl", "--user",
+        "/usr/bin/systemctl",
+        "--user",
     ]
 
     def query() -> dict[str, str]:
         result = subprocess.run(
-            command + [
-                "show", "potbot.service",
+            command
+            + [
+                "show",
+                "potbot.service",
                 "--property=LoadState,ActiveState,UnitFileState,FragmentPath,ExecStart",
             ],
-            capture_output=True, text=True, check=False, timeout=30,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
         )
         fields = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
         if fields.get("LoadState") == "not-found":
@@ -141,24 +151,109 @@ def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
     if fields.get("ActiveState") == "inactive" and fields.get("UnitFileState") == "disabled":
         return
     expected = Path(service.pw_dir) / ".config/systemd/user/potbot.service"
-    if (
-        fields.get("FragmentPath") != str(expected)
-        or "-m potbot.startup service run" not in fields.get("ExecStart", "")
-    ):
-        raise CapabilityUnavailableError("Unexpected Potbot user unit; refusing automatic migration")
+    if fields.get("FragmentPath") != str(
+        expected
+    ) or "-m potbot.startup service run" not in fields.get("ExecStart", ""):
+        raise CapabilityUnavailableError(
+            "Unexpected Potbot user unit; refusing automatic migration"
+        )
     _run(command + ["disable", "--now", "potbot.service"], timeout=60)
     fields = query()
     if fields.get("ActiveState") != "inactive" or fields.get("UnitFileState") != "disabled":
         raise CapabilityUnavailableError("Legacy Potbot user service did not stop and disable")
     print(
         "[Potbot WSL] Retired legacy API/worker service; data retained",
-        file=sys.stderr, flush=True,
+        file=sys.stderr,
+        flush=True,
     )
 
 
 def _sha(path: Path) -> str:
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _installed_xpra() -> tuple[Path, str]:
+    executable = shutil.which("xpra", path=os.defpath)
+    if executable is None:
+        raise CapabilityUnavailableError("Managed WSL Xpra executable is missing")
+    path = Path(executable).resolve(strict=True)
+    if not path.is_file() or any(
+        part.stat().st_uid != 0 or part.stat().st_mode & 0o022 for part in (path, *path.parents)
+    ):
+        raise CapabilityUnavailableError("Managed WSL Xpra executable is not protected")
+    return path, _sha(path)
+
+
+def _ensure_xpra_readonly_registration() -> None:
+    # Xpra 6.5.5 registers a pointer callback even when its readonly mode
+    # disables the pointer subsystem. Apply the same optional-callback guard
+    # as the adjacent bell registration, only to the verified package bytes.
+    files = _run(["/usr/bin/dpkg-query", "-L", "xpra-x11"]).stdout.splitlines()
+    matches = [Path(name) for name in files if name.endswith("/xpra/x11/server/seamless.py")]
+    if len(matches) != 1:
+        raise CapabilityUnavailableError("Installed Xpra X11 server module is ambiguous")
+    module = matches[0]
+    st = module.lstat()
+    if (
+        not module.is_absolute()
+        or not stat.S_ISREG(st.st_mode)
+        or module.resolve(strict=True) != module
+        or st.st_uid != 0
+        or st.st_mode & 0o022
+    ):
+        raise CapabilityUnavailableError("Installed Xpra X11 server module is not protected")
+    original = module.read_bytes()
+    broken = b'        window.managed_connect("motion", self._motion_signaled)' + bytes((10,))
+    if broken not in original.splitlines(keepends=True):
+        return
+    digest = hashlib.sha256(original).hexdigest()
+    if digest != "9b078c39564195d4aa9da726299d8259ff9b23fbbe78eef1ebb28870e7ebe177":
+        raise CapabilityUnavailableError("Xpra readonly compatibility needs a qualified package")
+    guarded = b'        if hasattr(self, "_motion_signaled"):' + bytes((10,)) + b"    " + broken
+
+    backup = Path("/var/lib/potbot/xpra-compat")
+    _ensure_directory(backup, 0, 0, 0o700)
+    previous = backup / (digest + ".py")
+    if previous.exists() or previous.is_symlink():
+        if previous.is_symlink() or _sha(previous) != digest:
+            raise CapabilityUnavailableError("Retained Xpra package backup differs")
+    else:
+        fd = os.open(previous, os.O_WRONLY | os.O_EXCL | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, "wb") as writer:
+            writer.write(original)
+            writer.flush()
+            os.fsync(writer.fileno())
+    with TemporaryDirectory(prefix=".potbot-xpra-", dir=module.parent) as scratch:
+        staged = Path(scratch) / module.name
+        payload = original.replace(broken, guarded)
+        compile(payload, str(module), "exec")
+        staged.write_bytes(payload)
+        staged.chmod(stat.S_IMODE(st.st_mode))
+        os.chown(staged, st.st_uid, st.st_gid)
+        os.replace(staged, module)
+
+
+def _ensure_x11_socket_directory() -> None:
+    target = Path("/tmp/.X11-unix")
+    if target.is_symlink():
+        raise CapabilityUnavailableError("Managed WSL X11 socket directory is redirected")
+    target.mkdir(mode=0o1777, exist_ok=True)
+    if not target.is_dir() or target.stat().st_uid != 0:
+        raise CapabilityUnavailableError("Managed WSL X11 socket directory is not root-owned")
+    if os.statvfs(target).f_flag & os.ST_RDONLY:
+        # Preserve WSLg's read-only mount below an overmount in the owned distro.
+        _run(["/usr/bin/findmnt", "--mountpoint", str(target)])
+        source = Path("/run/potbot-x11")
+        _ensure_directory(source, 0, 0, 0o1777)
+        _run(["/usr/bin/mount", "--make-private", str(target)])
+        _run(["/usr/bin/mount", "--bind", str(source), str(target)])
+        if not source.samefile(target):
+            raise CapabilityUnavailableError("Managed WSL X11 socket mount was not retained")
+    if os.statvfs(target).f_flag & os.ST_RDONLY:
+        raise CapabilityUnavailableError("Managed WSL X11 socket directory is read-only")
+    if stat.S_IMODE(target.stat().st_mode) != 0o1777:
+        os.chmod(target, 0o1777)
 
 
 def _ensure_scoped_launcher(
@@ -324,6 +419,8 @@ def _verify_image(
     source_sha: str,
     image_source: str,
     service: pwd.struct_passwd,
+    *,
+    consumer_commit: str,
 ) -> tuple[Path, dict[str, str]]:
     image_digest = _resolve_image_digest(image_source)
     ref = f"{IMAGE}@sha256:{image_digest}"
@@ -393,8 +490,9 @@ def _verify_image(
     _prepare_image_cache_access(image_root, rootfs, service)
 
     kernel = os.uname().release
+    # Source staging may be identical across commits. The receipt binds both.
     key = hashlib.sha256(
-        (source_sha + "\0" + kernel + "\0" + image_digest + "\0" + image_source).encode()
+        "\0".join((source_sha, kernel, image_digest, image_source, consumer_commit)).encode()
     ).hexdigest()
     qroot = Path("/var/lib/potbot/core-qualification") / key
     report = qroot / "summary.json"
@@ -437,7 +535,7 @@ def _verify_image(
             "--image-source",
             image_source,
             "--consumer",
-            os.environ["POTBOT_CORE_CONSUMER_COMMIT"],
+            consumer_commit,
             "--report",
             str(report),
         ]
@@ -495,7 +593,7 @@ def _verify_image(
         or document.get("qualified_smoke") is not True
         or document.get("image_digest") != image_digest
         or document.get("image_source_commit") != image_source
-        or document.get("consumer_commit") != os.environ["POTBOT_CORE_CONSUMER_COMMIT"]
+        or document.get("consumer_commit") != consumer_commit
         or document.get("kernel_release") != kernel
         or workspace.get("qualified_smoke") is not True
         or workspace.get("image_digest") != image_digest
@@ -602,12 +700,16 @@ def _finalize(args: argparse.Namespace) -> int:
     qualification = args.qualification_sha256
     image_digest = args.image_digest
     image_source = args.image_source
+    xpra = Path(args.xpra_binary)
     if (
         _HEX.fullmatch(qualification) is None
         or _HEX.fullmatch(image_digest) is None
         or _COMMIT.fullmatch(image_source) is None
+        or _HEX.fullmatch(args.xpra_sha256) is None
+        or not xpra.is_absolute()
     ):
-        raise InvalidInputError("Image or qualification identity is invalid")
+        raise InvalidInputError("Image, qualification or Xpra identity is invalid")
+    _ensure_directory(private / "xpra-logs", os.geteuid(), os.getegid(), 0o700)
 
     paths = {
         "home": home,
@@ -701,6 +803,8 @@ def _finalize(args: argparse.Namespace) -> int:
             "imageDigest": image_digest,
             "imageSource": image_source,
             "qualificationSha256": qualification,
+            "xpraBinary": str(xpra),
+            "xpraSha256": args.xpra_sha256,
         },
     )
     print(json.dumps({"state": str(state)}, sort_keys=True))
@@ -728,7 +832,9 @@ def _prepare(args: argparse.Namespace) -> int:
     from potbot.persistence.database import _identifier
 
     schema = _identifier(args.schema)
-    os.environ["POTBOT_CORE_CONSUMER_COMMIT"] = args.consumer_commit
+    xpra, xpra_sha256 = _installed_xpra()
+    _ensure_xpra_readonly_registration()
+    _ensure_x11_socket_directory()
 
     _qualification_stage("service-identities")
     service, auditor = _ensure_user()
@@ -747,6 +853,7 @@ def _prepare(args: argparse.Namespace) -> int:
         args.source_sha256,
         args.image_source,
         service,
+        consumer_commit=args.consumer_commit,
     )
 
     _qualification_stage("workspace-state")
@@ -797,6 +904,10 @@ def _prepare(args: argparse.Namespace) -> int:
         image["source"],
         "--qualification-sha256",
         image["qualification"],
+        "--xpra-binary",
+        str(xpra),
+        "--xpra-sha256",
+        xpra_sha256,
         "--home",
         str(home),
         "--private",
@@ -959,7 +1070,9 @@ def _secret_service_command(source: Path) -> list[str]:
     except OSError:
         valid = False
     if not valid:
-        raise CapabilityUnavailableError("Staged Secret Service source package is missing or invalid")
+        raise CapabilityUnavailableError(
+            "Staged Secret Service source package is missing or invalid"
+        )
     code = (
         "import sys;"
         "sys.path.insert(0,sys.argv[1]);"
@@ -1120,6 +1233,8 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
             "POTBOT_OPERATOR_MOUNTS_SHA256": attachment.mounts_sha256,
             "POTBOT_OPERATOR_SCOPED_LAUNCHER": str(SCOPED_SOCKET),
             "POTBOT_GUI_AUDIT_REQUIRED": "1",
+            "POTBOT_XPRA_LOG_ROOT": str(private / "xpra-logs"),
+            "POTBOT_XPRA_SHA256": data["xpraSha256"],
             "POTBOT_XPRA_BRIDGE_TOKEN": token,
         }
     )
@@ -1178,6 +1293,8 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
                 "8766",
                 "--apps-policy",
                 str(policy),
+                "--xpra-binary",
+                data["xpraBinary"],
             ],
             env=env,
             stdin=subprocess.DEVNULL,
@@ -1193,13 +1310,13 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
                 raise CapabilityUnavailableError("Managed WSL Xpra bridge stopped")
         return 0
     finally:
-        for process in (locals().get("xpra"), operator, secret_service):
-            if process is not None and process.poll() is None:
-                process.terminate()
+        # Xpra settles GUI leases while the operator and its credentials are live.
         deadline = time.monotonic() + 15
         for process in (locals().get("xpra"), operator, secret_service):
             if process is None:
                 continue
+            if process.poll() is None:
+                process.terminate()
             try:
                 process.wait(timeout=max(0.1, deadline - time.monotonic()))
             except subprocess.TimeoutExpired:
@@ -1227,6 +1344,8 @@ def main(argv: list[str] | None = None) -> int:
     finalize.add_argument("--image-digest", required=True)
     finalize.add_argument("--image-source", required=True)
     finalize.add_argument("--qualification-sha256", required=True)
+    finalize.add_argument("--xpra-binary", required=True)
+    finalize.add_argument("--xpra-sha256", required=True)
     finalize.add_argument("--home", required=True)
     finalize.add_argument("--private", required=True)
     finalize.add_argument("--model-staging", required=True)
@@ -1246,15 +1365,21 @@ def main(argv: list[str] | None = None) -> int:
             return _finalize(args)
         return _run_core(args)
     except (
-        CapabilityUnavailableError, InvalidInputError, OSError, ValueError, KeyError,
+        CapabilityUnavailableError,
+        InvalidInputError,
+        OSError,
+        ValueError,
+        KeyError,
         subprocess.TimeoutExpired,
     ) as error:
         if args.action == "run":
             _core_stage("runtime-failed")
         print(
             "Managed WSL operation timed out"
-            if isinstance(error, subprocess.TimeoutExpired) else str(error),
-            file=sys.stderr, flush=True,
+            if isinstance(error, subprocess.TimeoutExpired)
+            else str(error),
+            file=sys.stderr,
+            flush=True,
         )
         return 1
 

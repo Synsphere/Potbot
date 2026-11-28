@@ -125,8 +125,7 @@ function DockedScene({ workspace, onGraphMinimized, onXWindowHidden }: {
   useEffect(() => () => cleanupRef.current(), []);
   return <DockviewReact className="dockview-theme-dark potbot-dockview" onReady={onReady}
     components={COMPONENTS} floatingGroupBounds="boundedWithinViewport"
-    floatingGroupDragHandle="titlebar"
-    keyboardNavigation />;
+    floatingGroupDragHandle="titlebar" />;
 }
 
 // Shared across panel commands and this workspace's Dockview instance.

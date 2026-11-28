@@ -46,8 +46,11 @@ ambiguous stale session records still require operator reconciliation.
 
 ## HTML5 client adaptation and licensing
 
-Pinned upstream: [`Xpra-org/xpra-html5` at `3752e59b7bb3120a5f20794ce754b3b76ac96c4b`](https://github.com/Xpra-org/xpra-html5/commit/3752e59b7bb3120a5f20794ce754b3b76ac96c4b)
-(Mozilla Public License 2.0). The exact upstream source files retain their
+Pinned upstream: [`Xpra-org/xpra-html5` at `ac907bc82f439080fa136c2acb05faf303f7b2af`](https://github.com/Xpra-org/xpra-html5/commit/ac907bc82f439080fa136c2acb05faf303f7b2af)
+(Mozilla Public License 2.0). This revision supports the managed
+Xpra 6.x server. Xpra HTML5 v22 requires protocol 7 and closes the connection
+after the handshake with 6.x. Normal startup replaces an older generated client
+after building and checking the new pin. The upstream source files retain their
 copyright and licence; Potbot adds `frontend/vendor/xpra-html5/potbot-window-bridge.js`
 under the project's normal source licence policy. Preserve all upstream notices
 when distributing a build.
@@ -95,7 +98,7 @@ shared worker buffers to reduce the browser-side copy further.
 
 ```bash
 git clone https://github.com/Xpra-org/xpra-html5.git external/xpra-html5
-git -C external/xpra-html5 checkout 3752e59b7bb3120a5f20794ce754b3b76ac96c4b
+git -C external/xpra-html5 checkout ac907bc82f439080fa136c2acb05faf303f7b2af
 python frontend/scripts/prepare-xpra-html5.py \
   --upstream external/xpra-html5 --output frontend/public/xpra-html5
 ```

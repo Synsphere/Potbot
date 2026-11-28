@@ -26,13 +26,24 @@ def finalized(tmp_path, monkeypatch):
 
     workspace, principal = uuid4(), uuid4()
     values = {
-        "workspace_id": str(workspace), "principal_id": str(principal),
-        "schema": "custom_workspace_schema", "image_digest": "a" * 64,
-        "image_source": "b" * 40, "qualification_sha256": "c" * 64,
+        "workspace_id": str(workspace),
+        "principal_id": str(principal),
+        "schema": "custom_workspace_schema",
+        "image_digest": "a" * 64,
+        "image_source": "b" * 40,
+        "qualification_sha256": "c" * 64,
+        "xpra_binary": str(tmp_path / "test-xpra"),
+        "xpra_sha256": "d" * 64,
     }
     for key in (
-        "home", "private", "rootfs", "model_staging", "shared_models",
-        "shared_tools", "ai_config", "ai_past",
+        "home",
+        "private",
+        "rootfs",
+        "model_staging",
+        "shared_models",
+        "shared_tools",
+        "ai_config",
+        "ai_past",
     ):
         directory = tmp_path / key
         directory.mkdir(mode=0o700)
@@ -48,9 +59,14 @@ def finalized(tmp_path, monkeypatch):
     private = Path(values["private"])
     return SimpleNamespace(
         runtime=runtime,
-        workspace=workspace, principal=principal, schema=values["schema"], dsn=dsn,
-        private=private, scope=private / "operator-context.json",
-        manifest=private / "operator.json", state=private / "core-state.json",
+        workspace=workspace,
+        principal=principal,
+        schema=values["schema"],
+        dsn=dsn,
+        private=private,
+        scope=private / "operator-context.json",
+        manifest=private / "operator.json",
+        state=private / "core-state.json",
     )
 
 
@@ -58,14 +74,21 @@ def test_finalize_scope_is_consumable_and_contains_no_credentials(finalized, cap
     rig = finalized
     paths = parse_manifest(rig.manifest)
     assert _managed_context_scope(paths, str(rig.scope)) == (
-        rig.workspace, rig.principal, rig.schema,
+        rig.workspace,
+        rig.principal,
+        rig.schema,
     )
     assert json.loads(rig.scope.read_text()) == {
-        "profile": "potbot.operator-context/1", "workspace_id": str(rig.workspace),
-        "principal_id": str(rig.principal), "schema": rig.schema,
+        "profile": "potbot.operator-context/1",
+        "workspace_id": str(rig.workspace),
+        "principal_id": str(rig.principal),
+        "schema": rig.schema,
     }
     assert rig.scope.stat().st_mode & 0o077 == 0
     assert rig.scope.stat().st_uid == os.geteuid()
+    log_root = rig.private / "xpra-logs"
+    assert log_root.is_dir() and log_root.stat().st_mode & 0o777 == 0o700
+    assert log_root.stat().st_uid == os.geteuid()
     output = capsys.readouterr()
     for contents in [output.out, output.err, *(p.read_text() for p in rig.private.glob("*.json"))]:
         assert "test-postgres-password" not in contents
@@ -85,9 +108,12 @@ def test_runtime_hands_exact_scope_to_operator_before_launch(monkeypatch, finali
     monkeypatch.setattr(runtime, "_protected_root", lambda path: path)
     monkeypatch.setattr(runtime, "_monitor_environment", lambda: {})
     monkeypatch.setattr(
-        operator_attachment_s13, "OperatorAttachmentClient",
+        operator_attachment_s13,
+        "OperatorAttachmentClient",
         lambda **kw: SimpleNamespace(
-            mounts_sha256=kw["mounts_sha256"], healthy=lambda: True, require_healthy=lambda: None,
+            mounts_sha256=kw["mounts_sha256"],
+            healthy=lambda: True,
+            require_healthy=lambda: None,
         ),
     )
     children = []
@@ -111,14 +137,17 @@ def test_runtime_hands_exact_scope_to_operator_before_launch(monkeypatch, finali
         assert env["POTBOT_OPERATOR_CONTEXT_CONFIG"] == str(rig.scope)
         assert env["POTBOT_DSN"] == rig.dsn
         assert _managed_context_scope(
-            parse_manifest(rig.manifest), env["POTBOT_OPERATOR_CONTEXT_CONFIG"],
+            parse_manifest(rig.manifest),
+            env["POTBOT_OPERATOR_CONTEXT_CONFIG"],
         ) == (rig.workspace, rig.principal, rig.schema)
         order.append(name)
         child = Child()
         children.append(child)
         return child
 
-    monkeypatch.setattr(runtime, "_start_secret_service", lambda source, env, stop: start("secrets", env))
+    monkeypatch.setattr(
+        runtime, "_start_secret_service", lambda source, env, stop: start("secrets", env)
+    )
 
     def spawn(argv, *, env, stdin):
         assert "test-postgres-password" not in " ".join(argv)
@@ -127,6 +156,10 @@ def test_runtime_hands_exact_scope_to_operator_before_launch(monkeypatch, finali
             assert order == ["secrets"]
             return start("operator", env)
         assert "potbot.tools.x11_workspace_server" in argv
+        state = json.loads(rig.state.read_text())
+        assert argv[argv.index("--xpra-binary") + 1] == state["xpraBinary"]
+        assert env["POTBOT_XPRA_SHA256"] == "d" * 64 == state["xpraSha256"]
+        assert env["POTBOT_XPRA_LOG_ROOT"] == str(rig.private / "xpra-logs")
         assert order == ["secrets", "operator"]
         return start("xpra", env)
 
