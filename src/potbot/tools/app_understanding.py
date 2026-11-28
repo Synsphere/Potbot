@@ -73,7 +73,7 @@ class AppUnderstanding:
 
 
 def _raster(frame: WindowFrame) -> tuple[Any, str]:
-    from PIL import Image
+    Image = import_module("PIL.Image")
 
     if not 0 < len(frame.image) <= 2 * 1024**2:
         raise InvalidInputError("Expected one bounded window capture")
