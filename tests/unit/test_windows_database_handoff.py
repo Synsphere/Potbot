@@ -157,7 +157,12 @@ def test_actual_probe_hides_driver_error_details():
     )
     assert result.returncode == 1
     record = json.loads(result.stdout)
-    assert record == {"ready": False, "error_type": "OperationalError", "sqlstate": None}
+    assert set(record) == {"ready", "error_type", "sqlstate"}
+    assert record["ready"] is False
+    # A refused local connection can time out on Windows. Both are genuine
+    # psycopg connection failures; missing-driver and other errors still fail.
+    assert record["error_type"] in {"OperationalError", "ConnectionTimeout"}
+    assert record["sqlstate"] is None
     assert "do-not-print" not in result.stdout + result.stderr
 
 

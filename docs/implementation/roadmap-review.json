@@ -92071,7 +92071,7 @@
       },
       {
         "path": ".github/workflows/ci.yml",
-        "sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
+        "sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
         "name": "Potbot verification",
         "state": "active",
         "scope": [
@@ -92080,7 +92080,8 @@
           "Explicit U04-C unit/API/CLI and PostgreSQL ownership/linked-accounting acceptance with retained JUnit",
           "Dedicated U04-E domain/API/CLI/download and real PostgreSQL controller/worker/HTTP lifecycle acceptance with retained JUnit",
           "Dedicated U04-A portable parser/HTTP/CLI/Context and real PostgreSQL lifecycle/migration/authority acceptance with retained JUnit; browser contract/recovery checks remain separate",
-          "U04-X retains the complete broad PG gate with a finite 1800-second lane and 45-minute verification job; dedicated acquisition acceptance is separately defined"
+          "U04-X retains the complete broad PG gate with a finite 1800-second lane and 45-minute verification job; dedicated acquisition acceptance is separately defined",
+          "The Windows database-handoff test command explicitly installs its existing locked PostgreSQL extra; its closed-port assertion accepts only the driver connection failure or timeout, and still rejects a missing driver."
         ],
         "latest_inspected_run": {
           "id": 41532663749,

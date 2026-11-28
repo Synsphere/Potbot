@@ -36885,11 +36885,11 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
-      "bytes": 24446,
+      "sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
+      "bytes": 24463,
       "kind": "narrative_text",
-      "text_sha256": "7d62e399e6f7768f7b448241edf5ae70f8879418a66ac4de56f4bbe2232eca4b",
-      "characters": 24444,
+      "text_sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
+      "characters": 24461,
       "lines": 489,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37324,7 +37324,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d94bdfb057c44ebc7917fd356b0c35ce256a57461350ce2fbdb3b4e3d9d50eab",
+  "review_sha256": "10241db4cb2eb71232fb7557875152e25adb386bbd5d4b3a6d464a56b61889c8",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
