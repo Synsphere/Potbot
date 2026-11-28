@@ -37324,7 +37324,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "10241db4cb2eb71232fb7557875152e25adb386bbd5d4b3a6d464a56b61889c8",
+  "review_sha256": "d810228204ce2832a5428779b1f553810569094b38bbd6f1396d97b4d68a73ad",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129406,8 +129406,8 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "b34755935847d8af52ebe99bf27317680f45c87d7c4deafa2850e0cdec5309f0",
-          "basis": "inspected integration owner; not whole-requirement implementation proof"
+          "sha256": "42cc04150fa2b66362eeb2dbe35199fdc3ad79fcc5cb217e03c4676687db9b20",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed."
         },
         {
           "path": "src/potbot/api/ui_operations.py",
@@ -129750,8 +129750,8 @@
         {
           "path": "tests/unit/test_tool_inventory.py",
           "symbol": "test_every_committed_python_path_has_an_explicit_source_inventory_owner",
-          "sha256": "f122b011c1e0a305db43495eb678bdc087a294696e4fdba3649949a5fd1d6801",
-          "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification."
+          "sha256": "ba0610ce0ea675ceda80dd9f12cb11608a77684edba9eaa258f84ba81af621b6",
+          "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification. Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed."
         }
       ],
       "assessment": "The merged U04-C read-only catalogue and partial linked accounting are retained. U04-E completes the supported operation workbench: signed worker eligibility, explicit one-check/one-run launch, current dispatch revalidation, owned progress, cancellation and verified results for existing native Cog and hosted model handlers. Fixture/database acceptance does not qualify a deployed host or live provider. U04-A adds acquired skill installation/control records and the complete portable-data workshop while retaining conservative operation readiness. Actual imported Context reads independently verify the current signed approval and complete package. U04-X follow-on: adds a complete executable acquisition workbench while keeping pretest records outside operation readiness and reporting withdrawn installations as unavailable. Released records still require existing task, Cog, credential and resource admission. U04-D follow-on: completes the supported source-to-acquisition review: bounded curated/ClawHub/skills.sh/MCP observations, independent source/publisher admission, deterministic task search, verified installed-skill preference, exact package/recipe inspection, sandbox prerequisite measurements and same-transaction U04-A/U04-X handoffs. Every candidate remains non-executable. U04-M follow-on: adds a principal-scoped retained live MCP catalogue with exact definitions, currentness, admitted configured-tool matching and metadata-only references. Registry discovery remains separate from installed owner and task execution authority. U04-Q follow-on: binds admitted qualification suites to exact installed discovery references and existing task, repository and semantic-release identities. Newer active or failed attempts prevent older reports from appearing current. U04-S follow-on: composes current retained registry observations, installed operations and configured live MCP references into one bounded task-bound corpus with progressive existing-owner inspection and exact reviewed handoffs. U04-T follow-on: adds verified canonical Cog descriptions and ports plus the hosted-generation handler description to existing discovery sources, then preserves the exact selected owner through execution review. Current root installer/desktop modules now reuse explicit startup/persistence owners; a committed-path namespace regression catches later omissions before the full PostgreSQL lane. No fallback owner or runtime qualification is added.",
