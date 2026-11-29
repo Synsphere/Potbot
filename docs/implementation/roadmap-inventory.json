@@ -37300,7 +37300,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "a33ff9781ea76a4d21b8d7d8e1e01214e056cf11877972f7c69f6459ebe8fc1e",
+  "review_sha256": "6689d5a1ad62e297f250bf815f4091768e0feb60a00d140888729ed2c2499b24",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129342,7 +129342,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "b34755935847d8af52ebe99bf27317680f45c87d7c4deafa2850e0cdec5309f0",
+          "sha256": "970717e38a78dd82150f71a65e85458a21e052d693a8c72b45824bba288882df",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
