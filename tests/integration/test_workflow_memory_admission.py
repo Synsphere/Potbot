@@ -246,8 +246,8 @@ def test_workflow_memory_migration_preserves_existing_events_and_outbox(app_env)
 
     schema = "workflow_memory_upgrade"
     migrations = application_migrations()
-    assert migrations[-1].name == "workflow_memory_schema"
-    assert migrate(app_env.admin_dsn, schema, migrations[:-1])[-1] == migrations[-2].version
+    version = next(m.version for m in migrations if m.name == "workflow_memory_schema")
+    assert migrate(app_env.admin_dsn, schema, migrations[: version - 1])[-1] == version - 1
     workspace = provision_workspace(app_env.admin_dsn, schema, "pre-memory workspace")
     role = conninfo_to_dict(app_env.db.dsn)["user"]
     actor = provision_principal(app_env.admin_dsn, schema, role, workspace)
@@ -257,7 +257,7 @@ def test_workflow_memory_migration_preserves_existing_events_and_outbox(app_env)
     job_id = UUID(notice["job_id"])
     before = outbox.inspect(actor, job_id)
 
-    assert migrate(app_env.admin_dsn, schema)[-1] == migrations[-1].version
+    assert version in migrate(app_env.admin_dsn, schema)
     assert outbox.inspect(actor, job_id) == before
     with application.transaction(actor) as connection:
         assert (

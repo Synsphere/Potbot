@@ -37544,7 +37544,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d69df7f98e6ddd16d3960a513671e65e22278b3cf483b8bd0272d300f1f680e8",
+  "review_sha256": "0c13d605d68249d01a9e24a348022754025c6773e1cc8d48d619683efda8282d",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -132004,13 +132004,13 @@
         {
           "path": "tests/integration/test_workflow_memory_admission.py",
           "symbol": "test_successful_job_that_fails_its_assertions_cannot_be_proposed",
-          "sha256": "657d32f7071e77c359381415a3357b58af341c0c2da5339f3b554dcf0c0302e1",
+          "sha256": "f82760e77e899e377adb743cc68dc5307bf0582f7e8b0f3bb8f2e106ccb3d7bb",
           "basis": "A retained native-job success with a failing signed oracle creates no memory proposal or admission."
         },
         {
           "path": "tests/integration/test_workflow_memory_admission.py",
           "symbol": "test_competing_operator_decisions_advance_one_head_and_rejection_keeps_history",
-          "sha256": "657d32f7071e77c359381415a3357b58af341c0c2da5339f3b554dcf0c0302e1",
+          "sha256": "f82760e77e899e377adb743cc68dc5307bf0582f7e8b0f3bb8f2e106ccb3d7bb",
           "basis": "Competing private approvals race for the same predecessor and commit one accepted head."
         }
       ],
