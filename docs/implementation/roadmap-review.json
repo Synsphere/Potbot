@@ -5985,7 +5985,7 @@
         {
           "path": "src/potbot/tools/native_gui_service.py",
           "symbol": "GuardedSession",
-          "sha256": "14376be66abd33365e847a90ea6c847f589bf3b9e72f03d4eac8613eb6703ac1",
+          "sha256": "6fdd34e17f649ea30c2edce676a875213f1ee7795b5121aff7739bf2dc566d5b",
           "basis": "Separate native GUI account reuses the maintained Xpra lifecycle, selects Xorg/Xdummy and checks the actual loaded protected driver; full real-Xpra acceptance pending."
         },
         {
@@ -93992,7 +93992,7 @@
       },
       {
         "path": ".github/workflows/native-remote.yml",
-        "sha256": "824e74e9a6753d2111c24ea557564f1170ea8123c5a97a9564544fbe93c92208",
+        "sha256": "98dfb4979202930abe8c2d0e1862a6e672263af6e5bd6a68a06afd846664f8be",
         "scope": "RW04 real Linux systemd effects/applications/private-bus lifecycle, protected PostgreSQL/HTTP connection/application intents, actual Windows/Linux Qt controls, decoder input state regressions and dock/frame client fixtures.",
         "qualification_limit": "Synthetic service/display/API/RPC/bitmap observations remain labelled; inspect exact-head results. Separate genuine Syn CI uses one kernel; actual Xpra wire, distinct physical hosts, models and measured native streaming remain required."
       }
@@ -99204,7 +99204,7 @@
         {
           "path": "src/potbot/tools/native_gui_service.py",
           "symbol": "GuardedSession",
-          "sha256": "14376be66abd33365e847a90ea6c847f589bf3b9e72f03d4eac8613eb6703ac1",
+          "sha256": "6fdd34e17f649ea30c2edce676a875213f1ee7795b5121aff7739bf2dc566d5b",
           "basis": "Separate native GUI account reuses the maintained Xpra lifecycle, selects Xorg/Xdummy and checks the actual loaded protected driver; full real-Xpra acceptance pending."
         },
         {

@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import os
 import signal
+import socket
 import threading
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -13,14 +15,36 @@ from uuid import UUID, uuid4
 
 from potbot.tools.native_gui import STATUS, NativeGuiProfile
 from potbot.tools.native_remote_services import canonical, protected
-from potbot.tools.x11_workspace_server import WorkspaceXServer
-from potbot.tools.xpra_seamless import XpraSeamlessSession
+from potbot.tools.xpra_seamless import XpraSeamlessSession, XpraSessionError
 
 
 class GuardedSession(XpraSeamlessSession):
     def __init__(self, *args: Any, profile: NativeGuiProfile, epoch: str, **kwargs: Any) -> None:
         self.native_profile, self.gui_epoch = profile, epoch
         super().__init__(*args, **kwargs)
+
+    def start(self) -> None:
+        deadline = time.monotonic() + self.startup_timeout
+        super().start()
+        try:
+            # Xpra binds its pathname before it calls listen(). Publishing a
+            # status at bind time races the first viewer. One startup probe
+            # confirms this private socket accepts before status can be saved.
+            while time.monotonic() < deadline:
+                if not self.running:
+                    raise XpraSessionError("Native Xpra exited before accepting its viewer")
+                with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
+                    probe.settimeout(0.1)
+                    try:
+                        probe.connect(str(self.protocol_socket))
+                    except (ConnectionRefusedError, FileNotFoundError, TimeoutError):
+                        time.sleep(0.05)
+                        continue
+                return
+            raise XpraSessionError("Native Xpra protocol listener startup timed out")
+        except Exception:
+            self.stop()
+            raise
 
     def _verify_no_tcp_listener(self) -> None:
         super()._verify_no_tcp_listener()
@@ -91,6 +115,8 @@ class GuardedSession(XpraSeamlessSession):
 
 
 def run(profile: NativeGuiProfile, stopped: Any) -> None:
+    from potbot.tools.x11_workspace_server import WorkspaceXServer
+
     profile.installation()
     value = profile.value
     if (os.getuid(), os.getgid()) != (value["uid"], value["gid"]):
