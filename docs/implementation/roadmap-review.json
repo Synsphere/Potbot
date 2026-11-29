@@ -1543,7 +1543,7 @@
         {
           "path": "src/potbot/syn_release/agent.py",
           "symbol": "AgentSession",
-          "sha256": "69acf237e7caf4fce0dd558c6ddcba1fcfb7f131b1fd2333e367b8cdac0df3b6",
+          "sha256": "5f2aeebf363fe1a480fef09cdb52677750235a2c74d8ecf45a180281b8a31693",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -1555,7 +1555,7 @@
         {
           "path": "src/potbot/syn_release/operator_transition.py",
           "symbol": "switch_release",
-          "sha256": "7eb5fe64038a379012a4ce1b47858e21358f9df96ad5c9079127f4bb247a92b3",
+          "sha256": "4c131cf9c17a02dd25f33aee35d942e1d8a73b6985b30524fb6bfb5a7d3b2af1",
           "basis": "Atomic operator release selection with two upstream preflight checks."
         }
       ],
@@ -82976,7 +82976,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "c67e0badd744150570508fbcdfa1e5654918e2606cb5459c0e37c9e51e0c8f11",
+      "sha256": "95c5f8f828143715270f9a5677cb7c39ccb93603b1490d9708ea7ac0854832ac",
       "families": [
         "tool-schema",
         "models",
@@ -82996,8 +82996,8 @@
           ]
         },
         {
-          "locator": "line:13-57",
-          "sha256": "eee4ac73b0aba235dd69b3bc077e8a75571034656390ce37a546e967570afec1",
+          "locator": "line:13-60",
+          "sha256": "5cff6baa3acb9c461af0a9a92616168575467052df5a0b7692376f369d36ba6a",
           "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
           "families": [
             "tool-schema",
@@ -83006,7 +83006,7 @@
           ]
         },
         {
-          "locator": "line:58-99",
+          "locator": "line:61-102",
           "sha256": "30bc19486364af1bc0b378a2e87435e5fe68d7a2dd2ac5386a43cd291a497aff",
           "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
           "families": [
@@ -83016,7 +83016,17 @@
           ]
         },
         {
-          "locator": "line:100-118",
+          "locator": "line:103-146",
+          "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
+          "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
+          "families": [
+            "tool-schema",
+            "models",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:147-165",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
           "families": [
@@ -83026,7 +83036,7 @@
           ]
         },
         {
-          "locator": "line:119-143",
+          "locator": "line:166-190",
           "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
           "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
           "families": [
@@ -83036,7 +83046,7 @@
           ]
         },
         {
-          "locator": "line:144-167",
+          "locator": "line:191-214",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
           "families": [

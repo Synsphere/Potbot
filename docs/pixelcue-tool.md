@@ -15,14 +15,17 @@ it is not evidence of installation or a native production run.*
 1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's
    media-analysis API. Potbot's controller can retain its own supported Python
    version. PixelCue is not a mandatory dependency of Potbot's core package.
-2. Install the reviewed `src/potbot/tools/pixelcue_worker.py` as the fixed
-   executable `/usr/local/libexec/potbot-pixelcue`, with the image's Python 3.13
-   interpreter selected by its shebang. Pin its actual installed bytes with
-   SHA-256. Do not substitute a different interpreter or silently run on the host.
+2. Build the optional `sandbox/image/pixelcue.Dockerfile` image. Its fixed
+   `/usr/local/libexec/potbot-pixelcue` wrapper selects the image's isolated
+   Python 3.13 runtime and reviewed `src/potbot/tools/pixelcue_worker.py`. Pin
+   the actual installed wrapper bytes with SHA-256. The controller's own Python
+   version does not select the image interpreter.
 3. Provision only selected models into the owning project's ignored `models/`.
    Mount that reviewed directory read-only at `/models/pixelcue` using the
-   existing model-library/image admission. Install Tesseract and language data
-   inside the image when OCR is needed. A missing model remains unavailable.
+   existing model-library/image admission. Install the Tesseract engine in the
+   image and retain selected language data beneath `models/ocr`. The final OCI
+   image contains no model weights or language-data layers. A missing model
+   remains unavailable.
 4. Import/seal `execution_cog_snapshot(pixelcue=True)` and matching
    `execution_ember_bundle(..., pixelcue=True)`. The existing snapshots are
    unchanged unless this option is selected.
@@ -96,6 +99,50 @@ and grants no execution authority.
 *Original fixture acceptance from the app workflow, separate from native
 production admission. The [actual window recording](images/app-understanding-live.mp4)
 and [app guide](app-understanding.md) describe that verified fixture context.*
+
+## Retained native image selection
+
+The WSL core reads an administrator-owned selection from
+`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-image.json`.
+An absent selection keeps the existing system-image behavior. The complete
+PixelCue selection contains these fields:
+
+| Field | Required value |
+| --- | --- |
+| `profile` | `potbot.sandbox-image-selection/1` |
+| `workspace_id` | The admitted workspace UUID. |
+| `variant` | `pixelcue-v1` |
+| `source_commit` | The full source commit of the published image. |
+| `image_digest` | The independently selected 64-character SHA-256, without a prefix. |
+| `pixelcue_models_root` | The canonical absolute `models/` directory in the owning PixelCue project. |
+
+Startup resolves the immutable variant tag, requires that exact digest, verifies
+the fixed publisher identity from `pixelcue-worker-image.yml`, and runs the
+existing host image qualification. It then measures the installed wrapper into
+`tool_entrypoints`. The model root must belong to the service account and be
+protected from other writers; the worker receives the existing read-only model
+mount. Original model directories are retained. A saved selection is a request
+for verification, not an image qualification receipt.
+
+```mermaid
+flowchart LR
+    A[Administrator selection] --> B[Digest and publisher verification]
+    B --> C[Native host qualification]
+    C --> D[Measured worker pin and read-only project models]
+    D --> E[Native Syn, task and Cog grant admission]
+```
+
+*Implementation diagram. The original fixture image and recording above remain
+the visual workflow evidence; native production execution requires its own
+fresh receipts.*
+
+Interrupted Syn enrollment uses an explicitly reviewed signed release pair.
+The controller retains the original registration and changes only its package
+pins after Syn proves the same configuration. An assigned or running Agent
+cannot use that enrollment reconciliation. Syn's Windows custody seals the
+selected leaf internally; its explicit recovery preserves the original choice,
+receiver and journal fences. See the
+[native recovery protocol](https://github.com/Synsphere/syn/blob/master/docs/native-selected-key-recovery.md).
 
 ## Agent request
 

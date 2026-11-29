@@ -10,7 +10,7 @@ from uuid import uuid4
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.syn_release.contracts import Policy, canonical, digest, fields, require_retained_policy
 from potbot.syn_release.operator import SynOperatorDeployment
-from potbot.syn_release.store import _sync_directory, _write_new
+from potbot.syn_release.store import _directory, _sync_directory, _write_new, private_read
 
 # Exact signed manifests. 0.2.1 cannot validate the adoption journal introduced
 # in 0.3.0. 0.3.1 and 0.4.0 use the same operator allocation and adoption
@@ -20,7 +20,9 @@ OPERATOR_031 = "10da08e7b0af7d32c48a3087e873c2e448e846e2e3aac6ad56df81330267b4f1
 OPERATOR_040 = "a406356fba844a28c04870e45299ccd83e406b5dbe8b7a55741db6d5a6cd1088"
 OPERATOR_081 = "414bb66cfa9e2d2ed4d8e91253a2a005f603759d4a749c5527ffe76cefd2ef7b"
 OPERATOR_ONLY_PAIRS = {(OPERATOR_021, OPERATOR_081), (OPERATOR_081, OPERATOR_021)}
+ENROLLMENT_PAIRS: frozenset[tuple[str, str]] = frozenset()
 SUPPORTED = {
+    *ENROLLMENT_PAIRS,
     *OPERATOR_ONLY_PAIRS,
     (OPERATOR_021, OPERATOR_031),
     (OPERATOR_031, OPERATOR_040),
@@ -93,6 +95,44 @@ def _operator_only_preflight(
     return digest(states["control"])
 
 
+def _enrollment_preflight(
+    deployment: SynOperatorDeployment, python: Path, record: dict[str, Any]
+) -> tuple[str, str]:
+    # Both independently verified Syn packages must read the retained native
+    # journal and OS anchor. Return only digests, never credential values.
+    code = """import json,sys
+from pathlib import Path
+from syn.operator.service import OperatorServer
+from syn.operator.adoption_state import EnrollmentJournal
+s=OperatorServer(Path(sys.argv[1]))
+c=s.state.read()
+j=EnrollmentJournal(s.directory,s.signer.service,s.signer.account,s.expected_hash)
+a=j.read()
+print(json.dumps({'profile':'potbot.syn-enrollment-preflight/1',
+ 'base_public_key_hash':s.expected_hash,'configuration_sha256':s.config_sha,
+ 'control_sha256':s.state.digest(c),'adoption_sha256':j.digest(a)},sort_keys=True))
+"""
+    value = fields(
+        deployment._public_command(
+            python, ["-c", code, str(deployment.state_dir / "operator.json")]
+        ),
+        {
+            "profile",
+            "base_public_key_hash",
+            "configuration_sha256",
+            "control_sha256",
+            "adoption_sha256",
+        },
+    )
+    if (
+        value["profile"] != "potbot.syn-enrollment-preflight/1"
+        or value["base_public_key_hash"] != record["base_public_key_hash"]
+        or value["configuration_sha256"] != record["configuration_sha256"]
+    ):
+        raise StateMismatchError("Syn enrollment preflight changed its operator identity")
+    return digest(value["control_sha256"]), digest(value["adoption_sha256"])
+
+
 def switch_release(deployment: SynOperatorDeployment, target: Policy) -> dict[str, Any]:
     """Atomically select already staged code after independently verifying both packages."""
     target = Policy.parse(canonical(target.value))
@@ -125,6 +165,23 @@ def switch_release(deployment: SynOperatorDeployment, target: Policy) -> dict[st
         before = _preflight(deployment, current_python, record)
         if _preflight(deployment, candidate_python, record) != before:
             raise StateMismatchError("Syn packages disagree on the anchored operator state")
+        if pair in ENROLLMENT_PAIRS:
+            anchored = _enrollment_preflight(deployment, current_python, record)
+            if (
+                anchored != _enrollment_preflight(selected, candidate_python, record)
+                or anchored[0] != before
+            ):
+                raise StateMismatchError("Syn packages disagree on anchored enrollment state")
+            history = deployment.root / "release-transitions"
+            _directory(history, create=True)
+            retained = history / (previous.manifest_sha256 + ".json")
+            if retained.exists() or retained.is_symlink():
+                if private_read(retained) != canonical(record):
+                    raise StateMismatchError(
+                        "Operator release history conflicts with its registration"
+                    )
+            else:
+                _write_new(retained, canonical(record))
         if pair in OPERATOR_ONLY_PAIRS:
             proof_owner, proof_python = (
                 (deployment, current_python)
