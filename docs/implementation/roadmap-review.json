@@ -83511,6 +83511,55 @@
           "excerpt": "## Verification and continuation\n\nThe focused local Windows run executes 98 tests without skips: 43 foundation,\n21 planning/HTTP/recovery, five new Qt journeys "
         }
       ]
+    },
+    {
+      "path": "docs/wsl-storage-migration.md",
+      "sha256": "852ca9409218c142e2f98c43ab7213bfbf72ef71ef4f5fa30f78e36392d9090f",
+      "families": [
+        "foundation",
+        "configuration",
+        "syn-release"
+      ],
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "assessment": "Documents the explicit offline storage-move retention API, preserved Windows custody and native-copy/rollback requirements. Filesystem/registry fixtures passed; actual platform relocation and ordinary native execution still require separate live evidence.",
+      "narrative": [
+        {
+          "locator": "line:1-26",
+          "sha256": "bf9ae39bc315aff61abce1ea0905c5e63d50e3ba11f8135fea9a370c9b5e4f3a",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        },
+        {
+          "locator": "line:27-63",
+          "sha256": "2a5712caa1f9efece8420de639f0fdca89ebce27193416460745d74452021cc4",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        },
+        {
+          "locator": "line:64-87",
+          "sha256": "80898bf776ef424e51d725db2f016e23d7e1a3980269af8a724b77e39064552e",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        },
+        {
+          "locator": "line:88-103",
+          "sha256": "5149466e89cb7537b4653c738ae9ea0a06cc88e0286f55f732b07d173cbe78a0",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        }
+      ]
     }
   ],
   "requirements": [

@@ -2741,6 +2741,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/wsl-storage-migration.md",
+      "sha256": "852ca9409218c142e2f98c43ab7213bfbf72ef71ef4f5fa30f78e36392d9090f",
+      "bytes": 5100,
+      "kind": "narrative_text",
+      "text_sha256": "852ca9409218c142e2f98c43ab7213bfbf72ef71ef4f5fa30f78e36392d9090f",
+      "characters": 5100,
+      "lines": 103,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "frontend/README.md",
       "sha256": "60d3388d56267ccc800d3ce4862c374a533f0bf08509d71e901f0792c5a9b09d",
       "bytes": 49764,
@@ -37453,7 +37463,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7748103debacfa9c3acfeab9058814afdd650e28ff092304305aa24a360f3308",
+  "review_sha256": "c93ce51ff6c784524b09d88000abd108a02f3421ecdc413a196dcaef996a0910",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -127033,6 +127043,50 @@
       "excerpt": "## Security properties\n\nThe sandbox registration is an authorization boundary, not just a convenience directory.\nTests cover path traversal/link escapes, writab",
       "review_families": [
         "sandbox"
+      ]
+    },
+    {
+      "source": "docs/wsl-storage-migration.md",
+      "locator": "line:1-26",
+      "sha256": "bf9ae39bc315aff61abce1ea0905c5e63d50e3ba11f8135fea9a370c9b5e4f3a",
+      "excerpt": "# Moving the managed WSL disk\n\nPotbot can retain an explicitly reviewed move of its existing Windows-owned WSL2\ndistribution to another fixed local volume. The ",
+      "review_families": [
+        "foundation",
+        "configuration",
+        "syn-release"
+      ]
+    },
+    {
+      "source": "docs/wsl-storage-migration.md",
+      "locator": "line:27-63",
+      "sha256": "2a5712caa1f9efece8420de639f0fdca89ebce27193416460745d74452021cc4",
+      "excerpt": "## Prepare the cutover\n\nFirst inventory the actual registered disk, destination volume, producer\nlifetimes and required working space. Use the installed WSL com",
+      "review_families": [
+        "foundation",
+        "configuration",
+        "syn-release"
+      ]
+    },
+    {
+      "source": "docs/wsl-storage-migration.md",
+      "locator": "line:64-87",
+      "sha256": "80898bf776ef424e51d725db2f016e23d7e1a3980269af8a724b77e39064552e",
+      "excerpt": "## Verify and retain\n\nKeep the distribution stopped until the new location has been verified:\n\n```python\nready = host.retain_storage_move(\n    expected_receipt_",
+      "review_families": [
+        "foundation",
+        "configuration",
+        "syn-release"
+      ]
+    },
+    {
+      "source": "docs/wsl-storage-migration.md",
+      "locator": "line:88-103",
+      "sha256": "5149466e89cb7537b4653c738ae9ea0a06cc88e0286f55f732b07d173cbe78a0",
+      "excerpt": "## Interrupted cutover\n\n`host-setup` refuses an unfinished `storage-migration` phase instead of replacing\nthe distribution or silently marking it ready. Read th",
+      "review_families": [
+        "foundation",
+        "configuration",
+        "syn-release"
       ]
     },
     {
