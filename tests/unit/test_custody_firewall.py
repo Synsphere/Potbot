@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import base64
+import gzip
 import json
 import os
 import subprocess
@@ -382,7 +384,9 @@ def test_uac_command_fits_windows_and_carries_only_public_identity(monkeypatch):
         )
         < 32760
     )
-    assert "-Verb RunAs" in commands[0]
+    wrapper = gzip.decompress(base64.b64decode(commands[0].split("'", 2)[1])).decode()
+    assert "-Verb RunAs" in wrapper
+    assert "-EncodedRepair '" in wrapper
 
 
 def test_actual_venv_and_base_interpreter_are_discovered(monkeypatch):
