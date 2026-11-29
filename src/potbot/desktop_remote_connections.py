@@ -92,7 +92,7 @@ def create_connection_panel(
             self.summary.setWordWrap(True)
             layout.addWidget(self.summary)
             self.confirm = QCheckBox(
-                "Approve starting the reviewed native Syn, private credential and workspace runner services"
+                "Approve connecting to the reviewed native Syn and workspace runner services"
             )
             self.confirm.setObjectName("remoteConfirmConnect")
             self.confirm.setChecked(False)
@@ -157,7 +157,7 @@ def create_connection_panel(
                 + "\nConnect retains this preparation and the existing operator; native private confirmations may be required."
             )
             self.status.setPlainText(
-                "Bootstrap prepared. Review service activation before connecting."
+                "Bootstrap prepared. Native enrollment and installed services are required before connecting."
             )
             self.readinessChanged.emit(None)
             self.controls()

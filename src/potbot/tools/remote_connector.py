@@ -20,7 +20,9 @@ from potbot.syn_release.remote_broker import NativeRouteOwner
 
 
 class NativeConnector:
-    def __init__(self, *, admin_dsn: str, schema: str, profile: Any, setup_token: str) -> None:
+    def __init__(
+        self, *, admin_dsn: str, schema: str, profile: Any, setup_token: str, activation: Any = None
+    ) -> None:
         self.admin_dsn, self.schema, self.profile, self.setup_token = (
             admin_dsn,
             schema,
@@ -28,6 +30,7 @@ class NativeConnector:
             setup_token,
         )
         self.context = profile.context
+        self.activation = activation
         self.owner = NativeRouteOwner(profile, self.grant)
         self.active_request: str | None = None
         self.next_poll = 0.0
@@ -322,6 +325,30 @@ class NativeConnector:
                     "revoked" if grant.revoked else "degraded",
                     "native_control_revoked" if grant.revoked else "native_control_expired",
                 )
+            if self.profile.value.get("target_services_sha256") is not None:
+                if previous and previous["state"] == "awaiting_unlock":
+                    return None
+                if previous is None or previous["state"] == "accepted":
+                    if self.activation is None:
+                        return self.event(
+                            request_id, "blocked", "native_service_activation_adapter_required"
+                        )
+                    with self.transaction() as connection:
+                        source = prepared(connection, self.context, accepted)
+                    self.event(request_id, "activating", "native_service_start_intent_retained")
+                    try:
+                        started = self.activation.start(self.profile, source)
+                    except Exception:
+                        return self.event(
+                            request_id,
+                            "needs_reconciliation",
+                            "native_service_activation_unconfirmed",
+                        )
+                    if started == "enrollment_required":
+                        return self.event(
+                            request_id, "awaiting_unlock", "native_private_enrollment_required"
+                        )
+                    self.event(request_id, "connecting", "native_installed_services_started")
             return self.observe(request_id)
         except Exception:
             self.owner.route = None
@@ -377,11 +404,19 @@ def main(argv: Any = None) -> int:
         token = store.get("api.setup_token")
         if not token:
             raise ScopeDeniedError("Native Connect setup capability is locked or unavailable")
+        from potbot.dependencies import project_root
+        from potbot.tools.remote_service_activation import RemoteServiceActivation
+        from potbot.tools.remote_ssh import OpenSSH
+
+        activation = RemoteServiceActivation(
+            OpenSSH(store, project_root() / ".potbot/remote-provisioning/ssh")
+        )
         operator = NativeConnector(
             admin_dsn=resolve_postgres_dsn("admin", store=store, interactive=False),
             schema=args.schema,
             profile=profile,
             setup_token=token,
+            activation=activation,
         )
         stopped = threading.Event()
         for signum in (signal.SIGINT, signal.SIGTERM):

@@ -138,6 +138,7 @@ class NativeRemoteProfile:
                 "environment_sha256",
                 "broker_socket",
                 "grant_id",
+                "target_services_sha256",
                 "route",
                 "agents",
                 "operations",
@@ -157,6 +158,8 @@ class NativeRemoteProfile:
             identity(selected[key])
         for key in ("prepare_receipt_sha256", "manifest_sha256", "environment_sha256"):
             digest(selected[key])
+        if selected["target_services_sha256"] is not None:
+            digest(selected["target_services_sha256"])
         endpoint = Path(selected["broker_socket"])
         if (
             not endpoint.is_absolute()

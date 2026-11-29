@@ -64,7 +64,7 @@ def prepared_connector(environment):
         environment.other_context.principal_id,
         environment.context.workspace_id,
         environment.context.principal_id,
-        ("workspace.inspect", "tool.execute"),
+        ("tool.execute", "workspace.inspect"),
         datetime.now(UTC) + timedelta(hours=1),
     )
     with admin_connection(environment.admin_dsn, environment.schema) as connection:
@@ -238,3 +238,37 @@ def test_untrusted_connect_setup_proof_is_classified_without_native_work(app_env
     }
     with pytest.raises(ScopeDeniedError):
         operator.authenticate(row)
+
+
+@pytest.mark.parametrize("outcome", ["services_started", "enrollment_required", "lost-reply"])
+def test_explicit_activation_retains_intent_before_ssh_and_never_replays_unknown_start(
+    app_env, outcome
+):
+    from potbot.controller.remote_connections import latest_event
+
+    accepted, operator, _grant = prepared_connector(app_env)
+    operator.profile.value["target_services_sha256"] = "bd" * 32
+    calls = []
+
+    def start(profile, source):
+        assert profile is operator.profile
+        assert source["receiptSha256"] == accepted["prepareReceiptSha256"]
+        with operator.transaction() as connection:
+            retained = latest_event(connection, app_env.context, accepted["requestId"])
+            assert retained["state"] == "activating"
+        calls.append(accepted["requestId"])
+        if outcome == "lost-reply":
+            raise OSError("PRIVATE uncertain native service launch")
+        return outcome
+
+    operator.activation = SimpleNamespace(start=start)
+    RemoteConnections(app_env.db).request(app_env.context, accepted, SETUP)
+    state = operator.process(accepted["requestId"])
+    expected = {
+        "services_started": "connected",
+        "enrollment_required": "awaiting_unlock",
+        "lost-reply": "needs_reconciliation",
+    }[outcome]
+    assert state["state"] == expected and "PRIVATE" not in str(state)
+    operator.process(accepted["requestId"])
+    assert calls == [accepted["requestId"]]

@@ -37,6 +37,7 @@ def create_remote_use_panel(
         QCheckBox,
         QComboBox,
         QHBoxLayout,
+        QHeaderView,
         QLabel,
         QPlainTextEdit,
         QPushButton,
@@ -99,6 +100,11 @@ def create_remote_use_panel(
             self.items.setObjectName("remoteUseInventory")
             self.items.setHeaderLabels(["Name", "Kind", "Version", "Qualification"])
             self.items.setRootIsDecorated(False)
+            self.items.header().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+            for column in (1, 2, 3):
+                self.items.header().setSectionResizeMode(
+                    column, QHeaderView.ResizeMode.ResizeToContents
+                )
             layout.addWidget(self.items, 1)
             self.choices = QComboBox()
             self.choices.setAccessibleName("Checked Home tasks bound to this remote node")

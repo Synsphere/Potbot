@@ -292,7 +292,9 @@ class RemoteCogDispatcher:
             result = self.route.call("effect.admit", {"effect": selected}).result
             renewed = time.monotonic()
             deadline = renewed + operation.native.max_wall_seconds + 15
-            while result["state"] in {"intent", "running"}:
+
+            def continue_authority(*, running: bool) -> None:
+                nonlocal selected, renewed
                 if abort.is_set() or jobs.cancelled(actor, lease):
                     self.route.call("effect.cancel", {"effect": selected})
                     raise IndeterminateExecutionError(
@@ -311,8 +313,12 @@ class RemoteCogDispatcher:
                     if content_hash(live_task) != content_hash(task):
                         raise ScopeDeniedError("Home task changed after remote dispatch")
                     selected = self._envelope(lease, request, operation, task, grant)
-                    self.route.call("effect.renew", {"effect": selected})
+                    if running:
+                        self.route.call("effect.renew", {"effect": selected})
                     renewed = time.monotonic()
+
+            while result["state"] in {"intent", "running"}:
+                continue_authority(running=True)
                 time.sleep(0.5)
                 result = self.route.call("effect.status", {"effect": selected}).result
             if (
@@ -328,6 +334,10 @@ class RemoteCogDispatcher:
                 raise StateMismatchError("Remote output exceeds the admitted artifact bound")
             raw = bytearray()
             while len(raw) < outcome["outputBytes"]:
+                # A completed effect is immutable. Refresh the read envelope
+                # while retaining its exact commitment, without renewing or
+                # relaunching the finished target process.
+                continue_authority(running=False)
                 part = self.route.call(
                     "effect.output", {"effect": selected, "offset": len(raw), "length": 2048}
                 ).result

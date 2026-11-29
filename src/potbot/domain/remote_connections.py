@@ -144,6 +144,7 @@ def receipt(
             if (
                 not isinstance(value[name], str)
                 or len(value[name]) != 32
+                or any(char not in "0123456789abcdef" for char in value[name])
                 or bytes.fromhex(value[name]) == bytes(16)
             ):
                 raise ValueError
