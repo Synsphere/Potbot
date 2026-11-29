@@ -196,7 +196,8 @@ published by a distinct account; the base model licence still applies.
   holdout data, minimum correctness floors and acceptance evidence. New routes
   operate in shadow/canary mode before promotion; regressions automatically
   **revert to the last qualified route**, but never auto-grant extra permissions.
-- **R7.5:** Continuous drift and assumption monitoring. Collect source-preserving
+- **R7.5:** [Retained route drift monitoring](r7-5-a-retained-route-drift.md) begins continuous
+  drift and assumption monitoring. Collect source-preserving
   health events per task/input distribution, model revision, quantization,
   backend, host and prompt. Investigate changes in error rate, cost, latency,
   refusal, schema compliance and judged correctness. Schedule repeat benchmarks

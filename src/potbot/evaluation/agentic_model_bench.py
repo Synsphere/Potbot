@@ -79,6 +79,8 @@ _MAP_ROLE: dict[str, ReasoningRole] = {
 }
 _BENCH_VERSION = "agentic-role-benchmark-v1"
 _MAX_OUTPUT_CHARS = 65536
+_JSON_CODE_BLOCK = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n```", re.DOTALL)
+_JSON_PAYLOAD_GRADER = "json_subset_payload"
 _ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/@-]*\Z")
 
 
@@ -173,7 +175,7 @@ class RoleCase:
     id: str
     role: Role
     task: str
-    grader: Literal["json_subset", "json_shape", "exact_text"]
+    grader: Literal["json_subset", "json_subset_payload", "json_shape", "exact_text"]
     expected: Any
     split: Literal["development", "holdout"] = "holdout"
     context: dict[str, Any] | None = None
@@ -185,13 +187,13 @@ class RoleCase:
             or self.role not in _ROLES
             or not isinstance(self.task, str)
             or not 1 <= len(self.task) <= 16000
-            or self.grader not in {"json_subset", "json_shape", "exact_text"}
+            or self.grader not in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape", "exact_text"}
             or self.split not in {"development", "holdout"}
             or self.context is not None
             and not isinstance(self.context, dict)
         ):
             raise InvalidInputError("invalid bounded benchmark case")
-        if self.grader in {"json_subset", "json_shape"} and not isinstance(
+        if self.grader in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape"} and not isinstance(
             self.expected, (dict, list)
         ):
             raise InvalidInputError("json rubric requires an object or list")
@@ -304,6 +306,15 @@ def _shape(schema: Any, actual: Any) -> bool:
     return False
 
 
+def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    fields: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError("Duplicate JSON keys")
+        fields[key] = value
+    return fields
+
+
 def rubric_score(case: RoleCase, output: str) -> float:
     """Return 0 or 1 for an objectively checkable rubric, never an LLM opinion."""
     if not isinstance(output, str) or len(output) > _MAX_OUTPUT_CHARS:
@@ -311,8 +322,14 @@ def rubric_score(case: RoleCase, output: str) -> float:
     if case.grader == "exact_text":
         return float(output.strip().casefold() == case.expected.strip().casefold())
     try:
-        document = json.loads(output)
-    except (ValueError, TypeError):
+        if case.grader == _JSON_PAYLOAD_GRADER:
+            block = _JSON_CODE_BLOCK.fullmatch(output.strip())
+            payload = block[1] if block else output
+            document = json.loads(payload, object_pairs_hook=_unique_json_fields)
+            canonical_json(document)
+        else:
+            document = json.loads(output)
+    except (InvalidInputError, ValueError, TypeError, RecursionError):
         return 0.0
     if case.grader == "json_shape":
         return float(_shape(case.expected, document))
@@ -322,7 +339,13 @@ def rubric_score(case: RoleCase, output: str) -> float:
 def prompt_for_case(model: str, case: RoleCase, variant: PromptVariant) -> CompiledPrompt:
     task = case.task
     # Make the response contract part of the task, NOT the hidden grader reference.
-    if case.grader in {"json_subset", "json_shape"}:
+    if case.grader == _JSON_PAYLOAD_GRADER:
+        container = "array" if isinstance(case.expected, list) else "object"
+        task += (
+            f"\nReturn one JSON {container} as raw JSON or in a single Markdown json code block. "
+            "Do not include explanatory prose."
+        )
+    elif case.grader in {"json_subset", "json_shape"}:
         task += "\nReturn one JSON object only, without Markdown or explanatory prose."
     if case.role in {"hypothesis", "critique", "steering", "synthesis"}:
         return compile_reasoning_prompt(

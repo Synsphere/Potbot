@@ -12,6 +12,8 @@ import math
 import signal
 import time
 from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 from potbot.api.jobs_cli import add_scope_arguments, database_context
@@ -27,6 +29,25 @@ def _interval(value: str) -> float:
     return result
 
 
+def _read_applicability_json(path: Path) -> object:
+    from potbot.domain.errors import InvalidInputError
+
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        mapping = dict(pairs)
+        if len(mapping) != len(pairs):
+            raise InvalidInputError("Applicability JSON cannot contain duplicate keys")
+        return mapping
+
+    try:
+        with path.open("rb") as file:
+            payload = file.read(65537)
+        if len(payload) <= 65536:
+            return json.loads(payload.decode("utf-8"), object_pairs_hook=unique)
+    except (OSError, ValueError, RecursionError):
+        pass
+    raise InvalidInputError("Applicability input requires a bounded UTF-8 JSON file")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="potbot atomic-graphs", description=__doc__)
     add_scope_arguments(parser)
@@ -37,6 +58,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     listing.add_argument("--active-only", action="store_true")
     inspect = commands.add_parser("inspect", help="read graph and exact job outcomes")
     inspect.add_argument("graph_id", type=UUID)
+    review = commands.add_parser("review-reuse", help="prepare verified workflow evidence")
+    review.add_argument("graph_id", type=UUID)
     tick = commands.add_parser("tick", help="run one explicitly authorized scheduler pass")
     tick.add_argument("--graphs", type=int, default=20)
     tick.add_argument("--leaves", type=int, default=8)
@@ -48,6 +71,54 @@ def main(argv: Sequence[str] | None = None) -> int:
     stop = commands.add_parser("interrupt", help="fence future dispatch and cancel linked jobs")
     stop.add_argument("graph_id", type=UUID)
     stop.add_argument("--confirm", action="store_true", required=True)
+    proposal = commands.add_parser("memory-propose", help="retain a verified workflow proposal")
+    proposal.add_argument("graph_id", type=UUID)
+    proposal.add_argument("--review-sha256", required=True)
+    proposal.add_argument("--snapshot-id", required=True, type=UUID)
+    proposal.add_argument("--subject-ref", required=True)
+    proposal.add_argument("--item-key", required=True)
+    proposal.add_argument("--expected-head", type=UUID)
+    proposal.add_argument("--valid-from", help="inclusive timestamp or open; omitted is unknown")
+    proposal.add_argument("--valid-until", help="exclusive timestamp or open; omitted is unknown")
+    for name in ("memory-approve", "memory-reject"):
+        decision = commands.add_parser(name, help=name.removeprefix("memory-") + " a proposal")
+        decision.add_argument("revision_id", type=UUID)
+        decision.add_argument("--proposal-sha256", required=True)
+        decision.add_argument("--confirm", required=True, action="store_true")
+    memory_inspect = commands.add_parser("memory-inspect", help="read a proposal and its decision")
+    memory_inspect.add_argument("revision_id", type=UUID)
+    memory_head = commands.add_parser("memory-head", help="read the current accepted workflow")
+    memory_head.add_argument("item_id", type=UUID)
+    history = commands.add_parser("memory-as-of", help="read accepted workflow history")
+    history.add_argument("item_id", type=UUID)
+    history.add_argument("--valid-at", required=True)
+    history.add_argument("--known-at", required=True)
+    bind = commands.add_parser(
+        "memory-bind-guard", help="bind an approved revision to checked preconditions"
+    )
+    bind.add_argument("item_id", type=UUID)
+    bind.add_argument("--head", required=True, type=UUID)
+    bind.add_argument("--definition", required=True, type=Path)
+    bind.add_argument("--need", type=UUID)
+    bind.add_argument("--need-target")
+    bind.add_argument("--confirm", required=True, action="store_true")
+    observe = commands.add_parser(
+        "memory-observe-target", help="record measured applicability inputs"
+    )
+    observe.add_argument("repository_id", type=UUID)
+    observe.add_argument("target")
+    observe.add_argument("--manifest", required=True, type=Path)
+    observe.add_argument("--expected-observation")
+    observe.add_argument("--confirm", required=True, action="store_true")
+    target = commands.add_parser("memory-target", help="read the current target observation")
+    target.add_argument("repository_id", type=UUID)
+    target.add_argument("target")
+    applicability = commands.add_parser(
+        "memory-applicability", help="read or assess current workflow applicability"
+    )
+    applicability.add_argument("item_id", type=UUID)
+    applicability.add_argument("target")
+    applicability.add_argument("--assess", action="store_true")
     args = parser.parse_args(argv)
 
     from potbot.api.operations_cli import _setup_token
@@ -57,6 +128,78 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         database, context = database_context(args)
+        if args.command in {
+            "memory-bind-guard",
+            "memory-observe-target",
+            "memory-applicability",
+            "memory-target",
+        }:
+            from potbot.memory.workflow_applicability import WorkflowApplicabilityService
+
+            check = WorkflowApplicabilityService(database)
+            if args.command == "memory-bind-guard":
+                result = check.bind(
+                    context,
+                    args.item_id,
+                    args.head,
+                    _read_applicability_json(args.definition),
+                    setup_token=_setup_token(),
+                    need=args.need,
+                    need_target=args.need_target,
+                )
+            elif args.command == "memory-observe-target":
+                result = check.observe(
+                    context,
+                    args.repository_id,
+                    args.target,
+                    _read_applicability_json(args.manifest),
+                    expected=args.expected_observation,
+                    setup_token=_setup_token(),
+                )
+            elif args.command == "memory-target":
+                result = check.target(context, args.repository_id, args.target)
+            else:
+                result = check.applicability(context, args.item_id, args.target, assess=args.assess)
+            print(json.dumps(result, sort_keys=True), flush=True)
+            return 0
+        if args.command.startswith("memory-"):
+            from potbot.memory.workflow_admission import WorkflowMemoryService
+            from potbot.memory.workflow_validity import WorkflowValidity
+
+            memory = WorkflowMemoryService(database)
+            if args.command == "memory-propose":
+                validity = None
+                if args.valid_from is not None or args.valid_until is not None:
+                    validity = WorkflowValidity(args.valid_from, args.valid_until)
+                result = memory.propose(
+                    context,
+                    args.snapshot_id,
+                    args.subject_ref,
+                    args.item_key,
+                    args.graph_id,
+                    args.review_sha256,
+                    args.expected_head,
+                    setup_token=_setup_token(),
+                    validity=validity,
+                )
+            elif args.command in {"memory-approve", "memory-reject"}:
+                result = memory.decide(
+                    context,
+                    args.revision_id,
+                    args.proposal_sha256,
+                    approve=args.command == "memory-approve",
+                    setup_token=_setup_token(),
+                )
+            elif args.command == "memory-inspect":
+                result = memory.inspect(context, args.revision_id)
+            elif args.command == "memory-as-of":
+                result = memory.as_of(
+                    context, args.item_id, valid_at=args.valid_at, known_at=args.known_at
+                )
+            else:
+                result = memory.head(context, args.item_id)
+            print(json.dumps(result, sort_keys=True), flush=True)
+            return 0
         service = AtomicGraphService(database)
         pump = AtomicGraphPump(service)
         if args.command == "list":
@@ -65,6 +208,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         elif args.command == "inspect":
             result = service.inspect(context, args.graph_id)
+        elif args.command == "review-reuse":
+            result = service.review_reuse(context, args.graph_id)
         elif args.command == "interrupt":
             if not args.confirm:
                 parser.error("interrupt requires --confirm")

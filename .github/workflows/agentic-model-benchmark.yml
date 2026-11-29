@@ -21,6 +21,7 @@ on:
       - 'src/potbot/evaluation/prompt_contracts.py'
       - 'tests/unit/test_prompt_contracts.py'
       - 'scripts/benchmark_agentic_models.py'
+      - 'scripts/benchmark_agentic_repeats.py'
       - 'examples/agentic-benchmark/**'
       - 'tests/unit/test_agentic_*'
       - '.github/workflows/agentic-model-benchmark.yml'
@@ -75,7 +76,8 @@ jobs:
             tests/unit/test_agentic_atomic_bench.py \
             tests/unit/test_agentic_model_bench.py \
             tests/unit/test_agentic_benchmark_transport.py \
-            tests/unit/test_agentic_benchmark_cli.py
+            tests/unit/test_agentic_benchmark_cli.py \
+            tests/unit/test_agentic_benchmark_repeats.py
       - name: Inspect model benchmark plan without network calls
         run: |
           mkdir -p artifacts/agentic-benchmark

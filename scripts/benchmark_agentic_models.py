@@ -19,7 +19,7 @@ from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from potbot.domain.errors import InvalidInputError, SchemaViolationError
 from potbot.domain.serialization import canonical_json, content_hash
@@ -595,7 +595,9 @@ def _execute(
     return report
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(
+    argv: list[str] | None = None, *, planned_run_id: UUID | None = None, emit_summary: bool = True
+) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_subparsers(dest="command", required=True)
     for name in ("preflight", "run"):
@@ -703,6 +705,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     try:
         args = parser.parse_args(argv)
+        if planned_run_id is not None and not isinstance(planned_run_id, UUID):
+            raise InvalidInputError("A scheduled benchmark needs a UUID run identity")
         if args.command in {"prepare-experiment", "audit-experiment", "shadow-routing"}:
             from potbot.evaluation.agentic_experiments import (
                 audit_atomic_experiment,
@@ -955,7 +959,7 @@ def main(argv: list[str] | None = None) -> int:
             raise InvalidInputError("invalid judge or evidence minimum")
         experiment = _experiment_admission(args, suite, models, variants)
         policy = HostedPolicy.read(args.provider_policy) if args.provider_policy else None
-        run_id = str(uuid4())
+        run_id = str(planned_run_id or uuid4())
         destination = args.output_dir / run_id
         _private_write(
             destination / "run.json",
@@ -989,17 +993,18 @@ def main(argv: list[str] | None = None) -> int:
             )
         _private_write(destination / "report.json", canonical_json(report) + "\n")
         _private_write(destination / "comparison.html", _report_html(report))
-        print(
-            json.dumps(
-                {
-                    "run_id": report["run_id"],
-                    "report_dir": str(destination),
-                    "n_attempts": len(report["results"]),
-                    "qualified": False,
-                },
-                indent=2,
+        if emit_summary:
+            print(
+                json.dumps(
+                    {
+                        "run_id": report["run_id"],
+                        "report_dir": str(destination),
+                        "n_attempts": len(report["results"]),
+                        "qualified": False,
+                    },
+                    indent=2,
+                )
             )
-        )
         return 0 if report["execution"]["status"] == "completed" else 2
     except (
         InvalidInputError,

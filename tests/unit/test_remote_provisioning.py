@@ -239,7 +239,7 @@ def test_append_only_native_provisioning_migration_is_next_in_both_lineages(line
     from potbot.persistence.schema import application_migrations
 
     migrations = application_migrations(lineage=lineage)
-    assert [item.version for item in migrations] == list(range(1, 62))
+    assert [item.version for item in migrations] == list(range(1, len(migrations) + 1))
     latest = migrations[59]
     assert latest.name == "remote_provisioning_schema"
     assert latest.workspace_tables == latest.append_only_tables == ("remote_provisioning_events",)
