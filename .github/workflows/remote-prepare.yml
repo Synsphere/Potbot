@@ -47,6 +47,15 @@ jobs:
           uv run --locked mypy $files
       - name: Start only the owned disposable PostgreSQL service
         run: docker compose -p remote-prepare-tests up --detach --wait --wait-timeout 90
+      - name: Prepare secure standard paths only on this ephemeral target
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_OS" = Linux
+          stat -c '%U %G %a %n' /opt /srv
+          # Hosted runners make tool directories writable for build setup.
+          # Provisioning requires protected ancestors; retain that production guard.
+          sudo chown root:root /opt /srv
+          sudo chmod 0755 /opt /srv
       - name: Verify real SSH, signed offline install, lost acknowledgement and protected native GUI progress
         run: >-
           uv run --locked python -m pytest -q
@@ -60,7 +69,7 @@ jobs:
           from pathlib import Path
           from xml.etree import ElementTree
           cases = list(ElementTree.parse('artifacts/remote-prepare/acceptance.xml').iter('testcase'))
-          if len(cases) < 38 or any(case.find(tag) is not None for case in cases for tag in ('skipped','failure','error')):
+          if len(cases) < 45 or any(case.find(tag) is not None for case in cases for tag in ('skipped','failure','error')):
               raise SystemExit('Actual SSH, SQL and Qt preparation acceptance must execute without skips')
           for name in ('actual-ssh.json','native-http-sql.json'):
               if not Path('artifacts/remote-prepare',name).is_file():

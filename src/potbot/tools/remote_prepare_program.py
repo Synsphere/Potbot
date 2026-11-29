@@ -59,6 +59,9 @@ def directory(
     try:
         for part in path.parts[1:]:
             created = False
+            parent = os.fstat(descriptor)
+            if parent.st_uid != 0 or parent.st_mode & 0o022:
+                raise Refused("native_directory_parent_not_protected")
             try:
                 next_descriptor = os.open(
                     part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=descriptor
@@ -71,10 +74,6 @@ def directory(
                 next_descriptor = os.open(
                     part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=descriptor
                 )
-            parent = os.fstat(descriptor)
-            if parent.st_uid != 0 or parent.st_mode & 0o022:
-                os.close(next_descriptor)
-                raise Refused("native_directory_parent_not_protected")
             os.close(descriptor)
             descriptor = next_descriptor
         found = os.fstat(descriptor)
@@ -445,13 +444,26 @@ def main(value: dict[str, Any]) -> dict[str, Any]:
         try:
             try:
                 os.mkdir("models", mode=0o750, dir_fd=root_fd)
+                models_created = True
             except FileExistsError:
-                pass
+                models_created = False
             models_fd = os.open(
                 "models", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=root_fd
             )
-            os.fchown(models_fd, workspace.pw_uid, workspace.pw_gid)
-            os.close(models_fd)
+            try:
+                if models_created:
+                    os.fchown(models_fd, workspace.pw_uid, workspace.pw_gid)
+                    os.fchmod(models_fd, 0o750)
+                else:
+                    info = os.fstat(models_fd)
+                    if (info.st_uid, info.st_gid, stat.S_IMODE(info.st_mode)) != (
+                        workspace.pw_uid,
+                        workspace.pw_gid,
+                        0o750,
+                    ):
+                        raise Refused("native_models_directory_changed")
+            finally:
+                os.close(models_fd)
             try:
                 ignored_fd = os.open(
                     ".gitignore",
@@ -510,6 +522,7 @@ def main(value: dict[str, Any]) -> dict[str, Any]:
                     "--isolated",
                     "--disable-pip-version-check",
                     "install",
+                    "--force-reinstall",
                     "--no-input",
                     "--no-index",
                     "--no-compile",
@@ -535,6 +548,7 @@ def main(value: dict[str, Any]) -> dict[str, Any]:
             installed.append({**package["pin"], "installedTreeSha256": tree_digest(environment)})
         state["packages"] = installed
         state["phase"] = "prepared"
+        verify_resources(state, root, node, target)
         save(path, state)
         return {"ok": True, "nonce": value["nonce"], "receipt": result_receipt(state)}
     finally:

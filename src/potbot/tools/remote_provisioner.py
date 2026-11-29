@@ -176,7 +176,7 @@ class NativeProvisioner:
             accepted["requestId"],
             "preparing",
             "checking_original_native_attempt"
-            if reconcile
+            if reconcile or resume
             else "verified_material_before_native_apply",
         )
         try:

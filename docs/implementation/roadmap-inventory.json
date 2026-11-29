@@ -1748,12 +1748,12 @@
     },
     {
       "path": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "sha256": "3ffa8aa1beeddb69d9c565c3d7cdb72189d6437b853009aa6ecbcd763bd6032e",
-      "bytes": 9041,
+      "sha256": "2a195ac9c67bcdcfff95264ad19087993991b521d2ce614dd61c0cf0a420c1bb",
+      "bytes": 9815,
       "kind": "narrative_text",
-      "text_sha256": "3ffa8aa1beeddb69d9c565c3d7cdb72189d6437b853009aa6ecbcd763bd6032e",
-      "characters": 9037,
-      "lines": 160,
+      "text_sha256": "2a195ac9c67bcdcfff95264ad19087993991b521d2ce614dd61c0cf0a420c1bb",
+      "characters": 9811,
+      "lines": 171,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37225,12 +37225,12 @@
     },
     {
       "path": ".github/workflows/remote-prepare.yml",
-      "sha256": "43e866e1943c4415167c8a395aac47e992bf735015bd79152706feae4e351753",
-      "bytes": 5107,
+      "sha256": "10d4976b9386eb5c50070523c38a8f8f373aff7548132b48e5fac51b6b726109",
+      "bytes": 5551,
       "kind": "narrative_text",
-      "text_sha256": "43e866e1943c4415167c8a395aac47e992bf735015bd79152706feae4e351753",
-      "characters": 5107,
-      "lines": 84,
+      "text_sha256": "10d4976b9386eb5c50070523c38a8f8f373aff7548132b48e5fac51b6b726109",
+      "characters": 5551,
+      "lines": 93,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37494,7 +37494,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "9b3ef4d6c9c3b48d79c1ff30cd4eb772f1d76d92f16bd2be6346b5b00ff803d6",
+  "review_sha256": "9965bf9f8bb10431fc8d7b67c7b770a6292c3e1a766344e5436cf4765eee00ea",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119092,8 +119092,8 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:64-105",
-      "sha256": "40afd619caf0b336dff14f9bce957058582ea4cffae0edf56940244fccba8b82",
+      "locator": "line:64-108",
+      "sha256": "b515b6b57d07501c06f4cf1b1b7a11b7931bf5e37266069cdf83ea4fd890ff82",
       "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first",
       "review_families": [
         "native-remote-workspaces"
@@ -119101,8 +119101,8 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:106-129",
-      "sha256": "7148ed7feebfffc9dfa32fa005b18d4f874a616ca9c0c305019c9dd041665496",
+      "locator": "line:109-136",
+      "sha256": "76d6cddb4f5a43af6c876bbfc94171ac474d793a595878d0e2298248c98bebe8",
       "excerpt": "## Reconnect without replaying installation\n\n![Actual Qt controls for reconciling an interrupted original attempt](../images/native-remote-prepare-recovery.png)",
       "review_families": [
         "native-remote-workspaces"
@@ -119110,8 +119110,8 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:130-160",
-      "sha256": "6e7eb576f548c108a6cdb800a7be611d501617a39baf5a90eb107721a40beaca",
+      "locator": "line:137-171",
+      "sha256": "a781158e6fc08f452e66b17615f1819235af28a9a551e7f2ca6f97f8290e0356",
       "excerpt": "## Authority and verification boundaries\n\n`POST /v1/ui/swarm/provisioning/requests` requires the existing bearer,\nworkspace/principal scope, allowed Origin, set",
       "review_families": [
         "native-remote-workspaces"
@@ -133500,8 +133500,8 @@
         {
           "path": "src/potbot/tools/remote_provisioner.py",
           "symbol": "NativeProvisioner",
-          "sha256": "6f4aa4eecc7a35042ad5a2ce40fbf54282e98b217fc1bbfa9e889b9f9c963773",
-          "basis": "Setup HMAC plus native owner/admin receipts, stable attempt IDs and explicit checkpoint continuation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ae0bffe3459b03de2b305e551a7ff01b084ba57bde13254dc6e7eb5747998f47",
+          "basis": "Setup HMAC plus native owner/admin receipts, stable attempt IDs and explicit checkpoint continuation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "src/potbot/tools/remote_release_material.py",
@@ -133512,8 +133512,8 @@
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
           "symbol": "main",
-          "sha256": "29d64516da3116e262b9528eb0e53e3026129af4cece70e660e76cb6be581f6f",
-          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation."
+          "sha256": "06d96919f82c5b33b85b061f85d02d3afab38aa9c0416bf447bcf32c6afb36a7",
+          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ],
       "tests": [
@@ -133574,8 +133574,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "ee7dd68e0c89897769aadf3070d69ffe8335de6f8698577019343a56482fdcaf",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "78f4428504449c85a9ad7f4589fa9dd044c7613dcc63d3f36f0205c8d3906307",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },

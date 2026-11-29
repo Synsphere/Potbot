@@ -82,6 +82,9 @@ The installer creates dedicated service/workspace accounts, the project and
 and versioned virtual environments. Installation uses hashed requirements,
 binary wheels and `--no-index`; it runs no source builds or model downloads.
 Existing conflicting accounts, paths or bytes cause a hold.
+System-directory ancestors must be root-owned and unwritable by other users.
+The installer checks each parent before creating a child; it does not repair
+permissions on existing host paths.
 
 The offline release cache has
 `COMPONENT/MANIFEST_SHA256/{manifest.json,signature.json,payload.zip}`. The manifest
@@ -123,6 +126,10 @@ installed package-tree hashes. It does not install again.
 
 If incomplete, review its checkpoint and confirm **Resume original checkpoint**.
 A fresh status check must match the exact checkpoint hash before continuing.
+An incomplete attempt reinstalls the exact verified offline wheels so an
+interrupted package write cannot be accepted merely because metadata exists.
+Retained accounts, model permissions and the ignore rule are verified before
+the installer records a prepared checkpoint.
 Another boot UUID, changed resource, changed bytes or active native lease holds
 the operation for reconciliation. Boot changes are deliberately not silently
 requalified in this increment.
@@ -141,12 +148,16 @@ the original command, review hash, attempt, manifest, boot and package pins.
 The HTTP service holds no administrative connection or SSH credential.
 
 The focused Windows regression run passes 116 native/settings/planning/authority
-cases; a separate 27-case security run verifies exact proofs, stale observations,
+cases; a separate 51-case SSH/security/storage run verifies exact proofs, stale observations,
 bounded SSH child processes, private journal recovery and real Ed25519 bundle
 verification. Required CI additionally runs genuine PostgreSQL/HTTP/Qt acceptance
 and real SSH/offline pip preparation on an ephemeral Ubuntu runner. Its generated
 keys, owner IDs and tiny signed packages are fixtures. Read the actual CI receipts
 before treating those jobs as passed.
+The disposable target's standard directory permissions are explicitly secured
+before testing. A deliberately unsafe project parent must still be refused
+without creating its child; explicit checkpoint resume then uses the same
+attempt, and a lost completion reply is reconciled without reinstalling.
 
 This task also authenticated the user-nominated existing LAN host using its
 previously pinned key and existing native identity. Only the read-only inspection

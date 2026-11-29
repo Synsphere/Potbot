@@ -108,7 +108,42 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
             ssh_fingerprint=fingerprint,
             credential_reference=f"secret://remote-nodes/{node_id}/ssh",
         )
-        root = "/srv/potbot/workspaces/" + uuid4().hex
+        unsafe_parent = "/srv/potbot/workspaces/" + uuid4().hex
+        root = unsafe_parent + "/workspace"
+        subprocess.run(
+            [
+                "sudo",
+                "-n",
+                "install",
+                "-d",
+                "-o",
+                "root",
+                "-g",
+                "root",
+                "-m",
+                "0755",
+                "/srv/potbot/workspaces",
+            ],
+            check=True,
+            timeout=5,
+        )
+        subprocess.run(
+            [
+                "sudo",
+                "-n",
+                "install",
+                "-d",
+                "-o",
+                "root",
+                "-g",
+                "root",
+                "-m",
+                "0777",
+                unsafe_parent,
+            ],
+            check=True,
+            timeout=5,
+        )
         selected["input"]["project_root"] = root
         store = CredentialStore("disposable-ssh", backend=MemoryVault())
         remote = registration(node)
@@ -138,6 +173,31 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
 
         accepted["manifestSha256"] = plan_from_value(accepted["input"])["manifest_sha256"]
         operations.request(app_env.context, accepted, SETUP)
+        refused = operator.process(accepted["requestId"])
+        assert (
+            refused["state"] == "needs_reconciliation"
+            and refused["reason"] == "native_directory_parent_not_protected"
+        )
+        assert not Path(root).exists(), "No directory may be created below an unsafe parent"
+        # Only the test's newly created parent is repaired, by its fixture owner.
+        subprocess.run(["sudo", "-n", "chmod", "0755", unsafe_parent], check=True, timeout=5)
+        reconcile = {
+            "requestId": str(uuid4()),
+            "action": "reconcile",
+            "confirm": True,
+            "sourceRequestId": accepted["requestId"],
+            "sourceReviewSha256": content_hash(accepted),
+        }
+        operations.request(app_env.context, reconcile, SETUP)
+        checkpoint = operator.process(reconcile["requestId"])
+        assert checkpoint["receipt"]["phase"] == "accounts", checkpoint["reason"]
+        resume = {
+            **reconcile,
+            "requestId": str(uuid4()),
+            "action": "resume",
+            "checkpointSha256": checkpoint["receipt"]["checkpointSha256"],
+        }
+        operations.request(app_env.context, resume, SETUP)
         actual_prepare = ssh.prepare
         acknowledged = []
 
@@ -151,20 +211,15 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
             return value
 
         ssh.prepare = lose_first_reply
-        unconfirmed = operator.process(accepted["requestId"])
+        unconfirmed = operator.process(resume["requestId"])
         assert unconfirmed["state"] == "needs_reconciliation", unconfirmed["reason"]
         assert len(acknowledged) == 1, unconfirmed["reason"]
-        reconcile = {
-            "requestId": str(uuid4()),
-            "action": "reconcile",
-            "confirm": True,
-            "sourceRequestId": accepted["requestId"],
-            "sourceReviewSha256": content_hash(accepted),
-        }
+        reconcile = {**reconcile, "requestId": str(uuid4())}
         operations.request(app_env.context, reconcile, SETUP)
         completed = operator.process(reconcile["requestId"])
         assert completed["state"] == "prepared", completed["reason"]
         assert completed["receipt"] == acknowledged[0]
+        assert completed["receipt"]["attemptId"] == checkpoint["receipt"]["attemptId"]
         assert (
             not completed["receipt"]["servicesActivated"]
             and not completed["receipt"]["runtimeQualified"]
@@ -191,7 +246,7 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
                 "-I",
                 "-B",
                 "-c",
-                "import pathlib,sys;p=pathlib.Path(sys.argv[1]);assert (p/'models').is_dir();assert (p/'.gitignore').read_text()=='models/\\n'",
+                "import pathlib,sys;p=pathlib.Path(sys.argv[1]);assert (p/'models').is_dir();assert (p/'.gitignore').read_text().splitlines()==['models/']",
                 root,
             ],
             check=True,
@@ -201,7 +256,11 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
         subprocess.run(["sudo", "-n", "chmod", "0700", root + "/models"], check=True, timeout=5)
         changed = {**reconcile, "requestId": str(uuid4())}
         operations.request(app_env.context, changed, SETUP)
-        assert operator.process(changed["requestId"])["state"] != "prepared"
+        tampered = operator.process(changed["requestId"])
+        assert (
+            tampered["state"] != "prepared"
+            and tampered["reason"] == "native_models_directory_changed"
+        )
         evidence = Path("artifacts/remote-prepare/actual-ssh.json")
         evidence.parent.mkdir(parents=True, exist_ok=True)
         evidence.write_text(
@@ -210,6 +269,8 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
                     "fixture": "Ephemeral Ubuntu CI host; real SSH/pip/SQL, synthetic packages and all identities",
                     "authenticatedSSH": True,
                     "lostAcknowledgementReconciled": True,
+                    "unsafeParentRejectedBeforeDirectoryCreation": True,
+                    "sameCheckpointResumed": True,
                     "sameAttempt": completed["receipt"]["attemptId"]
                     == acknowledged[0]["attemptId"],
                     "changedResourceRejected": True,
