@@ -14,8 +14,8 @@ from potbot.syn_release.commands import SynPublicCommands
 def custody_policy() -> dict[str, object]:
     return {
         "repository": "Synsphere/syn",
-        "version": "0.11.0",
-        "minimum_version": "0.11.0",
+        "version": windows_custody.SYN_HOST_CUSTODY_VERSION,
+        "minimum_version": windows_custody.SYN_HOST_CUSTODY_VERSION,
         "source_commit": windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT,
         "manifest_sha256": windows_custody.SYN_HOST_CUSTODY_MANIFEST_SHA256,
         "public_key": windows_custody.SYN_RELEASE_PUBLIC_KEY,
@@ -24,14 +24,14 @@ def custody_policy() -> dict[str, object]:
     }
 
 
-def test_windows_custody_pins_exact_signed_syn_0110_release() -> None:
-    assert windows_custody.SYN_HOST_CUSTODY_VERSION == "0.11.0"
+def test_windows_custody_pins_exact_signed_syn_0111_release() -> None:
+    assert windows_custody.SYN_HOST_CUSTODY_VERSION == "0.11.1"
     assert (
-        windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT == "3ed8a43c7e08480b4e5ce13c9e4720c3001b70dc"
+        windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT == "06f1227ecefd78792b5524dd5b46ab5e8b78284c"
     )
     assert (
         windows_custody.SYN_HOST_CUSTODY_MANIFEST_SHA256
-        == "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e"
+        == "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc"
     )
     assert set(windows_custody._SOURCE_FILES) == {
         "pyproject.toml",
@@ -43,6 +43,7 @@ def test_windows_custody_pins_exact_signed_syn_0110_release() -> None:
         "syn_host_custody/merkle.py",
         "syn_host_custody/owner.py",
         "syn_host_custody/peer_record.py",
+        "syn_host_custody/selected_key.py",
     }
 
 
@@ -50,7 +51,7 @@ def test_windows_custody_policy_refuses_any_other_syn_release() -> None:
     windows_custody.require_windows_custody_policy(custody_policy())
     changed = custody_policy()
     changed["version"] = "0.10.1"
-    with pytest.raises(StateMismatchError, match="exact signed Syn 0.11.0"):
+    with pytest.raises(StateMismatchError, match="exact signed Syn 0.11.1"):
         windows_custody.require_windows_custody_policy(changed)
 
 
@@ -138,7 +139,7 @@ def test_live_parent_keystore_quiesces_the_exact_legacy_task_before_vault_open()
         "runtime = prepare_windows_host_custody(manager.root)",
         source.index("def windows_host_custody"),
     )
-    assert 'manager.root / "parent-keystore-authority.log"' in source
+    assert 'log_root / "parent-keystore-authority.log"' in source
 
 
 def test_parent_keystore_server_waits_for_retired_vault_owner() -> None:
@@ -183,3 +184,17 @@ def test_host_custody_service_install_does_not_start_before_windows_broker() -> 
     source = Path(system_service.__file__).read_text(encoding="utf-8")
     assert '["/usr/bin/systemctl", "--user", "disable", "--now", path.name]' in source
     assert '"enabled_awaiting_host_custody"' in source
+
+
+def test_previous_operator_policy_stays_exactly_pinned():
+    legacy = {
+        **custody_policy(),
+        "version": "0.11.0",
+        "minimum_version": "0.11.0",
+        "source_commit": "3ed8a43c7e08480b4e5ce13c9e4720c3001b70dc",
+        "manifest_sha256": "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e",
+    }
+    windows_custody.require_windows_custody_policy(legacy)
+    legacy["source_commit"] = windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT
+    with pytest.raises(StateMismatchError):
+        windows_custody.require_windows_custody_policy(legacy)

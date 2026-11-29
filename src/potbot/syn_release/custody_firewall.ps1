@@ -101,12 +101,44 @@ function Assert-LiveEndpoint($Request) {
         $process = Get-CimInstance Win32_Process -Filter ('ProcessId=' + $process.ParentProcessId)
     }
     if (-not $found) { throw ('Potbot ' + $purpose + ' listener does not belong to this Potbot startup') }
-    return $program
+    $image = Get-ProcessImage $listeners[0].OwningProcess
+    if ($image -notmatch '^[A-Za-z]:\\(?:.*\\)?pythonw?\.exe$') {
+        throw 'The verified listener does not have a local Python executable'
+    }
+    return @{ reported = $program; image = $image }
+}
+
+function Get-ProcessImage([int]$ProcessId) {
+    # WMI can report the uv directory alias. Query the loaded image itself so
+    # a later change to the junction cannot change which rules we repair.
+    if (-not ('Potbot.FirewallNative' -as [type])) {
+        Add-Type -Namespace Potbot -Name FirewallNative -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)]
+public static extern Microsoft.Win32.SafeHandles.SafeProcessHandle OpenProcess(uint access, bool inherit, uint processId);
+[System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+public static extern bool QueryFullProcessImageNameW(Microsoft.Win32.SafeHandles.SafeProcessHandle process, uint flags, System.Text.StringBuilder path, ref uint length);
+'@
+    }
+    $process = [Potbot.FirewallNative]::OpenProcess(0x1000, $false, $ProcessId)
+    try {
+        if ($process.IsInvalid) {
+            throw [ComponentModel.Win32Exception]::new([Runtime.InteropServices.Marshal]::GetLastWin32Error())
+        }
+        $path = New-Object Text.StringBuilder 32768
+        [uint32]$length = $path.Capacity
+        if (-not [Potbot.FirewallNative]::QueryFullProcessImageNameW($process, 0, $path, [ref]$length)) {
+            throw [ComponentModel.Win32Exception]::new([Runtime.InteropServices.Marshal]::GetLastWin32Error())
+        }
+        return $path.ToString()
+    } finally {
+        $process.Dispose()
+    }
 }
 
 function Get-FirewallPlan($Request) {
     $identity = Get-FirewallIdentity $Request
-    $program = Assert-LiveEndpoint $Request
+    $listener = Assert-LiveEndpoint $Request
+    $program = $listener.image
     $name = $identity.name
     $description = $identity.description
     $own = @(Get-NetFirewallRule -PolicyStore PersistentStore -Name $name `
@@ -196,7 +228,7 @@ function Get-FirewallPlan($Request) {
         }
     }
     return @{
-        profile = $identity.profile; program = $program; name = $name
+        profile = $identity.profile; program = $program; reported_program = $listener.reported; name = $name
         description = $description; blocks = @($blocks); own = $own
         group = $identity.group; display_name = $identity.display_name
         repair = ($blocks.Count -gt 0 -or ($allowed -band $mask) -ne $mask)
@@ -224,7 +256,10 @@ function Invoke-FirewallRepair($Request, $Plan) {
         }
     }
     try {
-        $null = Assert-LiveEndpoint $Request
+        $listener = Assert-LiveEndpoint $Request
+        if ($listener.reported -ne $Plan.reported_program -or $listener.image -ne $Plan.program) {
+            throw 'The live listener executable changed during firewall repair'
+        }
         $parameters = @{
             PolicyStore='PersistentStore'; Name=$Plan.name; Enabled='True'; Action='Allow'
             Direction='Inbound'; Profile='Any'; Protocol='TCP'; LocalPort='Any'
@@ -336,7 +371,7 @@ if ($RequestBase64) {
                 operation='complete'; message=''; repair=$plan.repair
             }
         } else {
-            @{profile=$plan.profile; repair=$plan.repair; program=$plan.program;
+            @{profile=$plan.profile; repair=$plan.repair; program=$plan.reported_program;
                 blocks=@($plan.blocks)} | ConvertTo-Json -Compress
         }
     } catch {

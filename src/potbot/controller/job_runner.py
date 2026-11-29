@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 from potbot.controller.jobs import JobService
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import DomainError, RevisionConflictError
+from potbot.domain.errors import DomainError, InvalidInputError, RevisionConflictError
 from potbot.domain.jobs import CHECK_JOB, COG_JOB, JobLease
 from potbot.models.hosted_gateway import HostedAdmissionError, HostedInferenceGateway
 
@@ -27,10 +27,28 @@ class HostedJobRunner:
         *,
         native_cogs: NativeCogDispatcher | None = None,
         operation_setup_token: Callable[[], str | None] | None = None,
+        job_types: tuple[str, ...] | None = None,
     ) -> None:
         self.jobs, self.gateway, self.logger = jobs, gateway, logger
         self.native_cogs = native_cogs
         self.operation_setup_token = operation_setup_token
+        self.job_types = job_types
+        self._claim_kinds()
+
+    def _claim_kinds(self) -> tuple[str, ...]:
+        available: tuple[str, ...] = ("model.generate", CHECK_JOB)
+        if self.native_cogs is not None:
+            available += (COG_JOB,)
+        selected = available if self.job_types is None else self.job_types
+        if (
+            type(selected) is not tuple
+            or not selected
+            or any(not isinstance(kind, str) for kind in selected)
+            or len(set(selected)) != len(selected)
+            or any(kind not in available for kind in selected)
+        ):
+            raise InvalidInputError("Worker job types must select distinct configured handlers.")
+        return selected
 
     def _finish(
         self, context: WorkspaceContext, lease: JobLease, state: str, **kwargs: Any
@@ -44,10 +62,7 @@ class HostedJobRunner:
             return self.jobs.inspect(context, lease.job_id)
 
     def run_once(self, context: WorkspaceContext, worker_id: str) -> dict[str, Any] | None:
-        kinds: tuple[str, ...] = ("model.generate", CHECK_JOB)
-        if self.native_cogs is not None:
-            kinds += (COG_JOB,)
-        lease = self.jobs.claim(context, worker_id, kinds=kinds, lease_seconds=45)
+        lease = self.jobs.claim(context, worker_id, kinds=self._claim_kinds(), lease_seconds=45)
         if lease is None:
             return None
         stopped, abort = threading.Event(), threading.Event()

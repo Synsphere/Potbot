@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any, TypedDict
 from uuid import UUID
 
-from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
+from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
 from potbot.tools.temporary import TemporaryDirectory
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 
@@ -313,10 +313,14 @@ def _ensure_scoped_launcher(
         raise CapabilityUnavailableError("Scoped worker launcher could not be provisioned")
 
 
-def _resolve_image_digest(image_source: str) -> str:
+def _resolve_image_digest(image_source: str, *, variant: str = "system-v1") -> str:
     if _COMMIT.fullmatch(image_source) is None:
         raise InvalidInputError("Sandbox image source commit is invalid")
-    tag = f"{IMAGE}:system-v1-{image_source}-amd64"
+    from potbot.sandbox_image_selection import SIGNERS
+
+    if variant not in SIGNERS:
+        raise InvalidInputError("Sandbox image variant is not supported")
+    tag = f"{IMAGE}:{variant}-{image_source}-amd64"
     for attempt in range(120):
         try:
             result = subprocess.run(
@@ -421,15 +425,25 @@ def _verify_image(
     service: pwd.struct_passwd,
     *,
     consumer_commit: str,
+    variant: str = "system-v1",
+    expected_digest: str | None = None,
 ) -> tuple[Path, dict[str, str]]:
-    image_digest = _resolve_image_digest(image_source)
+    from potbot.sandbox_image_selection import SIGNERS
+
+    image_digest = (
+        _resolve_image_digest(image_source)
+        if variant == "system-v1"
+        else _resolve_image_digest(image_source, variant=variant)
+    )
+    if expected_digest is not None and image_digest != expected_digest:
+        raise CapabilityUnavailableError("Sandbox image differs from administrator selection")
     ref = f"{IMAGE}@sha256:{image_digest}"
     _run(
         [
             str(COSIGN),
             "verify",
             "--certificate-identity",
-            IMAGE_SIGNER,
+            SIGNERS[variant],
             "--certificate-oidc-issuer",
             "https://token.actions.githubusercontent.com",
             ref,
@@ -730,6 +744,22 @@ def _finalize(args: argparse.Namespace) -> int:
         qualification=qualification,
     )
 
+    entrypoints = {}
+    if getattr(args, "image_variant", "system-v1") == "pixelcue-v1":
+        from potbot.tools.pixelcue_worker import EXECUTABLE
+
+        executable = rootfs / Path(EXECUTABLE).relative_to("/")
+        info = executable.lstat()
+        if (
+            executable.resolve(strict=True) != executable
+            or not stat.S_ISREG(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & 0o022
+            or not info.st_mode & 0o111
+            or not 0 < info.st_size <= 65536
+        ):
+            raise CapabilityUnavailableError("PixelCue image worker has unsafe executable pins")
+        entrypoints[EXECUTABLE] = _sha(executable)
     manifest = private / "operator.json"
     _write_private(
         manifest,
@@ -739,6 +769,7 @@ def _finalize(args: argparse.Namespace) -> int:
             "qualification_sha256": qualification,
             "rootfs": str(rootfs),
             **{name: str(value) for name, value in paths.items()},
+            **({"tool_entrypoints": entrypoints} if entrypoints else {}),
         },
     )
     _write_private(
@@ -848,12 +879,17 @@ def _prepare(args: argparse.Namespace) -> int:
     _ensure_scoped_launcher(source, python, service, auditor)
 
     _qualification_stage("sandbox-image")
+    from potbot.sandbox_image_selection import installed_selection
+
+    selection = installed_selection(UUID(args.workspace_id), args.image_source)
     rootfs, image = _verify_image(
         source,
         args.source_sha256,
-        args.image_source,
+        selection.source_commit,
         service,
         consumer_commit=args.consumer_commit,
+        variant=selection.variant,
+        expected_digest=selection.image_digest,
     )
 
     _qualification_stage("workspace-state")
@@ -861,7 +897,18 @@ def _prepare(args: argparse.Namespace) -> int:
     private = base / "private"
     home = base / "home"
     staging = base / "model-staging"
-    models = base / "models"
+    models = selection.pixelcue_models_root or base / "models"
+    if selection.pixelcue_models_root is not None:
+        info = models.lstat()
+        if (
+            models.resolve(strict=True) != models
+            or not stat.S_ISDIR(info.st_mode)
+            or info.st_uid != service.pw_uid
+            or info.st_mode & 0o022
+        ):
+            raise CapabilityUnavailableError(
+                "Selected PixelCue model root is redirected or writable by others"
+            )
     tools = base / "tools"
     ai = base / "ai"
     past = base / "ai-past"
@@ -875,7 +922,8 @@ def _prepare(args: argparse.Namespace) -> int:
         (ai, service.pw_gid, 0o775),
         (past, service.pw_gid, 0o700),
     ):
-        _ensure_directory(path, service.pw_uid, gid, mode)
+        if path != selection.pixelcue_models_root:
+            _ensure_directory(path, service.pw_uid, gid, mode)
     _ensure_directory(home / ".tmp", service.pw_uid, service.pw_gid, 0o700)
 
     _qualification_stage("finalize")
@@ -904,6 +952,8 @@ def _prepare(args: argparse.Namespace) -> int:
         image["source"],
         "--qualification-sha256",
         image["qualification"],
+        "--image-variant",
+        selection.variant,
         "--xpra-binary",
         str(xpra),
         "--xpra-sha256",
@@ -1343,6 +1393,9 @@ def main(argv: list[str] | None = None) -> int:
     finalize.add_argument("--rootfs", required=True)
     finalize.add_argument("--image-digest", required=True)
     finalize.add_argument("--image-source", required=True)
+    finalize.add_argument(
+        "--image-variant", choices=("system-v1", "pixelcue-v1"), default="system-v1"
+    )
     finalize.add_argument("--qualification-sha256", required=True)
     finalize.add_argument("--xpra-binary", required=True)
     finalize.add_argument("--xpra-sha256", required=True)
@@ -1365,6 +1418,7 @@ def main(argv: list[str] | None = None) -> int:
             return _finalize(args)
         return _run_core(args)
     except (
+        ScopeDeniedError,
         CapabilityUnavailableError,
         InvalidInputError,
         OSError,

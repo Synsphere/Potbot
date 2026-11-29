@@ -18,6 +18,17 @@ function Assert-Throws([scriptblock]$Operation, [string]$Message) {
     }
     throw ('Expected failure: ' + $Message)
 }
+
+if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
+    $self = [Diagnostics.Process]::GetCurrentProcess()
+    try {
+        Assert-Equal (Get-ProcessImage $self.Id).ToLowerInvariant() `
+            $self.MainModule.FileName.ToLowerInvariant() 'Read the live executable image in native PowerShell'
+    } finally {
+        $self.Dispose()
+    }
+}
+
 function New-TestRule([string]$Name, [string]$Program = 'C:\uv\python.exe') {
     [pscustomobject]@{
         Name=$Name; DisplayName=$Name; Enabled='True'; Direction='Inbound'; Action='Block'
@@ -34,6 +45,7 @@ function New-TestRule([string]$Name, [string]$Program = 'C:\uv\python.exe') {
     }
 }
 $script:LiveProgram = 'C:\uv\python.exe'
+$script:ResolvedProgram = $null
 $script:CreatedRuleName = ''
 $script:ActiveReadbackDelay = 0
 $script:ActiveQueries = 0
@@ -42,7 +54,10 @@ $script:FailDisableName = ''
 $script:FailEnableName = ''
 $script:FailRemove = $false
 function Start-Sleep { param($Milliseconds) $script:ReadbackSleeps += $Milliseconds }
-function Assert-LiveEndpoint($Request) { return $script:LiveProgram }
+function Assert-LiveEndpoint($Request) {
+    $image = if ($script:ResolvedProgram) { $script:ResolvedProgram } else { $script:LiveProgram }
+    return @{ reported=$script:LiveProgram; image=$image }
+}
 function Get-NetIPAddress { [pscustomobject]@{ InterfaceIndex=1 } }
 function Get-NetConnectionProfile { [pscustomobject]@{ NetworkCategory='Private' } }
 function Get-NetFirewallProfile { $script:Profiles }
@@ -159,6 +174,25 @@ $null = Invoke-FirewallRepair $request (Get-FirewallPlan $request)
 Assert-Equal (Get-FirewallPlan $request).repair $false 'Owned rule must track the new WSL peer'
 Assert-Equal @($script:Rules | Where-Object Action -eq 'Allow').Count 1 'Repair must update its own rule'
 $request.guest_address = '172.27.44.68'
+
+$script:ResolvedProgram = 'C:\uv\versioned\python.exe'
+$versionedBlock = New-TestRule 'versioned-block' $script:ResolvedProgram
+$otherVersionBlock = New-TestRule 'other-version-block' 'C:\uv\different-version\python.exe'
+$script:Rules = @($versionedBlock, $otherVersionBlock, $unrelated)
+$plan = Get-FirewallPlan $request
+Assert-Equal @($plan.blocks) @('versioned-block') 'Match the loaded executable instead of its alias'
+Assert-Equal $plan.reported_program $script:LiveProgram 'Keep the process identity reported to the controller'
+Assert-Equal $plan.program $script:ResolvedProgram 'The managed rule must use the final executable path'
+$script:ResolvedProgram = 'C:\uv\different-version\python.exe'
+Assert-Throws { Invoke-FirewallRepair $request $plan } 'live listener executable changed'
+Assert-Equal $versionedBlock.Enabled 'True' 'An image change must prevent firewall mutation'
+$script:ResolvedProgram = $plan.program
+$null = Invoke-FirewallRepair $request $plan
+$ownedAllow = $script:Rules | Where-Object Name -eq $plan.name
+Assert-Equal $ownedAllow.Application.Program $plan.program 'Firewall repair must grant the resolved executable'
+Assert-Equal $unrelated.Enabled 'True' 'An unrelated executable must stay blocked'
+Assert-Equal $otherVersionBlock.Enabled 'True' 'A different uv version must stay blocked'
+$script:ResolvedProgram = $null
 
 foreach ($source in @('GroupPolicy', 'Generated')) {
     $block = New-TestRule 'managed-block'; $block.PolicyStoreSourceType = $source
@@ -284,8 +318,13 @@ $script:FailRemove = $false
 # process that happens to reuse the same port/PID.
 $script:StartTime = [datetime]'2026-11-25T03:00:00Z'
 $script:ListenerImage = 'C:\uv\python.exe'
+$script:LoadedImage = 'C:\uv\versioned\python.exe'
 $script:Ancestor = 800
 function Get-Process { [pscustomobject]@{ StartTime=$script:StartTime } }
+function Get-ProcessImage([int]$ProcessId) {
+    Assert-Equal $ProcessId 900 'Query the image of the process that actually owns the socket'
+    return $script:LoadedImage
+}
 function Get-NetTCPConnection { [pscustomobject]@{ OwningProcess=900 } }
 function Get-CimInstance {
     param($Class, $Filter)
@@ -303,7 +342,9 @@ $live = [pscustomobject]@{
     controller_created=$script:StartTime.ToUniversalTime().ToFileTimeUtc().ToString()
     programs=@('C:\venv\python.exe', 'C:\uv\python.exe')
 }
-Assert-Equal (& $script:ValidateEndpoint $live) 'C:\uv\python.exe' 'Resolve actual child Python'
+$actual = & $script:ValidateEndpoint $live
+Assert-Equal $actual.reported $script:ListenerImage 'Anchor the reported image to the prepared runtime'
+Assert-Equal $actual.image $script:LoadedImage 'Resolve actual child Python'
 $script:StartTime = $script:StartTime.AddSeconds(1)
 Assert-Throws { & $script:ValidateEndpoint $live } 'startup owner has changed'
 $script:StartTime = $script:StartTime.AddSeconds(-1)
@@ -315,7 +356,7 @@ Assert-Throws { & $script:ValidateEndpoint $live } 'does not belong to this Potb
 $live | Add-Member -NotePropertyName purpose -NotePropertyValue 'database'
 $live.controller_pid = 900
 $live.authority_pid = 900
-Assert-Equal (& $script:ValidateEndpoint $live) 'C:\uv\python.exe' 'Same-process relay ownership'
+Assert-Equal (& $script:ValidateEndpoint $live).image $script:LoadedImage 'Same-process relay ownership'
 $script:StartTime = $script:StartTime.AddSeconds(1)
 Assert-Throws { & $script:ValidateEndpoint $live } 'startup owner has changed'
 Write-Output 'Custody firewall policy tests passed.'

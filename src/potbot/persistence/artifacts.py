@@ -15,7 +15,7 @@ from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Protocol
+from typing import TYPE_CHECKING, Any, BinaryIO, Protocol
 from uuid import UUID, uuid4, uuid5
 
 from potbot.domain.auth import WorkspaceContext
@@ -65,7 +65,7 @@ class LocalArtifactBackend:
     """Local immutable objects; path components are opened without symlink traversal."""
 
     name = "local-v1"
-    supports_range_reads = os.name == "posix"
+    supports_range_reads = os.name in {"posix", "nt"}
     supports_chunk_uploads = os.name == "posix"
 
     def __init__(
@@ -120,6 +120,21 @@ class LocalArtifactBackend:
         finally:
             os.close(descriptor)
 
+    @contextmanager
+    def _read_stream(self, locator: str) -> Iterator[BinaryIO]:
+        if os.name == "nt":
+            from potbot.persistence.windows_artifact_read import artifact_stream
+
+            with artifact_stream(self.root, self.root / locator) as stream:
+                yield stream
+            return
+        with self._directory(locator, create=False) as (directory, filename):
+            descriptor = os.open(
+                filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory
+            )
+            with os.fdopen(descriptor, "rb") as stream:
+                yield stream
+
     def publish(self, workspace_id: UUID, data: bytes) -> PublishedArtifact:
         if not isinstance(data, bytes) or len(data) > self.max_bytes:
             raise InvalidInputError("Artifact payload must be bytes within the size limit.")
@@ -167,18 +182,11 @@ class LocalArtifactBackend:
         ):
             raise ArtifactIntegrityError("Artifact locator or size failed validation.")
         try:
-            with self._directory(expected, create=False) as (directory, filename):
-                descriptor = os.open(
-                    filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory
-                )
-                with os.fdopen(descriptor, "rb") as stream:
-                    metadata = os.fstat(stream.fileno())
-                    if (
-                        not stat.S_ISREG(metadata.st_mode)
-                        or metadata.st_size != artifact.byte_length
-                    ):
-                        raise ArtifactIntegrityError("Artifact size or file type has changed.")
-                    data = stream.read(artifact.byte_length + 1)
+            with self._read_stream(expected) as stream:
+                metadata = os.fstat(stream.fileno())
+                if not stat.S_ISREG(metadata.st_mode) or metadata.st_size != artifact.byte_length:
+                    raise ArtifactIntegrityError("Artifact size or file type has changed.")
+                data = stream.read(artifact.byte_length + 1)
         except OSError as error:
             raise ArtifactIntegrityError("Artifact could not be read safely.") from error
         if len(data) != artifact.byte_length or hashlib.sha256(data).hexdigest() != artifact.digest:
@@ -201,7 +209,7 @@ class LocalArtifactBackend:
 
         if not self.supports_range_reads:
             raise CapabilityUnavailableError(
-                "Local artifact ranges require the POSIX backend profile."
+                "Local artifact ranges require a qualified POSIX or Windows reader."
             )
 
         expected = self.locator(workspace_id, artifact.digest)
@@ -218,30 +226,26 @@ class LocalArtifactBackend:
         captured = bytearray()
         digest, position, calls = hashlib.sha256(), 0, 0
         try:
-            with self._directory(expected, create=False) as (directory, filename):
-                descriptor = os.open(
-                    filename, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory
-                )
-                with os.fdopen(descriptor, "rb") as stream:
-                    before = os.fstat(stream.fileno())
-                    if not stat.S_ISREG(before.st_mode) or before.st_size != artifact.byte_length:
-                        raise ArtifactIntegrityError("Artifact size or file type has changed.")
-                    while True:
-                        block = stream.read(READ_BLOCK_BYTES)
-                        calls += 1
-                        if not block:
-                            break
-                        if position + len(block) > artifact.byte_length:
-                            raise ArtifactIntegrityError("Artifact grew during verification.")
-                        digest.update(block)
-                        start, end = (
-                            max(offset, position),
-                            min(offset + length, position + len(block)),
-                        )
-                        if start < end:
-                            captured.extend(block[start - position : end - position])
-                        position += len(block)
-                    after = os.fstat(stream.fileno())
+            with self._read_stream(expected) as stream:
+                before = os.fstat(stream.fileno())
+                if not stat.S_ISREG(before.st_mode) or before.st_size != artifact.byte_length:
+                    raise ArtifactIntegrityError("Artifact size or file type has changed.")
+                while True:
+                    block = stream.read(READ_BLOCK_BYTES)
+                    calls += 1
+                    if not block:
+                        break
+                    if position + len(block) > artifact.byte_length:
+                        raise ArtifactIntegrityError("Artifact grew during verification.")
+                    digest.update(block)
+                    start, end = (
+                        max(offset, position),
+                        min(offset + length, position + len(block)),
+                    )
+                    if start < end:
+                        captured.extend(block[start - position : end - position])
+                    position += len(block)
+                after = os.fstat(stream.fileno())
 
             def stamp(s: os.stat_result) -> tuple[int, int, int, int, int]:
                 return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns)

@@ -380,8 +380,20 @@ def context_launch(tmp_path: Path, monkeypatch, seccomp_descriptors):
     monkeypatch.setattr(isolation, "_seccomp_fd", seccomp_descriptors)
     monkeypatch.setattr(isolation.platform, "system", lambda: "Linux")
     monkeypatch.setattr(isolation.platform, "machine", lambda: "x86_64")
+    original_read = Path.read_text
 
-    def prepare(*, root=False, agent=False, selected=None, cwd=None):
+    def fixture_read(path, *args, **kwargs):
+        # These are fake image/descriptor prepare tests. WSL policy has its
+        # own explicit cases; never inherit the machine running this fixture.
+        if str(path) == "/proc/sys/kernel/osrelease":
+            return "6.8.0-generic"
+        if str(path) == "/proc/self/mountinfo":
+            return ""
+        return original_read(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", fixture_read)
+
+    def prepare(*, root=False, agent=False, selected=None, cwd=None, storage=None, scoped=False):
         selected = selected or replace(
             runtime,
             context_projection=root_context if root else None,
@@ -391,6 +403,7 @@ def context_launch(tmp_path: Path, monkeypatch, seccomp_descriptors):
             selected,
             executable=tmp_path / "bwrap",
             prlimit=tmp_path / "prlimit",
+            controller_storage=storage,
         )
         return backend.prepare(
             argv=("/bin/bash",),
@@ -404,6 +417,7 @@ def context_launch(tmp_path: Path, monkeypatch, seccomp_descriptors):
             cpu_seconds=30,
             max_file_bytes=1048576,
             max_open_files=256,
+            scoped_worker=scoped,
         )
 
     return prepare, runtime, root_context, agent_context
@@ -512,3 +526,32 @@ def test_failure_after_filter_allocation_closes_owned_descriptor(context_launch,
     assert len(descriptors) == 1
     with pytest.raises(OSError):
         os.fstat(descriptors[0])
+
+
+def test_registered_controller_storage_is_absent_from_every_guest_bind(context_launch, monkeypatch):
+    from potbot.workspace_sandbox import WslWorkspaceStorage
+    from tests.unit.test_wsl_workspace_storage import SOURCE, TARGET, WORKSPACE, mount_record
+
+    prepare, *_ = context_launch
+    storage = WslWorkspaceStorage(SOURCE, "a" * 64, WORKSPACE)
+    monkeypatch.setattr(WslWorkspaceStorage, "verify", lambda self: TARGET)
+    original_read, original_exists = Path.read_text, Path.exists
+    config = "[automount]\nenabled=false\nmountFsTab=false\n[interop]\nenabled=false\nappendWindowsPath=false\n"
+
+    def read(path, *args, **kwargs):
+        if str(path) == "/proc/sys/kernel/osrelease":
+            return "6.18.54-microsoft-standard-WSL2"
+        if str(path) == "/etc/wsl.conf":
+            return config
+        if str(path) == "/proc/self/mountinfo":
+            return mount_record()
+        return original_read(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", read)
+    monkeypatch.setattr(
+        Path, "exists", lambda path: True if str(path) == "/etc/wsl.conf" else original_exists(path)
+    )
+    launch = prepare(storage=storage, scoped=True)
+    assert not any(str(TARGET) in value or SOURCE in value for value in launch.argv)
+    with pytest.raises(CapabilityUnavailableError, match="preflight"):
+        prepare(storage=storage, scoped=False)

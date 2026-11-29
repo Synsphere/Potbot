@@ -85,8 +85,10 @@ function New-FirewallResultPipe([string]$Name) {
     $administrators = New-Object Security.Principal.SecurityIdentifier('S-1-5-32-544')
     $security.AddAccessRule((New-Object IO.Pipes.PipeAccessRule(
         $owner, [IO.Pipes.PipeAccessRights]::FullControl, 'Allow')))
+    # .NET requests ReadAttributes when opening a client even if it only writes.
+    $receiptRights = [IO.Pipes.PipeAccessRights]::WriteData -bor [IO.Pipes.PipeAccessRights]::ReadAttributes
     $security.AddAccessRule((New-Object IO.Pipes.PipeAccessRule(
-        $administrators, [IO.Pipes.PipeAccessRights]::Write, 'Allow')))
+        $administrators, $receiptRights, 'Allow')))
     return New-Object IO.Pipes.NamedPipeServerStream(
         $Name, [IO.Pipes.PipeDirection]::In, 1, [IO.Pipes.PipeTransmissionMode]::Byte,
         [IO.Pipes.PipeOptions]::Asynchronous, 16384, 16384, $security)

@@ -137,6 +137,8 @@ def _print_result(data: object) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
+    from potbot.domain.jobs import JOB_TYPES
+
     parser = argparse.ArgumentParser(prog="potbot jobs", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     worker = commands.add_parser("worker", help="run hosted jobs; no automatic replay after loss")
@@ -144,6 +146,12 @@ def _parser() -> argparse.ArgumentParser:
     worker.add_argument("--once", action="store_true", help="attempt one job and exit")
     worker.add_argument("--worker-id", default=None)
     worker.add_argument("--poll-interval", type=_interval, default=1.0)
+    worker.add_argument(
+        "--job-type",
+        choices=sorted(JOB_TYPES),
+        action="append",
+        help="claim only these configured job types; repeat to select more than one",
+    )
     queue = commands.add_parser("queue", help="inspect workspace queue counts")
     listing = commands.add_parser("list", help="read a newest-first job page")
     listing.add_argument(
@@ -278,6 +286,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     hosted_gateway(database, policy, worker_credentials),
                     logger=logger,
                     native_cogs=native_cogs,
+                    job_types=tuple(args.job_type) if args.job_type is not None else None,
                     operation_setup_token=lambda: worker_credentials.store.get("api.setup_token"),
                 )
                 if args.once:

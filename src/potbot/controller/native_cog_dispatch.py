@@ -40,6 +40,7 @@ from potbot.models.registry import DeploymentSpec
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
 from potbot.syn_release.contracts import DOCUMENT_LIMIT, document, fields
 from potbot.syn_release.mesh_endpoint import NativeMeshClient, root_path
+from potbot.tools import pixelcue_worker
 from potbot.tools.agent_homes import AgentHomeRegistry
 from potbot.tools.execution_contracts import ExecutionPolicy, WorkBinding, digest, identifier
 from potbot.tools.native_model_worker import (
@@ -55,6 +56,7 @@ from potbot.tools.native_model_worker import (
     verified_file,
 )
 from potbot.tools.operator_cli import OperatorPaths, parse_manifest
+from potbot.tools.pixelcue_cog import install_pixelcue
 from potbot.tools.released_syn_nodes import ReleasedSynWorkerNodeMesh
 from potbot.tools.sandbox_cog_worker import SandboxedCogExecutor, SandboxedCogOperation
 from potbot.tools.shared_workspace_isolation import SharedWorkspaceBubblewrapBackend
@@ -549,6 +551,34 @@ def installed_cog_operations(
             raise ScopeDeniedError("Native Cog operation is outside the installed executable pins.")
         for port in ("input_type_ref", "output_type_ref"):
             TypedCogValue(op[port], None)
+        pixelcue_selected = (
+            op["operation_ref"] == pixelcue_worker.OPERATION
+            or op["entrypoint"] == pixelcue_worker.EXECUTABLE
+            or type_identity(op["input_type_ref"]) == type_identity(pixelcue_worker.REQUEST)
+            or type_identity(op["output_type_ref"]) == type_identity(pixelcue_worker.RESULT)
+        )
+        if pixelcue_selected:
+            if (
+                model_profile
+                or op["operation_ref"] != pixelcue_worker.OPERATION
+                or op["entrypoint"] != pixelcue_worker.EXECUTABLE
+                or (op["input_type_ref"], op["output_type_ref"])
+                != (pixelcue_worker.REQUEST, pixelcue_worker.RESULT)
+            ):
+                raise ScopeDeniedError("PixelCue requires its exact sealed image worker and ports.")
+            operations.append(
+                install_pixelcue(
+                    image_pin,
+                    ExecutionPolicy(
+                        fingerprint,
+                        paths.qualification_sha256,
+                        digest(op["repository_digest"]),
+                        profile["profile"].removeprefix("potbot."),
+                        max_wall_ms=op["max_wall_ms"],
+                    ),
+                )
+            )
+            continue
         argv: tuple[str, ...] = (op["entrypoint"],)
         native_port = type_identity(op["input_type_ref"]) == type_identity(
             REQUEST
@@ -640,7 +670,8 @@ def configured_native_cogs(
     from potbot.tools.tool_release_gate_s12 import bind_installed_tool_releases
 
     runtime = bind_installed_tool_releases(db, actor, runtime, ledger, homes)
-    backend = SharedWorkspaceBubblewrapBackend(runtime)
+    storage = load_workspace_sandbox(db, actor).wsl_storage
+    backend = SharedWorkspaceBubblewrapBackend(runtime, controller_storage=storage)
     if backend.operator_attachment is None:
         raise StateMismatchError("Native Cog jobs require a live installed operator.")
     backend.operator_attachment.require_healthy()

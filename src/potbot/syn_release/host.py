@@ -25,7 +25,7 @@ from potbot.tools.temporary import create_directory
 DISTRO = "Potbot-SynOperator"
 UBUNTU = "Ubuntu-24.04"
 OPERATOR_USER = "synoperator"
-PREREQUISITE_REVISION = 6
+PREREQUISITE_REVISION = 7
 _NATIVE_STAGE = re.compile(r"^POTBOT_NATIVE_FAILED_STAGE=([a-z0-9-]+)$", re.MULTILINE)
 _PENDING = "registration-pending"
 _HOST_PHASES = {
@@ -159,32 +159,23 @@ fi
 rm -f "$wsl_config"
 
 native_stage "legacy-keyring"
-# Windows owns operator custody. Remove the legacy Secret Service stack from
-# this Potbot-owned distro without touching any retained user keyring data.
+# Windows retains operator custody. Keep its legacy host service disabled;
+# restricted Syn Agents start their own private native credential daemon.
+# Removing the binary would prevent those genuine Agent sessions from starting.
 systemctl --global mask gnome-keyring-daemon.service gnome-keyring-daemon.socket >/dev/null 2>&1 || true
 pkill -u synoperator -f "gnome-keyring-daemon" >/dev/null 2>&1 || true
 pkill -u synoperator -f "gcr-prompter" >/dev/null 2>&1 || true
-legacy_packages=""
-for package in gnome-keyring libpam-gnome-keyring libsecret-tools; do
-    if dpkg-query -W -f='${db:Status-Status}\n' "$package" 2>/dev/null | grep -qx installed; then
-        legacy_packages="$legacy_packages $package"
-    fi
-done
-if [ -n "$legacy_packages" ]; then
-    apt-get purge --yes $legacy_packages
-fi
-rm -f /etc/xdg/autostart/gnome-keyring-*.desktop
-test ! -x /usr/bin/gnome-keyring-daemon
 
 native_stage "packages"
 apt-get update
 apt-get install --yes --no-install-recommends ca-certificates python3.12 python3.12-venv python3.12-dev \
-    dbus-user-session build-essential libgmp-dev
+    dbus-user-session gnome-keyring build-essential libgmp-dev
 native_stage "service-home"
 install -d -m 0700 -o synoperator -g "$workspace_group" /home/synoperator/.local
 install -d -m 0700 -o synoperator -g "$workspace_group" /home/synoperator/.local/share
 install -d -m 0700 -o synoperator -g "$workspace_group" /home/synoperator/.local/share/potbot
 command -v dbus-run-session >/dev/null
+command -v gnome-keyring-daemon >/dev/null
 loginctl enable-linger synoperator
 native_stage "complete"
 printf 'POTBOT_WSL_CONFIG_CHANGED=%s\n' "$wsl_config_changed"
