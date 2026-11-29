@@ -104,7 +104,9 @@ does not establish trust.
 **Bootstrap prepared; enrollment required** means the retained resources and
 installed package trees were verified. Syn enrollment, service activation,
 remote transport, tools, models and application windows remain unqualified.
-Connect and Use stay disabled.
+The [RW04 source candidate](rw04-native-connect-use.md) enables Connect after this
+retained preparation and adds protected native Use controls. Native enrollment,
+installed services and fresh runtime proof still gate actual remote work.
 
 ## Reconnect without replaying installation
 

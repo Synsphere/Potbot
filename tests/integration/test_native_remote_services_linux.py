@@ -123,6 +123,8 @@ if 'write-scope' in sys.argv:
     assert os.getuid()==0
     (root/'scope-written').write_text('root')
     raise SystemExit(0)
+if 'syn.native_host.relay' in sys.argv:
+    assert (root/'identity/agent.json').read_text()=='fixture only'
 if 'custody' in sys.argv:
     directory=pathlib.Path(os.environ['XDG_DATA_HOME'])
     (directory/'custody-uid').write_text(str(os.getuid()))

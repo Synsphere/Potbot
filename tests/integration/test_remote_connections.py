@@ -252,7 +252,7 @@ def test_explicit_activation_retains_intent_before_ssh_and_never_replays_unknown
 
     def start(profile, source):
         assert profile is operator.profile
-        assert source["receiptSha256"] == accepted["prepareReceiptSha256"]
+        assert content_hash(source["receipt"]) == accepted["prepareReceiptSha256"]
         with operator.transaction() as connection:
             retained = latest_event(connection, app_env.context, accepted["requestId"])
             assert retained["state"] == "activating"

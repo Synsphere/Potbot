@@ -177,9 +177,11 @@ def units(value: Any) -> dict[str, bytes]:
         "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/" + bus_runtime + "/bus",
         "XDG_RUNTIME_DIR": "/run/" + key_runtime,
     }
-    common = "UMask=0077\nNoNewPrivileges=yes\nCapabilityBoundingSet=\nKillMode=control-group\nTimeoutStopSec=20\nRestart=no\n"
+    common = (
+        "UMask=0077\nNoNewPrivileges=yes\nKillMode=control-group\nTimeoutStopSec=20\nRestart=no\n"
+    )
     user = (
-        "User="
+        "CapabilityBoundingSet=\nUser="
         + value["account"]
         + "\nGroup="
         + str(value["gid"])
@@ -247,7 +249,7 @@ def units(value: Any) -> dict[str, bytes]:
         ),
         relay: unit(
             "authenticated native relay",
-            "User=root\nRuntimeDirectory="
+            "User=root\nCapabilityBoundingSet=CAP_DAC_OVERRIDE\nRuntimeDirectory="
             + relay_runtime
             + "\nRuntimeDirectoryMode=0700\nExecStart="
             + command(
@@ -268,7 +270,7 @@ def units(value: Any) -> dict[str, bytes]:
         ),
         runner: unit(
             "native workspace controller",
-            "User=root\nExecStart="
+            "User=root\nCapabilityBoundingSet=CAP_DAC_OVERRIDE\nExecStart="
             + command(
                 [
                     value["runner_python"],
