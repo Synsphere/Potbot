@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import queue
+import threading
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -41,6 +43,39 @@ def main():
     from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
 
     from potbot import desktop_remote_viewer as implementation
+
+    # Report only a type and public source line; never serialize the loopback
+    # ticket, exception text, frame locals or decoder URLs.
+    pump_file = Path(implementation.ViewerServer.handle.__code__.co_filename)
+    idle_lines = {
+        index
+        for index, line in enumerate(pump_file.read_text().splitlines(), 1)
+        if "channel.recv(timeout=" in line
+    }
+
+    def observe_pump(frame, event, argument):
+        if event == "exception":
+            exception = argument[0]
+            if exception is not queue.Empty and not (
+                exception is TimeoutError and frame.f_lineno in idle_lines
+            ):
+                print(
+                    json.dumps(
+                        {
+                            "native_viewer_pump_exception": exception.__name__,
+                            "source_line": frame.f_lineno,
+                        }
+                    ),
+                    flush=True,
+                )
+        return observe_pump
+
+    def trace_thread(frame, event, argument):
+        if frame.f_code.co_name == "handle" and frame.f_code.co_filename == str(pump_file):
+            return observe_pump
+        return None
+
+    threading.settrace(trace_thread)
     from potbot.desktop_settings import native_stylesheet
     from potbot.desktop_settings_client import NativeSettingsClient
     from tests.native_remote_app_ui import ApplicationAPI
@@ -185,6 +220,7 @@ def main():
             "blogworthiness": "FAIL: routine isolated acceptance; feature story retained by implementation owner",
         }
     finally:
+        threading.settrace(None)
         viewer.close()
         viewer.open_thread.join(3)
         viewer.server.thread.join(3)

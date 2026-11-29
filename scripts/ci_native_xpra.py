@@ -341,9 +341,33 @@ def qt_acceptance(display, project, output, native=None):
     assert runner.pw_uid != 0
     output.mkdir(parents=True)
     os.chown(output, runner.pw_uid, runner.pw_gid)
+    profiler = None
     try:
         if native_worker is not None:
             native_worker.start()
+            pid = native["node_pids"][1]
+            assert type(pid) is int and pid > 1
+            assert Path("/proc", str(pid)).stat().st_uid == native["carriers"][1]["owner_uid"]
+            profiler = subprocess.Popen(
+                [
+                    "/usr/local/bin/py-spy",
+                    "record",
+                    "--pid",
+                    str(pid),
+                    "--duration",
+                    "15",
+                    "--rate",
+                    "100",
+                    "--idle",
+                    "--format",
+                    "speedscope",
+                    "--output",
+                    str(output / "native-target-profile.json"),
+                ],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.PIPE,
+            )
         completed = subprocess.run(
             [
                 "/usr/sbin/runuser",
@@ -382,6 +406,16 @@ def qt_acceptance(display, project, output, native=None):
             print(json.dumps({"native_fixture_rpc_metrics": metrics}), flush=True)
             assert not native_worker.is_alive() and not native_errors, native_errors
         stream.fence()
+        if profiler is not None:
+            try:
+                profiler.communicate(timeout=20)
+            except subprocess.TimeoutExpired:
+                profiler.terminate()
+                profiler.communicate(timeout=5)
+                raise AssertionError(
+                    "Disposable native profiler exceeded its owned deadline"
+                ) from None
+            assert profiler.returncode == 0, "Disposable native stack sampling failed"
     assert not watcher.is_alive() and not thread.is_alive()
 
 

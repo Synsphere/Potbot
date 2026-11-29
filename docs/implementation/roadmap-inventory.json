@@ -37235,10 +37235,10 @@
     },
     {
       "path": ".github/workflows/native-remote.yml",
-      "sha256": "08c54cca2ce8687e833ae888cc2f488305614557d4418caf5bae3e423716878a",
+      "sha256": "0be21bf8a0b868067fd5a9f0565d990a12d7199d163444af72e44e082af99935",
       "bytes": 9864,
       "kind": "narrative_text",
-      "text_sha256": "08c54cca2ce8687e833ae888cc2f488305614557d4418caf5bae3e423716878a",
+      "text_sha256": "0be21bf8a0b868067fd5a9f0565d990a12d7199d163444af72e44e082af99935",
       "characters": 9864,
       "lines": 184,
       "interpretation": "source_content_not_runtime_evidence"
@@ -37604,7 +37604,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "4a7ebff61a187c30f51b20a93570cf77bee1fff4528a7c166eefa0c4c5583226",
+  "review_sha256": "c38c6f6a097afcc880331674704206d9a5a4cc6fb4868e9e9f24e97c4e39924c",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -134265,14 +134265,14 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "71e366cecd540d35d359236edf41f9ad02b21575827a85bbab1294b634c847ad",
-          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
+          "sha256": "ed9b366e89f8097b571910e9d85a589710454f90d295e2e670b11a2e3ea52de3",
+          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result."
         },
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "ac2f34df7c59d5a83a94a51f3c46df8c0997d0a77a645ff913c61d7dfcdbb8cc",
-          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
+          "sha256": "2f6cf0db731b8e9e7eb8e49524dda73cc8707ae390721fce94b7fcf3f6a1c680",
+          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result."
         },
         {
           "path": "tests/unit/test_native_applications.py",
