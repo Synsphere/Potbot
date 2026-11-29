@@ -6137,7 +6137,7 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "4c0d31c15f3f816d870242dd75cda586f221ae8baccabc57dccb50f6be7fb830",
+          "sha256": "de7336ad69b47a405d61891b174ff005148a64ebe7fe5b3b01beadd699e21922",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
         },
         {
@@ -99296,7 +99296,7 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "4c0d31c15f3f816d870242dd75cda586f221ae8baccabc57dccb50f6be7fb830",
+          "sha256": "de7336ad69b47a405d61891b174ff005148a64ebe7fe5b3b01beadd699e21922",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
         },
         {

@@ -284,15 +284,28 @@ def main():
         connection = SocketConnection(
             raw, raw.getsockname(), raw.getpeername(), selected["socket"], "socket"
         )
-        packets = queue.Queue(maxsize=256)
+        packets, outgoing = queue.Queue(maxsize=256), queue.Queue(maxsize=256)
+
+        def packet_source():
+            try:
+                packet = outgoing.get_nowait()
+            except queue.Empty:
+                return (), True, False
+            return packet, True, not outgoing.empty()
+
         selected_protocol = SocketProtocol(
-            connection, lambda _protocol, packet: packets.put(packet)
+            connection, lambda _protocol, packet: packets.put(packet), packet_source
         )
+
+        def send(packet):
+            outgoing.put_nowait(packet)
+            selected_protocol.source_has_more()
+
         selected_protocol.enable_encoder("rencodeplus")
         selected_protocol.enable_compressor("none")
         selected_protocol.max_packet_size = 8 * 1024**2
         selected_protocol.start()
-        selected_protocol.send_now(
+        send(
             [
                 "hello",
                 {
@@ -330,18 +343,16 @@ def main():
                         title = title.decode("utf-8")
                     if title.startswith("Potbot native CI "):
                         windows[title] = int(packet[1])
-                        selected_protocol.send_now(["map-window", *packet[1:6], {}])
+                        send(["map-window", *packet[1:6], {}])
                 elif kind == "draw":
                     draws.add(int(packet[1]))
-                    selected_protocol.send_now(
-                        ["damage-sequence", packet[8], packet[1], packet[4], packet[5], 0]
-                    )
+                    send(["damage-sequence", packet[8], packet[1], packet[4], packet[5], 0])
                 elif kind in {"disconnect", "connection-lost", "invalid", "gibberish"}:
                     raise AssertionError("The actual native Xpra protocol disconnected: " + kind)
             return len(windows) == 2 and all(value in draws for value in windows.values())
 
         wait(receive)
-        return selected_protocol, windows, receive
+        return selected_protocol, windows, receive, send
 
     try:
         worker = create_account("potbot-w-" + workspace.hex[:16], project)
@@ -498,21 +509,21 @@ window.mainloop()
         )
         pids = [apps.status(value)["pid"] for value in sessions]
         assert all(pids)
-        protocol, windows, receive = connect()
+        protocol, windows, receive, send = connect()
         selected_window = windows["Potbot native CI one"]
 
         def type_key():
-            protocol.send_now(["focus", selected_window, []])
+            send(["focus", selected_window, []])
             for pressed in (True, False):
-                protocol.send_now(["key-action", selected_window, "a", pressed, [], 97, "a", 38, 0])
+                send(["key-action", selected_window, "a", pressed, [], 97, "a", 38, 0])
             drive(0.25)
             receive()
 
         type_key()
         assert (project / "one-keys").read_text() == ""
-        protocol.send_now(["window-close", selected_window])
-        protocol.send_now(["window-signal", selected_window, "SIGTERM"])
-        protocol.send_now(["shutdown-server"])
+        send(["window-close", selected_window])
+        send(["window-signal", selected_window, "SIGTERM"])
+        send(["shutdown-server"])
         drive(0.3)
         assert [apps.status(value)["pid"] for value in sessions] == pids
         snapshot = display.snapshot()
@@ -538,8 +549,8 @@ window.mainloop()
         drive(0.1)
         type_key()
         wait(lambda: (project / "one-keys").read_text() == "a", seconds=3)
-        protocol.send_now(["window-close", selected_window])
-        protocol.send_now(["window-signal", selected_window, "SIGTERM"])
+        send(["window-close", selected_window])
+        send(["window-signal", selected_window, "SIGTERM"])
         drive(2.1)
         type_key()
         assert (project / "one-keys").read_text() == "a"
@@ -547,7 +558,7 @@ window.mainloop()
         protocol.close()
         protocol = None
         drive(0.3)
-        protocol, windows, receive = connect()
+        protocol, windows, receive, send = connect()
         assert len(windows) == 2 and [apps.status(value)["pid"] for value in sessions] == pids
         protocol.close()
         protocol = None
