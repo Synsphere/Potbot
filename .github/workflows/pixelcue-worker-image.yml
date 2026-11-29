@@ -85,3 +85,15 @@ jobs:
           name: pixelcue-image
           path: artifacts/pixelcue-image.json
           if-no-files-found: error
+      - name: Record run blogworthiness
+        if: always()
+        env:
+          POTBOT_CI_RESULT: ${{ job.status }}
+        shell: bash
+        run: |
+          if [[ "$POTBOT_CI_RESULT" == success ]]; then
+            reason="Routine verification/publication of the parent feature; this run adds no separate public story."
+          else
+            reason="The image run needs diagnosis before it supports a verified public story."
+          fi
+          echo "Blogworthiness: FAIL - $reason Evidence: $POTBOT_CI_RESULT at $GITHUB_SHA; $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID." >> "$GITHUB_STEP_SUMMARY"

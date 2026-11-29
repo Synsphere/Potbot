@@ -37154,12 +37154,12 @@
     },
     {
       "path": ".github/workflows/pixelcue-worker-image.yml",
-      "sha256": "25934e2b73e82543bf07f8c7e1354129f8db97076600fd805822167523c79a6c",
-      "bytes": 3662,
+      "sha256": "466055f93a45ea30f72f5946aeb70b2f67af7a6221c30fb0e45bd0c1fa108a3f",
+      "bytes": 4298,
       "kind": "narrative_text",
-      "text_sha256": "25934e2b73e82543bf07f8c7e1354129f8db97076600fd805822167523c79a6c",
-      "characters": 3662,
-      "lines": 87,
+      "text_sha256": "466055f93a45ea30f72f5946aeb70b2f67af7a6221c30fb0e45bd0c1fa108a3f",
+      "characters": 4298,
+      "lines": 99,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37453,7 +37453,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "dcda60fb5f732815d136ab328ed03e56e8cf42f668f06227028d59f466a795dc",
+  "review_sha256": "1d2c87680ac54549b8848db3363f82e9b28ad20024dc8384e582d9dc8675d9c5",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
