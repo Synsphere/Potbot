@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Xpra-org/xpra-html5
-          ref: 3752e59b7bb3120a5f20794ce754b3b76ac96c4b
+          ref: ac907bc82f439080fa136c2acb05faf303f7b2af
           path: external/xpra-html5
           persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
@@ -102,7 +102,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Xpra-org/xpra-html5
-          ref: 3752e59b7bb3120a5f20794ce754b3b76ac96c4b
+          ref: ac907bc82f439080fa136c2acb05faf303f7b2af
           path: external/xpra-html5
           persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0

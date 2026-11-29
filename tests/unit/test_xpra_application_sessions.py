@@ -273,7 +273,7 @@ def test_grouped_application_lease_and_detach_do_not_kill_running_processes(monk
         assert len(processes) == 2 and all(proc.poll() is None for proc in processes)
         assert service.attach(first["id"])["detached"] is False
 
-        def stop_only(app):
+        def stop_only(app, *, graceful=False):
             app.process.exit = 0
 
         monkeypatch.setattr(service, "_terminate", stop_only)
@@ -379,3 +379,85 @@ def test_xpra_bwrap_admission_mounts_only_its_workspaces_socket(tmp_path, monkey
         os.close(fd)
         sock.close()
         shutil.rmtree(sockdir)
+
+
+@pytest.mark.parametrize("shell_exits", [True, False])
+def test_scoped_terminal_terminate_settles_only_after_graceful_exit(monkeypatch, shell_exits):
+    import signal
+    import subprocess
+    import threading
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    from potbot.tools import xpra_app_sessions as sessions
+
+    cgroup = Path("/sys/fs/cgroup/potbot-test")
+    process = Mock(pid=123456)
+    events = []
+    state = {"exit": None}
+    process.poll.side_effect = lambda: state["exit"]
+
+    def wait(*, timeout):
+        if timeout == sessions._GRACEFUL_EXIT_SECONDS and not shell_exits:
+            raise subprocess.TimeoutExpired("test-terminal", timeout)
+        state["exit"] = 0
+        return 0
+
+    process.wait.side_effect = wait
+    hang_up = Mock(return_value=True)
+    monkeypatch.setattr(sessions, "_hang_up_terminal_shell", hang_up)
+    kill = Mock()
+    monkeypatch.setattr(os, "killpg", kill, raising=False)
+    audit = Mock(scoped_cgroup=cgroup, healthy=True)
+
+    def finish_audit(*, confirmed_stopped):
+        events.append(("audit", confirmed_stopped))
+        return shell_exits
+
+    audit.finish.side_effect = finish_audit
+    app = sessions._App(
+        "a" * 32,
+        AppRecipe("terminal", "Bash", ("/usr/bin/xterm", "-e", "/bin/bash")),
+        process,
+        "isolation",
+    )
+    app.audit = audit
+    service = object.__new__(XpraApplicationSupervisor)
+    service._lock = threading.RLock()
+    service._apps = {app.id: app}
+    service._group_ids = {app.id}
+    service._guard = SimpleNamespace(
+        fenced=False, finish=lambda **kw: events.append(("lease", kw["uncertain"]))
+    )
+    service.browser_leases = None
+
+    response = service.terminate(app.id)
+
+    hang_up.assert_called_once_with(cgroup)
+    assert events == [("audit", True), ("lease", not shell_exits)]
+    if shell_exits:
+        kill.assert_not_called()
+        assert response["state"] == "exited"
+    else:
+        kill.assert_called_once_with(process.pid, signal.SIGTERM)
+        assert response["state"] == "indeterminate"
+
+
+def test_terminal_hangup_rechecks_membership_before_signalling(monkeypatch):
+    from unittest.mock import Mock
+
+    from potbot.tools import xpra_app_sessions as sessions
+
+    cgroup = Path("/sys/fs/cgroup/potbot-test")
+    open_pid = Mock(return_value=42)
+    send_signal = Mock()
+    close = Mock()
+    monkeypatch.setattr(os, "pidfd_open", open_pid, raising=False)
+    monkeypatch.setattr(sessions.signal, "pidfd_send_signal", send_signal, raising=False)
+    monkeypatch.setattr(os, "close", close)
+    monkeypatch.setattr(sessions, "_terminal_shell_pids", Mock(side_effect=[[101], [102]]))
+
+    assert not sessions._hang_up_terminal_shell(cgroup)
+    open_pid.assert_called_once_with(101)
+    close.assert_called_once_with(42)
+    send_signal.assert_not_called()

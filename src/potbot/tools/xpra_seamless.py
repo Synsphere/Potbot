@@ -154,6 +154,28 @@ class XpraSeamlessSession:
         if not self.running or process is None:
             raise XpraSessionError("Xpra unexpectedly terminated")
         try:
+            scoped = self._gui_audit.scoped_cgroup if self._gui_audit is not None else None
+            if scoped is not None:
+                # Inspect the contained process, not the proxy on the host.
+                host = Path("/proc/self/ns/net").readlink()
+                checked = False
+                for pid in (scoped / "cgroup.procs").read_text(encoding="ascii").split():
+                    if not pid.isdecimal():
+                        raise XpraSessionError("Xpra scope has invalid process identities")
+                    entry = Path("/proc") / pid
+                    try:
+                        if (entry / "ns/net").readlink() == host:
+                            raise XpraSessionError("Xpra scope shares host networking")
+                        for table in ("tcp", "tcp6"):
+                            entries = (entry / "net" / table).read_text(encoding="ascii")
+                            if any(row.split()[3] == "0A" for row in entries.splitlines()[1:]):
+                                raise XpraSessionError("Xpra opened a forbidden TCP listener")
+                    except FileNotFoundError:
+                        continue  # Short-lived process exited during readback.
+                    checked = True
+                if not checked:
+                    raise XpraSessionError("Xpra scope has no verifiable process")
+                return
             inodes: set[str] = set()
             group = process.pid
             for entry in Path("/proc").iterdir():
@@ -235,12 +257,14 @@ class XpraSeamlessSession:
         self._log_owned = True
         try:
             argv = (executable, *self.command()[1:])
+            launch_fds: tuple[int, ...] = ()
             if self.gui_audit_factory is not None:
                 # Principal attribution: the graphical display is operator
                 # infrastructure, not an unverified agent's personal heat bar.
                 identity = hashlib.sha256(repr(argv).encode("utf-8")).hexdigest()
                 self._gui_audit = self.gui_audit_factory(identity, uuid4())
                 argv = self._gui_audit.command(argv)
+                launch_fds = self._gui_audit.launch_fds
             self._process = subprocess.Popen(
                 argv,
                 cwd=self.root,
@@ -248,6 +272,7 @@ class XpraSeamlessSession:
                 stdin=subprocess.DEVNULL,
                 stdout=self._log,
                 stderr=subprocess.STDOUT,
+                pass_fds=launch_fds,
                 start_new_session=True,
             )
             if self._gui_audit is not None:

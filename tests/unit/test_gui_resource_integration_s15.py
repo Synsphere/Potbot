@@ -21,9 +21,11 @@ class FakeAudit:
         self.events = []
         self.healthy = True
         self.complete = True
+        self.launch_fds = (111,)
 
-    def command(self, argv):
+    def command(self, argv, *, pass_fds):
         self.events.append("command")
+        self.child_fds = pass_fds
         return ("/operator/pinned-cgroup-join", *argv)
 
     def started(self, pid):
@@ -82,6 +84,7 @@ def test_gui_launch_is_wrapped_and_lease_waits_for_kernel_audit(monkeypatch):
     def launch(*args, **kwargs):
         assert args[0][0] == "/operator/pinned-cgroup-join"
         assert kwargs["start_new_session"] is True
+        assert kwargs["pass_fds"] == (*monitors[0].child_fds, 111)
         child = FakeProcess()
         processes.append(child)
         return child
@@ -108,7 +111,9 @@ def test_gui_launch_is_wrapped_and_lease_waits_for_kernel_audit(monkeypatch):
         # No ledger completion while the child is active.
         assert apps.list_sessions()[0]["id"] == view["id"]
         assert leases == ["start"]
-        monkeypatch.setattr(apps, "_terminate", lambda app: setattr(app.process, "exit_code", 0))
+        monkeypatch.setattr(
+            apps, "_terminate", lambda app, **kwargs: setattr(app.process, "exit_code", 0)
+        )
         apps.terminate(view["id"])
         assert monitors[0].events[-1] == ("finish", True)
         assert leases[-1] == ("finish", False)
@@ -169,7 +174,9 @@ def test_failed_gui_audit_cannot_be_reported_as_clean(monkeypatch):
     )
     try:
         view = apps.start("terminal")
-        monkeypatch.setattr(apps, "_terminate", lambda app: setattr(app.process, "exit_code", 0))
+        monkeypatch.setattr(
+            apps, "_terminate", lambda app, **kwargs: setattr(app.process, "exit_code", 0)
+        )
         apps.terminate(view["id"])
         assert receipts[-1] is True
         assert apps.list_sessions()[0]["state"] == "indeterminate"

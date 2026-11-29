@@ -41,6 +41,43 @@ if TYPE_CHECKING:
 
 _KIND = re.compile(r"[a-z][a-z0-9-]{1,31}\Z")
 _ID = re.compile(r"[0-9a-f]{32}\Z")
+_GRACEFUL_EXIT_SECONDS = 8
+
+
+def _terminal_shell_pids(cgroup: Path) -> list[int]:
+    members = {int(pid) for pid in (cgroup / "cgroup.procs").read_text("ascii").split()}
+    shells = []
+    for pid in members:
+        proc = Path("/proc") / str(pid)
+        try:
+            if (proc / "comm").read_text("ascii", errors="replace").strip() != "bash":
+                continue
+            status = (proc / "status").read_text("ascii", errors="replace")
+            parent = re.search(r"^PPid:\s+(\d+)$", status, re.MULTILINE)
+            if parent is None or int(parent[1]) not in members:
+                continue
+            terminal = Path("/proc") / parent[1] / "comm"
+            if terminal.read_text("ascii", errors="replace").strip() == "xterm":
+                shells.append(pid)
+        except FileNotFoundError:
+            continue  # The application may already be exiting.
+    return shells
+
+
+def _hang_up_terminal_shell(cgroup: Path) -> bool:
+    shells = _terminal_shell_pids(cgroup)
+    if len(shells) != 1:
+        return False
+    pid = shells[0]
+    fd = os.pidfd_open(pid)
+    try:
+        # Recheck scope and ancestry after acquiring a stable process reference.
+        if _terminal_shell_pids(cgroup) != [pid]:
+            return False
+        signal.pidfd_send_signal(fd, signal.SIGHUP)
+        return True
+    finally:
+        os.close(fd)
 
 
 @dataclass(frozen=True)
@@ -95,7 +132,13 @@ class XpraSandboxLaunchBackend:
     """
 
     def __init__(
-        self, *, server: Any, backend: Any, ledger: Any, browser_gateway: Any = None
+        self,
+        *,
+        server: Any,
+        backend: Any,
+        ledger: Any,
+        browser_gateway: Any = None,
+        scoped_worker: bool = False,
     ) -> None:
         from potbot.tools.shared_workspace_isolation import SharedWorkspaceBubblewrapBackend
 
@@ -105,6 +148,7 @@ class XpraSandboxLaunchBackend:
             )
         self.server, self.backend, self.ledger = server, backend, ledger
         self.browser_gateway = browser_gateway
+        self.scoped_worker = scoped_worker
         self.runtime = backend.runtime
         if (
             self.runtime.home.resolve(strict=True) != server.sandbox_root
@@ -161,6 +205,7 @@ class XpraSandboxLaunchBackend:
             cpu_seconds=3600,
             max_file_bytes=128 * 1024**2,
             max_open_files=256,
+            scoped_worker=self.scoped_worker,
         )
         replacement = -1
         token_fd = -1
@@ -425,8 +470,38 @@ class XpraApplicationSupervisor:
         except Exception:
             guard.abandon()
 
-    def _terminate(self, app: _App) -> None:
+    def _request_app_exit(self, app: _App, cgroup: Path) -> bool:
+        if app.indeterminate or not app.audit.healthy:
+            return False
+        if app.browser_control is not None:
+            # EOF lets the browser worker close Chromium and reap its children.
+            app.browser_control.close()
+        elif (
+            app.recipe.kind == "terminal"
+            and app.recipe.argv[0] == "/usr/bin/xterm"
+            and app.recipe.argv[-2:] == ("-e", "/bin/bash")
+        ):
+            # Hang up the PTY shell. Let xterm and Bubblewrap reap normally.
+            if not _hang_up_terminal_shell(cgroup):
+                return False
+        else:
+            return False
+        app.process.wait(timeout=_GRACEFUL_EXIT_SECONDS)
+        return True
+
+    def _terminate(self, app: _App, *, graceful: bool = False) -> None:
         proc = app.process
+        if graceful and proc.poll() is None and app.audit is not None:
+            cgroup = app.audit.scoped_cgroup
+            if cgroup is not None:
+                try:
+                    self._request_app_exit(app, cgroup)
+                except (OSError, ValueError, subprocess.TimeoutExpired):
+                    pass
+                if proc.poll() is None:
+                    # Killing the scoped proxy also cuts off the collector.
+                    # Preserve the fence if a natural exit could not finish.
+                    app.indeterminate = True
         if proc.poll() is not None:
             if app.browser_control is not None:
                 app.browser_control.close()
@@ -618,6 +693,7 @@ class XpraApplicationSupervisor:
                         else self.backend.prepare(argv=self.recipes[kind].argv, status_fd=write_fd)
                     )
                 argv = launch.argv
+                launch_fds = launch.pass_fds
                 if self.gui_audit_factory is not None:
                     if agent_id is not None:
                         assert self.agent_displays is not None
@@ -630,7 +706,9 @@ class XpraApplicationSupervisor:
                         )
                     else:
                         audit = self.gui_audit_factory(launch.identity, session_id)
-                    argv = audit.command(argv)  # Register task exits before spawning.
+                    # Transfer the sandbox status FD through the scoped monitor.
+                    argv = audit.command(argv, pass_fds=launch_fds)
+                    launch_fds = (*launch_fds, *audit.launch_fds)
                 process = self.popen(
                     argv,
                     stdin=subprocess.PIPE if controlled_browser else subprocess.DEVNULL,
@@ -639,7 +717,7 @@ class XpraApplicationSupervisor:
                     cwd="/",
                     env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"},
                     close_fds=True,
-                    pass_fds=launch.pass_fds,
+                    pass_fds=launch_fds,
                     start_new_session=True,
                 )
                 if audit is not None:
@@ -950,7 +1028,7 @@ class XpraApplicationSupervisor:
             app = self._get(identifier)
             if app.agent_id != agent_id or app.recipe.kind != "controlled-browser":
                 raise ScopeDeniedError("cannot stop another agent's browser")
-            self._terminate(app)
+            self._terminate(app, graceful=True)
             if app.process.poll() is None:
                 app.indeterminate = True
                 if self.browser_leases is not None:
@@ -980,7 +1058,7 @@ class XpraApplicationSupervisor:
             app = self._get(identifier)
             if app.agent_id is not None:
                 raise ScopeDeniedError("agent browser requires host-scoped management")
-            self._terminate(app)
+            self._terminate(app, graceful=True)
             self._settle()
             if self.browser_leases is not None and app.recipe.kind == "controlled-browser":
                 self.browser_leases.retired(
@@ -1203,7 +1281,14 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
             raise
     try:
         xbackend = XpraSandboxLaunchBackend(
-            server=server, backend=backend, ledger=ledger, browser_gateway=gateway
+            server=server,
+            backend=backend,
+            ledger=ledger,
+            browser_gateway=gateway,
+            scoped_worker=(
+                gui_audit_factory is not None
+                and gui_audit_factory.config.scoped_launcher is not None
+            ),
         )
         from potbot.tools.browser_session_leases import BrowserSessionCoordinator
 

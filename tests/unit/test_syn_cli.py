@@ -135,6 +135,7 @@ def test_primitive_kind_cli_forwards_instance_filters(command, capsys, monkeypat
     from potbot.memory import local_encoder
     from potbot.persistence import artifacts as artifacts_module
     from potbot.persistence import database as database_module
+    from potbot.semantics import cli as semantics_cli
     from potbot.semantics import service as service_module
 
     recorded = []
@@ -158,6 +159,7 @@ def test_primitive_kind_cli_forwards_instance_filters(command, capsys, monkeypat
     monkeypatch.setattr(service_module, "SynService", Service)
     monkeypatch.setattr(embeddings_module, "EmbeddingService", lambda *args: object())
     monkeypatch.setattr(local_encoder, "QwenLocalEncoder", lambda *args: object())
+    monkeypatch.setattr(semantics_cli, "ensure_standard_model", lambda *args, **kwargs: None)
     workspace, principal, snapshot, episode, space = (uuid4() for _ in range(5))
     arguments = [
         "syn",
