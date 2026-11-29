@@ -181,6 +181,27 @@ def main():
         profile_path.write_bytes(canonical(profile.value))
         profile_path.chmod(0o444)
         display = NativeGui(profile)
+        launcher = root / "diagnostic-launcher.py"
+        # Exercise the real CLI unchanged. Its public failure remains generic;
+        # this disposable, synthetic-only wrapper retains the exception in the
+        # owned CI journal before the CLI catches it. No production flag opens
+        # diagnostic disclosure or changes custody/permission checks.
+        launcher.write_text(
+            "import runpy,sys,traceback\n"
+            "def observe(frame,event,arg):\n"
+            "    if event=='exception' and frame.f_code.co_name=='main' and frame.f_code.co_filename.endswith('/potbot/tools/native_gui_service.py'):\n"
+            "        traceback.print_exception(*arg)\n"
+            "    return observe\n"
+            "sys.settrace(observe)\n"
+            "sys.argv=['native_gui_service','--profile',"
+            + repr(str(profile_path))
+            + ",'--profile-sha256',"
+            + repr(profile.sha256)
+            + "]\n"
+            "runpy.run_module('potbot.tools.native_gui_service',run_name='__main__')\n",
+            encoding="utf-8",
+        )
+        launcher.chmod(0o444)
         command(
             "/usr/bin/systemd-run",
             "--quiet",
@@ -196,12 +217,7 @@ def main():
             "/usr/bin/python3",
             "-I",
             "-B",
-            "-m",
-            "potbot.tools.native_gui_service",
-            "--profile",
-            str(profile_path),
-            "--profile-sha256",
-            profile.sha256,
+            str(launcher),
         )
         snapshot = wait(display.snapshot)
         script = root / "application.py"
@@ -368,9 +384,9 @@ window.mainloop()
                 text=True,
             ).stdout
         )
-        log = gui_home / ".potbot/x11/xpra.log"
-        if log.is_file():
-            print(log.read_text(encoding="utf-8")[-18000:])
+        for log in sorted((gui_home / ".potbot/x11").glob("xpra*.log"))[-3:]:
+            if log.is_file() and not log.is_symlink():
+                print(log.read_text(encoding="utf-8")[-18000:])
         raise
     finally:
         if protocol is not None:

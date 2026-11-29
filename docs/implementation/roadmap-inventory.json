@@ -37562,7 +37562,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "5f8a656cb002711d14ca5ecf712b338539dbf328d96b2e07ab30940c7cff2249",
+  "review_sha256": "2983e7ae808783d71bb20c54f39ab394afa999fe4187534d55be8dafa7f3a652",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133952,7 +133952,7 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "db8fd6758860c7f3b1e36c8cd5ee5a988b7cc34fc1f942aafc467dd35cb37925",
+          "sha256": "47ddc36cc77a9d8c7121a44cacd86f8bc35a77b3d1222376abcd8d6e58cdcba5",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing and original PID recovery; inspect exact-head outcome. No Qt HTML5, native Syn, physical host or performance claim."
         },
         {
