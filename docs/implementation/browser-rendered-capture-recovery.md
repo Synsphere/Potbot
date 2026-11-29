@@ -1,5 +1,31 @@
 # Browser rendered capture recovery
 
+## Current capture preference - 29 November 2026
+
+At storage-support commit `b46d83b640cca6f9537523d2876a73601836800e`,
+[rendered acceptance run 46256136256](https://github.com/Synsphere/Potbot/actions/runs/46256136256)
+failed twice in plain Playwright. Its mapped, visible and focused page timed out
+on the first native-view screenshot after six seconds. The other three profiles
+passed. The current repair prefers the compositor surface for both Playwright
+profiles; Patchright keeps its existing native-view preference. The timeout,
+completed-error-only alternate read, exclusive capture ownership and permanent
+timeout/cancellation fence remain unchanged. No mutating action is retried.
+
+The regression models a native-view request that never completes and requires
+both Playwright profiles to obtain pixels without starting it. All four engine/
+stealth combinations still exercise the single deadline, precise error fallback
+and fencing rules. Hosted rendered acceptance must pass all five cases in every
+profile, including three independent cold starts with decoded 1280 by 800 JPEGs,
+before this repair is described as qualified on that matrix. Native Xpra and
+Syn-backed PixelCue acceptance remain separate.
+
+![Earlier actual app-interaction fixture output](../images/app-understanding-canvas.jpg)
+
+Earlier captured synthetic app fixture, showing the button and resulting state;
+it is not a capture from this repair's CI run. A new demonstration video is
+omitted until the current rendered matrix supplies passing output. Private
+enrollment windows are never used as documentation media.
+
 ## Current follow-through — 17 November 2026
 
 At source baseline `413494517bd359dd908fcfd9571a22789b24ebb3`, the

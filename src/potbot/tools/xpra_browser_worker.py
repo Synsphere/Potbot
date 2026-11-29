@@ -524,9 +524,9 @@ class BrowserWorker:
     async def _capture_jpeg(self) -> bytes:
         """Capture the visible page through the *private* CDP session.
 
-        Playwright with stealth can stall its first native-view capture even
-        after its headed window is mapped and visible, so try its compositor
-        surface first. Other profiles retain native view first. Either order
+        Both Playwright profiles can stall their first native-view capture
+        even after the headed window is mapped and visible, so try their
+        compositor surface first. Patchright retains native view first. Either order
         permits one alternate path only after a completed, specific engine
         capture-unavailable error. A timeout or cancellation cannot prove that
         Chromium stopped its request, so fence later calls and let the owner
@@ -546,7 +546,7 @@ class BrowserWorker:
         # One deadline covers both paths. Do not cancel a cold surface read
         # early merely to reserve time for a fallback that only a completed
         # engine capture-unavailable error may authorize.
-        paths = (True, False) if self.engine == "playwright" and self.stealth else (False, True)
+        paths = (True, False) if self.engine == "playwright" else (False, True)
         try:
             async with asyncio.timeout(6.0):
                 for attempt, from_surface in enumerate(paths):
