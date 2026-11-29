@@ -6021,7 +6021,7 @@
         {
           "path": "src/potbot/desktop_remote_viewer_server.py",
           "symbol": "ViewerServer",
-          "sha256": "2a19082560cfa40fb3dcad8c0b3744af4adf95bd1bdce729f6c704025e50ae0c",
+          "sha256": "3bf43e1223d4adc55f5f49cd9518c972bed801491e07556fdf303313586c22d8",
           "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python."
         }
       ],
@@ -6143,7 +6143,7 @@
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "b20745c815824b950d69c9b6e5362b1ec0ee9476b67a18bd2597fbd1e0e8126c",
+          "sha256": "711d30313b20cd5078989b9a998fb471f2df4e692d7c5c901802877fe415dffa",
           "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
         },
         {
@@ -99240,7 +99240,7 @@
         {
           "path": "src/potbot/desktop_remote_viewer_server.py",
           "symbol": "ViewerServer",
-          "sha256": "2a19082560cfa40fb3dcad8c0b3744af4adf95bd1bdce729f6c704025e50ae0c",
+          "sha256": "3bf43e1223d4adc55f5f49cd9518c972bed801491e07556fdf303313586c22d8",
           "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python."
         }
       ],
@@ -99302,7 +99302,7 @@
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "b20745c815824b950d69c9b6e5362b1ec0ee9476b67a18bd2597fbd1e0e8126c",
+          "sha256": "711d30313b20cd5078989b9a998fb471f2df4e692d7c5c901802877fe415dffa",
           "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
         },
         {

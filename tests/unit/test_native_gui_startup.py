@@ -1,5 +1,6 @@
 """Real private Unix socket startup race; Xpra process creation is synthetic."""
 
+import os
 import socket
 import sys
 import tempfile
@@ -9,6 +10,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from potbot.domain.errors import ScopeDeniedError
+from potbot.tools import native_gui
 from potbot.tools.native_gui_service import GuardedSession
 from potbot.tools.xpra_seamless import XpraSeamlessSession, XpraSessionError
 
@@ -82,3 +85,56 @@ def test_xpra_exit_while_its_socket_is_bound_retires_the_original_start(bound_di
     with pytest.raises(XpraSessionError, match="exited before accepting"):
         display.start()
     assert state["stopped"] == 1
+
+
+def status_record(root, name, value, mode=0o600):
+    path = root / name
+    path.write_bytes(value)
+    path.chmod(mode)
+    return path
+
+
+def replace_status_during_readback(monkeypatch, selected, replacements):
+    original = os.fstat
+    inodes = {(path.stat().st_dev, path.stat().st_ino) for path in [selected, *replacements]}
+    pending, calls = list(replacements), [0]
+
+    def fstat(descriptor):
+        value = original(descriptor)
+        if (value.st_dev, value.st_ino) in inodes:
+            calls[0] += 1
+            if calls[0] % 2 == 0 and pending:
+                pending.pop(0).replace(selected)
+        return value
+
+    monkeypatch.setattr(native_gui.os, "fstat", fstat)
+    return calls
+
+
+def test_atomic_status_refresh_reads_one_stable_owned_record(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    replacement = status_record(tmp_path, "next", b"refreshed")
+    owner = selected.stat().st_uid
+    calls = replace_status_during_readback(monkeypatch, selected, [replacement])
+    assert native_gui.owned_bytes(selected, owner=owner, maximum=64) == b"refreshed"
+    assert calls == [4]
+
+
+def test_atomic_status_refresh_rechecks_protection_of_the_new_record(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    replacement = status_record(tmp_path, "exposed", b"refreshed", 0o644)
+    owner = selected.stat().st_uid
+    calls = replace_status_during_readback(monkeypatch, selected, [replacement])
+    with pytest.raises(ScopeDeniedError, match="owner or bound changed"):
+        native_gui.owned_bytes(selected, owner=owner, maximum=64)
+    assert calls == [3]
+
+
+def test_continuous_atomic_status_changes_fail_after_bounded_reads(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    replacements = [status_record(tmp_path, str(index), b"refreshed") for index in range(3)]
+    owner = selected.stat().st_uid
+    calls = replace_status_during_readback(monkeypatch, selected, replacements)
+    with pytest.raises(ScopeDeniedError, match="changed while reading"):
+        native_gui.owned_bytes(selected, owner=owner, maximum=64)
+    assert calls == [6]

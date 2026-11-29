@@ -134,42 +134,47 @@ class NativeGuiProfile:
 
 
 def owned_bytes(selected: Path, *, owner: int, maximum: int) -> bytes:
-    if selected.resolve(strict=True) != selected:
-        raise ScopeDeniedError("Native display state is redirected")
-    descriptor = os.open(selected, os.O_RDONLY | os.O_NOFOLLOW)
-    with os.fdopen(descriptor, "rb") as stream:
-        before = os.fstat(stream.fileno())
-        if (
-            not stat.S_ISREG(before.st_mode)
-            or before.st_uid != owner
-            or before.st_mode & 0o077
-            or before.st_nlink != 1
-            or not 0 < before.st_size <= maximum
-        ):
-            raise ScopeDeniedError("Native display state owner or bound changed")
-        raw = stream.read(maximum + 1)
-        after = os.fstat(stream.fileno())
-        current = selected.lstat()
-        if (
-            len(raw) > maximum
-            or any(
-                getattr(before, name) != getattr(after, name)
-                for name in (
-                    "st_dev",
-                    "st_ino",
-                    "st_uid",
-                    "st_gid",
-                    "st_mode",
-                    "st_nlink",
-                    "st_size",
-                    "st_mtime_ns",
-                    "st_ctime_ns",
+    # Status heartbeats legitimately replace their file atomically. Reopen a
+    # bounded number of complete records; every new read repeats all custody,
+    # mode, path, size and consistency checks before returning any bytes.
+    for _attempt in range(3):
+        if selected.resolve(strict=True) != selected:
+            raise ScopeDeniedError("Native display state is redirected")
+        descriptor = os.open(selected, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(descriptor, "rb") as stream:
+            before = os.fstat(stream.fileno())
+            if (
+                not stat.S_ISREG(before.st_mode)
+                or before.st_uid != owner
+                or before.st_mode & 0o077
+                or before.st_nlink != 1
+                or not 0 < before.st_size <= maximum
+            ):
+                raise ScopeDeniedError("Native display state owner or bound changed")
+            raw = stream.read(maximum + 1)
+            after = os.fstat(stream.fileno())
+            current = selected.lstat()
+            if (
+                len(raw) > maximum
+                or any(
+                    getattr(before, name) != getattr(after, name)
+                    for name in (
+                        "st_dev",
+                        "st_ino",
+                        "st_uid",
+                        "st_gid",
+                        "st_mode",
+                        "st_nlink",
+                        "st_size",
+                        "st_mtime_ns",
+                        "st_ctime_ns",
+                    )
                 )
-            )
-            or (current.st_dev, current.st_ino) != (before.st_dev, before.st_ino)
-        ):
-            raise ScopeDeniedError("Native display state changed while reading")
-        return raw
+                or (current.st_dev, current.st_ino) != (before.st_dev, before.st_ino)
+            ):
+                continue
+            return raw
+    raise ScopeDeniedError("Native display state changed while reading")
 
 
 class NativeGui:

@@ -192,7 +192,14 @@
       if (state.timer) clearTimeout(state.timer);
       state.visible = false;
     } emit("disconnected"); },
-    ready() { live = true; if (native) inputMode(nativeInput); emit("ready"); },
+    ready() {
+      live = true;
+      // Preserve the upstream on_connect keyboard initialization that our
+      // window-only callback replaces. Server/read-only lease checks remain.
+      if (xpra) xpra.capture_keyboard = true;
+      if (native) inputMode(nativeInput);
+      emit("ready");
+    },
   };
   window.addEventListener("message", event => {
     if (event.source !== window.parent || event.origin !== location.origin) return;

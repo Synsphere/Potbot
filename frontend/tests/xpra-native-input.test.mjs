@@ -63,3 +63,13 @@ test("foreign origins, sources, channels and invalid values cannot enable decode
   web.send(true);
   assert.equal(web.client.server_readonly,true);
 });
+
+for(const native of [true,false]) test(`connection callback retains keyboard capture with unchanged ${native?"native":"web"} readonly policy`,()=>{
+  const {bridge,client}=fixture(native);
+  client.capture_keyboard=false;
+  bridge.bindClient(client);client.connected=true;
+  const readonly=client.server_readonly;
+  bridge.ready();
+  assert.equal(client.capture_keyboard,true);
+  assert.equal(client.server_readonly,readonly);
+});

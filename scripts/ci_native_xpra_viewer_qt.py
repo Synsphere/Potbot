@@ -98,14 +98,16 @@ def main():
                 "JSON.stringify((()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})())",
             )
         )
-        dock.view.setFocus()
+        target = dock.view.focusProxy()
+        assert target is not None, "Actual Chromium input widget is unavailable"
+        target.setFocus()
         QTest.mouseClick(
-            dock.view,
+            target,
             Qt.MouseButton.LeftButton,
             Qt.KeyboardModifier.NoModifier,
             QPoint(int(position[0]), int(position[1])),
         )
-        QTest.keyClick(dock.view, Qt.Key.Key_A)
+        QTest.keyClick(target, Qt.Key.Key_A)
         QTest.qWait(200)
 
     try:
@@ -125,8 +127,13 @@ def main():
                     == color
                 )
             )
+        js(
+            docks["one"].view.page(),
+            "window.nativeKeyEvents=0;window.addEventListener('keydown',()=>window.nativeKeyEvents++)",
+        )
         before = call("evidence")["oneKeys"]
         type_key(docks["one"])
+        assert js(docks["one"].view.page(), "window.nativeKeyEvents") > 0
         assert call("evidence")["oneKeys"] == before
         viewer.toggle_input()
         until(lambda: viewer.input_enabled)
