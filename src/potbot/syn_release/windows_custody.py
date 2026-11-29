@@ -1,4 +1,4 @@
-"""Windows DPAPI custody bridge for the signed Syn 0.11.0 operator.
+"""Windows DPAPI custody bridge for the signed Syn 0.11.1 operator.
 
 The official Syn runtime remains installed through the signed release machinery.
 Until Syn publishes a Potbot-specific host-custody artifact, Potbot stages only
@@ -23,7 +23,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from potbot.dependencies import project_root
 from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
@@ -31,10 +31,10 @@ from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
 if TYPE_CHECKING:
     from .host import WslOperatorHost
 
-SYN_HOST_CUSTODY_VERSION = "0.11.0"
-SYN_HOST_CUSTODY_SOURCE_COMMIT = "3ed8a43c7e08480b4e5ce13c9e4720c3001b70dc"
+SYN_HOST_CUSTODY_VERSION = "0.11.1"
+SYN_HOST_CUSTODY_SOURCE_COMMIT = "06f1227ecefd78792b5524dd5b46ab5e8b78284c"
 SYN_HOST_CUSTODY_MANIFEST_SHA256 = (
-    "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e"
+    "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc"
 )
 SYN_RELEASE_PUBLIC_KEY = "945786a5587110a061a6b73a02057b327f1ce819db4b0b5850201fbca41149cb"
 SYN_RELEASE_KEY_SHA256 = "a47f15e010613c0a839a48f2035b8f71d6f9e46ee3df07ed58487079d56ae216"
@@ -158,7 +158,7 @@ def _quiesce_windows_lifetime(manager: WslOperatorHost) -> None:
         )
 
 
-# Git blob identities from Syn v0.11.0 / source commit above. The signed release
+# Git blob identities from Syn v0.11.1 / source commit above. The signed release
 # manifest independently pins that source commit. Runtime download is therefore
 # bounded to this exact reviewed tree rather than a branch or "latest" URL.
 _SOURCE_FILES: dict[str, tuple[str, int]] = {
@@ -167,10 +167,11 @@ _SOURCE_FILES: dict[str, tuple[str, int]] = {
     "pipe-client.ps1": ("146c4f22fe9c5bb624b3aa12e74dd8bc5c78046b", 128 * 1024),
     "syn_host_custody/__init__.py": ("40d9b1144cffe344f4338133d0131274b54094c3", 64 * 1024),
     "syn_host_custody/broker.py": ("3eb38ac4ccc14650cab4ac217c1a15b4ed88deec", 256 * 1024),
-    "syn_host_custody/core.py": ("5c11bef1449afac409c1ef075d1199e7ff244685", 256 * 1024),
+    "syn_host_custody/core.py": ("2d45c5e841bcc2d83be31ef3c863c94e69236460", 256 * 1024),
     "syn_host_custody/merkle.py": ("e4d385993a1687517beba902d68f87f16640800e", 128 * 1024),
     "syn_host_custody/owner.py": ("6de5049d993b581435384d0d4428bd5fb770777f", 128 * 1024),
     "syn_host_custody/peer_record.py": ("e3ca5fc8881846fc35451e74d2a7677b32a2d971", 128 * 1024),
+    "syn_host_custody/selected_key.py": ("e56e51d130344fbb98de56ed94972697d5dfe212", 256 * 1024),
 }
 _RAW_ROOT = (
     "https://raw.githubusercontent.com/Synsphere/syn/"
@@ -355,9 +356,21 @@ def require_windows_custody_policy(selected: dict[str, object]) -> None:
         "release_key_sha256": SYN_RELEASE_KEY_SHA256,
         "mode": "operator",
     }
-    if any(selected.get(name) != value for name, value in expected.items()):
+    # Existing authorities remain usable with their exact original policy.
+    # New sealed enrollment requires the independently selected 0.11.1 runtime.
+    legacy = {
+        **expected,
+        "version": "0.11.0",
+        "minimum_version": "0.11.0",
+        "source_commit": "3ed8a43c7e08480b4e5ce13c9e4720c3001b70dc",
+        "manifest_sha256": "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e",
+    }
+    if not any(
+        all(selected.get(name) == value for name, value in candidate.items())
+        for candidate in (expected, legacy)
+    ):
         raise StateMismatchError(
-            "Windows DPAPI operator custody requires the exact signed Syn 0.11.0 policy"
+            "Windows DPAPI custody requires an exact signed Syn 0.11.1 or retained 0.11.0 policy"
         )
 
 
@@ -397,7 +410,7 @@ def _download_source(relative: str) -> bytes:
             data = response.read(limit + 1)
     except OSError as error:
         raise CapabilityUnavailableError(
-            "Syn 0.11.0 Windows host-custody source could not be downloaded"
+            "Syn 0.11.1 Windows host-custody source could not be downloaded"
         ) from error
     if not 0 < len(data) <= limit or _git_blob_sha1(data) != expected:
         raise StateMismatchError("Downloaded Syn host-custody source differs from its pinned blob")
@@ -514,7 +527,7 @@ def prepare_windows_host_custody(host_root: Path) -> dict[str, Path | str]:
         )
         if result.returncode:
             raise CapabilityUnavailableError(
-                "Syn 0.11.0 Windows host-custody locked environment could not be prepared"
+                "Syn 0.11.1 Windows host-custody locked environment could not be prepared"
             )
         python = source / ".venv/Scripts/python.exe"
         client = source / "pipe-client.ps1"
@@ -775,11 +788,28 @@ def _tcp_via_wsl(manager: WslOperatorHost, host: str, port: int, *, timeout: flo
 
 
 @contextmanager
-def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
+def windows_host_custody(
+    manager: WslOperatorHost, *, deployment_id: UUID | None = None
+) -> Iterator[dict[str, str]]:
     if os.name != "nt":
         raise CapabilityUnavailableError("Windows host custody requires Windows")
-    _custody_stage("custody-quiesce")
-    _quiesce_windows_lifetime(manager)
+    if deployment_id is not None and (type(deployment_id) is not UUID or deployment_id.int == 0):
+        raise StateMismatchError("Independent custody requires a nonzero deployment UUID")
+    vault_arguments: list[str] = []
+    log_root = manager.root
+    if deployment_id is None:
+        _custody_stage("custody-quiesce")
+        _quiesce_windows_lifetime(manager)
+    else:
+        # Separate deployments retain their own DPAPI vault and exclusive lock.
+        # Never stop the existing operator merely to create another authority.
+        log_root = manager.root / "deployments" / deployment_id.hex
+        if log_root.resolve() != log_root or any(
+            part.is_symlink() or part.is_junction() for part in (log_root, *log_root.parents)
+        ):
+            raise StateMismatchError("Independent custody storage is redirected")
+        log_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        vault_arguments = ["--vault-directory", str(log_root / "vault")]
     _custody_stage("custody-prepare")
     runtime = prepare_windows_host_custody(manager.root)
     project = Path(runtime["project"])
@@ -797,7 +827,7 @@ def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
     environment.update(
         _parent_environment(host=host, port=port, session=session, token=token, client=client)
     )
-    log_path = manager.root / "parent-keystore-authority.log"
+    log_path = log_root / "parent-keystore-authority.log"
     _custody_stage("custody-authority")
     print(f"[Potbot custody] authority log: {log_path}", flush=True)
     print(f"[Potbot custody] endpoint {host}:{port}; expected WSL peer {guest}", flush=True)
@@ -820,6 +850,7 @@ def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
                 str(os.getpid()),
                 "--owner-created",
                 str(_process_creation_filetime()),
+                *vault_arguments,
             ],
             cwd=project,
             stdin=subprocess.DEVNULL,

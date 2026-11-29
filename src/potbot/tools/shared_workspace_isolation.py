@@ -28,6 +28,7 @@ from potbot.tools.model_cache_routes import model_environment
 from potbot.tools.operator_attachment_s13 import runtime_attachment
 from potbot.tools.scoped_launcher import WSL_DRIVER_SHARE
 from potbot.tools.shared_tool_mounts import ToolWriteGrant
+from potbot.workspace_sandbox import WslWorkspaceStorage
 
 if TYPE_CHECKING:
     from potbot.tools.shared_tool_release_markers import ToolMaintenanceProbe
@@ -100,6 +101,7 @@ def wsl_guest_preflight(
     config_text: str | None,
     mountinfo: str,
     scoped_worker: bool = False,
+    controller_storage: WslWorkspaceStorage | None = None,
 ) -> tuple[str, ...]:
     """WSL distribution checks, NOT proof of a Windows host security boundary."""
     lower = kernel_release.casefold()
@@ -124,7 +126,18 @@ def wsl_guest_preflight(
                     failures.append(f"wsl.conf {section}.{key} must be false")
         except configparser.Error:
             failures.append("invalid wsl.conf")
-    # DrvFs can still be mounted manually; reject it even with automount disabled.
+    storage_root = None
+    if controller_storage is not None:
+        if not scoped_worker or not isinstance(controller_storage, WslWorkspaceStorage):
+            failures.append("Controller storage requires the installed scoped launcher")
+        else:
+            try:
+                storage_root = controller_storage.verify_mountinfo(mountinfo)
+            except (OSError, ScopeDeniedError):
+                failures.append("Registered controller storage mount is unavailable")
+    # A registered storage mount belongs only to the controller namespace.
+    # The independent root launcher still refuses every Windows filesystem in
+    # the actual worker scope. Other controller mounts remain forbidden too.
     for line in mountinfo.splitlines():
         before, _, after = line.partition(" - ")
         filesystem = after.split(" ", 1)[0].casefold()
@@ -133,6 +146,8 @@ def wsl_guest_preflight(
         # The trusted launcher's private namespace detaches this exact mount
         # and refuses exec if any Windows filesystem survives there.
         if scoped_worker and filesystem == "9p" and before.split()[4:5] == [WSL_DRIVER_SHARE]:
+            continue
+        if storage_root is not None and before.split()[4:5] == [storage_root.as_posix()]:
             continue
         failures.append("Windows shared filesystem visible to WSL guest")
         break
@@ -189,7 +204,13 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
         prlimit: Path | None = None,
         tool_write_grant: ToolWriteGrant | None = None,
         ai_monitor: AiConfigHistoryMonitor | None = None,
+        controller_storage: WslWorkspaceStorage | None = None,
     ) -> None:
+        if controller_storage is not None and not isinstance(
+            controller_storage, WslWorkspaceStorage
+        ):
+            raise InvalidInputError("Controller storage requires the registered workspace mapping")
+        self.controller_storage = controller_storage
         self.runtime = runtime
         self.tool_write_grant = tool_write_grant
         self.ai_monitor = ai_monitor
@@ -249,7 +270,11 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
         except OSError as exc:
             raise CapabilityUnavailableError("Linux guest feature preflight unavailable") from exc
         errors = wsl_guest_preflight(
-            kernel_release=kernel, config_text=config, mountinfo=mounts, scoped_worker=scoped_worker
+            kernel_release=kernel,
+            config_text=config,
+            mountinfo=mounts,
+            scoped_worker=scoped_worker,
+            controller_storage=self.controller_storage,
         )
         if errors:
             raise CapabilityUnavailableError(
@@ -578,6 +603,23 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
                     ),
                 ),
             )
+        if self.controller_storage is not None:
+            storage_root = self.controller_storage.root
+            guest_sources = (
+                *sources,
+                *context_files,
+                *agent_files,
+                *(
+                    x
+                    for x in (config_ai, history_ai, skills, tool_write_source, cog_logs)
+                    if x is not None
+                ),
+            )
+            if any(
+                path.is_relative_to(storage_root) or storage_root.is_relative_to(path)
+                for path in guest_sources
+            ):
+                raise ScopeDeniedError("Controller storage cannot overlap a guest mount")
         seccomp = _seccomp_fd()
         try:
             args = [
@@ -738,6 +780,9 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
                     "guest_uid": guest_uid,
                     "guest_gid": guest_gid,
                     "kernel_agent_dac_qualified": False,
+                    "controller_storage_workspace": str(self.controller_storage.workspace_id)
+                    if self.controller_storage is not None
+                    else None,
                     **({"cog_log_mount": str(cog_logs)} if cog_logs else {}),
                     "bwrap": hashlib.sha256(self.executable.read_bytes()).hexdigest(),
                     "prlimit": hashlib.sha256(self.prlimit.read_bytes()).hexdigest(),

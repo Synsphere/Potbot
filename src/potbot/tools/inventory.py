@@ -66,6 +66,7 @@ ROOT_OWNERS = {
     "windows_process_job.py": "entrypoints",
     "windows_service_control.py": "entrypoints",
     "wsl_core_runtime.py": "entrypoints",
+    "sandbox_image_selection.py": "entrypoints",
     "credentials.py": "credentials",
     "service_credentials.py": "credentials",
     "workspace_sandbox.py": "workspace",

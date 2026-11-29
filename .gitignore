@@ -25,3 +25,6 @@ artifacts/
 
 # Vim persistent undo files are local editor state.
 *.un~
+
+# Retained pytest scratch directories are generated local state.
+pytest-cache-files-*/

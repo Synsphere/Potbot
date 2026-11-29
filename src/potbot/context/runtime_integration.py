@@ -201,6 +201,7 @@ class ContextExecutionBinding:
                 ai_monitor=original.ai_monitor,
                 executable=original.executable,
                 prlimit=original.prlimit,
+                controller_storage=getattr(original, "controller_storage", None),
             )
             self.check(executor, actor)
             return LaunchContext(manager, backend)

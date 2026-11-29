@@ -2084,12 +2084,12 @@
     },
     {
       "path": "docs/implementation/windows-dpapi-host-setup.md",
-      "sha256": "602ffe0a61f176a64d46c758c7c73342587e33951ea1acc0ce5105520d6aca47",
-      "bytes": 1666,
+      "sha256": "8abccd8efc5c38511471b8d475fb5b71178ee96d866a7e2fdc5f7c3a5134863c",
+      "bytes": 2252,
       "kind": "narrative_text",
-      "text_sha256": "602ffe0a61f176a64d46c758c7c73342587e33951ea1acc0ce5105520d6aca47",
-      "characters": 1666,
-      "lines": 32,
+      "text_sha256": "8abccd8efc5c38511471b8d475fb5b71178ee96d866a7e2fdc5f7c3a5134863c",
+      "characters": 2252,
+      "lines": 42,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2532,12 +2532,12 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "aad5d4909fd27e8c7fd27d5f139d7f0686869c329e8c336f55d8f485d81bd72a",
-      "bytes": 7014,
+      "sha256": "a70b6729989c5564c65198de9a5710fe2918d82977b9cde84027ccfbb33f6071",
+      "bytes": 13390,
       "kind": "narrative_text",
-      "text_sha256": "aad5d4909fd27e8c7fd27d5f139d7f0686869c329e8c336f55d8f485d81bd72a",
-      "characters": 7012,
-      "lines": 125,
+      "text_sha256": "a70b6729989c5564c65198de9a5710fe2918d82977b9cde84027ccfbb33f6071",
+      "characters": 13388,
+      "lines": 249,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36612,12 +36612,12 @@
     },
     {
       "path": "src/potbot/context/runtime_integration.py",
-      "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
-      "bytes": 17549,
+      "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
+      "bytes": 17631,
       "kind": "narrative_text",
-      "text_sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
-      "characters": 17549,
-      "lines": 437,
+      "text_sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
+      "characters": 17631,
+      "lines": 438,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36712,12 +36712,12 @@
     },
     {
       "path": "src/potbot/tools/shared_workspace_isolation.py",
-      "sha256": "722840092a467a12d03ca6fa768d6f2af13466e7b191b9f549230fa73a684b91",
-      "bytes": 34649,
+      "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
+      "bytes": 36802,
       "kind": "narrative_text",
-      "text_sha256": "722840092a467a12d03ca6fa768d6f2af13466e7b191b9f549230fa73a684b91",
-      "characters": 34649,
-      "lines": 749,
+      "text_sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
+      "characters": 36802,
+      "lines": 794,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36842,12 +36842,12 @@
     },
     {
       "path": "tests/unit/test_shared_workspace_isolation.py",
-      "sha256": "6108cd03f0a1ca8ad22ecb68b8d16e9215e3db1aed2cb85bee71564003807b9b",
-      "bytes": 18898,
+      "sha256": "09795a3f1ea29863df8fadff6bfa1aa38c51aaf5c2d7cb9b0667d02d58ac0061",
+      "bytes": 20895,
       "kind": "narrative_text",
-      "text_sha256": "6108cd03f0a1ca8ad22ecb68b8d16e9215e3db1aed2cb85bee71564003807b9b",
-      "characters": 18898,
-      "lines": 514,
+      "text_sha256": "09795a3f1ea29863df8fadff6bfa1aa38c51aaf5c2d7cb9b0667d02d58ac0061",
+      "characters": 20895,
+      "lines": 557,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37153,6 +37153,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": ".github/workflows/pixelcue-worker-image.yml",
+      "sha256": "466055f93a45ea30f72f5946aeb70b2f67af7a6221c30fb0e45bd0c1fa108a3f",
+      "bytes": 4298,
+      "kind": "narrative_text",
+      "text_sha256": "466055f93a45ea30f72f5946aeb70b2f67af7a6221c30fb0e45bd0c1fa108a3f",
+      "characters": 4298,
+      "lines": 99,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": ".github/workflows/python-profile-native-qualification.yml",
       "sha256": "a7bb560d114dec8abd686a2d0a7bd285e609dd92a09c26739fc91cdd441d7e32",
       "bytes": 4203,
@@ -37443,7 +37453,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "ecfa462173983eae22f301820df4e69d6304339837113786e3fb038f28381987",
+  "review_sha256": "1fafe8e873bb8db7d547ba3fb9f17a87f67483de579db8ae8effea5b01f9b4d5",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -122505,8 +122515,8 @@
     },
     {
       "source": "docs/implementation/windows-dpapi-host-setup.md",
-      "locator": "line:1-26",
-      "sha256": "cadb608aadf8e9831346144a1fff471a46ad0ece953521b63cc6be9fdcae4650",
+      "locator": "line:1-32",
+      "sha256": "d430c6920c5b1dc3038c3b40207e3a36bdb97c9dec93d30c2c11dd11d636e094",
       "excerpt": "# Windows managed WSL host custody cleanup\n\nThe managed `Potbot-SynOperator` WSL distribution is a Linux execution host,\nnot the Windows Operator keystore. Wind",
       "review_families": [
         "identity",
@@ -122516,9 +122526,9 @@
     },
     {
       "source": "docs/implementation/windows-dpapi-host-setup.md",
-      "locator": "line:27-32",
-      "sha256": "87aeaec85380c707d96563426228b355b4e7cb2d798ca8c8513a725adc6d60ba",
-      "excerpt": "## Acceptance\n\n- Fresh Windows WSL provisioning contains no GNOME Keyring dependency.\n- An existing ready Windows receipt migrates custody without invoking WSL.",
+      "locator": "line:33-42",
+      "sha256": "98d1f70561682ad50c7e1e73f49900a198cd30bd58733e008872ca6423f7a85c",
+      "excerpt": "## Acceptance\n\n- Fresh Windows WSL provisioning includes the private-Agent keyring dependency.\n- Revision-6 receipts migrate through the owned setup lock to rev",
       "review_families": [
         "identity",
         "syn-release",
@@ -124206,8 +124216,8 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:13-57",
-      "sha256": "eee4ac73b0aba235dd69b3bc077e8a75571034656390ce37a546e967570afec1",
+      "locator": "line:13-60",
+      "sha256": "5cff6baa3acb9c461af0a9a92616168575467052df5a0b7692376f369d36ba6a",
       "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
       "review_families": [
         "tool-schema",
@@ -124217,7 +124227,29 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:58-76",
+      "locator": "line:61-137",
+      "sha256": "086e8ca14af29135918837957c02a97ceb90face1dd0785aef2279aa653d4fcf",
+      "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/pixelcue-tool.md",
+      "locator": "line:138-181",
+      "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
+      "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/pixelcue-tool.md",
+      "locator": "line:182-200",
       "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
       "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
       "review_families": [
@@ -124228,7 +124260,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:77-101",
+      "locator": "line:201-225",
       "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
       "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
       "review_families": [
@@ -124239,7 +124271,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:102-125",
+      "locator": "line:226-249",
       "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
       "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
       "review_families": [
@@ -128153,7 +128185,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "SharedWorkspaceRuntime",
-          "sha256": "722840092a467a12d03ca6fa768d6f2af13466e7b191b9f549230fa73a684b91",
+          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -129042,7 +129074,7 @@
         {
           "path": "src/potbot/syn_release/agent.py",
           "symbol": "AgentSession",
-          "sha256": "69acf237e7caf4fce0dd558c6ddcba1fcfb7f131b1fd2333e367b8cdac0df3b6",
+          "sha256": "5f2aeebf363fe1a480fef09cdb52677750235a2c74d8ecf45a180281b8a31693",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -129054,7 +129086,7 @@
         {
           "path": "src/potbot/syn_release/operator_transition.py",
           "symbol": "switch_release",
-          "sha256": "7eb5fe64038a379012a4ce1b47858e21358f9df96ad5c9079127f4bb247a92b3",
+          "sha256": "ca48844d04820c4cd4e62a6cc4220966a6f5c98400f6b750c3c5b4905ef173e2",
           "basis": "Atomic operator release selection with two upstream preflight checks."
         }
       ],
@@ -129723,7 +129755,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "7072b0611031f12a8c0843a850034b7b7c30d544ffbaab1d57e808699cc44a05",
+          "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries."
         },
         {
@@ -129753,7 +129785,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "f466efc994026fcc3649e60342f765a0595ae875c1f88ad90c304f36d31ca291",
+          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -130223,7 +130255,7 @@
         {
           "path": "src/potbot/persistence/artifacts.py",
           "symbol": "LocalArtifactBackend",
-          "sha256": "014ee0ae79f3ceb16a999c6bd5777e5bb9188f005000af75dad0bf5156d93143",
+          "sha256": "e74f2e80fd64f1b02c9ac14ac823a95290d6174c8ae7e9eb5abad332eba7509c",
           "symbol_sha256": "5c47359674750919d1b1735545ec15c3783e9b8a8e49fb24046f389b92363df5",
           "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior. U04-T follow-on: Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior."
         },
@@ -130553,7 +130585,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "_prepare_cog_logs",
-          "sha256": "722840092a467a12d03ca6fa768d6f2af13466e7b191b9f549230fa73a684b91",
+          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -130565,7 +130597,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "execute_context_operation",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "Reviewed shared Cog log source. Live acceptance requires a separate execution record. U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         }
       ],
@@ -130745,7 +130777,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "f466efc994026fcc3649e60342f765a0595ae875c1f88ad90c304f36d31ca291",
+          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -131691,7 +131723,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "LaunchContext",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "inspected integration owner; not whole-requirement implementation proof U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         },
         {

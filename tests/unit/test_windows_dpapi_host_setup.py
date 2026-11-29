@@ -8,19 +8,16 @@ from potbot import windows_core_runtime
 from potbot.syn_release import host
 
 
-def test_windows_wsl_prerequisites_remove_linux_secret_service() -> None:
+def test_windows_wsl_keeps_private_agent_daemon_and_disables_operator_autostart() -> None:
     assert "dbus-user-session" in host.PROVISION_UBUNTU
-    assert (
-        "for package in gnome-keyring libpam-gnome-keyring libsecret-tools" in host.PROVISION_UBUNTU
-    )
-    assert "apt-get purge --yes $legacy_packages" in host.PROVISION_UBUNTU
+    assert "apt-get purge" not in host.PROVISION_UBUNTU
     assert (
         "systemctl --global mask gnome-keyring-daemon.service gnome-keyring-daemon.socket"
         in host.PROVISION_UBUNTU
     )
     assert "pkill -u synoperator -f" in host.PROVISION_UBUNTU
-    assert "rm -f /etc/xdg/autostart/gnome-keyring-*.desktop" in host.PROVISION_UBUNTU
-    assert "test ! -x /usr/bin/gnome-keyring-daemon" in host.PROVISION_UBUNTU
+    assert "command -v gnome-keyring-daemon >/dev/null" in host.PROVISION_UBUNTU
+    assert "dbus-user-session gnome-keyring build-essential libgmp-dev" in host.PROVISION_UBUNTU
     assert ".local/share/keyrings" not in host.PROVISION_UBUNTU
     assert "[boot]\nsystemd=true" in host.PROVISION_UBUNTU
     assert "[automount]\nenabled=false\nmountFsTab=false" in host.PROVISION_UBUNTU
@@ -29,7 +26,7 @@ def test_windows_wsl_prerequisites_remove_linux_secret_service() -> None:
     assert "groupadd --gid 69 potbot-workspace" in host.PROVISION_UBUNTU
     assert 'usermod --gid "$workspace_group" synoperator' in host.PROVISION_UBUNTU
     assert 'test "$(id -g synoperator)" = 69' in host.PROVISION_UBUNTU
-    assert host.PREREQUISITE_REVISION == 6
+    assert host.PREREQUISITE_REVISION == 7
 
 
 def test_legacy_ready_receipt_migrates_to_dpapi_without_starting_keyring(

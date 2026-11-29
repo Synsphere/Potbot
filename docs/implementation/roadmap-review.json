@@ -654,7 +654,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "SharedWorkspaceRuntime",
-          "sha256": "722840092a467a12d03ca6fa768d6f2af13466e7b191b9f549230fa73a684b91",
+          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -1543,7 +1543,7 @@
         {
           "path": "src/potbot/syn_release/agent.py",
           "symbol": "AgentSession",
-          "sha256": "69acf237e7caf4fce0dd558c6ddcba1fcfb7f131b1fd2333e367b8cdac0df3b6",
+          "sha256": "5f2aeebf363fe1a480fef09cdb52677750235a2c74d8ecf45a180281b8a31693",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -1555,7 +1555,7 @@
         {
           "path": "src/potbot/syn_release/operator_transition.py",
           "symbol": "switch_release",
-          "sha256": "7eb5fe64038a379012a4ce1b47858e21358f9df96ad5c9079127f4bb247a92b3",
+          "sha256": "ca48844d04820c4cd4e62a6cc4220966a6f5c98400f6b750c3c5b4905ef173e2",
           "basis": "Atomic operator release selection with two upstream preflight checks."
         }
       ],
@@ -2224,7 +2224,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "7072b0611031f12a8c0843a850034b7b7c30d544ffbaab1d57e808699cc44a05",
+          "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries."
         },
         {
@@ -2254,7 +2254,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "f466efc994026fcc3649e60342f765a0595ae875c1f88ad90c304f36d31ca291",
+          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -2724,7 +2724,7 @@
         {
           "path": "src/potbot/persistence/artifacts.py",
           "symbol": "LocalArtifactBackend",
-          "sha256": "014ee0ae79f3ceb16a999c6bd5777e5bb9188f005000af75dad0bf5156d93143",
+          "sha256": "e74f2e80fd64f1b02c9ac14ac823a95290d6174c8ae7e9eb5abad332eba7509c",
           "symbol_sha256": "5c47359674750919d1b1735545ec15c3783e9b8a8e49fb24046f389b92363df5",
           "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior. U04-T follow-on: Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior."
         },
@@ -3054,7 +3054,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "_prepare_cog_logs",
-          "sha256": "722840092a467a12d03ca6fa768d6f2af13466e7b191b9f549230fa73a684b91",
+          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -3066,7 +3066,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "execute_context_operation",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "Reviewed shared Cog log source. Live acceptance requires a separate execution record. U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         }
       ],
@@ -3246,7 +3246,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "f466efc994026fcc3649e60342f765a0595ae875c1f88ad90c304f36d31ca291",
+          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -4192,7 +4192,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "LaunchContext",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "inspected integration owner; not whole-requirement implementation proof U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         },
         {
@@ -76838,7 +76838,7 @@
     },
     {
       "path": "docs/implementation/windows-dpapi-host-setup.md",
-      "sha256": "602ffe0a61f176a64d46c758c7c73342587e33951ea1acc0ce5105520d6aca47",
+      "sha256": "8abccd8efc5c38511471b8d475fb5b71178ee96d866a7e2fdc5f7c3a5134863c",
       "families": [
         "identity",
         "syn-release",
@@ -76848,8 +76848,9 @@
       "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates.",
       "narrative": [
         {
-          "locator": "line:1-26",
-          "sha256": "cadb608aadf8e9831346144a1fff471a46ad0ece953521b63cc6be9fdcae4650",
+          "locator": "line:1-32",
+          "sha256": "d430c6920c5b1dc3038c3b40207e3a36bdb97c9dec93d30c2c11dd11d636e094",
+          "excerpt": "# Windows managed WSL host custody cleanup\n\nThe managed `Potbot-SynOperator` WSL distribution is a Linux execution host,\nnot the Windows Operator keystore. Wind",
           "families": [
             "identity",
             "syn-release",
@@ -76857,8 +76858,9 @@
           ]
         },
         {
-          "locator": "line:27-32",
-          "sha256": "87aeaec85380c707d96563426228b355b4e7cb2d798ca8c8513a725adc6d60ba",
+          "locator": "line:33-42",
+          "sha256": "98d1f70561682ad50c7e1e73f49900a198cd30bd58733e008872ca6423f7a85c",
+          "excerpt": "## Acceptance\n\n- Fresh Windows WSL provisioning includes the private-Agent keyring dependency.\n- Revision-6 receipts migrate through the owned setup lock to rev",
           "families": [
             "identity",
             "syn-release",
@@ -83019,7 +83021,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "aad5d4909fd27e8c7fd27d5f139d7f0686869c329e8c336f55d8f485d81bd72a",
+      "sha256": "a70b6729989c5564c65198de9a5710fe2918d82977b9cde84027ccfbb33f6071",
       "families": [
         "tool-schema",
         "models",
@@ -83039,8 +83041,8 @@
           ]
         },
         {
-          "locator": "line:13-57",
-          "sha256": "eee4ac73b0aba235dd69b3bc077e8a75571034656390ce37a546e967570afec1",
+          "locator": "line:13-60",
+          "sha256": "5cff6baa3acb9c461af0a9a92616168575467052df5a0b7692376f369d36ba6a",
           "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
           "families": [
             "tool-schema",
@@ -83049,7 +83051,27 @@
           ]
         },
         {
-          "locator": "line:58-76",
+          "locator": "line:61-137",
+          "sha256": "086e8ca14af29135918837957c02a97ceb90face1dd0785aef2279aa653d4fcf",
+          "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
+          "families": [
+            "tool-schema",
+            "models",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:138-181",
+          "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
+          "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
+          "families": [
+            "tool-schema",
+            "models",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:182-200",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
           "families": [
@@ -83059,7 +83081,7 @@
           ]
         },
         {
-          "locator": "line:77-101",
+          "locator": "line:201-225",
           "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
           "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
           "families": [
@@ -83069,7 +83091,7 @@
           ]
         },
         {
-          "locator": "line:102-125",
+          "locator": "line:226-249",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
           "families": [
@@ -91518,7 +91540,7 @@
         "sources": [
           {
             "path": "README.md",
-            "sha256": "9b023df9eff496f40c990f70fa494c4b7910738ef48bca644f9e20c9d20829a2",
+            "sha256": "5fb4080f6018ecd14affa6f5bd57002bfe013cc9633f5dce99b8c75cb8738065",
             "families": [
               "syn-operations",
               "journal",
@@ -91528,7 +91550,7 @@
           },
           {
             "path": "docs/agent-identity-and-ember-runtime.md",
-            "sha256": "d3c8b3452a74daa5d85af0eb8f95980505cdc9a67001a51e66692cf4bed54f42",
+            "sha256": "a001d75295fab3efe61b61d35f5b08bd8273a535bead0b61db625194cc3e9069",
             "families": [
               "syn-operations",
               "journal",
@@ -91538,7 +91560,7 @@
           },
           {
             "path": "docs/implementation/05-syn-execution-monitoring.md",
-            "sha256": "c268fa9eebe268b33d43b07b705c2009ae22cc34d019bd5a8cbbb494b8b75777",
+            "sha256": "b20deca09351e17bf396d8f567ba0aa2b2a8e8624be2bd6b00e9cb5e9caf2df7",
             "families": [
               "syn-operations",
               "journal",
@@ -91548,7 +91570,7 @@
           },
           {
             "path": "docs/implementation/06-t013-event-ledger.md",
-            "sha256": "e80758069a86d0b4983f9e0ac3458445bf37ec296bd03ed89fba94f888e1174b",
+            "sha256": "075bd7a17076b73726fd58011fab0df5e90e8a7df56859ec78554216ef685285",
             "families": [
               "syn-operations",
               "journal",
@@ -91818,7 +91840,7 @@
           },
           {
             "path": "docs/phase-6-increment-1.md",
-            "sha256": "6185ab7724ed508f545143d812d5574fcbf9a706268ec9dfdd7ffde9b6b9c677",
+            "sha256": "49d2aa4b97642fe0e2b5e53687b7e9f691ee7dcf4ad845e2de057590e61527ca",
             "families": [
               "syn-operations",
               "journal",
@@ -91828,7 +91850,7 @@
           },
           {
             "path": "docs/phase7-closure-status.md",
-            "sha256": "92e7859735002e374471e3eed4717632454f3628220eb50f22df2be87cdbf14f",
+            "sha256": "68cbb6da5d13a60a54c077454570dcef1e116d81b135e4708a36fb5c199a0466",
             "families": [
               "syn-operations",
               "journal",
@@ -91838,7 +91860,7 @@
           },
           {
             "path": "docs/potbot-tool-mcp-implementation-bundle/potbot-tool-integration-stages.json",
-            "sha256": "3d79101792140f7060a89ab5b1ba6de963a8958ad4a4fba3bf90b3ab32af924c",
+            "sha256": "6c84641eb894a98270988e8994cabbc878ca15942d62e4c6bea2476738b8bdb6",
             "families": [
               "syn-operations",
               "journal",
@@ -91848,7 +91870,7 @@
           },
           {
             "path": "docs/potbot-tool-mcp-implementation-bundle/potbot-universal-tool-mcp-implementation-plan.md",
-            "sha256": "074aee949e5eabaffb4ce87c0b2ded34a0404d2327b7b2d0059c0086bf2ba02d",
+            "sha256": "85692d8cb9c7c89a563fea3e7abfb9f8bb00c2bb35eeb1a91aad7b7c63647166",
             "families": [
               "syn-operations",
               "journal",
@@ -91868,7 +91890,7 @@
           },
           {
             "path": "docs/startup.md",
-            "sha256": "1a3979033065778b9785c96f4448a77edf8fe4fecd5cb716451232a8fce24acd",
+            "sha256": "6d95a6fd341bb9e7108f3c38842373c81f66ecd7327ab87f50a8e3ddf4e40db4",
             "families": [
               "syn-operations",
               "journal",
@@ -91878,7 +91900,7 @@
           },
           {
             "path": "docs/syn-semantic-integration.md",
-            "sha256": "12d3085f8938a177025ac91d628b34e1fb426eba15ecd68b2aa002d14a0b488f",
+            "sha256": "b1fb9888c015c71f518e1dcab9697067ca95104b0a7cef26ef383bd5c83d7f7d",
             "families": [
               "syn-operations",
               "journal",
@@ -91898,7 +91920,7 @@
           },
           {
             "path": "native/potbot-identity/README.md",
-            "sha256": "1baeaedec02367e537b19c8d090dea63cb96fa09ecf9718eb2d828ac80bea4d3",
+            "sha256": "a271fc12f35cf9cb20a1b5bf824384b3430fe7bce4ca7db0aad23b648b0418b0",
             "families": [
               "syn-operations",
               "journal",
@@ -92180,7 +92202,7 @@
         "sources": [
           {
             "path": "README.md",
-            "sha256": "c883f0ce55825c0e6462250f0fee6b4ed507382436081d808203bf7953ccf1a0",
+            "sha256": "5fb4080f6018ecd14affa6f5bd57002bfe013cc9633f5dce99b8c75cb8738065",
             "families": [
               "mcp",
               "api",
@@ -92202,7 +92224,7 @@
           },
           {
             "path": "docs/potbot-tool-mcp-implementation-bundle/potbot-tool-integration-48-stage-tracker.csv",
-            "sha256": "38d03b49efe5673ad3aafbe630b1894ddef568b7990a7eb79032aeb63a0b2967",
+            "sha256": "7b2bf1f83827f8139845a407539dc7cbb9a23fc7ed38bed3bb7715fea0bd06e8",
             "families": [
               "mcp",
               "api",
@@ -92213,7 +92235,7 @@
           },
           {
             "path": "docs/potbot-tool-mcp-implementation-bundle/potbot-tool-integration-stages.json",
-            "sha256": "c4ef390611c6f85b9a3ccaf4a270657569db1420a4cd9f075fe6b4a2d1537fc8",
+            "sha256": "6c84641eb894a98270988e8994cabbc878ca15942d62e4c6bea2476738b8bdb6",
             "families": [
               "mcp",
               "api",
@@ -92224,7 +92246,7 @@
           },
           {
             "path": "docs/potbot-tool-mcp-implementation-bundle/potbot-universal-tool-mcp-implementation-plan.md",
-            "sha256": "629abd46adce77df4c494f9538b55d21c5f1340dda18d6afc1773e8327597aa1",
+            "sha256": "85692d8cb9c7c89a563fea3e7abfb9f8bb00c2bb35eeb1a91aad7b7c63647166",
             "families": [
               "mcp",
               "api",
@@ -93426,6 +93448,15 @@
           "Real Tesseract OCR on original retained canvas/native captures and logical viewport mapping using hash-pinned PixelCue 0.9.4"
         ],
         "qualification_limit": "Only inspected exact-head CI establishes execution. The separately retained twelve-case real chroot fixture run is not inferred from this workflow; installed native Syn/operator activation remains separate."
+      },
+      {
+        "path": ".github/workflows/pixelcue-worker-image.yml",
+        "sha256": "466055f93a45ea30f72f5946aeb70b2f67af7a6221c30fb0e45bd0c1fa108a3f",
+        "scope": "Build the fixed Python 3.13 PixelCue CPU worker from a signed immutable system image; exercise unprivileged image/video OCR using build-only models, then omit every model-weight layer from the published image.",
+        "qualification_limit": "Image-build smoke and publication only; actual WSL rootfs, native Syn cohort, one-use grants and audited task execution remain independent deployment gates.",
+        "name": "PixelCue worker image",
+        "state": "active",
+        "at_reviewed_base": false
       }
     ],
     "baseline_checks": {
@@ -93836,7 +93867,7 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/tests/operation-catalogue.test.mjs",
@@ -93844,7 +93875,7 @@
         },
         {
           "path": "frontend/tests/operation-catalogue-routes.test.mjs",
-          "sha256": "10d7415ca2bd6f0c7579c24dec5b6b6435f1fb083c6a93274f8ff69f471a6e16"
+          "sha256": "0532196853d7a458e170423dbb2c7b9eee37cf9f921b1ea0f9e7903769f8e964"
         }
       ]
     },
@@ -93877,7 +93908,7 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/app/setup/tools/page.tsx",
@@ -93901,7 +93932,7 @@
         },
         {
           "path": "frontend/tests/operation-workbench-routes.test.mjs",
-          "sha256": "f6559fdf04053effd580434106207c41fff2c3f739939d70f2260a39b0f0665d"
+          "sha256": "09e51ee5bc7b6cc04b059410a342a688c52876a52f85a8e1c06c34476527e449"
         }
       ]
     },
@@ -93938,11 +93969,11 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/server/skill-acquisition.ts",
@@ -93966,7 +93997,7 @@
         },
         {
           "path": "frontend/tests/skill-acquisition-routes.test.mjs",
-          "sha256": "13e7ad29ddde00d651527d788a48dffeb966de0796d6e333c05c2c95ce26a847"
+          "sha256": "3e466c629943f044921c0d3ffa5bd2d0c404c49ed69db416109e047fda2aabbe"
         },
         {
           "path": "frontend/tests/skill-acquisition.test.mjs",
@@ -94292,11 +94323,11 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/operation-catalogue.ts",
@@ -94340,7 +94371,7 @@
         },
         {
           "path": "frontend/tests/tool-acquisitions-routes.test.mjs",
-          "sha256": "39e5fba6ba5ea96c3b40ecc1c92da2b58cb3ff67164af5a010aa0ebefa21370d"
+          "sha256": "0bf1d292e9a00ffe0a0b65641de938aac1719688346dc3cbaea61b6d04bba1dd"
         },
         {
           "path": "frontend/tests/tool-acquisitions.test.mjs",
@@ -94839,11 +94870,11 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/acquisition-handoff.ts",
@@ -94883,7 +94914,7 @@
         },
         {
           "path": "frontend/tests/discovery-routes.test.mjs",
-          "sha256": "dcfb62105fa262d9c2388e1bdf64f456a6089cdbc4b1faf2712a479d4c3610fe"
+          "sha256": "d1357642b0d4ae14d30f4cea05d6a2e4fd8aba4be62363e09bb0b794adaf2173"
         },
         {
           "path": "frontend/tests/discovery-skill-handoff.test.mjs",
@@ -94901,7 +94932,7 @@
       "data_evidence": [
         {
           "path": "examples/registry/curated-capabilities.json",
-          "sha256": "dd89cbc856decf7ade01372b2f8f4a2edece5e74b96118fa813fe03abd9cee04",
+          "sha256": "6f1244258d6c7413f873bc2a4086c1a699ee6fc26d60b2ae79dd5f289ad70b36",
           "basis": "Twenty source-only inspection profiles with exact retained implementation evidence and optional profiles explicitly unavailable; no bundled executable distribution."
         },
         {
@@ -95235,11 +95266,11 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/mcp-discovery-client.ts",
@@ -95271,7 +95302,7 @@
         },
         {
           "path": "frontend/tests/mcp-discovery-routes.test.mjs",
-          "sha256": "2f3290221bf05fce53792d25547404cd85e9cb5f9f4b0002fb5c3197a970ad41"
+          "sha256": "b0d047ecbb8a383d94c7185a70234f9456d522701b2ac337a19b869d3a103abc"
         },
         {
           "path": "frontend/tests/mcp-discovery.test.mjs",
@@ -95661,7 +95692,7 @@
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/mcp-qualification-client.ts",
@@ -95693,7 +95724,7 @@
         },
         {
           "path": "frontend/tests/mcp-qualification-routes.test.mjs",
-          "sha256": "4de392a9abfe3ab22f053d21d0191799f1bf5e905de85d09b245510f95aa64f8"
+          "sha256": "26fdc9a8f73717285b087ff8b3056362cbf7e7214b4dd2ddbed3b8cd201f58b1"
         },
         {
           "path": "frontend/tests/mcp-qualification.test.mjs",
@@ -96134,11 +96165,11 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/server/task-discovery.ts",
@@ -96170,7 +96201,7 @@
         },
         {
           "path": "frontend/tests/task-discovery-routes.test.mjs",
-          "sha256": "d26490f61677b7acd0b0b8523070e93321ce9988e9b0259a3b7823bf6a7837eb"
+          "sha256": "5a816fb620cd518acb7577a24739e0922c50d7cc37b04f0ea56186fb20041856"
         },
         {
           "path": "frontend/tests/task-discovery.test.mjs",
@@ -96267,7 +96298,7 @@
         {
           "path": "src/potbot/controller/operation_checks.py",
           "symbol": "OperationChecks",
-          "sha256": "c5e8841e72138f925a891225a4250b9645c2127a5d272a37944f71478ac00849",
+          "sha256": "b5e4dc0edb154754071c6f7556bf28be2053579ac688bafc69143ea1b615edf7",
           "symbol_sha256": "248fe1877eb0a23d8045bd2be6c0dd7072b1f82208e6f5dbb5252452a9d22620",
           "basis": "Existing worker checks enforce exact selected canonical metadata and installed port compatibility."
         },
@@ -96295,7 +96326,7 @@
         {
           "path": "src/potbot/controller/operation_workbench.py",
           "symbol": "OperationWorkbench",
-          "sha256": "31d297ca3b076f9e155d30b60de50facd04aae16619a18000ce33876eb831d18",
+          "sha256": "b6c21a6bc650c7c264776345d9158ceda4e4c940b02809f57c1b82ee778620ce",
           "symbol_sha256": "3ab9a4c7fa15fdeddac53f9314c52f94732039612d948a8aff0bdba0301d76fe",
           "basis": "Existing original command receipt and run-per-check recovery semantics remain authoritative for selected requests."
         },
@@ -96365,7 +96396,7 @@
         {
           "path": "src/potbot/persistence/artifacts.py",
           "symbol": "LocalArtifactBackend",
-          "sha256": "014ee0ae79f3ceb16a999c6bd5777e5bb9188f005000af75dad0bf5156d93143",
+          "sha256": "e74f2e80fd64f1b02c9ac14ac823a95290d6174c8ae7e9eb5abad332eba7509c",
           "symbol_sha256": "5c47359674750919d1b1735545ec15c3783e9b8a8e49fb24046f389b92363df5",
           "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior."
         },
@@ -96644,7 +96675,7 @@
         },
         {
           "path": "frontend/src/app/tools/page.tsx",
-          "sha256": "ad915fdfdee66e049f671f543446f54625d73e08e27178e024aea2f8fd94ee02"
+          "sha256": "881f4122b6c52df2e6cba6b7ac01e0c3a8625bde79d26e4d1151e3f5704ddf16"
         },
         {
           "path": "frontend/src/lib/operation-workbench.ts",
@@ -96688,7 +96719,7 @@
         },
         {
           "path": "frontend/tests/task-execution-routes.test.mjs",
-          "sha256": "1cdbf371db62150f6196c6d3cb4d18b4bc9342cbb2355663eb57069ff5a365c6"
+          "sha256": "619faf72e45b8484a69bc50222e6f520571e058828384473ab4bf4b1e3b3525f"
         },
         {
           "path": "frontend/tests/task-execution.test.mjs",
@@ -97146,11 +97177,11 @@
         },
         {
           "path": "frontend/src/app/research/page.tsx",
-          "sha256": "3eb17b63294795dc5f73e216a2bf02cb2282d80cae2bec4b16ec06e8183d8355"
+          "sha256": "7756d71410487afd667eaf199fec0d1436e658c6d8d0d6df9ed194a4fce97ff6"
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         },
         {
           "path": "frontend/src/lib/research-client.ts",
@@ -97190,7 +97221,7 @@
         },
         {
           "path": "frontend/tests/research-routes.test.mjs",
-          "sha256": "723f1ba8c00536bbc2bd5180ccf21d384b2200021e3f43ee72e40854240ee8eb"
+          "sha256": "c90a021487575c04b148c34b9fd6f51d0884e1580b26badf3484a8c87e8bab2a"
         },
         {
           "path": "frontend/tests/research-text.test.mjs",
@@ -97630,7 +97661,7 @@
         },
         {
           "path": "frontend/src/app/research/page.tsx",
-          "sha256": "3eb17b63294795dc5f73e216a2bf02cb2282d80cae2bec4b16ec06e8183d8355"
+          "sha256": "7756d71410487afd667eaf199fec0d1436e658c6d8d0d6df9ed194a4fce97ff6"
         },
         {
           "path": "frontend/src/lib/research-client.ts",
@@ -97674,7 +97705,7 @@
         },
         {
           "path": "frontend/tests/research-routes.test.mjs",
-          "sha256": "723f1ba8c00536bbc2bd5180ccf21d384b2200021e3f43ee72e40854240ee8eb"
+          "sha256": "c90a021487575c04b148c34b9fd6f51d0884e1580b26badf3484a8c87e8bab2a"
         },
         {
           "path": "frontend/tests/research-specialist-contract.test.mjs",
@@ -97709,7 +97740,7 @@
       "implementation_files": [
         {
           "path": "src/potbot/credentials.py",
-          "sha256": "23e4c12b874ff011a35fea6b9c12b6662d0a1acfa153c975a9a34ee771dbe0d3",
+          "sha256": "0c0ee95370a24ec953734a52108cd767af223bb2f0ebdf5c9c5e408edd7c44a7",
           "basis": "Reviewed fixed credential names and existing TemporaryDirectory helper adoption; no new credential owner or unconfined parser fallback."
         },
         {
@@ -97763,7 +97794,7 @@
         {
           "path": "src/potbot/controller/reasoning_investigation.py",
           "symbol": "ReasoningInvestigator",
-          "sha256": "5d62d41f49db3fe92d4f3ff5830d3fcec4e84c4d45f921a27643a6679bf30346",
+          "sha256": "acd59e23472e1790b714932fe456cc97ca0608c1ed7f1fa5b735a8aa3cedc9fb",
           "symbol_sha256": "7507722cf48e565a44e174acd2af88483db0386ab2e28ef7eca5daa2c4165d9f",
           "basis": "Rebuilds undispatched stale-context prompts, preserves source generation revisions and fences model/evidence effects without automatic replay."
         },
@@ -97914,7 +97945,7 @@
       "frontend_evidence": [
         {
           "path": "frontend/src/components/OrbWorkspace.tsx",
-          "sha256": "918f14c51667a7edd4b468c1caddf36a7037c5a95ee3ad2e9c2234a42582bed7"
+          "sha256": "59b14ee0f87847db1c869ece399ca8c350f3766a17b0d48195a26543603367df"
         },
         {
           "path": "frontend/tests/live-schema.test.mjs",
@@ -98131,14 +98162,14 @@
         {
           "path": "src/potbot/tools/local_inventory.py",
           "symbol": "inspect_local",
-          "sha256": "a02dfa0d014a6023091255ca6f9db22dce5089d85285e38846b428bda2cf6eba",
+          "sha256": "ea70098c40c217d63a47d2384b66265e10fce69336752d7d1e4e2b41ae6b000f",
           "symbol_sha256": "cc2ef0a67a37da1f516a6d471a8765813aa31174defa40e068174080fb78357d",
           "basis": "Bounded native metadata; no model loads, imports, tool probes or outbound access."
         },
         {
           "path": "src/potbot/controller/settings.py",
           "symbol": "SettingsService",
-          "sha256": "f66b5b6273325b9f0064cf48cd349ce1483d82500cf681ac726b9397ec8ddd80",
+          "sha256": "4b9c72a061564197511b1880fef01045cea584b1487d6ee70a46180d420f0cc9",
           "symbol_sha256": "5c23e0ceae960e7db258e08cdd4efc16e398ea96fa588e86d9d1ac76ae92050a",
           "basis": "Each ledger read rechecks membership through the current RLS connection."
         },
@@ -98183,7 +98214,7 @@
       "frontend_evidence": [
         {
           "path": "frontend/src/app/settings/SettingsWorkbench.tsx",
-          "sha256": "f04e6b93b9ecae295370796e0ba8114131b35b51b9938d342eb5b3b3413694d6"
+          "sha256": "9cac08e56c64e35d9dbc9514fd784fcc8cc0ff10e48643fc56bcbe55952e5ec4"
         },
         {
           "path": "frontend/src/lib/settings.ts",
@@ -98203,7 +98234,7 @@
         },
         {
           "path": "frontend/src/components/Panels.tsx",
-          "sha256": "8b5306e9a73ea125727a36d09276632e7b65638689549370b063e99fad0780d7"
+          "sha256": "27fe0bbebd71eb9facf41f15388e93e488b1fa15286f60a8f28e4e1a5472da4a"
         }
       ],
       "next_action": "Run the dedicated PostgreSQL/frontend CI and perform rendered desktop/mobile, keyboard and screen-reader acceptance when the supported browser connection is available; continue live configuration ownership and native lifecycle stages independently."
@@ -98220,14 +98251,14 @@
         {
           "path": "src/potbot/desktop_settings.py",
           "symbol": "create_settings_widget",
-          "sha256": "b035de70595076f2eb5fb3a1f8a58a43adaa70c14db73d7bee1426f93d854e1c",
+          "sha256": "efda91fe84c25aafc9f674817544e593db28a87181a0c0d26aabc173c703b552",
           "symbol_sha256": "90a4a7a765f7018e4cb92a44a2dec6e264354c38bc688461f0718c09dabf4341",
           "basis": "Real native widgets, generation-fenced reads, conflict review and explicit grant intent."
         },
         {
           "path": "src/potbot/desktop_settings_client.py",
           "symbol": "NativeSettingsClient",
-          "sha256": "dc6a573a45c1931d6d246cede4a6c9c9725625940b6e645c6cd80e0ec28b91db",
+          "sha256": "b136e96ae6c438012a2ebaef329721f7ba6c06d4c5864fecca31b12f5e868996",
           "symbol_sha256": "65bc61b46ae66139104a56ca2569e4cde478154a450d6b0949de7cd3f360b97c",
           "basis": "Fixed loopback API routes and scoped projections without administrator DSNs."
         },
@@ -98243,28 +98274,28 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_scope_switch_discards_late_read_and_preserves_home_context",
-          "sha256": "8d4ddf93eadc52a4cca332aae416781c9d4f47b71f6b44cf5d546c30825fa507",
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
           "symbol_sha256": "d8d0ed4807acdacbe3dbac1fb508abc6873e80615b5d668733b65942b2f4ed11",
           "basis": "Actual Qt drops late responses while retaining Home."
         },
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_revocation_reviews_exact_identity_and_survives_a_lost_reply",
-          "sha256": "8d4ddf93eadc52a4cca332aae416781c9d4f47b71f6b44cf5d546c30825fa507",
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
           "symbol_sha256": "19a428787a51b8a2752ceeaf74d39abd73b89166c11826329b86f6c0637e3627",
           "basis": "Actual Qt review/cancel and explicit same-request retry."
         },
         {
           "path": "tests/integration/test_desktop_settings.py",
           "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
-          "sha256": "06968c5ae20ebde6beefefdab3d53b8846fac2db83ec4927b63de4ac66cf3832",
+          "sha256": "6a1ab1148f0704a3c70b3c6b6b81ce50862558647ca7a289406bc4c91273bd2a",
           "symbol_sha256": "cb3477b399046115f2d1692e7ddba5d23fd5869f2748f69bd5a2b271f33ceffe",
           "basis": "Qt/HTTP preference conflict and protected grant readback with real PostgreSQL."
         },
         {
           "path": "tests/unit/test_tool_inventory.py",
           "symbol": "test_native_settings_modules_keep_the_existing_entrypoint_owner",
-          "sha256": "f122b011c1e0a305db43495eb678bdc087a294696e4fdba3649949a5fd1d6801",
+          "sha256": "ba0610ce0ea675ceda80dd9f12cb11608a77684edba9eaa258f84ba81af621b6",
           "symbol_sha256": "bc528e1c9badc69ab169a43a0322e667090c449ec0f1ff8889ceb0073e1249ce",
           "basis": "New native modules keep the maintained source inventory owner."
         }
@@ -98328,7 +98359,7 @@
         {
           "path": "tests/integration/test_desktop_live_controls.py",
           "symbol": "test_qt_live_configuration_and_restart_have_actual_database_and_process_receipts",
-          "sha256": "e31b4960c75a5da90532697c469bd0896594777ad869f310c62477de5b14675f",
+          "sha256": "5e2b6bcc38e2cf27a590b676187ae1aabaddb350ab918292089afbd507e6d106",
           "symbol_sha256": "1266101960eec136052868bc17c314f7128149e87b96faedb014f0d6aad7f4eb",
           "basis": "Actual native review through HTTP handlers and SQL into owned process replacement."
         }
@@ -98374,7 +98405,7 @@
         {
           "path": "src/potbot/desktop_settings.py",
           "symbol": "create_settings_widget",
-          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
+          "sha256": "efda91fe84c25aafc9f674817544e593db28a87181a0c0d26aabc173c703b552",
           "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
         }
       ],
@@ -98394,13 +98425,13 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "53914831b2761e6a06b525fa815f6e0a4733582f7c95b5c3425b791493ed463f",
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
           "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport."
         },
         {
           "path": "tests/integration/test_desktop_settings.py",
           "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
-          "sha256": "a98e6fecba9236164e3cf4e57ae47577d4713f23d188e33b05cbffafb76dd5c8",
+          "sha256": "6a1ab1148f0704a3c70b3c6b6b81ce50862558647ca7a289406bc4c91273bd2a",
           "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately."
         }
       ],

@@ -1,0 +1,99 @@
+name: PixelCue worker image
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/pixelcue-worker-image.yml
+      - sandbox/image/pixelcue.Dockerfile
+      - sandbox/image/check_pixelcue_runtime.py
+      - sandbox/image/pixelcue-entrypoint.sh
+      - sandbox/image/requirements-pixelcue.*
+      - src/potbot/tools/pixelcue_worker.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    env:
+      SYSTEM_IMAGE: ghcr.io/synsphere/potbot-sandbox@sha256:35478718219fa509a4eddb8e7edc3d0836354f24de749815cb0bf40b3d60ecce
+      SYSTEM_SIGNER: https://github.com/Synsphere/Potbot/.github/workflows/sandbox-system-image.yml@refs/heads/main
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: sigstore/cosign-installer@v3
+      - name: Verify the existing system image signature
+        run: >-
+          cosign verify --certificate-identity "$SYSTEM_SIGNER"
+          --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          "$SYSTEM_IMAGE"
+      - name: Resolve the exact Python image and output identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          digest="$(docker buildx imagetools inspect python:3.13.14-slim-bookworm --format '{{.Manifest.Digest}}')"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          echo "PYTHON_IMAGE=python:3.13.14-slim-bookworm@$digest" >> "$GITHUB_ENV"
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-sandbox:pixelcue-v1-${GITHUB_SHA}-amd64" >> "$GITHUB_ENV"
+      - name: Log in for an authorized main publication
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the fixed worker and exercise OCR and video
+        run: >-
+          docker buildx build --platform linux/amd64
+          --file sandbox/image/pixelcue.Dockerfile
+          --build-arg "SYSTEM_IMAGE=$SYSTEM_IMAGE"
+          --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE"
+          --build-arg "SOURCE_COMMIT=$GITHUB_SHA"
+          --tag "$IMAGE"
+          --output type=oci,dest=/tmp/pixelcue-image.oci.tar
+          .
+      - name: Publish and sign the tested immutable image
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker buildx build --platform linux/amd64 \
+            --file sandbox/image/pixelcue.Dockerfile \
+            --build-arg "SYSTEM_IMAGE=$SYSTEM_IMAGE" \
+            --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE" \
+            --build-arg "SOURCE_COMMIT=$GITHUB_SHA" \
+            --tag "$IMAGE" --push .
+          digest="$(docker buildx imagetools inspect "$IMAGE" --format '{{.Manifest.Digest}}')"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          ref="${IMAGE%:*}@$digest"
+          cosign sign --yes "$ref"
+          python scripts/sandbox_image_manifest.py --image "${IMAGE%:*}" \
+            --digest "${digest#sha256:}" --source-commit "$GITHUB_SHA" \
+            --platform linux/amd64 --output artifacts/pixelcue-image.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: pixelcue-image
+          path: artifacts/pixelcue-image.json
+          if-no-files-found: error
+      - name: Record run blogworthiness
+        if: always()
+        env:
+          POTBOT_CI_RESULT: ${{ job.status }}
+        shell: bash
+        run: |
+          if [[ "$POTBOT_CI_RESULT" == success ]]; then
+            reason="Routine verification/publication of the parent feature; this run adds no separate public story."
+          else
+            reason="The image run needs diagnosis before it supports a verified public story."
+          fi
+          echo "Blogworthiness: FAIL - $reason Evidence: $POTBOT_CI_RESULT at $GITHUB_SHA; $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID." >> "$GITHUB_STEP_SUMMARY"

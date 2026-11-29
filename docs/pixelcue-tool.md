@@ -15,14 +15,17 @@ it is not evidence of installation or a native production run.*
 1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's
    media-analysis API. Potbot's controller can retain its own supported Python
    version. PixelCue is not a mandatory dependency of Potbot's core package.
-2. Install the reviewed `src/potbot/tools/pixelcue_worker.py` as the fixed
-   executable `/usr/local/libexec/potbot-pixelcue`, with the image's Python 3.13
-   interpreter selected by its shebang. Pin its actual installed bytes with
-   SHA-256. Do not substitute a different interpreter or silently run on the host.
+2. Build the optional `sandbox/image/pixelcue.Dockerfile` image. Its fixed
+   `/usr/local/libexec/potbot-pixelcue` wrapper selects the image's isolated
+   Python 3.13 runtime and reviewed `src/potbot/tools/pixelcue_worker.py`. Pin
+   the actual installed wrapper bytes with SHA-256. The controller's own Python
+   version does not select the image interpreter.
 3. Provision only selected models into the owning project's ignored `models/`.
    Mount that reviewed directory read-only at `/models/pixelcue` using the
-   existing model-library/image admission. Install Tesseract and language data
-   inside the image when OCR is needed. A missing model remains unavailable.
+   existing model-library/image admission. Install the Tesseract engine in the
+   image and retain selected language data beneath `models/ocr`. The final OCI
+   image contains no model weights or language-data layers. A missing model
+   remains unavailable.
 4. Import/seal `execution_cog_snapshot(pixelcue=True)` and matching
    `execution_ember_bundle(..., pixelcue=True)`. The existing snapshots are
    unchanged unless this option is selected.
@@ -54,6 +57,127 @@ The normal qualified-image, Syn identity/heartbeat, native grants, task, policy,
 budget, resource audit and stopped-process checks still apply. An installed
 executable, a schema or a unit test does not qualify that production route.
 No operator or Agent identity is created or changed by this integration.
+
+## Production job registration
+
+The ordinary native job worker recognises the exact PixelCue operation,
+entrypoint and semantic ports. Its loader calls `install_pixelcue`, retaining
+the worker's `typed-json/v1` transport and fixed `/models/pixelcue` argument.
+The administrator-owned operator manifest must pin that exact image executable
+under `tool_entrypoints`; this exception admits no other `/usr/local/libexec`
+program. Changed ports, a borrowed worker, or a mixed model-deployment profile
+are refused before dispatch.
+
+Add this operation to the existing admitted native-Cog profile, using the actual
+repository digest and wall budget reviewed for the task:
+
+```json
+{
+  "operation_ref": "syn://thing/potbot-pixelcue-analysis-v1",
+  "entrypoint": "/usr/local/libexec/potbot-pixelcue",
+  "input_type_ref": "syn://type/potbot-pixelcue-request-v1",
+  "output_type_ref": "syn://type/potbot-pixelcue-result-v1",
+  "repository_digest": "<actual reviewed repository SHA-256>",
+  "max_wall_ms": 60000
+}
+```
+
+This is one operation within a complete profile, not a standalone activation
+document. Retain its workspace/image/qualification pins, live released Syn mesh,
+registered Agent cohort, task capability and persistent native grants. Do not
+invent those identities or hashes from an example. The core image recipe does
+not install PixelCue or its Python 3.13 runtime by default.
+
+The Windows GUI service's `operator_manifest` setting requires a Linux host;
+native jobs therefore need their admitted Linux/WSL worker configuration.
+Setting `native_cog_config` alone on the Windows service cannot create that
+worker. Importing or enabling the portable skill is a separate catalogue action
+and grants no execution authority.
+
+The Linux companion shares the workspace's existing artifact store through an
+explicit administrator-mounted Windows workspace directory at
+`/var/lib/potbot/workspace-storage/<workspace UUID without hyphens>`. Every use
+checks the database's original Windows path identity and the kernel's exact
+9P/DrvFS source, mount point, `noexec`, `nosuid` and `nodev` flags. A missing,
+changed or ambiguous mount is refused. Keep this mount in a private controller
+mount namespace (`unshare --mount --propagation private`) and start the ordinary
+worker as its restricted service account inside that namespace. A global mount
+can block the existing scoped launcher and must not be enabled as a shared-host
+boot mount. Drive automount policy remains unchanged.
+
+The native job owner retains the registered Windows source mapping and rechecks
+it before each scoped launch. This admits storage only in the controller; it
+adds no guest bind. The independent root launcher uses its own namespace and
+still refuses every Windows filesystem inside the actual Cog scope. Other
+controller-side Windows mounts, unscoped execution and storage overlapping any
+guest source are refused. Native result bytes remain in the same existing
+content-addressed artifact store read by the Windows service.
+
+```mermaid
+flowchart LR
+    W[Windows artifact store] --> C[Private controller storage mount]
+    C --> J[Ordinary native job worker]
+    J --> L[Independent root scoped launcher]
+    L --> G[Cog namespace: no Windows filesystem]
+```
+
+*Storage boundary illustration. The private controller mount is excluded from
+the shared host and the Cog namespace; this diagram is not a native job receipt.*
+
+Windows result reads open the existing object with a native handle, refuse
+reparse points and changed canonical paths, and deny write/delete sharing during
+verification. Whole-object and bounded-range reads retain the same independent
+size and complete SHA-256 checks used by the Linux artifact owner.
+
+![Actual confined OCR-guided canvas fixture](images/app-understanding-canvas.jpg)
+
+*Original fixture acceptance from the app workflow, separate from native
+production admission. The [actual window recording](images/app-understanding-live.mp4)
+and [app guide](app-understanding.md) describe that verified fixture context.*
+
+## Retained native image selection
+
+The WSL core reads an administrator-owned selection from
+`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-image.json`.
+An absent selection keeps the existing system-image behavior. The complete
+PixelCue selection contains these fields:
+
+| Field | Required value |
+| --- | --- |
+| `profile` | `potbot.sandbox-image-selection/1` |
+| `workspace_id` | The admitted workspace UUID. |
+| `variant` | `pixelcue-v1` |
+| `source_commit` | The full source commit of the published image. |
+| `image_digest` | The independently selected 64-character SHA-256, without a prefix. |
+| `pixelcue_models_root` | The canonical absolute `models/` directory in the owning PixelCue project. |
+
+Startup resolves the immutable variant tag, requires that exact digest, verifies
+the fixed publisher identity from `pixelcue-worker-image.yml`, and runs the
+existing host image qualification. It then measures the installed wrapper into
+`tool_entrypoints`. The model root must belong to the service account and be
+protected from other writers; the worker receives the existing read-only model
+mount. Original model directories are retained. A saved selection is a request
+for verification, not an image qualification receipt.
+
+```mermaid
+flowchart LR
+    A[Administrator selection] --> B[Digest and publisher verification]
+    B --> C[Native host qualification]
+    C --> D[Measured worker pin and read-only project models]
+    D --> E[Native Syn, task and Cog grant admission]
+```
+
+*Implementation diagram. The original fixture image and recording above remain
+the visual workflow evidence; native production execution requires its own
+fresh receipts.*
+
+Interrupted Syn enrollment uses an explicitly reviewed signed release pair.
+The controller retains the original registration and changes only its package
+pins after Syn proves the same configuration. An assigned or running Agent
+cannot use that enrollment reconciliation. Syn's Windows custody seals the
+selected leaf internally; its explicit recovery preserves the original choice,
+receiver and journal fences. See the
+[native recovery protocol](https://github.com/Synsphere/syn/blob/master/docs/native-selected-key-recovery.md).
 
 ## Agent request
 

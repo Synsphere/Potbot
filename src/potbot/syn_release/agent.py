@@ -33,9 +33,16 @@ GROUP_ROLLOVER_OPERATIONS = {"prepare-group-rollover", "apply-group-rollover"}
 class AgentSession:
     """One owned namespace/session; the controlling TTY belongs to Syn only."""
 
-    def __init__(self, process: subprocess.Popen[bytes], *, group_rollover: bool = False):
+    def __init__(
+        self,
+        process: subprocess.Popen[bytes],
+        *,
+        group_rollover: bool = False,
+        handoff_recovery: bool = False,
+    ):
         self.process = process
         self.group_rollover = group_rollover
+        self.handoff_recovery = handoff_recovery
         self.buffer = bytearray()
         self.initial: dict[str, Any] | None = None
 
@@ -67,17 +74,22 @@ class AgentSession:
         return document(bytes(line), canonical_only=True)
 
     def exchange(self, operation: str, payload: object = None) -> dict[str, Any]:
-        if operation not in {
-            "offer",
-            "choose",
-            "prepare",
-            "adopt",
-            "adopt-group",
-            "activate",
-            "serve",
-            "restart",
-            "lock",
-        } and not (self.group_rollover and operation in GROUP_ROLLOVER_OPERATIONS):
+        if (
+            operation
+            not in {
+                "offer",
+                "choose",
+                "prepare",
+                "adopt",
+                "adopt-group",
+                "activate",
+                "serve",
+                "restart",
+                "lock",
+            }
+            and not (self.group_rollover and operation in GROUP_ROLLOVER_OPERATIONS)
+            and not (self.handoff_recovery and operation == "recover")
+        ):
             raise ScopeDeniedError("Unknown explicit Syn Agent maintenance operation")
         raw = canonical({"operation": operation, "payload": payload})
         if len(raw) > 65536 or self.process.stdin is None:
@@ -262,9 +274,18 @@ class SynAgentDeployment(SynPublicCommands):
         return receipt, python
 
     @contextmanager
-    def session(self, *, new_identity: bool = False) -> Iterator[AgentSession]:
+    def session(
+        self, *, new_identity: bool = False, enrollment_from: Policy | None = None
+    ) -> Iterator[AgentSession]:
         # Verify immutable bytes before creating any restricted OS resources.
         receipt, python = self._installation()
+        previous_release = None
+        if enrollment_from is not None:
+            from .agent_transition import enrollment_release
+
+            if new_identity:
+                raise ScopeDeniedError("Release reconciliation cannot create an Agent identity")
+            previous_release = enrollment_release(self, enrollment_from, receipt)
         if not new_identity and not (self.root / self.agent_id.hex).exists():
             raise StateMismatchError(
                 "Agent host registration is absent; explicit first initialization is required"
@@ -314,7 +335,12 @@ class SynAgentDeployment(SynPublicCommands):
                 stderr=subprocess.DEVNULL,
                 env=self._environment(),
             )
-            session = AgentSession(process, group_rollover=self.group_rollover)
+            session = AgentSession(
+                process,
+                group_rollover=self.group_rollover,
+                handoff_recovery="syn.agent-adoption-recovery/1"
+                in self.policy.value["required_profiles"],
+            )
             try:
                 initial = session.read()
                 session.initial = initial
@@ -356,10 +382,23 @@ class SynAgentDeployment(SynPublicCommands):
                 else:
                     retained = document(private_read(path), canonical_only=True)
                     initial_epoch = retained.get("group_epoch")
-                    if not self._accepts_registration_epoch(initial_epoch) or retained != {
-                        **registration,
-                        "group_epoch": initial_epoch,
-                    }:
+                    expected = {**registration, "group_epoch": initial_epoch}
+                    if not self._accepts_registration_epoch(initial_epoch):
+                        raise StateMismatchError("Agent enrollment epoch changed")
+                    if previous_release is not None and enrollment_from is not None:
+                        from .agent_transition import retain_enrollment_release
+
+                        retain_enrollment_release(
+                            path,
+                            retained,
+                            {
+                                **expected,
+                                "manifest_sha256": enrollment_from.manifest_sha256,
+                                "installation": previous_release["directory"],
+                            },
+                            expected,
+                        )
+                    elif retained != expected:
                         raise StateMismatchError(
                             "Agent deployment differs from independently retained registration"
                         )

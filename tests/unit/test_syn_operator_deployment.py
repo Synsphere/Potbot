@@ -104,8 +104,8 @@ def test_windows_setup_installs_owned_wsl_and_native_service_without_claiming_ke
     assert "--no-launch" in install and "--web-download" in install
     (provision,) = [argv for argv, _ in calls if "--exec" in argv and "/bin/sh" in argv]
     assert provision[-1] == host.PROVISION_UBUNTU
-    assert "for package in gnome-keyring libpam-gnome-keyring libsecret-tools" in provision[-1]
-    assert "apt-get purge --yes $legacy_packages" in provision[-1]
+    assert "dbus-user-session gnome-keyring build-essential libgmp-dev" in provision[-1]
+    assert "command -v gnome-keyring-daemon >/dev/null" in provision[-1]
     assert "[boot]\nsystemd=true" in provision[-1]
     assert "[automount]\nenabled=false\nmountFsTab=false" in provision[-1]
     assert "[interop]\nenabled=false\nappendWindowsPath=false" in provision[-1]
@@ -113,7 +113,7 @@ def test_windows_setup_installs_owned_wsl_and_native_service_without_claiming_ke
     assert "groupadd --gid 69 potbot-workspace" in provision[-1]
     assert 'usermod --gid "$workspace_group" synoperator' in provision[-1]
     assert 'test "$(id -g synoperator)" = 69' in provision[-1]
-    assert host.PREREQUISITE_REVISION == 6
+    assert host.PREREQUISITE_REVISION == 7
     assert not any(
         argv[-4:] == ["/usr/bin/systemctl", "--user", "start", "gnome-keyring-daemon.service"]
         for argv, _ in calls
