@@ -340,6 +340,13 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/images/native-remote-xpra-wire-ci.png",
+      "sha256": "a0ac97ec3ccb74ae924e0545f58b72be6f883ba6ea04ea0b8b873e467f2eba7d",
+      "bytes": 51591,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/images/native-settings-appearance.png",
       "sha256": "a03c5faf0c6cbca97419f65507b6099301eb0fe81ca34429f5452fe97059194a",
       "bytes": 43169,
@@ -1816,12 +1823,12 @@
     },
     {
       "path": "docs/implementation/rw04-native-connect-use.md",
-      "sha256": "f3d5da4c7307c5ba2d3e15d93744117ca4e96b73aa7adb8a4e78b98ef069dbaa",
-      "bytes": 20031,
+      "sha256": "984315003c3cdbc328f97b0b6de31a5a82e3c7cfa83c522251224bf48c820c44",
+      "bytes": 22472,
       "kind": "narrative_text",
-      "text_sha256": "f3d5da4c7307c5ba2d3e15d93744117ca4e96b73aa7adb8a4e78b98ef069dbaa",
-      "characters": 20023,
-      "lines": 333,
+      "text_sha256": "984315003c3cdbc328f97b0b6de31a5a82e3c7cfa83c522251224bf48c820c44",
+      "characters": 22462,
+      "lines": 371,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37235,10 +37242,10 @@
     },
     {
       "path": ".github/workflows/native-remote.yml",
-      "sha256": "0be21bf8a0b868067fd5a9f0565d990a12d7199d163444af72e44e082af99935",
+      "sha256": "12becdcd353d5d1531f7e5dd1885a1b944e63f004c4b863e2f6bf3a8d47802b5",
       "bytes": 9864,
       "kind": "narrative_text",
-      "text_sha256": "0be21bf8a0b868067fd5a9f0565d990a12d7199d163444af72e44e082af99935",
+      "text_sha256": "12becdcd353d5d1531f7e5dd1885a1b944e63f004c4b863e2f6bf3a8d47802b5",
       "characters": 9864,
       "lines": 184,
       "interpretation": "source_content_not_runtime_evidence"
@@ -37604,7 +37611,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "c38c6f6a097afcc880331674704206d9a5a4cc6fb4868e9e9f24e97c4e39924c",
+  "review_sha256": "d2df27f89dfde5b5f4b9355b015023bb61b2dafd5359d036598edaad5fb67524",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119358,7 +119365,7 @@
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
       "locator": "line:1-8",
-      "sha256": "2c31acf33293468205ca0f26e7ade541aa3efa5e11f6df14d1c1ecb6fefcfef9",
+      "sha256": "ef52a34d5924b61515e3312052ac1c0c0b4090d710157c31866335ae3a340c09",
       "excerpt": "# Native Connect and Use in the Python GUI\n\nThis is a source-candidate guide for [Potbot PR 118](https://github.com/Synsphere/Potbot/pull/118)\nand [Syn PR 58](h",
       "review_families": [
         "native-remote-workspaces"
@@ -119411,8 +119418,8 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:231-290",
-      "sha256": "4f31a63c588ad93f84c8557a416f5fa4baeb31dfd6289ae92587ae30b1953537",
+      "locator": "line:231-299",
+      "sha256": "20e611df031f385c52e0b1eeb92128c89907e3bd78b1bf647ece0c62615fe1ec",
       "excerpt": "## Manage native application windows\n\nChoose **Manage application windows** on Use. The Python window lists installed\napplication recipes and original sessions,",
       "review_families": [
         "native-remote-workspaces"
@@ -119420,9 +119427,9 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:291-333",
-      "sha256": "8340f85d39ac08eeb88e02c6a11040fc0c5af9463c4907af8c8452f9abaf461a",
-      "excerpt": "## Evidence and remaining acceptance\n\nThe core source regression run passed 143 focused cases and 15 actual offscreen\nQt provisioning/Connect/Use interactions. ",
+      "locator": "line:300-371",
+      "sha256": "1dcd6f25faabae304d386432cfca09f984f55219836c0300ef7518fd41fb6f5d",
+      "excerpt": "## Evidence and remaining acceptance\n\nAfter integrating the current upstream workflow work, 179 focused source cases\npassed locally; six Linux-only cases were s",
       "review_families": [
         "native-remote-workspaces"
       ]
@@ -133965,12 +133972,12 @@
       ],
       "status": "implemented_unqualified",
       "assessment": "Python Connect/Use and manual application source candidate reuses protected Prepare/Home jobs/native Syn transport with durable effects, original application intents, separate GUI custody and offline native Qt window presentation.",
-      "support_scope": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 82 focused cases, three decoder input cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. Current-head SQL/Linux application/Windows-Linux graphics and new real Xpra CI remain required; actual native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
+      "support_scope": "179 focused source cases passed after upstream integration; six Linux-only cases skipped on Windows. Strict Linux-context typing covers 614 modules. Direct real separate-UID Xorg/Xdummy/Xpra6.5.6 and actual Qt HTML5 pixels/input/lease/recovery passed on disposable CI. Home admission is synthetic there. The combined real two-account Syn stream still stalls while loading pixels; measured native calls take roughly0.4-0.6s. Four other native workflow lanes passed at2fc0b35. No physical host/model/60fps/accessibility qualification.",
       "remaining": [
-        "Independently trusted native release bundles, exact physical-host manifest and retained native Syn private enrollment/activation; fresh distinct-host tool/model acceptance and recovery/revocation.",
-        "Actual pinned Xpra wire decoding/input/close fencing, two-application recovery, native Syn streaming and measured 60 fps acceptance; generalized multi-target multiplexing and manual accessibility."
+        "Independently trusted native production bundles, physical-host manifest and retained private enrollment/activation; fresh distinct-host tool/model and two-application recovery/revocation acceptance.",
+        "Resolve and verify combined native Syn/Xpra/Qt streaming, measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review."
       ],
-      "next_action": "Finish current-head SQL/Linux application/Qt graphics CI and actual pinned Xpra acceptance, integrate trusted native releases, complete the private Syn confirmation and physical tool/model/two-application recovery/revocation/performance acceptance before claiming the complete feature.",
+      "next_action": "Use bounded disposable source-stack sampling and exact-head CI to fix the combined native stream; preserve original custody and complete physical/model/performance acceptance before claiming the feature complete.",
       "code": [
         {
           "path": "src/potbot/domain/remote_workspaces.py",

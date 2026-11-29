@@ -4,7 +4,7 @@ This is a source-candidate guide for [Potbot PR 118](https://github.com/Synspher
 and [Syn PR 58](https://github.com/Synsphere/syn/pull/58), following the
 [authenticated SSH and Prepare increment](rw03-authenticated-ssh-prepare.md).
 The complete remote-workspace feature remains in progress. Official Potbot
-0.5.0.dev19 and Syn 0.11.2 do not contain this increment.
+0.5.0.dev19 and Syn 0.11.3 do not contain this increment.
 
 ## Continue after Prepare
 
@@ -241,6 +241,15 @@ verified service status before it can be used.
 synthetic API records and bitmap events. It demonstrates two native docks and
 readable session controls, not Xpra wire decoding, remote applications or 60 fps.*
 
+![Actual Qt HTML5 decoder displaying two real Xorg/Xpra application windows](../images/native-remote-xpra-wire-ci.png)
+
+*Actual Linux Qt/Xpra 6.5.6 capture from the
+[disposable CI run](https://github.com/Synsphere/Potbot/actions/runs/46312948034),
+29 November 2026. Two real applications run under a workspace UID distinct from
+the display UID. Both docks show read-only after input release. This direct
+gateway uses synthetic route admission. Its success does not qualify the
+combined native Syn stream, physical hosts or measured frame rate.*
+
 Tick the approval and choose **Launch application**. The client saves the exact
 review before POST; Home commits its original command before native dispatch,
 and the target commits its intent and capacity reservation before calling PID 1.
@@ -290,44 +299,73 @@ separate WebEngine 6.12.0.140 package. WebEngine currently applies below Python
 
 ## Evidence and remaining acceptance
 
-The core source regression run passed 143 focused cases and 15 actual offscreen
-Qt provisioning/Connect/Use interactions. The application increment passed 82
-focused backend cases, three native decoder input cases, 9 actual Qt
-Connect/Use/application interactions, the native Windows two-dock graphics fixture
-and strict Linux-context typing across 606 modules. These sets overlap and must not be added together. GUI observations,
-bitmap events, service-manager hooks and grant fixtures are explicitly synthetic
-where stated. The loopback suite uses actual HTTP/WebSocket sockets with synthetic
-Home records. The native graphics fixture checks full frames, partial damage,
-gap recovery, input controls, detach/restore and thread retirement; it does not
-check the actual Xpra wire or Syn streaming.
+After integrating the current upstream workflow work, 179 focused source cases
+passed locally; six Linux-only cases were skipped on Windows. Strict
+Linux-context typing passed all 614 modules. Eight native decoder
+input/URL/control cases passed, with those client sources unchanged since that
+run. These sets overlap and must not be added together. API records, grant
+admission and bitmap fixtures remain synthetic where stated.
 
-Required CI additionally exercises real PostgreSQL protection and retained
-application commands, Linux systemd application UID/cgroup/capacity/recovery, and
-Windows/Linux Qt. Inspect the exact-head results; a source file or a previous
-head's successful check is not a current pass. Verify the offline bundle with
-`python scripts/prepare_native_viewer.py --check`.
+The [direct Xpra/Qt acceptance](https://github.com/Synsphere/Potbot/actions/runs/46309516627)
+passed actual Xorg/Xdummy and Xpra 6.5.6 under a separate display UID, two real
+workspace applications, view-only denial of input/close/signal/shutdown,
+bounded input and expiry, detach/reconnect with original PIDs, independent
+Stop and display-unit fencing. The Qt HTML5 decoder displayed both real window
+surfaces and forwarded approved pointer/keyboard events. Synthetic Home route
+admission means this is a direct display test rather than native Syn streaming.
 
-The earlier [native execution run](https://github.com/Synsphere/Potbot/actions/runs/46280433687)
+Required CI also exercises real PostgreSQL protection and retained application
+commands, Linux systemd UID/cgroup/capacity/recovery, and Windows/Linux Qt.
+At the [upstream-integration commit](https://github.com/Synsphere/Potbot/actions/runs/46312948034),
+those four lanes passed. The combined native Syn/Xpra/Qt lane failed while
+waiting for pixels and remains unqualified. Inspect the exact-head results;
+a previous head's successful check is not a current pass. Verify the offline
+bundle with `python scripts/prepare_native_viewer.py --check`.
+
+The combined lane uses two genuinely enrolled disposable native Syn accounts
+over measured TCP/Noise/Yamux/GossipSub. Both accounts share one CI kernel, and
+Home profile admission/grant replication are synthetic. A pinned Xpra 6.5.6
+WebSocket pong compatibility fix now passes a fresh socket challenge, but the
+combined viewer still stalls. Recorded native control calls take roughly
+0.4–0.6 seconds each before the latest transport change. The
+[diagnostic CI profile](https://github.com/Synsphere/Potbot/actions/runs/46314210059)
+attributed about 11.9 of 15 sampled main-thread seconds to native credential
+reads, including roughly eight seconds reopening encrypted Secret Service
+sessions. No local variables or private prompts were captured.
+
+The Syn candidate now shares one encrypted D-Bus connection/session within a
+single request. It retains fresh collection/item lock checks, searches and secret
+reads, and closes the connection on exit. Nested calls share transport; different
+threads and requests do not. This uses SecretStorage's maintained
+[session parameter](https://github.com/mitya57/secretstorage/blob/3.5.0/secretstorage/collection.py).
+New regressions cover changed/deleted secrets, mid-request locks, duplicate
+entries, exceptions, thread separation, fork refusal and plaintext-session
+refusal. Actual native mid-request lock/fresh-update/descriptor acceptance and
+combined viewer CI are required for this candidate. Neither this source fix,
+longer test deadlines nor a static capture qualifies native streaming or the
+target of at least 60 fps.
+
+The [earlier native execution run](https://github.com/Synsphere/Potbot/actions/runs/46280433687)
 passed four real UID/cgroup/capacity/recovery cases on an ephemeral Linux host.
 The [Syn native transport run](https://github.com/Synsphere/syn/actions/runs/46280735935)
 passed genuine native enrollment, retained-key restart, explicit locking and a
-fresh measured TCP/Noise/Yamux/GossipSub RPC between two disposable native
-accounts. Both accounts shared one CI kernel. That is a narrower claim than
-physical two-host acceptance or installation through the new service units.
+fresh measured RPC. This is a narrower result than physical two-host acceptance
+or production installation through the new service units.
 
 The nominated physical host has only been inspected read-only using existing
 SSH custody. Trusted production native bundles, a concrete native manifest,
 private enrollment and a fresh distinct-host tool/model run remain required.
-Actual Xpra 6.5.6 wire decoding, input fencing, two-application recovery and
-measured frame-rate acceptance remain pending. The current display readiness
-flag proves fresh local service/backend status only; it does not qualify the
-end-to-end viewer. Model readiness remains false until actual model qualification.
-Manual accessibility review also remains required. The shared Home runtime and
+Combined native streaming, physical two-application recovery/revocation and
+measured frame-rate acceptance remain pending. The display readiness flag proves
+fresh local service/backend status only. Model readiness remains false until
+actual model qualification. General shared multi-target group multiplexing and
+manual accessibility review also remain required. The shared Home runtime and
 existing identities must be retained through this acceptance.
 
 The earlier captioned [Prepare recording](../media/native-remote-prepare-demo.webm)
-provides context for the preceding stage. The new screenshots above are actual
-widget evidence. A fresh Connect/Use operation video requires the real acceptance
-flow, including measured native windows; private enrollment prompts must stay
-outside its recording. Generated
-artwork would add no implementation evidence to this operator guide.
+provides context for the preceding stage. The screenshots above are actual
+widget or display evidence with their fixture boundaries stated. A fresh
+Connect/Use operation video requires the real acceptance flow, including
+measured native windows; private enrollment prompts must stay outside its
+recording. Generated artwork would add no implementation evidence to this
+operator guide.
