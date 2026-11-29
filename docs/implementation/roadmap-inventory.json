@@ -36612,12 +36612,12 @@
     },
     {
       "path": "src/potbot/context/runtime_integration.py",
-      "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
-      "bytes": 17549,
+      "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
+      "bytes": 17631,
       "kind": "narrative_text",
-      "text_sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
-      "characters": 17549,
-      "lines": 437,
+      "text_sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
+      "characters": 17631,
+      "lines": 438,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37453,7 +37453,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "1d2c87680ac54549b8848db3363f82e9b28ad20024dc8384e582d9dc8675d9c5",
+  "review_sha256": "1fafe8e873bb8db7d547ba3fb9f17a87f67483de579db8ae8effea5b01f9b4d5",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -130597,7 +130597,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "execute_context_operation",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "Reviewed shared Cog log source. Live acceptance requires a separate execution record. U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         }
       ],
@@ -131723,7 +131723,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "LaunchContext",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "inspected integration owner; not whole-requirement implementation proof U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         },
         {

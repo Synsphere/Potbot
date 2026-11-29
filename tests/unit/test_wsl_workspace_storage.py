@@ -89,3 +89,99 @@ def test_registered_storage_never_admits_changed_or_additional_windows_mounts(mo
         scoped_worker=True,
         controller_storage=storage,
     )
+
+
+def test_context_projection_retains_storage_and_rechecks_its_source(tmp_path, monkeypatch):
+    """Fake DB projections; real backend reconstruction and mount validation."""
+    from types import SimpleNamespace
+    from uuid import uuid4
+
+    from potbot.context import object_projection, runtime_integration, skill_projection
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.tools.shared_workspace_isolation import (
+        SharedWorkspaceBubblewrapBackend,
+        SharedWorkspaceRuntime,
+    )
+
+    monkeypatch.delenv("POTBOT_OPERATOR_REQUIRED", raising=False)
+    paths = {key: tmp_path / key for key in ("rootfs", "home", "skills")}
+    for path in paths.values():
+        path.mkdir()
+    runtime = SharedWorkspaceRuntime(
+        "a" * 64, paths["rootfs"], paths["home"], "b" * 64, shared_skills=paths["skills"]
+    )
+    storage = WslWorkspaceStorage(
+        SOURCE, hashlib.sha256(ntpath.normcase(SOURCE).encode()).hexdigest(), WORKSPACE
+    )
+    monitor = SimpleNamespace(require_active=lambda: None)
+    original = SharedWorkspaceBubblewrapBackend(
+        runtime, ai_monitor=monitor, controller_storage=storage
+    )
+    actor, agent = WorkspaceContext(WORKSPACE, uuid4()), uuid4()
+    executor = SimpleNamespace(
+        runtime=runtime,
+        ledger=SimpleNamespace(path=tmp_path / "ledger.sqlite"),
+        homes=SimpleNamespace(lookup=lambda *args: SimpleNamespace(directory="alice")),
+        supervisor=SimpleNamespace(backend=original),
+    )
+    service = SimpleNamespace(provision_private=lambda *args, **kwargs: None)
+    binding = runtime_integration.ContextExecutionBinding(object(), actor)
+    binding.service = service
+    projection, agent_projection = object(), object()
+    closed = []
+
+    class Projector:
+        def __init__(self, *args):
+            pass
+
+        def sync(self, *args):
+            pass
+
+    class Manager:
+        def __init__(self, **kwargs):
+            pass
+
+        def capture(self):
+            return projection
+
+        def capture_object(self, *args):
+            return agent_projection
+
+        def close(self):
+            closed.append(True)
+
+    monkeypatch.setattr(skill_projection, "SkillLibraryProjector", Projector)
+    monkeypatch.setattr(object_projection, "ObjectContextProjector", Projector)
+    monkeypatch.setattr(
+        runtime_integration,
+        "AgentContextLifecycle",
+        lambda *args: SimpleNamespace(reconcile_existing=lambda *args: None),
+    )
+    monkeypatch.setattr(runtime_integration, "ContextProjectionManager", Manager)
+    monkeypatch.setattr(
+        runtime_integration,
+        "AgentContextProjection",
+        lambda *args: SimpleNamespace(inspect=lambda **kwargs: None),
+    )
+    monkeypatch.setattr(runtime_integration, "context_parent", lambda *args: tmp_path)
+    monkeypatch.setattr(WslWorkspaceStorage, "verify", lambda self: TARGET)
+    launch = binding.prepare(executor, actor, agent, uuid4())
+    try:
+        assert isinstance(launch.backend, SharedWorkspaceBubblewrapBackend)
+        assert launch.backend is not original
+        assert launch.backend.runtime.context_projection is projection
+        assert launch.backend.controller_storage is storage
+        assert launch.backend.ai_monitor is monitor
+        options = {
+            "kernel_release": "6.18.54-microsoft-standard-WSL2",
+            "config_text": "[automount]\nenabled=false\nmountFsTab=false\n[interop]\nenabled=false\nappendWindowsPath=false\n",
+            "controller_storage": launch.backend.controller_storage,
+        }
+        assert not wsl_guest_preflight(**options, mountinfo=mount_record(), scoped_worker=True)
+        assert wsl_guest_preflight(
+            **options, mountinfo=mount_record(source="Z:\\Changed"), scoped_worker=True
+        )
+        assert wsl_guest_preflight(**options, mountinfo=mount_record(), scoped_worker=False)
+    finally:
+        launch.close()
+    assert closed == [True]

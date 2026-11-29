@@ -3066,7 +3066,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "execute_context_operation",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "Reviewed shared Cog log source. Live acceptance requires a separate execution record. U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         }
       ],
@@ -4192,7 +4192,7 @@
         {
           "path": "src/potbot/context/runtime_integration.py",
           "symbol": "LaunchContext",
-          "sha256": "70c79be4ee7246ea5211720a8b665feef707f74c19ce716974569dd2231c979c",
+          "sha256": "ccad55fba6ebb9a08d488bf45b924e684c67339afc8bb82bf71367acbc25c34d",
           "basis": "inspected integration owner; not whole-requirement implementation proof U04-A current-source review: Context launches propagate the lazy native setup-key resolver into the existing authenticated session owner; launch authority is unchanged."
         },
         {
