@@ -14,9 +14,8 @@ from potbot.controller.remote_cog_dispatch import RemoteCogDispatcher, RemoteCog
 from potbot.domain.errors import ScopeDeniedError
 from potbot.domain.jobs import CogJobInput
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
-from potbot.syn_release.contracts import document, fields
 from potbot.syn_release.remote_broker import NativeRouteProxy
-from potbot.tools.native_remote_profile import NativeRemoteProfile, protected_bytes
+from potbot.tools.native_remote_profile import read_cohort
 from potbot.tools.native_workspace_executor import NativeOperation
 from potbot.workspace_sandbox import load_workspace_sandbox
 
@@ -53,24 +52,23 @@ class ConfiguredCogHandlers:
 def configured_job_cogs(database: Any, actor: Any) -> Iterator[Any]:
     with configured_native_cogs(database, actor) as local:
         selected = os.environ.get("POTBOT_REMOTE_COG_CONFIG")
-        if selected is None:
+        bridge = os.environ.get("POTBOT_REMOTE_API_BRIDGE")
+        if selected is None and bridge is None:
             yield local
             return
-        configuration = fields(document(protected_bytes(Path(selected))), {"profile", "profiles"})
-        if (
-            configuration["profile"] != "potbot.remote-cog-cohort/1"
-            or type(configuration["profiles"]) is not list
-            or not 1 <= len(configuration["profiles"]) <= 12
-            or len(set(configuration["profiles"])) != len(configuration["profiles"])
-        ):
-            raise ScopeDeniedError(
-                "Remote Cog configuration requires distinct installed node profiles"
-            )
+        if selected is not None and bridge is not None:
+            raise ScopeDeniedError("Remote Cog worker has ambiguous native profile sources")
+        if bridge is not None:
+            from potbot.syn_release.remote_api_bridge import WindowsNativeApiBridge
+
+            profiles = WindowsNativeApiBridge.read(Path(bridge), actor).profiles()
+        else:
+            assert selected is not None
+            profiles = read_cohort(Path(selected))
         sandbox = load_workspace_sandbox(database, actor)
         artifacts = ArtifactStore(database, LocalArtifactBackend(sandbox.path("artifacts")))
         dispatchers: list[Any] = [local] if local is not None else []
-        for path in configuration["profiles"]:
-            profile = NativeRemoteProfile.read(Path(path))
+        for profile in profiles:
             if profile.context != actor:
                 raise ScopeDeniedError(
                     "The installed remote Cog profile belongs to another Home principal"

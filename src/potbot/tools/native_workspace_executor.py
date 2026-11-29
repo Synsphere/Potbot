@@ -14,7 +14,7 @@ import stat
 import subprocess
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 from uuid import UUID
 
@@ -60,7 +60,7 @@ class NativeOperation:
                 or any(ord(char) < 32 for char in item)
                 for item in self.argv
             )
-            or not Path(self.argv[0]).is_absolute()
+            or not (Path(self.argv[0]).is_absolute() or PurePosixPath(self.argv[0]).is_absolute())
             or type(self.max_wall_seconds) is not int
             or not 1 <= self.max_wall_seconds <= 300
             or type(self.memory_bytes) is not int

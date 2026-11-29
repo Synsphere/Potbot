@@ -4226,8 +4226,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
-          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor."
+          "sha256": "15e9c153e9b19a02d6be885299589f1bcffdb26a3dc33c494721331bddfac3c9",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         }
       ],
       "tests": [
@@ -5637,8 +5637,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "sha256": "15e9c153e9b19a02d6be885299589f1bcffdb26a3dc33c494721331bddfac3c9",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -6025,13 +6025,13 @@
       ],
       "status": "implemented_unqualified",
       "assessment": "Python Connect/Use and manual application source candidate reuses protected Prepare/Home jobs/native Syn transport with durable effects, original application intents, separate GUI custody and offline native Qt window presentation.",
-      "support_scope": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate.",
+      "support_scope": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate. Windows native API/job handoff source passes50 focused bridge/broker/dispatch/viewer cases and typing618 modules. WSL and native route peers are synthetic in those portable cases; installed and physical qualification remains false.",
       "remaining": [
         "Independently trusted native production bundles, physical-host manifest and retained private enrollment/activation; fresh distinct-host tool/model and two-application recovery/revocation acceptance.",
         "Measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review.",
         "Qualify the explicit local API UID/GID boundary and review the installed Windows Home-to-Linux handoff before physical acceptance."
       ],
-      "next_action": "Finish current-head source CI, then trusted production packages/manifest and retained private setup; complete physical tool/model/two-application recovery/revocation, measured performance and accessibility before claiming completion.",
+      "next_action": "Complete exact-head CI, then independently trusted compatible releases and retained Home/target installation; qualify the real managed Windows/WSL handoff, physical tools/models/two-app recovery/revocation and measured at least60fps operation.",
       "code": [
         {
           "path": "src/potbot/domain/remote_workspaces.py",
@@ -6120,8 +6120,8 @@
         {
           "path": "src/potbot/syn_release/remote_broker.py",
           "symbol": "NativeRouteOwner",
-          "sha256": "c9c87021c024e1525c797c683c4a7329dd347483f5245a69b70ada4e3fb3b631",
-          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker. Explicit local non-Root API UID/GID pins preserve the sole Root receiver and fresh grant checks. Exact-head disposable peer-credential acceptance is required."
+          "sha256": "b61a1e41f0dbf16b9ba68ee56a79bf261464ded997e16ef1709db27b48ff610a",
+          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker. Explicit local non-Root API UID/GID pins preserve the sole Root receiver and fresh grant checks. Exact-head disposable peer-credential acceptance is required. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/tools/native_remote_services.py",
@@ -6138,8 +6138,8 @@
         {
           "path": "src/potbot/tools/native_workspace_executor.py",
           "symbol": "SystemdNativeExecutor",
-          "sha256": "16631e19d5e80ab4ec2411b64fc4e8a1043c95d236c3006914e85a0476c1aacc",
-          "basis": "Actual workspace UID, durable intent, node resource reservations and reconciliation of the complete owned cgroup before terminal capacity release."
+          "sha256": "f24c7ffad39fab24a17383dbc09d76442e69026a7195973256138c67b5cff6a4",
+          "basis": "Actual workspace UID, durable intent, node resource reservations and reconciliation of the complete owned cgroup before terminal capacity release. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/controller/remote_cog_dispatch.py",
@@ -6192,8 +6192,8 @@
         {
           "path": "src/potbot/controller/remote_applications.py",
           "symbol": "RemoteApplications",
-          "sha256": "ff51a5c02a9429fa25e5bd45cb25aa83d5f6232d28ee88e71c9fc9f508446b88",
-          "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease."
+          "sha256": "9966422808e652006c5d75015dc999e147c053c324abaeefa6393044d8f406e0",
+          "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/desktop_remote_applications.py",
@@ -6212,6 +6212,24 @@
           "symbol": "ViewerServer",
           "sha256": "1318d1642aa0edeeb95070868f057245810579c4fa613dacf5c3d41fff7eb95c",
           "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "BridgeSettings",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "WindowsNativeApiBridge",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "native_request",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
         }
       ],
       "tests": [
@@ -6368,8 +6386,32 @@
         {
           "path": "tests/integration/test_native_remote_broker_linux.py",
           "symbol": "test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation",
-          "sha256": "2ae538b9b9a3e803ebb6e1acc227c87de13f33c5cc81492cc6e25f1102323ef2",
-          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification."
+          "sha256": "4d05f66aa2f983301d3cda4a2a36334eb2444eb85d7542f2b13316db81552c86",
+          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_windows_home_profiles_remain_scoped_and_reuse_the_sole_native_broker",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_unknown_reply_is_never_replayed_and_contains_no_private_diagnostic",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_stopped_wsl_host_is_observed_without_starting_it",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_service_passes_reviewed_bridge_only_to_api_and_job_worker",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
         }
       ]
     },
@@ -84426,6 +84468,53 @@
       ],
       "assessment": "Actual passed native Syn/Xpra/Qt two-window capture and source-candidate guide. The disposable accounts share one kernel; Home admission/grant replication are synthetic. Physical/model/performance/accessibility acceptance remains pending.",
       "narrative": []
+    },
+    {
+      "path": "docs/implementation/rw04-windows-home-bridge.md",
+      "disposition": "reviewed",
+      "sha256": "d2dc2f8c4c77b6f10e59e1a41ef04222a1c1df58b698d0909d2654c3f15c69ef",
+      "families": [
+        "native-remote-workspaces"
+      ],
+      "assessment": "Windows native API/job handoff configuration, actual Qt fixture media and an explicit source-contract diagram; exact installed WSL/physical/model/performance acceptance remains pending.",
+      "narrative": [
+        {
+          "families": [
+            "native-remote-workspaces"
+          ],
+          "assessment": "Reviewed bounded configuration/recovery contract and clearly labelled fixture evidence, not installed native qualification.",
+          "locator": "line:1-25",
+          "sha256": "97189f12a1e3f4a95357d024e0523c83e6c31ffa0d39de4e715f904a300c1d2d",
+          "excerpt": "# Windows Home API and remote Cog handoff\n\nThis is a source-candidate extension of [native Connect and Use](rw04-native-connect-use.md).\nThe Python GUI continue"
+        },
+        {
+          "families": [
+            "native-remote-workspaces"
+          ],
+          "assessment": "Reviewed bounded configuration/recovery contract and clearly labelled fixture evidence, not installed native qualification.",
+          "locator": "line:26-55",
+          "sha256": "8d7611beeecb26ec5d4cbe412e4e262f5807ccbda66edf979c64ee1573168892",
+          "excerpt": "## Select the retained installation\n\nThe service option `--remote-api-bridge-config` names an absolute Windows JSON\nfile. It is saved as `remote_api_bridge_conf"
+        },
+        {
+          "families": [
+            "native-remote-workspaces"
+          ],
+          "assessment": "Reviewed bounded configuration/recovery contract and clearly labelled fixture evidence, not installed native qualification.",
+          "locator": "line:56-83",
+          "sha256": "79d10d06f1fb5bb935825b2accc75a7d8b40de4e0714373fb863096d1b632d67",
+          "excerpt": "## Runtime and recovery\n\nBefore dispatch, the bridge verifies the retained installation and exact selected\ncontroller. Pending setup, a storage-migration fence,"
+        },
+        {
+          "families": [
+            "native-remote-workspaces"
+          ],
+          "assessment": "Reviewed bounded configuration/recovery contract and clearly labelled fixture evidence, not installed native qualification.",
+          "locator": "line:84-106",
+          "sha256": "ed304b0328dca555967fcc843a8351f94477124b90c76bc75637f13860f85a08",
+          "excerpt": "## Evidence boundary\n\nFifty focused bridge, broker, dispatch and viewer-authority cases pass locally,\nincluding changed installation/profile pins, closed messag"
+        }
+      ]
     }
   ],
   "requirements": [
@@ -94385,9 +94474,9 @@
       },
       {
         "path": ".github/workflows/native-remote.yml",
-        "sha256": "1d462bc947bc9578fe49652b15580cc8073150bdc5a1e753d34e57d1261c4cd2",
+        "sha256": "f0d9b071223951cf6a9f07efef46b9e9e9ac8a8049bb2e22bfc3daf7067081b7",
         "scope": "RW04 real Linux systemd effects/applications/private-bus lifecycle, protected PostgreSQL/HTTP connection/application intents, actual Windows/Linux Qt controls, decoder input state regressions and dock/frame client fixtures.",
-        "qualification_limit": "Synthetic service/display/API/RPC/bitmap observations remain labelled; inspect exact-head results. Separate genuine Syn CI uses one kernel; actual Xpra wire, distinct physical hosts, models and measured native streaming remain required. Sampling is limited to disposable native CI accounts, with no frame locals. Native viewer and performance qualification still require actual successful evidence. Sampling is limited to disposable native CI accounts, with no frame locals. Native viewer and performance qualification still require actual successful evidence. Sampling is limited to disposable native CI accounts, with no frame locals. Native viewer and performance qualification still require actual successful evidence. New actual local non-Root API UID/GID socket coverage remains subject to this exact-head CI; no installed Windows bridge or physical-host result is inferred."
+        "qualification_limit": "Synthetic service/display/API/RPC/bitmap observations remain labelled; inspect exact-head results. Separate genuine Syn CI uses one kernel; actual Xpra wire, distinct physical hosts, models and measured native streaming remain required. Sampling is limited to disposable native CI accounts, with no frame locals. Native viewer and performance qualification still require actual successful evidence. Sampling is limited to disposable native CI accounts, with no frame locals. Native viewer and performance qualification still require actual successful evidence. Sampling is limited to disposable native CI accounts, with no frame locals. Native viewer and performance qualification still require actual successful evidence. New actual local non-Root API UID/GID socket coverage remains subject to this exact-head CI; no installed Windows bridge or physical-host result is inferred. Portable bridge/refusal cases also run on required Windows/Linux Qt lanes. The independent Linux UID fixture now uses the base-OS interpreter; actual installed Windows/WSL and physical acceptance remain separate."
       }
     ],
     "baseline_checks": {
@@ -99608,7 +99697,7 @@
       "source": "docs/implementation/rw04-native-connect-use.md",
       "review_family": "native-remote-workspaces",
       "runtime_qualified": false,
-      "evidence_boundary": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate.",
+      "evidence_boundary": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate. Windows native API/job handoff source passes50 focused bridge/broker/dispatch/viewer cases and typing618 modules. WSL and native route peers are synthetic in those portable cases; installed and physical qualification remains false.",
       "code_evidence": [
         {
           "path": "src/potbot/tools/remote_connector.py",
@@ -99625,8 +99714,8 @@
         {
           "path": "src/potbot/syn_release/remote_broker.py",
           "symbol": "NativeRouteOwner",
-          "sha256": "c9c87021c024e1525c797c683c4a7329dd347483f5245a69b70ada4e3fb3b631",
-          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker. Explicit local non-Root API UID/GID pins preserve the sole Root receiver and fresh grant checks. Exact-head disposable peer-credential acceptance is required."
+          "sha256": "b61a1e41f0dbf16b9ba68ee56a79bf261464ded997e16ef1709db27b48ff610a",
+          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker. Explicit local non-Root API UID/GID pins preserve the sole Root receiver and fresh grant checks. Exact-head disposable peer-credential acceptance is required. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/tools/native_remote_services.py",
@@ -99643,8 +99732,8 @@
         {
           "path": "src/potbot/tools/native_workspace_executor.py",
           "symbol": "SystemdNativeExecutor",
-          "sha256": "16631e19d5e80ab4ec2411b64fc4e8a1043c95d236c3006914e85a0476c1aacc",
-          "basis": "Actual workspace UID, durable intent, node resource reservations and reconciliation of the complete owned cgroup before terminal capacity release."
+          "sha256": "f24c7ffad39fab24a17383dbc09d76442e69026a7195973256138c67b5cff6a4",
+          "basis": "Actual workspace UID, durable intent, node resource reservations and reconciliation of the complete owned cgroup before terminal capacity release. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/controller/remote_cog_dispatch.py",
@@ -99697,8 +99786,8 @@
         {
           "path": "src/potbot/controller/remote_applications.py",
           "symbol": "RemoteApplications",
-          "sha256": "ff51a5c02a9429fa25e5bd45cb25aa83d5f6232d28ee88e71c9fc9f508446b88",
-          "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease."
+          "sha256": "9966422808e652006c5d75015dc999e147c053c324abaeefa6393044d8f406e0",
+          "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/desktop_remote_applications.py",
@@ -99717,6 +99806,24 @@
           "symbol": "ViewerServer",
           "sha256": "1318d1642aa0edeeb95070868f057245810579c4fa613dacf5c3d41fff7eb95c",
           "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "BridgeSettings",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "WindowsNativeApiBridge",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "native_request",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
         }
       ],
       "test_evidence": [
@@ -99813,11 +99920,35 @@
         {
           "path": "tests/integration/test_native_remote_broker_linux.py",
           "symbol": "test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation",
-          "sha256": "2ae538b9b9a3e803ebb6e1acc227c87de13f33c5cc81492cc6e25f1102323ef2",
-          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification."
+          "sha256": "4d05f66aa2f983301d3cda4a2a36334eb2444eb85d7542f2b13316db81552c86",
+          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_windows_home_profiles_remain_scoped_and_reuse_the_sole_native_broker",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_unknown_reply_is_never_replayed_and_contains_no_private_diagnostic",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_stopped_wsl_host_is_observed_without_starting_it",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_service_passes_reviewed_bridge_only_to_api_and_job_worker",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
         }
       ],
-      "next_action": "Finish current-head source CI, then trusted production packages/manifest and retained private setup; complete physical tool/model/two-application recovery/revocation, measured performance and accessibility before claiming completion."
+      "next_action": "Complete exact-head CI, then independently trusted compatible releases and retained Home/target installation; qualify the real managed Windows/WSL handoff, physical tools/models/two-app recovery/revocation and measured at least60fps operation."
     }
   ],
   "current_delivery_order": {

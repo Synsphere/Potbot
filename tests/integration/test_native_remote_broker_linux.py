@@ -102,7 +102,7 @@ def test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation(native):
             "raw": raw,
         }
         result = subprocess.run(
-            [sys.executable, "-B", "-c", CLIENT],
+            ["/usr/bin/python3", "-B", "-c", CLIENT],
             input=json.dumps(payload),
             text=True,
             capture_output=True,

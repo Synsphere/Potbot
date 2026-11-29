@@ -102,6 +102,9 @@ class NativeRouteProxy:
         self.carrier = self
 
     def _request(self, operation: str, params: dict[str, Any]) -> Any:
+        bridge = getattr(self.profile, "bridge", None)
+        if bridge is not None:
+            return bridge.request(self.profile, operation, params)
         protocol = native_client("operator_protocol")
         peer_uid, receive, send = protocol.peer_uid, protocol.receive, protocol.send
 

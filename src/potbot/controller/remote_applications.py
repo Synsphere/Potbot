@@ -19,28 +19,26 @@ from potbot.domain.errors import CapabilityUnavailableError, RevisionConflictErr
 from potbot.domain.remote_applications import LAUNCH, review, session
 from potbot.domain.serialization import content_hash
 from potbot.persistence.database import Database, idempotent_command
-from potbot.syn_release.contracts import document, fields
 from potbot.syn_release.remote_broker import NativeRouteProxy
-from potbot.tools.native_remote_profile import NativeRemoteProfile, protected_bytes
+from potbot.tools.native_remote_profile import NativeRemoteProfile, read_cohort
 
 
 def installed_profile(context: WorkspaceContext, node_id: str) -> NativeRemoteProfile:
     selected = os.environ.get("POTBOT_REMOTE_COG_CONFIG")
+    bridge = os.environ.get("POTBOT_REMOTE_API_BRIDGE")
+    if bridge is not None:
+        if selected is not None:
+            raise ScopeDeniedError("Native API has ambiguous direct and managed profile sources")
+        from potbot.syn_release.remote_api_bridge import WindowsNativeApiBridge
+
+        return WindowsNativeApiBridge.read(Path(bridge), context).profile(node_id)
     if selected is None:
         raise CapabilityUnavailableError("Native remote application profiles are not installed")
-    cohort = fields(document(protected_bytes(Path(selected))), {"profile", "profiles"})
-    if (
-        cohort["profile"] != "potbot.remote-cog-cohort/1"
-        or type(cohort["profiles"]) is not list
-        or not 1 <= len(cohort["profiles"]) <= 12
-        or len(set(cohort["profiles"])) != len(cohort["profiles"])
-    ):
-        raise ScopeDeniedError("The native remote profile cohort is invalid")
-    matches = []
-    for value in cohort["profiles"]:
-        profile = NativeRemoteProfile.read(Path(value))
-        if profile.context == context and profile.value["node_id"] == node_id:
-            matches.append(profile)
+    matches = [
+        profile
+        for profile in read_cohort(Path(selected))
+        if profile.context == context and profile.value["node_id"] == node_id
+    ]
     if len(matches) != 1:
         raise ScopeDeniedError("No unique installed native application route matches this owner")
     return matches[0]

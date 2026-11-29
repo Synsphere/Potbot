@@ -10,7 +10,7 @@ import hashlib
 import os
 import re
 import stat
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -109,6 +109,7 @@ def host_pins(value: Any) -> NativeHostPins:
 class NativeRemoteProfile:
     value: dict[str, Any]
     sha256: str
+    bridge: Any = field(default=None, repr=False, compare=False)
 
     @property
     def context(self) -> WorkspaceContext:
@@ -279,3 +280,21 @@ class NativeRemoteProfile:
                 "relay_socket": Path(selected["relay_socket"]),
             },
         )
+
+
+def read_cohort(path: Path, expected_sha256: str | None = None) -> tuple[NativeRemoteProfile, ...]:
+    raw = protected_bytes(path)
+    if expected_sha256 is not None:
+        digest(expected_sha256)
+        if hashlib.sha256(raw).hexdigest() != expected_sha256:
+            raise ScopeDeniedError("The installed native profile cohort changed")
+    cohort = fields(document(raw), {"profile", "profiles"})
+    if (
+        cohort["profile"] != "potbot.remote-cog-cohort/1"
+        or type(cohort["profiles"]) is not list
+        or not 1 <= len(cohort["profiles"]) <= 12
+        or any(not isinstance(item, str) for item in cohort["profiles"])
+        or len(set(cohort["profiles"])) != len(cohort["profiles"])
+    ):
+        raise ScopeDeniedError("The native remote profile cohort is invalid")
+    return tuple(NativeRemoteProfile.read(Path(item)) for item in cohort["profiles"])
