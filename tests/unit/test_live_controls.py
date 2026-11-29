@@ -237,7 +237,9 @@ assert not any(name.split('.')[0] in {'PySide6','fastapi','starlette','pydantic'
 def test_live_migration_preserves_every_shipped_checksum_in_both_lineages(lineage, shipped_digest):
     from potbot.persistence.schema import application_migrations
 
-    migrations = application_migrations(lineage=lineage)
+    migrations = tuple(
+        item for item in application_migrations(lineage=lineage) if item.version <= 59
+    )
     assert [item.version for item in migrations] == list(range(1, 60))
     assert migrations[-1].name == "live_controls_schema"
     # Digests taken from main 0956d071's complete shipped definitions. A new

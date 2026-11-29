@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.100
+Actual Qt widgets; synthetic machine, identities and native receipts. No real host is changed.
+
+2
+00:00:01.100 --> 00:00:02.200
+Explicit SSH inspection request saved locally before submission; status refreshes use GET.
+
+3
+00:00:02.200 --> 00:00:03.400
+A synthetic authenticated receipt supplies scoped host facts with a five-minute expiry.
+
+4
+00:00:03.400 --> 00:00:04.600
+Workspace selects exact release versions and payload, manifest and signer-root hashes.
+
+5
+00:00:04.600 --> 00:00:06.100
+Backend review lists the exact manifest and proposed privileged changes.
+
+6
+00:00:06.100 --> 00:00:08.000
+Prepare requires explicit approval of the exact review. It never starts automatically.
+
+7
+00:00:08.000 --> 00:00:09.900
+Bootstrap prepared; enrollment required. Original attempt/checkpoint remain visible. Connect and Use stay unavailable.

@@ -1,0 +1,103 @@
+name: Authenticated SSH and native Prepare
+on:
+  pull_request:
+  push:
+    paths:
+      - 'src/potbot/**remote**.py'
+      - 'src/potbot/desktop*.py'
+      - 'src/potbot/credentials.py'
+      - 'src/potbot/persistence/schema.py'
+      - 'tests/**remote*provision*.py'
+      - 'tests/**remote*prepare*.py'
+      - 'tests/integration/test_native_prepare_ssh.py'
+      - '.github/workflows/remote-prepare.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      UV_PYTHON: '3.12'
+      UV_CACHE_DIR: ${{ github.workspace }}/.potbot/uv-cache
+      POTBOT_TEST_DSN: postgresql://potbot_test:potbot_test_only@127.0.0.1:55432/potbot_test
+      POTBOT_NATIVE_SSH_ACCEPTANCE: '1'
+      POTBOT_REQUIRE_DESKTOP_TESTS: '1'
+      QT_QPA_PLATFORM: offscreen
+      POTBOT_NATIVE_UI_CAPTURE_DIR: ${{ github.workspace }}/artifacts/remote-prepare/captures
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: '0.12.23'
+      - name: Install owned-runner SSH and native test dependencies
+        run: |
+          bash scripts/ci_prepare_ubuntu_mirror.sh
+          sudo apt-get update
+          sudo apt-get install --yes openssh-server python3-venv libegl1 libopengl0 fonts-dejavu-core
+          uv sync --locked --extra desktop --extra credentials --extra postgres --extra semantics --extra security --dev
+      - name: Check exact public contracts and installed platform types
+        run: |
+          files='src/potbot/domain/remote_provisioning.py src/potbot/controller/remote_provisioning.py src/potbot/tools/remote_ssh.py src/potbot/tools/remote_probe_program.py src/potbot/tools/remote_prepare_program.py src/potbot/tools/remote_release_material.py src/potbot/tools/remote_provisioner.py src/potbot/persistence/remote_provisioning_schema.py src/potbot/api/ui_remote_workspaces.py src/potbot/api/remote_workspaces_cli.py'
+          uv run --locked ruff check $files tests/remote_provisioning_fixtures.py tests/unit/test_remote_provisioning.py tests/unit/test_desktop_remote_prepare_qt.py tests/integration/test_remote_provisioning.py tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
+          uv run --locked ruff format --check $files tests/remote_provisioning_fixtures.py tests/unit/test_remote_provisioning.py tests/unit/test_desktop_remote_prepare_qt.py tests/integration/test_remote_provisioning.py tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
+          uv run --locked mypy $files
+      - name: Start only the owned disposable PostgreSQL service
+        run: docker compose -p remote-prepare-tests up --detach --wait --wait-timeout 90
+      - name: Prepare secure standard paths only on this ephemeral target
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          test "$RUNNER_OS" = Linux
+          stat -c '%U %G %a %n' /opt /srv
+          # Hosted runners make tool directories writable for build setup.
+          # Provisioning requires protected ancestors; retain that production guard.
+          sudo chown root:root /opt /srv
+          sudo chmod 0755 /opt /srv
+      - name: Wait for the actual native service manager
+        run: |
+          for attempt in $(seq 1 30); do
+            state="$(systemctl is-system-running 2>/dev/null || true)"
+            printf 'Native target systemd state: %s\n' "$state"
+            case "$state" in running|degraded) exit 0;; esac
+            sleep 2
+          done
+          echo 'A running native systemd manager is required; no fallback is qualified.'
+          exit 1
+      - name: Verify real SSH, signed offline install, lost acknowledgement and protected native GUI progress
+        run: >-
+          uv run --locked python -m pytest -q
+          tests/unit/test_remote_provisioning.py tests/unit/test_desktop_remote_prepare_qt.py
+          tests/integration/test_remote_provisioning.py
+          tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
+          --junitxml=artifacts/remote-prepare/acceptance.xml
+      - name: Require actual acceptance with no missing prerequisites
+        run: |
+          uv run --locked python - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          cases = list(ElementTree.parse('artifacts/remote-prepare/acceptance.xml').iter('testcase'))
+          if len(cases) < 45 or any(case.find(tag) is not None for case in cases for tag in ('skipped','failure','error')):
+              raise SystemExit('Actual SSH, SQL and Qt preparation acceptance must execute without skips')
+          for name in ('actual-ssh.json','native-http-sql.json'):
+              if not Path('artifacts/remote-prepare',name).is_file():
+                  raise SystemExit('Missing actual native preparation receipt: '+name)
+          print(f'{len(cases)} actual SSH/security/SQL/Qt cases passed')
+          PY
+      - name: Retain public-safe disposable acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: native-remote-prepare
+          path: artifacts/remote-prepare/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Remove only this job's PostgreSQL service
+        if: always()
+        run: docker compose -p remote-prepare-tests down --volumes --remove-orphans --timeout 10
+      - name: Record completion assessment
+        if: always()
+        run: |
+          printf '%s\n' 'Blogworthiness: FAIL. Routine replay of the maintained SSH/Prepare feature. Evidence is this job and its actual-ssh, native-http-sql and JUnit artifacts. All packages and identities are disposable fixtures; Syn runtime enrollment is not qualified.' >> "$GITHUB_STEP_SUMMARY"

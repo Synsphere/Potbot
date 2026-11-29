@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from potbot.api.live_controls import body
+from potbot.controller.remote_provisioning import RemoteProvisioning
 from potbot.domain.auth import WorkspaceContext
 from potbot.persistence.database import Database
 from potbot.tools.remote_planning import scoped_preview
@@ -20,6 +21,8 @@ def register_remote_planning_routes(
     actor: Callable[..., WorkspaceContext],
     headers: dict[str, str],
 ) -> None:
+    operations = RemoteProvisioning(database)
+
     def preview(context: WorkspaceContext, value: dict[str, object]) -> dict[str, object]:
         # Retain normal membership/RLS checks. No administrative connection,
         # setup token, node registration, remote command or SQL write is used.
@@ -32,3 +35,24 @@ def register_remote_planning_routes(
         context = actor(request)
         value = await body(request, 65_536)
         return JSONResponse(await run_in_threadpool(preview, context, value), headers=headers)
+
+    @app.get("/v1/ui/swarm/provisioning/requests")
+    async def remote_requests(request: Request) -> JSONResponse:
+        return JSONResponse(
+            await run_in_threadpool(operations.list, actor(request)), headers=headers
+        )
+
+    @app.get("/v1/ui/swarm/provisioning/requests/{request_id}")
+    async def remote_progress(request: Request, request_id: str) -> JSONResponse:
+        return JSONResponse(
+            await run_in_threadpool(operations.read, actor(request), request_id), headers=headers
+        )
+
+    @app.post("/v1/ui/swarm/provisioning/requests", status_code=202)
+    async def request_remote_operation(request: Request) -> JSONResponse:
+        context = actor(request, mutate=True)
+        value = await body(request, 131_072)
+        result = await run_in_threadpool(
+            operations.request, context, value, request.headers["x-potbot-setup-token"]
+        )
+        return JSONResponse(result, status_code=202, headers=headers)

@@ -47,10 +47,32 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.tools.node_supervisor import main as supervise
 
         return supervise(argv[1:])
+    if argv and argv[0] == "process-provisioning":
+        from potbot.tools.remote_provisioner import main as process_provisioning
+
+        return process_provisioning(argv[1:])
     parser = argparse.ArgumentParser(prog="potbot remote-workspace")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("probe", help="print native facts on this host without changing it")
     commands.add_parser("supervise-node", help="manage one native node worker service")
+    commands.add_parser(
+        "process-provisioning",
+        help="process reviewed SSH and bootstrap requests as the native operator",
+    )
+    for name in ("bind-ssh", "inspect-ssh"):
+        ssh = commands.add_parser(
+            name,
+            help="bind a native SSH identity reference"
+            if name == "bind-ssh"
+            else "inspect a pinned host using its native identity",
+        )
+        ssh.add_argument("--input", type=Path, required=True)
+        ssh.add_argument("--credential-profile")
+        if name == "bind-ssh":
+            identity = ssh.add_mutually_exclusive_group(required=True)
+            identity.add_argument("--identity-file", type=Path)
+            identity.add_argument("--agent-public-key", type=Path)
+            ssh.add_argument("--confirm", action="store_true", required=True)
     plan = commands.add_parser("plan", help="build a deterministic plan from supplied public facts")
     plan.add_argument("--input", type=Path, required=True)
     revoke = commands.add_parser(
@@ -69,7 +91,46 @@ def main(argv: Sequence[str] | None = None) -> int:
     inventory.add_argument("--kind", choices=("models", "tools"), required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == "apply-revocation":
+        if args.command in {"bind-ssh", "inspect-ssh"}:
+            from potbot.credentials import CredentialStore, credential_profile
+            from potbot.dependencies import project_root
+            from potbot.domain.remote_provisioning import document, registration, review
+            from potbot.tools.remote_ssh import OpenSSH, bind_identity
+
+            with args.input.open("rb") as source:
+                selected = document(source.read(65537), 65536)
+            if set(selected) == {"node", "project_root"}:
+                review(
+                    {
+                        "requestId": str(UUID(int=1)),
+                        "action": "inspect",
+                        "confirm": True,
+                        "input": selected,
+                    }
+                )
+            else:
+                selected = plan_from_value(selected)["manifest"]
+            node = registration(selected["node"])
+            store = CredentialStore(args.credential_profile or credential_profile())
+            if args.command == "bind-ssh":
+                bind_identity(
+                    store,
+                    node,
+                    "agent" if args.agent_public_key else "file",
+                    args.agent_public_key or args.identity_file,
+                )
+                result = {
+                    "nodeId": str(node.id),
+                    "credentialReference": node.credential_reference,
+                    "saved": True,
+                    "storage": "native_os_credential_vault",
+                    "privateKeyCopied": False,
+                }
+            else:
+                result = OpenSSH(store, project_root() / ".potbot/remote-provisioning/ssh").inspect(
+                    node, selected["project_root"]
+                )
+        elif args.command == "apply-revocation":
             from potbot.controller.swarm_requests import apply_revocation
             from potbot.credentials import resolve_postgres_dsn
             from potbot.persistence.database import admin_connection
@@ -114,7 +175,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 {
                     "error": {
                         "code": "capability_unavailable",
-                        "message": "Native operator revocation unavailable; no success confirmed.",
+                        "message": "Native operator action unavailable; no success confirmed.",
                     }
                 }
             )

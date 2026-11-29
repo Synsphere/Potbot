@@ -94,6 +94,19 @@ class PlanningJournal:
     def __init__(self, directory: Path) -> None:
         self.storage = RevocationJournal(directory)
 
+    maximum = MAX_SAVED
+
+    @staticmethod
+    def validate(value: Any) -> dict[str, Any]:
+        return saved_review(value)
+
+    @staticmethod
+    def scope(value: dict[str, Any], workspace: str, principal: str) -> bool:
+        return (workspace, principal) == (
+            value["input"]["node"]["workspace_id"],
+            value["input"]["node"]["owner_principal_id"],
+        )
+
     def save(self, workspace: str, principal: str, value: dict[str, Any]) -> dict[str, Any]:
         preview = expected_preview(value, workspace, principal)
         return self.storage.store(
@@ -140,17 +153,16 @@ class PlanningJournal:
                         opened = os.fstat(stream.fileno())
                         if (opened.st_dev, opened.st_ino) != (info.st_dev, info.st_ino):
                             raise ValueError
-                        raw = stream.read(MAX_SAVED + 1)
-                    if len(raw) > MAX_SAVED:
+                        raw = stream.read(self.maximum + 1)
+                    if len(raw) > self.maximum:
                         raise ValueError
                     record = _json(raw)
                     if set(record) != {"workspaceId", "principalId", "review"}:
                         raise ValueError
-                    body = saved_review(record["review"])
-                    if (
-                        record["workspaceId"] != body["input"]["node"]["workspace_id"]
-                        or record["principalId"] != body["input"]["node"]["owner_principal_id"]
-                    ):
+                    public_uuid(record["workspaceId"])
+                    public_uuid(record["principalId"])
+                    body = self.validate(record["review"])
+                    if not self.scope(body, record["workspaceId"], record["principalId"]):
                         raise ValueError
                     key = content_hash(
                         {
@@ -164,5 +176,38 @@ class PlanningJournal:
                     if (record["workspaceId"], record["principalId"]) == (workspace, principal):
                         rows.append((info.st_mtime_ns, entry.name, body))
             return [body for _time, _name, body in sorted(rows, reverse=True)]
+        except Exception:
+            raise NativeSettingsError("journal") from None
+
+
+class ProvisioningJournal(PlanningJournal):
+    """Save the exact confirmed request before POST; restart only loads it."""
+
+    maximum = 262_144
+
+    @staticmethod
+    def validate(value: Any) -> dict[str, Any]:
+        from potbot.domain.remote_provisioning import review
+
+        return review(value)
+
+    @staticmethod
+    def scope(value: dict[str, Any], workspace: str, principal: str) -> bool:
+        from potbot.domain.remote_provisioning import review
+
+        review(value, WorkspaceContext(public_uuid(workspace), public_uuid(principal)))
+        return True
+
+    def save(self, workspace: str, principal: str, value: dict[str, Any]) -> dict[str, Any]:
+        try:
+            self.scope(value, workspace, principal)
+            return self.storage.store(
+                workspace,
+                principal,
+                value,
+                validator=self.validate,
+                maximum=self.maximum,
+                specific=True,
+            )
         except Exception:
             raise NativeSettingsError("journal") from None

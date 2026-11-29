@@ -1,5 +1,9 @@
 # Native remote workspace foundation (RW01 / RW02 planning slice)
 
+This guide records the original planning slice. The
+[RW03 SSH inspection and Prepare guide](rw03-authenticated-ssh-prepare.md)
+describes its implemented follow-on; Syn enrollment and Connect remain pending.
+
 This increment starts the remote workspace plan with immutable native deployment
 records, direct workspace-control grants and a deterministic installation plan.
 The CLI can inspect its current host and review supplied public facts. It cannot
