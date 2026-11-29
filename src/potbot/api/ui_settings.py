@@ -150,3 +150,7 @@ def register_settings_routes(
     register_live_control_routes(
         app, database, actor, _HEADERS, setup_available=authorize_setup is not None
     )
+
+    from potbot.api.ui_remote_workspaces import register_remote_planning_routes
+
+    register_remote_planning_routes(app, database, actor, _HEADERS)

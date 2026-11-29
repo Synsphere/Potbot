@@ -35,6 +35,7 @@ PATHS = {
     "requests": "/v1/ui/swarm/revocations",
     "live_configuration": "/v1/ui/settings/live",
     "node_controls": "/v1/ui/swarm/control",
+    "remote_preview": "/v1/ui/swarm/provisioning/preview",
 }
 MAX_RESPONSE = 524288
 Transport = Callable[[str, str, dict[str, str], bytes | None], tuple[int, bytes]]
@@ -559,7 +560,9 @@ class NativeSettingsClient:
         if method != "GET":
             headers.update({"Origin": self.connection.origin, "Content-Type": "application/json"})
             encoded = json.dumps(body, sort_keys=True, allow_nan=False).encode()
-            if len(encoded) > (32768 if resource == "live_configuration" else 4096):
+            if len(encoded) > {"live_configuration": 32768, "remote_preview": 65536}.get(
+                resource, 4096
+            ):
                 raise NativeSettingsError("configuration")
         if method != "GET" and resource in {"requests", "live_configuration", "node_controls"}:
             try:
@@ -583,7 +586,7 @@ class NativeSettingsClient:
             raise NativeSettingsError("invalid_response") from None
 
     def read(self, resource: str, principal_id: str | None = None) -> dict[str, Any]:
-        if resource not in PATHS or resource == "requests":
+        if resource not in PATHS or resource in {"requests", "remote_preview"}:
             raise NativeSettingsError("configuration")
         if resource == "preferences":
             self.read("catalogue", principal_id)
@@ -598,6 +601,18 @@ class NativeSettingsClient:
             raw,
             self.connection.workspace_id,
             principal_id or self.connection.principal_id,
+        )
+
+    def preview_remote(self, principal_id: str, value: Any) -> dict[str, Any]:
+        from potbot.desktop_provisioning_state import expected_preview, project_preview
+
+        expected_preview(value, self.connection.workspace_id, principal_id)
+        self.read("catalogue", principal_id)
+        return project_preview(
+            self._call("remote_preview", "POST", value),
+            value,
+            self.connection.workspace_id,
+            principal_id,
         )
 
     def read_live(self, resource: str, principal_id: str | None = None) -> dict[str, Any]:

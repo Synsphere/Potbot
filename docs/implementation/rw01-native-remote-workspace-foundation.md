@@ -124,6 +124,8 @@ durable effect recovery, native tools/models, control UI, Xpra import and a
 physically distinct two-machine demonstration. This slice makes no claim of
 remote installation, network ingress, inference or GUI qualification.
 
-The CLI output and source tests are the useful evidence at this stage. There is
-no implemented remote UI to screenshot or record. Capture real screenshots and
-a captioned demonstration video when those later behaviours exist.
+The [native Python planning workbench](rw02-native-python-planning.md) now exposes
+Machine, Workspace and Review over the same deterministic planner, with actual
+widget captures and explicit local-review recovery. Prepare, Connect and Use
+remain unavailable. Authenticated SSH inspection and the installer retain the
+runtime gates above; a captioned operator-window recording remains further work.

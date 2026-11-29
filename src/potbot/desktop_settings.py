@@ -383,6 +383,10 @@ def create_settings_widget(
             self.live_nodes.setObjectName("openNodeControls")
             self.live_nodes.clicked.connect(lambda: self._open_live("nodes"))
             buttons.addWidget(self.live_nodes)
+            self.remote_setup = QPushButton("Set up remote workspace…")
+            self.remote_setup.setObjectName("openRemoteProvisioning")
+            self.remote_setup.clicked.connect(self._open_provisioning)
+            buttons.addWidget(self.remote_setup)
             buttons.addStretch()
             swarm_layout.addLayout(buttons)
             self.swarm_details = QPlainTextEdit()
@@ -1034,6 +1038,33 @@ def create_settings_widget(
             self._controls()
             dialog.open()
 
+        def _open_provisioning(self) -> None:
+            if self._busy or self._mutating or not self._principal:
+                return
+            from potbot.desktop_provisioning import create_provisioning_dialog
+            from potbot.desktop_provisioning_state import PlanningJournal
+
+            dialog = create_provisioning_dialog(
+                self,
+                self._client(),
+                self._principal,
+                journal=PlanningJournal(self._journal.directory.parent / "remote-planning"),
+            )
+            self.provisioning_dialog = dialog
+            self._mutating = True
+            self.mutationBusy.emit(True)
+            self.target.currentIndexChanged.connect(dialog.invalidate_scope)
+
+            def released(_result: int) -> None:
+                self.target.currentIndexChanged.disconnect(dialog.invalidate_scope)
+                self._mutating = False
+                self.mutationBusy.emit(False)
+                self._controls()
+
+            dialog.finished.connect(released)
+            self._controls()
+            dialog.open()
+
         def _prepare_revocation(self) -> None:
             item = self.grants.currentItem()
             if not item or not self._document or self._busy:
@@ -1101,6 +1132,7 @@ def create_settings_widget(
             self.refresh.setEnabled(not self._busy)
             self.live_configuration.setEnabled(available and not self._busy and not self._mutating)
             self.live_nodes.setEnabled(available and not self._busy and not self._mutating)
+            self.remote_setup.setEnabled(available and not self._busy and not self._mutating)
             self.target.setEnabled(not self._mutating)
             self.category.setEnabled(not self._mutating)
             state = self._draft()
