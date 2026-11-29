@@ -153,6 +153,38 @@ An operator can run `--assess` to check the new inputs. These commands provide
 applicability and revalidation receipts for the approved-workflow slice.
 Recorded approvals and historical queries retain their original meaning.
 
+## Process queued revalidation
+
+Run the scoped outbox worker with the same workspace, principal and native
+operator credential used for applicability. `revalidate-once` processes at
+most one request. `revalidate` runs the foreground worker until it is stopped.
+
+```sh
+potbot worker --workspace-id "$workspace" --principal-id "$principal" \
+  revalidate-once --worker-id workflow-revalidation
+potbot worker --workspace-id "$workspace" --principal-id "$principal" \
+  revalidate --worker-id workflow-revalidation
+```
+
+The worker verifies the queued request against its signed target observation.
+It checks the latest target for the same accepted revision, or records that
+the revision was superseded. Missing inputs still produce
+`unknown_requires_check`. Identical current inputs reuse the exact assessment.
+
+```mermaid
+flowchart LR
+    A[Lease private revalidation request] --> B[Verify signed request and current revision]
+    B --> C[Assess latest target or record superseded revision]
+    C --> D[Commit assessment and private completion under the lease]
+    A --> E[Expired lease becomes eligible for another worker]
+```
+
+An assessment and its private completion event commit under the same lease.
+A stopped worker leaves its request eligible for reclamation after expiry.
+Revalidation reads recorded observations and updates applicability. A separate
+operator decision governs workflow reuse, and reopened needs retain their
+existing resolution process.
+
 This increment provides workflow proposals and accepted heads for sealed
 snapshot subjects. The broader object-memory plan covers graph backfill,
 relationships, retrieval, projection and deletion.

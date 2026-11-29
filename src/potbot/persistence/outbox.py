@@ -252,15 +252,26 @@ class Outbox:
             return deadline
 
     def _complete(
-        self, connection: Any, context: WorkspaceContext, lease: JobLease, artifact_id: UUID
+        self,
+        connection: Any,
+        context: WorkspaceContext,
+        lease: JobLease,
+        artifact_id: UUID | None,
+        *,
+        event_id: UUID | None = None,
     ) -> dict[str, Any]:
-        _scoped_reference(connection, context, "artifacts", artifact_id)
+        if (artifact_id is None) == (event_id is None):
+            raise InvalidInputError("Outbox completion requires exactly one receipt")
+        column = "completion_artifact_id" if event_id is None else "completion_event_id"
+        table = "artifacts" if event_id is None else "evidence_events"
+        receipt = artifact_id if event_id is None else event_id
+        _scoped_reference(connection, context, table, receipt)
         row = connection.execute(
-            """UPDATE outbox_jobs SET status='completed',completion_artifact_id=%s,
+            f"""UPDATE outbox_jobs SET status='completed',{column}=%s,
             lease_until=NULL,lease_owner=NULL,updated_at=clock_timestamp()
             WHERE workspace_id=%s AND id=%s AND generation=%s AND lease_owner=%s
             AND status='running' AND lease_until>clock_timestamp() RETURNING *""",
-            (artifact_id, context.workspace_id, lease.job_id, lease.generation, lease.worker_id),
+            (receipt, context.workspace_id, lease.job_id, lease.generation, lease.worker_id),
         ).fetchone()
         if row is None:
             raise RevisionConflictError("The worker lease is no longer current.")
