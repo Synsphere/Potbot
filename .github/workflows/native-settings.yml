@@ -11,6 +11,12 @@ on:
       - 'tests/unit/test_inventory_response_bound.py'
       - 'src/potbot/controller/settings.py'
       - 'tests/integration/test_desktop_settings.py'
+      - 'tests/integration/test_desktop_provisioning.py'
+      - 'src/potbot/tools/remote_planning.py'
+      - 'src/potbot/api/ui_remote_workspaces.py'
+      - 'src/potbot/api/remote_workspaces_cli.py'
+      - 'src/potbot/api/ui_settings.py'
+      - 'tests/unit/test_remote_planning.py'
       - 'tests/fixtures/mypy-native-headless.toml'
       - 'tests/native_qt_cleanup.py'
       - '.github/workflows/native-settings.yml'
@@ -51,7 +57,8 @@ jobs:
         run: >-
           uv run --locked --extra desktop --extra credentials python -m pytest -q
           tests/unit/test_desktop.py tests/unit/test_desktop_settings_client.py
-          tests/unit/test_desktop_settings_qt.py tests/unit/test_inventory_details.py
+          tests/unit/test_desktop_settings_qt.py tests/unit/test_desktop_provisioning_qt.py
+          tests/unit/test_remote_planning.py tests/unit/test_inventory_details.py
           tests/unit/test_inventory_response_bound.py
           --junitxml=artifacts/native-settings/qt.xml
       - name: Require actual native tests without skips
@@ -60,7 +67,7 @@ jobs:
           uv run --locked --extra desktop --extra credentials python - <<'PY'
           from xml.etree import ElementTree
           cases = list(ElementTree.parse('artifacts/native-settings/qt.xml').iter('testcase'))
-          if len(cases) < 63 or any(case.find(tag) is not None for case in cases
+          if len(cases) < 63 or not any(case.get('classname', '').endswith('test_desktop_provisioning_qt') for case in cases) or any(case.find(tag) is not None for case in cases
                                    for tag in ('skipped', 'failure', 'error')):
               raise SystemExit('Native Qt acceptance must execute without skips')
           print(f'{len(cases)} actual native/HTTP contract cases passed')
@@ -68,7 +75,7 @@ jobs:
       - name: Verify formatting and types against the installed Qt runtime
         shell: bash
         run: |
-          files='src/potbot/desktop.py src/potbot/desktop_settings.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py src/potbot/desktop_inventory.py src/potbot/domain/inventory_details.py src/potbot/tools/inventory_details.py src/potbot/tools/local_inventory.py src/potbot/controller/settings.py'
+          files='src/potbot/desktop_provisioning.py src/potbot/desktop_provisioning_state.py src/potbot/tools/remote_planning.py src/potbot/api/ui_remote_workspaces.py src/potbot/desktop.py src/potbot/desktop_settings.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py src/potbot/desktop_inventory.py src/potbot/domain/inventory_details.py src/potbot/tools/inventory_details.py src/potbot/tools/local_inventory.py src/potbot/controller/settings.py'
           uv run --locked --extra desktop --extra credentials ruff check $files tests/native_qt_cleanup.py tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
           uv run --locked --extra desktop --extra credentials ruff format --check $files tests/native_qt_cleanup.py tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
           uv run --locked --extra desktop --extra credentials mypy $files
@@ -115,7 +122,8 @@ jobs:
       - name: Verify actual Qt actions through HTTP and the protected ledger
         run: >-
           uv run --locked --extra desktop --extra credentials --extra postgres --extra semantics python -m pytest -q
-          tests/integration/test_desktop_settings.py tests/integration/test_ui_settings.py
+          tests/integration/test_desktop_settings.py tests/integration/test_desktop_provisioning.py
+          tests/integration/test_ui_settings.py
           tests/integration/test_remote_workspaces.py tests/integration/test_database.py
           tests/integration/test_context_acl.py
           --junitxml=artifacts/native-settings/postgres.xml
@@ -126,9 +134,12 @@ jobs:
           from xml.etree import ElementTree
           cases = list(ElementTree.parse('artifacts/native-settings/postgres.xml').iter('testcase'))
           native = [case for case in cases if case.get('classname', '').endswith('test_desktop_settings')]
-          if not native or any(case.find(tag) is not None for case in cases
+          planning = [case for case in cases if case.get('classname', '').endswith('test_desktop_provisioning')]
+          if not native or not planning or any(case.find(tag) is not None for case in cases
                                for tag in ('skipped', 'failure', 'error')):
               raise SystemExit('Real Qt/PostgreSQL acceptance must execute without skips')
+          if not Path('artifacts/native-settings/postgres-provisioning-http.json').is_file():
+              raise SystemExit('Missing actual native provisioning HTTP/database receipt')
           if not Path('artifacts/native-settings/postgres-native-http.json').is_file():
               raise SystemExit('Missing actual native HTTP/database receipt')
           print(f'{len(native)} native Qt and {len(cases)} total PostgreSQL cases passed')

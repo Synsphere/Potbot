@@ -277,6 +277,27 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/images/native-remote-machine.png",
+      "sha256": "46d83539feb61c5987cc911c9821f21c9baa30dbfb574498ecee80e3bd007761",
+      "bytes": 66998,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-remote-review.png",
+      "sha256": "011755289665a6c813a1fdfeba3efe95097a34eb5c27015e464c1b2220ac9dfe",
+      "bytes": 107374,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-remote-workspace.png",
+      "sha256": "269de08773aec2cf7163ae762f016bceea83b1a8772bd2a40df0c08dbd3c3798",
+      "bytes": 75554,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/images/native-settings-appearance.png",
       "sha256": "a03c5faf0c6cbca97419f65507b6099301eb0fe81ca34429f5452fe97059194a",
       "bytes": 43169,
@@ -1693,12 +1714,22 @@
     },
     {
       "path": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "sha256": "696af3fb2fcd51005e8a8994db406c0afa343abecd5ad3020bd723bab05adfd4",
-      "bytes": 7255,
+      "sha256": "6a79094301d60692dc849ffb7e03df394301db88124ea09493e988201c34f172",
+      "bytes": 7427,
       "kind": "narrative_text",
-      "text_sha256": "696af3fb2fcd51005e8a8994db406c0afa343abecd5ad3020bd723bab05adfd4",
-      "characters": 7245,
-      "lines": 129,
+      "text_sha256": "6a79094301d60692dc849ffb7e03df394301db88124ea09493e988201c34f172",
+      "characters": 7417,
+      "lines": 131,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/rw02-native-python-planning.md",
+      "sha256": "4b36d143c6906cc7578b74b39d0baaf93bc37f0ab5b82e08d60ca3c589592b3c",
+      "bytes": 6264,
+      "kind": "narrative_text",
+      "text_sha256": "4b36d143c6906cc7578b74b39d0baaf93bc37f0ab5b82e08d60ca3c589592b3c",
+      "characters": 6244,
+      "lines": 101,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37073,12 +37104,12 @@
     },
     {
       "path": ".github/workflows/native-settings.yml",
-      "sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
-      "bytes": 8441,
+      "sha256": "078ebce4fb99c134a038fd4ae9ee1101e582e4c2d17c7b0e998325d289756fff",
+      "bytes": 9435,
       "kind": "narrative_text",
-      "text_sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
-      "characters": 8441,
-      "lines": 150,
+      "text_sha256": "078ebce4fb99c134a038fd4ae9ee1101e582e4c2d17c7b0e998325d289756fff",
+      "characters": 9435,
+      "lines": 161,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37412,7 +37443,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "28df1833837c2c34d573c919f6d09964f30593fcaf2028fd6fb7c8e830335215",
+  "review_sha256": "ecfa462173983eae22f301820df4e69d6304339837113786e3fb038f28381987",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118959,11 +118990,38 @@
     },
     {
       "source": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "locator": "line:100-129",
-      "sha256": "71ab601a333971330ff62c6a2e73b0be83de041813f3a3d3ed0d4e3a6491c61a",
+      "locator": "line:100-131",
+      "sha256": "78a9a98b668c61301fcc527c4925da3326b2bb1895b8f41a13b4fcd476c54da8",
       "excerpt": "## Verification and next slice\n\nRun focused portable checks through the maintained Windows wrapper or equivalent\nLinux environment:\n\n```powershell\npwsh ./script",
       "review_families": [
         "audit",
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw02-native-python-planning.md",
+      "locator": "line:1-68",
+      "sha256": "fef78252d6bc0e0ce1d2da58a8d9ca0f88adaeab0baadb4d6c84297f25e5386d",
+      "excerpt": "# Remote workspace planning in the Python GUI\n\nOpen **Workspace swarm \u2192 Set up remote workspace\u2026** in the Python desktop.\nThe native workbench implements Machin",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw02-native-python-planning.md",
+      "locator": "line:69-86",
+      "sha256": "c22ba2cc41129aae8aab311f01a8476616033b137eb6e84762a4ca7629829a4e",
+      "excerpt": "## API and ownership\n\n`POST /v1/ui/swarm/provisioning/preview` is a thin, non-mutating adapter over the\nsame `plan_from_value` and `provisioning_manifest` funct",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw02-native-python-planning.md",
+      "locator": "line:87-101",
+      "sha256": "8274fbc7f3c377aef6a163ae2c2e06a8d3042f16feed9b8205d094dbdba8ee55",
+      "excerpt": "## Verification and continuation\n\nThe focused local Windows run executes 98 tests without skips: 43 foundation,\n21 planning/HTTP/recovery, five new Qt journeys ",
+      "review_families": [
         "native-remote-workspaces"
       ]
     },
@@ -129665,8 +129723,8 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "2286174c2295b39a4f22adec625fb1b041356beddf17521bcf5924d27aa097b7",
-          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution."
+          "sha256": "7072b0611031f12a8c0843a850034b7b7c30d544ffbaab1d57e808699cc44a05",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries."
         },
         {
           "path": "src/potbot/api/ui_operations.py",
@@ -133277,8 +133335,8 @@
         "U16"
       ],
       "status": "implemented_unqualified",
-      "assessment": "RW01 and RW02 planning foundation: immutable native environments/deployment registrations, operator-only RLS records, direct expiring/revocable grants, serialized cycle rejection and deterministic review-only host plans. Existing sandbox qualification remains required for its existing backend. CFG01 adds a bounded swarm read model, an owner/setup-gated immutable revocation intent and an explicit native administrative apply command.",
-      "support_scope": "56 Linux contract/CLI cases and 24 real disposable PostgreSQL cases (six new remote-workspace cases) passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54 in run 45459401549. This is source/isolated-database acceptance, not remote host, transport, inference or GUI qualification.",
+      "assessment": "RW01 and RW02 planning foundation: immutable native environments/deployment registrations, operator-only RLS records, direct expiring/revocable grants, serialized cycle rejection and deterministic review-only host plans. Existing sandbox qualification remains required for its existing backend. CFG01 adds a bounded swarm read model, an owner/setup-gated immutable revocation intent and an explicit native administrative apply command. RW02 adds a native Machine/Workspace/Review workbench over the existing planner and a scoped preview API, with exact local public-review recovery. It neither contacts nor installs a host.",
+      "support_scope": "56 Linux contract/CLI cases and 24 real disposable PostgreSQL cases (six new remote-workspace cases) passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54 in run 45459401549. This is source/isolated-database acceptance, not remote host, transport, inference or GUI qualification. GUI planning and supplied host-fact compatibility are separate from authenticated SSH, privileged apply, native custody and remote runtime qualification.",
       "remaining": [
         "Strict pinned SSH inspection and privileged apply/reconcile",
         "Released native Syn host role/custody and directed remote transport",
@@ -133311,6 +133369,30 @@
           "symbol": "provisioning_manifest",
           "sha256": "33ca477bdee65864b8ee8730e477a07bd7d2ff62d6f8e93a5be0da9447262cab",
           "basis": "Deterministic base_os plan from explicitly supplied facts; all remote capability readiness remains false."
+        },
+        {
+          "path": "src/potbot/tools/remote_planning.py",
+          "symbol": "plan_from_value",
+          "sha256": "bb3535b93d0151a522770fc59c0d14bdd732c7134e671b28485aee4bcb125e01",
+          "basis": "CLI and GUI share strict public input validation and the existing deterministic manifest compiler."
+        },
+        {
+          "path": "src/potbot/api/ui_remote_workspaces.py",
+          "symbol": "register_remote_planning_routes",
+          "sha256": "cddf61ba0857f8f18ee21621b291d4d0d3d00f3af937ce21c5e4f99fe6e77e28",
+          "basis": "Existing bearer/origin and ordinary RLS transaction; preview performs no remote operation or protected-state write."
+        },
+        {
+          "path": "src/potbot/desktop_provisioning.py",
+          "symbol": "create_provisioning_dialog",
+          "sha256": "8e8f16b0b2511bb0fe8a7a4a8deb26d50804ae2e4b21fde6ce08a71911059e86",
+          "basis": "Actual native Machine, Workspace and Review forms; later runtime stages remain unavailable."
+        },
+        {
+          "path": "src/potbot/desktop_provisioning_state.py",
+          "symbol": "PlanningJournal",
+          "sha256": "0ed86cba8c8ece738428089bd37250f76937fb1b29dd139f3eb9156937655a10",
+          "basis": "Bounded immutable public review recovery, exact scoped response binding and explicit resubmission."
         }
       ],
       "tests": [
@@ -133331,6 +133413,24 @@
           "symbol": "test_reviewed_manifest_replay_never_creates_another_attempt",
           "sha256": "c261350d4e78885decac1507fe92c9293f6e7c989f765dcb71b80797c5e38010",
           "basis": "Actual PostgreSQL original-attempt replay and changed-manifest conflict."
+        },
+        {
+          "path": "tests/unit/test_remote_planning.py",
+          "symbol": "test_http_preview_and_cli_share_exact_manifest_without_sql_writes",
+          "sha256": "e9adf38fcceaff48013a29a97b4756b2d104d71cef6127e0f583e93f16987465",
+          "basis": "Real HTTP handlers with a read-only transaction double; source definition and local executed receipt are separate."
+        },
+        {
+          "path": "tests/unit/test_desktop_provisioning_qt.py",
+          "symbol": "test_native_machine_workspace_review_save_and_restart_keep_original_selection",
+          "sha256": "4484affb7a3d861647e8f4c1ad025ff9cf1cfa32d05c2e757b5a6cabdc9faee1",
+          "basis": "Actual Qt interaction, exact CLI export and restart recovery with fixture transport."
+        },
+        {
+          "path": "tests/integration/test_desktop_provisioning.py",
+          "symbol": "test_native_provisioning_review_uses_real_http_scope_without_registering_or_applying",
+          "sha256": "173e9a065ee8809dea306b4ceb4d7a05e410b4c0ed06a276a8df1252f4d5bbb5",
+          "basis": "Required native/HTTP/genuine PostgreSQL acceptance definition; inspect its actual CI result independently."
         }
       ]
     },
@@ -133366,8 +133466,8 @@
         {
           "path": "src/potbot/desktop_settings.py",
           "symbol": "create_settings_widget",
-          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
-          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
+          "sha256": "efda91fe84c25aafc9f674817544e593db28a87181a0c0d26aabc173c703b552",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries."
         }
       ],
       "tests": [

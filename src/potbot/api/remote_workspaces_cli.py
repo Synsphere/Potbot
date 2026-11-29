@@ -10,13 +10,8 @@ from typing import Any
 from uuid import UUID
 
 from potbot.domain.errors import DomainError, InvalidInputError
-from potbot.domain.remote_workspaces import RemoteNode
-from potbot.tools.remote_preflight import (
-    HostObservation,
-    ReleasePin,
-    observation_receipt,
-    provisioning_manifest,
-)
+from potbot.tools.remote_planning import plan_from_value
+from potbot.tools.remote_preflight import observation_receipt
 
 
 def _object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -44,31 +39,7 @@ def plan_from_file(path: Path) -> dict[str, Any]:
     if len(raw) > 65_536:
         raise InvalidInputError("A provisioning plan input cannot exceed 64 KiB.")
     value = json.loads(raw.decode("utf-8"), object_pairs_hook=_object, parse_constant=_constant)
-    required = {"node", "observation", "releases", "target_workspace_id", "project_root"}
-    if (
-        not isinstance(value, dict)
-        or not required <= value.keys()
-        or value.keys() - required - {"minimum_disk_bytes"}
-    ):
-        raise InvalidInputError(
-            "Plan input must contain exactly the documented public planning fields."
-        )
-    registration = dict(value["node"])
-    for key in ("id", "workspace_id", "owner_principal_id"):
-        registration[key] = _public_uuid(registration[key])
-    node = RemoteNode(**registration)
-    observation = HostObservation(**value["observation"])
-    if not isinstance(value["releases"], list):
-        raise InvalidInputError("Selected releases must be a JSON array.")
-    releases = tuple(ReleasePin(**item) for item in value["releases"])
-    return provisioning_manifest(
-        node,
-        observation,
-        releases,
-        target_workspace_id=_public_uuid(value["target_workspace_id"]),
-        project_root=value["project_root"],
-        minimum_disk_bytes=value.get("minimum_disk_bytes", 1_073_741_824),
-    )
+    return plan_from_value(value)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
