@@ -1,0 +1,2 @@
+# Python 3.12 x86_64 Linux build compiler; runtime transport dependencies stay pinned separately.
+Cython==3.1.8 --hash=sha256:d1bcbed7578f1986a61471476ea5deb0806591aa477230954dd9898a25d0f4e2
