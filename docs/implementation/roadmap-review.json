@@ -98,7 +98,7 @@
         {
           "path": "src/potbot/persistence/outbox.py",
           "symbol": "JobLease",
-          "sha256": "b5d7170e1e3fabed4beab03b2b9c8503b688eb94da7a64b04f228c077eb8ca94",
+          "sha256": "aa520d5b112718a54bfb1a1b65b5216fb3310829c0bc627adf3edd354ba66bf7",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {

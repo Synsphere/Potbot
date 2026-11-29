@@ -37556,7 +37556,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "fc95f08879562748d10d56f19cb9c470a3cbd0ea1754b1e1f1d80b62d21f37a8",
+  "review_sha256": "b3310b1e6ae5f109d37a472a2ba273c0bed1dc5933eac851cfbdd9c88b1960b1",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -127964,7 +127964,7 @@
         {
           "path": "src/potbot/persistence/outbox.py",
           "symbol": "JobLease",
-          "sha256": "b5d7170e1e3fabed4beab03b2b9c8503b688eb94da7a64b04f228c077eb8ca94",
+          "sha256": "aa520d5b112718a54bfb1a1b65b5216fb3310829c0bc627adf3edd354ba66bf7",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
