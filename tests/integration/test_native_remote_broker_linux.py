@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -14,7 +15,9 @@ from types import SimpleNamespace
 
 import pytest
 
+import potbot
 from potbot.domain.auth import WorkspaceContext
+from potbot.syn_release.native_client import native_client
 from potbot.syn_release.remote_broker import NativeRouteOwner
 from tests.integration.test_native_remote_linux import native as native
 from tests.test_remote_execution import remote_effect as remote_effect
@@ -57,6 +60,39 @@ print(json.dumps({'accepted': accepted}))
 def test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation(native):
     _executor, _effect, project, user, authority, grant = native
     assert os.getuid() == 0 and os.environ.get("GITHUB_ACTIONS") == "true"
+    # Only these two exact public Python packages are staged. The runner home,
+    # interpreter cache and installed environments keep their original modes.
+    sources = project.parent / "public-api-source"
+    sources.mkdir(mode=0o755)
+    sources.chmod(0o755)
+    packages = (
+        Path(potbot.__file__).parent,
+        Path(native_client("operator_protocol").__file__).parent,
+    )
+    count = total = 0
+    for package in packages:
+        for current, directories, files in os.walk(package):
+            directories[:] = [name for name in directories if name != "__pycache__"]
+            assert not any((Path(current) / name).is_symlink() for name in directories)
+            target = sources / package.name / Path(current).relative_to(package)
+            target.mkdir(mode=0o755, parents=True, exist_ok=True)
+            target.chmod(0o755)
+            for name in files:
+                if not name.endswith(".py"):
+                    continue
+                original = Path(current) / name
+                assert not original.is_symlink() and original.stat().st_size <= 1024**2
+                raw = original.read_bytes()
+                count += 1
+                total += len(raw)
+                assert count <= 2048 and total <= 32 * 1024**2
+                destination = target / name
+                destination.write_bytes(raw)
+                destination.chmod(0o644)
+                assert (
+                    hashlib.sha256(destination.read_bytes()).digest()
+                    == hashlib.sha256(raw).digest()
+                )
     directory = project.parent / "api-broker"
     directory.mkdir(mode=0o710)
     os.chown(directory, 0, user.pw_gid)
@@ -107,13 +143,14 @@ def test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation(native):
             text=True,
             capture_output=True,
             timeout=8,
-            check=True,
+            check=False,
             cwd="/",
-            env={"PATH": "/usr/bin:/bin", "PYTHONPATH": os.environ["PYTHONPATH"]},
+            env={"PATH": "/usr/bin:/bin", "PYTHONPATH": str(sources)},
             user=uid,
             group=gid,
             extra_groups=[],
         )
+        assert result.returncode == 0, result.stderr.splitlines()[-1:]
         return json.loads(result.stdout)["accepted"]
 
     try:

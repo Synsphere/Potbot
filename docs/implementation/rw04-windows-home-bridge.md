@@ -93,8 +93,9 @@ qualify a running managed WSL deployment. Strict Linux-context typing covers
 The separate disposable Linux UID/GID test exercises a real local socket and
 independent account with synthetic target authority. Its initial attempt exposed
 an inaccessible runner-private Python interpreter. The fixture now selects the
-base-OS interpreter for that independent account; its exact-head rerun remains
-required. Shared-user cache permissions are preserved.
+base-OS interpreter and a Root-owned copy of the exact public Python packages
+outside the runner home for that independent account. Its exact-head rerun remains
+required. Shared-user home, cache and environment permissions are preserved.
 
 The existing genuine native Syn/Xpra/Qt lane passes two real application windows,
 input release, original-PID recovery and separate Stop on one disposable kernel.

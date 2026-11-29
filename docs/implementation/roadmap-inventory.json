@@ -1840,12 +1840,12 @@
     },
     {
       "path": "docs/implementation/rw04-windows-home-bridge.md",
-      "sha256": "d2dc2f8c4c77b6f10e59e1a41ef04222a1c1df58b698d0909d2654c3f15c69ef",
-      "bytes": 5879,
+      "sha256": "23ea3ca8ca16e9eadf023bf25ae62d212b4a6a6a31d7b5273980f836b2bd9ad6",
+      "bytes": 5983,
       "kind": "narrative_text",
-      "text_sha256": "d2dc2f8c4c77b6f10e59e1a41ef04222a1c1df58b698d0909d2654c3f15c69ef",
-      "characters": 5879,
-      "lines": 106,
+      "text_sha256": "23ea3ca8ca16e9eadf023bf25ae62d212b4a6a6a31d7b5273980f836b2bd9ad6",
+      "characters": 5983,
+      "lines": 107,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37628,7 +37628,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "45bb98c8545d41d8309e5c490de2d20cecab3d4be45d5a06da2c2c1a3951bc4f",
+  "review_sha256": "da7da16fb347e79208ef9fcbee68078cb9693a2fdb997de86bb2f129146aecdf",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119509,8 +119509,8 @@
     },
     {
       "source": "docs/implementation/rw04-windows-home-bridge.md",
-      "locator": "line:84-106",
-      "sha256": "ed304b0328dca555967fcc843a8351f94477124b90c76bc75637f13860f85a08",
+      "locator": "line:84-107",
+      "sha256": "1409bdb4f15c8db1b74f199bebdb4821417d50d135c6f133815b71c753fe4d6a",
       "excerpt": "## Evidence boundary\n\nFifty focused bridge, broker, dispatch and viewer-authority cases pass locally,\nincluding changed installation/profile pins, closed messag",
       "review_families": [
         "native-remote-workspaces"
@@ -134451,8 +134451,8 @@
         {
           "path": "tests/integration/test_native_remote_broker_linux.py",
           "symbol": "test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation",
-          "sha256": "4d05f66aa2f983301d3cda4a2a36334eb2444eb85d7542f2b13316db81552c86",
-          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+          "sha256": "086c04156a1656e5aef9f25153049c1ddcabdd51cf0305118245165d3bb53ff7",
+          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. The independent account uses the base-OS interpreter and an exact Root-owned copy of only public Python sources outside runner-private storage; actual peer/refusal/revocation acceptance still requires its exact-head CI."
         },
         {
           "path": "tests/unit/test_remote_api_bridge.py",
