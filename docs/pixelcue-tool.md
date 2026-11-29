@@ -99,10 +99,30 @@ explicit administrator-mounted Windows workspace directory at
 `/var/lib/potbot/workspace-storage/<workspace UUID without hyphens>`. Every use
 checks the database's original Windows path identity and the kernel's exact
 9P/DrvFS source, mount point, `noexec`, `nosuid` and `nodev` flags. A missing,
-changed or ambiguous mount is refused. Provision this bounded directory mount
-before starting the native worker; drive automount policy stays under the
-existing host administrator's control. Native result bytes remain in the same
+changed or ambiguous mount is refused. Keep this mount in a private controller
+mount namespace (`unshare --mount --propagation private`) and start the ordinary
+worker as its restricted service account inside that namespace. A global mount
+can block the existing scoped launcher and must not be enabled as a shared-host
+boot mount. Drive automount policy remains unchanged.
+
+The native job owner retains the registered Windows source mapping and rechecks
+it before each scoped launch. This admits storage only in the controller; it
+adds no guest bind. The independent root launcher uses its own namespace and
+still refuses every Windows filesystem inside the actual Cog scope. Other
+controller-side Windows mounts, unscoped execution and storage overlapping any
+guest source are refused. Native result bytes remain in the same existing
 content-addressed artifact store read by the Windows service.
+
+```mermaid
+flowchart LR
+    W[Windows artifact store] --> C[Private controller storage mount]
+    C --> J[Ordinary native job worker]
+    J --> L[Independent root scoped launcher]
+    L --> G[Cog namespace: no Windows filesystem]
+```
+
+*Storage boundary illustration. The private controller mount is excluded from
+the shared host and the Cog namespace; this diagram is not a native job receipt.*
 
 Windows result reads open the existing object with a native handle, refuse
 reparse points and changed canonical paths, and deny write/delete sharing during

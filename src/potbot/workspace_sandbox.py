@@ -15,7 +15,7 @@ import os
 import re
 import stat
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path, PureWindowsPath
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
@@ -81,9 +81,31 @@ def root_key(root: Path) -> str:
 
 
 @dataclass(frozen=True, slots=True)
+class WslWorkspaceStorage:
+    """Registered controller storage; never an extra guest filesystem mount."""
+
+    source: str
+    expected_key: str
+    workspace_id: UUID
+
+    @property
+    def root(self) -> Path:
+        return Path("/var/lib/potbot/workspace-storage") / self.workspace_id.hex
+
+    def verify(self) -> Path:
+        return _wsl_windows_workspace_root(self.source, self.expected_key, self.workspace_id)
+
+    def verify_mountinfo(self, raw: str) -> Path:
+        target = self.verify()
+        _validate_wsl_workspace_mount(raw, self.source, target)
+        return target
+
+
+@dataclass(frozen=True, slots=True)
 class WorkspaceSandbox:
     root: Path
     policy_version: int = POLICY_VERSION
+    wsl_storage: WslWorkspaceStorage | None = None
 
     @classmethod
     def prepare(cls, value: str | os.PathLike[str] | Path) -> WorkspaceSandbox:
@@ -233,12 +255,13 @@ def load_workspace_sandbox(database: Database, context: WorkspaceContext) -> Wor
     if row["policy_version"] != POLICY_VERSION:
         raise ScopeDeniedError("Workspace sandbox policy version is not supported by this runtime.")
     mapped = sys.platform == "linux" and PureWindowsPath(row["root_path"]).is_absolute()
-    root = (
-        _wsl_windows_workspace_root(row["root_path"], row["root_key"], context.workspace_id)
+    storage = (
+        WslWorkspaceStorage(row["root_path"], row["root_key"], context.workspace_id)
         if mapped
-        else row["root_path"]
+        else None
     )
-    sandbox = WorkspaceSandbox.existing(root)
+    root = storage.verify() if storage is not None else row["root_path"]
+    sandbox = replace(WorkspaceSandbox.existing(root), wsl_storage=storage)
     if not mapped and sandbox.key != row["root_key"]:
         raise ScopeDeniedError(
             "Workspace sandbox root identity no longer matches its registration."

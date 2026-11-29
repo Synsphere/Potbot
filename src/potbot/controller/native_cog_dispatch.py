@@ -670,7 +670,8 @@ def configured_native_cogs(
     from potbot.tools.tool_release_gate_s12 import bind_installed_tool_releases
 
     runtime = bind_installed_tool_releases(db, actor, runtime, ledger, homes)
-    backend = SharedWorkspaceBubblewrapBackend(runtime)
+    storage = load_workspace_sandbox(db, actor).wsl_storage
+    backend = SharedWorkspaceBubblewrapBackend(runtime, controller_storage=storage)
     if backend.operator_attachment is None:
         raise StateMismatchError("Native Cog jobs require a live installed operator.")
     backend.operator_attachment.require_healthy()
