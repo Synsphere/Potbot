@@ -40,7 +40,7 @@ class GuiAuditHandle:
         self._started = False
         self._finished: bool | None = None
 
-    def command(self, argv: tuple[str, ...]) -> tuple[str, ...]:
+    def command(self, argv: tuple[str, ...], *, pass_fds: tuple[int, ...] = ()) -> tuple[str, ...]:
         if (
             not isinstance(argv, tuple)
             or not argv
@@ -51,7 +51,15 @@ class GuiAuditHandle:
             if self._prepared or self._finished is not None:
                 raise InvalidInputError("GUI monitor command already prepared")
             self._prepared = True
-            return self._session.command(argv)
+            return self._session.command(argv, pass_fds=pass_fds)
+
+    @property
+    def launch_fds(self) -> tuple[int, ...]:
+        return self._session.launch_fds
+
+    @property
+    def scoped_cgroup(self) -> Path | None:
+        return self._session.cgroup if self._session.config.scoped_launcher is not None else None
 
     def started(self, pid: int) -> None:
         with self._lock:
@@ -120,7 +128,14 @@ class GuiAuditFactory:
             runtime.ai_history_dir,
         )
         selected = [Path(root).resolve(strict=True) for root in guest_roots if root is not None]
-        assets = (config.audit_root, config.cgroup_root, config.strace, config.cgroup_join)
+        assets: tuple[Path, ...] = (
+            config.audit_root,
+            config.cgroup_root,
+            config.strace,
+            config.cgroup_join,
+        )
+        if config.scoped_launcher is not None:
+            assets = (*assets, config.scoped_launcher)
         for asset in assets:
             path = Path(asset).resolve(strict=True)
             if any(path == root or path.is_relative_to(root) for root in selected):
@@ -140,7 +155,7 @@ class GuiAuditFactory:
     ) -> GuiAuditFactory:
         # Host-only environment chosen by the service manager, not guest input.
         return cls(
-            config=WorkerMonitorConfig.from_environment(),
+            config=WorkerMonitorConfig.from_environment(scoped_worker=True),
             runtime=runtime,
             workspace_id=workspace_id,
             principal_id=principal_id,

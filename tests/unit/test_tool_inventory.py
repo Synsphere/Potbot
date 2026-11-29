@@ -279,12 +279,17 @@ def test_every_committed_python_path_has_an_explicit_source_inventory_owner():
     }
     assert set(owned) == python_paths
     assert owned["src/potbot/native_postgres.py"] == "persistence"
+    assert owned["src/potbot/wsl_postgres.py"] == "persistence"
     assert all(
         owned["src/potbot/" + name] == "entrypoints"
         for name in (
             "core_runtime.py",
             "desktop.py",
             "desktop_state.py",
+            "desktop_inventory.py",
+            "instance.py",
+            "windows_process_job.py",
+            "windows_service_control.py",
             "frontend_worker.py",
             "oneclick.py",
             "windows_core_runtime.py",
@@ -305,6 +310,7 @@ def test_native_settings_modules_keep_the_existing_entrypoint_owner():
             "desktop_settings_client",
             "desktop_settings_state",
             "desktop_live_settings",
+            "desktop_inventory",
         )
     }
     report = build_inventory(fixture_snapshot(extra=paths))

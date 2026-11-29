@@ -24,6 +24,7 @@ from potbot.desktop_settings_state import RevocationJournal  # noqa: E402
 from potbot.domain.configuration import resolve_configuration  # noqa: E402
 from potbot.domain.live_controls import EDITABLE, SCHEMA  # noqa: E402
 from potbot.domain.serialization import content_hash  # noqa: E402
+from tests.native_qt_cleanup import dispose_qt_widgets  # noqa: E402
 from tests.unit.test_desktop_settings_qt import FixtureAPI, until  # noqa: E402
 from tests.unit.test_desktop_settings_qt import application as application  # noqa: E402
 from tests.unit.test_desktop_settings_qt import native as native  # noqa: E402
@@ -159,9 +160,7 @@ def dialogs(application, tmp_path):
         return dialog, api
 
     yield make
-    for dialog in opened:
-        dialog.invalidate_scope()
-        assert dialog.pool.waitForDone(4000)
+    dispose_qt_widgets(opened)
 
 
 def capture(widget, name):

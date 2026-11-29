@@ -18,9 +18,10 @@ class FakeMonitor:
         self.calls = []
         self.healthy = True
         self.complete = True
+        self.launch_fds = (10,)
 
-    def command(self, argv):
-        self.calls.append(("command", argv))
+    def command(self, argv, *, pass_fds):
+        self.calls.append(("command", argv, pass_fds))
         return ("/operator/strace", *argv)
 
     def start(self, pid):
@@ -36,14 +37,15 @@ def test_monitor_starts_before_process_and_finishes_once():
     owner = GuiAuditHandle(worker)
     assert not owner.healthy
     argv = ("/bin/true", "--test")
-    assert owner.command(argv) == ("/operator/strace", *argv)
+    assert owner.command(argv, pass_fds=(17,)) == ("/operator/strace", *argv)
+    assert owner.launch_fds == (10,)
     with pytest.raises(InvalidInputError):
         owner.command(argv)
     owner.started(1133)
     assert owner.healthy
     assert owner.finish(confirmed_stopped=True)
     assert owner.finish(confirmed_stopped=True)
-    assert worker.calls == [("command", argv), ("start", 1133), ("finish", True)]
+    assert worker.calls == [("command", argv, (17,)), ("start", 1133), ("finish", True)]
     assert not owner.healthy
 
 
@@ -157,6 +159,7 @@ class DummyConfig:
     def __init__(self, audit_root, cgroup_root, strace, cgroup_join):
         self.audit_root, self.cgroup_root = audit_root, cgroup_root
         self.strace, self.cgroup_join = strace, cgroup_join
+        self.scoped_launcher = None
 
 
 def test_invalid_process_identity_is_rejected(tmp_path, monkeypatch):

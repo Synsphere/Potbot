@@ -127,8 +127,8 @@ def decode_frame(observation):
     assert len(image) == frame["bytes"]
     assert hashlib.sha256(image).hexdigest() == frame["sha256"]
     # Read the bounded JPEG frame header, independently of DOM or CDP claims.
-    # Native view capture must contain exactly the configured page viewport,
-    # not desktop/browser chrome or a larger emulated surface.
+    # Both private capture paths must contain exactly the configured page
+    # viewport, without desktop/browser chrome or a larger emulated surface.
     offset = 2
     dimensions = None
     while offset + 4 <= len(image):
@@ -149,6 +149,16 @@ def decode_frame(observation):
     return image
 
 
+def retain_fixture_frame(observation, name, fallback_root):
+    image = decode_frame(observation)
+    destination = Path(os.environ.get("POTBOT_BROWSER_RENDERED_CAPTURE_DIR", str(fallback_root)))
+    if not destination.is_absolute():
+        raise ValueError("rendered fixture captures need an absolute artifact directory")
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / (name + ".jpg")).write_bytes(image)
+    return image
+
+
 async def save_position(worker):
     elements = (await worker.execute({"op": "interactive"}))["elements"]
     button = next(e for e in elements if e["tag"] == "button" and e["name"] == "Save")
@@ -156,7 +166,9 @@ async def save_position(worker):
     return x + width / 2, y + height / 2
 
 
-def test_accessibility_role_actions_and_verified_render_change(probe_page, record_property):
+def test_accessibility_role_actions_and_verified_render_change(
+    probe_page, record_property, tmp_path
+):
     async def scenario():
         async with browser(probe_page) as worker:
             selected, _, _, packages = profile()
@@ -211,6 +223,7 @@ def test_accessibility_role_actions_and_verified_render_change(probe_page, recor
 
             worker.cdp.send = trace_capture
             before = await worker.execute({"op": "sample", "image": True})
+            before_pixels = retain_fixture_frame(before, "before", tmp_path)
             assert 'textbox "Username"' in before["aria"]
             assert 'button "Save"' in (await worker.execute({"op": "accessibility"}))["aria"]
             await worker.execute(
@@ -225,16 +238,17 @@ def test_accessibility_role_actions_and_verified_render_change(probe_page, recor
             await worker.execute({"op": "role.click", "role": "button", "name": "Save"})
             assert await worker.page.locator("#count").text_content() == "1"
             after = await worker.execute({"op": "sample", "image": True})
-            assert decode_frame(before) != decode_frame(after)
+            after_pixels = retain_fixture_frame(after, "after", tmp_path)
+            assert before_pixels != after_pixels
             assert "synthetic-probe" in after["aria"]
             without_pixels = await worker.execute({"op": "sample", "image": False})
             assert "base64" not in without_pixels["frame"]
         # Repeat independent cold starts to expose first-frame display races.
-        for _ in range(2):
+        for attempt in range(2):
             async with browser(probe_page) as fresh:
                 observation = await fresh.execute({"op": "sample", "image": True})
                 assert 'textbox "Username"' in observation["aria"]
-                decode_frame(observation)
+                retain_fixture_frame(observation, f"cold-start-{attempt}", tmp_path)
 
     asyncio.run(scenario())
 

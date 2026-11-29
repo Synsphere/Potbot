@@ -97,8 +97,9 @@ public sealed class PotbotFirewallTestProcess : IDisposable {
     function Start-Process {
         [CmdletBinding()]
         param([string]$FilePath, [string]$Verb, [string[]]$ArgumentList,
-            [string]$WorkingDirectory, [switch]$PassThru)
+            [string]$WorkingDirectory, [string]$WindowStyle, [switch]$PassThru)
         Assert-True ($Verb -eq 'RunAs' -and $PassThru) 'UAC launch flags changed'
+        Assert-True ($WindowStyle -eq 'Hidden') 'Elevated helper must hide its console'
         Assert-True ($WorkingDirectory -eq $PSHOME) 'System working directory is required'
         if ($script:LaunchMode -eq 'declined') {
             throw (New-Object ComponentModel.Win32Exception(1223, 'Approval cancelled'))
@@ -202,16 +203,19 @@ function New-FirewallResultPipe([string]$Name) {
 function Start-Process {
     [CmdletBinding()]
     param([string]$FilePath, [string]$Verb, [string[]]$ArgumentList,
-        [string]$WorkingDirectory, [switch]$PassThru)
+        [string]$WorkingDirectory, [string]$WindowStyle, [switch]$PassThru)
     Assert-True ($Verb -eq 'RunAs' -and $PassThru) 'The helper must request UAC explicitly'
+    Assert-True ($WindowStyle -eq 'Hidden') 'Elevated helper must hide its console'
     Assert-True ($WorkingDirectory -eq $PSHOME) 'Elevation must use a known system directory'
     Assert-True ($FilePath -eq (Join-Path $PSHOME 'powershell.exe')) 'Use only system PowerShell'
     if ($script:LaunchMode -eq 'declined') {
         throw (New-Object ComponentModel.Win32Exception(1223, 'Approval cancelled'))
     }
     if ($script:LaunchMode -eq 'failure') { throw 'Simulated ShellExecute failure' }
+    $childOptions = @{}
+    if ($script:WindowsHost) { $childOptions.WindowStyle = $WindowStyle }
     $child = Microsoft.PowerShell.Management\Start-Process -FilePath $script:TestPowerShell `
-        -ArgumentList $ArgumentList -WorkingDirectory $PSScriptRoot -PassThru
+        -ArgumentList $ArgumentList -WorkingDirectory $PSScriptRoot -PassThru @childOptions
     $script:Children += $child.Id
     return $child
 }

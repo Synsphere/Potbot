@@ -14,7 +14,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-REVISION = "3752e59b7bb3120a5f20794ce754b3b76ac96c4b"
+REVISION = "ac907bc82f439080fa136c2acb05faf303f7b2af"
 MARK = '<script type="text/javascript" src="js/Client.js"></script>'
 CLIENT_HOOKS = (
     "  _new_window(",

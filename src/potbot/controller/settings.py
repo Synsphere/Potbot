@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
@@ -136,16 +137,39 @@ class SettingsService:
 
             raise ScopeDeniedError("Local inventory belongs to another workspace")
         local = inspect_local(self.inventory, kind)
-        return {
+        candidates = local["items"] + records
+        view: dict[str, Any] = {
             **self.envelope(context),
             "kind": kind,
             "observedAt": datetime.now(UTC).isoformat(),
             "local": {key: value for key, value in local.items() if key != "items"},
-            "items": local["items"] + records,
+            "items": [],
             "recordsTruncated": len(rows) > LIMIT,
             "runtimeProbed": False,
             "permissionEvaluated": False,
         }
+        # Keep optional metadata inside the existing 512 KiB native/web read
+        # contract. A bounded subset is explicit, never an invalid whole view.
+        remaining = 384 * 1024 - len(
+            json.dumps(view, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        )
+        for index, item in enumerate(candidates):
+            size = (
+                len(
+                    json.dumps(
+                        item, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+                    ).encode("utf-8")
+                )
+                + 1
+            )
+            if size > remaining:
+                view["recordsTruncated"] = True
+                if index < len(local["items"]):
+                    view["local"].update(status="partial", truncated=True)
+                break
+            view["items"].append(item)
+            remaining -= size
+        return view
 
     def swarm(self, context: WorkspaceContext, *, request_available: bool) -> dict[str, Any]:
         with self.database.transaction(context) as connection:

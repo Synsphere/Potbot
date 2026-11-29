@@ -13,11 +13,13 @@ import fcntl
 import hmac
 import json
 import os
+import re
 import secrets
 import subprocess
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
+from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
@@ -26,6 +28,7 @@ import websockets
 from fastapi import FastAPI, Header, HTTPException, Request, WebSocket
 from fastapi.responses import JSONResponse
 from starlette.websockets import WebSocketDisconnect
+from websockets.exceptions import InvalidHandshake
 
 if TYPE_CHECKING:
     from potbot.tools.xpra_app_sessions import XpraApplicationSupervisor
@@ -149,8 +152,37 @@ class WorkspaceXServer:
             )
             if result.returncode != 0:
                 raise XpraBridgeError("cannot provision workspace Xauthority")
-            os.chmod(self.auth_file, 0o600)
             self._owned_auth = True
+            # Sandbox X11 clients have their own UTS hostname. Preserve the
+            # exact display and cookie but make its address family independent
+            # of that hostname. The sandbox receives only this display socket.
+            xauth = ["xauth", "-f", str(self.auth_file)]
+            listed = subprocess.run(
+                [*xauth, "nlist", self.display],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+                check=False,
+            )
+            lines = listed.stdout.splitlines()
+            if (
+                listed.returncode
+                or len(lines) != 1
+                or not re.fullmatch(rb"0100 [0-9a-fA-F ]+", lines[0])
+            ):
+                raise XpraBridgeError("workspace Xauthority local record unavailable")
+            merged = subprocess.run(
+                [*xauth, "nmerge", "-"],
+                input=b"ffff" + lines[0][4:] + b"\n",
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=5,
+                check=False,
+            )
+            if merged.returncode:
+                raise XpraBridgeError("cannot provision sandbox Xauthority")
+            os.chmod(self.auth_file, 0o600)
             self._xpra = XpraSeamlessSession(
                 self.sandbox_root,
                 self.display,
@@ -263,6 +295,8 @@ def create_app(
     allowed_origin: str,
     apps: XpraApplicationSupervisor | None = None,
     operator_fence: XpraOperatorFence | None = None,
+    *,
+    lifespan: Callable[[FastAPI], AbstractAsyncContextManager[None]] | None = None,
 ) -> FastAPI:
     """Private HTTP admission and one-use WebSocket relay to Xpra over AF_UNIX."""
     if not isinstance(token, str) or len(token) < 32 or "\n" in token:
@@ -270,7 +304,11 @@ def create_app(
     if not allowed_origin.startswith(("http://127.0.0.1:", "http://localhost:", "https://")):
         raise ValueError("Xpra browser origin must be explicitly trusted")
     app = FastAPI(
-        title="Potbot Xpra Workspace Relay", docs_url=None, redoc_url=None, openapi_url=None
+        title="Potbot Xpra Workspace Relay",
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+        lifespan=lifespan,
     )
 
     def authenticate(authorization: str | None) -> None:
@@ -522,12 +560,13 @@ def create_app(
             upstream = await websockets.unix_connect(
                 str(ticket.socket),
                 uri="ws://localhost/",
+                subprotocols=["binary"],
                 open_timeout=5,
                 max_size=8 * 1024 * 1024,
                 max_queue=4,
                 compression=None,
             )
-        except (OSError, RuntimeError, TimeoutError, DomainError):
+        except (OSError, RuntimeError, TimeoutError, DomainError, InvalidHandshake):
             await ws.close(code=4403)
             return
         # Recheck after the connect syscall as well as before; the pathname
@@ -536,7 +575,7 @@ def create_app(
             await upstream.close()
             await ws.close(code=4403)
             return
-        await ws.accept()
+        await ws.accept(subprotocol="binary" if "binary" in ws.scope["subprotocols"] else None)
 
         async def native_to_agent() -> None:
             while True:
@@ -584,7 +623,7 @@ def create_app(
             await upstream.close()
             try:
                 await ws.close()
-            except RuntimeError:
+            except (WebSocketDisconnect, RuntimeError):
                 pass
 
     @app.websocket("/v1/xpra/ws")
@@ -603,15 +642,16 @@ def create_app(
             upstream = await websockets.unix_connect(
                 unix_socket,
                 uri="ws://localhost/",
+                subprotocols=["binary"],
                 open_timeout=5,
                 max_size=8 * 1024 * 1024,
                 max_queue=4,
                 compression=None,
             )
-        except (OSError, RuntimeError, TimeoutError):
+        except (OSError, RuntimeError, TimeoutError, InvalidHandshake):
             await ws.close(code=1011)
             return
-        await ws.accept()
+        await ws.accept(subprotocol="binary" if "binary" in ws.scope["subprotocols"] else None)
 
         async def browser_to_xpra() -> None:
             while True:
@@ -654,7 +694,7 @@ def create_app(
             await upstream.close()
             try:
                 await ws.close()
-            except RuntimeError:
+            except (WebSocketDisconnect, RuntimeError):
                 pass
 
     return app
@@ -692,6 +732,32 @@ def main(argv: list[str] | None = None) -> int:
 
     apps = None
     operator_fence = None
+    closed = False
+
+    def stop_owned() -> None:
+        nonlocal closed
+        if closed:
+            return
+        closed = True
+        try:
+            if operator_fence is not None:
+                operator_fence.close()
+        finally:
+            try:
+                if apps is not None:
+                    apps.shutdown()
+            finally:
+                server.stop()
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        try:
+            yield
+        finally:
+            # Uvicorn can re-raise SIGTERM after ASGI shutdown. Close the owned
+            # display and archive its logs before that signal is delivered.
+            stop_owned()
+
     try:
         # Qualify the pinned runtime and owner before opening the display.
         if args.apps_policy is not None:
@@ -711,7 +777,9 @@ def main(argv: list[str] | None = None) -> int:
         if operator_fence is not None:
             operator_fence.display_started()
             operator_fence.require_healthy()
-        app = create_app(server, token, args.browser_origin, apps, operator_fence)
+        app = create_app(
+            server, token, args.browser_origin, apps, operator_fence, lifespan=lifespan
+        )
         print(
             json.dumps(
                 {
@@ -725,11 +793,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
     finally:
-        if operator_fence is not None:
-            operator_fence.close()
-        if apps is not None:
-            apps.shutdown()
-        server.stop()
+        stop_owned()
     return 0
 
 

@@ -31,7 +31,9 @@ export function ChatPanel() {
     chatSessions, activeChatId, chatHistoryStatus, selectChatSession, newChatSession, reconcileChatSession } = useWorkspace();
   const [draft, setDraft] = useState("");
   const anchor = useRef<HTMLDivElement>(null);
-  useEffect(() => anchor.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [entries.length]);
+  useEffect(() => {
+    anchor.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [entries.length]);
   function submit(event: React.FormEvent) {
     event.preventDefault();
     if (!draft.trim() || chatBusy) return;

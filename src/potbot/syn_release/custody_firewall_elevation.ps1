@@ -105,7 +105,7 @@ function Invoke-FirewallElevation([string]$Encoded, [string]$PipeName, [int]$Tim
         # -Wait: its job tracking can fail when crossing the elevation boundary.
         $process = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -Verb RunAs `
             -ArgumentList @('-NoLogo', '-NoProfile', '-NonInteractive', '-EncodedCommand', $Encoded) `
-            -WorkingDirectory $PSHOME -PassThru
+            -WorkingDirectory $PSHOME -WindowStyle Hidden -PassThru
         # Keep a process handle while the helper is alive so its exit status
         # remains available even if it finishes before a subsequent query.
         $null = $process.Handle

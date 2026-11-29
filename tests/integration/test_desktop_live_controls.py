@@ -27,6 +27,7 @@ from potbot.desktop_settings_state import RevocationJournal
 from tests.integration.test_desktop_settings import wait_until
 from tests.integration.test_live_controls import ORIGIN, SETUP, TOKEN, client_for
 from tests.integration.test_live_controls import managed as managed
+from tests.native_qt_cleanup import dispose_qt_widgets
 
 pytestmark = pytest.mark.postgres
 
@@ -134,8 +135,5 @@ def test_qt_live_configuration_and_restart_have_actual_database_and_process_rece
             capture.mkdir(parents=True, exist_ok=True)
             assert dialog.grab().save(str(capture / "live-postgres-restart.png"))
     finally:
-        for dialog in dialogs:
-            dialog.invalidate_scope()
-            assert dialog.pool.waitForDone(6000)
-        QApplication.processEvents()
+        dispose_qt_widgets(dialogs)
         http.close()

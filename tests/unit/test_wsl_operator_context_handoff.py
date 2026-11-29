@@ -32,6 +32,8 @@ def finalized(tmp_path, monkeypatch):
         "image_digest": "a" * 64,
         "image_source": "b" * 40,
         "qualification_sha256": "c" * 64,
+        "xpra_binary": str(tmp_path / "test-xpra"),
+        "xpra_sha256": "d" * 64,
     }
     for key in (
         "home",
@@ -84,6 +86,9 @@ def test_finalize_scope_is_consumable_and_contains_no_credentials(finalized, cap
     }
     assert rig.scope.stat().st_mode & 0o077 == 0
     assert rig.scope.stat().st_uid == os.geteuid()
+    log_root = rig.private / "xpra-logs"
+    assert log_root.is_dir() and log_root.stat().st_mode & 0o777 == 0o700
+    assert log_root.stat().st_uid == os.geteuid()
     output = capsys.readouterr()
     for contents in [output.out, output.err, *(p.read_text() for p in rig.private.glob("*.json"))]:
         assert "test-postgres-password" not in contents
@@ -151,6 +156,10 @@ def test_runtime_hands_exact_scope_to_operator_before_launch(monkeypatch, finali
             assert order == ["secrets"]
             return start("operator", env)
         assert "potbot.tools.x11_workspace_server" in argv
+        state = json.loads(rig.state.read_text())
+        assert argv[argv.index("--xpra-binary") + 1] == state["xpraBinary"]
+        assert env["POTBOT_XPRA_SHA256"] == "d" * 64 == state["xpraSha256"]
+        assert env["POTBOT_XPRA_LOG_ROOT"] == str(rig.private / "xpra-logs")
         assert order == ["secrets", "operator"]
         return start("xpra", env)
 

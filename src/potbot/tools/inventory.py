@@ -51,6 +51,7 @@ ROOT_OWNERS = {
     "core_runtime.py": "entrypoints",
     "desktop.py": "entrypoints",
     "desktop_state.py": "entrypoints",
+    "desktop_inventory.py": "entrypoints",
     "desktop_settings.py": "entrypoints",
     "desktop_settings_client.py": "entrypoints",
     "desktop_settings_state.py": "entrypoints",

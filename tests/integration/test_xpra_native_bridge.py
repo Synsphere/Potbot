@@ -35,7 +35,7 @@ async def echo(conn):
  async for msg in conn:
   await conn.send(msg)
 async def run():
- async with websockets.unix_serve(echo,str(sockdir/'xpra.sock')):
+ async with websockets.unix_serve(echo,str(sockdir/'xpra.sock'),subprotocols=['binary']):
   stop=asyncio.Event()
   asyncio.get_running_loop().add_signal_handler(signal.SIGTERM,stop.set)
   await stop.wait()
@@ -85,8 +85,11 @@ def test_xpra_owned_display_and_binary_ws_relay(tmp_path: Path, fake_xpra: Path)
             assert data["workspaceId"] == str(workspace)
             assert data["expiresInSeconds"] == 30
             with client.websocket_connect(
-                "/v1/xpra/ws?ticket=" + data["ticket"], headers={"Origin": "http://127.0.0.1:3100"}
+                "/v1/xpra/ws?ticket=" + data["ticket"],
+                headers={"Origin": "http://127.0.0.1:3100"},
+                subprotocols=["binary"],
             ) as ws:
+                assert ws.accepted_subprotocol == "binary"
                 ws.send_bytes(b"\x50\x00Xpra binary frame")
                 assert ws.receive_bytes() == b"\x50\x00Xpra binary frame"
             assert not server.consume_ticket(data["ticket"])

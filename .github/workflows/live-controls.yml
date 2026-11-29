@@ -6,6 +6,7 @@ on:
       - 'tests/unit/test_live_controls*.py'
       - 'tests/integration/test_live_controls.py'
       - 'tests/integration/test_desktop_live_controls.py'
+      - 'tests/native_qt_cleanup.py'
       - '.github/workflows/live-controls.yml'
   pull_request:
   workflow_dispatch:
@@ -61,7 +62,7 @@ jobs:
         shell: bash
         run: |
           files='src/potbot/api/live_controls.py src/potbot/api/ui_settings.py src/potbot/api/ui_resources.py src/potbot/api/remote_workspaces_cli.py src/potbot/controller/live_configuration.py src/potbot/controller/node_controls.py src/potbot/controller/tasks.py src/potbot/controller/jobs.py src/potbot/domain/live_controls.py src/potbot/domain/ui_preferences.py src/potbot/persistence/schema.py src/potbot/persistence/live_controls_schema.py src/potbot/tools/node_supervisor.py src/potbot/tools/inventory.py src/potbot/desktop_live_settings.py src/potbot/desktop_settings.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py'
-          tests='tests/unit/test_live_controls.py tests/unit/test_live_controls_qt.py tests/integration/test_live_controls.py tests/integration/test_desktop_live_controls.py'
+          tests='tests/native_qt_cleanup.py tests/unit/test_live_controls.py tests/unit/test_live_controls_qt.py tests/integration/test_live_controls.py tests/integration/test_desktop_live_controls.py'
           uv run --locked --extra desktop --extra credentials ruff check $files $tests
           uv run --locked --extra desktop --extra credentials ruff format --check $files $tests
           uv run --locked --extra desktop --extra credentials mypy $files
