@@ -20,11 +20,14 @@ from potbot.cogs.contracts import TypedCogValue
 from potbot.controller.atomic_scheduler import AtomicAdmissionPlanner
 from potbot.controller.jobs import JobService
 from potbot.controller.operation_workbench import OperationWorkbench
+from potbot.controller.task_execution import TaskExecutionService
+from potbot.controller.task_execution_outcomes import verify_result
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.jobs import CHECK_JOB, COG_JOB, CogJobInput, JobSpec
 from potbot.domain.operation_workbench import operation_id, parse_check_input, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.persistence.artifacts import ArtifactStore
 from potbot.persistence.database import Database
 
 _ACTIVE = frozenset({"queued", "running", "cancelling"})
@@ -53,10 +56,11 @@ class AtomicLaunchBinding:
 class AtomicGraphService:
     """Workspace/principal-owned DAG tied to existing immutable checked jobs."""
 
-    def __init__(self, database: Database) -> None:
+    def __init__(self, database: Database, *, artifacts: ArtifactStore | None = None) -> None:
         self.database = database
         self.workbench = OperationWorkbench(database)
         self.jobs = JobService(database)
+        self.task_execution = TaskExecutionService(database, artifacts=artifacts)
 
     @staticmethod
     def _ident(graph_id: UUID) -> UUID:
@@ -277,12 +281,14 @@ class AtomicGraphService:
             rows = conn.execute(
                 "SELECT n.node_id,n.sort_order,n.operation_name,n.operation_id,n.check_job_id,"
                 "n.dependencies,n.lock_keys,n.request,n.job_id,j.state AS job_state,"
-                "j.error_code,j.dispatched_at,"
+                "j.error_code,j.dispatched_at,c.task_execution_binding,"
                 "(SELECT count(*) FROM atomic_graph_resource_holds h "
                 " WHERE h.workspace_id=n.workspace_id AND h.job_id=n.job_id AND h.active) "
                 " AS resource_holds "
                 "FROM atomic_graph_nodes n LEFT JOIN jobs j "
                 "ON j.workspace_id=n.workspace_id AND j.id=n.job_id "
+                "LEFT JOIN jobs c ON c.workspace_id=n.workspace_id AND c.id=n.check_job_id "
+                "AND c.owner_principal_id=n.principal_id "
                 "WHERE n.workspace_id=%s AND n.graph_id=%s AND n.principal_id=%s "
                 "ORDER BY n.sort_order,n.node_id",
                 (context.workspace_id, graph_id, context.principal_id),
@@ -360,6 +366,8 @@ class AtomicGraphService:
                 row["request"],
                 f"atomic-{graph_id.hex}-{row['node_id']}",
                 setup_token=setup_token,
+                task_execution_binding=row["task_execution_binding"],
+                task_execution_artifacts=self.task_execution.artifacts,
             )
             linked = self._read(context, graph_id)[1]
             current = next(item for item in linked if item["node_id"] == row["node_id"])
@@ -421,6 +429,59 @@ class AtomicGraphService:
             "manifest_hash": graph["manifest_hash"],
             "nodes": public,
         }
+
+    def review_reuse(self, context: WorkspaceContext, graph_id: UUID) -> dict[str, Any]:
+        """Prepare owned, independently verified workflow evidence for operator review."""
+        graph, rows = self._read(context, graph_id)
+        if (
+            graph["state"] != "active"
+            or not rows
+            or any(row["job_state"] != "succeeded" or row["resource_holds"] for row in rows)
+        ):
+            raise StateMismatchError("Every workflow leaf needs a settled successful run")
+        steps = []
+        for row in rows:
+            if row["task_execution_binding"] is None:
+                raise StateMismatchError("Workflow leaf has no signed selected-task acceptance")
+            job_id = row["job_id"]
+            binding = self.task_execution.execution_binding(context, job_id)
+            if (
+                binding != row["task_execution_binding"]
+                or binding["operationId"] != row["operation_id"]
+            ):
+                raise StateMismatchError("Workflow leaf differs from its original checked binding")
+            verification = verify_result(self.task_execution, context, job_id, binding)
+            if verification["status"] != "passed" or verification["resultKind"] != "typed_cog":
+                raise StateMismatchError(
+                    "Workflow leaf has no passing independent result verification"
+                )
+            steps.append(
+                {
+                    "node_id": row["node_id"],
+                    "dependencies": list(row["dependencies"]),
+                    "operation_name": row["operation_name"],
+                    "operation_id": row["operation_id"],
+                    "job_id": str(job_id),
+                    "check_job_id": str(row["check_job_id"]),
+                    "binding_sha256": verification["bindingSha256"],
+                    "acceptance_sha256": verification["acceptanceSha256"],
+                    "output_sha256": verification["outputSha256"],
+                    "evidence_sha256": verification["evidenceSha256"],
+                }
+            )
+        current, _ = self._read(context, graph_id)
+        if current["state"] != "active" or current["manifest_hash"] != graph["manifest_hash"]:
+            raise StateMismatchError("Workflow graph changed during evidence review")
+        document = {
+            "schema": "potbot-atomic-workflow-review/v1",
+            "workspace_id": str(context.workspace_id),
+            "principal_id": str(context.principal_id),
+            "graph_id": str(graph_id),
+            "manifest_sha256": graph["manifest_hash"],
+            "admission": "operator_review_required",
+            "steps": steps,
+        }
+        return {**document, "review_sha256": content_hash(document)}
 
     def interrupt(self, context: WorkspaceContext, graph_id: UUID) -> dict[str, Any]:
         """Fence future dispatch before issuing cancellation on linked jobs.
