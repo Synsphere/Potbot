@@ -94,6 +94,16 @@ Setting `native_cog_config` alone on the Windows service cannot create that
 worker. Importing or enabling the portable skill is a separate catalogue action
 and grants no execution authority.
 
+The Linux companion shares the workspace's existing artifact store through an
+explicit administrator-mounted Windows workspace directory at
+`/var/lib/potbot/workspace-storage/<workspace UUID without hyphens>`. Every use
+checks the database's original Windows path identity and the kernel's exact
+9P/DrvFS source, mount point, `noexec`, `nosuid` and `nodev` flags. A missing,
+changed or ambiguous mount is refused. Provision this bounded directory mount
+before starting the native worker; drive automount policy stays under the
+existing host administrator's control. Native result bytes remain in the same
+content-addressed artifact store read by the Windows service.
+
 ![Actual confined OCR-guided canvas fixture](images/app-understanding-canvas.jpg)
 
 *Original fixture acceptance from the app workflow, separate from native
