@@ -461,6 +461,9 @@ class NativeCogDispatcher:
         if self.persistent_cog_grants:
             with jobs.database.transaction(actor) as connection:
                 generation = check_cog_grant(connection)["generation"]
+        grant = self.executor.authorize_syn(operation, value, invocation, actor, request.agent_id)
+        if grant is None:
+            raise ScopeDeniedError("Native Cog dispatch requires a released Syn grant.")
         if abort.is_set() or jobs.cancelled(actor, lease):
             raise OperationCancelledError("Native Cog was cancelled before dispatch.")
         jobs.mark_dispatched(
@@ -470,14 +473,6 @@ class NativeCogDispatcher:
             check_cog_grant=check_cog_grant if self.persistent_cog_grants else None,
             **({"cog_model_deployment": deployment} if deployment is not None else {}),
         )
-
-        # Mint the one-use reference after the database reservation commits.
-        # Database latency must not consume its unchanged ten-second lifetime.
-        if abort.is_set() or jobs.cancelled(actor, lease):
-            raise IndeterminateExecutionError("Native Cog was cancelled after admission.")
-        grant = self.executor.authorize_syn(operation, value, invocation, actor, request.agent_id)
-        if grant is None:
-            raise ScopeDeniedError("Native Cog dispatch requires a released Syn grant.")
 
         async def execute() -> TypedCogValue:
             pending = asyncio.create_task(

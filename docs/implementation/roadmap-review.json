@@ -2281,7 +2281,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "6d09bbd105edb2feb58cee55e061df4e56d92b1a3eb583dbba94dff93d6a655d",
+          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -3270,7 +3270,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "6d09bbd105edb2feb58cee55e061df4e56d92b1a3eb583dbba94dff93d6a655d",
+          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -83378,7 +83378,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "bcd7044a95c66a76e21984a84d8a12b8f3f1ca12b511ffc37761c7742d44d48a",
+      "sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
       "families": [
         "tool-schema",
         "models",
@@ -83397,8 +83397,8 @@
           ]
         },
         {
-          "locator": "line:13-72",
-          "sha256": "d5bb9babd76e50c178859e5e318f70555215385defa9c16f37db469679843a5a",
+          "locator": "line:13-73",
+          "sha256": "643e657ccc8a118712899e7716a6b185b3295110598e1aea01547510efbfa21d",
           "families": [
             "tool-schema",
             "models",
@@ -83406,7 +83406,7 @@
           ]
         },
         {
-          "locator": "line:73-171",
+          "locator": "line:74-172",
           "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
           "families": [
             "tool-schema",
@@ -83415,7 +83415,7 @@
           ]
         },
         {
-          "locator": "line:172-215",
+          "locator": "line:173-216",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "families": [
             "tool-schema",
@@ -83424,7 +83424,7 @@
           ]
         },
         {
-          "locator": "line:216-234",
+          "locator": "line:217-235",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "families": [
             "tool-schema",
@@ -83433,7 +83433,7 @@
           ]
         },
         {
-          "locator": "line:235-265",
+          "locator": "line:236-266",
           "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
           "families": [
             "tool-schema",
@@ -83442,7 +83442,7 @@
           ]
         },
         {
-          "locator": "line:266-289",
+          "locator": "line:267-290",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "families": [
             "tool-schema",

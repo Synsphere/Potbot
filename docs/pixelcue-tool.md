@@ -54,9 +54,10 @@ operation = install_pixelcue(installed_worker_sha256, admitted_execution_policy)
 ```
 
 The scoped accounting directories explicitly preserve auditor traversal under
-a private controller umask; raw audit files remain private. One-use Syn grants
-are issued after database admission without extending their lifetime. A fixed
-single-Agent cohort polls native receipts at its heartbeat cadence, since there
+a private controller umask; raw audit files remain private. Persistent grant
+generation is rechecked atomically with database admission after native Syn
+authorization. A fixed single-Agent cohort polls native receipts at its heartbeat
+cadence, since there
 are no peer deliveries to drain. Multi-Agent polling is unchanged.
 
 A ready receipt is historical evidence. Before reporting current activation,
