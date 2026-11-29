@@ -6,10 +6,12 @@ keystore initialization/unlock is a separate private Syn terminal operation.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import platform
 import re
+import stat
 import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -33,6 +35,7 @@ _HOST_PHASES = {
     "wsl-registration",
     "native-prerequisites",
     "native-keystore",
+    "storage-migration",
 }
 
 
@@ -280,6 +283,134 @@ def run_host(argv: list[str], *, timeout: int = 30) -> str:
     return _decode(result.stdout)
 
 
+_STORAGE_PROFILE = "potbot.syn-wsl-storage/1"
+_MOVE_PROFILE = "potbot.syn-wsl-storage-move/1"
+
+
+def _storage_path(value: object) -> Path:
+    if not isinstance(value, str) or not value or "\0" in value:
+        raise StateMismatchError("Managed WSL storage needs an explicit local path")
+    path = Path(value)
+    if (
+        not path.is_absolute()
+        or value.startswith(("\\\\", "//"))
+        or path.is_symlink()
+        or path.resolve() != path
+    ):
+        raise StateMismatchError("Managed WSL storage cannot use redirected or network paths")
+    if os.name == "nt":
+        library = import_module("ctypes")
+        function = library.WinDLL("kernel32", use_last_error=True).GetDriveTypeW
+        function.argtypes = [library.c_wchar_p]
+        function.restype = library.c_uint
+        if function(path.anchor) != 3:
+            raise StateMismatchError("Managed WSL storage requires a fixed local volume")
+        for parent in (path, *path.parents):
+            if parent.exists() and getattr(parent.stat(), "st_file_attributes", 0) & 0x4C00:
+                raise StateMismatchError(
+                    "Managed WSL storage cannot be redirected, compressed or encrypted"
+                )
+    return path
+
+
+def _pin(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
+def _selected_storage(receipt: Path, default: Path) -> Path:
+    if not receipt.exists() and not receipt.is_symlink():
+        return default
+    if receipt.is_symlink() or receipt.resolve() != receipt:
+        raise StateMismatchError("Managed WSL ownership receipt requires a local file")
+    record = json.loads(receipt.read_text(encoding="utf-8"))
+    if not isinstance(record, dict):
+        raise StateMismatchError("Managed WSL ownership receipt is invalid")
+    return _storage_selection(record, default)
+
+
+def _storage_selection(record: dict[str, Any], default: Path) -> Path:
+    selected = record.get("storage")
+    if selected is None:
+        return default
+    if (
+        not isinstance(selected, dict)
+        or set(selected)
+        != {
+            "profile",
+            "location",
+            "registration_id",
+            "source_location",
+            "source_receipt_sha256",
+            "vhdx_sha256",
+            "vhdx_bytes",
+        }
+        or selected.get("profile") != _STORAGE_PROFILE
+        or not isinstance(selected.get("registration_id"), str)
+        or re.fullmatch(r"[0-9a-f]{32}", selected["registration_id"]) is None
+        or selected["registration_id"] != record.get("registration_id")
+        or not _pin(selected.get("source_receipt_sha256"))
+        or not _pin(selected.get("vhdx_sha256"))
+        or type(selected.get("vhdx_bytes")) is not int
+        or not 0 < selected["vhdx_bytes"] < 2**63
+    ):
+        raise StateMismatchError("Managed WSL storage selection is invalid")
+    location = _storage_path(selected["location"])
+    previous = _storage_path(selected["source_location"])
+    if not location.is_dir() or location == previous or record.get("location") != str(location):
+        raise StateMismatchError("Managed WSL storage selection differs from its receipt")
+    return location
+
+
+def _storage_move(record: dict[str, Any]) -> dict[str, Any]:
+    move = record.get("storage_move")
+    if (
+        record.get("state") != "installing"
+        or record.get("setup_phase") != "storage-migration"
+        or not isinstance(move, dict)
+        or set(move)
+        != {"profile", "source", "destination", "registration_id", "source_receipt_sha256"}
+        or move.get("profile") != _MOVE_PROFILE
+        or not isinstance(move.get("registration_id"), str)
+        or re.fullmatch(r"[0-9a-f]{32}", move["registration_id"]) is None
+        or move["registration_id"] != record.get("registration_id")
+        or not _pin(move.get("source_receipt_sha256"))
+    ):
+        raise StateMismatchError("Managed WSL storage migration checkpoint is invalid")
+    source, destination = _storage_path(move["source"]), _storage_path(move["destination"])
+    if (
+        str(source) != record.get("location")
+        or source == destination
+        or source.is_relative_to(destination)
+        or destination.is_relative_to(source)
+    ):
+        raise StateMismatchError("Managed WSL storage migration paths overlap or changed")
+    return move
+
+
+def _verified_vhd(path: Path, expected: str, size: int) -> None:
+    if not _pin(expected) or type(size) is not int or not 0 < size < 2**63:
+        raise StateMismatchError("Storage retention needs the complete offline disk hash and size")
+    if path.is_symlink() or path.resolve() != path:
+        raise StateMismatchError("Relocated WSL disk cannot be redirected")
+    before = path.stat()
+    identity = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+    if not stat.S_ISREG(before.st_mode) or before.st_size != size:
+        raise StateMismatchError("Relocated WSL disk has a different type or size")
+    with path.open("rb") as reader:
+        opened = os.fstat(reader.fileno())
+        if (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns) != identity:
+            raise StateMismatchError("Relocated WSL disk changed before verification")
+        actual = hashlib.file_digest(reader, "sha256").hexdigest()
+        after = os.fstat(reader.fileno())
+    current = path.stat()
+    if (
+        actual != expected
+        or (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns) != identity
+        or (current.st_dev, current.st_ino, current.st_size, current.st_mtime_ns) != identity
+    ):
+        raise StateMismatchError("Relocated WSL disk changed or failed complete verification")
+
+
 class WslOperatorHost:
     def __init__(self, root: Path | None = None):
         if not is_windows():
@@ -293,7 +424,7 @@ class WslOperatorHost:
             raise StateMismatchError("Managed WSL storage requires a fixed local operator path")
         self.wsl = str(Path(os.environ["SystemRoot"]) / "System32/wsl.exe")
         self.receipt = self.root / "host.json"
-        self.location = self.root / "distro"
+        self.location = _selected_storage(self.receipt, self.root / "distro")
 
     @contextmanager
     def _setup_lock(self) -> Iterator[None]:
@@ -323,6 +454,7 @@ class WslOperatorHost:
             or record.get("distro") != DISTRO
             or record.get("distribution") != UBUNTU
             or record.get("location") != str(self.location)
+            or _storage_selection(record, self.root / "distro") != self.location
         ):
             raise StateMismatchError("Managed WSL ownership receipt is invalid")
         if (
@@ -341,6 +473,10 @@ class WslOperatorHost:
             )
         ):
             raise StateMismatchError("Managed WSL setup checkpoint is invalid")
+        if phase == "storage-migration":
+            _storage_move(record)
+        elif "storage_move" in record:
+            raise StateMismatchError("Storage migration is outside its lifecycle phase")
         return record
 
     def _write_receipt(self, record: dict[str, Any]) -> None:
@@ -379,6 +515,139 @@ class WslOperatorHost:
         with self._setup_lock():
             yield
 
+    def prepare_storage_move(
+        self, destination: Path, *, expected_receipt_sha256: str
+    ) -> dict[str, Any]:
+        """Fence new dispatch before an operator-owned offline move; move no data."""
+        destination = _storage_path(str(destination))
+        with self._setup_session():
+            record = self._read_receipt()
+            if record.get("setup_phase") == "storage-migration":
+                move = _storage_move(record)
+                if move["source_receipt_sha256"] != expected_receipt_sha256 or move[
+                    "destination"
+                ] != str(destination):
+                    raise StateMismatchError("A different storage migration is already pending")
+                return dict(move)
+            raw = self.receipt.read_bytes()
+            if (
+                not _pin(expected_receipt_sha256)
+                or hashlib.sha256(raw).hexdigest() != expected_receipt_sha256
+                or json.loads(raw) != record
+            ):
+                raise StateMismatchError("Managed WSL ownership changed; review it before moving")
+            self._require_registration(_registered_distro(), record)
+            if (
+                record["state"] != "ready"
+                or record.get("setup_phase") is not None
+                or record.get("pending_controller_sha256") is not None
+                or record.get("restart_required", False)
+            ):
+                raise StateMismatchError(
+                    "Only a settled managed WSL host can enter storage maintenance"
+                )
+            if (
+                destination.exists()
+                or destination.is_symlink()
+                or not destination.parent.is_dir()
+                or destination.is_relative_to(self.root)
+                or self.root.is_relative_to(destination)
+            ):
+                raise StateMismatchError(
+                    "Storage move needs a new destination outside operator custody"
+                )
+            move = {
+                "profile": _MOVE_PROFILE,
+                "source": str(self.location),
+                "destination": str(destination),
+                "registration_id": record["registration_id"],
+                "source_receipt_sha256": expected_receipt_sha256,
+            }
+            pending = {
+                **record,
+                "state": "installing",
+                "setup_phase": "storage-migration",
+                "storage_move": move,
+            }
+            _storage_move(pending)
+            self._write_receipt(pending)
+            return dict(move)
+
+    def retain_storage_move(
+        self, *, expected_receipt_sha256: str, vhdx_sha256: str, vhdx_bytes: int
+    ) -> dict[str, Any]:
+        """Retain only a stopped, byte-verified move of the same registered distro.
+
+        The caller owns quiescence, protected destination ACLs, native --move and
+        rollback. This method never stops, imports, unregisters or creates it.
+        """
+        with self._setup_session():
+            record = self._read_receipt()
+            move = _storage_move(record)
+            if move["source_receipt_sha256"] != expected_receipt_sha256:
+                raise StateMismatchError("Storage migration source receipt changed")
+            destination = _storage_path(move["destination"])
+            registration = _registered_distro()
+            if (
+                registration is None
+                or registration.identifier != move["registration_id"]
+                or registration.location.resolve() != destination
+                or registration.version != 2
+                or registration.state != 1
+            ):
+                raise StateMismatchError(
+                    "Relocated WSL registration differs from its retained owner"
+                )
+
+            def stopped() -> None:
+                running = run_host([self.wsl, "--list", "--running", "--quiet"])
+                if DISTRO.casefold() in {line.strip().casefold() for line in running.splitlines()}:
+                    raise StateMismatchError(
+                        "Stop the owned distro before verifying its storage move"
+                    )
+
+            stopped()
+            _verified_vhd(destination / "ext4.vhdx", vhdx_sha256, vhdx_bytes)
+            stopped()
+            selected = {
+                "profile": _STORAGE_PROFILE,
+                "location": str(destination),
+                "registration_id": registration.identifier,
+                "source_location": str(self.location),
+                "source_receipt_sha256": expected_receipt_sha256,
+                "vhdx_sha256": vhdx_sha256,
+                "vhdx_bytes": vhdx_bytes,
+            }
+            ready = {
+                key: value
+                for key, value in record.items()
+                if key not in {"setup_phase", "storage_move"}
+            }
+            ready.update(state="ready", location=str(destination), storage=selected)
+            self._write_receipt(ready)
+            self.location = destination
+            self._require_registration(registration, ready)
+            return ready
+
+    def cancel_storage_move(self, *, expected_receipt_sha256: str) -> dict[str, Any]:
+        """Remove the fence only while the original registered storage still exists."""
+        with self._setup_session():
+            record = self._read_receipt()
+            move = _storage_move(record)
+            if move["source_receipt_sha256"] != expected_receipt_sha256:
+                raise StateMismatchError("Storage migration source receipt changed")
+            self._require_registration(_registered_distro(), record)
+            if not (self.location / "ext4.vhdx").is_file():
+                raise StateMismatchError("Original WSL disk is unavailable; reconcile the move")
+            ready = {
+                key: value
+                for key, value in record.items()
+                if key not in {"setup_phase", "storage_move"}
+            }
+            ready["state"] = "ready"
+            self._write_receipt(ready)
+            return ready
+
     def setup(self) -> dict[str, Any]:
         with self._setup_session():
             return self._setup()
@@ -416,6 +685,10 @@ class WslOperatorHost:
                 "location": str(self.location),
             }
             self._write_receipt(record)
+        if record.get("setup_phase") == "storage-migration":
+            raise CapabilityUnavailableError(
+                "Complete or cancel the owned storage migration before host-setup"
+            )
         pending = record.get("pending_controller_sha256")
         if controller_sha256 is not None:
             if pending is not None and pending != controller_sha256 and not replace_pending:

@@ -1,4 +1,4 @@
-"""Windows DPAPI custody bridge for the signed Syn 0.11.1 operator.
+"""Windows DPAPI custody bridge for the signed Syn 0.11.2 operator.
 
 The official Syn runtime remains installed through the signed release machinery.
 Until Syn publishes a Potbot-specific host-custody artifact, Potbot stages only
@@ -31,10 +31,10 @@ from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
 if TYPE_CHECKING:
     from .host import WslOperatorHost
 
-SYN_HOST_CUSTODY_VERSION = "0.11.1"
-SYN_HOST_CUSTODY_SOURCE_COMMIT = "06f1227ecefd78792b5524dd5b46ab5e8b78284c"
+SYN_HOST_CUSTODY_VERSION = "0.11.2"
+SYN_HOST_CUSTODY_SOURCE_COMMIT = "44c1bc634ba08a1ab2e75ed8b18e1d4054369874"
 SYN_HOST_CUSTODY_MANIFEST_SHA256 = (
-    "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc"
+    "2a53de5ff8efac87eef92e87e39371b5be7990c7a2b0969cae066293e0edcab1"
 )
 SYN_RELEASE_PUBLIC_KEY = "945786a5587110a061a6b73a02057b327f1ce819db4b0b5850201fbca41149cb"
 SYN_RELEASE_KEY_SHA256 = "a47f15e010613c0a839a48f2035b8f71d6f9e46ee3df07ed58487079d56ae216"
@@ -158,7 +158,7 @@ def _quiesce_windows_lifetime(manager: WslOperatorHost) -> None:
         )
 
 
-# Git blob identities from Syn v0.11.1 / source commit above. The signed release
+# Git blob identities from Syn v0.11.2 / source commit above. The signed release
 # manifest independently pins that source commit. Runtime download is therefore
 # bounded to this exact reviewed tree rather than a branch or "latest" URL.
 _SOURCE_FILES: dict[str, tuple[str, int]] = {
@@ -167,7 +167,7 @@ _SOURCE_FILES: dict[str, tuple[str, int]] = {
     "pipe-client.ps1": ("146c4f22fe9c5bb624b3aa12e74dd8bc5c78046b", 128 * 1024),
     "syn_host_custody/__init__.py": ("40d9b1144cffe344f4338133d0131274b54094c3", 64 * 1024),
     "syn_host_custody/broker.py": ("3eb38ac4ccc14650cab4ac217c1a15b4ed88deec", 256 * 1024),
-    "syn_host_custody/core.py": ("2d45c5e841bcc2d83be31ef3c863c94e69236460", 256 * 1024),
+    "syn_host_custody/core.py": ("e7d6596e7b705200a8e33e14563a3a6feffb4343", 256 * 1024),
     "syn_host_custody/merkle.py": ("e4d385993a1687517beba902d68f87f16640800e", 128 * 1024),
     "syn_host_custody/owner.py": ("6de5049d993b581435384d0d4428bd5fb770777f", 128 * 1024),
     "syn_host_custody/peer_record.py": ("e3ca5fc8881846fc35451e74d2a7677b32a2d971", 128 * 1024),
@@ -357,7 +357,6 @@ def require_windows_custody_policy(selected: dict[str, object]) -> None:
         "mode": "operator",
     }
     # Existing authorities remain usable with their exact original policy.
-    # New sealed enrollment requires the independently selected 0.11.1 runtime.
     legacy = {
         **expected,
         "version": "0.11.0",
@@ -365,12 +364,19 @@ def require_windows_custody_policy(selected: dict[str, object]) -> None:
         "source_commit": "3ed8a43c7e08480b4e5ce13c9e4720c3001b70dc",
         "manifest_sha256": "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e",
     }
+    previous = {
+        **expected,
+        "version": "0.11.1",
+        "minimum_version": "0.11.1",
+        "source_commit": "06f1227ecefd78792b5524dd5b46ab5e8b78284c",
+        "manifest_sha256": "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc",
+    }
     if not any(
         all(selected.get(name) == value for name, value in candidate.items())
-        for candidate in (expected, legacy)
+        for candidate in (expected, previous, legacy)
     ):
         raise StateMismatchError(
-            "Windows DPAPI custody requires an exact signed Syn 0.11.1 or retained 0.11.0 policy"
+            "Windows DPAPI custody requires an exact signed Syn 0.11.2, 0.11.1, or 0.11.0 policy"
         )
 
 
@@ -410,7 +416,7 @@ def _download_source(relative: str) -> bytes:
             data = response.read(limit + 1)
     except OSError as error:
         raise CapabilityUnavailableError(
-            "Syn 0.11.1 Windows host-custody source could not be downloaded"
+            "Syn 0.11.2 Windows host-custody source could not be downloaded"
         ) from error
     if not 0 < len(data) <= limit or _git_blob_sha1(data) != expected:
         raise StateMismatchError("Downloaded Syn host-custody source differs from its pinned blob")
@@ -527,7 +533,7 @@ def prepare_windows_host_custody(host_root: Path) -> dict[str, Path | str]:
         )
         if result.returncode:
             raise CapabilityUnavailableError(
-                "Syn 0.11.1 Windows host-custody locked environment could not be prepared"
+                "Syn 0.11.2 Windows host-custody locked environment could not be prepared"
             )
         python = source / ".venv/Scripts/python.exe"
         client = source / "pipe-client.ps1"
