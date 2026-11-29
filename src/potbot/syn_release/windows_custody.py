@@ -23,7 +23,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from potbot.dependencies import project_root
 from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
@@ -775,11 +775,28 @@ def _tcp_via_wsl(manager: WslOperatorHost, host: str, port: int, *, timeout: flo
 
 
 @contextmanager
-def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
+def windows_host_custody(
+    manager: WslOperatorHost, *, deployment_id: UUID | None = None
+) -> Iterator[dict[str, str]]:
     if os.name != "nt":
         raise CapabilityUnavailableError("Windows host custody requires Windows")
-    _custody_stage("custody-quiesce")
-    _quiesce_windows_lifetime(manager)
+    if deployment_id is not None and (type(deployment_id) is not UUID or deployment_id.int == 0):
+        raise StateMismatchError("Independent custody requires a nonzero deployment UUID")
+    vault_arguments: list[str] = []
+    log_root = manager.root
+    if deployment_id is None:
+        _custody_stage("custody-quiesce")
+        _quiesce_windows_lifetime(manager)
+    else:
+        # Separate deployments retain their own DPAPI vault and exclusive lock.
+        # Never stop the existing operator merely to create another authority.
+        log_root = manager.root / "deployments" / deployment_id.hex
+        if log_root.resolve() != log_root or any(
+            part.is_symlink() or part.is_junction() for part in (log_root, *log_root.parents)
+        ):
+            raise StateMismatchError("Independent custody storage is redirected")
+        log_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        vault_arguments = ["--vault-directory", str(log_root / "vault")]
     _custody_stage("custody-prepare")
     runtime = prepare_windows_host_custody(manager.root)
     project = Path(runtime["project"])
@@ -797,7 +814,7 @@ def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
     environment.update(
         _parent_environment(host=host, port=port, session=session, token=token, client=client)
     )
-    log_path = manager.root / "parent-keystore-authority.log"
+    log_path = log_root / "parent-keystore-authority.log"
     _custody_stage("custody-authority")
     print(f"[Potbot custody] authority log: {log_path}", flush=True)
     print(f"[Potbot custody] endpoint {host}:{port}; expected WSL peer {guest}", flush=True)
@@ -820,6 +837,7 @@ def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
                 str(os.getpid()),
                 "--owner-created",
                 str(_process_creation_filetime()),
+                *vault_arguments,
             ],
             cwd=project,
             stdin=subprocess.DEVNULL,

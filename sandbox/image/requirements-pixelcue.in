@@ -1,0 +1,2 @@
+pixelcue[analysis,sequence]==0.9.4
+torch==2.14.1+cpu

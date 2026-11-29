@@ -138,7 +138,7 @@ def test_live_parent_keystore_quiesces_the_exact_legacy_task_before_vault_open()
         "runtime = prepare_windows_host_custody(manager.root)",
         source.index("def windows_host_custody"),
     )
-    assert 'manager.root / "parent-keystore-authority.log"' in source
+    assert 'log_root / "parent-keystore-authority.log"' in source
 
 
 def test_parent_keystore_server_waits_for_retired_vault_owner() -> None:

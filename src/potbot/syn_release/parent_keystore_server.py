@@ -157,11 +157,11 @@ def _response(token: bytes, request_id: str, response: dict[str, Any]) -> bytes:
     return canonical({**unsigned, "mac": mac(token, unsigned)}) + b"\n"
 
 
-def _open_vault() -> WindowsVault:
+def _open_vault(directory: Path | None = None) -> WindowsVault:
     deadline = time.monotonic() + 10.0
     while True:
         try:
-            return WindowsVault()
+            return WindowsVault() if directory is None else WindowsVault(directory)
         except VaultInUseError:
             if time.monotonic() >= deadline:
                 raise
@@ -176,9 +176,11 @@ def serve(
     token: bytes,
     owner_pid: int,
     owner_created: int,
+    *,
+    vault_directory: Path | None = None,
 ) -> None:
     replay: set[str] = set()
-    with OwnerProcess(owner_pid, owner_created), _open_vault() as vault:
+    with OwnerProcess(owner_pid, owner_created), _open_vault(vault_directory) as vault:
         authority = Authority(vault, approve=host_approve)
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
             server.setsockopt(socket.SOL_SOCKET, cast(Any, socket).SO_EXCLUSIVEADDRUSE, 1)
@@ -245,7 +247,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--session", required=True)
     parser.add_argument("--owner-pid", type=int, required=True)
     parser.add_argument("--owner-created", type=int, required=True)
+    parser.add_argument("--vault-directory", type=Path)
     args = parser.parse_args(argv)
+    if args.vault_directory is not None and (
+        not args.vault_directory.is_absolute()
+        or args.vault_directory.resolve() != args.vault_directory
+        or any(
+            part.is_symlink() or part.is_junction()
+            for part in (args.vault_directory, *args.vault_directory.parents)
+        )
+    ):
+        parser.error("vault directory must be a canonical local deployment path")
     try:
         socket.inet_aton(args.host)
         socket.inet_aton(args.guest)
@@ -269,6 +281,7 @@ def main(argv: list[str] | None = None) -> int:
             token,
             args.owner_pid,
             args.owner_created,
+            vault_directory=args.vault_directory,
         )
     except VaultInUseError:
         print(
