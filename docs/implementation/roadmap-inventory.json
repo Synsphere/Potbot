@@ -37494,7 +37494,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "1025116a25f4c77e88031b5776099c4a130c37ee2006b6cb3d6681d22fadda28",
+  "review_sha256": "84c18ef98b33eb3ffe8e542bfa864cd5f6a1c82fb2d38a87e7ea16810e960a4d",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133574,8 +133574,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "1be1a937d81210850422ecbbce44efc299d9bdc3add9c39763c550329022e7e3",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "d987ee34e82cb333917b71237c1fe7dc299a7773306c66ec9e754bb843e4f839",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },

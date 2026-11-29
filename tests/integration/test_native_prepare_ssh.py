@@ -9,6 +9,7 @@ import getpass
 import hashlib
 import json
 import os
+import shlex
 import socket
 import subprocess
 import time
@@ -175,7 +176,17 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
             pytest.fail(
                 inspected["reason"] + "\n" + server_log.read_bytes()[:8192].decode(errors="replace")
             )
-        assert inspected["receipt"]["observation"]["systemd_running"]
+        if not inspected["receipt"]["observation"]["systemd_running"]:
+            diagnostic = (
+                "import json,pathlib,subprocess;"
+                "r=subprocess.run(['/usr/bin/systemctl','is-system-running'],capture_output=True,timeout=5);"
+                "print(json.dumps({'managerDirectory':pathlib.Path('/run/systemd/system').is_dir(),"
+                "'state':r.stdout[:256].decode(errors='replace'),'exit':r.returncode}))"
+            )
+            observed = ssh.execute(
+                remote, "/usr/bin/python3 -I -B -c " + shlex.quote(diagnostic), b""
+            )
+            pytest.fail("Native manager prerequisite unavailable: " + observed.decode())
         accepted = prepare_review(inspected)
         accepted["input"]["releases"] = releases
         from potbot.tools.remote_planning import plan_from_value

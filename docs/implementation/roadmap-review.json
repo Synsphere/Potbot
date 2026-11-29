@@ -5974,8 +5974,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "1be1a937d81210850422ecbbce44efc299d9bdc3add9c39763c550329022e7e3",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "d987ee34e82cb333917b71237c1fe7dc299a7773306c66ec9e754bb843e4f839",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },
@@ -98705,7 +98705,7 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "1be1a937d81210850422ecbbce44efc299d9bdc3add9c39763c550329022e7e3",
+          "sha256": "d987ee34e82cb333917b71237c1fe7dc299a7773306c66ec9e754bb843e4f839",
           "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification."
         }
       ],
