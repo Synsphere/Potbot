@@ -525,13 +525,13 @@ class BrowserWorker:
         """Capture the visible page through the *private* CDP session.
 
         Playwright with stealth can stall its first native-view capture even
-        after its headed window is mapped and visible. Start that profile with
-        the compositor surface read, without issuing the unreliable view request.
-        Other profiles retain native view first and may use the surface once
-        after a completed, specific capture-unavailable error. A timeout or
-        cancellation cannot prove that Chromium stopped its request, so fence
-        later calls and let the owner tear down the session. Both paths remain
-        private reads; neither broadens public CDP authority or retries actions.
+        after its headed window is mapped and visible, so try its compositor
+        surface first. Other profiles retain native view first. Either order
+        permits one alternate path only after a completed, specific engine
+        capture-unavailable error. A timeout or cancellation cannot prove that
+        Chromium stopped its request, so fence later calls and let the owner
+        tear down the session. Both paths remain private reads; neither
+        broadens public CDP authority or retries actions.
         """
         if self.capture_fenced:
             raise RuntimeError("browser capture is unresolved")
@@ -545,11 +545,11 @@ class BrowserWorker:
         # it must not gate this private observation of the compositor.
         # One deadline covers both paths. Do not cancel a cold surface read
         # early merely to reserve time for a fallback that only a completed
-        # native error may authorize.
-        paths = (True,) if self.engine == "playwright" and self.stealth else (False, True)
+        # engine capture-unavailable error may authorize.
+        paths = (True, False) if self.engine == "playwright" and self.stealth else (False, True)
         try:
             async with asyncio.timeout(6.0):
-                for from_surface in paths:
+                for attempt, from_surface in enumerate(paths):
                     try:
                         reply = await self.cdp.send(
                             "Page.captureScreenshot",
@@ -567,7 +567,7 @@ class BrowserWorker:
                         ).__module__ == f"{self.engine}._impl._errors" and str(error).endswith(
                             "Protocol error (Page.captureScreenshot): Unable to capture screenshot"
                         )
-                        if from_surface or not capture_unavailable:
+                        if attempt == len(paths) - 1 or not capture_unavailable:
                             raise
         except (TimeoutError, asyncio.CancelledError):
             # Cancelling CDPSession.send only cancels our wait, not the native

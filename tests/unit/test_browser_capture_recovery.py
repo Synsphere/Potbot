@@ -83,6 +83,28 @@ def test_stealth_surface_does_not_start_a_stalled_native_view_request():
     asyncio.run(scenario())
 
 
+def test_stealth_completed_surface_unavailable_tries_native_view_once():
+    worker = browser()
+    worker.stealth = True
+    engine_error = type("Error", (Exception,), {"__module__": "playwright._impl._errors"})
+    worker.cdp.send.side_effect = [
+        engine_error(
+            "CDPSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot"
+        ),
+        {"data": base64.b64encode(JPEG).decode("ascii")},
+    ]
+    result = sample(worker)
+    assert base64.b64decode(result["frame"]["base64"], validate=True) == JPEG
+    assert result["frame"]["sha256"] == hashlib.sha256(JPEG).hexdigest()
+    assert [call.args for call in worker.cdp.send.await_args_list] == [
+        ("Page.captureScreenshot", {**PARAMS, "fromSurface": True}),
+        ("Page.captureScreenshot", PARAMS),
+    ]
+    worker.page.screenshot.assert_not_awaited()
+    worker.page.evaluate.assert_not_awaited()
+    assert not worker.capture_fenced
+
+
 def test_omit_image_has_digest_and_no_encoded_bytes():
     worker = browser({"data": base64.b64encode(JPEG).decode()})
     frame = sample(worker, image=False)["frame"]
@@ -274,7 +296,9 @@ def test_fenced_wire_worker_reports_once_then_awaits_teardown(monkeypatch):
     worker.close.assert_awaited_once()
 
 
-@pytest.mark.parametrize(("fallback", "stealth"), [(False, False), (True, False), (False, True)])
+@pytest.mark.parametrize(
+    ("fallback", "stealth"), [(False, False), (True, False), (False, True), (True, True)]
+)
 def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(
     monkeypatch, fallback, stealth
 ):
@@ -288,7 +312,7 @@ def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(
     native_error = type("Error", (Exception,), {"__module__": "playwright._impl._errors"})
 
     async def stalled(method, params):
-        if fallback and not params["fromSurface"]:
+        if fallback and params["fromSurface"] == stealth:
             raise native_error(
                 "Protocol error (Page.captureScreenshot): Unable to capture screenshot"
             )
@@ -306,7 +330,7 @@ def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(
     with pytest.raises(TimeoutError):
         sample(worker)
     assert budgets == [6.0]
-    assert cancelled == [fallback or stealth]
+    assert cancelled == [stealth != fallback]
     assert worker.cdp.send.await_count == 1 + int(fallback)
     with pytest.raises(RuntimeError, match="capture is unresolved"):
         sample(worker)
@@ -337,13 +361,17 @@ def test_native_capture_unavailable_uses_the_other_private_capture_path(engine):
     assert worker.cdp.send.await_args_list[1].args[1]["fromSurface"] is True
 
 
-def test_non_engine_error_with_similar_text_is_not_retried():
+@pytest.mark.parametrize("stealth", [False, True])
+def test_non_engine_error_with_similar_text_is_not_retried(stealth):
     worker = browser(
         error=RuntimeError("Protocol error (Page.captureScreenshot): Unable to capture screenshot")
     )
+    worker.stealth = stealth
     with pytest.raises(RuntimeError):
         sample(worker)
-    worker.cdp.send.assert_awaited_once()
+    worker.cdp.send.assert_awaited_once_with(
+        "Page.captureScreenshot", {**PARAMS, "fromSurface": stealth}
+    )
 
 
 def test_cancellation_propagates_without_capture_fallback():
