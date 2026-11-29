@@ -93,6 +93,66 @@ revision returns `no_applicable_revision`. A scan that needs more than 100
 generations returns `history_limit`. Historical inspection grants no dispatch
 authority.
 
+## Check an approved workflow on a specific target
+
+Bind an explicit guard to the accepted revision. Use a stable repository target
+such as `installed` or `staging`. A target observation carries three SHA-256
+pins for the repository state, environment and contract, plus measured facts.
+Keep observations scoped to the owning principal. Supply measured values and
+omit credentials and other secret material from facts and guard definitions.
+
+```json
+{
+  "mode": "dependency_guarded",
+  "pins": null,
+  "predicates": [{"key": "version/potbot", "op": "eq", "value": "0.10.1"}]
+}
+```
+
+Use `exact_state` to require all three target pins as well as the listed
+predicates. `dependency_guarded`, `project_convention`, and `general_procedure`
+check their explicit preconditions within the workflow's repository.
+`project_convention` requires a `contract/` feature. Supported dependency keys
+start with `version/`, `file/`, `interface/`, `environment/`, or `contract/`.
+File keys use relative paths and SHA-256 values. The current evaluator checks
+exact equality. Missing facts and unsupported operators yield
+`unknown_requires_check`.
+
+```sh
+potbot atomic-graphs --workspace "$workspace" --principal "$principal" \
+  memory-bind-guard "$item" --head "$revision" --definition guard.json --confirm
+potbot atomic-graphs --workspace "$workspace" --principal "$principal" \
+  memory-observe-target "$repository" installed --manifest target.json --confirm
+potbot atomic-graphs --workspace "$workspace" --principal "$principal" \
+  memory-applicability "$item" installed --assess
+```
+
+A target manifest has `pins` containing `state`, `environment`, and `contract`
+digests, and a `facts` map from dependency keys to exact string values or
+`null` for unknown. For later observations, add `--expected-observation` with
+the prior `observation_sha256`. Read the signed target head with
+`memory-target "$repository" installed`. Without `--assess`, the applicability read returns an exact
+existing assessment or reports that a check is required. An assessment
+records its evaluator version, input pins, evaluated facts and reasons.
+
+```mermaid
+flowchart LR
+    A[Record changed target dependency] --> B[Find assessed guards using that dependency]
+    B --> C[Queue private revalidation and reopen the matching need]
+    B --> D[Other dependency assessments stay eligible for cache reuse]
+    C --> E[Assess the affected workflow against the new observation]
+```
+
+A changed dependency makes only affected target assessments stale and adds a
+durable revalidation request for each affected current revision previously
+assessed on that target. Changing a target pin also changes the exact
+assessment identity. If a resolved information need relies on a guard, link
+it during binding with `--need` and `--need-target`. Reopening is conditional
+on the same target and the exact recorded resolution still being current.
+An operator can run `--assess` to check the new inputs. These commands provide
+applicability and revalidation receipts for the approved-workflow slice.
+Recorded approvals and historical queries retain their original meaning.
+
 This increment provides workflow proposals and accepted heads for sealed
 snapshot subjects. The broader object-memory plan covers graph backfill,
 relationships, retrieval, projection and deletion.
