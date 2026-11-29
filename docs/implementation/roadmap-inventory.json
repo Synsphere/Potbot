@@ -1830,12 +1830,12 @@
     },
     {
       "path": "docs/implementation/rw04-native-connect-use.md",
-      "sha256": "0f539bd32f3276883122b628951f0a30107b460b078a82ee203e01aa629f1275",
-      "bytes": 24109,
+      "sha256": "6c465664d9811db5557949b0bde8f43433bccfbf1cf500d08cfe8e001ed5cfae",
+      "bytes": 26171,
       "kind": "narrative_text",
-      "text_sha256": "0f539bd32f3276883122b628951f0a30107b460b078a82ee203e01aa629f1275",
-      "characters": 24099,
-      "lines": 394,
+      "text_sha256": "6c465664d9811db5557949b0bde8f43433bccfbf1cf500d08cfe8e001ed5cfae",
+      "characters": 26161,
+      "lines": 430,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37249,11 +37249,11 @@
     },
     {
       "path": ".github/workflows/native-remote.yml",
-      "sha256": "31fdd3c6d18453c8398b6a06836fa67d5c60405c144cf7b4aefb74eeb7f9ebd6",
-      "bytes": 9864,
+      "sha256": "1d462bc947bc9578fe49652b15580cc8073150bdc5a1e753d34e57d1261c4cd2",
+      "bytes": 9988,
       "kind": "narrative_text",
-      "text_sha256": "31fdd3c6d18453c8398b6a06836fa67d5c60405c144cf7b4aefb74eeb7f9ebd6",
-      "characters": 9864,
+      "text_sha256": "1d462bc947bc9578fe49652b15580cc8073150bdc5a1e753d34e57d1261c4cd2",
+      "characters": 9988,
       "lines": 184,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37618,7 +37618,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7648bd9558045fd8ab3549d2bb2f33ef81403d0131cbc22a69891be4950efa85",
+  "review_sha256": "f5dea1b74285a1fb2a98207d04350fc72f858289872da492b829d00def58e679",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119392,7 +119392,7 @@
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
       "locator": "line:1-8",
-      "sha256": "ef52a34d5924b61515e3312052ac1c0c0b4090d710157c31866335ae3a340c09",
+      "sha256": "f8fc20ff809f6c1137fdc90ad3ab1f5df144eed4065847416fc71fd5cb21be77",
       "excerpt": "# Native Connect and Use in the Python GUI\n\nThis is a source-candidate guide for [Potbot PR 118](https://github.com/Synsphere/Potbot/pull/118)\nand [Syn PR 58](h",
       "review_families": [
         "native-remote-workspaces"
@@ -119418,7 +119418,16 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:130-169",
+      "locator": "line:130-165",
+      "sha256": "5f1780be6261a0bd1e0fd366710c3b5bc57fd99f9debdd6ab2f817345c975f75",
+      "excerpt": "## Give the local Home API its own account\n\nThe Linux Home API and Cog worker can use a separately selected non-Root account.\nAdd the optional `broker_client` o",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:166-205",
       "sha256": "3f58de226e0cf19c84282e5abdd81ea8b1256c92199137975c498c47f77b4cb4",
       "excerpt": "## Configure the separate native display service\n\nApplication recipes additionally require a Root-installed `potbot.native-gui/1`\nprofile. Its exact canonical b",
       "review_families": [
@@ -119427,7 +119436,7 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:170-188",
+      "locator": "line:206-224",
       "sha256": "9b4f94cec2f2d6eec9c216a8db11e26202ac66831ee85d86de441c50b2fbaff5",
       "excerpt": "## Verify the live route\n\nConnect uses a fresh challenge through native Syn over actual\nTCP/Noise/Yamux/GossipSub. It verifies two distinct enrolled leaf identi",
       "review_families": [
@@ -119436,7 +119445,7 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:189-230",
+      "locator": "line:225-266",
       "sha256": "1890771bec9b70412f2ec58aae17076c03bd8195b5aa51214b54bc77f1b8d432",
       "excerpt": "## Inspect installed recipes and run a checked Home task\n\n![Actual Python GUI native inventory and explicit task-run approval](../images/native-remote-use-inven",
       "review_families": [
@@ -119445,7 +119454,7 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:231-301",
+      "locator": "line:267-337",
       "sha256": "fa916429494f4b68e7a6697a006a29e80d96be80978385acb9e5d15c4fa3f9fe",
       "excerpt": "## Manage native application windows\n\nChoose **Manage application windows** on Use. The Python window lists installed\napplication recipes and original sessions,",
       "review_families": [
@@ -119454,7 +119463,7 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:302-394",
+      "locator": "line:338-430",
       "sha256": "f1d29ce7acbfe44c70954f7ee935600af8c91503d83c116d6b39fd395c1faff6",
       "excerpt": "## Evidence and remaining acceptance\n\nAt `5359f69`, 88 focused native contract, SQLite, socket and authority cases\npassed locally; six Linux-only startup cases ",
       "review_families": [
@@ -132298,8 +132307,8 @@
         {
           "path": "tests/integration/test_workflow_revalidation_supervision.py",
           "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
-          "sha256": "40eef2dd0c99d889c94c41ea7f4cd8b078b5a9383c16812339abe49afcdeff96",
-          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once."
+          "sha256": "13d244eae101ceb3bb1c01df0ba3cfdccad6dd8b3b4acf3acafb25f741da7251",
+          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required."
         }
       ],
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",
@@ -134038,7 +134047,8 @@
       "support_scope": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate.",
       "remaining": [
         "Independently trusted native production bundles, physical-host manifest and retained private enrollment/activation; fresh distinct-host tool/model and two-application recovery/revocation acceptance.",
-        "Measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review."
+        "Measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review.",
+        "Qualify the explicit local API UID/GID boundary and review the installed Windows Home-to-Linux handoff before physical acceptance."
       ],
       "next_action": "Finish current-head source CI, then trusted production packages/manifest and retained private setup; complete physical tool/model/two-application recovery/revocation, measured performance and accessibility before claiming completion.",
       "code": [
@@ -134129,8 +134139,8 @@
         {
           "path": "src/potbot/syn_release/remote_broker.py",
           "symbol": "NativeRouteOwner",
-          "sha256": "5ac61ed464a40b700e5fadbf2b7e20eceb2bb12a2ae2d2b66c1f8e6bdc94073e",
-          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker."
+          "sha256": "c9c87021c024e1525c797c683c4a7329dd347483f5245a69b70ada4e3fb3b631",
+          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker. Explicit local non-Root API UID/GID pins preserve the sole Root receiver and fresh grant checks. Exact-head disposable peer-credential acceptance is required."
         },
         {
           "path": "src/potbot/tools/native_remote_services.py",
@@ -134373,6 +134383,12 @@
           "symbol": "main",
           "sha256": "ad7e90a2b1c8821e4c0bd6ecc56eddcf07a0c6592325026d911c16110d625bd9",
           "basis": "Actual native Windows QPA or Linux XCB dock/frame/input-control/detach/restore/cleanup fixture with synthetic Xpra bitmap events; no real wire, Syn, physical host or performance claim."
+        },
+        {
+          "path": "tests/integration/test_native_remote_broker_linux.py",
+          "symbol": "test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation",
+          "sha256": "2ae538b9b9a3e803ebb6e1acc227c87de13f33c5cc81492cc6e25f1102323ef2",
+          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification."
         }
       ]
     },

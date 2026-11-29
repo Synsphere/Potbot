@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.domain.errors import IndeterminateExecutionError, ScopeDeniedError, StateMismatchError
+from potbot.syn_release.mesh_endpoint import _peer as peer_credentials
 from potbot.syn_release.mesh_endpoint import root_path
 from potbot.syn_release.native_client import native_client
 
@@ -37,6 +38,58 @@ METHODS = frozenset(
 
 
 @dataclass(frozen=True)
+class BrokerAccess:
+    """Root installs one exact primary UID/GID; supplemental groups confer no authority."""
+
+    uid: int = 0
+    gid: int = 0
+
+    @property
+    def socket_mode(self) -> int:
+        return 0o660 if self.uid else 0o600
+
+    @property
+    def directory_mode(self) -> int:
+        return 0o710 if self.uid else 0o700
+
+    def allows(self, uid: int, gid: int) -> bool:
+        return uid == 0 or (uid, gid) == (self.uid, self.gid)
+
+    def check_socket(self, info: os.stat_result) -> None:
+        if (
+            info.st_uid != 0
+            or not stat.S_ISSOCK(info.st_mode)
+            or stat.S_IMODE(info.st_mode) != self.socket_mode
+            or (self.uid and info.st_gid != self.gid)
+        ):
+            raise ScopeDeniedError("Native remote broker differs from its installed client access")
+
+    def check_directory(self, info: os.stat_result) -> None:
+        if (
+            info.st_uid != 0
+            or not stat.S_ISDIR(info.st_mode)
+            or stat.S_IMODE(info.st_mode) != self.directory_mode
+            or (self.uid and info.st_gid != self.gid)
+        ):
+            raise ScopeDeniedError("Native remote broker parent differs from its installed client")
+
+
+def broker_access(value: dict[str, Any]) -> BrokerAccess:
+    if "broker_client" not in value:
+        return BrokerAccess()
+    selected = value["broker_client"]
+    if (
+        type(selected) is not dict
+        or set(selected) != {"uid", "gid"}
+        or any(type(item) is not int or not 0 < item < 2**31 for item in selected.values())
+    ):
+        raise ScopeDeniedError(
+            "Native broker client requires one explicit non-Root primary UID/GID"
+        )
+    return BrokerAccess(**selected)
+
+
+@dataclass(frozen=True)
 class RemoteReply:
     result: dict[str, Any]
 
@@ -52,9 +105,12 @@ class NativeRouteProxy:
         protocol = native_client("operator_protocol")
         peer_uid, receive, send = protocol.peer_uid, protocol.receive, protocol.send
 
+        access = broker_access(self.profile.value)
+        if not access.allows(os.geteuid(), os.getegid()):
+            raise ScopeDeniedError("This process is not the installed native broker client")
         before = root_path(self.path)
-        if before.st_uid != 0 or not stat.S_ISSOCK(before.st_mode) or before.st_mode & 0o077:
-            raise ScopeDeniedError("Native remote broker is not a private Root endpoint")
+        access.check_directory(root_path(self.path.parent))
+        access.check_socket(before)
         nonce = secrets.token_hex(32)
         request = {
             "profile": PROFILE,
@@ -208,22 +264,24 @@ class NativeRouteOwner:
 
     def serve(self, stopped: Any, tick: Any) -> None:
         protocol = native_client("operator_protocol")
-        peer_uid, receive, send = protocol.peer_uid, protocol.receive, protocol.send
+        receive, send = protocol.receive, protocol.send
 
+        access = broker_access(self.profile.value)
         path = Path(self.profile.value["broker_socket"])
         if os.getuid() != 0:
             raise ScopeDeniedError("The native route broker requires the Root controller")
         info = root_path(path.parent)
-        if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077:
-            raise ScopeDeniedError("The native route broker parent must be private to Root")
+        access.check_directory(info)
         if path.exists() or path.is_symlink():
             raise ScopeDeniedError(
                 "Native route broker endpoint is already owned; reconcile its service"
             )
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
             listener.bind(str(path))
-            path.chmod(0o600)
+            os.chown(path, 0, access.gid)
+            path.chmod(access.socket_mode)
             owned = path.lstat()
+            access.check_socket(owned)
             listener.listen(8)
             listener.settimeout(0.2)
             try:
@@ -236,7 +294,8 @@ class NativeRouteOwner:
                     with channel:
                         channel.settimeout(20)
                         try:
-                            if peer_uid(channel) != 0:
+                            _pid, uid, gid = peer_credentials(channel)
+                            if not access.allows(uid, gid):
                                 continue
                             request = receive(channel)
                             send(channel, self.handle(request))

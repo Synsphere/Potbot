@@ -4,7 +4,7 @@ This is a source-candidate guide for [Potbot PR 118](https://github.com/Synspher
 and [Syn PR 58](https://github.com/Synsphere/syn/pull/58), following the
 [authenticated SSH and Prepare increment](rw03-authenticated-ssh-prepare.md).
 The complete remote-workspace feature remains in progress. Official Potbot
-0.5.0.dev19 and Syn 0.11.3 do not contain this increment.
+previews through 0.5.0.dev21 and Syn 0.11.3 do not contain this increment.
 
 ## Continue after Prepare
 
@@ -126,6 +126,42 @@ Administrator credentials remain in the operator. The target runner is
 `potbot remote-workspace run-native --profile ROOT_INSTALLED_TARGET_PROFILE`.
 Services must be installed from verified native release material before any
 of these commands are suitable for a real host.
+
+## Give the local Home API its own account
+
+The Linux Home API and Cog worker can use a separately selected non-Root account.
+Add the optional `broker_client` object with its exact positive integer `uid` and
+primary `gid` to the Root-installed Home profile. This changes that profile's
+canonical digest; review the matching connection and task pins again. Omitting
+the field preserves the Root-only endpoint used by earlier fixtures.
+
+The administrator installs the broker directory as Root-owned, with the selected
+client group and mode `0710`. The Root route owner creates its socket as
+Root-owned with that same group and mode `0660`. Other ancestors remain
+Root-owned without group or other write access. The API needs read access to the
+public Root-installed profile/cohort and their ancestors; custody files stay
+private. Set `POTBOT_REMOTE_COG_CONFIG` to that exact cohort in the Linux API and
+job-worker environments. The Root controller keeps its own native administrator
+credentials and setup capability.
+
+```mermaid
+flowchart LR
+    GUI[Python GUI] -->|Existing scoped HTTP API| API[Non-Root Linux Home API]
+    API -->|Pinned primary UID and GID| Broker[Root native route owner]
+    Broker -->|Current direct grant and authenticated Syn| Target[Native target]
+```
+
+*Deployment contract illustration. The receiver checks actual local peer UID/GID,
+the exact profile digest and Home scope, then reads current target authority.
+Supplementary group membership alone does not authorize a client. Windows GUI
+operation against this Linux API and the current Windows Home service's local
+handoff still require actual deployment acceptance; no Windows bridge is implied.*
+
+The source tests reject malformed account pins and changed socket ownership,
+group or permissions. The new disposable Linux lane exercises a real non-Root
+socket client, a foreign UID in the permitted group, a wrong primary group,
+changed profile pins and fresh revocation. Until that exact-head lane passes,
+these account-boundary changes remain unqualified source.
 
 ## Configure the separate native display service
 

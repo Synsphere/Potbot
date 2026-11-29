@@ -21,6 +21,7 @@ from potbot.domain.live_controls import digest, identity
 from potbot.domain.serialization import canonical_json
 from potbot.syn_release.contracts import document, fields
 from potbot.syn_release.native_client import native_client
+from potbot.syn_release.remote_broker import broker_access
 from potbot.syn_release.remote_route import NativeHostPins, NativeRemoteRoute
 from potbot.tools.native_workspace_executor import NativeOperation
 
@@ -142,8 +143,10 @@ class NativeRemoteProfile:
                 "route",
                 "agents",
                 "operations",
-            },
+            }
+            | ({"broker_client"} if type(value) is dict and "broker_client" in value else set()),
         )
+        broker_access(selected)
         if selected["profile"] != "potbot.native-remote-home/1":
             raise ScopeDeniedError("Unknown native remote Home profile")
         for key in (
