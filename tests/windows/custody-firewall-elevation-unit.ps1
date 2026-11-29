@@ -281,6 +281,10 @@ try {
             $rights = $adminRules[0].PipeAccessRights
             Assert-True (($rights -band [IO.Pipes.PipeAccessRights]::WriteData) -ne 0) `
                 'Administrators must be allowed to write the diagnostic receipt'
+            Assert-True (($rights -band [IO.Pipes.PipeAccessRights]::ReadAttributes) -ne 0) `
+                'The .NET client requires pipe metadata access under a different administrator'
+            Assert-True (($rights -band [IO.Pipes.PipeAccessRights]::ReadData) -eq 0) `
+                'Administrators must not gain permission to read receipt data'
             Assert-True (($rights -band [IO.Pipes.PipeAccessRights]::CreateNewInstance) -eq 0) `
                 'Administrators must not gain permission to create another pipe server instance'
         } finally {

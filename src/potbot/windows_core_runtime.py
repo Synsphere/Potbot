@@ -681,12 +681,15 @@ def _head(root: Path) -> str:
 
 
 def _sandbox_image_source(root: Path) -> str:
+    # The publishing workflow uses the main push SHA, including merge commits.
+    # Follow mainline history so a PR-only commit cannot supply the image tag.
     result = subprocess.run(
         [
             "git",
             "-C",
             str(root),
             "log",
+            "--first-parent",
             "-1",
             "--format=%H",
             "--",

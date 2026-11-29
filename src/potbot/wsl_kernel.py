@@ -40,7 +40,7 @@ ARTIFACT_LIMITS = {
 }
 _ARCHIVE_MEMBERS = {**ARTIFACT_LIMITS, MANIFEST: 8192, SIGNATURE: 128}
 _ARCHIVE_LIMIT = sum(_ARCHIVE_MEMBERS.values()) + 65536
-_RELEASE_ROOT = "https://github.com/kieransimkin/potbot/releases/download"
+_RELEASE_ROOT = "https://github.com/Synsphere/Potbot/releases/download"
 _ASSET_HOSTS = {"release-assets.githubusercontent.com", "objects.githubusercontent.com"}
 OPTIONS = ("CONFIG_TASKSTATS", "CONFIG_TASK_XACCT", "CONFIG_TASK_IO_ACCOUNTING")
 _BLOCK = 1024**2

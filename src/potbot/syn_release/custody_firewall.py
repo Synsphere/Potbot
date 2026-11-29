@@ -30,18 +30,16 @@ class _InspectionNeedsAdmin(CapabilityUnavailableError):
     """Windows denied read-only firewall/process inspection to the current user."""
 
 
-def _encode_command(source: str) -> str:
-    # Compress the fixed helper before encoding: nested RunAs launch commands
-    # otherwise exceed Windows' 32,767-character process command-line limit.
+def _compressed_loader(source: str) -> str:
+    # Compress both fixed scripts before placing them on Windows command lines.
     compressed = base64.b64encode(gzip.compress(source.encode("utf-8"), mtime=0)).decode("ascii")
-    loader = (
+    return (
         "$b=[Convert]::FromBase64String('" + compressed + "');"
         "$m=New-Object IO.MemoryStream(,$b);"
         "$g=New-Object IO.Compression.GZipStream($m,[IO.Compression.CompressionMode]::Decompress);"
         "$r=New-Object IO.StreamReader($g,[Text.Encoding]::UTF8);"
         "& ([ScriptBlock]::Create($r.ReadToEnd()))"
     )
-    return base64.b64encode(loader.encode("utf-16-le")).decode("ascii")
 
 
 def _encoded_script(
@@ -60,7 +58,7 @@ def _encoded_script(
         if mode != "Repair" or re.fullmatch(r"potbot-firewall-[0-9a-f]{32}", result_pipe) is None:
             raise ValueError("Invalid firewall result pipe")
         script += f" -ResultPipe '{result_pipe}'"
-    return _encode_command(script)
+    return base64.b64encode(_compressed_loader(script).encode("utf-16-le")).decode("ascii")
 
 
 def _run(
@@ -138,7 +136,7 @@ def _elevate(powershell: str, request: dict[str, Any]) -> int:
     # This carries firewall status only; no keystore protocol or data uses it.
     source = Path(__file__).with_name("custody_firewall_elevation.ps1").read_text(encoding="utf-8")
     wrapper = f"& {{\n{source}\n}} -EncodedRepair '{encoded}' -ResultPipe '{pipe_name}'"
-    result = _run(powershell, wrapper, timeout=180, command=True)
+    result = _run(powershell, _compressed_loader(wrapper), timeout=180, command=True)
     if result.returncode == 1223:
         return 1223
     detail = " ".join(result.stderr.split())[-3000:]
