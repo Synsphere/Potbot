@@ -37242,10 +37242,10 @@
     },
     {
       "path": ".github/workflows/native-remote.yml",
-      "sha256": "12becdcd353d5d1531f7e5dd1885a1b944e63f004c4b863e2f6bf3a8d47802b5",
+      "sha256": "31fdd3c6d18453c8398b6a06836fa67d5c60405c144cf7b4aefb74eeb7f9ebd6",
       "bytes": 9864,
       "kind": "narrative_text",
-      "text_sha256": "12becdcd353d5d1531f7e5dd1885a1b944e63f004c4b863e2f6bf3a8d47802b5",
+      "text_sha256": "31fdd3c6d18453c8398b6a06836fa67d5c60405c144cf7b4aefb74eeb7f9ebd6",
       "characters": 9864,
       "lines": 184,
       "interpretation": "source_content_not_runtime_evidence"
@@ -37611,7 +37611,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "a56c90d84975a1e70e9003a7adcd9f3d95b4c614472a121d3cff594cf9d0905b",
+  "review_sha256": "80c79939c0b1b034d2d493d64a6de7ebf5e648921df322a49daecfe41e0edc5d",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -134212,8 +134212,8 @@
         {
           "path": "src/potbot/desktop_remote_viewer_server.py",
           "symbol": "ViewerServer",
-          "sha256": "3bf43e1223d4adc55f5f49cd9518c972bed801491e07556fdf303313586c22d8",
-          "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python."
+          "sha256": "1318d1642aa0edeeb95070868f057245810579c4fa613dacf5c3d41fff7eb95c",
+          "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification."
         }
       ],
       "tests": [
@@ -134334,8 +134334,8 @@
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "2f6cf0db731b8e9e7eb8e49524dda73cc8707ae390721fce94b7fcf3f6a1c680",
-          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result."
+          "sha256": "2452f0643e4c56ba5de30a3ea6ac3fe32b261b4e12229e75f08d4069122b108e",
+          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification."
         },
         {
           "path": "tests/unit/test_native_applications.py",

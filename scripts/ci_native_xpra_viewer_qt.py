@@ -199,7 +199,13 @@ def main():
             )
         )
         type_key(docks["one"])
-        assert call("evidence")["oneKeys"] == before + "a"
+        after_release = call("evidence")["oneKeys"]
+        assert after_release == before + "a", (
+            "Released input changed the disposable key count: "
+            + str(len(after_release))
+            + " versus "
+            + str(len(before) + 1)
+        )
         args.output.mkdir(parents=True, exist_ok=True)
         assert parent.grab().save(str(args.output / "actual-xpra-application-windows.png"))
         receipt = {

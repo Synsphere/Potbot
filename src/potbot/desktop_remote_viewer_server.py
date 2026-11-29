@@ -196,13 +196,23 @@ class ViewerServer:
                     self.input_enabled = not result["viewOnly"]
                     self.changed(self.input_enabled)
                 if not pending:
-                    try:
-                        value = channel.recv(timeout=0.001)
-                    except TimeoutError:
-                        value = b""
-                    if not isinstance(value, bytes) or len(value) > 8 * 1024**2:
-                        raise NativeSettingsError("invalid_response")
-                    pending.extend(value)
+                    # Keep adjacent press/release packets together before a
+                    # slow RPC. One WebSocket message per RPC can stretch a
+                    # click into a held key. Preserve byte order and bounds;
+                    # empty-message floods cannot postpone the exchange.
+                    deadline = time.monotonic() + 0.002
+                    for _ in range(32):
+                        try:
+                            value = channel.recv(
+                                timeout=min(0.001, max(0, deadline - time.monotonic()))
+                            )
+                        except TimeoutError:
+                            break
+                        if not isinstance(value, bytes) or len(value) + len(pending) > 8 * 1024**2:
+                            raise NativeSettingsError("invalid_response")
+                        pending.extend(value)
+                        if len(pending) >= 2048 or time.monotonic() >= deadline:
+                            break
                 data = bytes(pending[:2048])
                 del pending[:2048]
                 result = self.api.viewer(

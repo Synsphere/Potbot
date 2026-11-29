@@ -160,3 +160,43 @@ def test_epoch_change_fences_the_original_viewer_without_replaying_any_input(rel
             channel.recv(timeout=3)
     assert gone.wait(3) and api.calls == ["exchange", "detach"]
     assert not server.input_enabled and server.stopped.is_set()
+
+
+@pytest.mark.parametrize(
+    "empty_flood", [False, True], ids=["paired-key-packets", "bounded-empty-flood"]
+)
+def test_ready_key_press_and_release_share_one_bounded_rpc(relay, monkeypatch, empty_flood):
+    from types import SimpleNamespace
+
+    import potbot.desktop_remote_viewer_server as implementation
+
+    server, api, _events, gone = relay
+    packets = deque([b""] * 40 if empty_flood else [b"press", b"release"])
+    reads, exchanges = [], []
+
+    class Channel:
+        def recv(self, *, timeout):
+            reads.append(timeout)
+            if not packets:
+                raise TimeoutError
+            return packets.popleft()
+
+        def close(self):
+            pass
+
+    original = api.viewer
+
+    def call(operation, value):
+        if operation == "exchange":
+            exchanges.append(base64.b64decode(value["data"], validate=True))
+            server.stopped.set()
+        return original(operation, value)
+
+    api.viewer = call
+    # Deterministic queued packets; the separate actual socket tests retain
+    # real byte ordering, chunk bounds, origin and one-use ticket coverage.
+    monkeypatch.setattr(implementation, "time", SimpleNamespace(monotonic=lambda: 1.0))
+    server.handle(Channel())
+    assert exchanges == ([b""] if empty_flood else [b"pressrelease"])
+    assert len(reads) == (32 if empty_flood else 3)
+    assert api.calls.count("detach") == 1 and gone.is_set()
