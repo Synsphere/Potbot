@@ -34,8 +34,14 @@ def _manager(tmp_path: Path, *, receipt: bool = True, registered: bool = True):
         _read_receipt=lambda: {"state": "ready"},
         _require_registration=verify,
         command=lambda executable, args: [
-            "owned-wsl.exe", "--distribution", host.DISTRO, "--user", "synoperator",
-            "--exec", executable, *args,
+            "owned-wsl.exe",
+            "--distribution",
+            host.DISTRO,
+            "--user",
+            "synoperator",
+            "--exec",
+            executable,
+            *args,
         ],
     )
     return manager, registration, calls
@@ -146,7 +152,9 @@ with _core_runtime_lock(Path(sys.argv[1])):
     time.sleep(30)
 """
     child = subprocess.Popen(
-        [sys.executable, "-c", code, str(lock)], stdout=subprocess.PIPE, text=True,
+        [sys.executable, "-c", code, str(lock)],
+        stdout=subprocess.PIPE,
+        text=True,
     )
     try:
         assert child.stdout is not None

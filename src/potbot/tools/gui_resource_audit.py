@@ -128,7 +128,12 @@ class GuiAuditFactory:
             runtime.ai_history_dir,
         )
         selected = [Path(root).resolve(strict=True) for root in guest_roots if root is not None]
-        assets = (config.audit_root, config.cgroup_root, config.strace, config.cgroup_join)
+        assets: tuple[Path, ...] = (
+            config.audit_root,
+            config.cgroup_root,
+            config.strace,
+            config.cgroup_join,
+        )
         if config.scoped_launcher is not None:
             assets = (*assets, config.scoped_launcher)
         for asset in assets:

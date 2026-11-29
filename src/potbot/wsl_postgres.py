@@ -28,9 +28,14 @@ _BUFFER_LIMIT = 64 * 1024
 _CONNECT_TIMEOUT = 3.0
 _FIRST_BYTE_TIMEOUT = 10.0
 _IDLE_TIMEOUT = 600.0
-_PRIVATE_NETWORKS = tuple(ipaddress.IPv4Network(cidr) for cidr in (
-    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
-))
+_PRIVATE_NETWORKS = tuple(
+    ipaddress.IPv4Network(cidr)
+    for cidr in (
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+    )
+)
 _CONFIG_ERROR = "The managed PostgreSQL authentication configuration could not be verified."
 
 
@@ -43,7 +48,9 @@ def _parameters(dsn: str) -> dict[str, str]:
             key: str(value) for key, value in conninfo_to_dict(dsn).items() if value is not None
         }
     except (ProgrammingError, TypeError, ValueError):
-        raise CapabilityUnavailableError("The application database connection is invalid.") from None
+        raise CapabilityUnavailableError(
+            "The application database connection is invalid."
+        ) from None
     host = result.get("host", "")
     if (
         not host
@@ -68,9 +75,13 @@ def _parameters(dsn: str) -> dict[str, str]:
         except ValueError:
             raise CapabilityUnavailableError("The database host address is invalid.") from None
         if (host.lower() in _LOOPBACK) != numeric.is_loopback:
-            raise CapabilityUnavailableError("The database host and address select different routes.")
+            raise CapabilityUnavailableError(
+                "The database host and address select different routes."
+            )
         if host.lower() in _LOOPBACK and address != "127.0.0.1":
-            raise CapabilityUnavailableError("The database address is not the native loopback endpoint.")
+            raise CapabilityUnavailableError(
+                "The database address is not the native loopback endpoint."
+            )
     return result
 
 
@@ -217,14 +228,18 @@ class PostgresRelay:
             if os.name == "nt":
                 exclusive = getattr(socket, "SO_EXCLUSIVEADDRUSE", None)
                 if exclusive is None:
-                    raise CapabilityUnavailableError("Exclusive database socket binding is unavailable.")
+                    raise CapabilityUnavailableError(
+                        "Exclusive database socket binding is unavailable."
+                    )
                 listener.setsockopt(socket.SOL_SOCKET, exclusive, 1)
             listener.bind((self.host, 0))
             listener.listen(_MAX_CONNECTIONS)
             listener.settimeout(0.2)
             self.port = listener.getsockname()[1]
             self._listener = listener
-            self._acceptor = threading.Thread(target=self._accept, name="potbot-db-accept", daemon=True)
+            self._acceptor = threading.Thread(
+                target=self._accept, name="potbot-db-accept", daemon=True
+            )
             self._acceptor.start()
         except BaseException:
             listener.close()
@@ -251,7 +266,10 @@ class PostgresRelay:
                     continue
                 self._channels.add(client)
                 worker = threading.Thread(
-                    target=self._connection, args=(client,), name="potbot-db-stream", daemon=True,
+                    target=self._connection,
+                    args=(client,),
+                    name="potbot-db-stream",
+                    daemon=True,
                 )
                 self._workers.add(worker)
                 # Start while holding the gate so close() never joins a thread
@@ -300,7 +318,8 @@ class PostgresRelay:
                         ended[destination] = True
                     events = (
                         selectors.EVENT_READ
-                        if readable[source] and len(pending[destination]) < _BUFFER_LIMIT else 0
+                        if readable[source] and len(pending[destination]) < _BUFFER_LIMIT
+                        else 0
                     ) | (selectors.EVENT_WRITE if pending[source] else 0)
                     try:
                         key = selector.get_key(source)
@@ -362,7 +381,9 @@ class PostgresRelay:
             raise CapabilityUnavailableError("The database relay has not completed shutdown.")
 
     def __exit__(
-        self, kind: type[BaseException] | None, error: BaseException | None,
+        self,
+        kind: type[BaseException] | None,
+        error: BaseException | None,
         traceback: TracebackType | None,
     ) -> None:
         self.close()

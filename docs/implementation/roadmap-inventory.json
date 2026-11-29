@@ -37300,7 +37300,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "f7bfae89f828fd5def0a88053457f0ddbde7d05d4eba2e0d01b061a0ccb62be1",
+  "review_sha256": "a33ff9781ea76a4d21b8d7d8e1e01214e056cf11877972f7c69f6459ebe8fc1e",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129780,7 +129780,7 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "d37cd2c81eaf052d9ea2ec93afe9724e90ca428abc9aba2b83646fbb4763d6cd",
+          "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
           "basis": "Source inspection of the installed debugger service and its focused tests"
         },
         {
@@ -132537,7 +132537,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "407bfc97f9292856e97b65652093040b3aa5f33f374b3bfab514e627d1c6a4fc",
+          "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {

@@ -18,9 +18,14 @@ def _operator_probe() -> str:
     tokens = shlex.split(tail.replace("\\\n", ""))
     # The first probe uses the installed venv as the actual service account.
     position = tokens.index("/usr/sbin/runuser")
-    assert tokens[position:position + 7] == [
-        "/usr/sbin/runuser", "-u", "synoperator", "--",
-        "$source_root/.venv/bin/python", "-I", "-B",
+    assert tokens[position : position + 7] == [
+        "/usr/sbin/runuser",
+        "-u",
+        "synoperator",
+        "--",
+        "$source_root/.venv/bin/python",
+        "-I",
+        "-B",
     ]
     assert tokens[position + 7] == "-c"
     return tokens[position + 8]
@@ -51,7 +56,9 @@ sys.meta_path.insert(0, MissingDatabaseAdapter())
     code += _operator_probe()
     result = subprocess.run(
         [sys.executable, "-I", "-B", "-c", code, str(source)],
-        capture_output=True, text=True, timeout=20,
+        capture_output=True,
+        text=True,
+        timeout=20,
     )
     if missing_adapter:
         assert result.returncode != 0

@@ -1,11 +1,10 @@
 """Apply permanent managed WSL legacy service migration from repository root."""
-from pathlib import Path
-import ast
-import subprocess
-import sys
 
-SOURCE = Path('src/potbot/wsl_core_runtime.py')
-TEST = Path('tests/unit/test_windows_core_runtime.py')
+import ast
+from pathlib import Path
+
+SOURCE = Path("src/potbot/wsl_core_runtime.py")
+TEST = Path("tests/unit/test_windows_core_runtime.py")
 HELPER = '''def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
     """Retire the standalone API/worker unit in the owned WSL distribution only."""
     runtime = f"/run/user/{service.pw_uid}"
@@ -47,7 +46,7 @@ HELPER = '''def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
 
 
 '''
-TESTS = '''
+TESTS = """
 
 @pytest.mark.skipif(os.name != "posix", reason="Linux-only WSL runtime module")
 @pytest.mark.parametrize("scenario", ["missing", "disabled", "legacy", "foreign", "failed-stop"])
@@ -86,27 +85,36 @@ def test_retire_legacy_user_service(monkeypatch, scenario):
     else:
         runtime._retire_legacy_user_service(service)
     assert calls == ([ ["disable", "--now", "potbot.service"] ] if scenario in {"legacy", "failed-stop"} else [])
-'''
+"""
+
 
 def replace_once(s, old, new):
     if s.count(old) != 1:
-        raise SystemExit('Expected source anchor missing or ambiguous: ' + old[:90])
+        raise SystemExit("Expected source anchor missing or ambiguous: " + old[:90])
     return s.replace(old, new, 1)
+
 
 def main():
     originals = {p: p.read_bytes() for p in (SOURCE, TEST)}
-    source = originals[SOURCE].decode('utf-8').replace('\r\n', '\n')
-    test = originals[TEST].decode('utf-8').replace('\r\n', '\n')
-    if '_retire_legacy_user_service' in source:
-        raise SystemExit('Migration already present; no files changed.')
-    source = replace_once(source, 'def _sha(path: Path) -> str:', HELPER + 'def _sha(path: Path) -> str:')
-    source = replace_once(source, '    service, auditor = _ensure_user()\n    python =', '    service, auditor = _ensure_user()\n    _qualification_stage("legacy-service-migration")\n    _retire_legacy_user_service(service)\n    python =')
+    source = originals[SOURCE].decode("utf-8").replace("\r\n", "\n")
+    test = originals[TEST].decode("utf-8").replace("\r\n", "\n")
+    if "_retire_legacy_user_service" in source:
+        raise SystemExit("Migration already present; no files changed.")
+    source = replace_once(
+        source, "def _sha(path: Path) -> str:", HELPER + "def _sha(path: Path) -> str:"
+    )
+    source = replace_once(
+        source,
+        "    service, auditor = _ensure_user()\n    python =",
+        '    service, auditor = _ensure_user()\n    _qualification_stage("legacy-service-migration")\n    _retire_legacy_user_service(service)\n    python =',
+    )
     test += TESTS
     for p, s in ((SOURCE, source), (TEST, test)):
         ast.parse(s, filename=str(p))
     for p, s in ((SOURCE, source), (TEST, test)):
-        p.write_bytes(s.replace('\n', '\r\n' if b'\r\n' in originals[p] else '\n').encode('utf-8'))
-    print('Patched managed WSL startup and regression tests. Review git diff and run tests.')
+        p.write_bytes(s.replace("\n", "\r\n" if b"\r\n" in originals[p] else "\n").encode("utf-8"))
+    print("Patched managed WSL startup and regression tests. Review git diff and run tests.")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

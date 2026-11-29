@@ -40,8 +40,11 @@ def _managed_context_scope(paths: Any, location: str) -> tuple[UUID, UUID, str]:
         with os.fdopen(fd, "rb") as stream:
             info = os.fstat(stream.fileno())
             if (
-                not stat.S_ISREG(info.st_mode) or info.st_uid != owner or info.st_nlink != 1
-                or info.st_mode & 0o077 or info.st_size > 8192
+                not stat.S_ISREG(info.st_mode)
+                or info.st_uid != owner
+                or info.st_nlink != 1
+                or info.st_mode & 0o077
+                or info.st_size > 8192
             ):
                 raise ValueError
             document = json.loads(stream.read(8193))
@@ -49,8 +52,10 @@ def _managed_context_scope(paths: Any, location: str) -> tuple[UUID, UUID, str]:
             not isinstance(document, dict)
             or set(document) != {"profile", "workspace_id", "principal_id", "schema"}
             or document["profile"] != "potbot.operator-context/1"
-            or any(not isinstance(document[name], str)
-                   for name in ("workspace_id", "principal_id", "schema"))
+            or any(
+                not isinstance(document[name], str)
+                for name in ("workspace_id", "principal_id", "schema")
+            )
         ):
             raise ValueError
         workspace, principal = UUID(document["workspace_id"]), UUID(document["principal_id"])

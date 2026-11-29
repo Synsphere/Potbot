@@ -29,13 +29,20 @@ def managed(tmp_path):
     (parent / "packages").mkdir()
     major = 16 if sys.platform == "win32" else 18
     (data / "PG_VERSION").write_text(str(major), encoding="ascii")
-    (parent / "managed.json").write_text(json.dumps({
-        "schema": native_postgres.VERSION,
-        "port": native_postgres.PORT,
-        "platform": native_postgres._platform(),
-        "postgres_major": major,
-    }), encoding="ascii")
-    (data / "postgresql.conf").write_text("# hba_file = 'ConfigDir/pg_hba.conf'\n", encoding="ascii")
+    (parent / "managed.json").write_text(
+        json.dumps(
+            {
+                "schema": native_postgres.VERSION,
+                "port": native_postgres.PORT,
+                "platform": native_postgres._platform(),
+                "postgres_major": major,
+            }
+        ),
+        encoding="ascii",
+    )
+    (data / "postgresql.conf").write_text(
+        "# hba_file = 'ConfigDir/pg_hba.conf'\n", encoding="ascii"
+    )
     (data / "postmaster.opts").write_text(
         f'"postgres" "-D" "{data}" "-c" "listen_addresses=127.0.0.1" "-c" "port=55436"',
         encoding="utf-8",
@@ -62,21 +69,24 @@ def test_remote_single_host_needs_no_local_installation(monkeypatch, tmp_path):
     assert relay.managed_loopback_target(dsn, root=tmp_path) is None
 
 
-@pytest.mark.parametrize("dsn", [
-    "host=127.0.0.1 port=5432 dbname=potbot user=app",
-    "host=127.0.0.1 port=55436 dbname=postgres user=app",
-    "host=127.0.0.1 port=55436 dbname=potbot user=potbot_admin",
-    "host=127.0.0.1 port=55436 dbname=potbot",
-    "host=127.0.0.2 port=55436 dbname=potbot user=app",
-    "host=127.0.0.1 hostaddr=192.168.1.3 port=55436 dbname=potbot user=app",
-    "host=localhost hostaddr=127.0.0.2 port=55436 dbname=potbot user=app",
-    "host=localhost hostaddr=::1 port=55436 dbname=potbot user=app",
-    "host=database.example hostaddr=127.0.0.1 port=55436 dbname=potbot user=app",
-    "host=127.0.0.1,192.168.1.3 port=55436 dbname=potbot user=app",
-    "host=127.0.0.1 port=55436,55437 dbname=potbot user=app",
-    "host=/tmp port=55436 dbname=potbot user=app",
-    "service=production host=127.0.0.1 port=55436 dbname=potbot user=app",
-])
+@pytest.mark.parametrize(
+    "dsn",
+    [
+        "host=127.0.0.1 port=5432 dbname=potbot user=app",
+        "host=127.0.0.1 port=55436 dbname=postgres user=app",
+        "host=127.0.0.1 port=55436 dbname=potbot user=potbot_admin",
+        "host=127.0.0.1 port=55436 dbname=potbot",
+        "host=127.0.0.2 port=55436 dbname=potbot user=app",
+        "host=127.0.0.1 hostaddr=192.168.1.3 port=55436 dbname=potbot user=app",
+        "host=localhost hostaddr=127.0.0.2 port=55436 dbname=potbot user=app",
+        "host=localhost hostaddr=::1 port=55436 dbname=potbot user=app",
+        "host=database.example hostaddr=127.0.0.1 port=55436 dbname=potbot user=app",
+        "host=127.0.0.1,192.168.1.3 port=55436 dbname=potbot user=app",
+        "host=127.0.0.1 port=55436,55437 dbname=potbot user=app",
+        "host=/tmp port=55436 dbname=potbot user=app",
+        "service=production host=127.0.0.1 port=55436 dbname=potbot user=app",
+    ],
+)
 def test_unsupported_targets_are_rejected_without_echoing_credentials(managed, dsn):
     root, _ = managed
     with pytest.raises(CapabilityUnavailableError) as error:
@@ -89,13 +99,16 @@ def test_native_target_without_owned_marker_is_rejected(tmp_path):
         relay.managed_loopback_target(_DSN, root=tmp_path)
 
 
-@pytest.mark.parametrize("entry", [
-    "host all all 127.0.0.1/32 trust",
-    "host all all 127.0.0.1/32 md5",
-    "host all all 127.0.0.1/32 password",
-    "include 'another.conf'",
-    "include_if_exists 'another.conf'",
-])
+@pytest.mark.parametrize(
+    "entry",
+    [
+        "host all all 127.0.0.1/32 trust",
+        "host all all 127.0.0.1/32 md5",
+        "host all all 127.0.0.1/32 password",
+        "include 'another.conf'",
+        "include_if_exists 'another.conf'",
+    ],
+)
 def test_native_hba_requires_scram_and_no_includes(managed, entry):
     root, data = managed
     (data / "pg_hba.conf").write_text(entry, encoding="ascii")
@@ -103,12 +116,15 @@ def test_native_hba_requires_scram_and_no_includes(managed, entry):
         relay.managed_loopback_target(_DSN, root=root)
 
 
-@pytest.mark.parametrize("name,entry", [
-    ("postgresql.conf", "hba_file = '/another/file'"),
-    ("postgresql.conf", "include 'another.conf'"),
-    ("postgresql.auto.conf", "include_dir 'another-directory'"),
-    ("postmaster.opts", '"postgres" "-c" "config_file=another.conf"'),
-])
+@pytest.mark.parametrize(
+    "name,entry",
+    [
+        ("postgresql.conf", "hba_file = '/another/file'"),
+        ("postgresql.conf", "include 'another.conf'"),
+        ("postgresql.auto.conf", "include_dir 'another-directory'"),
+        ("postmaster.opts", '"postgres" "-c" "config_file=another.conf"'),
+    ],
+)
 def test_effective_hba_cannot_be_redirected(managed, name, entry):
     root, data = managed
     (data / name).write_text(entry, encoding="ascii")
@@ -130,7 +146,7 @@ def test_symlinked_hba_is_not_accepted(managed):
 def test_rewrite_preserves_password_options_and_original_tls_hostname():
     dsn = (
         "host=localhost port=55436 dbname=potbot user=potbot_app_test "
-        "password='quote\\\' and space' sslmode=verify-full sslrootcert=/private/ca.pem "
+        "password='quote\\' and space' sslmode=verify-full sslrootcert=/private/ca.pem "
         "options='-c statement_timeout=30000' application_name=potbot"
     )
     expected = conninfo_to_dict(dsn)
@@ -140,16 +156,19 @@ def test_rewrite_preserves_password_options_and_original_tls_hostname():
     assert uri["password"] == "p@ss'word"
 
 
-@pytest.mark.parametrize("host,guest,target", [
-    ("0.0.0.0", "172.27.44.68", ("127.0.0.1", 55436)),
-    ("127.0.0.1", "172.27.44.68", ("127.0.0.1", 55436)),
-    ("169.254.1.1", "172.27.44.68", ("127.0.0.1", 55436)),
-    ("192.0.2.1", "172.27.44.68", ("127.0.0.1", 55436)),
-    ("240.0.0.1", "172.27.44.68", ("127.0.0.1", 55436)),
-    ("172.27.32.1", "172.27.32.1", ("127.0.0.1", 55436)),
-    ("172.27.32.1", "172.27.44.68", ("127.0.0.1", 22)),
-    ("172.27.32.1", "172.27.44.68", ("192.168.1.3", 55436)),
-])
+@pytest.mark.parametrize(
+    "host,guest,target",
+    [
+        ("0.0.0.0", "172.27.44.68", ("127.0.0.1", 55436)),
+        ("127.0.0.1", "172.27.44.68", ("127.0.0.1", 55436)),
+        ("169.254.1.1", "172.27.44.68", ("127.0.0.1", 55436)),
+        ("192.0.2.1", "172.27.44.68", ("127.0.0.1", 55436)),
+        ("240.0.0.1", "172.27.44.68", ("127.0.0.1", 55436)),
+        ("172.27.32.1", "172.27.32.1", ("127.0.0.1", 55436)),
+        ("172.27.32.1", "172.27.44.68", ("127.0.0.1", 22)),
+        ("172.27.32.1", "172.27.44.68", ("192.168.1.3", 55436)),
+    ],
+)
 def test_relay_cannot_be_used_as_an_arbitrary_service_proxy(host, guest, target):
     with pytest.raises(CapabilityUnavailableError):
         relay.PostgresRelay(host, guest, target=target)
@@ -225,7 +244,9 @@ def tcp(monkeypatch):
         backends.append(backend)
         monkeypatch.setattr(relay, "_NATIVE_PORT", backend.port)
         return backend, relay.PostgresRelay(
-            "127.0.0.1", "127.0.0.2", target=("127.0.0.1", backend.port),
+            "127.0.0.1",
+            "127.0.0.2",
+            target=("127.0.0.1", backend.port),
         )
 
     yield create
@@ -248,6 +269,7 @@ def test_real_tcp_concurrent_large_requests_and_half_closed_responses(tcp):
 
     backend, forwarder = tcp(handle)
     with forwarder:
+
         def request(number):
             payload = bytes(range(256)) * 2048 + bytes([number])
             with _connect(forwarder) as channel:
@@ -283,7 +305,10 @@ def test_server_half_close_does_not_discard_later_client_data(tcp):
 
 def test_other_peer_is_closed_before_connecting_to_backend(tcp):
     backend, forwarder = tcp(lambda channel: _read_all(channel))
-    with forwarder, socket.create_connection((forwarder.host, forwarder.port), timeout=2) as channel:
+    with (
+        forwarder,
+        socket.create_connection((forwarder.host, forwarder.port), timeout=2) as channel,
+    ):
         try:
             assert channel.recv(1) == b""
         except ConnectionResetError:

@@ -17,7 +17,7 @@ from potbot.domain.errors import CapabilityUnavailableError
 
 _WINDOWS = os.name == "nt"
 
-_SCRIPT = r'''
+_SCRIPT = r"""
 $ErrorActionPreference = 'Stop'
 $Request = ConvertFrom-Json ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('__REQUEST__')))
 $Owned = New-Object 'System.Collections.Generic.List[Object]'
@@ -197,7 +197,7 @@ public sealed class PotbotStopHandle : IDisposable {
 }
 catch { exit 21 }
 finally { foreach ($Handle in $Owned) { $Handle.Dispose() } }
-'''
+"""
 
 
 def stop_registered_task(root: Path, *, include_desktop: bool = False) -> None:
@@ -213,13 +213,21 @@ def stop_registered_task(root: Path, *, include_desktop: bool = False) -> None:
         "include_desktop": include_desktop,
         "caller_pid": os.getpid(),
     }
-    payload = base64.b64encode(json.dumps(request, ensure_ascii=True).encode("utf-8")).decode("ascii")
+    payload = base64.b64encode(json.dumps(request, ensure_ascii=True).encode("utf-8")).decode(
+        "ascii"
+    )
     command = _SCRIPT.replace("__REQUEST__", payload)
     encoded = base64.b64encode(command.encode("utf-16le")).decode("ascii")
     shell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     argv = [
-        str(shell), "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy",
-        "Bypass", "-EncodedCommand", encoded,
+        str(shell),
+        "-NoLogo",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-EncodedCommand",
+        encoded,
     ]
     if len(subprocess.list2cmdline(argv)) >= 32760:
         raise CapabilityUnavailableError("Potbot's Windows stop command exceeds its size limit.")
@@ -243,7 +251,8 @@ def stop_registered_task(root: Path, *, include_desktop: bool = False) -> None:
             "it was not stopped. Run stop.bat from its owning checkout."
         )
     if result.returncode != 0 or result.stdout.strip() not in {
-        b"POTBOT_TASK_STOP=absent", b"POTBOT_TASK_STOP=stopped",
+        b"POTBOT_TASK_STOP=absent",
+        b"POTBOT_TASK_STOP=stopped",
     }:
         raise CapabilityUnavailableError(
             "Windows could not verify every Potbot task/process identity or its exit. "
