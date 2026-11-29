@@ -2537,12 +2537,12 @@
     },
     {
       "path": "docs/startup.md",
-      "sha256": "93f6991df4eee96c531495f5b176264b0fcc6cfe7d07495f2cf1ace6d260344b",
-      "bytes": 17352,
+      "sha256": "6d95a6fd341bb9e7108f3c38842373c81f66ecd7327ab87f50a8e3ddf4e40db4",
+      "bytes": 17686,
       "kind": "narrative_text",
-      "text_sha256": "93f6991df4eee96c531495f5b176264b0fcc6cfe7d07495f2cf1ace6d260344b",
-      "characters": 17352,
-      "lines": 311,
+      "text_sha256": "6d95a6fd341bb9e7108f3c38842373c81f66ecd7327ab87f50a8e3ddf4e40db4",
+      "characters": 17686,
+      "lines": 317,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2657,12 +2657,12 @@
     },
     {
       "path": "docs/ui/xpra-seamless-integration.md",
-      "sha256": "17326719360c266758cc3417e512a272f70666e2bbba7fb0451e6d401ff7aed7",
-      "bytes": 11964,
+      "sha256": "8fcf6f31993bbac54bf992465eb2f9045c1b52e896c4e5870ac63052e542e116",
+      "bytes": 12192,
       "kind": "narrative_text",
-      "text_sha256": "17326719360c266758cc3417e512a272f70666e2bbba7fb0451e6d401ff7aed7",
-      "characters": 11830,
-      "lines": 214,
+      "text_sha256": "8fcf6f31993bbac54bf992465eb2f9045c1b52e896c4e5870ac63052e542e116",
+      "characters": 12058,
+      "lines": 217,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37279,10 +37279,10 @@
     },
     {
       "path": ".github/workflows/xpra-native-window-acceptance.yml",
-      "sha256": "f229a7cdc657a8aa3733b88b04a144e37e7a973d29a520fa494adeb7f000d615",
+      "sha256": "541c832d40a4961db9d0bb5cdfe2c9d0ce6f5f1911ea8f2e4a0a6a1f08c61b1c",
       "bytes": 5680,
       "kind": "narrative_text",
-      "text_sha256": "f229a7cdc657a8aa3733b88b04a144e37e7a973d29a520fa494adeb7f000d615",
+      "text_sha256": "541c832d40a4961db9d0bb5cdfe2c9d0ce6f5f1911ea8f2e4a0a6a1f08c61b1c",
       "characters": 5680,
       "lines": 140,
       "interpretation": "source_content_not_runtime_evidence"
@@ -37388,7 +37388,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "2689ee9f6fe20e4fb21c408d7b4d579d63f01c4101bea2a9ee89602c52fe16fe",
+  "review_sha256": "d7a22c07781544379d99aaf5e348b2b6835a9360c0b73450a276c0faafc3cb56",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -125632,8 +125632,8 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:13-60",
-      "sha256": "1e6e5ea675fed686a731e667280f6c03000c4f6fb476287d1a55c2858446f12a",
+      "locator": "line:13-65",
+      "sha256": "f6e4c68b1de0710257160bbe4b838eefed8878f6222e242d76efe3433f06a294",
       "excerpt": "## Starting the application\n\n| Platform | Entry point |\n| --- | --- |\n| Windows Command Prompt | `start.bat` |\n| Windows PowerShell 5.1 or PowerShell 7 | `.\\sta",
       "review_families": [
         "recovery",
@@ -125643,8 +125643,8 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:61-157",
-      "sha256": "8b0f1ee1d3a42d62d7134668b483aff4eb4e38ec8d7e1ec22ad6dbfd851dffe0",
+      "locator": "line:66-163",
+      "sha256": "157e3e6b3b8483db4d5601880e39ae328bb75769a5fbbdd8129c7ad9304318c6",
       "excerpt": "## Windows firewall and instance control\n\n`start.bat` and `start.ps1` check the Windows Firewall when the managed custody\nauthority is listening. The check uses",
       "review_families": [
         "recovery",
@@ -125654,7 +125654,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:158-212",
+      "locator": "line:164-218",
       "sha256": "0d1f9f21169bf862c2128defcdb6884970763bb8a2c07fb4ee11235101d8831a",
       "excerpt": "## PostgreSQL on first startup\n\nThe default launcher now configures the application rather than printing CLI help.\nIt uses a stored PostgreSQL admin connection ",
       "review_families": [
@@ -125665,7 +125665,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:213-247",
+      "locator": "line:219-253",
       "sha256": "cfb337c2297abc971da39a6cfb4c0e5025dea281ea0f35bc3eaf18e3c6bf3401",
       "excerpt": "## Integrated model downloader\n\nThe initial download profile is the already qualified standard embedding model:\n`Qwen/Qwen3-Embedding-0.6B`, revision\n`97b0c614b",
       "review_families": [
@@ -125676,7 +125676,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:248-271",
+      "locator": "line:254-277",
       "sha256": "258a0a8ca24ff6468d6a78c4aecdb901cc857c31e56320a608b219ec062450a3",
       "excerpt": "## Host services and platform qualification\n\nuv installs Python and Python packages. It cannot provision an operating-system\ncredential service, PostgreSQL serv",
       "review_families": [
@@ -125687,7 +125687,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:272-285",
+      "locator": "line:278-291",
       "sha256": "d5cead59adff211b3811f257cd9044a36cc88cdc0e1b8475fdd8d5882287b267",
       "excerpt": "## Implementation boundaries\n\n`credentials.py` owns the OS-vault adapter, credential selection, hidden prompts and\nsanitized connectivity probe. `startup.py` ow",
       "review_families": [
@@ -125698,7 +125698,7 @@
     },
     {
       "source": "docs/startup.md",
-      "locator": "line:286-311",
+      "locator": "line:292-317",
       "sha256": "9941250c63ef16e8aa229bdf5576659068a60c725b74258eae7a328932f86ef0",
       "excerpt": "## Diagnose a rejected PostgreSQL connection\n\nA failed first connection is not saved. The public error now includes a fixed\ndiagnostic label while keeping the c",
       "review_families": [
@@ -126751,9 +126751,9 @@
     },
     {
       "source": "docs/ui/xpra-seamless-integration.md",
-      "locator": "line:47-93",
-      "sha256": "6ada1b59432da59248e327252bdeae02f1b459aa034d7924d17a41458a8a38ec",
-      "excerpt": "## HTML5 client adaptation and licensing\n\nPinned upstream: [`Xpra-org/xpra-html5` at `3752e59b7bb3120a5f20794ce754b3b76ac96c4b`](https://github.com/Xpra-org/xpr",
+      "locator": "line:47-96",
+      "sha256": "3781fab97214372066f60ab90d7b3b2d14f48937088328c67248106929cfc271",
+      "excerpt": "## HTML5 client adaptation and licensing\n\nPinned upstream: [`Xpra-org/xpra-html5` at `ac907bc82f439080fa136c2acb05faf303f7b2af`](https://github.com/Xpra-org/xpr",
       "review_families": [
         "browser",
         "frontend"
@@ -126761,9 +126761,9 @@
     },
     {
       "source": "docs/ui/xpra-seamless-integration.md",
-      "locator": "line:94-106",
-      "sha256": "8553b741d6d496d292b5ea1a4656466a2ecf756ef93a3460690bf37c6903fd4d",
-      "excerpt": "### Prepare the pinned source\n\n```bash\ngit clone https://github.com/Xpra-org/xpra-html5.git external/xpra-html5\ngit -C external/xpra-html5 checkout 3752e59b7bb3",
+      "locator": "line:97-109",
+      "sha256": "13e700696dfe54c3d5e596e8914e9dd3b1a228a5716fe61409ac865b2b6f7d25",
+      "excerpt": "### Prepare the pinned source\n\n```bash\ngit clone https://github.com/Xpra-org/xpra-html5.git external/xpra-html5\ngit -C external/xpra-html5 checkout ac907bc82f43",
       "review_families": [
         "browser",
         "frontend"
@@ -126771,7 +126771,7 @@
     },
     {
       "source": "docs/ui/xpra-seamless-integration.md",
-      "locator": "line:107-149",
+      "locator": "line:110-152",
       "sha256": "126a4ba9ee8f51a994874d12820d7fb4367ed3946d4a33e01640dbb93ff95285",
       "excerpt": "## Native workspace session\n\nInstall Xpra 6.3+ with Xdummy/Xorg support, `xauth`, and Potbot's `web` extras\non the Linux execution host. No Xvfb dependency is r",
       "review_families": [
@@ -126781,7 +126781,7 @@
     },
     {
       "source": "docs/ui/xpra-seamless-integration.md",
-      "locator": "line:150-176",
+      "locator": "line:153-179",
       "sha256": "b994fcb8f53c8999d6e863eb5a65be23b325bdeb020eaed1d6d301bcd7d64f20",
       "excerpt": "## Verification and acceptance\n\n- Python: `PYTHONPATH=src python -m pytest -q tests/integration/test_xpra_native_bridge.py tests/integration/test_xpra_vendor_co",
       "review_families": [
@@ -126791,7 +126791,7 @@
     },
     {
       "source": "docs/ui/xpra-seamless-integration.md",
-      "locator": "line:177-189",
+      "locator": "line:180-192",
       "sha256": "a959fe724d6649ddfbfbc93902765714994b17f16ce74dfe4dad0defa6bad9ec",
       "excerpt": "## Remaining optimizations and qualification\n\n1. Verify Xpra 6.3+ launcher options, Xorg/Xdummy resources and Unix WebSocket\n   upgrade against a real packaged ",
       "review_families": [
@@ -126801,7 +126801,7 @@
     },
     {
       "source": "docs/ui/xpra-seamless-integration.md",
-      "locator": "line:190-214",
+      "locator": "line:193-217",
       "sha256": "b1986ce04958a931889c4152987d3f0bcc041b44dc8426074e1d2f5ecf0ec87d",
       "excerpt": "## UI-7: multiple docked application windows and frame pacing\n\nThe Xpra connection is **one per workspace**, not one per Git repository. A\nnew dockable **Xpra a",
       "review_families": [

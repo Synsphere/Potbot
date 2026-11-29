@@ -25,7 +25,7 @@ function ConvertTo-PotbotNativeArgument([AllowEmptyString()][string] $Value) {
     return '"' + $Escaped + '"'
 }
 
-function Invoke-PotbotProcess([string] $Executable, [string[]] $Arguments) {
+function Invoke-PotbotProcess([string] $Executable, [string[]] $Arguments, [switch] $CaptureOutput) {
     if ($PotbotStopEvent -and $PotbotStopEvent.WaitOne(0)) {
         throw [System.OperationCanceledException]::new('Potbot startup was cancelled by stop.bat.')
     }
@@ -36,12 +36,18 @@ function Invoke-PotbotProcess([string] $Executable, [string[]] $Arguments) {
     foreach ($Name in @('TEMP', 'TMP', 'TMPDIR', 'POTBOT_TEMP_ROOT')) {
         $Info.EnvironmentVariables[$Name] = $PotbotTemporaryRoot
     }
-    # Inherit all three console streams: keyring onboarding must retain stdin.
+    # Preserve console input for keyring onboarding. Capture only interpreter discovery.
     $Info.RedirectStandardInput = $false
-    $Info.RedirectStandardOutput = $false
+    $Info.RedirectStandardOutput = $CaptureOutput.IsPresent
+    if ($CaptureOutput) { $Info.StandardOutputEncoding = [Text.Encoding]::UTF8 }
     $Info.RedirectStandardError = $false
     $Process = [System.Diagnostics.Process]::Start($Info)
     try {
+        if ($CaptureOutput) {
+            $Output = $Process.StandardOutput.ReadToEnd().Trim()
+            $Process.WaitForExit()
+            return @{ Code = $Process.ExitCode; Output = $Output }
+        }
         $Process.WaitForExit()
         return $Process.ExitCode
     }
@@ -143,13 +149,28 @@ try {
     $env:POTBOT_PROJECT_ROOT = $PotbotRoot
     $env:UV_PROJECT_ENVIRONMENT = Join-Path $PotbotRoot '.venv'
     if (-not $env:UV_CACHE_DIR) { $env:UV_CACHE_DIR = Join-Path $PotbotRoot '.potbot\cache\uv' }
-    if (-not $env:UV_PYTHON_INSTALL_DIR) { $env:UV_PYTHON_INSTALL_DIR = Join-Path $PotbotRoot '.potbot\runtime\python' }
+    if (-not $env:UV_PYTHON_INSTALL_DIR) {
+        $LocalAppData = [Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData)
+        if (-not $LocalAppData) { throw 'Windows local application data is unavailable.' }
+        $env:UV_PYTHON_INSTALL_DIR = Join-Path $LocalAppData 'Potbot\runtime\python'
+    }
 
     Write-PotbotProgress '2/4 Ensuring managed Python 3.12 (download progress follows when needed)'
     $Code = Invoke-PotbotProcess $PotbotUv @('python', 'install', '3.12', '--no-bin', '--no-registry')
     if ($Code -ne 0) { exit $Code }
+    $ManagedPython = Invoke-PotbotProcess $PotbotUv @('python', 'find', '--system', '--no-project', '--managed-python', '--no-python-downloads', '3.12') -CaptureOutput
+    if ($ManagedPython.Code -ne 0) { exit $ManagedPython.Code }
+    if (-not [IO.Path]::IsPathRooted($ManagedPython.Output) -or -not (Test-Path -LiteralPath $ManagedPython.Output -PathType Leaf)) {
+        throw 'The installed managed Python executable could not be identified.'
+    }
+    # Windows Firewall matches the real process image, including the target of a uv junction.
+    $VersionedPython = Invoke-PotbotProcess $ManagedPython.Output @('-I', '-B', '-X', 'utf8', '-c', 'import os, sys; print(os.path.realpath(sys.executable, strict=True))') -CaptureOutput
+    if ($VersionedPython.Code -ne 0) { exit $VersionedPython.Code }
+    if (-not [IO.Path]::IsPathRooted($VersionedPython.Output) -or -not (Test-Path -LiteralPath $VersionedPython.Output -PathType Leaf)) {
+        throw 'The versioned managed Python executable could not be identified.'
+    }
     Write-PotbotProgress '3/4 Installing locked Python dependencies and all runtime extras'
-    $Code = Invoke-PotbotProcess $PotbotUv @('sync', '--project', $PotbotRoot, '--locked', '--all-extras', '--no-dev', '--python', '3.12', '--managed-python')
+    $Code = Invoke-PotbotProcess $PotbotUv @('sync', '--project', $PotbotRoot, '--locked', '--all-extras', '--no-dev', '--python', $VersionedPython.Output, '--managed-python')
     if ($Code -ne 0) { exit $Code }
     Write-PotbotProgress '4/4 Starting Potbot'
     if ($PotbotRuntimeEvent) { $PotbotRuntimeEvent.Set() | Out-Null }

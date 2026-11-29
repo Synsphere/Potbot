@@ -21,8 +21,13 @@ through to the same Python entry point, `potbot.startup`.
 Each script reports four stages: find or install uv 0.12.23; obtain managed Python
 3.12; synchronize `uv.lock` and every Python runtime extra; start Potbot. uv's own
 download/install progress remains visible. The scripts use the project `.venv`,
-with bootstrap binaries and caches under `.potbot/`. They do not change the user's
-global PATH. `UV_CACHE_DIR` and `UV_PYTHON_INSTALL_DIR` can select preexisting caches.
+with the uv binary and package cache under `.potbot/`. On Windows, managed Python
+uses the current user's local application-data directory under
+`Potbot/runtime/python`. The launcher follows uv's interpreter alias to the
+versioned executable before syncing the checkout's virtual environment. Windows
+Firewall can then match the executable that actually owns the database relay.
+Launchers leave global PATH alone. `UV_CACHE_DIR` and `UV_PYTHON_INSTALL_DIR`
+override the defaults.
 
 The runtime installation is equivalent to:
 
@@ -69,6 +74,7 @@ authority.
 If the WSL TCP probe succeeds, startup does not request administrator access.
 When a repair is needed, only a separate firewall helper requests UAC elevation.
 The desktop, service and keystore authority keep the original user's identity.
+The helper runs with its console hidden after the UAC prompt.
 The helper rechecks the live endpoint and effective firewall policy after UAC
 approval. It can disable ordinary local inbound TCP application block rules
 matching the actual listener executable, and creates or updates a Potbot rule
@@ -84,8 +90,8 @@ On Windows PowerShell 5.1, the launcher waits on the elevated helper's process
 handle instead of using `Start-Process -Wait` across the UAC boundary. The helper
 returns its final result through a temporary local diagnostic pipe. Errors,
 including the failing operation, PowerShell error identifier and HRESULT, appear
-in Potbot's main service log even after the elevated window closes. The result
-channel carries firewall diagnostics only. It connects before any repair, so
+in Potbot's main service log. The result channel carries firewall diagnostics
+only. It connects before any repair, so
 accepting an abandoned prompt cannot start a new firewall update.
 Cancelled pipe operations receive at most one second of cleanup time; their
 completion event stays alive until the background callback has signaled it.

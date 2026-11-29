@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -18,13 +19,15 @@ from typing import TYPE_CHECKING
 
 from potbot.dependencies import project_root
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
+from potbot.tools.temporary import TemporaryDirectory
 
 if TYPE_CHECKING:
     from potbot.service import ServiceConfig
 
 XPRA_PORT = 8766
 UI_ORIGIN = "http://127.0.0.1:3100"
-XPRA_HTML5_COMMIT = "3752e59b7bb3120a5f20794ce754b3b76ac96c4b"
+# The last upstream HTML5 revision before the protocol 7 upgrade interoperates with the managed Xpra 6.x server.
+XPRA_HTML5_COMMIT = "ac907bc82f439080fa136c2acb05faf303f7b2af"
 
 
 def _private_write(path: Path, document: dict[str, object]) -> Path:
@@ -54,8 +57,13 @@ def ensure_xpra_html5(root: Path | None = None) -> Path:
     root = project_root() if root is None else root
     output = root / "frontend" / "public" / "xpra-html5"
     revision = output / "UPSTREAM-REVISION"
-    if revision.is_file() and revision.read_text("utf-8").strip() == XPRA_HTML5_COMMIT:
+    if output.is_symlink() or revision.is_symlink():
+        raise CapabilityUnavailableError("Xpra HTML5 client path cannot be a symbolic link")
+    installed = revision.read_text("utf-8").strip() if revision.is_file() else ""
+    if installed == XPRA_HTML5_COMMIT:
         return output
+    if output.exists() and not re.fullmatch(r"[0-9a-f]{40}", installed):
+        raise CapabilityUnavailableError("Xpra HTML5 client destination is not a generated tree")
     git = shutil.which("git")
     script = root / "frontend" / "scripts" / "prepare-xpra-html5.py"
     if not git or not script.is_file():
@@ -88,18 +96,34 @@ def ensure_xpra_html5(root: Path | None = None) -> Path:
     )
     if checkout.returncode:
         raise CapabilityUnavailableError("Pinned Xpra HTML5 revision is unavailable")
-    prepared = subprocess.run(
-        [sys.executable, str(script), "--upstream", str(source), "--output", str(output)],
-        cwd=root,
-        check=False,
-        timeout=120,
-    )
-    if (
-        prepared.returncode
-        or not revision.is_file()
-        or revision.read_text("utf-8").strip() != XPRA_HTML5_COMMIT
-    ):
-        raise CapabilityUnavailableError("Pinned Xpra HTML5 preparation failed")
+    # Prepare and validate the new tree before touching an installed client.
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".xpra-html5-", dir=output.parent) as temporary:
+        staged = Path(temporary) / "new"
+        prepared = subprocess.run(
+            [sys.executable, str(script), "--upstream", str(source), "--output", str(staged)],
+            cwd=root,
+            check=False,
+            timeout=120,
+        )
+        staged_revision = staged / revision.name
+        if (
+            prepared.returncode
+            or not staged_revision.is_file()
+            or staged_revision.read_text("utf-8").strip() != XPRA_HTML5_COMMIT
+        ):
+            raise CapabilityUnavailableError("Pinned Xpra HTML5 preparation failed")
+        previous = output.with_name(Path(temporary).name + ".previous")
+        if installed:
+            output.rename(previous)
+        try:
+            staged.rename(output)
+        except OSError:
+            if installed:
+                previous.rename(output)
+            raise
+        if installed:
+            shutil.rmtree(previous)
     return output
 
 
