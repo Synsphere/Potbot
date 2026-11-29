@@ -272,6 +272,45 @@ def test_sandbox_image_source_is_git_derived_and_tracks_workflow_triggers() -> N
     assert all(character in "0123456789abcdef" for character in value)
 
 
+def test_sandbox_image_source_uses_the_mainline_merge_commit(tmp_path: Path) -> None:
+    def git(*args: str) -> str:
+        return subprocess.check_output(
+            [
+                "git",
+                "-c",
+                "user.name=Potbot test",
+                "-c",
+                "user.email=test@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                *args,
+            ],
+            cwd=tmp_path,
+            text=True,
+        ).strip()
+
+    git("init", "-b", "main")
+    image_input = tmp_path / "sandbox" / "Dockerfile"
+    image_input.parent.mkdir()
+    image_input.write_text("FROM scratch\n", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-m", "Initial published image")
+    first_source = git("rev-parse", "HEAD")
+    assert _sandbox_image_source(tmp_path) == first_source
+
+    git("checkout", "-b", "image-pr")
+    image_input.write_text("FROM scratch\nLABEL test=changed\n", encoding="utf-8")
+    git("add", ".")
+    git("commit", "-m", "Update image input in PR")
+    git("checkout", "main")
+    git("merge", "--no-ff", "image-pr", "-m", "Merge image PR")
+    published_source = git("rev-parse", "HEAD")
+    assert _sandbox_image_source(tmp_path) == published_source
+
+    git("commit", "--allow-empty", "-m", "Unrelated main commit")
+    assert _sandbox_image_source(tmp_path) == published_source
+
+
 def test_wsl_runtime_resolves_synsphere_signed_image_instead_of_hard_coding_digest() -> None:
     root = project_root()
     source = (root / "src/potbot/wsl_core_runtime.py").read_text(encoding="utf-8")
