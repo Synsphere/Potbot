@@ -193,11 +193,14 @@ class WorkflowMemoryService:
         if (
             not isinstance(token, str)
             or not 32 <= len(token) <= 4096
+            or any(not 33 <= ord(char) <= 126 for char in token)
             or (
                 control
                 and (
                     not isinstance(presented, str)
-                    or not hmac.compare_digest(token.encode(), presented.encode())
+                    or len(presented) != len(token)
+                    or not presented.isascii()
+                    or not hmac.compare_digest(token, presented)
                 )
             )
         ):
@@ -347,6 +350,8 @@ class WorkflowMemoryService:
             ).fetchone()
             if prior is not None:
                 decision = _checked_decision(dict(prior), token)
+                if decision["proposal_sha256"] != proposal_sha256:
+                    raise StateMismatchError("Workflow memory decision differs from its proposal")
                 if (decision["decision"] != "rejected") != approve:
                     raise RevisionConflictError("Workflow memory decision already recorded")
                 return decision

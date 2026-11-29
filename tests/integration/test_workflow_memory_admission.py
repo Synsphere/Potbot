@@ -15,8 +15,9 @@ from potbot.domain.errors import RevisionConflictError, ScopeDeniedError, StateM
 from potbot.domain.syn import SynRef
 from potbot.memory.workflow_admission import NOTICE, WorkflowMemoryService
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
-from potbot.persistence.database import provision_principal
+from potbot.persistence.database import Database, migrate, provision_principal, provision_workspace
 from potbot.persistence.outbox import FixtureWorker, Outbox
+from potbot.persistence.schema import application_migrations
 from potbot.workspace_sandbox import load_workspace_sandbox
 from tests.integration.test_task_execution import checked, selected_native
 
@@ -108,6 +109,8 @@ def test_verified_workflow_requires_exact_operator_decision_and_keeps_outbox_pri
 
     value, _, memory, _ = rig
     graph_id, _ = _workflow(rig, "verified")
+    with pytest.raises(RevisionConflictError, match="reviewed evidence"):
+        _propose(rig, graph_id, digest="0" * 64)
     proposal = _propose(rig, graph_id)
     revision, item = UUID(proposal["revision_id"]), UUID(proposal["item_id"])
     reopened = WorkflowMemoryService(
@@ -117,6 +120,8 @@ def test_verified_workflow_requires_exact_operator_decision_and_keeps_outbox_pri
     assert reopened.head(value.actor, item)["head"] is None
     with pytest.raises(ScopeDeniedError, match="operator authority"):
         _decide(rig, proposal, token="x" * 32)
+    with pytest.raises(ScopeDeniedError, match="operator authority"):
+        _decide(rig, proposal, token="é" * len(value.token[0]))
     with pytest.raises(RevisionConflictError, match="exact retained proposal"):
         _decide(rig, proposal, digest="0" * 64)
     decision = _decide(rig, proposal)
@@ -234,3 +239,36 @@ def test_direct_sql_decision_without_native_proof_cannot_be_read_as_accepted(rig
         )
     with pytest.raises(StateMismatchError, match="decision verification failed"):
         memory.head(value.actor, UUID(proposal["item_id"]))
+
+
+def test_workflow_memory_migration_preserves_existing_events_and_outbox(app_env):
+    from psycopg.conninfo import conninfo_to_dict
+
+    schema = "workflow_memory_upgrade"
+    migrations = application_migrations()
+    assert migrations[-1].name == "workflow_memory_schema"
+    assert migrate(app_env.admin_dsn, schema, migrations[:-1])[-1] == migrations[-2].version
+    workspace = provision_workspace(app_env.admin_dsn, schema, "pre-memory workspace")
+    role = conninfo_to_dict(app_env.db.dsn)["user"]
+    actor = provision_principal(app_env.admin_dsn, schema, role, workspace)
+    application = Database(app_env.db.dsn, schema=schema)
+    outbox = Outbox(application)
+    notice = outbox.publish(actor, key="pre-memory", event_type="fixture_notice", details={})
+    job_id = UUID(notice["job_id"])
+    before = outbox.inspect(actor, job_id)
+
+    assert migrate(app_env.admin_dsn, schema)[-1] == migrations[-1].version
+    assert outbox.inspect(actor, job_id) == before
+    with application.transaction(actor) as connection:
+        assert (
+            connection.execute(
+                "SELECT event_type FROM evidence_events WHERE id=%s", (UUID(notice["event_id"]),)
+            ).fetchone()["event_type"]
+            == "fixture_notice"
+        )
+        assert (
+            connection.execute("SELECT count(*) AS count FROM memory_admissions").fetchone()[
+                "count"
+            ]
+            == 0
+        )
