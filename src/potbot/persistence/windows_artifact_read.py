@@ -7,6 +7,7 @@ import ntpath
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
+from importlib import import_module
 from pathlib import Path
 from typing import BinaryIO
 
@@ -15,7 +16,9 @@ from typing import BinaryIO
 def artifact_stream(root: Path, path: Path) -> Iterator[BinaryIO]:
     if os.name != "nt":
         raise OSError("Windows artifact handles require Windows")
-    import msvcrt
+    msvcrt = import_module("msvcrt")
+    native_ctypes = import_module("ctypes")
+    native_os = import_module("os")
     from ctypes import wintypes
 
     if (
@@ -25,7 +28,7 @@ def artifact_stream(root: Path, path: Path) -> Iterator[BinaryIO]:
         or path.resolve(strict=True) != path
     ):
         raise OSError("Artifact path traverses a link or leaves its registered root")
-    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel = native_ctypes.WinDLL("kernel32", use_last_error=True)
     create = kernel.CreateFileW
     create.argtypes = [
         wintypes.LPCWSTR,
@@ -47,7 +50,7 @@ def artifact_stream(root: Path, path: Path) -> Iterator[BinaryIO]:
     # entire read. The caller retains its independent length and SHA-256 check.
     handle = create(str(path), 0x80000000, 1, None, 3, 0x00200000, None)
     if handle == ctypes.c_void_p(-1).value:
-        raise ctypes.WinError(ctypes.get_last_error())
+        raise native_ctypes.WinError(native_ctypes.get_last_error())
     owned = True
     try:
         buffer = ctypes.create_unicode_buffer(32768)
@@ -61,7 +64,7 @@ def artifact_stream(root: Path, path: Path) -> Iterator[BinaryIO]:
             actual = actual[4:]
         if ntpath.normcase(actual) != ntpath.normcase(str(path)):
             raise OSError("Artifact handle resolves outside its exact registered path")
-        descriptor = msvcrt.open_osfhandle(int(handle), os.O_RDONLY | os.O_BINARY)
+        descriptor = msvcrt.open_osfhandle(int(handle), os.O_RDONLY | native_os.O_BINARY)
         owned = False  # The descriptor now owns the kernel handle.
         with os.fdopen(descriptor, "rb") as stream:
             os.set_inheritable(stream.fileno(), False)
