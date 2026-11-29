@@ -91,8 +91,11 @@ class SynOperatorDeployment(SynPublicCommands):
                     str(python),
                     "-I",
                     "-B",
-                    "-m",
-                    "syn.operator.enrollment_session",
+                    "-c",
+                    (
+                        "from syn.operator.enrollment_session import main; "
+                        "raise SystemExit(main())"
+                    ),
                     "--config",
                     str(self.state_dir / "operator.json"),
                 ],

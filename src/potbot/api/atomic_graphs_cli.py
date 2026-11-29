@@ -50,6 +50,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     stop = commands.add_parser("interrupt", help="fence future dispatch and cancel linked jobs")
     stop.add_argument("graph_id", type=UUID)
     stop.add_argument("--confirm", action="store_true", required=True)
+    proposal = commands.add_parser("memory-propose", help="retain a verified workflow proposal")
+    proposal.add_argument("graph_id", type=UUID)
+    proposal.add_argument("--review-sha256", required=True)
+    proposal.add_argument("--snapshot-id", required=True, type=UUID)
+    proposal.add_argument("--subject-ref", required=True)
+    proposal.add_argument("--item-key", required=True)
+    proposal.add_argument("--expected-head", type=UUID)
+    for name in ("memory-approve", "memory-reject"):
+        decision = commands.add_parser(name, help=name.removeprefix("memory-") + " a proposal")
+        decision.add_argument("revision_id", type=UUID)
+        decision.add_argument("--proposal-sha256", required=True)
+        decision.add_argument("--confirm", required=True, action="store_true")
+    memory_inspect = commands.add_parser("memory-inspect", help="read a proposal and its decision")
+    memory_inspect.add_argument("revision_id", type=UUID)
+    memory_head = commands.add_parser("memory-head", help="read the current accepted workflow")
+    memory_head.add_argument("item_id", type=UUID)
     args = parser.parse_args(argv)
 
     from potbot.api.operations_cli import _setup_token
@@ -59,6 +75,35 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         database, context = database_context(args)
+        if args.command.startswith("memory-"):
+            from potbot.memory.workflow_admission import WorkflowMemoryService
+
+            memory = WorkflowMemoryService(database)
+            if args.command == "memory-propose":
+                result = memory.propose(
+                    context,
+                    args.snapshot_id,
+                    args.subject_ref,
+                    args.item_key,
+                    args.graph_id,
+                    args.review_sha256,
+                    args.expected_head,
+                    setup_token=_setup_token(),
+                )
+            elif args.command in {"memory-approve", "memory-reject"}:
+                result = memory.decide(
+                    context,
+                    args.revision_id,
+                    args.proposal_sha256,
+                    approve=args.command == "memory-approve",
+                    setup_token=_setup_token(),
+                )
+            elif args.command == "memory-inspect":
+                result = memory.inspect(context, args.revision_id)
+            else:
+                result = memory.head(context, args.item_id)
+            print(json.dumps(result, sort_keys=True), flush=True)
+            return 0
         service = AtomicGraphService(database)
         pump = AtomicGraphPump(service)
         if args.command == "list":

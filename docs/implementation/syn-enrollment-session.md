@@ -36,6 +36,12 @@ uncertain mutation. The context manager closes its exact owned child and the
 upstream controller relocks on normal EOF. Native broker loss and expiry close
 the authorization independently.
 
+The controller is launched by importing its published `main` entry point in
+the verified isolated interpreter. This preserves the canonical authorization
+class used by Syn maintenance. Executing its class-defining module as `__main__`
+would create a second class and reject an otherwise valid scoped session. A
+real child-process regression checks this boundary without native credentials.
+
 Each separately encrypted Agent keystore still owns its initial private
 password setup or unlock. Keep those Syn sessions alive for the intended
 deployment lifetime. Restarting them requires their native unlock again. This
