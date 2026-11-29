@@ -49,6 +49,6 @@ in a rate or 20% in tail latency or cost is an investigation signal.
 
 The report keeps decision IDs and original evidence references. Private prompt
 and response text stay in their existing owners. Use the report to select
-follow-up through the existing benchmark runner and its explicit paid-call cap.
-Scheduling, installed deployment measurements and promotion require their
-separate gates. Generating the report has no dispatch or routing authority.
+follow-up through [budgeted benchmark repeats](r7-5-b-budgeted-benchmark-repeats.md)
+and the existing benchmark runner. Installed deployment measurements and
+promotion retain separate gates. Generating the report has no dispatch or routing authority.
