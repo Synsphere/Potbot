@@ -6,6 +6,7 @@ on:
       - .github/workflows/pixelcue-worker-image.yml
       - sandbox/image/pixelcue.Dockerfile
       - sandbox/image/check_pixelcue_runtime.py
+      - sandbox/image/pixelcue-entrypoint.sh
       - sandbox/image/requirements-pixelcue.*
       - src/potbot/tools/pixelcue_worker.py
   workflow_dispatch:

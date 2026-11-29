@@ -93328,9 +93328,12 @@
       },
       {
         "path": ".github/workflows/pixelcue-worker-image.yml",
-        "sha256": "1090b6a1ac02f1dfdd309ebf389d0d960c02cd9ae700475da4c0302ffd4d9163",
-        "scope": "Build the fixed Python 3.13 PixelCue CPU worker from a signed immutable Potbot system image; exercise real OCR, video and missing-model behavior before optional main publication.",
-        "qualification_limit": "Image-build smoke and publication only; actual WSL rootfs, native Syn cohort, one-use grants and audited task execution remain independent deployment gates."
+        "sha256": "25934e2b73e82543bf07f8c7e1354129f8db97076600fd805822167523c79a6c",
+        "scope": "Build the fixed Python 3.13 PixelCue CPU worker from a signed immutable system image; exercise unprivileged image/video OCR using build-only models, then omit every model-weight layer from the published image.",
+        "qualification_limit": "Image-build smoke and publication only; actual WSL rootfs, native Syn cohort, one-use grants and audited task execution remain independent deployment gates.",
+        "name": "PixelCue worker image",
+        "state": "active",
+        "at_reviewed_base": false
       }
     ],
     "baseline_checks": {
