@@ -1,6 +1,7 @@
 """Native Xpra permission dispatch using synthetic server hooks and Root records."""
 
 import copy
+import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -50,6 +51,7 @@ def display():
             self.cleared = 0
 
         def clear_keys_pressed(self):
+            assert threading.current_thread() is threading.main_thread()
             assert not self.readonly
             self.cleared += 1
 
@@ -252,3 +254,26 @@ def test_unrestricted_startup_or_unexpected_feature_cannot_install_the_server(
             SimpleNamespace(readonly=unsafe != "readwrite_startup", backend="x11"), "seamless"
         )
     assert not ready()
+
+
+def test_parser_packets_never_release_x11_keys_outside_the_main_loop(display):
+    server, selected, state, _gate, watchdog, _class = display
+    state["value"] = selected
+    server.process_packet(None, ["key-action"])
+    assert not server.readonly
+    state["now"] += timedelta(seconds=26)
+    errors = []
+
+    def parse():
+        try:
+            server.process_packet(None, ["buffer-refresh"])
+        except Exception as error:
+            errors.append(error)
+
+    parser = threading.Thread(target=parse)
+    parser.start()
+    parser.join(2)
+    assert not parser.is_alive() and not errors
+    assert server.cleared == 0
+    watchdog()
+    assert server.readonly and server.cleared == 1

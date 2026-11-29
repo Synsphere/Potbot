@@ -187,7 +187,8 @@ def install_guard(
     original_dispatch = server_class.process_packet
 
     def dispatch(server: Any, proto: Any, packet: Any) -> Any:
-        update(server)
+        # Xpra dispatch runs on its parser thread. X11 key release belongs to
+        # the UI handlers and the main-loop watchdog, never this thread.
         if packet and packet[0] in BLOCKED_PACKETS:
             return None
         return original_dispatch(server, proto, packet)

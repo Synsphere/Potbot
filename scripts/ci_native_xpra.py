@@ -175,6 +175,13 @@ def qt_acceptance(display, project, output, native=None):
     route = DirectFixtureRoute()
     native_stopped, native_errors = threading.Event(), []
     native_worker = None
+    metrics = {
+        "calls": 0,
+        "exchange_calls": 0,
+        "roundtrip_seconds": 0.0,
+        "max_roundtrip_seconds": 0.0,
+        "received_base64_characters": 0,
+    }
     if native is not None:
         from syn_client.remote_rpc import Endpoint, NativeCarrier
 
@@ -190,7 +197,20 @@ def qt_acceptance(display, project, output, native=None):
 
         def handle_native(method, params, receipt):
             assert receipt["envelope"]["header"]["node"] == native["node_hashes"][0]
-            return dispatch(method, params).result
+            try:
+                return dispatch(method, params).result
+            except Exception as error:
+                print(
+                    json.dumps(
+                        {
+                            "native_fixture_target_method": method,
+                            "error": type(error).__name__,
+                            "detail": str(error) if isinstance(error, ScopeDeniedError) else None,
+                        }
+                    ),
+                    flush=True,
+                )
+                raise
 
         def serve_native():
             try:
@@ -202,7 +222,18 @@ def qt_acceptance(display, project, output, native=None):
 
         class NativeFixtureRoute(DirectFixtureRoute):
             def call(self, method, params):
+                started = time.monotonic()
                 reply = endpoints[0].call(native["node_hashes"][1], method, params, timeout=5)
+                elapsed = time.monotonic() - started
+                metrics["calls"] += 1
+                metrics["roundtrip_seconds"] += elapsed
+                metrics["max_roundtrip_seconds"] = max(metrics["max_roundtrip_seconds"], elapsed)
+                if method == "stream.exchange":
+                    metrics["exchange_calls"] += 1
+                    metrics["received_base64_characters"] += len(reply.result.get("data", ""))
+                assert reply.packet["ok"] is True, (
+                    "Native fixture refused " + method + ": " + str(reply.result.get("code"))
+                )
                 assert (
                     reply.native_receipt["envelope"]["header"]["node"] == native["node_hashes"][1]
                 )
@@ -292,7 +323,7 @@ def qt_acceptance(display, project, output, native=None):
     try:
         if native_worker is not None:
             native_worker.start()
-        subprocess.run(
+        completed = subprocess.run(
             [
                 "/usr/sbin/runuser",
                 "-u",
@@ -310,9 +341,11 @@ def qt_acceptance(display, project, output, native=None):
                 "--output",
                 str(output),
             ],
-            check=True,
+            check=False,
             timeout=90,
         )
+        # Do not serialize the one-use private gateway token in argv on failure.
+        assert completed.returncode == 0, "Actual Qt/Xpra acceptance process failed"
         assert json.loads((output / "actual-xpra-client.json").read_bytes())[
             "actual_Qt_HTML5_decode"
         ]
@@ -325,6 +358,7 @@ def qt_acceptance(display, project, output, native=None):
         native_stopped.set()
         if native_worker is not None:
             native_worker.join(5)
+            print(json.dumps({"native_fixture_rpc_metrics": metrics}), flush=True)
             assert not native_worker.is_alive() and not native_errors, native_errors
         stream.fence()
     assert not watcher.is_alive() and not thread.is_alive()

@@ -1,4 +1,4 @@
-"""Actual Qt decoder and input over a disposable real Xpra stream; no Syn claim."""
+"""Actual Qt decoder and input; each receipt labels its disposable transport."""
 
 from __future__ import annotations
 
@@ -156,6 +156,13 @@ def main():
         until(lambda: call("evidence")["oneKeys"] == before + "a")
         viewer.toggle_input()
         until(lambda: not viewer.input_enabled)
+        until(
+            lambda: all(
+                "Read only"
+                in (js(dock.view.page(), "document.querySelector('footer').textContent") or "")
+                for dock in docks.values()
+            )
+        )
         type_key(docks["one"])
         assert call("evidence")["oneKeys"] == before + "a"
         args.output.mkdir(parents=True, exist_ok=True)
@@ -166,6 +173,7 @@ def main():
             "real_Xpra_window_pixels": 2,
             "actual_pointer_keyboard_through_decoder": True,
             "view_only_and_input_release": True,
+            "release_visible_read_only": True,
             "native_Syn_stream": metadata["nativeSyn"],
             "physical_hosts": False,
             "performance_qualified": False,

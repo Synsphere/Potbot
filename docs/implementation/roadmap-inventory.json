@@ -37562,7 +37562,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "9de55fcb1bf390faa7c172e8a5c2ab7f4d58914dabc290572c3f588496073fc4",
+  "review_sha256": "03762dcd05ed8d2ff984b36763902478b35ac7328a130cf6fb675d08d658b3f9",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133806,7 +133806,7 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "ed5252645c62e91b321023f99383476bf767e6bf32324bf9ba2742c30119aae3",
+          "sha256": "6036b4cab0aa46acc328172eef9f7892311c3445601ed70f303b8518dcd59ae2",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
@@ -133952,13 +133952,13 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "bdbe5dc71c7ec6297799f8d10e39e2910c664142d67d003b10c32b1e2fb629de",
+          "sha256": "9558da339158fd0a52688f156498c20510fbbe119715377f3f186e7de979a396",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
         },
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "c3a82bbf27aa0ea4d84cf6a1654afc9815d7abe2741c332de134b4a438b400b1",
+          "sha256": "9e34015e62b6cee76c737b3490a3fbf69e6ea032b3ac8eae3eb24ad384ddc625",
           "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
         },
         {
