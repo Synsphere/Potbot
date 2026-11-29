@@ -9,9 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
-import selectors
 import subprocess
-import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -25,12 +23,13 @@ from .agent_runtime import runtime_view
 from .agent_sandbox import prepared_launch
 from .commands import SynPublicCommands
 from .contracts import Policy, canonical, digest, document
+from .private_session import PrivateSynSession
 from .store import SynReleaseStore, _directory, _write_new, native_platform, private_read
 
 GROUP_ROLLOVER_OPERATIONS = {"prepare-group-rollover", "apply-group-rollover"}
 
 
-class AgentSession:
+class AgentSession(PrivateSynSession):
     """One owned namespace/session; the controlling TTY belongs to Syn only."""
 
     def __init__(
@@ -39,39 +38,12 @@ class AgentSession:
         *,
         group_rollover: bool = False,
         handoff_recovery: bool = False,
+        initial_group_recovery: bool = False,
     ):
-        self.process = process
+        super().__init__(process)
         self.group_rollover = group_rollover
         self.handoff_recovery = handoff_recovery
-        self.buffer = bytearray()
-        self.initial: dict[str, Any] | None = None
-
-    @property
-    def healthy(self) -> bool:
-        return self.process.poll() is None
-
-    def read(self, *, timeout: int = 120) -> dict[str, Any]:
-        if self.process.stdout is None:
-            raise StateMismatchError("Syn private session has no public response pipe")
-        deadline = time.monotonic() + timeout
-        with selectors.DefaultSelector() as selector:
-            selector.register(self.process.stdout, selectors.EVENT_READ)
-            while b"\n" not in self.buffer:
-                if self.process.poll() is not None:
-                    raise StateMismatchError("Syn private Agent session exited; deployment fenced")
-                if time.monotonic() >= deadline:
-                    raise StateMismatchError("Syn Agent response exceeded its deadline")
-                if not selector.select(0.1):
-                    continue
-                part = os.read(self.process.stdout.fileno(), min(4096, 65538 - len(self.buffer)))
-                if not part:
-                    raise StateMismatchError("Syn Agent closed its public response pipe")
-                self.buffer.extend(part)
-                if len(self.buffer) > 65537:
-                    raise StateMismatchError("Syn Agent public response exceeded its bound")
-        line, _, remainder = self.buffer.partition(b"\n")
-        self.buffer[:] = remainder
-        return document(bytes(line), canonical_only=True)
+        self.initial_group_recovery = initial_group_recovery
 
     def exchange(self, operation: str, payload: object = None) -> dict[str, Any]:
         if (
@@ -89,6 +61,10 @@ class AgentSession:
             }
             and not (self.group_rollover and operation in GROUP_ROLLOVER_OPERATIONS)
             and not (self.handoff_recovery and operation == "recover")
+            and not (
+                self.initial_group_recovery
+                and operation in {"prepare-group-recovery", "adopt-group-recovery"}
+            )
         ):
             raise ScopeDeniedError("Unknown explicit Syn Agent maintenance operation")
         raw = canonical({"operation": operation, "payload": payload})
@@ -97,25 +73,6 @@ class AgentSession:
         self.process.stdin.write(raw + b"\n")
         self.process.stdin.flush()
         return self.read(timeout=30)
-
-    def stop(self) -> None:
-        if self.process.stdin is not None:
-            try:
-                self.process.stdin.close()
-            except BrokenPipeError:
-                pass
-        try:
-            self.process.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            # This exact Popen child is the only process this controller owns.
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait(timeout=5)
-        if self.process.stdout is not None:
-            self.process.stdout.close()
 
     def observe(self, proof: dict[str, Any], *, owner_uid: int) -> dict[str, Any]:
         """Measure only this owned process tree; never scan the host process list."""
@@ -340,6 +297,11 @@ class SynAgentDeployment(SynPublicCommands):
                 group_rollover=self.group_rollover,
                 handoff_recovery="syn.agent-adoption-recovery/1"
                 in self.policy.value["required_profiles"],
+                initial_group_recovery=(
+                    "syn.agent-initial-group-recovery/1" in self.policy.value["required_profiles"]
+                    and "explicit-initial-group-recovery"
+                    in self.policy.value["required_capabilities"]
+                ),
             )
             try:
                 initial = session.read()

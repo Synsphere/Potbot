@@ -1,5 +1,11 @@
 # Deploying the native Syn operator
 
+For the current optional [scoped enrollment session](syn-enrollment-session.md),
+one native owner decision covers the exact Agent pledges and current group
+epoch. Its signed upstream controller keeps the private authorization token
+inside Syn. Existing independent Agent keystores still require their own initial
+private unlock; source fixtures do not prove installed activation.
+
 SYN-R03 adds host provisioning, explicit bootstrap, authenticated attachment
 and user-service supervision. Upstream Syn 0.2.0 was signed, published and
 accepted against the reviewed Potbot controller on Linux and both Mac

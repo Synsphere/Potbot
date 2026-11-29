@@ -66,6 +66,49 @@ class SynOperatorDeployment(SynPublicCommands):
         self.store._tool(python)
         return receipt, python
 
+    @contextmanager
+    def enrollment_session(self, scope: dict[str, Any]) -> Iterator[Any]:
+        """Use the signed upstream controller; no private bearer leaves Syn."""
+        from .enrollment_session import SynEnrollmentSession
+
+        if (
+            not {"syn.enrollment-session/1", "syn.operator-enrollment-controller/1"}
+            <= set(self.policy.value["required_profiles"])
+            or "scoped-enrollment-session" not in self.policy.value["required_capabilities"]
+        ):
+            raise ScopeDeniedError("Enrollment sessions require explicit signed Syn contracts")
+        with self._supervisor_lock():
+            receipt, python = self._installation()
+            record = self._registered()
+            if record["installation"] != receipt["directory"]:
+                raise StateMismatchError("Enrollment package differs from operator registration")
+            if self.policy_path is not None and (
+                Policy.parse(private_read(self.policy_path)).fingerprint != self.policy.fingerprint
+            ):
+                raise StateMismatchError("Operator trust policy changed before enrollment")
+            process = subprocess.Popen(
+                [
+                    str(python),
+                    "-I",
+                    "-B",
+                    "-m",
+                    "syn.operator.enrollment_session",
+                    "--config",
+                    str(self.state_dir / "operator.json"),
+                ],
+                cwd=self.root,
+                env=self._environment(),
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+            session = SynEnrollmentSession(process)
+            try:
+                session.begin(scope, expected_operator=record["base_public_key_hash"])
+                yield session
+            finally:
+                session.stop()
+
     def unlock(self) -> None:
         _, python = self._installation()
         # Explicit interactive handoff to verified Syn. Potbot never reads the

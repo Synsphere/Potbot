@@ -739,6 +739,12 @@
           "sha256": "4f1926eb38f0e1b270305a41496d8ef60281a9e3b18a40f297412eb03d7eece6",
           "symbol_sha256": "0a8938aac30822e28f241d7cad550f218fc33ad084548fd8963d8726ec8fde23",
           "basis": "Read verification retains the exact signed PDF process/profile evidence without spawning a parser."
+        },
+        {
+          "path": "src/potbot/tools/scoped_launcher.py",
+          "symbol": "_scope",
+          "sha256": "cb0c41c471c6b3fbb06d3d1202a5cb76f9ce0351622bd43402121e6f1de0954b",
+          "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
         }
       ],
       "tests": [
@@ -900,6 +906,12 @@
           "sha256": "880ef435acbcc45696e6672f8ce8f336994be6482e95537790fc2a3b9fac408e",
           "symbol_sha256": "d13add9a0b027c2c67d631631261576cad26781f2feaf9a406d585a1d3133134",
           "basis": "Mandatory CI profile gate exercises actual pinned PDF parsing, table text and page spans under real isolation; a hosted local environment restriction is not a passed native gate."
+        },
+        {
+          "path": "tests/unit/test_scoped_provision.py",
+          "symbol": "test_wsl_shared_nested_mounts_are_removed_from_scope_only",
+          "sha256": "a583ea452ae028ac9ed082260933b9b1c1dc09891f4abd95a375bc5501b117c5",
+          "basis": "Scoped stacked-share fixture; real WSL namespace qualification is retained separately in the owning task."
         }
       ],
       "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result.",
@@ -1537,13 +1549,13 @@
         {
           "path": "src/potbot/syn_release/operator.py",
           "symbol": "SynOperatorDeployment",
-          "sha256": "68d627710b605e2742011efd4cd26b799c67fb3fdc9de2bbc84795e492b5a55a",
+          "sha256": "599c60b5b4b1ac6a65768e6b03de73431f07ddaaa57fe1f1e983ec58a28e8f30",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
           "path": "src/potbot/syn_release/agent.py",
           "symbol": "AgentSession",
-          "sha256": "5f2aeebf363fe1a480fef09cdb52677750235a2c74d8ecf45a180281b8a31693",
+          "sha256": "7656be1276c23d20354d5851cbee1eb8aa17f2582ec234c312ef596b498bb5cd",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -1555,8 +1567,14 @@
         {
           "path": "src/potbot/syn_release/operator_transition.py",
           "symbol": "switch_release",
-          "sha256": "ca48844d04820c4cd4e62a6cc4220966a6f5c98400f6b750c3c5b4905ef173e2",
+          "sha256": "33be731f05d4a95b3691e8267a06ed0f25c4456f0b732007069f0d6cd3dbba07",
           "basis": "Atomic operator release selection with two upstream preflight checks."
+        },
+        {
+          "path": "src/potbot/syn_release/enrollment_session.py",
+          "symbol": "SynEnrollmentSession",
+          "sha256": "d5cdb3ff390957c43b6d407b0a20e40fd20ec66fdacb37ea8dccbafe1f5d3776",
+          "basis": "Bounded public/encrypted controller adapter; independent native authorization and release gates remain required."
         }
       ],
       "tests": [
@@ -1589,6 +1607,12 @@
           "symbol": "database",
           "sha256": "c783a052ad256297ea5c51e67d104684d290d8bd93615c0ee0729142fe7c5df0",
           "basis": "Packaged Alembic migration and older-package readback against disposable PostgreSQL."
+        },
+        {
+          "path": "tests/unit/test_syn_enrollment_session.py",
+          "symbol": "test_lost_reply_fences_session_before_any_replay",
+          "sha256": "60604c62ba5ac150b99d7477243f630ea414499fb208cbd8d3a20460c2bac5b6",
+          "basis": "Synthetic lost-reply regression, not a production consent or live custody receipt."
         }
       ],
       "assessment": "SYN-R01-R04 now have actual signed release acquisition and native operator/Agent deployment paths. Official Syn 0.4.0 consumer acceptance passed at its recorded source; successful package installation alone supplies no Cog execution authority. SYN-R06 adds side-by-side package staging without selecting an active runtime. Reviewed native operator pairs also support atomic package reselection over retained state. SYN-R07 adds policy-gated rollover commands and verifies the selected epoch through the installed client. Official-package execution remains a separate gate. T05-B/R7.1 follow-on: Defers new Syn-dependent implementation and rollout at the user's request until Syn is ready for a release, while continuing application-level agentic improvements.",
@@ -73862,7 +73886,7 @@
     },
     {
       "path": "docs/implementation/syn-operator-deployment.md",
-      "sha256": "221b985276a734c7ad2691762a82e297ebff50d8974aaa3b9367b88763450bff",
+      "sha256": "77257b550570f5b7c4a57a9848e08f8b94a6ee12cd69ec58392560db63c86a0f",
       "families": [
         "syn-release"
       ],
@@ -73870,35 +73894,35 @@
       "assessment": "Records official native operator deployment, managed WSL registration recovery and verified controller selection. Native custody, authenticated attachment and worker admission retain their independent verification.",
       "narrative": [
         {
-          "locator": "line:1-32",
-          "sha256": "c359089dee5c476da141ce6cf96446d4637b1ceaac0fa4e606919225dd56b6d3",
+          "locator": "line:1-38",
+          "sha256": "8cee4c3f0b1f62e11d513422ae9cfec4a52c7824bed30eea651879621cb114a5",
           "families": [
             "syn-release"
           ]
         },
         {
-          "locator": "line:33-75",
+          "locator": "line:39-81",
           "sha256": "8eaca057573d5ca4e4bbd3a5a765307366b438b4f5fc434abf7ab4fe14783f45",
           "families": [
             "syn-release"
           ]
         },
         {
-          "locator": "line:76-111",
+          "locator": "line:82-117",
           "sha256": "4c8b0a7b267f1ee53281620689f66a6de60bf9e7340454474c837194e58092d4",
           "families": [
             "syn-release"
           ]
         },
         {
-          "locator": "line:112-148",
+          "locator": "line:118-154",
           "sha256": "aa572c34484fc70c3c19628a3091a3164749ba2bfad484ee2cd2594369613e5d",
           "families": [
             "syn-release"
           ]
         },
         {
-          "locator": "line:149-189",
+          "locator": "line:155-195",
           "sha256": "c5f0f78f73353a9ea97e8a0f22d626a89a502000ffc2036c0a732eb114add076",
           "families": [
             "syn-release"
@@ -83870,6 +83894,73 @@
         "native-remote-workspaces"
       ],
       "sha256": "32c7594630a4ac17152f156029e84bb7086c22aacceee0d93cc455803178826d",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/syn-enrollment-session.md",
+      "sha256": "8b6a91443ab86244140c2708955bd6b62738c5dad1fa050f6c0dea346108c4ef",
+      "families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ],
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "assessment": "Documents the signed scoped enrollment controller and explicit same-key initial-group recovery. Public/encrypted fixture and native namespace receipts remain distinct from private installed acceptance and ordinary Cog execution.",
+      "narrative": [
+        {
+          "locator": "line:1-45",
+          "sha256": "476000c7138d2773f2fa6fc3d1423484c69ae6fc2ff0f0e065b413b375f4c86c",
+          "families": [
+            "syn-release",
+            "syn-mesh",
+            "recovery",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:46-64",
+          "sha256": "a351e94a47d68460df20359f028269af849b15058b8e54841bc498d97d798e94",
+          "families": [
+            "syn-release",
+            "syn-mesh",
+            "recovery",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:65-74",
+          "sha256": "21a3582f9e24a422620cc1d6d3209d4cb52b33e87c2f76ff4053428d1bbf5841",
+          "families": [
+            "syn-release",
+            "syn-mesh",
+            "recovery",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:75-91",
+          "sha256": "381375a26f80ca212a3b7d2ba07348bd4caa16ff99c693344467d01ba66c24c4",
+          "families": [
+            "syn-release",
+            "syn-mesh",
+            "recovery",
+            "sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/implementation/media/syn-enrollment-session.svg",
+      "sha256": "c41b22de57afb74d1a5c0b901be1f947afc809683ad878a3cad6c0229e7c2ee6",
+      "families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ],
+      "disposition": "illustration_not_runtime_evidence",
+      "assessment": "Generated protocol illustration; private prompts are deliberately excluded. This is not a deployment capture.",
       "narrative": []
     }
   ],

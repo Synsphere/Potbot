@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="530" viewBox="0 0 1120 530" role="img" aria-labelledby="title desc">
+<title id="title">One native unlock within an exact enrollment session</title>
+<desc id="desc">A generated protocol illustration shows one Windows owner decision, a live scoped broker, two separately unlocked Agent keystores, retained group recovery and explicit relock boundaries. It is not deployment evidence.</desc>
+<defs><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e8eef8} .h{font-size:25px;font-weight:600}.b{font-size:17px}.s{font-size:14px;fill:#b6c6de}.box{fill:#183047;stroke:#6ca9ce;stroke-width:2}.hold{fill:#3b293c;stroke:#e1a476;stroke-width:2}.line{fill:none;stroke:#83cbb5;stroke-width:3;marker-end:url(#arrow)}</style><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#83cbb5"/></marker></defs>
+<rect width="1120" height="530" rx="18" fill="#0c1826"/>
+<text x="32" y="45" class="h">One unlock, with a defined scope and lifetime</text>
+<text x="32" y="74" class="s">Generated protocol illustration · separate from native acceptance</text>
+<rect x="32" y="112" width="270" height="118" rx="12" class="box"/>
+<text x="52" y="143" class="b">Windows owner</text><text x="52" y="173" class="s">Approves operator, network,</text><text x="52" y="197" class="s">group, epoch and Agent pledges</text>
+<path d="M302 171 H367" class="line"/>
+<rect x="374" y="106" width="340" height="160" rx="12" class="box"/>
+<text x="394" y="139" class="b">Owned custody broker</text><text x="394" y="171" class="s">Exact target and transcript checks</text><text x="394" y="197" class="s">Live private session bearer</text><text x="394" y="223" class="s">No permanent scope expansion</text>
+<path d="M714 149 H789" class="line"/><path d="M714 224 H789" class="line"/>
+<rect x="796" y="106" width="290" height="78" rx="12" class="box"/><text x="816" y="137" class="b">Agent A native keystore</text><text x="816" y="162" class="s">Retained selected leaf + receiver</text>
+<rect x="796" y="202" width="290" height="78" rx="12" class="box"/><text x="816" y="233" class="b">Agent B native keystore</text><text x="816" y="258" class="s">Separate private unlock and keys</text>
+<rect x="374" y="310" width="340" height="100" rx="12" class="box"/><path d="M544 266 V302" class="line"/>
+<text x="394" y="341" class="b">Interrupted group delivery</text><text x="394" y="369" class="s">Fresh proof from the same Agent</text><text x="394" y="393" class="s">Original receiver + retained fences</text>
+<rect x="32" y="310" width="270" height="100" rx="12" class="hold"/><text x="52" y="341" class="b">Relock or new authorization</text><text x="52" y="369" class="s">Expiry, broker loss, changed scope</text><text x="52" y="393" class="s">No inherited or replayed approval</text>
+<text x="32" y="467" class="s">Native keystore unlock, source fixtures, released packages and ordinary Potbot Cog execution are separate facts.</text>
+<text x="32" y="495" class="s">Root material stays in Windows custody. Group readiness does not grant execution authority.</text>
+</svg>

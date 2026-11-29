@@ -274,3 +274,47 @@ def test_wslg_prefix_accepts_future_nested_infrastructure_mounts() -> None:
     assert scoped_launcher._known_wsl_infrastructure_mount("/mnt/wslg/runtime/new-share")
     assert not scoped_launcher._known_wsl_infrastructure_mount("/mnt/wsl")
     assert not scoped_launcher._known_wsl_infrastructure_mount("/mnt/c")
+
+
+def test_wsl_shared_nested_mounts_are_removed_from_scope_only(tmp_path, monkeypatch):
+    parent = tmp_path / "parent-mountinfo"
+    scope = tmp_path / "scope-mountinfo"
+    raw = (
+        "1 0 0:1 / /mnt/wsl/peer/workspace/models ro shared:7 - 9p fixture ro\n"
+        "2 1 0:2 / /mnt/wsl/peer/workspace/models ro shared:8 - 9p fixture ro\n"
+        "3 0 0:3 / /mnt/wsl/peer/workspace\\040models ro shared:9 - 9p fixture ro\n"
+    )
+    parent.write_text(raw)
+    scope.write_text(raw)
+    removed = []
+
+    def umount(argv, **options):
+        assert argv[:2] == ["/usr/bin/umount", "--"] and options["check"] is True
+        target = argv[-1]
+        removed.append(target)
+        rows = scope.read_text().splitlines()
+        encoded = target.replace(" ", r"\040")
+        # Stacked mounts require one real detachment for each layer.
+        index = next(index for index, row in enumerate(rows) if row.split()[4] == encoded)
+        rows.pop(index)
+        scope.write_text("\n".join(rows) + "\n")
+        return subprocess.CompletedProcess(argv, 0)
+
+    monkeypatch.setattr(scoped_launcher.subprocess, "run", umount)
+    scoped_launcher._detach_wsl_infrastructure_shares(scope)
+    assert removed.count("/mnt/wsl/peer/workspace/models") == 2
+    assert "/mnt/wsl/peer/workspace models" in removed
+    assert parent.read_text() == raw
+    assert scoped_launcher._windows_filesystem_mounts(scope.read_text()) == ()
+
+
+def test_remaining_or_busy_windows_share_still_fences_the_worker(tmp_path, monkeypatch):
+    scope = tmp_path / "mountinfo"
+    scope.write_text("1 0 0:1 / /mnt/wsl/peer/workspace ro - 9p fixture ro\n")
+    monkeypatch.setattr(
+        scoped_launcher.subprocess,
+        "run",
+        lambda *args, **options: subprocess.CompletedProcess(args, 0),
+    )
+    with pytest.raises(CapabilityUnavailableError, match="Windows filesystems"):
+        scoped_launcher._detach_wsl_infrastructure_shares(scope)
