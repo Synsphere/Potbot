@@ -37,6 +37,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     listing.add_argument("--active-only", action="store_true")
     inspect = commands.add_parser("inspect", help="read graph and exact job outcomes")
     inspect.add_argument("graph_id", type=UUID)
+    review = commands.add_parser("review-reuse", help="prepare verified workflow evidence")
+    review.add_argument("graph_id", type=UUID)
     tick = commands.add_parser("tick", help="run one explicitly authorized scheduler pass")
     tick.add_argument("--graphs", type=int, default=20)
     tick.add_argument("--leaves", type=int, default=8)
@@ -65,6 +67,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         elif args.command == "inspect":
             result = service.inspect(context, args.graph_id)
+        elif args.command == "review-reuse":
+            result = service.review_reuse(context, args.graph_id)
         elif args.command == "interrupt":
             if not args.confirm:
                 parser.error("interrupt requires --confirm")
