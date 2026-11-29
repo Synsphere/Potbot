@@ -94,6 +94,22 @@ Setting `native_cog_config` alone on the Windows service cannot create that
 worker. Importing or enabling the portable skill is a separate catalogue action
 and grants no execution authority.
 
+Give a dedicated native companion an explicit queue selection:
+
+```sh
+potbot jobs worker --provider-policy closed-hosted.json --job-type cog.execute \
+  --workspace-id "$WORKSPACE_ID" --principal-id "$PRINCIPAL_ID"
+```
+
+This restricts the actual queue lease to Cog jobs before any job is claimed.
+The closed hosted policy can keep disclosure disabled with an empty rule list;
+existing hosted-model workers retain their own jobs and policy. Repeat
+`--job-type` to select additional configured handlers. An empty, duplicate or
+unsupported selection is refused, and Cog selection requires the admitted
+native dispatcher. With no selection, the existing configured-handler default
+is retained. The diagrams and original app media below describe the same
+unchanged sandbox and capture boundaries.
+
 The Linux companion shares the workspace's existing artifact store through an
 explicit administrator-mounted Windows workspace directory at
 `/var/lib/potbot/workspace-storage/<workspace UUID without hyphens>`. Every use
