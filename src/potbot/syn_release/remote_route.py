@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import secrets
+import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -107,7 +108,9 @@ class NativeRemoteRoute:
         self.endpoint = Endpoint(
             self.carrier,
             peer_boots={local.node_sha256: self.local_boot, remote.node_sha256: self.remote_boot},
+            poll_interval=0.001,
         )
+        self.last_health = 0.0
         self.connection_id = uuid4()
         self.last_proof: dict[str, Any] | None = None
 
@@ -125,9 +128,17 @@ class NativeRemoteRoute:
         )
 
     def call(self, method: str, params: dict[str, Any]) -> Any:
-        self.carrier.exchange("status")
-        self.observe()
-        response = self.endpoint.call(self.remote.node_sha256, method, params)
+        streaming = method.startswith("stream.")
+        now = time.monotonic()
+        if not streaming or now - self.last_health >= 0.25:
+            self.carrier.exchange("status")
+            self.observe()
+            self.last_health = now
+        # Short stream replies keep the existing bounded replay cache available
+        # at native frame rates. No unknown input is retried on another route.
+        response = self.endpoint.call(
+            self.remote.node_sha256, method, params, timeout=1 if streaming else 15
+        )
         if response.packet["ok"] is not True:
             raise ScopeDeniedError("The remote native controller refused this exact request")
         return response

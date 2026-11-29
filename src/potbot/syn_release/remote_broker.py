@@ -24,6 +24,14 @@ METHODS = frozenset(
         "effect.renew",
         "effect.cancel",
         "effect.output",
+        "apps.list",
+        "apps.start",
+        "apps.status",
+        "apps.stop",
+        "stream.open",
+        "stream.exchange",
+        "stream.input",
+        "stream.close",
     }
 )
 

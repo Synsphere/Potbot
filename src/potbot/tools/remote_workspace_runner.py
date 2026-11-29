@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
@@ -206,6 +207,7 @@ class NativeWorkspaceRunner:
         executor: SystemdNativeExecutor,
         environment_sha256: str,
         inventory: list[dict[str, Any]],
+        applications: Any = None,
     ) -> None:
         if route.remote.node_sha256 != authority.source_syn_sha256 or route.local.policy[
             "workspace_id"
@@ -214,6 +216,23 @@ class NativeWorkspaceRunner:
         self.route, self.authority, self.grants, self.executor = route, authority, grants, executor
         self.environment_sha256, self.inventory = digest(environment_sha256), inventory
         self.fenced = False
+        self.applications = applications
+        self.gui_stream: Any = None
+        if applications is not None:
+            from potbot.tools.native_gui_stream import NativeGuiStream
+
+            def authorize(value: Any, permission: str) -> None:
+                if self.fenced:
+                    raise ScopeDeniedError("The native viewer is fenced")
+                control_lease(
+                    value,
+                    authority,
+                    authority.source_syn_sha256,
+                    grants.current(value["grantId"]),
+                    permission=permission,
+                )
+
+            self.gui_stream = NativeGuiStream(applications.display, authorize)
 
     def _effect(self, value: Any, sender: str) -> dict[str, Any]:
         selected = envelope(value)
@@ -246,6 +265,12 @@ class NativeWorkspaceRunner:
                 # result and GUI stream have their own qualification receipts.
                 if operation.permission == "tool.execute":
                     ready["tools"] = True
+            if self.applications is not None:
+                try:
+                    self.applications.display.snapshot()
+                    ready["gui"] = True
+                except Exception:
+                    pass
             return {
                 "nativeStatus": native_host_status(
                     challenge=params["challenge"], **self.route.local.options()
@@ -303,6 +328,8 @@ class NativeWorkspaceRunner:
                 "total": len(items),
                 "inventorySha256": content_hash(items),
             }
+        if method.startswith("apps.") or method.startswith("stream."):
+            return self._application(method, params, sender)
         if method in {
             "effect.admit",
             "effect.status",
@@ -354,6 +381,78 @@ class NativeWorkspaceRunner:
             }
         raise ScopeDeniedError("Remote method is not installed")
 
+    def _application(self, method: str, params: dict[str, Any], sender: str) -> dict[str, Any]:
+        if self.applications is None or self.gui_stream is None:
+            raise ScopeDeniedError("Native application services are not installed")
+        permissions = {
+            "apps.list": "apps.view",
+            "apps.status": "apps.view",
+            "apps.start": "apps.launch",
+            "apps.stop": "apps.terminate",
+            "stream.open": "apps.view",
+            "stream.exchange": "apps.view",
+            "stream.input": "apps.view",
+            "stream.close": "apps.view",
+        }
+        permission = permissions.get(method)
+        if permission is None:
+            raise ScopeDeniedError("Native application operation is not installed")
+        lease = (
+            params.get("launch", {}).get("lease") if method == "apps.start" else params.get("lease")
+        )
+        if type(lease) is not dict:
+            raise ScopeDeniedError("An exact native application control lease is required")
+        control_lease(
+            lease,
+            self.authority,
+            sender,
+            self.grants.current(lease["grantId"]),
+            permission=permission,
+        )
+        if method == "apps.start" and set(params) == {"launch"}:
+            return dict(self.applications.start(params["launch"]))
+        if method in {"apps.status", "apps.stop"} and set(params) == {"lease", "sessionId"}:
+            identity(params["sessionId"])
+            return dict(
+                self.applications.status(params["sessionId"])
+                if method == "apps.status"
+                else self.applications.stop(params["sessionId"])
+            )
+        if method == "apps.list" and set(params) == {"lease", "offset", "limit"}:
+            offset, limit = params["offset"], params["limit"]
+            if (
+                type(offset) is not int
+                or type(limit) is not int
+                or not 0 <= offset <= 32
+                or not 1 <= limit <= 4
+            ):
+                raise ScopeDeniedError("Native application inventory needs a bounded page")
+            with self.executor.journal.transaction() as connection:
+                rows = connection.execute(
+                    "SELECT * FROM applications ORDER BY created_at DESC LIMIT 32"
+                ).fetchall()
+            sessions = [
+                self.applications.status(row["session_id"]) for row in rows[offset : offset + limit]
+            ]
+            gui = self.applications.display.snapshot()
+            return {
+                "guiEpoch": gui["guiEpoch"],
+                "items": sessions,
+                "offset": offset,
+                "total": len(rows),
+                "inputLeased": bool(self.gui_stream.stream and self.gui_stream.stream["input"]),
+                "maxSessionSeconds": self.applications.maximum_seconds,
+            }
+        if method == "stream.open" and set(params) == {"lease", "streamId", "guiEpoch"}:
+            return dict(self.gui_stream.open(params["streamId"], params["guiEpoch"], lease))
+        if method == "stream.input":
+            return dict(self.gui_stream.input(params))
+        if method == "stream.exchange":
+            return dict(self.gui_stream.exchange(params))
+        if method == "stream.close" and set(params) == {"lease", "streamId"}:
+            return dict(self.gui_stream.close(params["streamId"], lease))
+        raise ScopeDeniedError("Native application request has an invalid envelope")
+
     def tick(self) -> None:
         def valid(effect_id: str) -> bool:
             try:
@@ -376,17 +475,51 @@ class NativeWorkspaceRunner:
                 return False
 
         self.executor.tick(authority_valid=valid)
+        if self.gui_stream is not None:
+            self.gui_stream.tick()
+        if self.applications is not None:
+
+            def app_valid(value: Any) -> bool:
+                try:
+                    lease = value["lease"]
+                    grant = self.grants.current(lease["grantId"])
+                    grant.authorize(
+                        WorkspaceContext(
+                            self.authority.source_workspace_id, UUID(lease["principalId"])
+                        ),
+                        target_workspace_id=self.authority.workspace_id,
+                        permission="apps.launch",
+                        expected_revision=lease["grantRevision"],
+                        revocation_generation=lease["revocationGeneration"],
+                        now=datetime.now(UTC),
+                    )
+                    return True
+                except Exception:
+                    return False
+
+            self.applications.tick(authority_valid=app_valid)
 
     def run(self, stopped: Any) -> None:
         try:
+            next_check = 0.0
             while not stopped.is_set():
-                self.route.carrier.exchange("status")
-                self.route.observe()
-                self.route.endpoint.serve_once(self.handle)
-                self.tick()
-                stopped.wait(0.1)
+                now = time.monotonic()
+                if now >= next_check:
+                    self.route.carrier.exchange("status")
+                    self.route.observe()
+                    self.tick()
+                    next_check = now + 0.25
+                received = self.route.endpoint.serve_once(self.handle)
+                # Streaming retains one receiver and its independent lease
+                # watchdog. A 100 ms idle sleep must not cap native windows.
+                if not received:
+                    stopped.wait(
+                        0.001 if self.gui_stream is not None and self.gui_stream.active else 0.02
+                    )
         finally:
             self.fenced = True
+            if self.gui_stream is not None:
+                self.gui_stream.fence()
             self.executor.tick(authority_valid=lambda _effect_id: False)
 
 
@@ -408,8 +541,9 @@ def main(argv: Any = None) -> int:
     try:
         if os.name != "posix" or os.getuid() != 0:
             raise ScopeDeniedError("Native runner requires the installed Linux Root controller")
+        raw_profile = document(protected_bytes(args.profile))
         selected = fields(
-            document(protected_bytes(args.profile)),
+            raw_profile,
             {
                 "profile",
                 "workspace_id",
@@ -421,7 +555,8 @@ def main(argv: Any = None) -> int:
                 "route",
                 "executor",
                 "inventory",
-            },
+            }
+            | ({"gui"} if "gui" in raw_profile else set()),
         )
         if selected["profile"] != "potbot.native-remote-target/1":
             raise ScopeDeniedError("Unknown target-native runner profile")
@@ -540,6 +675,26 @@ def main(argv: Any = None) -> int:
             remote_peer_id=pins["remote_peer_id"],
             relay_configuration_sha256=pins["relay_configuration_sha256"],
         )
+        applications = None
+        if selected.get("gui") is not None:
+            from potbot.tools.native_applications import NativeApplications
+            from potbot.tools.native_gui import NativeGui, NativeGuiProfile
+
+            gui = fields(selected["gui"], {"profile", "sha256"})
+            gui_profile = NativeGuiProfile.read(Path(gui["profile"]), gui["sha256"])
+            if (
+                gui_profile.value["workspace_id"] != selected["workspace_id"]
+                or gui_profile.value["node_id"] != selected["node_id"]
+                or gui_profile.value["environment_sha256"] != selected["environment_sha256"]
+                or gui_profile.value["uid"] in {resources["uid"], local.owner_uid}
+                or gui_profile.value["workspace_gid"] != resources["gid"]
+            ):
+                raise ScopeDeniedError("Native display and runner registration differ")
+            applications = NativeApplications(
+                executor,
+                NativeGui(gui_profile),
+                max_session_seconds=gui_profile.value["max_session_seconds"],
+            )
         runner = NativeWorkspaceRunner(
             route=route,
             authority=authority,
@@ -547,6 +702,7 @@ def main(argv: Any = None) -> int:
             executor=executor,
             environment_sha256=selected["environment_sha256"],
             inventory=metadata,
+            applications=applications,
         )
         stopped = threading.Event()
         for signum in (signal.SIGTERM, signal.SIGINT):

@@ -587,7 +587,15 @@ class NativeSettingsClient:
                 "remote_connections",
             }
             or resource == "remote_use"
-            and subresource == "runs"
+            and subresource
+            in {
+                "runs",
+                "application-commands",
+                "application-view-open",
+                "application-view-input",
+                "application-view-exchange",
+                "application-view-detach",
+            }
         ):
             try:
                 headers["X-Potbot-Setup-Token"] = _token(self.connection.setup())
@@ -603,7 +611,20 @@ class NativeSettingsClient:
                 raise NativeSettingsError("configuration")
             path += "/" + _uuid(request_id)
         if resource == "remote_use":
-            allowed = {"GET": {"use"}, "POST": {"runs", "run-status", "run-result"}}
+            allowed = {
+                "GET": {"use", "applications"},
+                "POST": {
+                    "runs",
+                    "run-status",
+                    "run-result",
+                    "application-commands",
+                    "application-status",
+                    "application-view-open",
+                    "application-view-input",
+                    "application-view-exchange",
+                    "application-view-detach",
+                },
+            }
             if request_id is None or subresource not in allowed.get(method, set()):
                 raise NativeSettingsError("configuration")
             path += "/" + str(subresource)

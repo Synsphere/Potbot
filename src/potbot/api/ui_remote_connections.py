@@ -22,6 +22,9 @@ def register_remote_connection_routes(
     actor: Callable[..., WorkspaceContext],
     headers: dict[str, str],
 ) -> None:
+    from potbot.api.ui_remote_applications import register_remote_application_routes
+
+    register_remote_application_routes(app, database, actor, headers)
     operations = RemoteConnections(database)
     use = RemoteUse(database)
 

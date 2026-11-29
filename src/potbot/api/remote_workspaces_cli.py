@@ -55,6 +55,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.tools.remote_connector import main as process_connections
 
         return process_connections(argv[1:])
+    if argv and argv[0] == "run-gui":
+        from potbot.tools.native_gui_service import main as run_gui
+
+        return run_gui(argv[1:])
     if argv and argv[0] == "run-native":
         from potbot.tools.remote_workspace_runner import main as run_native
 
@@ -74,6 +78,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser(
         "run-native", help="run an installed target-native Syn controller without a Home database"
     )
+    commands.add_parser("run-gui", help="run the installed separate native display service")
     services = commands.add_parser(
         "native-services",
         help="review or explicitly install/start protected target-native services",

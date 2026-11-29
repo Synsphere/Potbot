@@ -74,6 +74,7 @@ The optional service profile `potbot.native-remote-services/1` lives at
 | `identity_root`, `credential_data_root` | Separate retained identity and native credential-data directories |
 | `syn_python`, `runner_python` | Root-installed versioned interpreters |
 | `relay_config`, `runner_profile` | Root-installed public relay and target-runner configuration |
+| optional `gui` | Exact separately installed native GUI account and profile binding |
 
 The profile, every configuration ancestor and installed executable parents
 must be protected by Root. The native policy selects `base_os` and the exact
@@ -94,12 +95,14 @@ It creates only its deterministic service files and dedicated credential-data
 directory; existing conflicting bytes are refused. It never replaces a native
 identity, an existing keystore or another operator's unit.
 
-The five units own a private D-Bus, locked native custody, the retained Syn
+The five core units own a private D-Bus, locked native custody, the retained Syn
 leaf, measured relay and target controller. A dependency stop fences downstream
 units. Runtime directories are recreated by systemd; identity and credential
 storage are retained. The non-root services remain in the base host namespaces
 with zero effective capabilities. The Root transport/controller services retain
-only their required directory-access capability. No sandbox qualification rule
+only their required directory-access capability. A GUI-enabled Root controller
+also requires `CAP_CHOWN` to install the read-only Xauthority copy for the workspace
+group. No sandbox qualification rule
 is relaxed.
 
 `--action activate --confirm` starts the installed dependency chain. A missing
@@ -123,6 +126,42 @@ Administrator credentials remain in the operator. The target runner is
 `potbot remote-workspace run-native --profile ROOT_INSTALLED_TARGET_PROFILE`.
 Services must be installed from verified native release material before any
 of these commands are suitable for a real host.
+
+## Configure the separate native display service
+
+Application recipes additionally require a Root-installed `potbot.native-gui/1`
+profile. Its exact canonical bytes determine its SHA256. The optional `gui` in
+the service profile contains `profile`, `sha256`, `account`, `uid`, `gid`, `home`
+and `workspace_gid`. The runner profile's optional `gui` contains only `profile`
+and `sha256`; these must name the same installed configuration.
+
+| GUI profile fields | Required binding |
+| --- | --- |
+| `profile`, `workspace_id`, `node_id`, `environment_sha256` | `potbot.native-gui/1` and the original native deployment |
+| `account`, `uid`, `gid`, `home` | Existing `potbot-g-` plus the first 16 workspace UUID hex characters; a private home and non-root UID distinct from the workspace and native Syn controller |
+| `workspace_gid` | Existing application workspace group; different from the GUI group |
+| `system_python`, `guard_entrypoint` | Root-protected system Python with its installed Xpra/GTK packages, and the guard in the Root-installed Potbot package |
+| `xpra_version` | Exactly `6.5.6`, the version supported by this guard adapter |
+| `max_session_seconds` | Explicit application lifetime from 60 to 86,400 seconds |
+
+Provision Xorg and its dummy driver, xauth, and the pinned system Xpra installation
+separately. The service explicitly selects `--xvfb=Xdummy`, inspects the actual
+owned Xorg child and loaded protected `dummy_drv.so`, and refuses Xvfb. Ubuntu's
+automatic backend selection is insufficient. See the pinned upstream
+[backend selector](https://github.com/Xpra-org/xpra/blob/v6.5.6/xpra/scripts/config.py)
+and [Xorg lifecycle](https://github.com/Xpra-org/xpra/blob/v6.5.6/xpra/x11/vfb_util.py).
+
+The optional sixth unit is `potbot-nr-NODE_HEX_PREFIX-gui.service`. It runs under
+the separate GUI UID with no capabilities. The controller and application units
+bind to its lifetime. Xpra's protocol socket stays private to the GUI account;
+the Root controller copies only the X11 cookie into its protected control
+directory, readable by the application workspace group. Applications do not
+receive the Xpra socket, private identities or Home credentials.
+
+The pinned guard starts view-only. It disables command execution, server
+control, clipboard, printing, transfers and audio. Window-close and window-signal
+packets cannot terminate an application, including while input is enabled.
+Only the Root application supervisor can perform the separately approved Stop.
 
 ## Verify the live route
 
@@ -185,14 +224,78 @@ verification with Root-pinned CPU engine/GGUF/template/tokenizer inputs. Model
 weights and framework caches remain below the target project's `models/`.
 It does not download or qualify a model merely by finding a recipe.
 
+## Manage native application windows
+
+Choose **Manage application windows** on Use. The Python window lists installed
+application recipes and original sessions, including state, full session ID and
+PID. A recipe is installed metadata; the remote GUI must also have a fresh
+verified service status before it can be used.
+
+![Actual Python application manager with two native dock windows and synthetic bitmap events](../images/native-remote-application-windows-fixture.png)
+
+*Actual hidden Windows Qt/WebEngine capture, 29 November 2026. The fixture uses
+synthetic API records and bitmap events. It demonstrates two native docks and
+readable session controls, not Xpra wire decoding, remote applications or 60 fps.*
+
+Tick the approval and choose **Launch application**. The client saves the exact
+review before POST; Home commits its original command before native dispatch,
+and the target commits its intent and capacity reservation before calling PID 1.
+**Inspect original command** recovers that original session. A restart, lost
+reply or repeated request never silently launches a replacement.
+
+An unacknowledged start with no observed unit stays indeterminate and retains
+its capacity reservation. It needs its original unit reconciled and retired,
+or a target reboot proving that old start cannot run. Stop cannot declare such
+an absent, unacknowledged start successfully terminated.
+
+**View application windows** attaches a viewer. Each remote Xpra window becomes
+its own Qt dock. Closing a dock hides that view; opening the viewer again restores
+hidden docks. **Detach viewer** releases viewing and input without submitting a
+process Stop. To terminate a process, select its original session, tick the
+approval and choose **Stop selected application**.
+
+Viewing, input, launching and termination use distinct direct-grant permissions:
+`apps.view`, `apps.input`, `apps.launch` and `apps.terminate`. Input starts disabled.
+**Enable input** obtains a fresh bounded lease from the Root controller. Release,
+revocation, expiry or a changed display epoch fences input and releases held
+keys. An uncertain input exchange is never replayed automatically.
+
+Applications share the same atomic node RAM/slot ledger as jobs. Their fixed
+installed command has CPU, memory, process and descriptor limits. The recipe's
+start deadline and the installed GUI profile's interactive lifetime are separate.
+Detach leaves the process running only within its original grant and installed
+lifetime; a GUI service stop also stops its bound application units. Capacity is
+released only after the complete owned cgroup is retired.
+
+The viewer serves a SHA256-pinned offline Xpra HTML5 bundle and the maintained
+frame contracts from a private loopback origin. It uses a single-use stream
+ticket, an in-memory browser profile and one current-grant native stream. Home
+credentials remain in Python. No external page fetch is needed for the decoder.
+The native mode targets at least 60 fps; the displayed observed rate is separate.
+Neither the target value nor a static screenshot proves measured performance.
+
+Install the Python `desktop` extra for Qt: Essentials/Addons 6.12.0 and the
+separate WebEngine 6.12.0.140 package. WebEngine currently applies below Python
+3.16. The server's system Xpra interpreter is a separate dependency.
+
 ## Evidence and remaining acceptance
 
-The source regression run passed 143 focused cases; actual offscreen Qt passed
-15 provisioning/Connect/Use interactions, using synthetic API observations.
-Strict Linux-context type checking passed across 591 source modules. New checks
-require real PostgreSQL protection/activation acceptance, Windows/Linux Qt and
-disposable Linux systemd activation/execution; inspect their exact-head CI
-results separately.
+The core source regression run passed 143 focused cases and 15 actual offscreen
+Qt provisioning/Connect/Use interactions. The application increment passed 76
+focused backend cases, 9 actual Qt Connect/Use/application interactions, the
+native Windows two-dock graphics fixture and strict Linux-context typing across
+606 modules. These sets overlap and must not be added together. GUI observations,
+bitmap events, service-manager hooks and grant fixtures are explicitly synthetic
+where stated. The loopback suite uses actual HTTP/WebSocket sockets with synthetic
+Home records. The native graphics fixture checks full frames, partial damage,
+gap recovery, input controls, detach/restore and thread retirement; it does not
+check the actual Xpra wire or Syn streaming.
+
+Required CI additionally exercises real PostgreSQL protection and retained
+application commands, Linux systemd application UID/cgroup/capacity/recovery, and
+Windows/Linux Qt. Inspect the exact-head results; a source file or a previous
+head's successful check is not a current pass. Verify the offline bundle with
+`python scripts/prepare_native_viewer.py --check`.
 
 The earlier [native execution run](https://github.com/Synsphere/Potbot/actions/runs/46280433687)
 passed four real UID/cgroup/capacity/recovery cases on an ephemeral Linux host.
@@ -205,13 +308,16 @@ physical two-host acceptance or installation through the new service units.
 The nominated physical host has only been inspected read-only using existing
 SSH custody. Trusted production native bundles, a concrete native manifest,
 private enrollment and a fresh distinct-host tool/model run remain required.
-Application-window import/input/recovery through native Xpra is still pending;
-model and GUI capability flags remain false until their actual qualification.
+Actual Xpra 6.5.6 wire decoding, input fencing, two-application recovery and
+measured frame-rate acceptance remain pending. The current display readiness
+flag proves fresh local service/backend status only; it does not qualify the
+end-to-end viewer. Model readiness remains false until actual model qualification.
 Manual accessibility review also remains required. The shared Home runtime and
 existing identities must be retained through this acceptance.
 
 The earlier captioned [Prepare recording](../media/native-remote-prepare-demo.webm)
 provides context for the preceding stage. The new screenshots above are actual
 widget evidence. A fresh Connect/Use operation video requires the real acceptance
-flow; private enrollment prompts must stay outside its recording. Generated
+flow, including measured native windows; private enrollment prompts must stay
+outside its recording. Generated
 artwork would add no implementation evidence to this operator guide.

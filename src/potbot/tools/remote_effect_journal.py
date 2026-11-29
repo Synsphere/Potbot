@@ -12,9 +12,10 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID
 
-from potbot.domain.errors import BudgetUnavailableError, RevisionConflictError, ScopeDeniedError
+from potbot.domain.errors import RevisionConflictError, ScopeDeniedError
 from potbot.domain.remote_execution import effect_sha256, envelope
 from potbot.domain.serialization import canonical_json
+from potbot.tools.native_capacity import reserve
 
 
 class EffectJournal:
@@ -23,6 +24,11 @@ class EffectJournal:
         # ownership can exercise journal recovery without claiming root custody.
         if not directory.is_absolute() or directory.resolve() != directory:
             raise ScopeDeniedError("The native effect spool must be canonical and private")
+        if expected_uid == 0:
+            for parent in directory.parents:
+                found = parent.stat()
+                if found.st_uid != 0 or found.st_mode & 0o022:
+                    raise ScopeDeniedError("The native spool has a writable parent")
         directory.mkdir(mode=0o700, parents=False, exist_ok=True)
         info = directory.lstat()
         if not stat.S_ISDIR(info.st_mode) or info.st_uid != expected_uid or info.st_mode & 0o077:
@@ -90,28 +96,13 @@ class EffectJournal:
                     )
                 return self.project(found), False
             if memory_bytes is not None:
-                if (
-                    type(memory_bytes) is not int
-                    or memory_bytes <= 0
-                    or type(capacity_bytes) is not int
-                    or capacity_bytes < memory_bytes
-                    or type(max_active) is not int
-                    or not 1 <= max_active <= 32
-                ):
-                    raise BudgetUnavailableError(
-                        "The native operation exceeds its node resource allowance"
-                    )
-                connection.execute("DELETE FROM allocations WHERE boot_id<>?", (boot_id,))
-                usage = connection.execute(
-                    "SELECT count(*) AS count,COALESCE(sum(memory_bytes),0) AS bytes FROM allocations"
-                ).fetchone()
-                if usage["count"] >= max_active or usage["bytes"] + memory_bytes > capacity_bytes:
-                    raise BudgetUnavailableError(
-                        "The native node has no free execution reservation"
-                    )
-                connection.execute(
-                    "INSERT INTO allocations VALUES(?,?,?)",
-                    (selected["effectId"], memory_bytes, boot_id),
+                reserve(
+                    connection,
+                    selected["effectId"],
+                    boot_id=boot_id,
+                    memory_bytes=memory_bytes,
+                    capacity_bytes=capacity_bytes if capacity_bytes is not None else 0,
+                    max_active=max_active if max_active is not None else 0,
                 )
             unit = "potbot-rw-" + UUID(selected["effectId"]).hex + ".service"
             connection.execute(

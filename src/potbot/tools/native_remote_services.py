@@ -108,6 +108,8 @@ def parse(value: Any) -> dict[str, Any]:
         "relay_config",
         "runner_profile",
     }
+    if type(value) is dict and "gui" in value:
+        fields.add("gui")
     if type(value) is not dict or set(value) != fields or value["profile"] != PROFILE:
         raise ValueError("invalid_native_service_profile")
     for key in ("node_id", "workspace_id"):
@@ -137,6 +139,23 @@ def parse(value: Any) -> dict[str, Any]:
         or path(value["identity_root"]).is_relative_to(path(value["credential_data_root"]))
     ):
         raise ValueError("native_identity_outside_service_home")
+    if value.get("gui") is not None:
+        gui = value["gui"]
+        if (
+            type(gui) is not dict
+            or set(gui) != {"profile", "sha256", "account", "uid", "gid", "home", "workspace_gid"}
+            or gui["account"] != "potbot-g-" + UUID(value["workspace_id"]).hex[:16]
+            or any(
+                type(gui[key]) is not int or not 0 < gui[key] < 2**31
+                for key in ("uid", "gid", "workspace_gid")
+            )
+            or gui["uid"] == value["uid"]
+            or gui["gid"] in {value["gid"], gui["workspace_gid"]}
+        ):
+            raise ValueError("invalid_native_gui_service")
+        path(gui["profile"])
+        path(gui["home"])
+        digest(gui["sha256"])
     return dict(value)
 
 
@@ -201,7 +220,7 @@ def units(value: Any) -> dict[str, bytes]:
             + body
         ).encode()
 
-    return {
+    selected = {
         bus: unit(
             "private credential bus",
             user
@@ -288,6 +307,50 @@ def units(value: Any) -> dict[str, bytes]:
             (relay,),
         ),
     }
+    if value.get("gui") is not None:
+        gui = value["gui"]
+        name = prefix + "-gui.service"
+        selected[name] = unit(
+            "private application display",
+            "CapabilityBoundingSet=\nUser="
+            + gui["account"]
+            + "\nGroup="
+            + str(gui["gid"])
+            + "\n"
+            + "Environment="
+            + quote("HOME=" + gui["home"])
+            + "\n"
+            + "Environment="
+            + quote("PATH=/usr/bin:/bin")
+            + "\nExecStart="
+            + command(
+                [
+                    value["runner_python"],
+                    "-I",
+                    "-B",
+                    "-m",
+                    "potbot",
+                    "remote-workspace",
+                    "run-gui",
+                    "--profile",
+                    gui["profile"],
+                    "--profile-sha256",
+                    gui["sha256"],
+                ]
+            )
+            + "\n",
+        )
+        raw = selected[runner].decode()
+        raw = raw.replace(
+            "[Service]",
+            "Requires=" + name + "\nAfter=" + name + "\nBindsTo=" + name + "\n[Service]",
+        )
+        raw = raw.replace(
+            "CapabilityBoundingSet=CAP_DAC_OVERRIDE\n",
+            "CapabilityBoundingSet=CAP_DAC_OVERRIDE CAP_CHOWN\n",
+        )
+        selected[runner] = raw.encode()
+    return selected
 
 
 def checked_installation(value: dict[str, Any]) -> None:
@@ -337,6 +400,26 @@ def checked_installation(value: dict[str, Any]) -> None:
     ):
         raise ValueError("native_service_runner_scope_changed")
     protected(path(value["relay_config"]))
+    if value.get("gui") is not None:
+        gui = value["gui"]
+        raw = protected(path(gui["profile"]))
+        display = json.loads(raw)
+        user = pwd.getpwnam(gui["account"])
+        if (
+            hashlib.sha256(raw).hexdigest() != gui["sha256"]
+            or raw != canonical(display)
+            or display.get("profile") != "potbot.native-gui/1"
+            or display.get("workspace_id") != value["workspace_id"]
+            or display.get("node_id") != value["node_id"]
+            or display.get("environment_sha256") != value["environment_sha256"]
+            or any(
+                display.get(key) != gui[key]
+                for key in ("account", "uid", "gid", "home", "workspace_gid")
+            )
+            or (user.pw_uid, user.pw_gid, user.pw_dir) != (gui["uid"], gui["gid"], gui["home"])
+            or target.get("gui") != {"profile": gui["profile"], "sha256": gui["sha256"]}
+        ):
+            raise ValueError("native_gui_service_scope_changed")
 
 
 def systemctl(*argv: str) -> bytes:

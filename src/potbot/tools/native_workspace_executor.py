@@ -21,6 +21,7 @@ from uuid import UUID
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.domain.remote_execution import envelope
 from potbot.domain.serialization import canonical_json
+from potbot.tools.native_units import empty_cgroup
 from potbot.tools.remote_effect_journal import EffectJournal
 
 MAX_OUTPUT = 65536
@@ -74,6 +75,10 @@ def checked_executable(operation: NativeOperation) -> None:
     path = Path(operation.argv[0])
     if path.resolve(strict=True) != path:
         raise ScopeDeniedError("The installed native entrypoint is redirected")
+    for parent in path.parents:
+        info = parent.stat()
+        if info.st_uid != 0 or info.st_mode & 0o022:
+            raise ScopeDeniedError("The native entrypoint has a writable parent")
     before = path.lstat()
     if (
         not stat.S_ISREG(before.st_mode)
@@ -194,6 +199,7 @@ class SystemdNativeExecutor:
         if (
             operation is None
             or selected["targetWorkspaceId"] != str(self.workspace_id)
+            or operation.permission == "apps.launch"
             or operation.permission != selected["permission"]
             or operation.installation_sha256 != selected["installationSha256"]
             or operation.environment_sha256 != selected["environmentSha256"]
@@ -277,6 +283,8 @@ class SystemdNativeExecutor:
             )
 
     def _unit(self, unit: str) -> dict[str, str]:
+        if re.fullmatch(r"potbot-r[wa]-[0-9a-f]{32}\.service", unit) is None:
+            raise ScopeDeniedError("Native work does not name a controller-owned unit")
         raw = self.command(
             [
                 "/usr/bin/systemctl",
@@ -289,6 +297,8 @@ class SystemdNativeExecutor:
 
     def reconcile(self, effect_id: str) -> dict[str, Any]:
         current = self.journal.read(effect_id)
+        if current["unit"] != "potbot-rw-" + UUID(effect_id).hex + ".service":
+            raise ScopeDeniedError("Native effect unit differs from its original identifier")
         if current["state"] in {"succeeded", "failed", "cancelled"}:
             return current
         if current["bootId"] != self.boot_id:
@@ -370,6 +380,8 @@ class SystemdNativeExecutor:
 
     def cancel(self, effect_id: str, *, reason: str) -> dict[str, Any]:
         current = self.journal.read(effect_id)
+        if current["unit"] != "potbot-rw-" + UUID(effect_id).hex + ".service":
+            raise ScopeDeniedError("Native effect unit differs from its original identifier")
         if current["state"] in {"succeeded", "failed", "cancelled"}:
             return current
         if current["bootId"] != self.boot_id:
@@ -392,33 +404,7 @@ class SystemdNativeExecutor:
 
     @staticmethod
     def _empty_cgroup(unit: dict[str, str], unit_name: str) -> None:
-        group = unit.get("ControlGroup")
-        if re.fullmatch(r"potbot-rw-[0-9a-f]{32}\.service", unit_name) is None:
-            raise StateMismatchError("Native effect has no unique controller-owned cgroup")
-        expected = "/system.slice/" + unit_name
-        if group not in {"", expected}:
-            raise StateMismatchError("Native effect cgroup differs from its owned systemd unit")
-        # systemd can retire an empty group before a fast successful process is
-        # observed. Its deterministic, explicitly selected slice remains the
-        # independent path to verify; an empty ControlGroup string alone proves
-        # nothing. cgroup.events covers descendants, including nested groups.
-        path = Path("/sys/fs/cgroup") / expected.removeprefix("/")
-        if path.exists():
-            if path.resolve() != path:
-                raise StateMismatchError("Native effect cgroup still contains processes")
-            try:
-                processes = (path / "cgroup.procs").read_text().strip()
-                events = dict(
-                    row.split() for row in (path / "cgroup.events").read_text().splitlines()
-                )
-            except FileNotFoundError:
-                if path.exists():
-                    raise StateMismatchError(
-                        "Native effect cgroup retirement was not confirmed"
-                    ) from None
-            else:
-                if processes or events.get("populated") != "0":
-                    raise StateMismatchError("Native effect cgroup still contains processes")
+        empty_cgroup(unit, unit_name, kind="effect")
 
     def tick(self, *, authority_valid: Any) -> None:
         # The receiver invokes this independently of new incoming requests.

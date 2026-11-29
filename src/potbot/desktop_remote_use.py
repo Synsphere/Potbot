@@ -79,6 +79,7 @@ def create_remote_use_panel(
             self.kind = ""
             self.epoch = self.work_epoch = 0
             self.run_progress: dict[str, Any] | None = None
+            self.app_window: Any = None
             self.api = RemoteUseClient(client)
             self.journal = RunJournal(directory)
             self.pool = QThreadPool(self)
@@ -123,11 +124,15 @@ def create_remote_use_panel(
             self.status_button.clicked.connect(self.refresh_run)
             self.result_button = QPushButton("Show result")
             self.result_button.clicked.connect(self.result)
+            self.applications_button = QPushButton("Manage application windows")
+            self.applications_button.setObjectName("remoteManageApplications")
+            self.applications_button.clicked.connect(self.open_applications)
             for button in (
                 self.run_button,
                 self.retry_button,
                 self.status_button,
                 self.result_button,
+                self.applications_button,
             ):
                 actions.addWidget(button)
             layout.addLayout(actions)
@@ -136,6 +141,22 @@ def create_remote_use_panel(
             self.output.setAccessibleName("Remote Home job status and verified result")
             layout.addWidget(self.output, 1)
             self.controls()
+
+        def open_applications(self) -> None:
+            if self.connection is None or self.invalidated or self.busy:
+                return
+            if self.app_window is None or self.app_window.invalidated:
+                from potbot.desktop_remote_applications import create_application_window
+
+                self.app_window = create_application_window(
+                    self.window(),
+                    client,
+                    principal,
+                    self.connection,
+                    directory=directory / "applications",
+                )
+            self.app_window.show()
+            self.app_window.raise_()
 
         @property
         def busy(self) -> bool:
@@ -152,6 +173,10 @@ def create_remote_use_panel(
                 and old["receipt"]["connectionId"] != value["receipt"]["connectionId"]
             ):
                 self.epoch += 1
+                if self.app_window is not None:
+                    self.app_window.invalidate_scope()
+                    self.app_window.close()
+                    self.app_window = None
             if value is None:
                 self.view = None
                 self.items.clear()
@@ -343,6 +368,7 @@ def create_remote_use_panel(
             enabled = not self.busy and not self.invalidated
             uncertain = self.selected is not None and self.run_progress is None
             self.refresh_button.setEnabled(enabled and self.connection is not None)
+            self.applications_button.setEnabled(enabled and self.connection is not None)
             self.choices.setEnabled(enabled and bool(self.view and self.view["checks"]))
             self.confirm.setEnabled(enabled and self.connection is not None)
             self.run_button.setEnabled(
@@ -362,6 +388,10 @@ def create_remote_use_panel(
 
         def invalidate_scope(self) -> None:
             self.invalidated = True
+            if self.app_window is not None:
+                self.app_window.invalidate_scope()
+                self.app_window.close()
+                self.app_window = None
             self.timer.stop()
             self.connection = self.view = None
             self.items.clear()

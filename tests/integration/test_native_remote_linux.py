@@ -200,3 +200,129 @@ def test_target_grant_replica_retains_terminal_revocation(native):
         again.update(
             "00" * 32, replace(grant, expires_at=datetime.now(UTC) + timedelta(hours=2)).to_dict()
         )
+
+
+@pytest.fixture
+def native_application(native):
+    from types import SimpleNamespace
+
+    from potbot.domain.remote_applications import LAUNCH
+    from potbot.tools.native_applications import NativeApplications
+
+    executor, selected, project, user, _authority, _grant = native
+    executable = Path("/usr/bin/python3").resolve(strict=True)
+    script = project.parent / "fixed-application.py"
+    script.write_text(
+        "import os,pathlib,subprocess\n"
+        "p=pathlib.Path('application-count')\n"
+        "p.write_text(str(int(p.read_text())+1) if p.exists() else '1')\n"
+        "child=subprocess.Popen(['/usr/bin/sleep','120'])\n"
+        "pathlib.Path('application-child').write_text(str(child.pid))\n"
+        "pathlib.Path('application-uid').write_text(str(os.getuid()))\n"
+        "child.wait()\n",
+        encoding="utf-8",
+    )
+    script.chmod(0o444)
+    operation = NativeOperation(
+        "ed" * 32,
+        "ac" * 32,
+        selected["environmentSha256"],
+        "apps.launch",
+        (str(executable), "-I", "-B", str(script)),
+        hashlib.sha256(executable.read_bytes()).hexdigest(),
+        120,
+        64 * 1024**2,
+        100,
+    )
+    executor.operations[operation.operation_id] = operation
+    epoch = str(uuid4())
+    # This fixture qualifies actual UID/systemd/cgroup/recovery, not Xpra.
+    display = SimpleNamespace(
+        unit_name="basic.target",
+        application_environment=lambda value: {
+            "DISPLAY": ":701",
+            "XAUTHORITY": "/fixture-not-an-X11-qualification",
+        },
+    )
+    apps = NativeApplications(executor, display, max_session_seconds=3600)
+    value = {
+        "schema": LAUNCH,
+        "sessionId": str(uuid4()),
+        "operationId": operation.operation_id,
+        "installationSha256": operation.installation_sha256,
+        "environmentSha256": operation.environment_sha256,
+        "guiEpoch": epoch,
+        "lease": {
+            key: selected[key]
+            for key in (
+                "sourceWorkspaceId",
+                "sourceNodeId",
+                "targetWorkspaceId",
+                "targetNodeId",
+                "principalId",
+                "grantId",
+                "grantRevision",
+                "revocationGeneration",
+                "grantSha256",
+                "permission",
+                "issuedAt",
+                "expiresAt",
+            )
+        },
+    }
+    value["lease"]["permission"] = "apps.launch"
+    yield apps, value, project, user, selected
+    for record in apps.journal.active():
+        apps.stop(record["sessionId"], reason="disposable_fixture_cleanup")
+
+
+def test_actual_native_application_recovers_original_pid_and_detach_does_not_stop_it(
+    native_application,
+):
+    from potbot.tools.native_applications import NativeApplications
+
+    apps, value, project, user, _job = native_application
+    first = apps.start(value)
+    assert first["state"] in {"intent", "running"}
+    wait_for(lambda: project.joinpath("application-child").exists())
+    observed = wait_for(
+        lambda: row if (row := apps.status(value["sessionId"]))["state"] == "running" else None
+    )
+    assert project.joinpath("application-uid").read_text() == str(user.pw_uid)
+    # A viewer detaches independently and submits no application stop. A new
+    # controller recovers the original PID from the retained unit and journal.
+    reopened = NativeApplications(apps.executor, apps.display, max_session_seconds=3600)
+    recovered = reopened.start(value)
+    assert recovered["pid"] == observed["pid"] and Path("/proc", str(observed["pid"])).exists()
+    assert project.joinpath("application-count").read_text() == "1"
+    child = int(project.joinpath("application-child").read_text())
+    assert reopened.stop(value["sessionId"])["state"] == "closed"
+    wait_for(lambda: not Path("/proc", str(child)).exists())
+    assert (
+        reopened.start(value)["state"] == "closed"
+        and project.joinpath("application-count").read_text() == "1"
+    )
+
+
+def test_actual_application_reservation_competes_with_jobs_and_revocation_retires_descendants(
+    native_application,
+):
+    apps, value, project, _user, job = native_application
+    apps.start(value)
+    wait_for(lambda: project.joinpath("application-child").exists())
+    with pytest.raises(BudgetUnavailableError):
+        apps.executor.admit(job)
+    child = int(project.joinpath("application-child").read_text())
+    apps.tick(authority_valid=lambda _original: False)
+    wait_for(lambda: not Path("/proc", str(child)).exists())
+    assert apps.status(value["sessionId"])["state"] == "closed"
+    # The retired application releases the SAME capacity ledger used by jobs.
+    apps.executor.admit(job)
+    finished = wait_for(
+        lambda: (
+            row
+            if (row := apps.executor.reconcile(job["effectId"]))["state"] == "succeeded"
+            else None
+        )
+    )
+    assert finished["outcome"]["returnCode"] == 0

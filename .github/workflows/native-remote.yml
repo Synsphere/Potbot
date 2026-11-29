@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: Synsphere/syn
-          ref: d9de916f85ecdbffc9c1cfbd40a769da0fe15070
+          ref: deb4a17c02fefaf3b73768e93197d5e04ce24185
           path: .potbot/native-syn-candidate
           persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
@@ -28,7 +28,7 @@ jobs:
       - name: Verify source candidate contracts without a native custody claim
         env:
           PYTHONPATH: .potbot/native-syn-candidate/packages/syn-client/src:src
-        run: uv run --locked python -m pytest -q tests/test_remote_execution.py tests/test_remote_connections_contracts.py tests/unit/test_remote_broker.py tests/unit/test_remote_cog_dispatch.py
+        run: uv run --locked python -m pytest -q tests/test_remote_execution.py tests/test_remote_connections_contracts.py tests/unit/test_remote_broker.py tests/unit/test_remote_cog_dispatch.py tests/unit/test_native_applications.py tests/unit/test_native_capacity.py tests/unit/test_native_gui_stream.py tests/unit/test_native_xpra_guard.py tests/unit/test_native_viewer_server.py
       - name: Verify actual base-OS UID, durable intent, node capacity and cgroup cancellation
         run: |
           sudo env GITHUB_ACTIONS=true POTBOT_NATIVE_REMOTE_CI=1 PYTHONPATH="$GITHUB_WORKSPACE/src" .venv/bin/python -m pytest --noconftest -p no:cacheprovider -q tests/integration/test_native_remote_linux.py tests/integration/test_native_remote_services_linux.py --junitxml=artifacts/native-remote-linux.xml
@@ -60,7 +60,7 @@ jobs:
       - run: uv sync --locked --extra postgres --extra semantics --extra credentials --extra web --extra security --dev
       - run: docker compose up --detach --wait --wait-timeout 90
       - name: Verify actual owner/setup HTTP and protected PostgreSQL observations
-        run: uv run --locked python -m pytest -q tests/integration/test_remote_connections.py --junitxml=artifacts/remote-connections-sql.xml
+        run: uv run --locked python -m pytest -q tests/integration/test_remote_connections.py tests/integration/test_remote_applications.py --junitxml=artifacts/remote-connections-sql.xml
       - if: always()
         run: docker compose down --volumes --remove-orphans --timeout 10
       - name: Record routine qualification assessment
@@ -99,17 +99,29 @@ jobs:
         run: |
           bash scripts/ci_prepare_ubuntu_mirror.sh
           sudo apt-get update
-          sudo apt-get install --yes libegl1 libopengl0 fonts-dejavu-core
+          sudo apt-get install --yes libegl1 libopengl0 fonts-dejavu-core xvfb xauth libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libnss3 libasound2t64
       - run: uv sync --locked --extra desktop --extra credentials --extra postgres --extra semantics --extra security --dev
       - name: Require actual Connect and Use interactions without skipped tests
         shell: bash
         run: |
-          uv run --locked python -m pytest -q tests/unit/test_desktop_remote_connect_qt.py --junitxml=artifacts/remote-qt/results.xml
+          uv run --locked python -m pytest -q tests/unit/test_desktop_remote_connect_qt.py tests/unit/test_desktop_remote_applications_qt.py --junitxml=artifacts/remote-qt/results.xml
           uv run --locked python - <<'PY'
           from xml.etree import ElementTree
           cases = list(ElementTree.parse('artifacts/remote-qt/results.xml').iter('testcase'))
-          assert len(cases) >= 6 and not any(case.find(tag) is not None for case in cases for tag in ('failure', 'error', 'skipped'))
+          assert len(cases) >= 9 and not any(case.find(tag) is not None for case in cases for tag in ('failure', 'error', 'skipped'))
           PY
+      - name: Verify the offline native viewer source pins
+        run: uv run --locked python scripts/prepare_native_viewer.py --check
+      - name: Actual native Windows dock/frame client (synthetic Xpra events)
+        if: runner.os == 'Windows'
+        env:
+          PYTHONPATH: "src;."
+        run: uv run --locked python scripts/ci_native_viewer_qt.py --output artifacts/remote-qt/native-viewer
+      - name: Actual Linux XCB dock/frame client (synthetic Xpra events)
+        if: runner.os == 'Linux'
+        env:
+          PYTHONPATH: "src:."
+        run: xvfb-run -a uv run --locked python scripts/ci_native_viewer_qt.py --output artifacts/remote-qt/native-viewer
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:

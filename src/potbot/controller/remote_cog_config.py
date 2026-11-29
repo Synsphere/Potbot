@@ -77,6 +77,10 @@ def configured_job_cogs(database: Any, actor: Any) -> Iterator[Any]:
                 )
             operations = []
             for item in profile.value["operations"]:
+                if item["kind"] == "application":
+                    # Manual GUI sessions retain their own original launch and
+                    # cgroup; they are not short-lived typed Cog executions.
+                    continue
                 deployment = None
                 if item["model_deployment"] is not None:
                     from potbot.controller.model_reasoning_results import deployment_from_content
