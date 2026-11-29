@@ -41,7 +41,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("migrate", help="apply and verify application migrations")
     workspace = commands.add_parser("workspace-create", help="create one sandboxed workspace")
-    workspace.add_argument("--name", required=True)
+    workspace.add_argument("--name", default="Potbot", help="workspace name (default: Potbot)")
     workspace.add_argument(
         "--sandbox-root",
         required=True,
