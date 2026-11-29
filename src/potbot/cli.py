@@ -178,7 +178,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "remote-workspace", help="probe native host facts and review provisioning plans"
     )
     commands.add_parser("task", help="submit, inspect, revise, and control durable tasks")
-    commands.add_parser("worker", help="run recoverable fixture outbox jobs")
+    commands.add_parser("worker", help="run scoped outbox jobs and workflow revalidation")
     commands.add_parser("serve", help="serve the authenticated REST API, dashboard and job streams")
     commands.add_parser("jobs", help="inspect the durable queue and run hosted-model workers")
     commands.add_parser("operations", help="inspect, check, run and monitor scoped operations")
