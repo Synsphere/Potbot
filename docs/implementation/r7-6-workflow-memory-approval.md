@@ -185,6 +185,23 @@ Revalidation reads recorded observations and updates applicability. A separate
 operator decision governs workflow reuse, and reopened needs retain their
 existing resolution process.
 
+### Run revalidation under the installed user service
+
+Enable the worker for the workspace and principal already configured on the
+service. Apply the application migrations through revision 63 before verifying
+the worker. The setting takes effect on the next service start.
+
+```sh
+potbot service revalidation enable
+potbot service status
+```
+
+The supervisor owns the revalidation child and restarts it if it exits. The
+worker waits when its database schema or native authority is unavailable and
+resumes after recovery. Its wait and recovery events appear in the local
+supervisor log. `potbot service revalidation disable` clears the setting for
+the next start. Queued work remains available to a later authorized worker.
+
 This increment provides workflow proposals and accepted heads for sealed
 snapshot subjects. The broader object-memory plan covers graph backfill,
 relationships, retrieval, projection and deletion.

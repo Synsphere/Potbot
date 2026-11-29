@@ -14,7 +14,7 @@ from uuid import UUID
 
 from potbot.credentials import resolve_postgres_dsn
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import DomainError
+from potbot.domain.errors import CapabilityUnavailableError, DomainError, ScopeDeniedError
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
 from potbot.persistence.database import Database
 from potbot.persistence.outbox import FixtureWorker, Outbox
@@ -35,9 +35,34 @@ def _run_revalidation(
         stopped = True
 
     previous = {sig: signal.signal(sig, stop) for sig in (signal.SIGINT, signal.SIGTERM)}
+    paused: str | None = None
+    schema_ready = False
     try:
         while not stopped:
-            result = worker.run_once(context, lease_seconds=lease_seconds)
+            wait_reason = None
+            try:
+                if not schema_ready:
+                    worker.require_schema(context)
+                    schema_ready = True
+                result = worker.run_once(context, lease_seconds=lease_seconds)
+            except CapabilityUnavailableError:
+                result = None
+                wait_reason = "schema_unavailable"
+                schema_ready = False
+            except ScopeDeniedError:
+                result = None
+                wait_reason = "authority_unavailable"
+            if wait_reason != paused:
+                state = "waiting" if wait_reason is not None else "resumed"
+                print(
+                    json.dumps({"schema_version": 1, "state": state, "reason": wait_reason}),
+                    flush=True,
+                )
+                paused = wait_reason
+            if wait_reason is not None:
+                if not stopped:
+                    time.sleep(5)
+                continue
             if result is not None:
                 print(
                     json.dumps({"schema_version": 1, "result": result}, sort_keys=True), flush=True
@@ -102,6 +127,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             worker = WorkflowRevalidationWorker(db, args.worker_id)
             if args.command == "revalidate":
                 return _run_revalidation(worker, context, args.lease_seconds)
+            worker.require_schema(context)
             result = worker.run_once(context, lease_seconds=args.lease_seconds)
         else:
             result = outbox.inspect(context, args.job_id)

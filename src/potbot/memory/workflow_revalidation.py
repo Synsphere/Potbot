@@ -9,6 +9,7 @@ from uuid import UUID
 from potbot.context.service import native_skill_setup_token
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import (
+    CapabilityUnavailableError,
     InvalidInputError,
     RevisionConflictError,
     ScopeDeniedError,
@@ -61,6 +62,19 @@ class WorkflowRevalidationWorker:
         self.service = WorkflowApplicabilityService(
             db, setup_token=setup_token or native_skill_setup_token
         )
+
+    def require_schema(self, actor: WorkspaceContext) -> None:
+        """Check for private completion support before claiming queued requests."""
+        with self.db.transaction(actor) as conn:
+            ready = conn.execute(
+                "SELECT EXISTS (SELECT 1 FROM pg_catalog.pg_attribute "
+                "WHERE attrelid=pg_catalog.to_regclass('outbox_jobs') "
+                "AND attname='completion_event_id' AND attnum>0 AND NOT attisdropped) AS ready"
+            ).fetchone()["ready"]
+        if not ready:
+            raise CapabilityUnavailableError(
+                "Workflow revalidation requires the private completion migration."
+            )
 
     def run_once(
         self, actor: WorkspaceContext, *, lease_seconds: float = 30

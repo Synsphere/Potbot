@@ -2659,7 +2659,7 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
+          "sha256": "fc9053694b91b0be92b7397eaf69dc40e7d0a7aee923624d8f32955519ad1426",
           "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
@@ -4220,8 +4220,14 @@
         {
           "path": "src/potbot/memory/workflow_revalidation.py",
           "symbol": "WorkflowRevalidationWorker",
-          "sha256": "517b141ff5891fd1cb1a78e6697cc7e2d0b4c3d3d43c08845b4c171cb5af1bc4",
+          "sha256": "789f9da245bd04eadba10a73206be05603a926465d34495055e1f8732380bb13",
           "basis": "Claim authenticated invalidation requests and commit the latest scoped assessment plus private event under the existing outbox lease."
+        },
+        {
+          "path": "src/potbot/service.py",
+          "symbol": "_supervise_owned",
+          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor."
         }
       ],
       "tests": [
@@ -4278,10 +4284,16 @@
           "symbol": "test_superseded_and_uncorroborated_requests_do_not_assess",
           "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
           "basis": "Superseded revisions and uncorroborated requests leave no new applicable assessment."
+        },
+        {
+          "path": "tests/integration/test_workflow_revalidation_supervision.py",
+          "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
+          "sha256": "40eef2dd0c99d889c94c41ea7f4cd8b078b5a9383c16812339abe49afcdeff96",
+          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once."
         }
       ],
-      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing.",
-      "support_scope": "Verified atomic-workflow proposals, approvals, as-of reads, scoped applicability and revalidation in disposable PostgreSQL. General claims, installed supervision and retrieval remain separate.",
+      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",
+      "support_scope": "Verified atomic workflows through private approvals, as-of reads, applicability, revalidation and service-supervisor qualification in disposable PostgreSQL. Installed-host rollout, general claims and retrieval remain separate.",
       "remaining": [
         "Qualify the workflow adoption path on an installed controller",
         "Finish general object-memory identity, applicability, deletion and recall"
@@ -5625,7 +5637,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
+          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
@@ -83984,13 +83996,13 @@
     },
     {
       "path": "docs/implementation/r7-6-workflow-memory-approval.md",
-      "sha256": "a6779862d38fa3b2c8ef41fb36297c1ba6d808f796face09b34253d756dd734f",
+      "sha256": "b4664e01fa0671fdf16e08880684163d8a2ddc3e5198f21802e3a6296e6257d5",
       "families": [
         "workflow-memory",
         "accounting"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "Operator commands preserve exact review, approval and predecessor evidence for verified workflow memory. Deployed operator acceptance and later recall or deletion remain separate. Dated workflow corrections add independent valid-time and recorded-time inspection. The guard and observation commands preserve exact assessment identity and scoped revalidation receipts. The revalidation worker provides auditable scoped completion and crash recovery.",
+      "assessment": "Operator commands preserve exact review, approval and predecessor evidence for verified workflow memory. Deployed operator acceptance and later recall or deletion remain separate. Dated workflow corrections add independent valid-time and recorded-time inspection. The guard and observation commands preserve exact assessment identity and scoped revalidation receipts. The revalidation worker provides auditable scoped completion and crash recovery. The service setting documents scoped supervision and startup readiness.",
       "narrative": [
         {
           "locator": "line:1-24",
@@ -84038,9 +84050,18 @@
           ]
         },
         {
-          "locator": "line:156-190",
-          "sha256": "7d41b48388f23a6a1e0799161b68f3285bbdf6b7fc1b95212a139d486752544b",
+          "locator": "line:156-187",
+          "sha256": "4653ac8a02be26ad53ff0ec3b44e610e358da858b935afec90cb16a9c0f038c2",
           "excerpt": "## Process queued revalidation\n\nRun the scoped outbox worker with the same workspace, principal and native\noperator credential used for applicability. `revalida",
+          "families": [
+            "workflow-memory",
+            "accounting"
+          ]
+        },
+        {
+          "locator": "line:188-207",
+          "sha256": "48839383e0a5ccac68544abf66fb738bc401bd12fb237fa21284662bf7891b8f",
+          "excerpt": "### Run revalidation under the installed user service\n\nEnable the worker for the workspace and principal already configured on the\nservice. Apply the applicatio",
           "families": [
             "workflow-memory",
             "accounting"
@@ -85743,8 +85764,8 @@
         "workflow-memory"
       ],
       "status": "partial",
-      "assessment": "The approved-workflow subset supports constrained checked predicates, exact cached inputs, indexed dependency revalidation and explicit linked-need reopening. The scoped outbox worker commits private completion and exact new assessments under its lease.",
-      "next_action": "Qualify installed worker supervision and extend the same applicability policy to generic claim and recall surfaces."
+      "assessment": "The approved-workflow subset supports constrained checked predicates, exact cached inputs, indexed dependency revalidation and explicit linked-need reopening. The scoped outbox worker commits private completion and exact new assessments under its lease. The opt-in supervisor uses the installed service scope and the child waits through schema and authority recovery.",
+      "next_action": "Qualify installed-host rollout and extend the common eligibility policy to generic claim and recall surfaces."
     },
     {
       "key": "object-memory:MG05.1",
