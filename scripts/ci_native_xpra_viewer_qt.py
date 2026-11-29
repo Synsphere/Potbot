@@ -50,7 +50,7 @@ def main():
     idle_lines = {
         index
         for index, line in enumerate(pump_file.read_text().splitlines(), 1)
-        if "channel.recv(timeout=" in line
+        if "channel.recv(" in line
     }
 
     def observe_pump(frame, event, argument):

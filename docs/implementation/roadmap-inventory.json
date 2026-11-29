@@ -319,6 +319,13 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/images/native-remote-syn-xpra-ci.png",
+      "sha256": "eff4562935cb5df0196dabd9d6b4a768a88d3f6a13f3cc7bd48d9640c09289bf",
+      "bytes": 51316,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/images/native-remote-use-inventory-fixture.png",
       "sha256": "bc0b053d103477663cb78e5ce855cbf0169e30cc1e2f31a1601a00d3733a5347",
       "bytes": 28697,
@@ -1823,12 +1830,12 @@
     },
     {
       "path": "docs/implementation/rw04-native-connect-use.md",
-      "sha256": "984315003c3cdbc328f97b0b6de31a5a82e3c7cfa83c522251224bf48c820c44",
-      "bytes": 22472,
+      "sha256": "0f539bd32f3276883122b628951f0a30107b460b078a82ee203e01aa629f1275",
+      "bytes": 24109,
       "kind": "narrative_text",
-      "text_sha256": "984315003c3cdbc328f97b0b6de31a5a82e3c7cfa83c522251224bf48c820c44",
-      "characters": 22462,
-      "lines": 371,
+      "text_sha256": "0f539bd32f3276883122b628951f0a30107b460b078a82ee203e01aa629f1275",
+      "characters": 24099,
+      "lines": 394,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37611,7 +37618,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "80c79939c0b1b034d2d493d64a6de7ebf5e648921df322a49daecfe41e0edc5d",
+  "review_sha256": "7648bd9558045fd8ab3549d2bb2f33ef81403d0131cbc22a69891be4950efa85",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119438,8 +119445,8 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:231-299",
-      "sha256": "20e611df031f385c52e0b1eeb92128c89907e3bd78b1bf647ece0c62615fe1ec",
+      "locator": "line:231-301",
+      "sha256": "fa916429494f4b68e7a6697a006a29e80d96be80978385acb9e5d15c4fa3f9fe",
       "excerpt": "## Manage native application windows\n\nChoose **Manage application windows** on Use. The Python window lists installed\napplication recipes and original sessions,",
       "review_families": [
         "native-remote-workspaces"
@@ -119447,9 +119454,9 @@
     },
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
-      "locator": "line:300-371",
-      "sha256": "1dcd6f25faabae304d386432cfca09f984f55219836c0300ef7518fd41fb6f5d",
-      "excerpt": "## Evidence and remaining acceptance\n\nAfter integrating the current upstream workflow work, 179 focused source cases\npassed locally; six Linux-only cases were s",
+      "locator": "line:302-394",
+      "sha256": "f1d29ce7acbfe44c70954f7ee935600af8c91503d83c116d6b39fd395c1faff6",
+      "excerpt": "## Evidence and remaining acceptance\n\nAt `5359f69`, 88 focused native contract, SQLite, socket and authority cases\npassed locally; six Linux-only startup cases ",
       "review_families": [
         "native-remote-workspaces"
       ]
@@ -134028,12 +134035,12 @@
       ],
       "status": "implemented_unqualified",
       "assessment": "Python Connect/Use and manual application source candidate reuses protected Prepare/Home jobs/native Syn transport with durable effects, original application intents, separate GUI custody and offline native Qt window presentation.",
-      "support_scope": "179 focused source cases passed after upstream integration; six Linux-only cases skipped on Windows. Strict Linux-context typing covers 614 modules. Direct real separate-UID Xorg/Xdummy/Xpra6.5.6 and actual Qt HTML5 pixels/input/lease/recovery passed on disposable CI. Home admission is synthetic there. The combined real two-account Syn stream still stalls while loading pixels; measured native calls take roughly0.4-0.6s. Four other native workflow lanes passed at2fc0b35. No physical host/model/60fps/accessibility qualification.",
+      "support_scope": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate.",
       "remaining": [
         "Independently trusted native production bundles, physical-host manifest and retained private enrollment/activation; fresh distinct-host tool/model and two-application recovery/revocation acceptance.",
-        "Resolve and verify combined native Syn/Xpra/Qt streaming, measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review."
+        "Measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review."
       ],
-      "next_action": "Use bounded disposable source-stack sampling and exact-head CI to fix the combined native stream; preserve original custody and complete physical/model/performance acceptance before claiming the feature complete.",
+      "next_action": "Finish current-head source CI, then trusted production packages/manifest and retained private setup; complete physical tool/model/two-application recovery/revocation, measured performance and accessibility before claiming completion.",
       "code": [
         {
           "path": "src/potbot/domain/remote_workspaces.py",
@@ -134334,8 +134341,8 @@
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "2452f0643e4c56ba5de30a3ea6ac3fe32b261b4e12229e75f08d4069122b108e",
-          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification."
+          "sha256": "61ad6cad58aa0fca0cf9631f8685c75888a125e49192e2d6f35b57f652483078",
+          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification. The type-only diagnostic excludes normal idle timeouts for the formatted recv call; no frame locals or exception text are emitted."
         },
         {
           "path": "tests/unit/test_native_applications.py",

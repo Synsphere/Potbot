@@ -241,14 +241,16 @@ verified service status before it can be used.
 synthetic API records and bitmap events. It demonstrates two native docks and
 readable session controls, not Xpra wire decoding, remote applications or 60 fps.*
 
-![Actual Qt HTML5 decoder displaying two real Xorg/Xpra application windows](../images/native-remote-xpra-wire-ci.png)
+![Actual Qt HTML5 decoder displaying two real application windows through native Syn](../images/native-remote-syn-xpra-ci.png)
 
 *Actual Linux Qt/Xpra 6.5.6 capture from the
-[disposable CI run](https://github.com/Synsphere/Potbot/actions/runs/46312948034),
-29 November 2026. Two real applications run under a workspace UID distinct from
-the display UID. Both docks show read-only after input release. This direct
-gateway uses synthetic route admission. Its success does not qualify the
-combined native Syn stream, physical hosts or measured frame rate.*
+[successful native CI run](https://github.com/Synsphere/Potbot/actions/runs/46317595505)
+at `5359f69`, 29 November 2026. Two real applications run under a workspace UID
+distinct from the display UID. Both docks show read-only after input release.
+The stream uses genuinely enrolled native Syn accounts over measured
+TCP/Noise/Yamux/GossipSub. They share one disposable CI kernel; Home profile
+admission and control-grant replication are synthetic. Physical hosts and measured
+frame rate remain unqualified.*
 
 Tick the approval and choose **Launch application**. The client saves the exact
 review before POST; Home commits its original command before native dispatch,
@@ -299,12 +301,19 @@ separate WebEngine 6.12.0.140 package. WebEngine currently applies below Python
 
 ## Evidence and remaining acceptance
 
-After integrating the current upstream workflow work, 179 focused source cases
-passed locally; six Linux-only cases were skipped on Windows. Strict
-Linux-context typing passed all 614 modules. Eight native decoder
+At `5359f69`, 88 focused native contract, SQLite, socket and authority cases
+passed locally; six Linux-only startup cases were skipped on Windows. Strict
+Linux-context typing passed all 616 modules. Eight native decoder
 input/URL/control cases passed, with those client sources unchanged since that
 run. These sets overlap and must not be added together. API records, grant
 admission and bitmap fixtures remain synthetic where stated.
+
+Integration retains all 63 published migration statements, tables and checksums
+in both database histories. The unshipped remote-connection migration follows
+them as 64. A wider local integration selection passed 205 cases, with seven
+skips; five additional upstream service fixtures cannot qualify POSIX file modes
+or the service-instance lease on this Windows host. Their Linux CI remains
+required. No existing service was started or stopped by those fixtures.
 
 The [direct Xpra/Qt acceptance](https://github.com/Synsphere/Potbot/actions/runs/46309516627)
 passed actual Xorg/Xdummy and Xpra 6.5.6 under a separate display UID, two real
@@ -316,18 +325,20 @@ admission means this is a direct display test rather than native Syn streaming.
 
 Required CI also exercises real PostgreSQL protection and retained application
 commands, Linux systemd UID/cgroup/capacity/recovery, and Windows/Linux Qt.
-At the [upstream-integration commit](https://github.com/Synsphere/Potbot/actions/runs/46312948034),
-those four lanes passed. The combined native Syn/Xpra/Qt lane failed while
-waiting for pixels and remains unqualified. Inspect the exact-head results;
-a previous head's successful check is not a current pass. Verify the offline
-bundle with `python scripts/prepare_native_viewer.py --check`.
+The [combined native Syn/Xpra/Qt check](https://github.com/Synsphere/Potbot/actions/runs/46317595505)
+passes at `5359f69`: real enrollment, authenticated streaming, both Qt window
+surfaces, pointer/keyboard input, read-only release, original-PID retention,
+separate Stop and display-unit fencing. PostgreSQL and native Linux execution
+also pass there. Inspect each exact-head lane for its result; this passing
+fixture does not substitute for remaining CI or production acceptance. Verify
+the offline bundle with `python scripts/prepare_native_viewer.py --check`.
 
 The combined lane uses two genuinely enrolled disposable native Syn accounts
 over measured TCP/Noise/Yamux/GossipSub. Both accounts share one CI kernel, and
 Home profile admission/grant replication are synthetic. A pinned Xpra 6.5.6
-WebSocket pong compatibility fix now passes a fresh socket challenge, but the
-combined viewer still stalls. Recorded native control calls take roughly
-0.4–0.6 seconds each before the latest transport change. The
+WebSocket pong compatibility fix passes a fresh socket challenge. Before the
+credential transport change, native control calls took roughly 0.4–0.6 seconds
+each and the combined viewer stalled during pixel loading. The
 [diagnostic CI profile](https://github.com/Synsphere/Potbot/actions/runs/46314210059)
 attributed about 11.9 of 15 sampled main-thread seconds to native credential
 reads, including roughly eight seconds reopening encrypted Secret Service
@@ -340,10 +351,22 @@ threads and requests do not. This uses SecretStorage's maintained
 [session parameter](https://github.com/mitya57/secretstorage/blob/3.5.0/secretstorage/collection.py).
 New regressions cover changed/deleted secrets, mid-request locks, duplicate
 entries, exceptions, thread separation, fork refusal and plaintext-session
-refusal. Actual native mid-request lock/fresh-update/descriptor acceptance and
-combined viewer CI are required for this candidate. Neither this source fix,
-longer test deadlines nor a static capture qualifies native streaming or the
-target of at least 60 fps.
+refusal. Actual native acceptance passed 40 fresh updates and refused a read
+after a collection lock within the same scope. Descriptor counts returned to
+four under the unchanged limit of 128.
+
+At the [integrated native run](https://github.com/Synsphere/Potbot/actions/runs/46316275112),
+the combined stream loaded both real window surfaces and reached input release,
+then failed an extra-key assertion. Its measured average RPC time fell from
+roughly 1.85 seconds to 0.56 seconds. The viewer now coalesces adjacent queued
+Xpra byte messages before each RPC, within the existing 2 KiB send bound and a
+2 ms/32-message collection limit. This avoids unnecessarily separating an
+already queued key press and release across slow RPCs; uncertainty still closes
+the stream without replay. Six viewer regressions pass, including paired packets
+and bounded empty-frame flooding. The genuine native acceptance at `5359f69`
+then passed the full two-window/input-release journey. Its mean RPC time was
+about 0.59 seconds across 32 calls. That is a disposable functional result;
+measured acceptance of the target of at least 60 fps is still required.
 
 The [earlier native execution run](https://github.com/Synsphere/Potbot/actions/runs/46280433687)
 passed four real UID/cgroup/capacity/recovery cases on an ephemeral Linux host.
@@ -355,8 +378,8 @@ or production installation through the new service units.
 The nominated physical host has only been inspected read-only using existing
 SSH custody. Trusted production native bundles, a concrete native manifest,
 private enrollment and a fresh distinct-host tool/model run remain required.
-Combined native streaming, physical two-application recovery/revocation and
-measured frame-rate acceptance remain pending. The display readiness flag proves
+Physical two-application recovery/revocation and measured frame-rate acceptance
+remain pending. The display readiness flag proves
 fresh local service/backend status only. Model readiness remains false until
 actual model qualification. General shared multi-target group multiplexing and
 manual accessibility review also remain required. The shared Home runtime and
