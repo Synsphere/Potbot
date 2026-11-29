@@ -654,7 +654,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "SharedWorkspaceRuntime",
-          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
+          "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -912,6 +912,12 @@
           "symbol": "test_wsl_shared_nested_mounts_are_removed_from_scope_only",
           "sha256": "a583ea452ae028ac9ed082260933b9b1c1dc09891f4abd95a375bc5501b117c5",
           "basis": "Scoped stacked-share fixture; real WSL namespace qualification is retained separately in the owning task."
+        },
+        {
+          "path": "tests/unit/test_wsl_inherited_bridge_preflight.py",
+          "symbol": "test_deferred_share_cannot_supply_models_or_another_guest_source",
+          "sha256": "deb0987c9080d15e824832ea94288d0a92c91624125d2e57da0bb0c8c329f9bd",
+          "basis": "Prepare-only inherited-share admission and source-refusal fixtures. Real installed sandbox qualification remains a separate gate."
         }
       ],
       "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result.",
@@ -3078,7 +3084,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "_prepare_cog_logs",
-          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
+          "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -83898,7 +83904,7 @@
     },
     {
       "path": "docs/implementation/syn-enrollment-session.md",
-      "sha256": "8b6a91443ab86244140c2708955bd6b62738c5dad1fa050f6c0dea346108c4ef",
+      "sha256": "64c19ea0b8be1e0f87c004b75cce08b35c7d66db9645507cffeda0d95dd36c16",
       "families": [
         "syn-release",
         "syn-mesh",
@@ -83939,7 +83945,17 @@
           ]
         },
         {
-          "locator": "line:75-91",
+          "locator": "line:75-83",
+          "sha256": "f35bcde8dbe798983901029419735d73442e44cfed14ebb9469b777d57ed1e3b",
+          "families": [
+            "syn-release",
+            "syn-mesh",
+            "recovery",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:84-100",
           "sha256": "381375a26f80ca212a3b7d2ba07348bd4caa16ff99c693344467d01ba66c24c4",
           "families": [
             "syn-release",

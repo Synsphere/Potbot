@@ -72,6 +72,15 @@ release pins change. Existing registrations and policies are archived; identity,
 receiver and scope fields cannot change. The packages must advertise the same
 state schema. No reverse enrollment pair is admitted after new recovery events.
 
+## WSL shared bridge mounts
+
+With the installed scoped launcher, controller preflight defers known inherited
+9p infrastructure shares to its private mount namespace. The launcher removes
+those shares before creating the worker and refuses any remaining Windows
+filesystem. Unscoped runs and arbitrary drive mounts remain refused. Workspace
+images, homes, models and other guest sources must stay outside the shares that
+will be detached; accepting a controller mount never grants a guest bind.
+
 ## Verification
 
 The matching [Syn source and controller guide](https://github.com/Synsphere/syn/blob/c48c1ba150dbf3d7b72e06c6413578fb0d1e150c/docs/development/enrollment-session.md)

@@ -26,7 +26,11 @@ from potbot.tools.ai_config_history import AiConfigHistoryMonitor
 from potbot.tools.isolation import BubblewrapBackend, IsolationLaunch, _seccomp_fd
 from potbot.tools.model_cache_routes import model_environment
 from potbot.tools.operator_attachment_s13 import runtime_attachment
-from potbot.tools.scoped_launcher import WSL_DRIVER_SHARE
+from potbot.tools.scoped_launcher import (
+    WSL_DRIVER_SHARE,
+    _known_wsl_infrastructure_mount,
+    _windows_filesystem_mounts,
+)
 from potbot.tools.shared_tool_mounts import ToolWriteGrant
 from potbot.workspace_sandbox import WslWorkspaceStorage
 
@@ -143,9 +147,15 @@ def wsl_guest_preflight(
         filesystem = after.split(" ", 1)[0].casefold()
         if filesystem not in {"drvfs", "9p"}:
             continue
-        # The trusted launcher's private namespace detaches this exact mount
-        # and refuses exec if any Windows filesystem survives there.
-        if scoped_worker and filesystem == "9p" and before.split()[4:5] == [WSL_DRIVER_SHARE]:
+        # Admission defers only known 9p infrastructure to the installed
+        # launcher, which detaches it privately and refuses any survivor.
+        points = before.split()[4:5]
+        if (
+            scoped_worker
+            and filesystem == "9p"
+            and points
+            and _known_wsl_infrastructure_mount(points[0])
+        ):
             continue
         if storage_root is not None and before.split()[4:5] == [storage_root.as_posix()]:
             continue
@@ -287,8 +297,16 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
             sandbox = Path(sandbox_root).resolve(strict=True)
         except OSError as exc:
             raise CapabilityUnavailableError("provisioned workspace paths unavailable") from exc
+        detached_roots = {Path(WSL_DRIVER_SHARE)}
+        if scoped_worker:
+            detached_roots.update(
+                Path(point)
+                for point in _windows_filesystem_mounts(mounts)
+                if _known_wsl_infrastructure_mount(point)
+            )
         if scoped_worker and any(
-            path is not None and Path(path).resolve().is_relative_to(WSL_DRIVER_SHARE)
+            path is not None
+            and any(Path(path).resolve().is_relative_to(root) for root in detached_roots)
             for path in (
                 rootfs,
                 home,
@@ -300,7 +318,7 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
                 self.runtime.shared_skills,
             )
         ):
-            raise ScopeDeniedError("Workspace assets must remain outside the WSL driver share")
+            raise ScopeDeniedError("Workspace assets must remain outside detached WSL shares")
         if (
             not rootfs.is_dir()
             or not home.is_dir()
