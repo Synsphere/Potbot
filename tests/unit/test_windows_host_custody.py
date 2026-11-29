@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -24,14 +25,14 @@ def custody_policy() -> dict[str, object]:
     }
 
 
-def test_windows_custody_pins_exact_signed_syn_0111_release() -> None:
-    assert windows_custody.SYN_HOST_CUSTODY_VERSION == "0.11.1"
+def test_windows_custody_pins_exact_signed_syn_0112_release() -> None:
+    assert windows_custody.SYN_HOST_CUSTODY_VERSION == "0.11.2"
     assert (
-        windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT == "06f1227ecefd78792b5524dd5b46ab5e8b78284c"
+        windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT == "44c1bc634ba08a1ab2e75ed8b18e1d4054369874"
     )
     assert (
         windows_custody.SYN_HOST_CUSTODY_MANIFEST_SHA256
-        == "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc"
+        == "2a53de5ff8efac87eef92e87e39371b5be7990c7a2b0969cae066293e0edcab1"
     )
     assert set(windows_custody._SOURCE_FILES) == {
         "pyproject.toml",
@@ -51,7 +52,7 @@ def test_windows_custody_policy_refuses_any_other_syn_release() -> None:
     windows_custody.require_windows_custody_policy(custody_policy())
     changed = custody_policy()
     changed["version"] = "0.10.1"
-    with pytest.raises(StateMismatchError, match="exact signed Syn 0.11.1"):
+    with pytest.raises(StateMismatchError, match="exact signed Syn 0.11.2"):
         windows_custody.require_windows_custody_policy(changed)
 
 
@@ -198,3 +199,26 @@ def test_previous_operator_policy_stays_exactly_pinned():
     legacy["source_commit"] = windows_custody.SYN_HOST_CUSTODY_SOURCE_COMMIT
     with pytest.raises(StateMismatchError):
         windows_custody.require_windows_custody_policy(legacy)
+
+
+def test_previous_operator_0111_policy_remains_exact() -> None:
+    previous = {
+        **custody_policy(),
+        "version": "0.11.1",
+        "minimum_version": "0.11.1",
+        "source_commit": "06f1227ecefd78792b5524dd5b46ab5e8b78284c",
+        "manifest_sha256": "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc",
+    }
+    windows_custody.require_windows_custody_policy(previous)
+    previous["manifest_sha256"] = windows_custody.SYN_HOST_CUSTODY_MANIFEST_SHA256
+    with pytest.raises(StateMismatchError):
+        windows_custody.require_windows_custody_policy(previous)
+
+
+def test_context_fixture_matches_windows_custody_policy() -> None:
+    fixture = (
+        Path(__file__).resolve().parents[2] / "scripts/fixtures/syn-0.11.2-context-operator.json"
+    )
+    selected = json.loads(fixture.read_bytes())
+    assert all(selected[key] == value for key, value in custody_policy().items())
+    windows_custody.require_windows_custody_policy(selected)
