@@ -19,6 +19,12 @@ jobs:
           ref: 49bb0367aa4519f2fd16677e51941cc34bd10c62
           path: .potbot/native-xpra-source
           persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Synsphere/syn
+          ref: deb4a17c02fefaf3b73768e93197d5e04ce24185
+          path: .potbot/native-xpra-syn
+          persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
         with:
           version: "0.12.23"
@@ -30,12 +36,14 @@ jobs:
         run: sudo env GITHUB_ACTIONS=true POTBOT_NATIVE_REMOTE_CI=1 /usr/bin/python3 -I scripts/ci_native_xpra.py --output artifacts/native-xpra.json
       - if: always()
         run: |
-          echo 'Blogworthiness: FAIL. Routine disposable Xpra acceptance; feature reporting remains with the implementation. Evidence: this job and native-xpra.json. This does not prove the Qt decoder, native Syn streaming, physical hosts or 60 fps.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Blogworthiness: FAIL. Routine disposable Xpra/Qt acceptance; feature reporting remains with the implementation. Evidence: this job and native-xpra.json/native-xpra-client. The direct fixture route does not prove native Syn streaming, physical hosts or 60 fps.' >> "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: native-xpra
-          path: artifacts/native-xpra.json
+          path: |
+            artifacts/native-xpra.json
+            artifacts/native-xpra-client
           if-no-files-found: warn
           retention-days: 14
   native-remote:

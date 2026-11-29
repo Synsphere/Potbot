@@ -10,7 +10,11 @@ sudo env DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recom
   python3-cairo-dev python-gi-dev python3-pil python3-tk python3-dbus \
   libgtk-3-dev libxxhash-dev liblz4-dev libx11-dev libxtst-dev libxcomposite-dev \
   libxdamage-dev libxres-dev libxkbfile-dev libxrandr-dev libxcursor-dev libxfixes-dev \
-  xauth x11-xkb-utils xserver-xorg-core xserver-xorg-video-dummy
+  xauth x11-xkb-utils xserver-xorg-core xserver-xorg-video-dummy \
+  libegl1 libopengl0 fonts-dejavu-core xvfb libxcb-cursor0 libxkbcommon-x11-0 \
+  libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-xinerama0 \
+  libxcb-xkb1 libxcb-shape0 libxcb-randr0 libxcb-sync1 libxcb-xfixes0 libx11-xcb1 \
+  libxrender1 libxi6 libsm6 libice6 libfontconfig1 libfreetype6 libnss3 libasound2t64
 (
   cd .potbot/native-xpra-source
   sudo /usr/bin/python3 setup.py install --prefix=/usr --install-layout=deb \
@@ -29,4 +33,6 @@ uv export --locked --no-dev --extra web --format requirements-txt --no-emit-proj
 sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --link-mode=copy --require-hashes -r .potbot/native-xpra-requirements.txt
 uv build --wheel --out-dir .potbot/native-xpra-wheel
 sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --link-mode=copy --no-deps --no-index .potbot/native-xpra-wheel/*.whl
+sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --link-mode=copy --no-deps .potbot/native-xpra-syn/packages/syn-client
+uv sync --locked --extra desktop --extra web --dev
 /usr/bin/python3 -I -c 'import xpra; assert xpra.__version__ == "6.5.6"'

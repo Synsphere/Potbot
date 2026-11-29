@@ -8,6 +8,7 @@ unknown dispatch hooks fail closed rather than providing an unrestricted stream.
 from __future__ import annotations
 
 import argparse
+import copy
 import importlib
 import os
 import sys
@@ -208,6 +209,56 @@ def install_guard(
     server_class._potbot_native_guard = True
 
 
+def configure_native_features(
+    features: Any, gate: NativeInputGate, schedule: Callable[[Callable[[], bool]], Any]
+) -> Callable[[], bool]:
+    """Install hooks after pinned Xpra selects its dynamic server mixins."""
+    original = features.set_server_features
+    installed = False
+
+    def select(options: Any, mode: str) -> None:
+        nonlocal installed
+        if (
+            installed
+            or mode != "seamless"
+            or options.backend != "x11"
+            or options.readonly is not True
+        ):
+            raise ValueError("Native Xpra needs one original read-only X11 server")
+        # In 6.5.6, --readonly disables keyboard/pointer modules altogether.
+        # Keep those handlers available for later Root leases using a feature
+        # selection copy. The REAL startup options stay read-only throughout.
+        selected = copy.copy(options)
+        selected.readonly = False
+        original(selected, mode)
+        if not all(
+            getattr(features, name, False) is True for name in ("keyboard", "pointer", "window")
+        ) or any(
+            getattr(features, name, True) is not False
+            for name in (
+                "control",
+                "shell",
+                "command",
+                "clipboard",
+                "file",
+                "printer",
+                "dbus",
+                "notification",
+                "mmap",
+                "ssh",
+            )
+        ):
+            raise ValueError("Native Xpra features differ from the guarded installation")
+        # Importing ServerBase before this point eagerly loads disabled or
+        # absent optional modules and freezes an incorrect mixin hierarchy.
+        server_class = importlib.import_module("xpra.x11.server.seamless").SeamlessServer
+        install_guard(server_class, gate, schedule=schedule)
+        installed = True
+
+    features.set_server_features = select
+    return lambda: installed
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-state", type=Path, required=True)
@@ -227,6 +278,11 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("Only the installed seamless Xpra server is admitted")
         required = {
             "--control=no",
+            "--commands=no",
+            "--dbus=no",
+            "--notifications=no",
+            "--mmap=no",
+            "--ssh=no",
             "--shell=no",
             "--start-new-commands=no",
             "--dbus-control=no",
@@ -249,7 +305,6 @@ def main(argv: list[str] | None = None) -> int:
         if xpra.__version__ != XPRA_VERSION:
             raise ValueError("Native Xpra installation differs from its pinned adapter")
         xpra_main = importlib.import_module("xpra.scripts.main").main
-        SeamlessServer = importlib.import_module("xpra.x11.server.seamless").SeamlessServer
 
         gate = NativeInputGate(
             args.input_state,
@@ -260,10 +315,13 @@ def main(argv: list[str] | None = None) -> int:
             boot_id=str(UUID(Path("/proc/sys/kernel/random/boot_id").read_text().strip())),
         )
         GLib = importlib.import_module("xpra.os_util").gi_import("GLib")
-        install_guard(
-            SeamlessServer, gate, schedule=lambda callback: GLib.timeout_add(25, callback)
+        installed = configure_native_features(
+            importlib.import_module("xpra.server.features"),
+            gate,
+            lambda callback: GLib.timeout_add(25, callback),
         )
-        return int(xpra_main("xpra", ["xpra", *selected]))
+        result = int(xpra_main("xpra", ["xpra", *selected]))
+        return result if installed() else 1
     except Exception:
         print(
             "Native Xpra refused; reconcile the installed profile and input authority",

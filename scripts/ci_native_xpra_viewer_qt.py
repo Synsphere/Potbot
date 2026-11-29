@@ -1,0 +1,182 @@
+"""Actual Qt decoder and input over a disposable real Xpra stream; no Syn claim."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+from urllib.request import ProxyHandler, Request, build_opener
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    assert os.environ.get("GITHUB_ACTIONS") == "true" and os.getuid() != 0
+    os.environ["QT_QPA_PLATFORM"] = "xcb"
+    origin = os.environ["POTBOT_XPRA_CI_GATEWAY"]
+    assert origin.startswith("http://127.0.0.1:") and origin.endswith("/")
+    token = os.environ["POTBOT_XPRA_CI_TOKEN"]
+    transport = build_opener(ProxyHandler({}))
+
+    def call(operation, value=None):
+        request = Request(
+            origin + operation,
+            data=json.dumps(value).encode() if value is not None else None,
+            headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+        )
+        with transport.open(request, timeout=5) as response:
+            return json.loads(response.read(65536))
+
+    metadata = call("scope")
+    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication, QLabel, QMainWindow
+
+    QApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts, True)
+    from PySide6.QtWebEngineWidgets import QWebEngineView  # noqa: F401
+
+    from potbot import desktop_remote_viewer as implementation
+    from potbot.desktop_settings import native_stylesheet
+    from potbot.desktop_settings_client import NativeSettingsClient
+    from tests.native_remote_app_ui import ApplicationAPI
+
+    class Gateway:
+        def __init__(self, *unused):
+            pass
+
+        def viewer(self, operation, value):
+            return call(operation, value)
+
+    implementation.RemoteApplicationsClient = Gateway
+    fixture = ApplicationAPI()
+    original = fixture.client()
+    api = SimpleNamespace(
+        client=NativeSettingsClient(
+            replace(original.connection, workspace_id=metadata["workspaceId"]), original.transport
+        ),
+        principal=metadata["principalId"],
+        connection={"nodeId": metadata["nodeId"]},
+    )
+    app = QApplication.instance() or QApplication([])
+    parent = QMainWindow()
+    parent.setWindowTitle("Actual Xpra application windows · disposable Linux acceptance")
+    label = QLabel(
+        "Two real workspace application processes.\nNative Syn transport and performance remain unqualified."
+    )
+    label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    parent.setCentralWidget(label)
+    parent.setStyleSheet(native_stylesheet("dark"))
+    parent.resize(1440, 900)
+    parent.show()
+    viewer = implementation.create_viewer(parent, api, metadata["guiEpoch"])
+
+    def until(predicate, seconds=45):
+        deadline = time.monotonic() + seconds
+        while time.monotonic() < deadline:
+            app.processEvents()
+            assert not viewer.closed, "Actual Xpra viewer closed before acceptance"
+            if predicate():
+                return
+            time.sleep(0.005)
+        raise AssertionError("Actual Qt/Xpra decoder exceeded its deadline")
+
+    def js(page, source):
+        reply = []
+        page.runJavaScript(source, lambda value: reply.append(value))
+        until(lambda: bool(reply), 5)
+        return reply[0]
+
+    def type_key(dock):
+        position = json.loads(
+            js(
+                dock.view.page(),
+                "JSON.stringify((()=>{const r=document.querySelector('canvas').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})())",
+            )
+        )
+        dock.view.setFocus()
+        QTest.mouseClick(
+            dock.view,
+            Qt.MouseButton.LeftButton,
+            Qt.KeyboardModifier.NoModifier,
+            QPoint(int(position[0]), int(position[1])),
+        )
+        QTest.keyClick(dock.view, Qt.Key.Key_A)
+        QTest.qWait(200)
+
+    try:
+        until(lambda: len(viewer.docks) == 2)
+        docks = {
+            "one" if dock.windowTitle().endswith(" one") else "two": dock
+            for dock in viewer.docks.values()
+        }
+        assert len(docks) == 2
+        for label, color in (("one", "[24,181,107,255]"), ("two", "[65,105,225,255]")):
+            until(
+                lambda label=label, color=color: (
+                    js(
+                        docks[label].view.page(),
+                        "JSON.stringify(Array.from(document.querySelector('canvas').getContext('2d').getImageData(100,100,1,1).data))",
+                    )
+                    == color
+                )
+            )
+        before = call("evidence")["oneKeys"]
+        type_key(docks["one"])
+        assert call("evidence")["oneKeys"] == before
+        viewer.toggle_input()
+        until(lambda: viewer.input_enabled)
+        until(
+            lambda: (
+                "Input enabled"
+                in (
+                    js(docks["one"].view.page(), "document.querySelector('footer').textContent")
+                    or ""
+                )
+            )
+        )
+        type_key(docks["one"])
+        until(lambda: call("evidence")["oneKeys"] == before + "a")
+        viewer.toggle_input()
+        until(lambda: not viewer.input_enabled)
+        type_key(docks["one"])
+        assert call("evidence")["oneKeys"] == before + "a"
+        args.output.mkdir(parents=True, exist_ok=True)
+        assert parent.grab().save(str(args.output / "actual-xpra-application-windows.png"))
+        receipt = {
+            "result": "passed",
+            "actual_Qt_HTML5_decode": True,
+            "real_Xpra_window_pixels": 2,
+            "actual_pointer_keyboard_through_decoder": True,
+            "view_only_and_input_release": True,
+            "native_Syn_stream": False,
+            "physical_hosts": False,
+            "performance_qualified": False,
+            "routing_authority": "synthetic direct gateway; actual Home leases and target stream manager",
+            "blogworthiness": "FAIL: routine isolated acceptance; feature story retained by implementation owner",
+        }
+    finally:
+        viewer.close()
+        viewer.open_thread.join(3)
+        viewer.server.thread.join(3)
+        if viewer.server.detach_thread is not None:
+            viewer.server.detach_thread.join(3)
+        parent.close()
+        for _ in range(100):
+            app.processEvents()
+            time.sleep(0.005)
+    assert not viewer.open_thread.is_alive() and not viewer.server.thread.is_alive()
+    receipt["viewer_threads_retired"] = True
+    (args.output / "actual-xpra-client.json").write_text(
+        json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(receipt, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

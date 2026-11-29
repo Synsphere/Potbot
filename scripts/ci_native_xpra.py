@@ -1,24 +1,206 @@
-"""Disposable real Xpra/Xorg/input/cgroup acceptance, with no Syn or Qt claim."""
+"""Disposable real Xpra/Xorg/Qt/input acceptance with synthetic route admission."""
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import hmac
 import json
 import os
 import pwd
 import queue
+import secrets
 import shutil
 import socket
 import subprocess
+import threading
 import time
 from datetime import UTC, datetime, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 from uuid import uuid4
 
 
 def command(*argv):
     return subprocess.run(argv, check=True, capture_output=True, timeout=30).stdout
+
+
+def qt_acceptance(display, project, output):
+    """Compose real Home leases, target stream and Qt with synthetic route admission."""
+    from uuid import UUID
+
+    from potbot.controller.remote_applications import RemoteApplications
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.domain.errors import ScopeDeniedError
+    from potbot.domain.remote_execution import TargetAuthority
+    from potbot.domain.remote_workspaces import WorkspaceControlGrant
+    from potbot.tools.native_gui_stream import NativeGuiStream
+    from potbot.tools.remote_workspace_runner import control_lease
+
+    home_workspace, home_node, principal, request, connection = (uuid4() for _ in range(5))
+    context = WorkspaceContext(home_workspace, principal)
+    target_workspace, target_node = (
+        UUID(display.profile.value[key]) for key in ("workspace_id", "node_id")
+    )
+    grant = WorkspaceControlGrant(
+        id=uuid4(),
+        workspace_id=target_workspace,
+        issuer_principal_id=uuid4(),
+        source_workspace_id=home_workspace,
+        principal_id=principal,
+        permissions=("apps.view", "apps.input"),
+        expires_at=datetime.now(UTC) + timedelta(minutes=15),
+        revision=1,
+        revocation_generation=1,
+    )
+    authority = TargetAuthority(target_workspace, target_node, home_workspace, home_node, "ab" * 32)
+    stream = NativeGuiStream(
+        display,
+        lambda lease, permission: control_lease(
+            lease, authority, "ab" * 32, grant, permission=permission
+        ),
+    )
+    profile = SimpleNamespace(
+        context=context,
+        sha256="ed" * 32,
+        value={
+            "workspace_id": str(home_workspace),
+            "principal_id": str(principal),
+            "source_node_id": str(home_node),
+            "node_id": str(target_node),
+            "target_workspace_id": str(target_workspace),
+        },
+    )
+
+    class DirectFixtureRoute:
+        def grant(self):
+            return grant
+
+        def call(self, method, params):
+            if method == "stream.open":
+                result = stream.open(params["streamId"], params["guiEpoch"], params["lease"])
+            elif method in {"stream.input", "stream.exchange"}:
+                result = getattr(stream, method.split(".")[1])(params)
+            elif method == "stream.close":
+                result = stream.close(params["streamId"], params["lease"])
+            else:
+                raise ScopeDeniedError("No other fixture route method is admitted")
+            return SimpleNamespace(result=result)
+
+    home = RemoteApplications(None)
+    route = DirectFixtureRoute()
+    home._route = lambda selected, original: (
+        ({"receipt": {"connectionId": str(connection)}}, profile, route)
+        if selected == context and original == str(request)
+        else (_ for _ in ()).throw(ScopeDeniedError("Foreign fixture scope"))
+    )
+    token = secrets.token_urlsafe(32)
+    origin = "http://127.0.0.1:3100"
+
+    class Gateway(BaseHTTPRequestHandler):
+        def log_message(self, *unused):
+            pass
+
+        def send(self, payload, status=200):
+            raw = json.dumps(payload).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def authorized(self):
+            return hmac.compare_digest(self.headers.get("Authorization", ""), "Bearer " + token)
+
+        def do_GET(self):
+            if not self.authorized():
+                self.send({}, 403)
+            elif self.path == "/scope":
+                self.send(
+                    {
+                        "workspaceId": str(home_workspace),
+                        "principalId": str(principal),
+                        "nodeId": str(target_node),
+                        "guiEpoch": display.snapshot()["guiEpoch"],
+                    }
+                )
+            elif self.path == "/evidence":
+                self.send({"oneKeys": (project / "one-keys").read_text()})
+            else:
+                self.send({}, 404)
+
+        def do_POST(self):
+            operation = self.path.removeprefix("/")
+            if not self.authorized() or operation not in {"open", "input", "exchange", "detach"}:
+                self.send({}, 403)
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 8192:
+                self.send({}, 413)
+                return
+            try:
+                value = json.loads(self.rfile.read(length))
+                if operation == "open":
+                    result = home.open(context, str(request), value["guiEpoch"], origin)
+                else:
+                    result = getattr(home, operation)(context, str(request), value, origin)
+                self.send(result)
+            except Exception:
+                import traceback
+
+                traceback.print_exc()
+                self.send({"error": "fixture_operation_failed"}, 409)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Gateway)
+    thread = threading.Thread(target=server.serve_forever, name="native-xpra-ci-gateway")
+    stopped = threading.Event()
+
+    def watchdog():
+        while not stopped.wait(0.25):
+            with home.lock:
+                stream.tick()
+
+    watcher = threading.Thread(target=watchdog, name="native-xpra-ci-watchdog")
+    thread.start()
+    watcher.start()
+    runner = pwd.getpwuid(Path.cwd().stat().st_uid)
+    assert runner.pw_uid != 0
+    output.mkdir(parents=True)
+    os.chown(output, runner.pw_uid, runner.pw_gid)
+    try:
+        subprocess.run(
+            [
+                "/usr/sbin/runuser",
+                "-u",
+                runner.pw_name,
+                "--",
+                "/usr/bin/env",
+                "GITHUB_ACTIONS=true",
+                "PYTHONPATH=" + str(Path.cwd() / "src") + ":" + str(Path.cwd()),
+                "POTBOT_XPRA_CI_GATEWAY=http://127.0.0.1:" + str(server.server_port) + "/",
+                "POTBOT_XPRA_CI_TOKEN=" + token,
+                "xvfb-run",
+                "-a",
+                str(Path.cwd() / ".venv/bin/python"),
+                str(Path.cwd() / "scripts/ci_native_xpra_viewer_qt.py"),
+                "--output",
+                str(output),
+            ],
+            check=True,
+            timeout=90,
+        )
+        assert json.loads((output / "actual-xpra-client.json").read_bytes())[
+            "actual_Qt_HTML5_decode"
+        ]
+    finally:
+        stopped.set()
+        watcher.join(3)
+        server.shutdown()
+        server.server_close()
+        thread.join(3)
+        stream.fence()
+    assert not watcher.is_alive() and not thread.is_alive()
 
 
 def main():
@@ -160,6 +342,20 @@ def main():
     try:
         worker = create_account("potbot-w-" + workspace.hex[:16], project)
         gui_user = create_account("potbot-g-" + workspace.hex[:16], gui_home)
+        guard_probe = root / "diagnostic-guard.py"
+        guard_probe.write_text(
+            "import runpy,sys,traceback\n"
+            "def observe(frame,event,arg):\n"
+            "    if event=='exception' and frame.f_code.co_name in ('main','install_guard') and frame.f_code.co_filename.endswith('/potbot/tools/native_xpra_guard.py'):\n"
+            "        traceback.print_exception(*arg)\n"
+            "        if frame.f_code.co_name=='install_guard':\n"
+            "            print('Missing actual guard hooks:',[name for name in frame.f_locals.get('required',()) if not callable(getattr(frame.f_locals.get('server_class'),name,None))])\n"
+            "    return observe\n"
+            "sys.settrace(observe)\n"
+            "runpy.run_module('potbot.tools.native_xpra_guard',run_name='__main__')\n",
+            encoding="utf-8",
+        )
+        guard_probe.chmod(0o444)
         profile = NativeGuiProfile.parse(
             {
                 "profile": "potbot.native-gui/1",
@@ -172,9 +368,9 @@ def main():
                 "home": str(gui_home),
                 "workspace_gid": worker.pw_gid,
                 "system_python": "/usr/bin/python3",
-                "guard_entrypoint": str(Path(native_xpra_guard.__file__).resolve(strict=True)),
+                "guard_entrypoint": str(guard_probe),
                 "xpra_version": "6.5.6",
-                "max_session_seconds": 120,
+                "max_session_seconds": 240,
             }
         )
         profile_path = root / "gui.json"
@@ -228,6 +424,7 @@ events=pathlib.Path(name+'-keys')
 events.write_text('')
 pathlib.Path(name+'-uid').write_text(str(os.getuid()))
 window=tk.Tk();window.title('Potbot native CI '+name);window.geometry('320x180')
+window.configure(background='#18b56b' if name=='one' else '#4169e1')
 tk.Label(window,text='Actual Xorg/Xpra application '+name).pack()
 window.bind('<KeyPress>',lambda event:events.open('a').write(event.char))
 window.mainloop()
@@ -261,7 +458,7 @@ window.mainloop()
             memory_capacity_bytes=256 * 1024**2,
             max_concurrent=2,
         )
-        apps = NativeApplications(executor, display, max_session_seconds=120)
+        apps = NativeApplications(executor, display, max_session_seconds=240)
         now = datetime.now(UTC)
         for operation in operations:
             value = {
@@ -348,10 +545,13 @@ window.mainloop()
         drive(0.3)
         protocol, windows, receive = connect()
         assert len(windows) == 2 and [apps.status(value)["pid"] for value in sessions] == pids
-        assert apps.stop(sessions[0])["state"] == "closed"
-        assert apps.status(sessions[1])["pid"] == pids[1]
         protocol.close()
         protocol = None
+        drive(0.3)
+        qt_acceptance(display, project, args.output.parent / "native-xpra-client")
+        assert [apps.status(value)["pid"] for value in sessions] == pids
+        assert apps.stop(sessions[0])["state"] == "closed"
+        assert apps.status(sessions[1])["pid"] == pids[1]
         command("/usr/bin/systemctl", "stop", unit)
         wait(lambda: apps.status(sessions[1])["state"] == "closed")
         receipt = {
@@ -366,7 +566,7 @@ window.mainloop()
             "leased_input_and_expiry": True,
             "detach_reconnect_preserves_original_pids": True,
             "separate_stop_and_gui_unit_fence": True,
-            "actual_Qt_HTML5_decode": False,
+            "actual_Qt_HTML5_decode": True,
             "native_Syn_stream": False,
             "physical_hosts": False,
             "performance_qualified": False,

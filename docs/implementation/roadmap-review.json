@@ -5985,13 +5985,13 @@
         {
           "path": "src/potbot/tools/native_gui_service.py",
           "symbol": "GuardedSession",
-          "sha256": "13100631cb6dbd6328950f7035712594ba34ef5f352908718db514d5bf07cb49",
+          "sha256": "14376be66abd33365e847a90ea6c847f589bf3b9e72f03d4eac8613eb6703ac1",
           "basis": "Separate native GUI account reuses the maintained Xpra lifecycle, selects Xorg/Xdummy and checks the actual loaded protected driver; full real-Xpra acceptance pending."
         },
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "770f557bab6e5ce067a9bbf93086236ca5053df7a5123e3307e85a8222d7efc6",
+          "sha256": "da71651feb53677a12da01d865bd82ddcb5fba12d80f2017fde076d7738a0548",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
@@ -6137,8 +6137,14 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "47ddc36cc77a9d8c7121a44cacd86f8bc35a77b3d1222376abcd8d6e58cdcba5",
-          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing and original PID recovery; inspect exact-head outcome. No Qt HTML5, native Syn, physical host or performance claim."
+          "sha256": "937089309c6ad1c6805493f7f206b21f1f789e75a12127da72b49c928fc7f542",
+          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
+        },
+        {
+          "path": "scripts/ci_native_xpra_viewer_qt.py",
+          "symbol": "main",
+          "sha256": "b20745c815824b950d69c9b6e5362b1ec0ee9476b67a18bd2597fbd1e0e8126c",
+          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
         },
         {
           "path": "tests/unit/test_native_applications.py",
@@ -93986,7 +93992,7 @@
       },
       {
         "path": ".github/workflows/native-remote.yml",
-        "sha256": "691bee1401de067b5f68da93388006ab29731dc8328492dc1de5b7533e812fae",
+        "sha256": "6979c62f6251f3d30874d322fbbb281518b0a866ae374a45f1971daff93e84a8",
         "scope": "RW04 real Linux systemd effects/applications/private-bus lifecycle, protected PostgreSQL/HTTP connection/application intents, actual Windows/Linux Qt controls and dock/frame client fixtures.",
         "qualification_limit": "Synthetic service/display/API/RPC/bitmap observations remain labelled; inspect exact-head results. Separate genuine Syn CI uses one kernel; actual Xpra wire, distinct physical hosts, models and measured native streaming remain required."
       }
@@ -99198,13 +99204,13 @@
         {
           "path": "src/potbot/tools/native_gui_service.py",
           "symbol": "GuardedSession",
-          "sha256": "13100631cb6dbd6328950f7035712594ba34ef5f352908718db514d5bf07cb49",
+          "sha256": "14376be66abd33365e847a90ea6c847f589bf3b9e72f03d4eac8613eb6703ac1",
           "basis": "Separate native GUI account reuses the maintained Xpra lifecycle, selects Xorg/Xdummy and checks the actual loaded protected driver; full real-Xpra acceptance pending."
         },
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "770f557bab6e5ce067a9bbf93086236ca5053df7a5123e3307e85a8222d7efc6",
+          "sha256": "da71651feb53677a12da01d865bd82ddcb5fba12d80f2017fde076d7738a0548",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
@@ -99290,8 +99296,14 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "47ddc36cc77a9d8c7121a44cacd86f8bc35a77b3d1222376abcd8d6e58cdcba5",
-          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing and original PID recovery; inspect exact-head outcome. No Qt HTML5, native Syn, physical host or performance claim."
+          "sha256": "937089309c6ad1c6805493f7f206b21f1f789e75a12127da72b49c928fc7f542",
+          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
+        },
+        {
+          "path": "scripts/ci_native_xpra_viewer_qt.py",
+          "symbol": "main",
+          "sha256": "b20745c815824b950d69c9b6e5362b1ec0ee9476b67a18bd2597fbd1e0e8126c",
+          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
         },
         {
           "path": "tests/unit/test_native_applications.py",

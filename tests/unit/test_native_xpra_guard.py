@@ -3,6 +3,7 @@
 import copy
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
@@ -147,3 +148,93 @@ def test_unknown_or_duplicate_xpra_hooks_fail_closed(display):
         install_guard(server_class, gate)
     with pytest.raises(ValueError, match="unavailable"):
         install_guard(type("Unrecognized", (), {}), gate)
+
+
+def test_feature_selection_precedes_guard_import_and_never_changes_readonly_startup(
+    display, monkeypatch
+):
+    from potbot.tools import native_xpra_guard as implementation
+
+    _server, _selected, _state, gate, _watchdog, _class = display
+    events = []
+    options = SimpleNamespace(readonly=True, backend="x11")
+    features = SimpleNamespace(
+        **{
+            name: False
+            for name in (
+                "control",
+                "shell",
+                "command",
+                "clipboard",
+                "file",
+                "printer",
+                "dbus",
+                "notification",
+                "mmap",
+                "ssh",
+            )
+        }
+    )
+
+    def select(selected, mode):
+        assert selected is not options and selected.readonly is False and options.readonly is True
+        assert mode == "seamless"
+        features.keyboard = features.pointer = features.window = True
+        events.append("features")
+
+    features.set_server_features = select
+    original_import = implementation.importlib.import_module
+
+    def imported(name, package=None):
+        if name != "xpra.x11.server.seamless":
+            return original_import(name, package)
+        assert events == ["features"]
+        events.append("class")
+        return SimpleNamespace(SeamlessServer=object)
+
+    monkeypatch.setattr(implementation.importlib, "import_module", imported)
+    monkeypatch.setattr(
+        implementation, "install_guard", lambda *args, **kwargs: events.append("guard")
+    )
+    ready = implementation.configure_native_features(features, gate, lambda callback: None)
+    assert events == [] and not ready()
+    features.set_server_features(options, "seamless")
+    assert ready() and options.readonly is True and events == ["features", "class", "guard"]
+    with pytest.raises(ValueError):
+        features.set_server_features(options, "seamless")
+
+
+@pytest.mark.parametrize("unsafe", ["readwrite_startup", "control_enabled"])
+def test_unrestricted_startup_or_unexpected_feature_cannot_install_the_server(
+    display, monkeypatch, unsafe
+):
+    from potbot.tools import native_xpra_guard as implementation
+
+    _server, _selected, _state, gate, _watchdog, _class = display
+    features = SimpleNamespace(
+        keyboard=True,
+        pointer=True,
+        window=True,
+        **{
+            name: False
+            for name in (
+                "control",
+                "shell",
+                "command",
+                "clipboard",
+                "file",
+                "printer",
+                "dbus",
+                "notification",
+                "mmap",
+                "ssh",
+            )
+        },
+    )
+    features.set_server_features = lambda selected, mode: setattr(features, "control", True)
+    ready = implementation.configure_native_features(features, gate, lambda callback: None)
+    with pytest.raises(ValueError):
+        features.set_server_features(
+            SimpleNamespace(readonly=unsafe != "readwrite_startup", backend="x11"), "seamless"
+        )
+    assert not ready()
