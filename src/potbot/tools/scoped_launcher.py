@@ -286,6 +286,46 @@ def _validate_worker(request: dict[str, Any], fds: list[int]) -> list[int]:
     return targets
 
 
+def _finish_scoped_worker(
+    channel: socket.socket,
+    worker: subprocess.Popen[bytes],
+    auditor: subprocess.Popen[bytes],
+    cgroup_fd: int,
+    worker_exit: int,
+    auditor_exit: int,
+) -> None:
+    """Stop a disconnected guest while retaining its independent exit collector."""
+    ready, _, _ = select.select([channel, worker_exit, auditor_exit], [], [])
+    if auditor_exit in ready and worker_exit not in ready:
+        raise CapabilityUnavailableError("Scoped worker lost its collector")
+
+    def stop_owned_guest() -> None:
+        # The directory descriptor was bound to this run before exec. A lost
+        # proxy never authorizes replay or stopping another cgroup.
+        with os.fdopen(os.open("cgroup.kill", os.O_WRONLY, dir_fd=cgroup_fd), "wb") as kill:
+            kill.write(b"1\n")
+        worker.wait(timeout=5)
+
+    disconnected = channel in ready
+    if disconnected:
+        stop_owned_guest()
+    elif worker_exit not in ready:
+        raise CapabilityUnavailableError("Scoped worker exit is unconfirmed")
+    else:
+        worker.wait()
+    if not disconnected:
+        try:
+            _send(channel, {"exit": worker.returncode})
+        except (OSError, CapabilityUnavailableError):
+            # Cancellation can close the proxy between select and the reply.
+            # Keep TASKSTATS available for the controller's stop accounting.
+            stop_owned_guest()
+    # The controller reaps its proxy, seals traces, requests kernel coverage,
+    # then closes this collector. Retain the same bounded cleanup deadline.
+    if auditor.wait(timeout=30) != 0:
+        raise CapabilityUnavailableError("Scoped worker collector exited unsuccessfully")
+
+
 def _scope(
     channel: socket.socket,
     leaf: Path,
@@ -393,13 +433,7 @@ def _scope(
                     worker_exit = pidfd
                 else:
                     auditor_exit = pidfd
-            ready, _, _ = select.select([channel, worker_exit, auditor_exit], [], [])
-            if worker_exit not in ready:
-                raise CapabilityUnavailableError("Scoped worker lost its launcher or collector")
-            _send(channel, {"exit": worker.wait()})
-            # The controller reconciles traces and closes the auditor after it reaps the proxy.
-            if auditor.wait(timeout=30) != 0:
-                raise CapabilityUnavailableError("Scoped worker collector exited unsuccessfully")
+            _finish_scoped_worker(channel, worker, auditor, cgroup_fd, worker_exit, auditor_exit)
         finally:
             if worker is not None and worker.poll() is None:
                 with os.fdopen(os.open("cgroup.kill", os.O_WRONLY, dir_fd=cgroup_fd), "wb") as kill:

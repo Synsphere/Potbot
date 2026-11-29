@@ -66,6 +66,13 @@ carrier must fence new work. Keep the Syn-owned unlocked session separate from
 recoverable relay lifetimes; retain uncertain jobs and reconcile process-stop
 and budget evidence before starting a new invocation.
 
+A cancelled invocation can disconnect its launch proxy before the controller
+has sealed the stop audit. The scoped launcher stops only that run's cgroup and
+keeps its independent exit collector alive until coverage and collector close,
+within the existing thirty-second cleanup deadline. A collector failure still
+fences qualification. The cancelled job remains indeterminate; only independent
+process-stop evidence can support lease and budget reconciliation, with no replay.
+
 The normal qualified-image, Syn identity/heartbeat, native grants, task, policy,
 budget, resource audit and stopped-process checks still apply. An installed
 executable, a schema or a unit test does not qualify that production route.
