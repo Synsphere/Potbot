@@ -20,7 +20,14 @@ if TYPE_CHECKING:
     from .agent import SynAgentDeployment
 
 # Populated only from the independently verified signed release handoff.
-ENROLLMENT_RELEASE_PAIRS: frozenset[tuple[str, str]] = frozenset()
+ENROLLMENT_RELEASE_PAIRS: frozenset[tuple[str, str]] = frozenset(
+    {
+        (
+            "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e",
+            "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc",
+        )
+    }
+)
 
 
 def enrollment_release(

@@ -280,7 +280,7 @@ def test_wsl_runtime_resolves_synsphere_signed_image_instead_of_hard_coding_dige
     assert "https://github.com/Synsphere/Potbot/" in source
     assert "IMAGE_DIGEST =" not in source
     assert "IMAGE_SOURCE =" not in source
-    assert "system-v1-{image_source}-amd64" in source
+    assert "{variant}-{image_source}-amd64" in source
     assert "src/potbot/tools/queue_transport_worker.py" in workflow
 
 

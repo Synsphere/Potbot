@@ -20,7 +20,14 @@ OPERATOR_031 = "10da08e7b0af7d32c48a3087e873c2e448e846e2e3aac6ad56df81330267b4f1
 OPERATOR_040 = "a406356fba844a28c04870e45299ccd83e406b5dbe8b7a55741db6d5a6cd1088"
 OPERATOR_081 = "414bb66cfa9e2d2ed4d8e91253a2a005f603759d4a749c5527ffe76cefd2ef7b"
 OPERATOR_ONLY_PAIRS = {(OPERATOR_021, OPERATOR_081), (OPERATOR_081, OPERATOR_021)}
-ENROLLMENT_PAIRS: frozenset[tuple[str, str]] = frozenset()
+ENROLLMENT_PAIRS: frozenset[tuple[str, str]] = frozenset(
+    {
+        (
+            "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e",
+            "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc",
+        )
+    }
+)
 SUPPORTED = {
     *ENROLLMENT_PAIRS,
     *OPERATOR_ONLY_PAIRS,

@@ -43,6 +43,7 @@ _AUTH_OPS = {
     "identity",
     "sign",
     "candidates",
+    "seal_selected_key",
     "device_commitment",
     "group_key",
     "peer_record",

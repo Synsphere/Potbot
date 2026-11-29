@@ -37422,7 +37422,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "ce78fe18e7cdeb38dbbe5b1efce74d2d421fd2db92aed71d307d02b91ef8a281",
+  "review_sha256": "a32f952aa2e8ca2d146bcd51bd025ee4ccfc7b510bbaafa26aa9b4ab525bebec",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129028,7 +129028,7 @@
         {
           "path": "src/potbot/syn_release/operator_transition.py",
           "symbol": "switch_release",
-          "sha256": "4c131cf9c17a02dd25f33aee35d942e1d8a73b6985b30524fb6bfb5a7d3b2af1",
+          "sha256": "ca48844d04820c4cd4e62a6cc4220966a6f5c98400f6b750c3c5b4905ef173e2",
           "basis": "Atomic operator release selection with two upstream preflight checks."
         }
       ],
@@ -129697,7 +129697,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "2286174c2295b39a4f22adec625fb1b041356beddf17521bcf5924d27aa097b7",
+          "sha256": "9db86d3b3e55b0cdc5175ed82f42005e6c1f75fff5768c25b73e878357fb626a",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution."
         },
         {

@@ -63,7 +63,8 @@ def test_selection_cannot_cross_workspace_or_supply_an_arbitrary_signer():
         ImageSelection.parse(canonical(packet), WORKSPACE)
 
 
-def test_pixelcue_registry_tag_is_fixed_by_variant_and_full_source(monkeypatch):
+@pytest.mark.parametrize("variant", ["system-v1", "pixelcue-v1"])
+def test_registry_tag_is_fixed_by_variant_and_full_source(monkeypatch, variant):
     import json
     from types import SimpleNamespace
 
@@ -76,12 +77,12 @@ def test_pixelcue_registry_tag_is_fixed_by_variant_and_full_source(monkeypatch):
         return SimpleNamespace(returncode=0, stdout=json.dumps({"Digest": "sha256:" + "34" * 32}))
 
     monkeypatch.setattr(runtime.subprocess, "run", inspect)
-    assert runtime._resolve_image_digest("12" * 20, variant="pixelcue-v1") == "34" * 32
+    assert runtime._resolve_image_digest("12" * 20, variant=variant) == "34" * 32
     assert calls == [
         [
             "/usr/bin/skopeo",
             "inspect",
-            "docker://ghcr.io/synsphere/potbot-sandbox:pixelcue-v1-" + "12" * 20 + "-amd64",
+            f"docker://ghcr.io/synsphere/potbot-sandbox:{variant}-" + "12" * 20 + "-amd64",
         ]
     ]
     with pytest.raises(InvalidInputError):
