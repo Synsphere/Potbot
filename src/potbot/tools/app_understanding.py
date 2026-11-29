@@ -302,6 +302,8 @@ class AppInteractionWorkflow:
         else:
             if not self.allow_visual_pointer or text is not None:
                 raise ScopeDeniedError("Visual hypothesis requires an admitted pointer policy")
+            if digest != understanding.pixels_sha256:
+                raise StateMismatchError("Window changed; inspect again before input")
             x, y, w, h = candidate.box
             action = {"op": "input.pointer", "action": "click", "x": x + w / 2, "y": y + h / 2}
         from potbot.tools.xpra_browser_worker import validate_command

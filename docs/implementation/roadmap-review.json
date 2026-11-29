@@ -3270,7 +3270,7 @@
         {
           "path": "src/potbot/tools/app_understanding.py",
           "symbol": "AppObserver",
-          "sha256": "b362601277e686a8ff88710f454ae86c93ec47a29d40b355cc9ef14c8a3727a8",
+          "sha256": "4db7b447452d1d2bc1298dccde0edcd83293aac1dc11d735dfc04878efdce8da",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],
@@ -4528,7 +4528,7 @@
         {
           "path": "src/potbot/tools/app_understanding.py",
           "symbol": "AppInteractionWorkflow",
-          "sha256": "b362601277e686a8ff88710f454ae86c93ec47a29d40b355cc9ef14c8a3727a8",
+          "sha256": "4db7b447452d1d2bc1298dccde0edcd83293aac1dc11d735dfc04878efdce8da",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         },
         {
@@ -4566,7 +4566,7 @@
         {
           "path": "tests/unit/test_app_understanding.py",
           "symbol": "test_uncertain_action_is_fenced_and_never_replayed",
-          "sha256": "6420e2bb8c0d394d8d8c8ffa3db50527b867ad9ecb93655a1984abc9dca4da0d",
+          "sha256": "2833ffca030cc847d3beeed63e0e350e0b65a56c26507ddab7c822e074f83fed",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
         }
       ],

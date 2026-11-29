@@ -97,6 +97,29 @@ def test_visual_candidate_requires_same_pixels_and_explicit_pointer_policy(monke
     assert not state["actions"]
 
 
+@pytest.mark.parametrize("pixels_changed", [False, True])
+def test_semantic_role_pointer_fallback_preserves_pixel_freshness(monkeypatch, pixels_changed):
+    workflow, before, candidate, state = setup_workflow(monkeypatch)
+    candidate = replace(candidate, role="slider")
+    before = replace(before, controls=(candidate,))
+    frame = state["frame"]
+    state["frame"] = replace(
+        frame,
+        elements=({**frame.elements[0], "role": "slider"},),
+        image=b"overlay-changed" if pixels_changed else frame.image,
+    )
+    workflow.allow_visual_pointer = True
+    if pixels_changed:
+        with pytest.raises(StateMismatchError, match="Window changed"):
+            workflow.perform(before, candidate, verify=lambda _: True)
+        assert not state["actions"] and not state["approvals"]
+    else:
+        workflow.perform(before, candidate, verify=lambda _: True)
+        assert state["actions"] == [
+            {"op": "input.pointer", "action": "click", "x": 50.0, "y": 40.0}
+        ]
+
+
 def test_visual_candidate_maps_to_window_local_point(monkeypatch):
     workflow, before, candidate, state = setup_workflow(monkeypatch, visual=True)
     workflow.perform(before, candidate, verify=lambda _: True)
