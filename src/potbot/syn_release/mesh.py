@@ -190,6 +190,31 @@ class SynPrivateMesh(SynPublicCommands):
             and all(item.session.healthy for item in self._participants.values())
         )
 
+    def lifetime_status(self) -> dict[str, Any]:
+        """Current owned processes only; neither a keyring state nor authority proof."""
+        participants = {}
+        for agent, selected in self._participants.items():
+            session = selected.session
+            pid = session.pid if isinstance(session, AttachedAgentSession) else session.process.pid
+            participants[str(agent)] = {
+                "session_pid": pid,
+                "session_process_alive": session.healthy,
+                "owner_uid": selected.deployment.uid,
+            }
+        process = self._process
+        return {
+            "profile": "potbot.syn-cohort-owned-lifetime/1",
+            "ready": self.healthy,
+            "closed": self._closed,
+            "relay_pid": None if process is None else process.pid,
+            "relay_exit_code": None if process is None else process.poll(),
+            "private_sessions_alive": all(
+                row["session_process_alive"] for row in participants.values()
+            ),
+            "participants": participants,
+            "keystore_unlock_inferred": False,
+        }
+
     def participant(self, agent_id: UUID) -> LiveSynParticipant:
         if agent_id not in self._participants:
             raise ScopeDeniedError("Agent is outside the operator-selected native Syn cohort")

@@ -1348,6 +1348,13 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/implementation/media/syn-enrollment-session.svg",
+      "sha256": "c41b22de57afb74d1a5c0b901be1f947afc809683ad878a3cad6c0229e7c2ee6",
+      "bytes": 3152,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/implementation/media/syn-operator-pr18-merged.png",
       "sha256": "87700a44913f2ec8e4702d0f959d06f4acf89bad136182e3d9696f3b6ae87d45",
       "bytes": 152006,
@@ -1847,13 +1854,23 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
-      "path": "docs/implementation/syn-operator-deployment.md",
-      "sha256": "221b985276a734c7ad2691762a82e297ebff50d8974aaa3b9367b88763450bff",
-      "bytes": 10604,
+      "path": "docs/implementation/syn-enrollment-session.md",
+      "sha256": "d4eb100276660ddb692d48566f692a8cd7e2e1a910b25756acd02dc8e415eab7",
+      "bytes": 6099,
       "kind": "narrative_text",
-      "text_sha256": "221b985276a734c7ad2691762a82e297ebff50d8974aaa3b9367b88763450bff",
-      "characters": 10598,
-      "lines": 189,
+      "text_sha256": "d4eb100276660ddb692d48566f692a8cd7e2e1a910b25756acd02dc8e415eab7",
+      "characters": 6099,
+      "lines": 106,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/syn-operator-deployment.md",
+      "sha256": "77257b550570f5b7c4a57a9848e08f8b94a6ee12cd69ec58392560db63c86a0f",
+      "bytes": 10985,
+      "kind": "narrative_text",
+      "text_sha256": "77257b550570f5b7c4a57a9848e08f8b94a6ee12cd69ec58392560db63c86a0f",
+      "characters": 10979,
+      "lines": 195,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2603,12 +2620,12 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "d4eab553fdce20d43d892d800786bfdfc8555f889f847bc3bb7860ec06b5cbf0",
-      "bytes": 14183,
+      "sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
+      "bytes": 15679,
       "kind": "narrative_text",
-      "text_sha256": "d4eab553fdce20d43d892d800786bfdfc8555f889f847bc3bb7860ec06b5cbf0",
-      "characters": 14181,
-      "lines": 265,
+      "text_sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
+      "characters": 15677,
+      "lines": 290,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36805,22 +36822,22 @@
     },
     {
       "path": "src/potbot/tools/shared_workspace_isolation.py",
-      "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
-      "bytes": 36802,
+      "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
+      "bytes": 37296,
       "kind": "narrative_text",
-      "text_sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
-      "characters": 36802,
-      "lines": 794,
+      "text_sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
+      "characters": 37296,
+      "lines": 812,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
       "path": "src/potbot/tools/worker_telemetry.py",
-      "sha256": "4170dc76b86f68329de1f66b3d65abeb620cd9a5df56395b11278ca2540cbc8c",
-      "bytes": 50013,
+      "sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
+      "bytes": 50412,
       "kind": "narrative_text",
-      "text_sha256": "4170dc76b86f68329de1f66b3d65abeb620cd9a5df56395b11278ca2540cbc8c",
-      "characters": 50011,
-      "lines": 1193,
+      "text_sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
+      "characters": 50410,
+      "lines": 1204,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37556,7 +37573,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "6c5509978912c40e4f2bc3dffbbf674f8c343c41089f3262fcc5c5fcc42db870",
+  "review_sha256": "62e3a7c3501e2062942e5fdaac6d69b4ab7b9fa8e9b0cb5ee9b8c61aec025ef4",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119775,17 +119792,77 @@
       ]
     },
     {
+      "source": "docs/implementation/syn-enrollment-session.md",
+      "locator": "line:1-51",
+      "sha256": "447feca0994ea6e01c65518400b957839c4b299146b5f6f6173b64d0cb753b0a",
+      "excerpt": "# One scoped Syn enrollment unlock\n\nPotbot's optional `SynOperatorDeployment.enrollment_session(scope)` API uses the\nupstream Syn enrollment controller. It requ",
+      "review_families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/implementation/syn-enrollment-session.md",
+      "locator": "line:52-70",
+      "sha256": "a351e94a47d68460df20359f028269af849b15058b8e54841bc498d97d798e94",
+      "excerpt": "## Interrupted initial group delivery\n\nIf selected-key adoption is confirmed but initial group delivery was interrupted,\nretain its `groupsealed` journal fence.",
+      "review_families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/implementation/syn-enrollment-session.md",
+      "locator": "line:71-80",
+      "sha256": "21a3582f9e24a422620cc1d6d3209d4cb52b33e87c2f76ff4053428d1bbf5841",
+      "excerpt": "## Retained 0.11.1 deployments\n\nThe exact signed 0.11.1 to 0.11.3 forward pair is admitted for a stopped operator\nand an unassigned Agent. Both operator package",
+      "review_families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/implementation/syn-enrollment-session.md",
+      "locator": "line:81-89",
+      "sha256": "f35bcde8dbe798983901029419735d73442e44cfed14ebb9469b777d57ed1e3b",
+      "excerpt": "## WSL shared bridge mounts\n\nWith the installed scoped launcher, controller preflight defers known inherited\n9p infrastructure shares to its private mount names",
+      "review_families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/implementation/syn-enrollment-session.md",
+      "locator": "line:90-106",
+      "sha256": "381375a26f80ca212a3b7d2ba07348bd4caa16ff99c693344467d01ba66c24c4",
+      "excerpt": "## Verification\n\nThe matching [Syn source and controller guide](https://github.com/Synsphere/syn/blob/c48c1ba150dbf3d7b72e06c6413578fb0d1e150c/docs/development/",
+      "review_families": [
+        "syn-release",
+        "syn-mesh",
+        "recovery",
+        "sandbox"
+      ]
+    },
+    {
       "source": "docs/implementation/syn-operator-deployment.md",
-      "locator": "line:1-32",
-      "sha256": "c359089dee5c476da141ce6cf96446d4637b1ceaac0fa4e606919225dd56b6d3",
-      "excerpt": "# Deploying the native Syn operator\n\nSYN-R03 adds host provisioning, explicit bootstrap, authenticated attachment\nand user-service supervision. Upstream Syn 0.2",
+      "locator": "line:1-38",
+      "sha256": "8cee4c3f0b1f62e11d513422ae9cfec4a52c7824bed30eea651879621cb114a5",
+      "excerpt": "# Deploying the native Syn operator\n\nFor the current optional [scoped enrollment session](syn-enrollment-session.md),\none native owner decision covers the exact",
       "review_families": [
         "syn-release"
       ]
     },
     {
       "source": "docs/implementation/syn-operator-deployment.md",
-      "locator": "line:33-75",
+      "locator": "line:39-81",
       "sha256": "8eaca057573d5ca4e4bbd3a5a765307366b438b4f5fc434abf7ab4fe14783f45",
       "excerpt": "## Switch the release for an existing operator\n\nStage the target with the [release installer](syn-release-installation.md#stage-a-runtime-upgrade).\nStop the sup",
       "review_families": [
@@ -119794,7 +119871,7 @@
     },
     {
       "source": "docs/implementation/syn-operator-deployment.md",
-      "locator": "line:76-111",
+      "locator": "line:82-117",
       "sha256": "4c8b0a7b267f1ee53281620689f66a6de60bf9e7340454474c837194e58092d4",
       "excerpt": "## Host preparation\n\n`potbot syn-operator host-setup` installs a dedicated\n`Potbot-SynOperator` WSL2 distribution from official Ubuntu 24.04 on Windows.\nIt reta",
       "review_families": [
@@ -119803,7 +119880,7 @@
     },
     {
       "source": "docs/implementation/syn-operator-deployment.md",
-      "locator": "line:112-148",
+      "locator": "line:118-154",
       "sha256": "aa572c34484fc70c3c19628a3091a3164749ba2bfad484ee2cd2594369613e5d",
       "excerpt": "## Deploy the selected release\n\nInstall Potbot's tested controller in the native account, then use the\n[SYN-R02 installer](syn-release-installation.md) with a r",
       "review_families": [
@@ -119812,7 +119889,7 @@
     },
     {
       "source": "docs/implementation/syn-operator-deployment.md",
-      "locator": "line:149-189",
+      "locator": "line:155-195",
       "sha256": "c5f0f78f73353a9ea97e8a0f22d626a89a502000ffc2036c0a732eb114add076",
       "excerpt": "## Ownership and evidence\n\nAttachment authenticates the exact base key, configuration and installed\nruntime with a fresh challenge and native peer UID. An adopt",
       "review_families": [
@@ -124517,8 +124594,8 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:13-60",
-      "sha256": "5cff6baa3acb9c461af0a9a92616168575467052df5a0b7692376f369d36ba6a",
+      "locator": "line:13-73",
+      "sha256": "643e657ccc8a118712899e7716a6b185b3295110598e1aea01547510efbfa21d",
       "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
       "review_families": [
         "tool-schema",
@@ -124528,9 +124605,9 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:61-153",
-      "sha256": "62b93cd7a9cba711f416ce08f1500b91b6abd430e835ca99824a03d3b97f91b6",
-      "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
+      "locator": "line:74-172",
+      "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
+      "excerpt": "## Production job registration\n\nThe default workspace name is `Potbot`. `potbot admin workspace-create`\nuses that name when `--name` is omitted; an explicit nam",
       "review_families": [
         "tool-schema",
         "models",
@@ -124539,7 +124616,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:154-197",
+      "locator": "line:173-216",
       "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
       "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
       "review_families": [
@@ -124550,7 +124627,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:198-216",
+      "locator": "line:217-235",
       "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
       "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
       "review_families": [
@@ -124561,9 +124638,9 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:217-241",
-      "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
-      "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
+      "locator": "line:236-266",
+      "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
+      "excerpt": "## Result and interpretation\n\n`coverage.exhaustive` describes source-frame selection. A single-frame image\ncan have complete frame selection; sparse video sampl",
       "review_families": [
         "tool-schema",
         "models",
@@ -124572,7 +124649,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:242-265",
+      "locator": "line:267-290",
       "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
       "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
       "review_families": [
@@ -128527,7 +128604,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "SharedWorkspaceRuntime",
-          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
+          "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -128612,6 +128689,12 @@
           "sha256": "4f1926eb38f0e1b270305a41496d8ef60281a9e3b18a40f297412eb03d7eece6",
           "symbol_sha256": "0a8938aac30822e28f241d7cad550f218fc33ad084548fd8963d8726ec8fde23",
           "basis": "Read verification retains the exact signed PDF process/profile evidence without spawning a parser."
+        },
+        {
+          "path": "src/potbot/tools/scoped_launcher.py",
+          "symbol": "_scope",
+          "sha256": "cb0c41c471c6b3fbb06d3d1202a5cb76f9ce0351622bd43402121e6f1de0954b",
+          "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
         }
       ],
       "tests": [
@@ -128773,6 +128856,18 @@
           "sha256": "880ef435acbcc45696e6672f8ce8f336994be6482e95537790fc2a3b9fac408e",
           "symbol_sha256": "d13add9a0b027c2c67d631631261576cad26781f2feaf9a406d585a1d3133134",
           "basis": "Mandatory CI profile gate exercises actual pinned PDF parsing, table text and page spans under real isolation; a hosted local environment restriction is not a passed native gate."
+        },
+        {
+          "path": "tests/unit/test_scoped_provision.py",
+          "symbol": "test_wsl_shared_nested_mounts_are_removed_from_scope_only",
+          "sha256": "a583ea452ae028ac9ed082260933b9b1c1dc09891f4abd95a375bc5501b117c5",
+          "basis": "Scoped stacked-share fixture; real WSL namespace qualification is retained separately in the owning task."
+        },
+        {
+          "path": "tests/unit/test_wsl_inherited_bridge_preflight.py",
+          "symbol": "test_deferred_share_cannot_supply_models_or_another_guest_source",
+          "sha256": "deb0987c9080d15e824832ea94288d0a92c91624125d2e57da0bb0c8c329f9bd",
+          "basis": "Prepare-only inherited-share admission and source-refusal fixtures. Real installed sandbox qualification remains a separate gate."
         }
       ],
       "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result.",
@@ -128801,7 +128896,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "4170dc76b86f68329de1f66b3d65abeb620cd9a5df56395b11278ca2540cbc8c",
+          "sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -129410,13 +129505,13 @@
         {
           "path": "src/potbot/syn_release/operator.py",
           "symbol": "SynOperatorDeployment",
-          "sha256": "68d627710b605e2742011efd4cd26b799c67fb3fdc9de2bbc84795e492b5a55a",
+          "sha256": "c77ab045c02dc37a0a25247f4e4aa648b89831816089e48c652adcb6c6c4cce7",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
           "path": "src/potbot/syn_release/agent.py",
           "symbol": "AgentSession",
-          "sha256": "5f2aeebf363fe1a480fef09cdb52677750235a2c74d8ecf45a180281b8a31693",
+          "sha256": "7656be1276c23d20354d5851cbee1eb8aa17f2582ec234c312ef596b498bb5cd",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -129428,8 +129523,14 @@
         {
           "path": "src/potbot/syn_release/operator_transition.py",
           "symbol": "switch_release",
-          "sha256": "ca48844d04820c4cd4e62a6cc4220966a6f5c98400f6b750c3c5b4905ef173e2",
+          "sha256": "33be731f05d4a95b3691e8267a06ed0f25c4456f0b732007069f0d6cd3dbba07",
           "basis": "Atomic operator release selection with two upstream preflight checks."
+        },
+        {
+          "path": "src/potbot/syn_release/enrollment_session.py",
+          "symbol": "SynEnrollmentSession",
+          "sha256": "d5cdb3ff390957c43b6d407b0a20e40fd20ec66fdacb37ea8dccbafe1f5d3776",
+          "basis": "Bounded public/encrypted controller adapter; independent native authorization and release gates remain required."
         }
       ],
       "tests": [
@@ -129462,6 +129563,12 @@
           "symbol": "database",
           "sha256": "c783a052ad256297ea5c51e67d104684d290d8bd93615c0ee0729142fe7c5df0",
           "basis": "Packaged Alembic migration and older-package readback against disposable PostgreSQL."
+        },
+        {
+          "path": "tests/unit/test_syn_enrollment_session.py",
+          "symbol": "test_lost_reply_fences_session_before_any_replay",
+          "sha256": "2ec1a02c4229e8383d5682cfb58bdfaa1592386f352654a5bad15e9f9b10feb2",
+          "basis": "Synthetic lost-reply regression, not a production consent or live custody receipt."
         }
       ],
       "assessment": "SYN-R01-R04 now have actual signed release acquisition and native operator/Agent deployment paths. Official Syn 0.4.0 consumer acceptance passed at its recorded source; successful package installation alone supplies no Cog execution authority. SYN-R06 adds side-by-side package staging without selecting an active runtime. Reviewed native operator pairs also support atomic package reselection over retained state. SYN-R07 adds policy-gated rollover commands and verifies the selected epoch through the installed client. Official-package execution remains a separate gate. T05-B/R7.1 follow-on: Defers new Syn-dependent implementation and rollout at the user's request until Syn is ready for a release, while continuing application-level agentic improvements.",
@@ -129485,13 +129592,13 @@
         {
           "path": "src/potbot/syn_release/mesh.py",
           "symbol": "LiveSynParticipant",
-          "sha256": "8a80a0f389c2dd55ddd39c53186e773c175a89897891dfeeb4d05b7cb88c8064",
+          "sha256": "08cea2bbbef2e50a003c84719aaf51a810a0b759817f0aceeffac6f08c3daceb",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
           "path": "src/potbot/tools/released_syn_nodes.py",
           "symbol": "SynCogGrant",
-          "sha256": "0fff529132785fe8197e48ccc21d734715840963f4deb8b4fabf9b149480c317",
+          "sha256": "1a558d16a84642e8a8733abd908d400920320c99564d4237b0d261a9ac30af70",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         }
       ],
@@ -129499,7 +129606,7 @@
         {
           "path": "tests/unit/test_released_syn_nodes.py",
           "symbol": "test_one_use_cog_grant_rejects_scope_changes",
-          "sha256": "02f62814fd33b7c79467034f61ea56f6f221c6a8c0b532a2f6874691b203f266",
+          "sha256": "12d906dcfd042d84a9e590edd354b14404fcc6587bad505d4aa8fcddfbfc157e",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {
@@ -130924,7 +131031,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "_prepare_cog_logs",
-          "sha256": "a1655b8b9cb63e36f23a5c066b8175f7d05f052724218a3adead9e16ca0a1311",
+          "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -132047,134 +132154,6 @@
         "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
       ],
       "next_action": "Follow existing MG dependency cut starting with MG01 identity/contracts; preserve one PostgreSQL authority and no telemetry recursion."
-    },
-    {
-      "id": "workflow-memory",
-      "owners": [
-        "U10",
-        "U09",
-        "U04"
-      ],
-      "status": "partial",
-      "code": [
-        {
-          "path": "src/potbot/memory/workflow_admission.py",
-          "symbol": "WorkflowMemoryService",
-          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
-          "basis": "Immutable typed proposals, independent re-verification, operator authentication and predecessor CAS."
-        },
-        {
-          "path": "src/potbot/memory/workflow_admission.py",
-          "symbol": "as_of",
-          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
-          "basis": "Private accepted history with independent valid and known timestamps, authenticated decisions and bounded reads."
-        },
-        {
-          "path": "src/potbot/memory/workflow_validity.py",
-          "symbol": "WorkflowValidity",
-          "sha256": "6d2959467bb4df50cd1bfc812d16cf72594b01f2c8f04376065f6d0a07ae7bdc",
-          "basis": "Checked half-open intervals that retain the supplied offset and distinguish open from unknown."
-        },
-        {
-          "path": "src/potbot/memory/workflow_applicability.py",
-          "symbol": "applicability",
-          "sha256": "1e4c657478976b3cb87d638d84bff166739ac8c28d9ee28698291f6482d8c4d9",
-          "basis": "Exact versioned cache bound to the current accepted workflow, evaluator and measured inputs."
-        },
-        {
-          "path": "src/potbot/memory/workflow_applicability.py",
-          "symbol": "_invalidate",
-          "sha256": "1e4c657478976b3cb87d638d84bff166739ac8c28d9ee28698291f6482d8c4d9",
-          "basis": "Indexed dependency intersection with scoped durable revalidation and exact linked-need reopening."
-        },
-        {
-          "path": "src/potbot/memory/workflow_guards.py",
-          "symbol": "evaluate",
-          "sha256": "a75bf13a92e9055ff660423b95e768c41718366c096cae5d854a0e538863129a",
-          "basis": "Constrained predicates distinguish a mismatch from unknown or unsupported evidence."
-        },
-        {
-          "path": "src/potbot/memory/workflow_revalidation.py",
-          "symbol": "WorkflowRevalidationWorker",
-          "sha256": "789f9da245bd04eadba10a73206be05603a926465d34495055e1f8732380bb13",
-          "basis": "Claim authenticated invalidation requests and commit the latest scoped assessment plus private event under the existing outbox lease."
-        },
-        {
-          "path": "src/potbot/service.py",
-          "symbol": "_supervise_owned",
-          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
-          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor."
-        }
-      ],
-      "tests": [
-        {
-          "path": "tests/integration/test_workflow_memory_admission.py",
-          "symbol": "test_successful_job_that_fails_its_assertions_cannot_be_proposed",
-          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
-          "basis": "A retained native-job success with a failing signed oracle creates no memory proposal or admission."
-        },
-        {
-          "path": "tests/integration/test_workflow_memory_admission.py",
-          "symbol": "test_competing_operator_decisions_advance_one_head_and_rejection_keeps_history",
-          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
-          "basis": "Competing private approvals race for the same predecessor and commit one accepted head."
-        },
-        {
-          "path": "tests/integration/test_workflow_memory_admission.py",
-          "symbol": "test_late_correction_uses_independent_query_times_and_preserves_original",
-          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
-          "basis": "The same past instant yields the original or corrected approved revision at different recording cutoffs."
-        },
-        {
-          "path": "tests/integration/test_workflow_memory_admission.py",
-          "symbol": "test_unknown_bound_blocks_only_a_potentially_applicable_older_revision",
-          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
-          "basis": "Unknown validity retains uncertainty where the revision might apply and allows the earlier approval elsewhere."
-        },
-        {
-          "path": "tests/integration/test_workflow_applicability.py",
-          "symbol": "test_only_changed_guard_revalidates_and_only_its_target_reopens_the_need",
-          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
-          "basis": "A changed version fences the previously assessed dependent workflow and reopens only the matching target need."
-        },
-        {
-          "path": "tests/integration/test_workflow_applicability.py",
-          "symbol": "test_cache_identity_changes_with_pins_and_evaluator_and_concurrent_reports_compare_and_swap",
-          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
-          "basis": "Pin and evaluator changes compute new assessments; competing publications advance only one observation."
-        },
-        {
-          "path": "tests/integration/test_workflow_revalidation.py",
-          "symbol": "test_worker_cli_consumes_only_scoped_requests_and_reuses_latest_assessment",
-          "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
-          "basis": "The CLI handles queued generations within one principal, coalesces equivalent assessments and leaves fixture work pending."
-        },
-        {
-          "path": "tests/integration/test_workflow_revalidation.py",
-          "symbol": "test_expired_worker_rolls_back_assessment_and_replacement_completes",
-          "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
-          "basis": "Losing the final lease rolls back the assessment and receipt, so a replacement can complete the work."
-        },
-        {
-          "path": "tests/integration/test_workflow_revalidation.py",
-          "symbol": "test_superseded_and_uncorroborated_requests_do_not_assess",
-          "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
-          "basis": "Superseded revisions and uncorroborated requests leave no new applicable assessment."
-        },
-        {
-          "path": "tests/integration/test_workflow_revalidation_supervision.py",
-          "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
-          "sha256": "40eef2dd0c99d889c94c41ea7f4cd8b078b5a9383c16812339abe49afcdeff96",
-          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once."
-        }
-      ],
-      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",
-      "support_scope": "Verified atomic workflows through private approvals, as-of reads, applicability, revalidation and service-supervisor qualification in disposable PostgreSQL. Installed-host rollout, general claims and retrieval remain separate.",
-      "remaining": [
-        "Qualify the workflow adoption path on an installed controller",
-        "Finish general object-memory identity, applicability, deletion and recall"
-      ],
-      "next_action": "Extend the existing PostgreSQL candidate lifecycle through the remaining owner identity, applicability and deletion contracts before connecting retrieval and projection."
     },
     {
       "id": "context",
@@ -134111,6 +134090,134 @@
         "Reviewed artifact registration, execution probes and installation remain separate native lifecycle work; manual accessibility and installed-host acceptance remain open."
       ],
       "next_action": "Inspect exact-source native and PostgreSQL CI receipts, then extend the existing reviewed model/tool lifecycle owners."
+    },
+    {
+      "id": "workflow-memory",
+      "owners": [
+        "U10",
+        "U09",
+        "U04"
+      ],
+      "status": "partial",
+      "code": [
+        {
+          "path": "src/potbot/memory/workflow_admission.py",
+          "symbol": "WorkflowMemoryService",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
+          "basis": "Immutable typed proposals, independent re-verification, operator authentication and predecessor CAS."
+        },
+        {
+          "path": "src/potbot/memory/workflow_admission.py",
+          "symbol": "as_of",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
+          "basis": "Private accepted history with independent valid and known timestamps, authenticated decisions and bounded reads."
+        },
+        {
+          "path": "src/potbot/memory/workflow_validity.py",
+          "symbol": "WorkflowValidity",
+          "sha256": "6d2959467bb4df50cd1bfc812d16cf72594b01f2c8f04376065f6d0a07ae7bdc",
+          "basis": "Checked half-open intervals that retain the supplied offset and distinguish open from unknown."
+        },
+        {
+          "path": "src/potbot/memory/workflow_applicability.py",
+          "symbol": "applicability",
+          "sha256": "1e4c657478976b3cb87d638d84bff166739ac8c28d9ee28698291f6482d8c4d9",
+          "basis": "Exact versioned cache bound to the current accepted workflow, evaluator and measured inputs."
+        },
+        {
+          "path": "src/potbot/memory/workflow_applicability.py",
+          "symbol": "_invalidate",
+          "sha256": "1e4c657478976b3cb87d638d84bff166739ac8c28d9ee28698291f6482d8c4d9",
+          "basis": "Indexed dependency intersection with scoped durable revalidation and exact linked-need reopening."
+        },
+        {
+          "path": "src/potbot/memory/workflow_guards.py",
+          "symbol": "evaluate",
+          "sha256": "a75bf13a92e9055ff660423b95e768c41718366c096cae5d854a0e538863129a",
+          "basis": "Constrained predicates distinguish a mismatch from unknown or unsupported evidence."
+        },
+        {
+          "path": "src/potbot/memory/workflow_revalidation.py",
+          "symbol": "WorkflowRevalidationWorker",
+          "sha256": "789f9da245bd04eadba10a73206be05603a926465d34495055e1f8732380bb13",
+          "basis": "Claim authenticated invalidation requests and commit the latest scoped assessment plus private event under the existing outbox lease."
+        },
+        {
+          "path": "src/potbot/service.py",
+          "symbol": "_supervise_owned",
+          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor."
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/integration/test_workflow_memory_admission.py",
+          "symbol": "test_successful_job_that_fails_its_assertions_cannot_be_proposed",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
+          "basis": "A retained native-job success with a failing signed oracle creates no memory proposal or admission."
+        },
+        {
+          "path": "tests/integration/test_workflow_memory_admission.py",
+          "symbol": "test_competing_operator_decisions_advance_one_head_and_rejection_keeps_history",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
+          "basis": "Competing private approvals race for the same predecessor and commit one accepted head."
+        },
+        {
+          "path": "tests/integration/test_workflow_memory_admission.py",
+          "symbol": "test_late_correction_uses_independent_query_times_and_preserves_original",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
+          "basis": "The same past instant yields the original or corrected approved revision at different recording cutoffs."
+        },
+        {
+          "path": "tests/integration/test_workflow_memory_admission.py",
+          "symbol": "test_unknown_bound_blocks_only_a_potentially_applicable_older_revision",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
+          "basis": "Unknown validity retains uncertainty where the revision might apply and allows the earlier approval elsewhere."
+        },
+        {
+          "path": "tests/integration/test_workflow_applicability.py",
+          "symbol": "test_only_changed_guard_revalidates_and_only_its_target_reopens_the_need",
+          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
+          "basis": "A changed version fences the previously assessed dependent workflow and reopens only the matching target need."
+        },
+        {
+          "path": "tests/integration/test_workflow_applicability.py",
+          "symbol": "test_cache_identity_changes_with_pins_and_evaluator_and_concurrent_reports_compare_and_swap",
+          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
+          "basis": "Pin and evaluator changes compute new assessments; competing publications advance only one observation."
+        },
+        {
+          "path": "tests/integration/test_workflow_revalidation.py",
+          "symbol": "test_worker_cli_consumes_only_scoped_requests_and_reuses_latest_assessment",
+          "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
+          "basis": "The CLI handles queued generations within one principal, coalesces equivalent assessments and leaves fixture work pending."
+        },
+        {
+          "path": "tests/integration/test_workflow_revalidation.py",
+          "symbol": "test_expired_worker_rolls_back_assessment_and_replacement_completes",
+          "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
+          "basis": "Losing the final lease rolls back the assessment and receipt, so a replacement can complete the work."
+        },
+        {
+          "path": "tests/integration/test_workflow_revalidation.py",
+          "symbol": "test_superseded_and_uncorroborated_requests_do_not_assess",
+          "sha256": "85cec8356b320fd5daa39664682ae7e20421a423874c8a3501f7517bc5d941c7",
+          "basis": "Superseded revisions and uncorroborated requests leave no new applicable assessment."
+        },
+        {
+          "path": "tests/integration/test_workflow_revalidation_supervision.py",
+          "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
+          "sha256": "40eef2dd0c99d889c94c41ea7f4cd8b078b5a9383c16812339abe49afcdeff96",
+          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once."
+        }
+      ],
+      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",
+      "support_scope": "Verified atomic workflows through private approvals, as-of reads, applicability, revalidation and service-supervisor qualification in disposable PostgreSQL. Installed-host rollout, general claims and retrieval remain separate.",
+      "remaining": [
+        "Qualify the workflow adoption path on an installed controller",
+        "Finish general object-memory identity, applicability, deletion and recall"
+      ],
+      "next_action": "Extend the existing PostgreSQL candidate lifecycle through the remaining owner identity, applicability and deletion contracts before connecting retrieval and projection."
     }
   ]
 }

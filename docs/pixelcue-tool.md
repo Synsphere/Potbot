@@ -53,12 +53,31 @@ operation = install_pixelcue(installed_worker_sha256, admitted_execution_policy)
 # operator-owned installation and task-controller lifecycle.
 ```
 
+The scoped accounting directories explicitly preserve auditor traversal under
+a private controller umask; raw audit files remain private. Persistent grant
+generation is rechecked atomically with database admission after native Syn
+authorization. A fixed single-Agent cohort polls native receipts at its heartbeat
+cadence, since there
+are no peer deliveries to drain. Multi-Agent polling is unchanged.
+
+A ready receipt is historical evidence. Before reporting current activation,
+check the exact carrier process, live mesh endpoint and Context route. A stopped
+carrier must fence new work. Keep the Syn-owned unlocked session separate from
+recoverable relay lifetimes; retain uncertain jobs and reconcile process-stop
+and budget evidence before starting a new invocation.
+
 The normal qualified-image, Syn identity/heartbeat, native grants, task, policy,
 budget, resource audit and stopped-process checks still apply. An installed
 executable, a schema or a unit test does not qualify that production route.
 No operator or Agent identity is created or changed by this integration.
 
 ## Production job registration
+
+The default workspace name is `Potbot`. `potbot admin workspace-create`
+uses that name when `--name` is omitted; an explicit name remains available.
+An existing installation must read its canonical database workspace name when
+building the native profile and Agent home registry. A benchmark label is not
+a replacement workspace name or identity.
 
 The ordinary native job worker recognises the exact PixelCue operation,
 entrypoint and semantic ports. Its loader calls `install_pixelcue`, retaining
@@ -215,6 +234,12 @@ use PixelCue's own separately admitted API. The selected adapter is reused
 across the sampled frames within one invocation.
 
 ## Result and interpretation
+
+`coverage.exhaustive` describes source-frame selection. A single-frame image
+can have complete frame selection; sparse video sampling remains incomplete.
+Neither value establishes exhaustive recognition, absence of objects, or full
+understanding of an app. Keep failed benchmark assertions and record any
+source-backed interpretation correction before running further cases.
 
 The typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,
 PixelCue version, completed/partial state, explicit coverage, actual decoded
