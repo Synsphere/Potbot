@@ -73,8 +73,6 @@ def inspected_request(environment, operator):
 
 
 def test_owner_setup_http_and_unprivileged_sql_cannot_forge_native_receipts(app_env):
-    import psycopg
-
     accepted = inspect_review(app_env.context)
     operations = RemoteProvisioning(app_env.db)
     with pytest.raises(ScopeDeniedError):
@@ -108,7 +106,8 @@ def test_owner_setup_http_and_unprivileged_sql_cannot_forge_native_receipts(app_
         assert listing["requestIds"] == [accepted["requestId"]] and not listing["truncated"]
     with pytest.raises(ScopeDeniedError):
         RemoteProvisioning(app_env.other_db).read(app_env.other_context, accepted["requestId"])
-    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+    # The shared database boundary projects the PostgreSQL denial safely.
+    with pytest.raises(ScopeDeniedError):
         with app_env.db.transaction(app_env.context) as connection:
             connection.execute(
                 "INSERT INTO remote_provisioning_events(workspace_id,request_id,sequence,principal_id,command_id,review_sha256,state,reason) "

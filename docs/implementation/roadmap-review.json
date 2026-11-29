@@ -5968,14 +5968,14 @@
         {
           "path": "tests/integration/test_remote_provisioning.py",
           "symbol": "test_owner_setup_http_and_unprivileged_sql_cannot_forge_native_receipts",
-          "sha256": "f156067cc4697615c4fa6b56343c723e6af25938590f0e62184f67c55efacf1c",
-          "basis": "Required actual PostgreSQL/HTTP acceptance definition; inspect its executed CI receipt separately."
+          "sha256": "da8a30203aba3664e60ed7e70d706df0f5618fa662bcb5e1e84ae98199f1d513",
+          "basis": "Required actual PostgreSQL/HTTP acceptance definition; inspect its executed CI receipt separately. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "b607cb501536e9a591f44ba3b423bb2fc276adeebb693622c90e79f6850defaf",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification."
+          "sha256": "95b1b5faa64c7c4d0af2d6a598911f87301918e6c12b3c40a1127986ebcc7faf",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },
@@ -98699,13 +98699,13 @@
         {
           "path": "tests/integration/test_remote_provisioning.py",
           "symbol": "test_owner_setup_http_and_unprivileged_sql_cannot_forge_native_receipts",
-          "sha256": "f156067cc4697615c4fa6b56343c723e6af25938590f0e62184f67c55efacf1c",
+          "sha256": "da8a30203aba3664e60ed7e70d706df0f5618fa662bcb5e1e84ae98199f1d513",
           "basis": "Required actual PostgreSQL/HTTP acceptance definition; inspect its executed CI receipt separately."
         },
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "b607cb501536e9a591f44ba3b423bb2fc276adeebb693622c90e79f6850defaf",
+          "sha256": "95b1b5faa64c7c4d0af2d6a598911f87301918e6c12b3c40a1127986ebcc7faf",
           "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification."
         }
       ],

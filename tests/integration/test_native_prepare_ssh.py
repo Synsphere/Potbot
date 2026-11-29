@@ -68,15 +68,17 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
         f"Port {port}\nListenAddress 127.0.0.1\nHostKey {host_key}\n"
         f"AuthorizedKeysFile {authorized}\nPidFile {fixture / 'sshd.pid'}\n"
         f"AllowUsers {getpass.getuser()}\nPasswordAuthentication no\n"
-        "KbdInteractiveAuthentication no\nUsePAM no\nLogLevel ERROR\n"
+        "KbdInteractiveAuthentication no\nUsePAM yes\nLogLevel VERBOSE\n"
     )
     subprocess.run(["sudo", "-n", "mkdir", "-p", "/run/sshd"], check=True, timeout=5)
-    server = subprocess.Popen(
-        ["sudo", "-n", "/usr/sbin/sshd", "-D", "-e", "-f", str(config)],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        start_new_session=True,
-    )
+    server_log = fixture / "fixture-sshd.log"
+    with server_log.open("wb") as diagnostics:
+        server = subprocess.Popen(
+            ["sudo", "-n", "/usr/sbin/sshd", "-D", "-e", "-f", str(config)],
+            stdout=subprocess.DEVNULL,
+            stderr=diagnostics,
+            start_new_session=True,
+        )
     try:
         for _ in range(50):
             assert server.poll() is None
@@ -122,7 +124,10 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
         operations = RemoteProvisioning(app_env.db)
         operations.request(app_env.context, selected, SETUP)
         inspected = operator.process(selected["requestId"])
-        assert inspected["state"] == "inspected", inspected["reason"]
+        assert inspected["state"] == "inspected", (
+            inspected["reason"],
+            server_log.read_bytes()[:8192].decode(errors="replace"),
+        )
         assert inspected["receipt"]["observation"]["systemd_running"]
         accepted = prepare_review(inspected)
         accepted["input"]["releases"] = releases
