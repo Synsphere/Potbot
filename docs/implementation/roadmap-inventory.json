@@ -37618,7 +37618,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "f5dea1b74285a1fb2a98207d04350fc72f858289872da492b829d00def58e679",
+  "review_sha256": "c42b94ae8df97a2886343f779d3b29fea42d5bf92139be9ca5efb8b26cd3eb0d",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -132203,13 +132203,13 @@
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "WorkflowMemoryService",
-          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
           "basis": "Immutable typed proposals, independent re-verification, operator authentication and predecessor CAS."
         },
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "as_of",
-          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
           "basis": "Private accepted history with independent valid and known timestamps, authenticated decisions and bounded reads."
         },
         {
@@ -132307,8 +132307,8 @@
         {
           "path": "tests/integration/test_workflow_revalidation_supervision.py",
           "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
-          "sha256": "13d244eae101ceb3bb1c01df0ba3cfdccad6dd8b3b4acf3acafb25f741da7251",
-          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required."
+          "sha256": "b7380a8a77363fb08aa0404faef0dcb91d86210c7fad4d4351de1c285914f9d5",
+          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required."
         }
       ],
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",

@@ -134,9 +134,7 @@ def test_supervised_revalidation_resumes_after_schema_and_vault_recover(
         try:
             wait_for(lambda: saw("schema_unavailable"))
             assert outbox.inspect(actor, job_id)["attempts"] == 0
-            expected = tuple(
-                item.version for item in application_migrations() if item.version >= 63
-            )
+            expected = tuple(item.version for item in application_migrations())
             assert tuple(migrate(app_env.admin_dsn)) == expected
             wait_for(lambda: saw("authority_unavailable"))
             assert outbox.inspect(actor, job_id)["attempts"] == 0

@@ -20,7 +20,7 @@ from potbot.domain.errors import (
 )
 from potbot.domain.operation_workbench import operation_id
 from potbot.domain.serialization import canonical_json, content_hash
-from potbot.domain.syn import parse_ref
+from potbot.memory.graph_subjects import resolve_sealed_graph_subject
 from potbot.memory.workflow_validity import WorkflowValidity, memory_instant
 from potbot.persistence.evidence import append_event
 from potbot.persistence.outbox import enqueue_job
@@ -122,39 +122,6 @@ def _workflow_value(proposal: dict[str, Any]) -> tuple[dict[str, Any], WorkflowV
         return value["review"], WorkflowValidity(validity["valid_from"], validity["valid_until"])
     # Older verified workflows carry no claim about when they apply.
     return value, WorkflowValidity()
-
-
-def _subject(
-    connection: Any, actor: WorkspaceContext, snapshot_id: UUID, owner_ref: str
-) -> dict[str, Any]:
-    subject = parse_ref(owner_ref)
-    # Exact occurrence spelling stays in the foreign key. Type aliases resolve
-    # to the same scoped graph key and are unique by slug in each snapshot.
-    if subject.kind == "type":
-        source_sql = "JOIN syn_types o ON o.workspace_id=s.workspace_id AND o.snapshot_id=s.id "
-        match_sql = "split_part(o.ref,'/',4)=%s"
-        target = subject.slug
-    else:
-        source_sql = "JOIN syn_objects o ON o.workspace_id=s.workspace_id AND o.snapshot_id=s.id "
-        match_sql = "o.ref=%s"
-        target = str(subject)
-    row = connection.execute(
-        "SELECT s.namespace_id,s.repository_id,o.ref FROM syn_snapshots s "
-        "JOIN syn_snapshot_seals seal ON seal.workspace_id=s.workspace_id AND seal.snapshot_id=s.id "
-        + source_sql
-        + "WHERE s.workspace_id=%s AND s.id=%s AND "
-        + match_sql,
-        (actor.workspace_id, snapshot_id, target),
-    ).fetchone()
-    if row is None:
-        raise ScopeDeniedError("Sealed memory subject is unavailable")
-    return {
-        "namespace_id": row["namespace_id"],
-        "repository_id": row["repository_id"],
-        "owner_ref": f"syn://{subject.kind}/{subject.slug}",
-        "source_object_ref": row["ref"] if subject.kind != "type" else None,
-        "source_type_ref": row["ref"] if subject.kind == "type" else None,
-    }
 
 
 def _lock_workflow(
@@ -275,15 +242,12 @@ class WorkflowMemoryService:
         if not isinstance(item_key, str) or len(item_key) > 80 or not _ITEM_KEY.fullmatch(item_key):
             raise InvalidInputError("Memory key must be a bounded lowercase slug")
         with self.database.transaction(actor) as connection:
-            subject = _subject(connection, actor, snapshot_id, owner_ref)
-            _lock_workflow(connection, actor, workflow_graph_id, subject["repository_id"])
+            subject = resolve_sealed_graph_subject(connection, actor, snapshot_id, owner_ref)
+            _lock_workflow(connection, actor, workflow_graph_id, subject.repository_id)
             review = self.workflows.review_reuse(actor, workflow_graph_id)
             if review["review_sha256"] != review_sha256:
                 raise RevisionConflictError("Workflow differs from the reviewed evidence")
-            graph_id = uuid5(
-                actor.workspace_id,
-                f"object-memory:{subject['namespace_id']}:{subject['owner_ref']}",
-            )
+            graph_id = subject.graph_id
             item_id = uuid5(graph_id, item_key)
             revision_inputs: list[object] = [
                 str(snapshot_id),
@@ -301,8 +265,8 @@ class WorkflowMemoryService:
                     actor.workspace_id,
                     graph_id,
                     actor.principal_id,
-                    subject["namespace_id"],
-                    subject["owner_ref"],
+                    subject.namespace_id,
+                    subject.owner_ref,
                 ),
             )
             connection.execute(
@@ -329,8 +293,8 @@ class WorkflowMemoryService:
                 "item_id": item_id,
                 "workflow_graph_id": workflow_graph_id,
                 "snapshot_id": snapshot_id,
-                "source_object_ref": subject["source_object_ref"],
-                "source_type_ref": subject["source_type_ref"],
+                "source_object_ref": subject.source_object_ref,
+                "source_type_ref": subject.source_type_ref,
                 "expected_head": expected_head,
                 "review_sha256": review_sha256,
                 "ember": ember.to_dict(),
@@ -416,11 +380,11 @@ class WorkflowMemoryService:
                 if observed != row["expected_head"]:
                     decision_name = "conflict"
                 else:
-                    subject = _subject(
+                    subject = resolve_sealed_graph_subject(
                         connection, actor, row["snapshot_id"], proposal["source_ref"]
                     )
                     _lock_workflow(
-                        connection, actor, row["workflow_graph_id"], subject["repository_id"]
+                        connection, actor, row["workflow_graph_id"], subject.repository_id
                     )
                     review = self.workflows.review_reuse(actor, row["workflow_graph_id"])
                     retained_review, _ = _workflow_value(proposal)
