@@ -216,7 +216,9 @@ def test_previous_operator_0111_policy_remains_exact() -> None:
 
 
 def test_context_fixture_matches_windows_custody_policy() -> None:
-    fixture = Path(__file__).resolve().parents[2] / "scripts/fixtures/syn-0.11.2-context-operator.json"
+    fixture = (
+        Path(__file__).resolve().parents[2] / "scripts/fixtures/syn-0.11.2-context-operator.json"
+    )
     selected = json.loads(fixture.read_bytes())
     assert all(selected[key] == value for key, value in custody_policy().items())
     windows_custody.require_windows_custody_policy(selected)
