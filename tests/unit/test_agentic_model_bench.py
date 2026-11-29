@@ -71,6 +71,45 @@ def test_rubrics_reject_wrong_claims_and_bool_for_int() -> None:
     assert rubric_score(numbers, '{"count":1}') == 1
 
 
+@pytest.mark.parametrize(
+    ("answer", "score"),
+    [
+        ('{"answer":42}', 1),
+        ('```json\n{\n  "answer": 42\n}\n```', 1),
+        (' ```json\r\n{"answer":42}\r\n```\n', 1),
+        ('```json\n{"answer":43}\n```', 0),
+        ('```json\n{"answer":true}\n```', 0),
+        ("```json\n{42}\n```", 0),
+        ('```json\n{"answer":0,"answer":42}\n```', 0),
+        ('```json\n{"answer":42,"extra":1e999}\n```', 0),
+        ('Answer:\n```json\n{"answer":42}\n```', 0),
+        ('```json\n{"answer":42}\n```\n```json\n{"answer":42}\n```', 0),
+        ('```python\n{"answer":42}\n```', 0),
+    ],
+)
+def test_json_payload_rubric_only_unwraps_one_complete_json_code_block(
+    answer: str, score: float
+) -> None:
+    trial = RoleCase("compute", "triage", "Compute 17 + 25.", "json_subset_payload", {"answer": 42})
+    assert rubric_score(trial, answer) == score
+
+
+def test_json_payload_contract_is_opt_in_and_does_not_disclose_the_answer() -> None:
+    strict = RoleCase("compute", "triage", "Compute 17 + 25.", "json_subset", {"answer": 42})
+    payload = replace(strict, grader="json_subset_payload")
+    fenced = '```json\n{"answer":42}\n```'
+    assert rubric_score(strict, fenced) == 0
+    assert rubric_score(payload, fenced) == 1
+    assert RoleSuite("tiny", (strict,)).identity != RoleSuite("tiny", (payload,)).identity
+    model = target().model
+    legacy_prompt = prompt_for_case(model, strict, "generic")
+    new_prompt = prompt_for_case(model, payload, "generic")
+    assert "without Markdown" in legacy_prompt.user
+    assert "single Markdown json code block" in new_prompt.user
+    assert "42" not in new_prompt.user + new_prompt.system
+    assert new_prompt.identity != legacy_prompt.identity
+
+
 def test_observation_records_hashes_and_no_answer_by_default() -> None:
     row = observe_case(
         model=target(),
