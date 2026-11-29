@@ -15,6 +15,7 @@ import socket
 import subprocess
 import threading
 import time
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -26,7 +27,85 @@ def command(*argv):
     return subprocess.run(argv, check=True, capture_output=True, timeout=30).stdout
 
 
-def qt_acceptance(display, project, output):
+@contextmanager
+def native_transport(python, display, root):
+    """Own disposable Syn enrollment separately from the measured Xpra runtime."""
+    metadata, done = root / "native-route.json", root / "native-route-done.json"
+    process = subprocess.Popen(
+        [
+            "/usr/bin/dbus-run-session",
+            "--",
+            str(python),
+            "-I",
+            "-B",
+            str(Path.cwd() / "scripts/ci_native_xpra_syn.py"),
+            "--python",
+            str(python),
+            "--syn-scripts",
+            str(Path.cwd() / ".potbot/native-xpra-syn/scripts"),
+            "--metadata",
+            str(metadata),
+            "--done",
+            str(done),
+            "--workspace",
+            display.profile.value["workspace_id"],
+            "--target-node",
+            display.profile.value["node_id"],
+        ],
+        stdin=subprocess.DEVNULL,
+    )
+    completed = False
+    try:
+        deadline = time.monotonic() + 120
+        selected = None
+        while time.monotonic() < deadline:
+            assert process.poll() is None, "Disposable native Syn fixture exited before its handoff"
+            if metadata.exists():
+                info = metadata.lstat()
+                assert metadata.resolve(strict=True) == metadata and info.st_uid == 0
+                assert not info.st_mode & 0o077 and 0 < info.st_size <= 65536
+                try:
+                    selected = json.loads(metadata.read_bytes())
+                except json.JSONDecodeError:
+                    pass  # The private writer may still be completing its first record.
+                else:
+                    assert selected["profile"] == "syn.native-route-fixture/1"
+                    assert selected["workspace_id"] == display.profile.value["workspace_id"]
+                    assert selected["node_ids"][1] == display.profile.value["node_id"]
+                    break
+            time.sleep(0.02)
+        assert selected is not None, "Native transport handoff deadline exceeded"
+        yield selected
+        completed = True
+    finally:
+        temporary = done.with_suffix(".pending")
+        descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(descriptor, "wb") as writer:
+            writer.write(
+                json.dumps(
+                    {"result": "passed" if completed else "failed", "native_Syn_stream": completed}
+                ).encode()
+            )
+            writer.flush()
+            os.fsync(writer.fileno())
+        os.replace(temporary, done)
+        try:
+            process.wait(45)
+        except subprocess.TimeoutExpired:
+            import signal
+
+            process.send_signal(signal.SIGINT)
+            process.wait(30)
+            raise AssertionError(
+                "Disposable native fixture exceeded its cleanup deadline"
+            ) from None
+        if completed:
+            assert process.returncode == 0, (
+                "Native transport fixture did not verify its owned cleanup"
+            )
+
+
+def qt_acceptance(display, project, output, native=None):
     """Compose real Home leases, target stream and Qt with synthetic route admission."""
     from uuid import UUID
 
@@ -39,6 +118,10 @@ def qt_acceptance(display, project, output):
     from potbot.tools.remote_workspace_runner import control_lease
 
     home_workspace, home_node, principal, request, connection = (uuid4() for _ in range(5))
+    sender = "ab" * 32
+    if native is not None:
+        home_node = UUID(native["node_ids"][0])
+        sender = native["node_hashes"][0]
     context = WorkspaceContext(home_workspace, principal)
     target_workspace, target_node = (
         UUID(display.profile.value[key]) for key in ("workspace_id", "node_id")
@@ -54,11 +137,11 @@ def qt_acceptance(display, project, output):
         revision=1,
         revocation_generation=1,
     )
-    authority = TargetAuthority(target_workspace, target_node, home_workspace, home_node, "ab" * 32)
+    authority = TargetAuthority(target_workspace, target_node, home_workspace, home_node, sender)
     stream = NativeGuiStream(
         display,
         lambda lease, permission: control_lease(
-            lease, authority, "ab" * 32, grant, permission=permission
+            lease, authority, sender, grant, permission=permission
         ),
     )
     profile = SimpleNamespace(
@@ -90,6 +173,43 @@ def qt_acceptance(display, project, output):
 
     home = RemoteApplications(None)
     route = DirectFixtureRoute()
+    native_stopped, native_errors = threading.Event(), []
+    native_worker = None
+    if native is not None:
+        from syn_client.remote_rpc import Endpoint, NativeCarrier
+
+        endpoints = [
+            Endpoint(
+                NativeCarrier(**{**options, "socket_path": Path(options["socket_path"])}),
+                peer_boots=native["peer_boots"],
+                poll_interval=0.001,
+            )
+            for options in native["carriers"]
+        ]
+        dispatch = route.call
+
+        def handle_native(method, params, receipt):
+            assert receipt["envelope"]["header"]["node"] == native["node_hashes"][0]
+            return dispatch(method, params).result
+
+        def serve_native():
+            try:
+                while not native_stopped.is_set():
+                    endpoints[1].serve_once(handle_native)
+                    native_stopped.wait(0.001)
+            except Exception as error:
+                native_errors.append(type(error).__name__)
+
+        class NativeFixtureRoute(DirectFixtureRoute):
+            def call(self, method, params):
+                reply = endpoints[0].call(native["node_hashes"][1], method, params, timeout=5)
+                assert (
+                    reply.native_receipt["envelope"]["header"]["node"] == native["node_hashes"][1]
+                )
+                return reply
+
+        route = NativeFixtureRoute()
+        native_worker = threading.Thread(target=serve_native, name="native-xpra-ci-syn-target")
     home._route = lambda selected, original: (
         ({"receipt": {"connectionId": str(connection)}}, profile, route)
         if selected == context and original == str(request)
@@ -123,6 +243,7 @@ def qt_acceptance(display, project, output):
                         "principalId": str(principal),
                         "nodeId": str(target_node),
                         "guiEpoch": display.snapshot()["guiEpoch"],
+                        "nativeSyn": native is not None,
                     }
                 )
             elif self.path == "/evidence":
@@ -169,6 +290,8 @@ def qt_acceptance(display, project, output):
     output.mkdir(parents=True)
     os.chown(output, runner.pw_uid, runner.pw_gid)
     try:
+        if native_worker is not None:
+            native_worker.start()
         subprocess.run(
             [
                 "/usr/sbin/runuser",
@@ -199,6 +322,10 @@ def qt_acceptance(display, project, output):
         server.shutdown()
         server.server_close()
         thread.join(3)
+        native_stopped.set()
+        if native_worker is not None:
+            native_worker.join(5)
+            assert not native_worker.is_alive() and not native_errors, native_errors
         stream.fence()
     assert not watcher.is_alive() and not thread.is_alive()
 
@@ -206,6 +333,7 @@ def qt_acceptance(display, project, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--native-syn-python", type=Path)
     args = parser.parse_args()
     assert os.getuid() == 0 and os.environ.get("GITHUB_ACTIONS") == "true"
     assert os.environ.get("POTBOT_NATIVE_REMOTE_CI") == "1"
@@ -385,7 +513,7 @@ def main():
                 "system_python": "/usr/bin/python3",
                 "guard_entrypoint": str(guard_probe),
                 "xpra_version": "6.5.6",
-                "max_session_seconds": 240,
+                "max_session_seconds": 600,
             }
         )
         profile_path = root / "gui.json"
@@ -473,7 +601,7 @@ window.mainloop()
             memory_capacity_bytes=256 * 1024**2,
             max_concurrent=2,
         )
-        apps = NativeApplications(executor, display, max_session_seconds=240)
+        apps = NativeApplications(executor, display, max_session_seconds=600)
         now = datetime.now(UTC)
         for operation in operations:
             value = {
@@ -564,6 +692,11 @@ window.mainloop()
         protocol = None
         drive(0.3)
         qt_acceptance(display, project, args.output.parent / "native-xpra-client")
+        if args.native_syn_python is not None:
+            with native_transport(args.native_syn_python, display, root) as native:
+                qt_acceptance(
+                    display, project, args.output.parent / "native-xpra-syn-client", native
+                )
         assert [apps.status(value)["pid"] for value in sessions] == pids
         assert apps.stop(sessions[0])["state"] == "closed"
         assert apps.status(sessions[1])["pid"] == pids[1]
@@ -582,10 +715,10 @@ window.mainloop()
             "detach_reconnect_preserves_original_pids": True,
             "separate_stop_and_gui_unit_fence": True,
             "actual_Qt_HTML5_decode": True,
-            "native_Syn_stream": False,
+            "native_Syn_stream": args.native_syn_python is not None,
             "physical_hosts": False,
             "performance_qualified": False,
-            "grant_replication": "synthetic direct fixture",
+            "grant_replication": "synthetic Home profile admission and direct control grant",
             "blogworthiness": "FAIL: routine isolated acceptance; feature story retained by implementation owner",
         }
         args.output.parent.mkdir(parents=True, exist_ok=True)

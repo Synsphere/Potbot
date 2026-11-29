@@ -66,7 +66,13 @@ def main():
     parent = QMainWindow()
     parent.setWindowTitle("Actual Xpra application windows · disposable Linux acceptance")
     label = QLabel(
-        "Two real workspace application processes.\nNative Syn transport and performance remain unqualified."
+        "Two real workspace application processes.\n"
+        + (
+            "Authenticated native Syn stream; one disposable CI kernel."
+            if metadata["nativeSyn"]
+            else "Synthetic direct route; native Syn transport remains unqualified."
+        )
+        + "\nPhysical hosts and performance remain unqualified."
     )
     label.setAlignment(Qt.AlignmentFlag.AlignCenter)
     parent.setCentralWidget(label)
@@ -160,10 +166,14 @@ def main():
             "real_Xpra_window_pixels": 2,
             "actual_pointer_keyboard_through_decoder": True,
             "view_only_and_input_release": True,
-            "native_Syn_stream": False,
+            "native_Syn_stream": metadata["nativeSyn"],
             "physical_hosts": False,
             "performance_qualified": False,
-            "routing_authority": "synthetic direct gateway; actual Home leases and target stream manager",
+            "routing_authority": (
+                "authenticated native Syn stream; synthetic Home profile admission and control grant"
+                if metadata["nativeSyn"]
+                else "synthetic direct gateway; actual Home leases and target stream manager"
+            ),
             "blogworthiness": "FAIL: routine isolated acceptance; feature story retained by implementation owner",
         }
     finally:
