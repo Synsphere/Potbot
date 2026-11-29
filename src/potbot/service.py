@@ -21,7 +21,7 @@ import threading
 import time
 import urllib.request
 from collections.abc import Sequence
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -54,6 +54,7 @@ class ServiceConfig:
     native_cog_config: str | None = None
     debugger_forwarding: str | None = None
     frontend_enabled: bool = False
+    workflow_revalidation: bool = False
 
     @classmethod
     def load(cls, path: Path) -> ServiceConfig:
@@ -89,7 +90,7 @@ class ServiceConfig:
                 != self.credential_profile
             ):
                 raise ValueError
-            if type(self.log_content) is not bool:
+            if type(self.log_content) is not bool or type(self.workflow_revalidation) is not bool:
                 raise ValueError
             if type(self.frontend_enabled) is not bool or (
                 self.frontend_enabled and self.host not in {"localhost", "127.0.0.1", "::1"}
@@ -658,6 +659,13 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             "8",
         ],
     }
+    if config.workflow_revalidation:
+        commands["workflow-revalidation"] = _service_command()[:2] + [
+            "potbot.startup",
+            "worker",
+            *common,
+            "revalidate",
+        ]
     if config.debugger_forwarding is not None:
         commands["debugger"] = _service_command()[:2] + [
             "potbot.debugging.service",
@@ -975,6 +983,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     install_parser.add_argument(
         "--log-content", action="store_true", help="opt in to sensitive prompt and response logging"
     )
+    revalidation = commands.add_parser(
+        "revalidation", help="configure the scoped revalidation worker"
+    )
+    revalidation.add_argument("setting", choices=("enable", "disable"))
     for command in ("start", "stop", "status", "uninstall", "run", "logs"):
         commands.add_parser(command)
     args = parser.parse_args(argv)
@@ -983,6 +995,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = install(args)
         elif args.command == "run":
             return _supervise(ServiceConfig.load(config_path()))
+        elif args.command == "revalidation":
+            config = ServiceConfig.load(config_path())
+            if config.credential_profile != credential_profile():
+                raise InvalidInputError(
+                    "Service credential profile does not match the running user."
+                )
+            enabled = args.setting == "enable"
+            changed = config.workflow_revalidation != enabled
+            if changed:
+                _atomic_configuration(replace(config, workflow_revalidation=enabled))
+            result = {
+                "workflow_revalidation_configured": enabled,
+                "changed": changed,
+                "applies_on_next_start": True,
+            }
         elif args.command == "uninstall":
             remove_manager()
             result = {
@@ -1011,6 +1038,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if configured:
                 config = ServiceConfig.load(config_path())
                 result["api_base_url"] = f"http://{config.host}:{config.port}/v1"
+                result["workflow_revalidation_configured"] = config.workflow_revalidation
                 try:
                     from urllib.request import urlopen
 

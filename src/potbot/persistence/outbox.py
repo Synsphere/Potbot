@@ -18,6 +18,14 @@ if TYPE_CHECKING:
     from potbot.persistence.database import Database
 
 
+def _job_record(row: dict[str, Any]) -> dict[str, Any]:
+    record = dict(row)
+    # Older and artifact-backed jobs retain the same serialized receipt.
+    if record.get("completion_event_id") is None:
+        record.pop("completion_event_id", None)
+    return record
+
+
 def enqueue_job(
     connection: Any,
     context: WorkspaceContext,
@@ -76,7 +84,7 @@ def enqueue_job(
     )
     if actual != expected:
         raise RevisionConflictError("The job key was already used for different work.")
-    return dict(row)
+    return _job_record(row)
 
 
 @dataclass(frozen=True, slots=True)
@@ -252,19 +260,30 @@ class Outbox:
             return deadline
 
     def _complete(
-        self, connection: Any, context: WorkspaceContext, lease: JobLease, artifact_id: UUID
+        self,
+        connection: Any,
+        context: WorkspaceContext,
+        lease: JobLease,
+        artifact_id: UUID | None,
+        *,
+        event_id: UUID | None = None,
     ) -> dict[str, Any]:
-        _scoped_reference(connection, context, "artifacts", artifact_id)
+        if (artifact_id is None) == (event_id is None):
+            raise InvalidInputError("Outbox completion requires exactly one receipt")
+        column = "completion_artifact_id" if event_id is None else "completion_event_id"
+        table = "artifacts" if event_id is None else "evidence_events"
+        receipt = artifact_id if event_id is None else event_id
+        _scoped_reference(connection, context, table, receipt)
         row = connection.execute(
-            """UPDATE outbox_jobs SET status='completed',completion_artifact_id=%s,
+            f"""UPDATE outbox_jobs SET status='completed',{column}=%s,
             lease_until=NULL,lease_owner=NULL,updated_at=clock_timestamp()
             WHERE workspace_id=%s AND id=%s AND generation=%s AND lease_owner=%s
             AND status='running' AND lease_until>clock_timestamp() RETURNING *""",
-            (artifact_id, context.workspace_id, lease.job_id, lease.generation, lease.worker_id),
+            (receipt, context.workspace_id, lease.job_id, lease.generation, lease.worker_id),
         ).fetchone()
         if row is None:
             raise RevisionConflictError("The worker lease is no longer current.")
-        return dict(row)
+        return _job_record(row)
 
     def complete(
         self, context: WorkspaceContext, lease: JobLease, artifact_id: UUID
@@ -323,7 +342,7 @@ class Outbox:
             ).fetchone()
             if row is None:
                 raise RevisionConflictError("The worker lease is no longer current.")
-            return dict(row)
+            return _job_record(row)
 
     def inspect(self, context: WorkspaceContext, job_id: UUID) -> dict[str, Any]:
         with self.db.transaction(context) as connection:
@@ -333,7 +352,7 @@ class Outbox:
             ).fetchone()
             if row is None:
                 raise ScopeDeniedError("Resource is unavailable in this workspace.")
-            return dict(row)
+            return _job_record(row)
 
 
 class FixtureWorker:
