@@ -30,7 +30,7 @@ pytestmark = pytest.mark.skipif(
 
 
 @pytest.fixture
-def native(remote_effect):
+def native(remote_effect, request):
     assert os.getuid() == 0 and os.environ.get("GITHUB_ACTIONS") == "true"
     authority, grant, selected, _now = remote_effect
     root = Path("/var/lib/potbot-remote-ci-" + uuid4().hex[:8])
@@ -38,6 +38,26 @@ def native(remote_effect):
     project = root / "workspace"
     project.mkdir(mode=0o700)
     account = "potbot-w-" + authority.workspace_id.hex[:16]
+    resources = {}
+
+    def cleanup():
+        executor = resources.get("executor")
+        if executor is not None:
+            for effect in executor.journal.active():
+                executor.cancel(effect["effectId"], reason="disposable_fixture_cleanup")
+        user = resources.get("user")
+        if user is not None:
+            assert (
+                subprocess.run(
+                    ["/usr/bin/pgrep", "-u", str(user.pw_uid)], capture_output=True
+                ).returncode
+                == 1
+            )
+            subprocess.run(["/usr/sbin/userdel", account], check=True)
+        assert root.parent == Path("/var/lib") and root.name.startswith("potbot-remote-ci-")
+        shutil.rmtree(root)
+
+    request.addfinalizer(cleanup)
     subprocess.run(
         [
             "/usr/sbin/useradd",
@@ -55,6 +75,7 @@ def native(remote_effect):
     import pwd
 
     user = pwd.getpwnam(account)
+    resources["user"] = user
     os.chown(project, user.pw_uid, user.pw_gid)
     journal = EffectJournal(root / "spool")
     executable = Path("/usr/bin/python3").resolve(strict=True)
@@ -68,12 +89,15 @@ if work.get('sleep'):
     child.wait()
 json.dump({'type_ref':'syn://type/native-ci-result-v1','value':{'uid':os.getuid(),'pid':os.getpid(),'input':work}},sys.stdout)
 """
+    script = root / "fixture-worker.py"
+    script.write_text(code)
+    script.chmod(0o444)
     operation = NativeOperation(
         selected["operationId"],
         selected["installationSha256"],
         selected["environmentSha256"],
         "tool.execute",
-        (str(executable), "-I", "-B", "-c", code),
+        (str(executable), "-I", "-B", str(script)),
         hashlib.sha256(executable.read_bytes()).hexdigest(),
         120,
         64 * 1024**2,
@@ -90,20 +114,8 @@ json.dump({'type_ref':'syn://type/native-ci-result-v1','value':{'uid':os.getuid(
         memory_capacity_bytes=64 * 1024**2,
         max_concurrent=1,
     )
-    try:
-        yield executor, selected, project, user, authority, grant
-    finally:
-        for effect in journal.active():
-            executor.cancel(effect["effectId"], reason="disposable_fixture_cleanup")
-        assert (
-            subprocess.run(
-                ["/usr/bin/pgrep", "-u", str(user.pw_uid)], capture_output=True
-            ).returncode
-            == 1
-        )
-        subprocess.run(["/usr/sbin/userdel", account], check=True)
-        assert root.parent == Path("/var/lib") and root.name.startswith("potbot-remote-ci-")
-        shutil.rmtree(root)
+    resources["executor"] = executor
+    yield executor, selected, project, user, authority, grant
 
 
 def wait_for(predicate, *, seconds=10):
