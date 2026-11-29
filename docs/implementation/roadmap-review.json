@@ -83021,7 +83021,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "a70b6729989c5564c65198de9a5710fe2918d82977b9cde84027ccfbb33f6071",
+      "sha256": "d4eab553fdce20d43d892d800786bfdfc8555f889f847bc3bb7860ec06b5cbf0",
       "families": [
         "tool-schema",
         "models",
@@ -83051,8 +83051,8 @@
           ]
         },
         {
-          "locator": "line:61-137",
-          "sha256": "086e8ca14af29135918837957c02a97ceb90face1dd0785aef2279aa653d4fcf",
+          "locator": "line:61-153",
+          "sha256": "62b93cd7a9cba711f416ce08f1500b91b6abd430e835ca99824a03d3b97f91b6",
           "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
           "families": [
             "tool-schema",
@@ -83061,7 +83061,7 @@
           ]
         },
         {
-          "locator": "line:138-181",
+          "locator": "line:154-197",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
           "families": [
@@ -83071,7 +83071,7 @@
           ]
         },
         {
-          "locator": "line:182-200",
+          "locator": "line:198-216",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
           "families": [
@@ -83081,7 +83081,7 @@
           ]
         },
         {
-          "locator": "line:201-225",
+          "locator": "line:217-241",
           "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
           "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
           "families": [
@@ -83091,7 +83091,7 @@
           ]
         },
         {
-          "locator": "line:226-249",
+          "locator": "line:242-265",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
           "families": [
