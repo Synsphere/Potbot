@@ -37573,7 +37573,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "e5b05aa4336fe7778ac9c96d917c1ccea813d58d632aa1cc371a73eed38fed0d",
+  "review_sha256": "62e3a7c3501e2062942e5fdaac6d69b4ab7b9fa8e9b0cb5ee9b8c61aec025ef4",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -134103,13 +134103,13 @@
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "WorkflowMemoryService",
-          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
           "basis": "Immutable typed proposals, independent re-verification, operator authentication and predecessor CAS."
         },
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "as_of",
-          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
           "basis": "Private accepted history with independent valid and known timestamps, authenticated decisions and bounded reads."
         },
         {
