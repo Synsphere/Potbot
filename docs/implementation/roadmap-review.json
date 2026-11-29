@@ -4167,6 +4167,24 @@
         "U14",
         "U16"
       ],
+      "status": "planned",
+      "code": [],
+      "tests": [],
+      "assessment": "The canonical 32-stage graph programme retains its planning registry. The separately reviewed workflow-memory subset supplies evidence for part of MG04.1 and MG04.2.",
+      "support_scope": "Requirement/acceptance registry only; no runtime implementation evidence is asserted.",
+      "remaining": [
+        "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
+        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+      ],
+      "next_action": "Follow existing MG dependency cut starting with MG01 identity/contracts; preserve one PostgreSQL authority and no telemetry recursion."
+    },
+    {
+      "id": "workflow-memory",
+      "owners": [
+        "U10",
+        "U09",
+        "U04"
+      ],
       "status": "partial",
       "code": [
         {
@@ -4193,8 +4211,8 @@
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head.",
       "support_scope": "Verified atomic-workflow candidates and decisions in disposable PostgreSQL. Generic per-object allocation, source relationships, inherited policies, recall and deletion remain separate.",
       "remaining": [
-        "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
-        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+        "Qualify the workflow adoption path on an installed controller",
+        "Finish general object-memory identity, applicability, deletion and recall"
       ],
       "next_action": "Extend the existing PostgreSQL candidate lifecycle through the remaining owner identity, applicability and deletion contracts before connecting retrieval and projection."
     },
@@ -83896,7 +83914,7 @@
       "path": "docs/implementation/r7-6-workflow-memory-approval.md",
       "sha256": "1465ec0cb1d89312f80008f03e0804a39807c7407778566d2373c0d3e0523ff7",
       "families": [
-        "object-memory",
+        "workflow-memory",
         "accounting"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
@@ -83907,7 +83925,7 @@
           "sha256": "c8eb0dc03232a291df0d222c6ff060518b21e4d44e5fd19fd74c0e5f79f260cd",
           "excerpt": "# Approve verified workflow memory\n\nAn operator can retain an independently verified atomic workflow against a\nsealed Syn snapshot subject. The workflow and sub",
           "families": [
-            "object-memory",
+            "workflow-memory",
             "accounting"
           ]
         },
@@ -83916,7 +83934,7 @@
           "sha256": "6cad5d23e7a6a24c9328441ceedc957624aba54d1969a92eae3a66540a9397af",
           "excerpt": "## Retain a proposal\n\nUse the exact review digest from the first command and select an already\nsealed subject in the same repository.\n\n```sh\npotbot atomic-graph",
           "families": [
-            "object-memory",
+            "workflow-memory",
             "accounting"
           ]
         },
@@ -83925,7 +83943,7 @@
           "sha256": "2cc57eaeafbdef9a1bf024b0e0a07c8ba4a1315c9f7ba03b6251f7102aa811fe",
           "excerpt": "## Record the operator decision\n\n```sh\npotbot atomic-graphs --workspace \"$workspace\" --principal \"$principal\" \\\n  memory-approve \"$revision\" --proposal-sha256 \"",
           "families": [
-            "object-memory",
+            "workflow-memory",
             "accounting"
           ]
         }
@@ -85589,7 +85607,8 @@
       "key": "object-memory:MG04.1",
       "requirement_sha256": "725e4ae1d9fdc87dd86f2f4a361f841ec5dadce2f33074fc733985fc8ba6d6c3",
       "families": [
-        "object-memory"
+        "object-memory",
+        "workflow-memory"
       ],
       "status": "partial",
       "assessment": "Private canonical Ember storage supports immutable proposals sourced from a reviewed workflow and a sealed subject. The general candidate and source classes remain planned.",
@@ -85599,7 +85618,8 @@
       "key": "object-memory:MG04.2",
       "requirement_sha256": "85f9f79e825f33df727f16357725101d34e0d4b150979fe3aed5eb7f730fdeef",
       "families": [
-        "object-memory"
+        "object-memory",
+        "workflow-memory"
       ],
       "status": "partial",
       "assessment": "Scoped operator decisions reverify retained evidence and append accepted-head, conflict or rejection records. The general memory conflict relationships and eligibility stages remain planned.",

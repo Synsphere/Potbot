@@ -11362,12 +11362,15 @@
       ],
       "evidence_state": "reviewed_partial",
       "blockers": [
+        "Finish general object-memory identity, applicability, deletion and recall",
         "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
-        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse",
+        "Qualify the workflow adoption path on an installed controller"
       ],
       "next_action": "Extend and separately qualify this lifecycle for the full object-memory source and applicability model.",
       "review_families": [
-        "object-memory"
+        "object-memory",
+        "workflow-memory"
       ],
       "reviewed_unified_owners": [
         "U01",
@@ -11418,12 +11421,15 @@
       ],
       "evidence_state": "reviewed_partial",
       "blockers": [
+        "Finish general object-memory identity, applicability, deletion and recall",
         "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
-        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse",
+        "Qualify the workflow adoption path on an installed controller"
       ],
       "next_action": "Extend and separately qualify this lifecycle for the full object-memory source and applicability model.",
       "review_families": [
-        "object-memory"
+        "object-memory",
+        "workflow-memory"
       ],
       "reviewed_unified_owners": [
         "U01",
@@ -37544,7 +37550,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "0c13d605d68249d01a9e24a348022754025c6773e1cc8d48d619683efda8282d",
+  "review_sha256": "77211a8d41abc42eae575c67f8a3cbcac59728b7d6a658bba089e06a290389d9",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118855,7 +118861,7 @@
       "sha256": "c8eb0dc03232a291df0d222c6ff060518b21e4d44e5fd19fd74c0e5f79f260cd",
       "excerpt": "# Approve verified workflow memory\n\nAn operator can retain an independently verified atomic workflow against a\nsealed Syn snapshot subject. The workflow and sub",
       "review_families": [
-        "object-memory",
+        "workflow-memory",
         "accounting"
       ]
     },
@@ -118865,7 +118871,7 @@
       "sha256": "6cad5d23e7a6a24c9328441ceedc957624aba54d1969a92eae3a66540a9397af",
       "excerpt": "## Retain a proposal\n\nUse the exact review digest from the first command and select an already\nsealed subject in the same repository.\n\n```sh\npotbot atomic-graph",
       "review_families": [
-        "object-memory",
+        "workflow-memory",
         "accounting"
       ]
     },
@@ -118875,7 +118881,7 @@
       "sha256": "2cc57eaeafbdef9a1bf024b0e0a07c8ba4a1315c9f7ba03b6251f7102aa811fe",
       "excerpt": "## Record the operator decision\n\n```sh\npotbot atomic-graphs --workspace \"$workspace\" --principal \"$principal\" \\\n  memory-approve \"$revision\" --proposal-sha256 \"",
       "review_families": [
-        "object-memory",
+        "workflow-memory",
         "accounting"
       ]
     },
@@ -131991,6 +131997,24 @@
         "U14",
         "U16"
       ],
+      "status": "planned",
+      "code": [],
+      "tests": [],
+      "assessment": "The canonical 32-stage graph programme retains its planning registry. The separately reviewed workflow-memory subset supplies evidence for part of MG04.1 and MG04.2.",
+      "support_scope": "Requirement/acceptance registry only; no runtime implementation evidence is asserted.",
+      "remaining": [
+        "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
+        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+      ],
+      "next_action": "Follow existing MG dependency cut starting with MG01 identity/contracts; preserve one PostgreSQL authority and no telemetry recursion."
+    },
+    {
+      "id": "workflow-memory",
+      "owners": [
+        "U10",
+        "U09",
+        "U04"
+      ],
       "status": "partial",
       "code": [
         {
@@ -132017,8 +132041,8 @@
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head.",
       "support_scope": "Verified atomic-workflow candidates and decisions in disposable PostgreSQL. Generic per-object allocation, source relationships, inherited policies, recall and deletion remain separate.",
       "remaining": [
-        "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
-        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+        "Qualify the workflow adoption path on an installed controller",
+        "Finish general object-memory identity, applicability, deletion and recall"
       ],
       "next_action": "Extend the existing PostgreSQL candidate lifecycle through the remaining owner identity, applicability and deletion contracts before connecting retrieval and projection."
     },
