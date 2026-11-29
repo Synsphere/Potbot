@@ -37494,7 +37494,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "2f02118b262e00cc8c92bd0f7646b381c5d8c4e3d8bc675896ddd27b671179ed",
+  "review_sha256": "9b3ef4d6c9c3b48d79c1ff30cd4eb772f1d76d92f16bd2be6346b5b00ff803d6",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133494,14 +133494,14 @@
         {
           "path": "src/potbot/tools/remote_ssh.py",
           "symbol": "OpenSSH",
-          "sha256": "90bcd36680cfea78a1fc8e4697eeba3298cefc05034c52ed18efccd301ce3e7c",
-          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "bf8e27576f22a6e6b800acc79ab17b3fa374f5ff8344b722659019c182aa3186",
+          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "src/potbot/tools/remote_provisioner.py",
           "symbol": "NativeProvisioner",
-          "sha256": "69ac5a18fc1f0cfa11dfd16d5bea035b4668d5ae9cf175c559d496ce18d33091",
-          "basis": "Setup HMAC plus native owner/admin receipts, stable attempt IDs and explicit checkpoint continuation."
+          "sha256": "6f4aa4eecc7a35042ad5a2ce40fbf54282e98b217fc1bbfa9e889b9f9c963773",
+          "basis": "Setup HMAC plus native owner/admin receipts, stable attempt IDs and explicit checkpoint continuation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "src/potbot/tools/remote_release_material.py",
@@ -133556,8 +133556,8 @@
         {
           "path": "tests/unit/test_remote_provisioning.py",
           "symbol": "test_offline_bundle_checks_signature_all_bytes_lock_and_primary_version",
-          "sha256": "e8b2e985ac7185c2910072e496929d3e96915cee21037be5426490b7015d6ee4",
-          "basis": "Executed local security suite; actual cryptographic fixture packages, no production model/runtime claim."
+          "sha256": "887325d2d1be47d12bbee6dc3307965bc8905b86f88142dff87761d2ac495426",
+          "basis": "Executed local security suite; actual cryptographic fixture packages, no production model/runtime claim. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "tests/unit/test_desktop_remote_prepare_qt.py",
@@ -133574,8 +133574,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "f1369ff54a9bc222e6c2189a4f30d34c6081ce51cdf44b5ae6b4c3e117c5bc3b",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ee7dd68e0c89897769aadf3070d69ffe8335de6f8698577019343a56482fdcaf",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },

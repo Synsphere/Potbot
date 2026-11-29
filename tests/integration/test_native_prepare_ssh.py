@@ -144,7 +144,8 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
         def lose_first_reply(node, packet, *, mutate):
             value = actual_prepare(node, packet, mutate=mutate)
             if mutate and not acknowledged:
-                assert value["ok"], value
+                if value.get("ok") is not True:
+                    return value
                 acknowledged.append(value["receipt"])
                 raise RemoteFailure("ssh_reply_lost_fixture", uncertain=True)
             return value
@@ -152,7 +153,7 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
         ssh.prepare = lose_first_reply
         unconfirmed = operator.process(accepted["requestId"])
         assert unconfirmed["state"] == "needs_reconciliation", unconfirmed["reason"]
-        assert len(acknowledged) == 1
+        assert len(acknowledged) == 1, unconfirmed["reason"]
         reconcile = {
             "requestId": str(uuid4()),
             "action": "reconcile",

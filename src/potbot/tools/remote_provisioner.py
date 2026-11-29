@@ -29,7 +29,7 @@ from potbot.persistence.database import admin_connection
 from potbot.tools.remote_planning import plan_from_value
 from potbot.tools.remote_preflight import ReleasePin
 from potbot.tools.remote_release_material import NativeReleaseCache
-from potbot.tools.remote_ssh import OpenSSH, RemoteFailure
+from potbot.tools.remote_ssh import OpenSSH, RemoteFailure, checked_prepare_reply
 
 
 @dataclass
@@ -103,15 +103,17 @@ class NativeProvisioner:
 
     def authenticate(self, row: dict[str, Any]) -> dict[str, Any]:
         accepted = review(row["result"]["review"], self.context)
+        supplied = row["result"].get("proof")
         if (
             row["principal_id"] != self.context.principal_id
             or row["idempotency_key"]
             != str(self.context.principal_id) + ":" + accepted["requestId"]
             or row["result"].get("workspaceId") != str(self.context.workspace_id)
             or row["result"].get("principalId") != str(self.context.principal_id)
-            or not hmac.compare_digest(
-                str(row["result"].get("proof", "")), proof(self.context, accepted, self.setup_token)
-            )
+            or not isinstance(supplied, str)
+            or len(supplied) != 64
+            or any(char not in "0123456789abcdef" for char in supplied)
+            or not hmac.compare_digest(supplied, proof(self.context, accepted, self.setup_token))
         ):
             raise ScopeDeniedError("The native preparation review is not authenticated")
         return accepted
@@ -183,7 +185,7 @@ class NativeProvisioner:
                 status = self.ssh.prepare(
                     node, canonical_json(status_packet).encode(), mutate=False
                 )
-                retained = status.get("receipt", {})
+                retained = checked_prepare_reply(status, nonce, mutate=False)
                 if (
                     set(status) != {"ok", "nonce", "receipt"}
                     or status["ok"] is not True
@@ -204,13 +206,7 @@ class NativeProvisioner:
                     for item in original["input"]["releases"]
                 ]
             result = self.ssh.prepare(node, canonical_json(packet).encode(), mutate=not reconcile)
-            if (
-                result.get("nonce") != nonce
-                or result.get("ok") is not True
-                or set(result) != {"ok", "nonce", "receipt"}
-            ):
-                raise RemoteFailure("native_preparation_unconfirmed", uncertain=not reconcile)
-            receipt = result["receipt"]
+            receipt = checked_prepare_reply(result, nonce, mutate=not reconcile)
             if (
                 receipt.get("attemptId") != str(attempt)
                 or receipt.get("manifestSha256") != original["manifestSha256"]

@@ -25,12 +25,59 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.tools.temporary import TemporaryDirectory
 
 MAX_PACKET = 96 * 1024 * 1024
+PREPARE_FAILURES = frozenset(
+    {
+        "invalid_native_prepare_input",
+        "native_account_changed",
+        "native_account_conflict",
+        "native_account_creation_failed",
+        "native_checkpoint_binding_changed",
+        "native_checkpoint_changed",
+        "native_checkpoint_invalid",
+        "native_checkpoint_not_protected",
+        "native_directory_conflict",
+        "native_directory_parent_not_protected",
+        "native_host_boot_changed",
+        "native_installation_changed",
+        "native_installation_exceeds_bound",
+        "native_installer_privilege_required",
+        "native_manifest_changed",
+        "native_models_directory_changed",
+        "native_models_ignore_changed",
+        "native_preparation_in_progress",
+        "native_preparation_interrupted",
+        "native_prepare_packet_too_large",
+        "native_project_path_exists",
+        "native_project_path_not_authorized",
+        "native_release_cache_changed",
+        "native_release_file_invalid",
+        "native_release_selection_invalid",
+        "offline_package_install_failed",
+        "native_preparation_unconfirmed",
+    }
+)
 
 
 class RemoteFailure(Exception):
     def __init__(self, reason: str, *, uncertain: bool = False) -> None:
         self.reason, self.uncertain = reason, uncertain
         super().__init__(reason)
+
+
+def checked_prepare_reply(value: Any, nonce: str, *, mutate: bool) -> dict[str, Any]:
+    """Expose only fixed native failure codes, bound to this fresh command."""
+    if type(value) is dict and value.get("nonce") == nonce:
+        if set(value) == {"ok", "nonce", "reason"} and value["ok"] is False:
+            reason = value["reason"]
+            if isinstance(reason, str) and reason in PREPARE_FAILURES:
+                raise RemoteFailure(reason, uncertain=mutate)
+        elif (
+            set(value) == {"ok", "nonce", "receipt"}
+            and value["ok"] is True
+            and type(value["receipt"]) is dict
+        ):
+            return dict(value["receipt"])
+    raise RemoteFailure("native_prepare_reply_invalid", uncertain=mutate)
 
 
 def _regular(path: Path, *, private: bool) -> None:

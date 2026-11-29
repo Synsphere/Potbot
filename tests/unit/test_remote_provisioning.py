@@ -29,6 +29,7 @@ from potbot.tools.remote_ssh import (
     OpenSSH,
     RemoteFailure,
     bind_identity,
+    checked_prepare_reply,
     credential_name,
     load_identity,
     run_bounded,
@@ -242,3 +243,47 @@ def test_append_only_native_provisioning_migration_is_next_in_both_lineages(line
     latest = migrations[-1]
     assert latest.name == "remote_provisioning_schema"
     assert latest.workspace_tables == latest.append_only_tables == ("remote_provisioning_events",)
+
+
+@pytest.mark.parametrize(
+    "reason,nonce,expected",
+    [
+        ("native_directory_conflict", "a" * 64, "native_directory_conflict"),
+        ("PRIVATE_PROVIDER_SECRET", "a" * 64, "native_prepare_reply_invalid"),
+        ("native_directory_conflict", "b" * 64, "native_prepare_reply_invalid"),
+    ],
+)
+def test_native_failures_expose_only_known_public_codes_for_this_command(reason, nonce, expected):
+    with pytest.raises(RemoteFailure, match=expected) as failure:
+        checked_prepare_reply(
+            {"ok": False, "nonce": nonce, "reason": reason}, "a" * 64, mutate=True
+        )
+    assert failure.value.uncertain and "PRIVATE" not in str(failure.value)
+
+
+def test_native_success_reply_still_requires_a_real_boolean_and_scoped_receipt():
+    value = {"ok": True, "nonce": "a" * 64, "receipt": {"fixture": True}}
+    assert checked_prepare_reply(value, "a" * 64, mutate=False) == value["receipt"]
+    with pytest.raises(RemoteFailure):
+        checked_prepare_reply({**value, "ok": 1}, "a" * 64, mutate=False)
+
+
+@pytest.mark.parametrize("supplied", [None, "ü" * 64, {}])
+def test_noncanonical_native_setup_proofs_fail_closed_without_type_errors(supplied):
+    from potbot.tools.remote_provisioner import NativeProvisioner
+
+    accepted = inspect_review()
+    context = context_for(accepted["input"])
+    operator = NativeProvisioner("unused", "potbot", context, "fixture-token-" * 4, None, None)
+    row = {
+        "principal_id": context.principal_id,
+        "idempotency_key": str(context.principal_id) + ":" + accepted["requestId"],
+        "result": {
+            "review": accepted,
+            "workspaceId": str(context.workspace_id),
+            "principalId": str(context.principal_id),
+            "proof": supplied,
+        },
+    }
+    with pytest.raises(ScopeDeniedError):
+        operator.authenticate(row)
