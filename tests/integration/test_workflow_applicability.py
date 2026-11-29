@@ -15,6 +15,7 @@ from potbot.domain.errors import RevisionConflictError, ScopeDeniedError
 from potbot.memory.workflow_applicability import REVALIDATE, WorkflowApplicabilityService
 from potbot.persistence.database import provision_principal
 from tests.integration.test_workflow_memory_admission import _decide, _propose, _workflow
+from tests.integration.test_workflow_memory_admission import rig as rig
 from tests.unit.test_workflow_guards import PINS, guard
 
 pytestmark = pytest.mark.postgres

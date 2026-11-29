@@ -4246,13 +4246,13 @@
         {
           "path": "tests/integration/test_workflow_applicability.py",
           "symbol": "test_only_changed_guard_revalidates_and_only_its_target_reopens_the_need",
-          "sha256": "bee7c8edb194b9e344aec29a8aab938c5cd36c54fc18eb2cf9c20534d5799c48",
+          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
           "basis": "A changed version fences the previously assessed dependent workflow and reopens only the matching target need."
         },
         {
           "path": "tests/integration/test_workflow_applicability.py",
           "symbol": "test_cache_identity_changes_with_pins_and_evaluator_and_concurrent_reports_compare_and_swap",
-          "sha256": "bee7c8edb194b9e344aec29a8aab938c5cd36c54fc18eb2cf9c20534d5799c48",
+          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
           "basis": "Pin and evaluator changes compute new assessments; competing publications advance only one observation."
         }
       ],
