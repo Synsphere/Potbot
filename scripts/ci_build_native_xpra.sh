@@ -17,6 +17,10 @@ sudo env DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recom
     --minimal --with-cython --without-client --without-shadow --without-brotli \
     --without-cityhash --without-qrencode --without-netdev --without-vsock \
     --without-pam --without-sd_listen --without-proc --without-peercred \
+    --without-encoders --without-decoders --without-nvidia --without-cuda_rebuild \
+    --without-openh264 --without-vpx --without-webp --without-avif \
+    --without-v4l2 --without-evdi --without-drm --without-pytorch \
+    --without-gstreamer --without-csc_libyuv --with-argb \
     --with-gtk3 --with-cairo --with-http --with-modules --with-data --with-pillow \
     --with-keyboard --without-service --without-wayland_client --without-wayland_server \
     --with-Xdummy --without-Xdummy_wrapper
