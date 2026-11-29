@@ -380,6 +380,18 @@ def context_launch(tmp_path: Path, monkeypatch, seccomp_descriptors):
     monkeypatch.setattr(isolation, "_seccomp_fd", seccomp_descriptors)
     monkeypatch.setattr(isolation.platform, "system", lambda: "Linux")
     monkeypatch.setattr(isolation.platform, "machine", lambda: "x86_64")
+    original_read = Path.read_text
+
+    def fixture_read(path, *args, **kwargs):
+        # These are fake image/descriptor prepare tests. WSL policy has its
+        # own explicit cases; never inherit the machine running this fixture.
+        if str(path) == "/proc/sys/kernel/osrelease":
+            return "6.8.0-generic"
+        if str(path) == "/proc/self/mountinfo":
+            return ""
+        return original_read(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", fixture_read)
 
     def prepare(*, root=False, agent=False, selected=None, cwd=None, storage=None, scoped=False):
         selected = selected or replace(
