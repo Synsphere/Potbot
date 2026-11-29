@@ -132,6 +132,7 @@ class NativeRemoteProfile:
                 "node_id",
                 "source_node_id",
                 "target_workspace_id",
+                "target_owner_principal_id",
                 "prepare_receipt_sha256",
                 "manifest_sha256",
                 "environment_sha256",
@@ -150,6 +151,7 @@ class NativeRemoteProfile:
             "node_id",
             "source_node_id",
             "target_workspace_id",
+            "target_owner_principal_id",
             "grant_id",
         ):
             identity(selected[key])

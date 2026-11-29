@@ -45,7 +45,7 @@ class NativeConnector:
         if (
             grant.source_workspace_id != self.context.workspace_id
             or grant.principal_id != self.context.principal_id
-            or grant.issuer_principal_id != self.context.principal_id
+            or str(grant.issuer_principal_id) != value["target_owner_principal_id"]
         ):
             raise ScopeDeniedError(
                 "The installed remote grant belongs to another direct owner or source"
@@ -63,6 +63,7 @@ class NativeConnector:
             or row["result"].get("principalId") != str(self.context.principal_id)
             or not isinstance(supplied, str)
             or len(supplied) != 64
+            or any(char not in "0123456789abcdef" for char in supplied)
             or not hmac.compare_digest(supplied, proof(self.context, selected, self.setup_token))
         ):
             raise ScopeDeniedError("Native Connect review is not setup-authorized")
@@ -297,14 +298,24 @@ class NativeConnector:
         if previous is None:
             self.event(request_id, "accepted", "native_operator_accepted_review")
         try:
+            grant = self.grant()
+            if grant.revoked or grant.expires_at <= datetime.now(UTC):
+                if self.owner.route is not None:
+                    try:
+                        self.owner.route.call("authority.update", {"grant": grant.to_dict()})
+                    finally:
+                        self.owner.route = None
+                return self.event(
+                    request_id,
+                    "revoked" if grant.revoked else "degraded",
+                    "native_control_revoked" if grant.revoked else "native_control_expired",
+                )
             return self.observe(request_id)
         except Exception:
             self.owner.route = None
             # Public state names the real requirement; no host/key/DB exception
             # text enters the API. A retained identity is never auto-replaced.
-            return self.event(
-                request_id, "awaiting_unlock", "native_enrollment_unlock_or_route_required"
-            )
+            return self.event(request_id, "degraded", "native_enrollment_unlock_or_route_required")
 
     def tick(self) -> None:
         if time.monotonic() < self.next_poll:

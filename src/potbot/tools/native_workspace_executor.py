@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import stat
 import subprocess
 from dataclasses import dataclass
@@ -242,6 +243,7 @@ class SystemdNativeExecutor:
                     "--property=Type=exec",
                     "--property=RemainAfterExit=yes",
                     "--property=KillMode=control-group",
+                    "--property=Slice=system.slice",
                     "--property=TimeoutStopSec=3",
                     "--property=SendSIGKILL=yes",
                     "--property=RuntimeMaxSec=" + str(operation.max_wall_seconds),
@@ -326,7 +328,7 @@ class SystemdNativeExecutor:
             "failed",
         }:
             raise StateMismatchError("Native effect descendants have not retired")
-        self._empty_cgroup(unit)
+        self._empty_cgroup(unit, current["unit"])
         self.journal.release_resources(effect_id)
         output = self.journal.directory / UUID(effect_id).hex / "output.json"
         before = output.lstat()
@@ -379,7 +381,7 @@ class SystemdNativeExecutor:
         unit = self._unit(current["unit"])
         if unit.get("MainPID") != "0" or unit.get("ActiveState") not in {"inactive", "failed"}:
             raise StateMismatchError("Native cancellation has not confirmed process retirement")
-        self._empty_cgroup(original_unit)
+        self._empty_cgroup(original_unit, current["unit"])
         self.journal.release_resources(effect_id)
         return self.journal.transition(
             effect_id,
@@ -389,18 +391,34 @@ class SystemdNativeExecutor:
         )
 
     @staticmethod
-    def _empty_cgroup(unit: dict[str, str]) -> None:
+    def _empty_cgroup(unit: dict[str, str], unit_name: str) -> None:
         group = unit.get("ControlGroup")
-        if (
-            not isinstance(group, str)
-            or not group.startswith("/system.slice/potbot-rw-")
-            or ".." in group
-        ):
+        if re.fullmatch(r"potbot-rw-[0-9a-f]{32}\.service", unit_name) is None:
             raise StateMismatchError("Native effect has no unique controller-owned cgroup")
-        path = Path("/sys/fs/cgroup") / group.removeprefix("/")
+        expected = "/system.slice/" + unit_name
+        if group not in {"", expected}:
+            raise StateMismatchError("Native effect cgroup differs from its owned systemd unit")
+        # systemd can retire an empty group before a fast successful process is
+        # observed. Its deterministic, explicitly selected slice remains the
+        # independent path to verify; an empty ControlGroup string alone proves
+        # nothing. cgroup.events covers descendants, including nested groups.
+        path = Path("/sys/fs/cgroup") / expected.removeprefix("/")
         if path.exists():
-            if path.resolve() != path or (path / "cgroup.procs").read_text().strip():
+            if path.resolve() != path:
                 raise StateMismatchError("Native effect cgroup still contains processes")
+            try:
+                processes = (path / "cgroup.procs").read_text().strip()
+                events = dict(
+                    row.split() for row in (path / "cgroup.events").read_text().splitlines()
+                )
+            except FileNotFoundError:
+                if path.exists():
+                    raise StateMismatchError(
+                        "Native effect cgroup retirement was not confirmed"
+                    ) from None
+            else:
+                if processes or events.get("populated") != "0":
+                    raise StateMismatchError("Native effect cgroup still contains processes")
 
     def tick(self, *, authority_valid: Any) -> None:
         # The receiver invokes this independently of new incoming requests.
