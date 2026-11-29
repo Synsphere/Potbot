@@ -17,9 +17,9 @@ function open(info){
     if(child)panes.set(info.id,{info,child,visible:false});
   });
 }
-window.potbotInput=enabled=>{input=enabled===true;for(const pane of panes.values())publish(pane);};
+window.potbotInput=enabled=>{input=enabled===true;control(null,{action:"set-input",enabled:input});for(const pane of panes.values())publish(pane);};
 window.potbotDisconnected=()=>{
-  input=false;
+  input=false;control(null,{action:"set-input",enabled:false});
   for(const pane of panes.values()){
     control(pane.info.id,{action:"visibility",visible:false});
     pane.child?.postMessage({type:"potbot:native-disconnected"},location.origin);
@@ -29,6 +29,7 @@ window.addEventListener("message",event=>{
   const data=event.data;
   if(event.origin!==location.origin||!data)return;
   if(event.source===decoder.contentWindow&&data.type==="potbot:xpra"&&data.channel===config.channel){
+    if(data.action==="ready"){control(null,{action:"set-input",enabled:input});return;}
     if(data.action==="open"){const info=validXpraWindow(data);if(info)open(info);return;}
     if(data.action==="disconnected"){window.potbotDisconnected();bridge.transportLost();return;}
     const pane=panes.get(data.id);

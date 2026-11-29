@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 
 from potbot.desktop_settings_client import NativeSettingsError
 
-BUNDLE_SHA256 = "e47a74fcb72ae57bab63b8f6045f3a22912451162ce0a5393f90706acc7a9db6"
+BUNDLE_SHA256 = "907208b04746247a5e4a308bd833ce78cb70e9332cd2cc92fd72f3126bca281e"
 
 
 class ViewerAssets:

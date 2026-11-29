@@ -150,8 +150,10 @@ jobs:
           cases = list(ElementTree.parse('artifacts/remote-qt/results.xml').iter('testcase'))
           assert len(cases) >= 9 and not any(case.find(tag) is not None for case in cases for tag in ('failure', 'error', 'skipped'))
           PY
-      - name: Verify the offline native viewer source pins
-        run: uv run --locked python scripts/prepare_native_viewer.py --check
+      - name: Verify the offline native viewer source pins and leased input state
+        run: |
+          uv run --locked python scripts/prepare_native_viewer.py --check
+          node --test frontend/tests/xpra-native-input.test.mjs
       - name: Actual native Windows dock/frame client (synthetic Xpra events)
         if: runner.os == 'Windows'
         env:

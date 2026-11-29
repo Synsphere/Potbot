@@ -291,10 +291,10 @@ separate WebEngine 6.12.0.140 package. WebEngine currently applies below Python
 ## Evidence and remaining acceptance
 
 The core source regression run passed 143 focused cases and 15 actual offscreen
-Qt provisioning/Connect/Use interactions. The application increment passed 79
-focused backend cases, 9 actual Qt Connect/Use/application interactions, the
-native Windows two-dock graphics fixture and strict Linux-context typing across
-606 modules. These sets overlap and must not be added together. GUI observations,
+Qt provisioning/Connect/Use interactions. The application increment passed 82
+focused backend cases, three native decoder input cases, 9 actual Qt
+Connect/Use/application interactions, the native Windows two-dock graphics fixture
+and strict Linux-context typing across 606 modules. These sets overlap and must not be added together. GUI observations,
 bitmap events, service-manager hooks and grant fixtures are explicitly synthetic
 where stated. The loopback suite uses actual HTTP/WebSocket sockets with synthetic
 Home records. The native graphics fixture checks full frames, partial damage,

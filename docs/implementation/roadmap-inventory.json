@@ -1786,11 +1786,11 @@
     },
     {
       "path": "docs/implementation/rw04-native-connect-use.md",
-      "sha256": "18b5d1ee4ea97bcd488aee00609786035d69d08349e98e7e5b445845a57d36ec",
-      "bytes": 19997,
+      "sha256": "f3d5da4c7307c5ba2d3e15d93744117ca4e96b73aa7adb8a4e78b98ef069dbaa",
+      "bytes": 20031,
       "kind": "narrative_text",
-      "text_sha256": "18b5d1ee4ea97bcd488aee00609786035d69d08349e98e7e5b445845a57d36ec",
-      "characters": 19989,
+      "text_sha256": "f3d5da4c7307c5ba2d3e15d93744117ca4e96b73aa7adb8a4e78b98ef069dbaa",
+      "characters": 20023,
       "lines": 333,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37193,12 +37193,12 @@
     },
     {
       "path": ".github/workflows/native-remote.yml",
-      "sha256": "6979c62f6251f3d30874d322fbbb281518b0a866ae374a45f1971daff93e84a8",
-      "bytes": 9342,
+      "sha256": "824e74e9a6753d2111c24ea557564f1170ea8123c5a97a9564544fbe93c92208",
+      "bytes": 9441,
       "kind": "narrative_text",
-      "text_sha256": "6979c62f6251f3d30874d322fbbb281518b0a866ae374a45f1971daff93e84a8",
-      "characters": 9342,
-      "lines": 178,
+      "text_sha256": "824e74e9a6753d2111c24ea557564f1170ea8123c5a97a9564544fbe93c92208",
+      "characters": 9441,
+      "lines": 180,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37562,7 +37562,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "27c06bcd93a7496e2cefebf5f9bb98f9cac3aca271fe8dd8cb4d5e816ba8663c",
+  "review_sha256": "cfd869bc6a73f22fb95d073e0938d98a11fbe5e724dfd50cf232b08276c93ba0",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119260,7 +119260,7 @@
     {
       "source": "docs/implementation/rw04-native-connect-use.md",
       "locator": "line:291-333",
-      "sha256": "e8214b8955ef39f312b6cb99dbd82332ced90418d8f9c5b06f66ae25341b4e39",
+      "sha256": "8340f85d39ac08eeb88e02c6a11040fc0c5af9463c4907af8c8452f9abaf461a",
       "excerpt": "## Evidence and remaining acceptance\n\nThe core source regression run passed 143 focused cases and 15 actual offscreen\nQt provisioning/Connect/Use interactions. ",
       "review_families": [
         "native-remote-workspaces"
@@ -133652,7 +133652,7 @@
       ],
       "status": "implemented_unqualified",
       "assessment": "Python Connect/Use and manual application source candidate reuses protected Prepare/Home jobs/native Syn transport with durable effects, original application intents, separate GUI custody and offline native Qt window presentation.",
-      "support_scope": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 79 focused cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. Current-head SQL/Linux application/Windows-Linux graphics and new real Xpra CI remain required; actual native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
+      "support_scope": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 82 focused cases, three decoder input cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. Current-head SQL/Linux application/Windows-Linux graphics and new real Xpra CI remain required; actual native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
       "remaining": [
         "Independently trusted native release bundles, exact physical-host manifest and retained native Syn private enrollment/activation; fresh distinct-host tool/model acceptance and recovery/revocation.",
         "Actual pinned Xpra wire decoding/input/close fencing, two-application recovery, native Syn streaming and measured 60 fps acceptance; generalized multi-target multiplexing and manual accessibility."
@@ -133836,7 +133836,7 @@
         {
           "path": "src/potbot/desktop_remote_viewer_server.py",
           "symbol": "ViewerServer",
-          "sha256": "0b23f42ab4cd7d180521e444f254670ee0c9050f2b57125c5a7c36c89cb94d8c",
+          "sha256": "2a19082560cfa40fb3dcad8c0b3744af4adf95bd1bdce729f6c704025e50ae0c",
           "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python."
         }
       ],
