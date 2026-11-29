@@ -58,6 +58,7 @@ jobs:
           uv run --locked --extra desktop --extra credentials python -m pytest -q
           tests/unit/test_desktop.py tests/unit/test_desktop_settings_client.py
           tests/unit/test_desktop_settings_qt.py tests/unit/test_desktop_provisioning_qt.py
+          tests/unit/test_desktop_remote_prepare_qt.py
           tests/unit/test_remote_planning.py tests/unit/test_inventory_details.py
           tests/unit/test_inventory_response_bound.py
           --junitxml=artifacts/native-settings/qt.xml

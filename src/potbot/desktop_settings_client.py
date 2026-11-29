@@ -36,6 +36,7 @@ PATHS = {
     "live_configuration": "/v1/ui/settings/live",
     "node_controls": "/v1/ui/swarm/control",
     "remote_preview": "/v1/ui/swarm/provisioning/preview",
+    "remote_requests": "/v1/ui/swarm/provisioning/requests",
 }
 MAX_RESPONSE = 524288
 Transport = Callable[[str, str, dict[str, str], bytes | None], tuple[int, bytes]]
@@ -550,7 +551,9 @@ class NativeSettingsClient:
         self.connection = connection
         self.transport = transport
 
-    def _call(self, resource: str, method: str = "GET", body: Any = None) -> Any:
+    def _call(
+        self, resource: str, method: str = "GET", body: Any = None, *, request_id: str | None = None
+    ) -> Any:
         headers = {
             "Authorization": "Bearer " + self.connection.token,
             "Accept": "application/json",
@@ -560,21 +563,33 @@ class NativeSettingsClient:
         if method != "GET":
             headers.update({"Origin": self.connection.origin, "Content-Type": "application/json"})
             encoded = json.dumps(body, sort_keys=True, allow_nan=False).encode()
-            if len(encoded) > {"live_configuration": 32768, "remote_preview": 65536}.get(
-                resource, 4096
-            ):
+            if len(encoded) > {
+                "live_configuration": 32768,
+                "remote_preview": 65536,
+                "remote_requests": 131072,
+            }.get(resource, 4096):
                 raise NativeSettingsError("configuration")
-        if method != "GET" and resource in {"requests", "live_configuration", "node_controls"}:
+        if method != "GET" and resource in {
+            "requests",
+            "live_configuration",
+            "node_controls",
+            "remote_requests",
+        }:
             try:
                 headers["X-Potbot-Setup-Token"] = _token(self.connection.setup())
             except Exception:
                 raise NativeSettingsError("setup") from None
-        status, raw = self.transport(
-            method, self.connection.base + PATHS[resource], headers, encoded
-        )
+        path = PATHS[resource]
+        if request_id is not None:
+            if resource != "remote_requests" or method != "GET":
+                raise NativeSettingsError("configuration")
+            path += "/" + _uuid(request_id)
+        status, raw = self.transport(method, self.connection.base + path, headers, encoded)
         if status != (
             202
-            if resource == "requests" or resource == "node_controls" and method == "POST"
+            if resource == "requests"
+            or resource in {"node_controls", "remote_requests"}
+            and method == "POST"
             else 200
         ):
             raise NativeSettingsError(
@@ -586,7 +601,7 @@ class NativeSettingsClient:
             raise NativeSettingsError("invalid_response") from None
 
     def read(self, resource: str, principal_id: str | None = None) -> dict[str, Any]:
-        if resource not in PATHS or resource in {"requests", "remote_preview"}:
+        if resource not in PATHS or resource in {"requests", "remote_preview", "remote_requests"}:
             raise NativeSettingsError("configuration")
         if resource == "preferences":
             self.read("catalogue", principal_id)
@@ -614,6 +629,27 @@ class NativeSettingsClient:
             self.connection.workspace_id,
             principal_id,
         )
+
+    def remote_operation(
+        self, principal_id: str, value: Any, *, submit: bool = False
+    ) -> dict[str, Any]:
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.domain.remote_provisioning import public_progress, review
+
+        try:
+            context = WorkspaceContext(UUID(self.connection.workspace_id), UUID(principal_id))
+            accepted = review(value, context)
+            self.read("catalogue", principal_id)
+            raw = (
+                self._call("remote_requests", "POST", accepted)
+                if submit
+                else self._call("remote_requests", request_id=accepted["requestId"])
+            )
+            return public_progress(raw, accepted, context)
+        except NativeSettingsError:
+            raise
+        except Exception:
+            raise NativeSettingsError("invalid_response") from None
 
     def read_live(self, resource: str, principal_id: str | None = None) -> dict[str, Any]:
         from potbot.desktop_live_settings import project_live

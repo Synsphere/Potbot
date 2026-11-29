@@ -1,5 +1,10 @@
 # Remote workspace planning in the Python GUI
 
+This guide records the pure planning flow delivered in PR 108. The
+[RW03 SSH inspection and Prepare guide](rw03-authenticated-ssh-prepare.md)
+adds authenticated facts, separately confirmed bootstrap preparation and
+checkpoint recovery. The planner's non-mutating contract remains unchanged.
+
 Open **Workspace swarm → Set up remote workspace…** in the Python desktop.
 The native workbench implements Machine, Workspace and Review using the existing
 remote-workspace planning service. Home remains the active workspace.
