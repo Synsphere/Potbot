@@ -42,6 +42,12 @@ def native_apps(app_env, monkeypatch):
     with admin_connection(app_env.admin_dsn, app_env.schema) as connection:
         install_control_grant(connection, updated)
     profile = operator.profile
+    # The connector fixture intentionally omits fields it never consumes.
+    # Application leases bind the real Home profile's complete owner scope.
+    profile.value.update(
+        workspace_id=str(app_env.context.workspace_id),
+        principal_id=str(app_env.context.principal_id),
+    )
     profile.value["operations"] = [
         {
             "kind": "application",

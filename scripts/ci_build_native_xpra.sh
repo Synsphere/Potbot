@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Disposable Ubuntu CI only. Build the exact upstream source, retaining TLS checks.
+set -euo pipefail
+test "${GITHUB_ACTIONS:-}" = true
+test "$(git -C .potbot/native-xpra-source rev-parse HEAD)" = 49bb0367aa4519f2fd16677e51941cc34bd10c62
+bash scripts/ci_prepare_ubuntu_mirror.sh
+sudo apt-get update
+sudo env DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends \
+  build-essential pkg-config python3-dev python3-setuptools cython3 python3-gi python3-gi-cairo \
+  python3-cairo-dev python-gi-dev python3-pil python3-tk python3-dbus \
+  libgtk-3-dev libxxhash-dev liblz4-dev libx11-dev libxtst-dev libxcomposite-dev \
+  libxdamage-dev libxres-dev libxkbfile-dev libxrandr-dev libxcursor-dev libxfixes-dev \
+  xauth x11-xkb-utils xserver-xorg-core xserver-xorg-video-dummy
+(
+  cd .potbot/native-xpra-source
+  sudo /usr/bin/python3 setup.py install --prefix=/usr --install-layout=deb \
+    --minimal --with-cython --without-client --without-shadow --without-brotli \
+    --without-cityhash --without-qrencode --without-netdev --without-vsock \
+    --without-pam --without-sd_listen --without-proc --without-peercred \
+    --with-gtk3 --with-cairo --with-http --with-modules --with-data --with-pillow \
+    --with-keyboard --without-service --without-wayland_client --without-wayland_server \
+    --with-Xdummy --without-Xdummy_wrapper
+)
+uv export --locked --no-dev --extra web --format requirements-txt --no-emit-project --output-file .potbot/native-xpra-requirements.txt
+sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --require-hashes -r .potbot/native-xpra-requirements.txt
+uv build --wheel --out-dir .potbot/native-xpra-wheel
+sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --no-deps --no-index .potbot/native-xpra-wheel/*.whl
+/usr/bin/python3 -I -c 'import xpra; assert xpra.__version__ == "6.5.6"'

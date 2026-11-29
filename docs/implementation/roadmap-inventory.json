@@ -37193,12 +37193,12 @@
     },
     {
       "path": ".github/workflows/native-remote.yml",
-      "sha256": "5899e118c58aadd6c8a6b5c30b3761ca9d14bbde185119a283f96127b19b0a25",
-      "bytes": 7041,
+      "sha256": "e4fc07d5824116746c35a3068c5771a2cff690f77c5aa4f156160d0e3b141d66",
+      "bytes": 8951,
       "kind": "narrative_text",
-      "text_sha256": "5899e118c58aadd6c8a6b5c30b3761ca9d14bbde185119a283f96127b19b0a25",
-      "characters": 7041,
-      "lines": 135,
+      "text_sha256": "e4fc07d5824116746c35a3068c5771a2cff690f77c5aa4f156160d0e3b141d66",
+      "characters": 8951,
+      "lines": 170,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37562,7 +37562,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "e291c65481a82c3270d61686bef01af1ffec0e5279741af696bf9a44469708d1",
+  "review_sha256": "74edcf3ab3e719793a9c0aad86b4ccfdb3cde0b9eddcf0793e814424f61823ef",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133958,7 +133958,7 @@
         {
           "path": "tests/integration/test_remote_applications.py",
           "symbol": "test_actual_application_setup_origin_boundary_and_committed_intent_before_native_launch",
-          "sha256": "7bbc16a158088ee0fd0177ee2feef3f4fbf29047ecbd4cbb77f8ed3cf38170ff",
+          "sha256": "e939a07465ef04fc98503223ac8f20d14512dc3fca5cfffc7105297c92827790",
           "basis": "Required real PostgreSQL/HTTP retained application intent and duplicate handling; native RPC is synthetic."
         },
         {

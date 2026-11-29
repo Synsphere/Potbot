@@ -680,7 +680,7 @@
     {
       "canonicalId": "potbot.remote_debugging",
       "kind": "tool",
-      "version": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+      "version": "e58660b8cf23ace6965f4f6396bb196ef7184910",
       "name": "Remote debug profile",
       "description": "Inspect a remote process, remote breakpoint or remote Python debugger and gdbserver compatibility.",
       "publisher": {
@@ -711,11 +711,11 @@
       },
       "manifest": {
         "profile": "remote_debugging",
-        "sourceCommit": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+        "sourceCommit": "e58660b8cf23ace6965f4f6396bb196ef7184910",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367"
+            "sha256": "a9a8532efcb60de78026f7eee33ed9a558d9eebd1fd41c4f1e8a499f513a6428"
           }
         ],
         "profileState": "planned_unavailable",
@@ -731,7 +731,7 @@
     {
       "canonicalId": "potbot.hardware_debugging",
       "kind": "tool",
-      "version": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+      "version": "e58660b8cf23ace6965f4f6396bb196ef7184910",
       "name": "Hardware debug profile",
       "description": "Inspect hardware breakpoint, board probe, JTAG, SWD and firmware debugging requirements.",
       "publisher": {
@@ -762,11 +762,11 @@
       },
       "manifest": {
         "profile": "hardware_debugging",
-        "sourceCommit": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+        "sourceCommit": "e58660b8cf23ace6965f4f6396bb196ef7184910",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367"
+            "sha256": "a9a8532efcb60de78026f7eee33ed9a558d9eebd1fd41c4f1e8a499f513a6428"
           }
         ],
         "profileState": "planned_unavailable",
@@ -782,7 +782,7 @@
     {
       "canonicalId": "potbot.android_inspection",
       "kind": "tool",
-      "version": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+      "version": "e58660b8cf23ace6965f4f6396bb196ef7184910",
       "name": "Android inspection profile",
       "description": "Inspect Android screen, ADB and mobile emulator or Android application requirements.",
       "publisher": {
@@ -813,11 +813,11 @@
       },
       "manifest": {
         "profile": "android_inspection",
-        "sourceCommit": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+        "sourceCommit": "e58660b8cf23ace6965f4f6396bb196ef7184910",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367"
+            "sha256": "a9a8532efcb60de78026f7eee33ed9a558d9eebd1fd41c4f1e8a499f513a6428"
           }
         ],
         "profileState": "planned_unavailable",
@@ -833,7 +833,7 @@
     {
       "canonicalId": "potbot.apple_inspection",
       "kind": "tool",
-      "version": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+      "version": "e58660b8cf23ace6965f4f6396bb196ef7184910",
       "name": "Apple inspection profile",
       "description": "Inspect iOS, iPhone, Apple host, macOS application and Xcode requirements.",
       "publisher": {
@@ -864,11 +864,11 @@
       },
       "manifest": {
         "profile": "apple_inspection",
-        "sourceCommit": "0afbcce4f351acfa55afdfdd4677ea34662ea5ee",
+        "sourceCommit": "e58660b8cf23ace6965f4f6396bb196ef7184910",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367"
+            "sha256": "a9a8532efcb60de78026f7eee33ed9a558d9eebd1fd41c4f1e8a499f513a6428"
           }
         ],
         "profileState": "planned_unavailable",

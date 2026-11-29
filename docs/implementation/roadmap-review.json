@@ -6143,7 +6143,7 @@
         {
           "path": "tests/integration/test_remote_applications.py",
           "symbol": "test_actual_application_setup_origin_boundary_and_committed_intent_before_native_launch",
-          "sha256": "7bbc16a158088ee0fd0177ee2feef3f4fbf29047ecbd4cbb77f8ed3cf38170ff",
+          "sha256": "e939a07465ef04fc98503223ac8f20d14512dc3fca5cfffc7105297c92827790",
           "basis": "Required real PostgreSQL/HTTP retained application intent and duplicate handling; native RPC is synthetic."
         },
         {
@@ -93974,7 +93974,7 @@
       },
       {
         "path": ".github/workflows/native-remote.yml",
-        "sha256": "5899e118c58aadd6c8a6b5c30b3761ca9d14bbde185119a283f96127b19b0a25",
+        "sha256": "e4fc07d5824116746c35a3068c5771a2cff690f77c5aa4f156160d0e3b141d66",
         "scope": "RW04 real Linux systemd effects/applications/private-bus lifecycle, protected PostgreSQL/HTTP connection/application intents, actual Windows/Linux Qt controls and dock/frame client fixtures.",
         "qualification_limit": "Synthetic service/display/API/RPC/bitmap observations remain labelled; inspect exact-head results. Separate genuine Syn CI uses one kernel; actual Xpra wire, distinct physical hosts, models and measured native streaming remain required."
       }
@@ -99284,7 +99284,7 @@
         {
           "path": "tests/integration/test_remote_applications.py",
           "symbol": "test_actual_application_setup_origin_boundary_and_committed_intent_before_native_launch",
-          "sha256": "7bbc16a158088ee0fd0177ee2feef3f4fbf29047ecbd4cbb77f8ed3cf38170ff",
+          "sha256": "e939a07465ef04fc98503223ac8f20d14512dc3fca5cfffc7105297c92827790",
           "basis": "Required real PostgreSQL/HTTP retained application intent and duplicate handling; native RPC is synthetic."
         },
         {

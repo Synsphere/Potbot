@@ -6,6 +6,38 @@ on:
 permissions:
   contents: read
 jobs:
+  native-xpra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Xpra-org/xpra
+          ref: 49bb0367aa4519f2fd16677e51941cc34bd10c62
+          path: .potbot/native-xpra-source
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.12.23"
+          python-version: "3.12"
+          enable-cache: false
+      - name: Build pinned Xpra 6.5.6 on the disposable runner
+        run: bash scripts/ci_build_native_xpra.sh
+      - name: Actual Xorg, application processes, protocol input and original-PID recovery
+        run: sudo env GITHUB_ACTIONS=true POTBOT_NATIVE_REMOTE_CI=1 /usr/bin/python3 -I scripts/ci_native_xpra.py --output artifacts/native-xpra.json
+      - if: always()
+        run: |
+          echo 'Blogworthiness: FAIL. Routine disposable Xpra acceptance; feature reporting remains with the implementation. Evidence: this job and native-xpra.json. This does not prove the Qt decoder, native Syn streaming, physical hosts or 60 fps.' >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: native-xpra
+          path: artifacts/native-xpra.json
+          if-no-files-found: warn
+          retention-days: 14
   native-remote:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -99,7 +131,7 @@ jobs:
         run: |
           bash scripts/ci_prepare_ubuntu_mirror.sh
           sudo apt-get update
-          sudo apt-get install --yes libegl1 libopengl0 fonts-dejavu-core xvfb xauth libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libnss3 libasound2t64
+          sudo apt-get install --yes libegl1 libopengl0 fonts-dejavu-core xvfb xauth libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-image0 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxcb-shape0 libxcb-randr0 libxcb-sync1 libxcb-xfixes0 libx11-xcb1 libxrender1 libxi6 libsm6 libice6 libfontconfig1 libfreetype6 libnss3 libasound2t64
       - run: uv sync --locked --extra desktop --extra credentials --extra postgres --extra semantics --extra security --dev
       - name: Require actual Connect and Use interactions without skipped tests
         shell: bash
@@ -121,7 +153,10 @@ jobs:
         if: runner.os == 'Linux'
         env:
           PYTHONPATH: "src:."
-        run: xvfb-run -a uv run --locked python scripts/ci_native_viewer_qt.py --output artifacts/remote-qt/native-viewer
+        run: |
+          plugin=$(uv run --locked python -c 'from PySide6.QtCore import QLibraryInfo; print(QLibraryInfo.path(QLibraryInfo.LibraryPath.PluginsPath))')/platforms/libqxcb.so
+          ldd "$plugin"
+          QT_DEBUG_PLUGINS=1 xvfb-run -a uv run --locked python scripts/ci_native_viewer_qt.py --output artifacts/remote-qt/native-viewer
       - if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
