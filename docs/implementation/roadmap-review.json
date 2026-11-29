@@ -5078,7 +5078,7 @@
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "de93957eab31c6f7c38a3eda0c8e5889d52eaa081fd4c87d474238b18d4b8bf6",
+          "sha256": "e519f2057b261ad7ab9be418f399c3853c73ceb90af7184ca7d989f119d8cb0f",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
@@ -5158,6 +5158,18 @@
           "symbol": "main",
           "sha256": "fd4fbcb0b249382a921eb5be0a1b41ec8ffb3424e677f9d38aef798c9c2b5f8d",
           "basis": "Operator CLI reuses the scoped database credential owner."
+        },
+        {
+          "path": "scripts/benchmark_agentic_repeats.py",
+          "symbol": "prepare",
+          "sha256": "b5a17b856a22cc95e1b19b51386c4204f2d1a8cf65ef8fbdea79f2436ad449d5",
+          "basis": "Bounded schedule with pinned benchmark inputs and full-window call and cost caps."
+        },
+        {
+          "path": "scripts/benchmark_agentic_repeats.py",
+          "symbol": "tick",
+          "sha256": "b5a17b856a22cc95e1b19b51386c4204f2d1a8cf65ef8fbdea79f2436ad449d5",
+          "basis": "Exclusive claim before the normal benchmark and earliest safe recovery without replay."
         }
       ],
       "tests": [
@@ -5431,6 +5443,18 @@
           "symbol": "test_drift_cli_reads_original_receipts_without_replaying",
           "sha256": "6e74a3cd7a6f8a2945fc5db06ec8c3273e5748ed7a37feeda03d308f313fd8ac",
           "basis": "Repository acceptance definition with restricted PostgreSQL and provider fixture."
+        },
+        {
+          "path": "tests/unit/test_agentic_benchmark_repeats.py",
+          "symbol": "test_each_slot_runs_once_via_original_benchmark_and_keeps_a_single_json_summary",
+          "sha256": "72c97641814b26eaa45da7c1d7261c190bde3a43af3c30993cda78e110651449",
+          "basis": "Existing benchmark entry point, original report and per-attempt receipts with fixture transport."
+        },
+        {
+          "path": "tests/unit/test_agentic_benchmark_repeats.py",
+          "symbol": "test_uncertain_runner_result_preserves_report_and_does_not_repeat",
+          "sha256": "72c97641814b26eaa45da7c1d7261c190bde3a43af3c30993cda78e110651449",
+          "basis": "The lost reply keeps the original attempt and holds later slots."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished.",
@@ -82834,7 +82858,7 @@
     },
     {
       "path": "docs/implementation/r7-5-a-retained-route-drift.md",
-      "sha256": "d126c9b06e2f952049c8b7ef85898e8d55addcd14bbfd8b7f07a93238719cb25",
+      "sha256": "54bcfbcebeb6d7ab232f9f495230970b3916fc13e5e4bf0550fa4f6fc517628a",
       "families": [
         "evaluation",
         "models",
@@ -82868,12 +82892,55 @@
         },
         {
           "locator": "line:34-54",
-          "sha256": "99f823fcc973af075cd334dccd41a3d976499096803df00bcb620c7bb7c77d71",
+          "sha256": "39ac28405e4008beddc07e97eb0660feaee84885b797c6d93d78530ecfefbe5e",
           "excerpt": "## Interpret findings\n\nThe route manifest pins the atomic task kind, role, runtime and prompt\ncontract. Within that policy, compare only the same route epoch an",
           "families": [
             "evaluation",
             "models",
             "reasoning",
+            "accounting"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/implementation/r7-5-b-budgeted-benchmark-repeats.md",
+      "sha256": "cb2068bab77c7f25b2ebef6ae70bbbf2da881d8c036785982f60b55600fd516e",
+      "families": [
+        "evaluation",
+        "models",
+        "accounting"
+      ],
+      "disposition": "implemented_contract_with_separate_runtime_gates",
+      "assessment": "The finite host-local plan pins benchmark inputs, cadence and total call and cost ceilings. An exclusive claim precedes the existing runner, and uncertain attempts hold later dispatch. Actual timer activation, provider billing and installed live deployment qualification retain separate evidence.",
+      "narrative": [
+        {
+          "locator": "line:1-20",
+          "sha256": "f499772e30aa8a46485a4a5d48be9844dabe9f4c1ad80dd6f28a67c532c7d354",
+          "excerpt": "# R7.5-B budgeted benchmark repeats\n\nFreeze a finite repeat plan on the host that will run the benchmark. An existing\nhost timer can invoke the repeat command o",
+          "families": [
+            "evaluation",
+            "models",
+            "accounting"
+          ]
+        },
+        {
+          "locator": "line:21-51",
+          "sha256": "088680b4d5f3e984db4371761634ed6daa883ea1663556cbc932a91550a85e7e",
+          "excerpt": "## Prepare a zero-paid-call repeat\n\nRun these commands from the Potbot source checkout. Choose an existing private\nparent directory with access permissions that",
+          "families": [
+            "evaluation",
+            "models",
+            "accounting"
+          ]
+        },
+        {
+          "locator": "line:52-67",
+          "sha256": "8df08fe14b1522f481ed027c4edd7727dd6afd8e413a54f2c605eff45de51da2",
+          "excerpt": "## Fund hosted attempts explicitly\n\nHosted schedules also need the existing provider policy, explicit prompt\ndisclosure and paid opt-in. Supply `--calls-per-run",
+          "families": [
+            "evaluation",
+            "models",
             "accounting"
           ]
         }
@@ -92565,7 +92632,7 @@
       },
       {
         "path": ".github/workflows/agentic-model-benchmark.yml",
-        "sha256": "d5158c0b16af0aa9aefcc4371ee3e07f3ecd5065bd5b1a83ff554a879b40b9af",
+        "sha256": "f2273a897b255b76fa0c132dbfc404c8e7ee8207bdbefb876393698e5e0eed43",
         "name": "Agentic model benchmark preflight (no paid calls)",
         "state": "active",
         "scope": [
@@ -98918,6 +98985,44 @@
         }
       ],
       "next_action": "Qualify the report with actual retained deployments and implement independently budgeted benchmark repeats before claiming continuous live qualification."
+    },
+    {
+      "id": "R7.5-B/budgeted-benchmark-repeats",
+      "implementation_base": "556de61403c941776ab45ec04bf0356db9504b6b",
+      "reviewed_on": "2026-11-29",
+      "source": "docs/implementation/r7-5-b-budgeted-benchmark-repeats.md",
+      "review_family": "evaluation",
+      "runtime_qualified": false,
+      "evidence_boundary": "The finite host-local plan pins benchmark inputs, cadence and total call and cost ceilings. An exclusive claim precedes the existing runner, and uncertain attempts hold later dispatch. Actual timer activation, provider billing and installed live deployment qualification retain separate evidence.",
+      "code_evidence": [
+        {
+          "path": "scripts/benchmark_agentic_repeats.py",
+          "symbol": "prepare",
+          "sha256": "b5a17b856a22cc95e1b19b51386c4204f2d1a8cf65ef8fbdea79f2436ad449d5",
+          "basis": "Bounded schedule with pinned benchmark inputs and full-window call and cost caps."
+        },
+        {
+          "path": "scripts/benchmark_agentic_repeats.py",
+          "symbol": "tick",
+          "sha256": "b5a17b856a22cc95e1b19b51386c4204f2d1a8cf65ef8fbdea79f2436ad449d5",
+          "basis": "Exclusive claim before the normal benchmark and earliest safe recovery without replay."
+        }
+      ],
+      "test_evidence": [
+        {
+          "path": "tests/unit/test_agentic_benchmark_repeats.py",
+          "symbol": "test_each_slot_runs_once_via_original_benchmark_and_keeps_a_single_json_summary",
+          "sha256": "72c97641814b26eaa45da7c1d7261c190bde3a43af3c30993cda78e110651449",
+          "basis": "Existing benchmark entry point, original report and per-attempt receipts with fixture transport."
+        },
+        {
+          "path": "tests/unit/test_agentic_benchmark_repeats.py",
+          "symbol": "test_uncertain_runner_result_preserves_report_and_does_not_repeat",
+          "sha256": "72c97641814b26eaa45da7c1d7261c190bde3a43af3c30993cda78e110651449",
+          "basis": "The lost reply keeps the original attempt and holds later slots."
+        }
+      ],
+      "next_action": "Qualify periodic repeats on an approved actual model host with independently reviewed fixtures and a selected budget."
     }
   ],
   "current_delivery_order": {
@@ -98946,7 +99051,8 @@
       "R7.4-K/source-implemented-checked-reasoning-workbench",
       "R7.4-L/source-implemented-stage-guidance",
       "R7.4-M/source-implemented-bounded-canary",
-      "R7.5-A/retained-model-route-drift"
+      "R7.5-A/retained-model-route-drift",
+      "R7.5-B/budgeted-benchmark-repeats"
     ],
     "next_implementation_milestone": {
       "id": "R7.3",
