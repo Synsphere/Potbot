@@ -578,12 +578,12 @@
     },
     {
       "path": "docs/implementation/24-atomic-task-routing-and-specialists.md",
-      "sha256": "eac7ef8d8559fd667f7cc88446d053c961bace06c8f9e155b361aa891baacf0a",
-      "bytes": 13429,
+      "sha256": "e558fe5b630ba0d960bfe1343ea4379e5ed47de575496df82c8348381e5f81a8",
+      "bytes": 13504,
       "kind": "narrative_text",
-      "text_sha256": "eac7ef8d8559fd667f7cc88446d053c961bace06c8f9e155b361aa891baacf0a",
-      "characters": 13427,
-      "lines": 226,
+      "text_sha256": "e558fe5b630ba0d960bfe1343ea4379e5ed47de575496df82c8348381e5f81a8",
+      "characters": 13502,
+      "lines": 227,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -1704,6 +1704,16 @@
       "text_sha256": "41b649887c8f206ffc38cb2bc0e3aa5a3c5e9eda6ba5e13a8c548bf0188782c6",
       "characters": 3028,
       "lines": 25,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/r7-5-a-retained-route-drift.md",
+      "sha256": "d126c9b06e2f952049c8b7ef85898e8d55addcd14bbfd8b7f07a93238719cb25",
+      "bytes": 2728,
+      "kind": "narrative_text",
+      "text_sha256": "d126c9b06e2f952049c8b7ef85898e8d55addcd14bbfd8b7f07a93238719cb25",
+      "characters": 2728,
+      "lines": 54,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37514,7 +37524,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "01c283a5d40295714389d88a76b69b44eecb8c44c16d2eee752c499ec261df0a",
+  "review_sha256": "da57d3ad479a5dbef0c62ab011d678dec107b3255c5a5701aab76b1ee01c1206",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -113365,8 +113375,8 @@
     },
     {
       "source": "docs/implementation/24-atomic-task-routing-and-specialists.md",
-      "locator": "line:183-206",
-      "sha256": "8463c6baf4c7978767565fff4fd2736bdfca166a305d1122e1e57619dd15c3af",
+      "locator": "line:183-207",
+      "sha256": "a19788c39f8277f70c223757df9e1fdf41c43d64525da9cf7dc88f8b55ad0f3a",
       "excerpt": "## Monitoring and self-optimization roadmap\n\n- **R7.1:** Connect temporal steering to the durable PostgreSQL inbox and run\n  checkpoint; urgent messages fence a",
       "review_families": [
         "reasoning",
@@ -113375,7 +113385,7 @@
     },
     {
       "source": "docs/implementation/24-atomic-task-routing-and-specialists.md",
-      "locator": "line:207-226",
+      "locator": "line:208-227",
       "sha256": "34dc5262085e9ee5f3ad94be3b70e8111b55fbc554cb6033d2a017f9d37f4f52",
       "excerpt": "### Acceptance gates\n\n1. An urgent user `stop` is acknowledged before next affected tool dispatch;\n   an uncertain in-flight paid call is never replayed automat",
       "review_families": [
@@ -118743,6 +118753,42 @@
       "locator": "line:17-25",
       "sha256": "c958de91c2c1b9fcd11b904fa72a7171d09d5a08ba9002c18113a13ca6228574",
       "excerpt": "## Start and stop a window\n\nUse `ModelRouteCanaries.start` with a fresh canary UUID, the two policy UUIDs, the sampling percentage in basis points, the absolute",
+      "review_families": [
+        "evaluation",
+        "models",
+        "reasoning",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-5-a-retained-route-drift.md",
+      "locator": "line:1-20",
+      "sha256": "0aa29f204a9f8eae4b6dd5b2e05497d3ad91e90ab74026852abeceb8f592a16e",
+      "excerpt": "# R7.5-A retained model-route drift monitoring\n\nA route owner can compare two adjacent windows of their own Potbot allocations.\nThe report reads PostgreSQL evid",
+      "review_families": [
+        "evaluation",
+        "models",
+        "reasoning",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-5-a-retained-route-drift.md",
+      "locator": "line:21-33",
+      "sha256": "8b9c7db5e2aae7f36ad75f2e5e9fb38ba967586d40ba98734a7dacdae96d1b7c",
+      "excerpt": "## Read a report\n\n```sh\npotbot route-drift --workspace \"$workspace_id\" --principal \"$principal_id\" \\\n  \"$policy_id\" --start 2026-11-01T00:00:00Z --split 2026-11",
+      "review_families": [
+        "evaluation",
+        "models",
+        "reasoning",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-5-a-retained-route-drift.md",
+      "locator": "line:34-54",
+      "sha256": "99f823fcc973af075cd334dccd41a3d976499096803df00bcb620c7bb7c77d71",
+      "excerpt": "## Interpret findings\n\nThe route manifest pins the atomic task kind, role, runtime and prompt\ncontract. Within that policy, compare only the same route epoch an",
       "review_families": [
         "evaluation",
         "models",
@@ -127889,7 +127935,7 @@
         {
           "path": "src/potbot/controller/model_route_outcomes.py",
           "symbol": "ModelRouteOutcomeService",
-          "sha256": "9f7429f6d046417817fa6d14e90c420cbc834d5e2cfeb88df10c143fbd17d9b6",
+          "sha256": "78b18a2cab2b4b65e13b9b7eecb1d615a03bead122c712fadaa8eca758bf9410",
           "basis": "Original terminal hosted queue/provider evidence, explicit output sharing, designated authenticated review, policy-local regression veto and unchanged indeterminate budget/no-replay owners. Synthetic HTTP; no native inference or protected holdout qualification."
         },
         {
@@ -130923,7 +130969,7 @@
         {
           "path": "src/potbot/controller/model_route_outcomes.py",
           "symbol": "review",
-          "sha256": "9f7429f6d046417817fa6d14e90c420cbc834d5e2cfeb88df10c143fbd17d9b6",
+          "sha256": "78b18a2cab2b4b65e13b9b7eecb1d615a03bead122c712fadaa8eca758bf9410",
           "basis": "Original terminal hosted queue/provider evidence, explicit output sharing, designated authenticated review, policy-local regression veto and unchanged indeterminate budget/no-replay owners. Synthetic HTTP; no native inference or protected holdout qualification."
         },
         {
@@ -131298,7 +131344,7 @@
         {
           "path": "src/potbot/controller/model_route_outcomes.py",
           "symbol": "capture",
-          "sha256": "9f7429f6d046417817fa6d14e90c420cbc834d5e2cfeb88df10c143fbd17d9b6",
+          "sha256": "78b18a2cab2b4b65e13b9b7eecb1d615a03bead122c712fadaa8eca758bf9410",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -132835,6 +132881,24 @@
           "symbol": "ModelRouteCanaries",
           "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "src/potbot/controller/model_route_outcomes.py",
+          "symbol": "drift_report",
+          "sha256": "78b18a2cab2b4b65e13b9b7eecb1d615a03bead122c712fadaa8eca758bf9410",
+          "basis": "Original owner-scoped route and retained receipt SQL."
+        },
+        {
+          "path": "src/potbot/evaluation/model_route_drift.py",
+          "symbol": "route_drift_report",
+          "sha256": "642bd08d43f7cbd25157b62c27be3ca193bf285cbdea11a75e25311456837971",
+          "basis": "Disjoint time windows, coverage and provenance-aware metric comparisons."
+        },
+        {
+          "path": "src/potbot/api/model_route_drift_cli.py",
+          "symbol": "main",
+          "sha256": "fd4fbcb0b249382a921eb5be0a1b41ec8ffb3424e677f9d38aef798c9c2b5f8d",
+          "basis": "Operator CLI reuses the scoped database credential owner."
         }
       ],
       "tests": [
@@ -133096,6 +133160,18 @@
           "symbol": "test_rollback_fences_queued_candidate_and_keeps_lost_reply_indeterminate",
           "sha256": "048321f3ddd8d49f839a03eaf834f2c5b0da63ff4951d07cfc1b6e18f83d11e8",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "tests/unit/test_model_route_drift.py",
+          "symbol": "test_report_is_stable_and_detects_only_observed_adverse_changes",
+          "sha256": "552db2af4fe3e76311af13066aa449006eceab5b32f1ddfa8fb78d0e0f5e6476",
+          "basis": "Deterministic advisory comparison and exact evidence hash."
+        },
+        {
+          "path": "tests/integration/test_model_route_drift.py",
+          "symbol": "test_drift_cli_reads_original_receipts_without_replaying",
+          "sha256": "6e74a3cd7a6f8a2945fc5db06ec8c3273e5748ed7a37feeda03d308f313fd8ac",
+          "basis": "Repository acceptance definition with restricted PostgreSQL and provider fixture."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished.",
