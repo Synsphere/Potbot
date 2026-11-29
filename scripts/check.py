@@ -172,10 +172,14 @@ def main() -> int:
                         # The 4,484-test unit/git selection reached 85% when its
                         # four-minute deadline expired on merged U04-D. Allow
                         # ten minutes for that growing lane and runner contention.
+                        # The combined PostgreSQL/sandbox selection reached 88%
+                        # at 360 seconds in PR103 while the same-head push passed.
+                        # Give that larger selection ten minutes; preserve the
+                        # standalone sandbox cap and every selected test.
                         timeout={
                             "unit-and-git": 600,
                             "postgres": 1800 if args.postgres_shard is not None else 3600,
-                            "sandbox": 360,
+                            "sandbox": 600 if args.with_postgres else 360,
                         }.get(label, 240),
                         temporary_root=pytest_root,
                     )
