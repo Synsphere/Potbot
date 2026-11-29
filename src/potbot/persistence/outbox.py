@@ -155,25 +155,35 @@ class Outbox:
             return idempotent_command(connection, context, "publish_job", key, request, command)
 
     def claim(
-        self, context: WorkspaceContext, worker_id: str, *, lease_seconds: float = 30
+        self,
+        context: WorkspaceContext,
+        worker_id: str,
+        *,
+        lease_seconds: float = 30,
+        job_type: str | None = None,
     ) -> JobLease | None:
         _seconds(lease_seconds, 3600)
         if not isinstance(worker_id, str) or not 1 <= len(worker_id) <= 200:
             raise InvalidInputError("Worker identity must be a nonempty bounded string.")
+        if job_type is not None and (
+            not isinstance(job_type, str) or not 1 <= len(job_type) <= 250
+        ):
+            raise InvalidInputError("Job type must be a nonempty bounded string.")
         with self.db.transaction(context) as connection:
             connection.execute(
                 """UPDATE outbox_jobs SET status='failed',lease_until=NULL,lease_owner=NULL,
                 last_error_code='attempts_exhausted',updated_at=clock_timestamp()
                 WHERE workspace_id=%s AND status='running' AND lease_until<=clock_timestamp()
-                AND attempts>=max_attempts""",
-                (context.workspace_id,),
+                AND attempts>=max_attempts AND (%s::text IS NULL OR job_type=%s)""",
+                (context.workspace_id, job_type, job_type),
             )
             row = connection.execute(
                 """SELECT * FROM outbox_jobs WHERE workspace_id=%s AND attempts<max_attempts
+                AND (%s::text IS NULL OR job_type=%s)
                 AND ((status='pending' AND available_at<=clock_timestamp())
                     OR (status='running' AND lease_until<=clock_timestamp()))
                 ORDER BY available_at,created_at,id FOR UPDATE SKIP LOCKED LIMIT 1""",
-                (context.workspace_id,),
+                (context.workspace_id, job_type, job_type),
             ).fetchone()
             if row is None:
                 return None
@@ -337,7 +347,9 @@ class FixtureWorker:
     def run_once(
         self, context: WorkspaceContext, *, lease_seconds: float = 30
     ) -> dict[str, Any] | None:
-        lease = self.outbox.claim(context, self.worker_id, lease_seconds=lease_seconds)
+        lease = self.outbox.claim(
+            context, self.worker_id, lease_seconds=lease_seconds, job_type="fixture"
+        )
         if lease is None:
             return None
         if lease.job_type != "fixture" or lease.policy_version != "fixture-v1":
