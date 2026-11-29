@@ -37570,7 +37570,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "595326b071138371964f097258e8a5664fd585a956a46aa5f00701395b0e7f84",
+  "review_sha256": "c1ff93b2507362a4790378b69b6c3034284506dfb48341b63c24380474061aa6",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129537,7 +129537,7 @@
         {
           "path": "tests/unit/test_syn_enrollment_session.py",
           "symbol": "test_lost_reply_fences_session_before_any_replay",
-          "sha256": "c07c26330cae4e7752bbd500f0bd26e17049bc2ba7421b60630cca7d05c1c82b",
+          "sha256": "2ec1a02c4229e8383d5682cfb58bdfaa1592386f352654a5bad15e9f9b10feb2",
           "basis": "Synthetic lost-reply regression, not a production consent or live custody receipt."
         }
       ],

@@ -1617,7 +1617,7 @@
         {
           "path": "tests/unit/test_syn_enrollment_session.py",
           "symbol": "test_lost_reply_fences_session_before_any_replay",
-          "sha256": "c07c26330cae4e7752bbd500f0bd26e17049bc2ba7421b60630cca7d05c1c82b",
+          "sha256": "2ec1a02c4229e8383d5682cfb58bdfaa1592386f352654a5bad15e9f9b10feb2",
           "basis": "Synthetic lost-reply regression, not a production consent or live custody receipt."
         }
       ],
