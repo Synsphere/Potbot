@@ -1735,12 +1735,12 @@
     },
     {
       "path": "docs/implementation/r7-6-workflow-memory-approval.md",
-      "sha256": "1465ec0cb1d89312f80008f03e0804a39807c7407778566d2373c0d3e0523ff7",
-      "bytes": 2646,
+      "sha256": "a7b052c8bc3b3660706118c4bac1bcd1006f745325ab53585cfe542b94fb09d4",
+      "bytes": 4440,
       "kind": "narrative_text",
-      "text_sha256": "1465ec0cb1d89312f80008f03e0804a39807c7407778566d2373c0d3e0523ff7",
-      "characters": 2646,
-      "lines": 60,
+      "text_sha256": "a7b052c8bc3b3660706118c4bac1bcd1006f745325ab53585cfe542b94fb09d4",
+      "characters": 4440,
+      "lines": 98,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -11495,14 +11495,17 @@
         "tests/unit/test_reasoning_runtime_schema.py",
         "tests/unit/test_tool_capability_contracts.py"
       ],
-      "evidence_state": "reviewed_planned",
+      "evidence_state": "reviewed_partial",
       "blockers": [
+        "Finish general object-memory identity, applicability, deletion and recall",
         "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
-        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse"
+        "Qualify deletion, RLS/eligibility, monitored Cog-only APIs, backfill/rollback and actual reuse",
+        "Qualify the workflow adoption path on an installed controller"
       ],
-      "next_action": "For MG04.3 (Implement temporal revisions and as-of queries): Follow existing MG dependency cut starting with MG01 identity/contracts; preserve one PostgreSQL authority and no telemetry recursion.",
+      "next_action": "Extend temporal semantics to generic claim sources and compare independently competing claim histories.",
       "review_families": [
-        "object-memory"
+        "object-memory",
+        "workflow-memory"
       ],
       "reviewed_unified_owners": [
         "U01",
@@ -11514,7 +11517,7 @@
         "U14",
         "U16"
       ],
-      "assessment": "Requirement: Implement temporal revisions and as-of queries. All 32 MG stages and R01-R32/A01-A32 remain not_started/not_run. Registered context triples are not per-object memory graphs, effective Ember policy, accepted memory or federation."
+      "assessment": "Approved dated workflow corrections preserve historical knowledge and use a separate recorded-time cut, half-open validity and explicit unknown results. This evidence covers the workflow revision type."
     },
     {
       "key": "object-memory:MG04.4",
@@ -37567,7 +37570,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "5921d794932abfa7fe6db943903160cc047ae979a5c4202d30afd7613e0fbe96",
+  "review_sha256": "595326b071138371964f097258e8a5664fd585a956a46aa5f00701395b0e7f84",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118894,9 +118897,19 @@
     },
     {
       "source": "docs/implementation/r7-6-workflow-memory-approval.md",
-      "locator": "line:44-60",
-      "sha256": "2cc57eaeafbdef9a1bf024b0e0a07c8ba4a1315c9f7ba03b6251f7102aa811fe",
+      "locator": "line:44-57",
+      "sha256": "74fcc842ec776459c5898c3447f11e624b50fdf0a9c2d83bb84757df06ef758f",
       "excerpt": "## Record the operator decision\n\n```sh\npotbot atomic-graphs --workspace \"$workspace\" --principal \"$principal\" \\\n  memory-approve \"$revision\" --proposal-sha256 \"",
+      "review_families": [
+        "workflow-memory",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-6-workflow-memory-approval.md",
+      "locator": "line:58-98",
+      "sha256": "1834651e554253a32c25c014e72532c219d6d1f6d00ddfa73506c11791d737df",
+      "excerpt": "## Record and inspect a dated correction\n\nOn a new proposal, set `--valid-from` and `--valid-until` for the interval\nwhere its reviewed workflow applies. The st",
       "review_families": [
         "workflow-memory",
         "accounting"
@@ -132107,7 +132120,7 @@
       "status": "planned",
       "code": [],
       "tests": [],
-      "assessment": "The canonical 32-stage graph programme retains its planning registry. The separately reviewed workflow-memory subset supplies evidence for part of MG04.1 and MG04.2.",
+      "assessment": "The canonical 32-stage graph programme retains its planning registry. The separately reviewed workflow-memory subset supplies evidence for part of MG04.1, MG04.2 and MG04.3.",
       "support_scope": "Requirement/acceptance registry only; no runtime implementation evidence is asserted.",
       "remaining": [
         "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
@@ -134063,26 +134076,50 @@
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "WorkflowMemoryService",
-          "sha256": "22171443414de471a349cc6641d3252183bac0f33adefaa66a552aa2d08ec0fd",
+          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
           "basis": "Immutable typed proposals, independent re-verification, operator authentication and predecessor CAS."
+        },
+        {
+          "path": "src/potbot/memory/workflow_admission.py",
+          "symbol": "as_of",
+          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "basis": "Private accepted history with independent valid and known timestamps, authenticated decisions and bounded reads."
+        },
+        {
+          "path": "src/potbot/memory/workflow_validity.py",
+          "symbol": "WorkflowValidity",
+          "sha256": "6d2959467bb4df50cd1bfc812d16cf72594b01f2c8f04376065f6d0a07ae7bdc",
+          "basis": "Checked half-open intervals that retain the supplied offset and distinguish open from unknown."
         }
       ],
       "tests": [
         {
           "path": "tests/integration/test_workflow_memory_admission.py",
           "symbol": "test_successful_job_that_fails_its_assertions_cannot_be_proposed",
-          "sha256": "f82760e77e899e377adb743cc68dc5307bf0582f7e8b0f3bb8f2e106ccb3d7bb",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
           "basis": "A retained native-job success with a failing signed oracle creates no memory proposal or admission."
         },
         {
           "path": "tests/integration/test_workflow_memory_admission.py",
           "symbol": "test_competing_operator_decisions_advance_one_head_and_rejection_keeps_history",
-          "sha256": "f82760e77e899e377adb743cc68dc5307bf0582f7e8b0f3bb8f2e106ccb3d7bb",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
           "basis": "Competing private approvals race for the same predecessor and commit one accepted head."
+        },
+        {
+          "path": "tests/integration/test_workflow_memory_admission.py",
+          "symbol": "test_late_correction_uses_independent_query_times_and_preserves_original",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
+          "basis": "The same past instant yields the original or corrected approved revision at different recording cutoffs."
+        },
+        {
+          "path": "tests/integration/test_workflow_memory_admission.py",
+          "symbol": "test_unknown_bound_blocks_only_a_potentially_applicable_older_revision",
+          "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
+          "basis": "Unknown validity retains uncertainty where the revision might apply and allows the earlier approval elsewhere."
         }
       ],
-      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head.",
-      "support_scope": "Verified atomic-workflow candidates and decisions in disposable PostgreSQL. Generic per-object allocation, source relationships, inherited policies, recall and deletion remain separate.",
+      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity.",
+      "support_scope": "Verified atomic-workflow proposals, approvals and as-of reads in disposable PostgreSQL. General claim history, index invalidation and recall remain separate.",
       "remaining": [
         "Qualify the workflow adoption path on an installed controller",
         "Finish general object-memory identity, applicability, deletion and recall"
