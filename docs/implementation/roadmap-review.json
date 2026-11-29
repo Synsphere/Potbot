@@ -5837,7 +5837,7 @@
       ],
       "status": "implemented_unqualified",
       "assessment": "Python Connect/Use and manual application source candidate reuses protected Prepare/Home jobs/native Syn transport with durable effects, original application intents, separate GUI custody and offline native Qt window presentation.",
-      "support_scope": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 76 focused cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. New SQL/Linux application/Windows-Linux graphics exact-head CI remains required; actual pinned Xpra wire/input, native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
+      "support_scope": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 79 focused cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. Current-head SQL/Linux application/Windows-Linux graphics and new real Xpra CI remain required; actual native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
       "remaining": [
         "Independently trusted native release bundles, exact physical-host manifest and retained native Syn private enrollment/activation; fresh distinct-host tool/model acceptance and recovery/revocation.",
         "Actual pinned Xpra wire decoding/input/close fencing, two-application recovery, native Syn streaming and measured 60 fps acceptance; generalized multi-target multiplexing and manual accessibility."
@@ -6003,7 +6003,7 @@
         {
           "path": "src/potbot/controller/remote_applications.py",
           "symbol": "RemoteApplications",
-          "sha256": "3d2dad5a2d796094c1c30c8d16d785cee2b391b9c0e4c4160d7fd076e40eaf15",
+          "sha256": "ff51a5c02a9429fa25e5bd45cb25aa83d5f6232d28ee88e71c9fc9f508446b88",
           "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease."
         },
         {
@@ -6127,6 +6127,18 @@
           "symbol": "test_real_private_bus_starts_locked_and_reuses_installed_units_without_new_identity",
           "sha256": "efbb8e85aca662e7e3e0bcef3900447f008efe904df613d302225b174b5b4db9",
           "basis": "Required actual systemd/private-bus/UID/dependency lifecycle using synthetic service programs; does not prove Syn enrollment through those units."
+        },
+        {
+          "path": "tests/unit/test_remote_application_viewer_authority.py",
+          "symbol": "test_lost_input_acknowledgement_closes_original_viewer_and_never_replays_input",
+          "sha256": "d3713c48fc8a09085508cba5aaac10ff606c8fbde12dc9b20c3c76e3601a2c62",
+          "basis": "Real direct grants with synthetic RPC prove Home disconnect prevents lease renewal and an uncertain input acknowledgement cannot become stream-pump input replay."
+        },
+        {
+          "path": "scripts/ci_native_xpra.py",
+          "symbol": "main",
+          "sha256": "db8fd6758860c7f3b1e36c8cd5ee5a988b7cc34fc1f942aafc467dd35cb37925",
+          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing and original PID recovery; inspect exact-head outcome. No Qt HTML5, native Syn, physical host or performance claim."
         },
         {
           "path": "tests/unit/test_native_applications.py",
@@ -83944,7 +83956,7 @@
       "families": [
         "native-remote-workspaces"
       ],
-      "sha256": "6f2e25421c357ec797bb9af262cdff686c836e85955b1fd133c2b4b64e25d8a3",
+      "sha256": "18b5d1ee4ea97bcd488aee00609786035d69d08349e98e7e5b445845a57d36ec",
       "narrative": [
         {
           "families": [
@@ -83978,8 +83990,8 @@
             "native-remote-workspaces"
           ],
           "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:130-165",
-          "sha256": "a09143b50810c4a66513eb02c9e07baa2a720db5a911b5e81bd81a2cb5e32216",
+          "locator": "line:130-169",
+          "sha256": "3f58de226e0cf19c84282e5abdd81ea8b1256c92199137975c498c47f77b4cb4",
           "excerpt": "## Configure the separate native display service\n\nApplication recipes additionally require a Root-installed `potbot.native-gui/1`\nprofile. Its exact canonical b"
         },
         {
@@ -83987,7 +83999,7 @@
             "native-remote-workspaces"
           ],
           "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:166-184",
+          "locator": "line:170-188",
           "sha256": "9b4f94cec2f2d6eec9c216a8db11e26202ac66831ee85d86de441c50b2fbaff5",
           "excerpt": "## Verify the live route\n\nConnect uses a fresh challenge through native Syn over actual\nTCP/Noise/Yamux/GossipSub. It verifies two distinct enrolled leaf identi"
         },
@@ -83996,7 +84008,7 @@
             "native-remote-workspaces"
           ],
           "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:185-226",
+          "locator": "line:189-230",
           "sha256": "1890771bec9b70412f2ec58aae17076c03bd8195b5aa51214b54bc77f1b8d432",
           "excerpt": "## Inspect installed recipes and run a checked Home task\n\n![Actual Python GUI native inventory and explicit task-run approval](../images/native-remote-use-inven"
         },
@@ -84005,8 +84017,8 @@
             "native-remote-workspaces"
           ],
           "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:227-280",
-          "sha256": "afccbdae9256b4d94e30f18400e8ea6f3ebfbf29de271325cbf8fbdb2ec13b88",
+          "locator": "line:231-290",
+          "sha256": "4f31a63c588ad93f84c8557a416f5fa4baeb31dfd6289ae92587ae30b1953537",
           "excerpt": "## Manage native application windows\n\nChoose **Manage application windows** on Use. The Python window lists installed\napplication recipes and original sessions,"
         },
         {
@@ -84014,8 +84026,8 @@
             "native-remote-workspaces"
           ],
           "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:281-323",
-          "sha256": "ae3adf95a1ad6fa831b5f6c3dd695f143cf95a8f8171e0b7f6baf434cb67633e",
+          "locator": "line:291-333",
+          "sha256": "e8214b8955ef39f312b6cb99dbd82332ced90418d8f9c5b06f66ae25341b4e39",
           "excerpt": "## Evidence and remaining acceptance\n\nThe core source regression run passed 143 focused cases and 15 actual offscreen\nQt provisioning/Connect/Use interactions. "
         }
       ]
@@ -93974,7 +93986,7 @@
       },
       {
         "path": ".github/workflows/native-remote.yml",
-        "sha256": "e4fc07d5824116746c35a3068c5771a2cff690f77c5aa4f156160d0e3b141d66",
+        "sha256": "691bee1401de067b5f68da93388006ab29731dc8328492dc1de5b7533e812fae",
         "scope": "RW04 real Linux systemd effects/applications/private-bus lifecycle, protected PostgreSQL/HTTP connection/application intents, actual Windows/Linux Qt controls and dock/frame client fixtures.",
         "qualification_limit": "Synthetic service/display/API/RPC/bitmap observations remain labelled; inspect exact-head results. Separate genuine Syn CI uses one kernel; actual Xpra wire, distinct physical hosts, models and measured native streaming remain required."
       }
@@ -99115,7 +99127,7 @@
       "source": "docs/implementation/rw04-native-connect-use.md",
       "review_family": "native-remote-workspaces",
       "runtime_qualified": false,
-      "evidence_boundary": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 76 focused cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. New SQL/Linux application/Windows-Linux graphics exact-head CI remains required; actual pinned Xpra wire/input, native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
+      "evidence_boundary": "Core 143 portable cases and 15 Qt interactions passed. Application increment: 79 focused cases, 9 actual Qt controls and native Windows two-dock graphics fixture passed; source sets overlap. Strict Linux-context typing: 606 modules. Synthetic API/bitmap/hooks are labelled. Current-head SQL/Linux application/Windows-Linux graphics and new real Xpra CI remain required; actual native Syn streaming, physical host/model/performance and accessibility acceptance remain pending.",
       "code_evidence": [
         {
           "path": "src/potbot/tools/remote_connector.py",
@@ -99204,7 +99216,7 @@
         {
           "path": "src/potbot/controller/remote_applications.py",
           "symbol": "RemoteApplications",
-          "sha256": "3d2dad5a2d796094c1c30c8d16d785cee2b391b9c0e4c4160d7fd076e40eaf15",
+          "sha256": "ff51a5c02a9429fa25e5bd45cb25aa83d5f6232d28ee88e71c9fc9f508446b88",
           "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease."
         },
         {
@@ -99268,6 +99280,18 @@
           "symbol": "test_real_private_bus_starts_locked_and_reuses_installed_units_without_new_identity",
           "sha256": "efbb8e85aca662e7e3e0bcef3900447f008efe904df613d302225b174b5b4db9",
           "basis": "Required actual systemd/private-bus/UID/dependency lifecycle using synthetic service programs; does not prove Syn enrollment through those units."
+        },
+        {
+          "path": "tests/unit/test_remote_application_viewer_authority.py",
+          "symbol": "test_lost_input_acknowledgement_closes_original_viewer_and_never_replays_input",
+          "sha256": "d3713c48fc8a09085508cba5aaac10ff606c8fbde12dc9b20c3c76e3601a2c62",
+          "basis": "Real direct grants with synthetic RPC prove Home disconnect prevents lease renewal and an uncertain input acknowledgement cannot become stream-pump input replay."
+        },
+        {
+          "path": "scripts/ci_native_xpra.py",
+          "symbol": "main",
+          "sha256": "db8fd6758860c7f3b1e36c8cd5ee5a988b7cc34fc1f942aafc467dd35cb37925",
+          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing and original PID recovery; inspect exact-head outcome. No Qt HTML5, native Syn, physical host or performance claim."
         },
         {
           "path": "tests/unit/test_native_applications.py",

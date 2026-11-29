@@ -60,7 +60,7 @@ jobs:
       - name: Verify source candidate contracts without a native custody claim
         env:
           PYTHONPATH: .potbot/native-syn-candidate/packages/syn-client/src:src
-        run: uv run --locked python -m pytest -q tests/test_remote_execution.py tests/test_remote_connections_contracts.py tests/unit/test_remote_broker.py tests/unit/test_remote_cog_dispatch.py tests/unit/test_native_applications.py tests/unit/test_native_capacity.py tests/unit/test_native_gui_stream.py tests/unit/test_native_xpra_guard.py tests/unit/test_native_viewer_server.py
+        run: uv run --locked python -m pytest -q tests/test_remote_execution.py tests/test_remote_connections_contracts.py tests/unit/test_remote_broker.py tests/unit/test_remote_cog_dispatch.py tests/unit/test_native_applications.py tests/unit/test_native_capacity.py tests/unit/test_native_gui_stream.py tests/unit/test_native_xpra_guard.py tests/unit/test_native_viewer_server.py tests/unit/test_remote_application_viewer_authority.py
       - name: Verify actual base-OS UID, durable intent, node capacity and cgroup cancellation
         run: |
           sudo env GITHUB_ACTIONS=true POTBOT_NATIVE_REMOTE_CI=1 PYTHONPATH="$GITHUB_WORKSPACE/src" .venv/bin/python -m pytest --noconftest -p no:cacheprovider -q tests/integration/test_native_remote_linux.py tests/integration/test_native_remote_services_linux.py --junitxml=artifacts/native-remote-linux.xml

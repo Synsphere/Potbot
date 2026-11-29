@@ -26,7 +26,7 @@ sudo env DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recom
     --with-Xdummy --without-Xdummy_wrapper
 )
 uv export --locked --no-dev --extra web --format requirements-txt --no-emit-project --output-file .potbot/native-xpra-requirements.txt
-sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --require-hashes -r .potbot/native-xpra-requirements.txt
+sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --link-mode=copy --require-hashes -r .potbot/native-xpra-requirements.txt
 uv build --wheel --out-dir .potbot/native-xpra-wheel
-sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --no-deps --no-index .potbot/native-xpra-wheel/*.whl
+sudo "$(command -v uv)" pip install --python /usr/bin/python3 --break-system-packages --link-mode=copy --no-deps --no-index .potbot/native-xpra-wheel/*.whl
 /usr/bin/python3 -I -c 'import xpra; assert xpra.__version__ == "6.5.6"'

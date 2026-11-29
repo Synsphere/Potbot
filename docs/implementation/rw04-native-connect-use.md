@@ -151,6 +151,10 @@ automatic backend selection is insufficient. See the pinned upstream
 [backend selector](https://github.com/Xpra-org/xpra/blob/v6.5.6/xpra/scripts/config.py)
 and [Xorg lifecycle](https://github.com/Xpra-org/xpra/blob/v6.5.6/xpra/x11/vfb_util.py).
 
+Install the service package as independent Root-owned files. For uv, select
+`--link-mode=copy`: protected entrypoints refuse package-cache hard links as well
+as writable parents, redirected paths and unexpected owners.
+
 The optional sixth unit is `potbot-nr-NODE_HEX_PREFIX-gui.service`. It runs under
 the separate GUI UID with no capabilities. The controller and application units
 bind to its lifetime. Xpra's protocol socket stays private to the GUI account;
@@ -260,6 +264,12 @@ Viewing, input, launching and termination use distinct direct-grant permissions:
 revocation, expiry or a changed display epoch fences input and releases held
 keys. An uncertain input exchange is never replayed automatically.
 
+Viewer renewal rechecks the original Home connection and installed profile as
+well as the direct target grant. Disconnect prevents renewal. A lost input
+acknowledgement retires the original viewer ticket and attempts to close that
+same target stream; it cannot become another input attempt in the stream pump.
+If closing is unconfirmed, the target's original bounded lease still expires.
+
 Applications share the same atomic node RAM/slot ledger as jobs. Their fixed
 installed command has CPU, memory, process and descriptor limits. The recipe's
 start deadline and the installed GUI profile's interactive lifetime are separate.
@@ -281,7 +291,7 @@ separate WebEngine 6.12.0.140 package. WebEngine currently applies below Python
 ## Evidence and remaining acceptance
 
 The core source regression run passed 143 focused cases and 15 actual offscreen
-Qt provisioning/Connect/Use interactions. The application increment passed 76
+Qt provisioning/Connect/Use interactions. The application increment passed 79
 focused backend cases, 9 actual Qt Connect/Use/application interactions, the
 native Windows two-dock graphics fixture and strict Linux-context typing across
 606 modules. These sets overlap and must not be added together. GUI observations,

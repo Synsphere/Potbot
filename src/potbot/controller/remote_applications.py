@@ -287,6 +287,7 @@ class RemoteApplications:
             self.viewers[stream_id] = {
                 "context": context,
                 "request": request_id,
+                "connectionId": connected["receipt"]["connectionId"],
                 "profile": profile,
                 "route": route,
                 "grant": grant,
@@ -329,6 +330,25 @@ class RemoteApplications:
             raise ScopeDeniedError("The native viewer ticket expired or changed scope")
         return state
 
+    def _refresh_viewer(self, state: dict[str, Any]) -> None:
+        connected, profile, route = self._route(state["context"], state["request"])
+        if (
+            connected["receipt"]["connectionId"] != state["connectionId"]
+            or profile.sha256 != state["profile"].sha256
+        ):
+            raise ScopeDeniedError("The viewer's original Home connection changed")
+        state["route"], state["grant"] = route, route.grant()
+
+    def _discard_viewer(self, stream_id: str, state: dict[str, Any]) -> None:
+        self.viewers.pop(stream_id, None)
+        try:
+            # Release the ORIGINAL viewer with its retained authority. Closing
+            # after Home disconnect must never mint another viewing/input lease.
+            state["route"].call("stream.close", {"streamId": stream_id, "lease": state["lease"]})
+        except Exception:
+            # A partition is still bounded by the target's original lease.
+            pass
+
     def input(
         self, context: WorkspaceContext, request_id: str, value: Any, origin: str
     ) -> dict[str, Any]:
@@ -336,46 +356,60 @@ class RemoteApplications:
             raise ScopeDeniedError("Native input needs an explicit reviewed control request")
         with self.lock:
             state = self._viewer(context, request_id, value, origin)
-            state["grant"] = state["route"].grant()
-            state["inputLease"] = (
-                control(state["profile"], state["grant"], "apps.input")
-                if value["enabled"]
-                else None
-            )
-            # Input admission does not consume any Xpra output bytes. Only the
-            # stream pump reads those bytes, preserving their exact order.
-            state["lease"] = control(state["profile"], state["grant"], "apps.view")
-            return dict(
-                state["route"]
-                .call(
-                    "stream.input",
-                    {
-                        "streamId": value["streamId"],
-                        "lease": state["lease"],
-                        "inputLease": state["inputLease"],
-                    },
+            try:
+                self._refresh_viewer(state)
+                selected = (
+                    control(state["profile"], state["grant"], "apps.input")
+                    if value["enabled"]
+                    else None
                 )
-                .result
-            )
+                lease = control(state["profile"], state["grant"], "apps.view")
+                # Only the stream pump consumes Xpra output bytes.
+                result = (
+                    state["route"]
+                    .call(
+                        "stream.input",
+                        {
+                            "streamId": value["streamId"],
+                            "lease": lease,
+                            "inputLease": selected,
+                        },
+                    )
+                    .result
+                )
+                if (
+                    result.get("streamId") != value["streamId"]
+                    or result.get("guiEpoch") != state["epoch"]
+                    or result.get("sequence") != state["sequence"]
+                    or result.get("viewOnly") is not (selected is None)
+                ):
+                    raise ScopeDeniedError("The input acknowledgement changed its original viewer")
+            except Exception:
+                self._discard_viewer(value["streamId"], state)
+                raise
+            # Never let a lost input acknowledgement become an automatic input
+            # retry through the next ordinary stream exchange.
+            state["lease"], state["inputLease"] = lease, selected
+            return dict(result)
 
     def _exchange(self, state: Any, raw: bytes) -> dict[str, Any]:
         now = datetime.now(UTC)
-        route = state["route"]
-        if now >= state["renew"]:
-            state["grant"] = route.grant()
-            state["lease"] = control(state["profile"], state["grant"], "apps.view")
-            if state["inputLease"] is not None:
-                state["inputLease"] = control(state["profile"], state["grant"], "apps.input")
-            state["renew"] = now + timedelta(seconds=8)
-        selected = {
-            "streamId": next(key for key, row in self.viewers.items() if row is state),
-            "sequence": state["sequence"] + 1,
-            "lease": state["lease"],
-            "inputLease": state["inputLease"],
-            "data": base64.b64encode(raw).decode("ascii"),
-        }
+        stream_id = next(key for key, row in self.viewers.items() if row is state)
         try:
-            result = route.call("stream.exchange", selected).result
+            if now >= state["renew"]:
+                self._refresh_viewer(state)
+                state["lease"] = control(state["profile"], state["grant"], "apps.view")
+                if state["inputLease"] is not None:
+                    state["inputLease"] = control(state["profile"], state["grant"], "apps.input")
+                state["renew"] = now + timedelta(seconds=8)
+            selected = {
+                "streamId": stream_id,
+                "sequence": state["sequence"] + 1,
+                "lease": state["lease"],
+                "inputLease": state["inputLease"],
+                "data": base64.b64encode(raw).decode("ascii"),
+            }
+            result = state["route"].call("stream.exchange", selected).result
             if (
                 set(result)
                 != {"streamId", "guiEpoch", "sequence", "viewOnly", "expiresAt", "data", "more"}
@@ -389,7 +423,7 @@ class RemoteApplications:
             ):
                 raise ScopeDeniedError("Native viewer exchange changed its stream commitment")
         except Exception:
-            self.viewers.pop(selected["streamId"], None)
+            self._discard_viewer(stream_id, state)
             raise
         state["sequence"] = result["sequence"]
         state["deadline"] = now + timedelta(seconds=25)
