@@ -7,7 +7,7 @@ typed native result artifacts and retains their original completion boundaries.
 
 from __future__ import annotations
 
-from datetime import UTC
+from datetime import UTC, timedelta
 from typing import Any
 from uuid import UUID
 
@@ -17,6 +17,12 @@ from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMisma
 from potbot.domain.jobs import COG_JOB
 from potbot.domain.operation_workbench import operation_id
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.model_route_drift import (
+    MAX_DECISIONS,
+    DriftObservation,
+    DriftWindows,
+    route_drift_report,
+)
 from potbot.evaluation.model_route_outcomes import VERDICTS, assess_output, summarize_outcomes
 from potbot.models.native_results import MAX_RESULT_BYTES, REQUEST, RESULT, parse_native_result
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
@@ -80,6 +86,48 @@ def _read(conn: Any, context: WorkspaceContext, decision_id: UUID) -> dict[str, 
     if row is None:
         raise ScopeDeniedError("Route outcome is unavailable or not explicitly shared")
     return dict(row)
+
+
+def _drift_observation(row: dict[str, Any]) -> DriftObservation:
+    common = {
+        "decision_id": str(row["allocation_id"]),
+        "allocated_at": row["allocated_at"],
+        "epoch": row["allocation_epoch"],
+        "input_bytes": row["request_bytes"],
+    }
+    if row["outcome_sha256"] is None:
+        return DriftObservation(**common)
+    view = _view(row)
+    assessment = view["assessment"]
+    literal = assessment["literal_contract"]
+    duration = row["finished_at"] - row["dispatched_at"] if row["dispatched_at"] else None
+    receipts = row["provider_receipts"]
+    finish_reason = receipts[0].get("finish_reason") if len(receipts) == 1 else None
+    cost = row["usage_cost"]
+    has_cost = (
+        type(cost) is int and cost >= 0 and row["usage_origin"] in {"measured", "provider_reported"}
+    )
+    return DriftObservation(
+        **common,
+        outcome_sha256=view["sha256"],
+        compiled_prompt_sha256=row["compiled_prompt_sha256"],
+        state=row["state"],
+        refused=finish_reason == "refusal" if finish_reason is not None else None,
+        schema_valid=literal["syntax_valid"]
+        if literal and assessment["completion_confirmed"]
+        else None,
+        latency_ms=duration // timedelta(milliseconds=1)
+        if duration is not None and duration >= timedelta()
+        else None,
+        cost_microunits=cost if has_cost else None,
+        cost_origin=row["usage_origin"] if has_cost else None,
+        cost_receipt_id=str(row["usage_id"]) if has_cost else None,
+        verdict=row["verdict"],
+        review_sha256=row["review_sha256"],
+        evaluator_sha256=content_hash(row["evaluator_revision"])
+        if row["evaluator_revision"]
+        else None,
+    )
 
 
 class ModelRouteOutcomeService:
@@ -384,3 +432,78 @@ class ModelRouteOutcomeService:
             return summarize_outcomes(
                 [{**dict(r), "decision_id": str(r["decision_id"])} for r in rows], allocations=count
             )
+
+    def drift_report(
+        self,
+        context: WorkspaceContext,
+        policy_id: UUID,
+        windows: DriftWindows,
+        *,
+        minimum: int = 12,
+    ) -> dict[str, Any]:
+        """Project two windows from original allocations and retained receipts."""
+        with self.database.transaction(context) as conn:
+            policy = conn.execute(
+                """SELECT manifest, manifest_sha256 FROM model_route_policies
+                   WHERE workspace_id=%s AND id=%s AND principal_id=%s""",
+                (context.workspace_id, _uuid(policy_id), context.principal_id),
+            ).fetchone()
+            if policy is None:
+                raise ScopeDeniedError("Only the route owner can inspect drift evidence")
+            manifest = policy["manifest"]
+            if content_hash(manifest) != policy["manifest_sha256"]:
+                raise StateMismatchError("Route manifest differs from its original pin")
+            rows = conn.execute(
+                """SELECT o.*, d.id AS allocation_id, d.created_at AS allocated_at,
+                          d.epoch AS allocation_epoch, octet_length(d.request::text) AS request_bytes,
+                          p.prompt_sha256 AS compiled_prompt_sha256,
+                          r.verdict, r.evidence_sha256 AS review_sha256, r.evaluator_revision,
+                          u.id AS usage_id, u.origin AS usage_origin,
+                          u.amounts->'money_microunits' AS usage_cost
+                   FROM model_route_decisions d
+                   LEFT JOIN model_route_outcomes o
+                     ON (o.workspace_id,o.decision_id)=(d.workspace_id,d.id)
+                     AND o.created_at<=%(as_of)s AND o.finished_at<=%(as_of)s
+                   LEFT JOIN model_route_compiled_prompts p
+                     ON (p.workspace_id,p.decision_id)=(o.workspace_id,o.decision_id)
+                   LEFT JOIN model_route_outcome_reviews r
+                     ON (r.workspace_id,r.decision_id)=(o.workspace_id,o.decision_id)
+                     AND r.outcome_sha256=o.outcome_sha256 AND r.created_at<=%(as_of)s
+                   LEFT JOIN hosted_requests h
+                     ON h.workspace_id=d.workspace_id AND h.job_id=d.job_id
+                     AND h.id::text=o.provider_receipts->0->>'id'
+                   LEFT JOIN hosted_invocations i ON (i.workspace_id,i.id)=(h.workspace_id,h.id)
+                   LEFT JOIN budget_usage u
+                     ON (u.workspace_id,u.episode_id,u.reservation_id)
+                       =(i.workspace_id,d.episode_id,i.reservation_id)
+                     AND u.recorded_at<=%(as_of)s
+                   WHERE d.workspace_id=%(workspace)s AND d.principal_id=%(principal)s
+                     AND d.policy_id=%(policy)s AND d.created_at >= %(start)s AND d.created_at < %(end)s
+                   ORDER BY d.created_at,d.id LIMIT %(limit)s""",
+                {
+                    "workspace": context.workspace_id,
+                    "principal": context.principal_id,
+                    "policy": policy_id,
+                    "start": windows.start,
+                    "end": windows.end,
+                    "as_of": windows.as_of,
+                    "limit": MAX_DECISIONS + 1,
+                },
+            ).fetchall()
+        if len(rows) > MAX_DECISIONS:
+            raise InvalidInputError("Route drift inventory exceeds its bound; use shorter windows")
+        return route_drift_report(
+            {
+                "workspace_id": str(context.workspace_id),
+                "policy_id": str(policy_id),
+                "manifest_sha256": policy["manifest_sha256"],
+                "role": manifest["role"],
+                "atomic_kind": manifest["atomic_kind"],
+                "runtime_identity_sha256": manifest["baseline"]["runtime_identity_sha256"],
+                "prompt_contract_sha256": manifest["prompt_contract_sha256"],
+                "evaluation_plan_sha256": manifest["evaluation_plan_sha256"],
+            },
+            windows,
+            [_drift_observation(dict(row)) for row in rows],
+            minimum=minimum,
+        )
