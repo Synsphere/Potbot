@@ -4184,13 +4184,13 @@
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "WorkflowMemoryService",
-          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
           "basis": "Immutable typed proposals, independent re-verification, operator authentication and predecessor CAS."
         },
         {
           "path": "src/potbot/memory/workflow_admission.py",
           "symbol": "as_of",
-          "sha256": "f770d307fae76671ff29a17714e7b6e071e4a230e264fc73608f4500b971705b",
+          "sha256": "2b5d32522e0740551fd79e3f830b4cb6b5096d09aafbd6a1f50b4d94e0486bb6",
           "basis": "Private accepted history with independent valid and known timestamps, authenticated decisions and bounded reads."
         },
         {
