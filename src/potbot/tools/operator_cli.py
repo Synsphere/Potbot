@@ -32,6 +32,7 @@ from potbot.domain.errors import (
     StateMismatchError,
 )
 from potbot.tools.native_model_worker import EXECUTABLE as NATIVE_MODEL_EXECUTABLE
+from potbot.tools.pixelcue_worker import EXECUTABLE as PIXELCUE_EXECUTABLE
 
 if TYPE_CHECKING:
     from potbot.context.projection import ContextProjectionManager
@@ -180,7 +181,10 @@ def parse_manifest(manifest: Path) -> OperatorPaths:
         for entrypoint, digest in selected.items():
             if (
                 not isinstance(entrypoint, str)
-                or (entrypoint != NATIVE_MODEL_EXECUTABLE and not _ENTRYPOINT.fullmatch(entrypoint))
+                or (
+                    entrypoint not in {NATIVE_MODEL_EXECUTABLE, PIXELCUE_EXECUTABLE}
+                    and not _ENTRYPOINT.fullmatch(entrypoint)
+                )
                 or any(part in {"", ".", ".."} for part in entrypoint.split("/")[1:])
                 or not isinstance(digest, str)
                 or not _HEX.fullmatch(digest)

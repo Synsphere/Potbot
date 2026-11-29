@@ -55,6 +55,48 @@ budget, resource audit and stopped-process checks still apply. An installed
 executable, a schema or a unit test does not qualify that production route.
 No operator or Agent identity is created or changed by this integration.
 
+## Production job registration
+
+The ordinary native job worker recognises the exact PixelCue operation,
+entrypoint and semantic ports. Its loader calls `install_pixelcue`, retaining
+the worker's `typed-json/v1` transport and fixed `/models/pixelcue` argument.
+The administrator-owned operator manifest must pin that exact image executable
+under `tool_entrypoints`; this exception admits no other `/usr/local/libexec`
+program. Changed ports, a borrowed worker, or a mixed model-deployment profile
+are refused before dispatch.
+
+Add this operation to the existing admitted native-Cog profile, using the actual
+repository digest and wall budget reviewed for the task:
+
+```json
+{
+  "operation_ref": "syn://thing/potbot-pixelcue-analysis-v1",
+  "entrypoint": "/usr/local/libexec/potbot-pixelcue",
+  "input_type_ref": "syn://type/potbot-pixelcue-request-v1",
+  "output_type_ref": "syn://type/potbot-pixelcue-result-v1",
+  "repository_digest": "<actual reviewed repository SHA-256>",
+  "max_wall_ms": 60000
+}
+```
+
+This is one operation within a complete profile, not a standalone activation
+document. Retain its workspace/image/qualification pins, live released Syn mesh,
+registered Agent cohort, task capability and persistent native grants. Do not
+invent those identities or hashes from an example. The core image recipe does
+not install PixelCue or its Python 3.13 runtime by default.
+
+The Windows GUI service's `operator_manifest` setting requires a Linux host;
+native jobs therefore need their admitted Linux/WSL worker configuration.
+Setting `native_cog_config` alone on the Windows service cannot create that
+worker. Importing or enabling the portable skill is a separate catalogue action
+and grants no execution authority.
+
+![Actual confined OCR-guided canvas fixture](images/app-understanding-canvas.jpg)
+
+*Original fixture acceptance from the app workflow, separate from native
+production admission. The [actual window recording](images/app-understanding-live.mp4)
+and [app guide](app-understanding.md) describe that verified fixture context.*
+
 ## Agent request
 
 ```json

@@ -2254,7 +2254,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "f466efc994026fcc3649e60342f765a0595ae875c1f88ad90c304f36d31ca291",
+          "sha256": "ded993314b9e2edbe2119f3adca8d36e46275f7d709b168448abb6b515b5bc18",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -3246,7 +3246,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "f466efc994026fcc3649e60342f765a0595ae875c1f88ad90c304f36d31ca291",
+          "sha256": "ded993314b9e2edbe2119f3adca8d36e46275f7d709b168448abb6b515b5bc18",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -82901,7 +82901,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "aad5d4909fd27e8c7fd27d5f139d7f0686869c329e8c336f55d8f485d81bd72a",
+      "sha256": "c67e0badd744150570508fbcdfa1e5654918e2606cb5459c0e37c9e51e0c8f11",
       "families": [
         "tool-schema",
         "models",
@@ -82931,7 +82931,17 @@
           ]
         },
         {
-          "locator": "line:58-76",
+          "locator": "line:58-99",
+          "sha256": "30bc19486364af1bc0b378a2e87435e5fe68d7a2dd2ac5386a43cd291a497aff",
+          "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
+          "families": [
+            "tool-schema",
+            "models",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:100-118",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
           "families": [
@@ -82941,7 +82951,7 @@
           ]
         },
         {
-          "locator": "line:77-101",
+          "locator": "line:119-143",
           "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
           "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
           "families": [
@@ -82951,7 +82961,7 @@
           ]
         },
         {
-          "locator": "line:102-125",
+          "locator": "line:144-167",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
           "families": [
