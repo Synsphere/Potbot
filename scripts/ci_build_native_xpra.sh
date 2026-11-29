@@ -26,7 +26,7 @@ sudo env DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recom
     --without-v4l2 --without-evdi --without-drm --without-pytorch \
     --without-gstreamer --without-csc_libyuv --with-argb \
     --with-gtk3 --with-cairo --with-http --with-modules --with-data --with-pillow \
-    --with-keyboard --without-service --without-wayland_client --without-wayland_server \
+    --with-keyboard --with-mmap --without-service --without-wayland_client --without-wayland_server \
     --with-Xdummy --without-Xdummy_wrapper
 )
 uv export --locked --no-dev --extra web --format requirements-txt --no-emit-project --output-file .potbot/native-xpra-requirements.txt

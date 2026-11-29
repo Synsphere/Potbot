@@ -37562,7 +37562,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "cfd869bc6a73f22fb95d073e0938d98a11fbe5e724dfd50cf232b08276c93ba0",
+  "review_sha256": "01ea1431fe9b8f6d1ec6d28e574683689fc93f65f7e3f9334e2d2dd0a3f516d6",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133806,7 +133806,7 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "45e3abaefa523d242c031a1808cfe5e8c94555e7591ac2421738eb192a81becf",
+          "sha256": "ed5252645c62e91b321023f99383476bf767e6bf32324bf9ba2742c30119aae3",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {

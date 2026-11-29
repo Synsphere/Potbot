@@ -5991,7 +5991,7 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "45e3abaefa523d242c031a1808cfe5e8c94555e7591ac2421738eb192a81becf",
+          "sha256": "ed5252645c62e91b321023f99383476bf767e6bf32324bf9ba2742c30119aae3",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
@@ -99210,7 +99210,7 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "45e3abaefa523d242c031a1808cfe5e8c94555e7591ac2421738eb192a81becf",
+          "sha256": "ed5252645c62e91b321023f99383476bf767e6bf32324bf9ba2742c30119aae3",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {

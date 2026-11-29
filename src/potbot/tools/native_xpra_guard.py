@@ -230,11 +230,12 @@ def configure_native_features(
         # selection copy. The REAL startup options stay read-only throughout.
         selected = copy.copy(options)
         selected.readonly = False
-        # Pinned 6.5.6 unconditionally registers informational command helpers
-        # during setup even with its control subsystem disabled. Load the pure
-        # helper before feature enforcement blocks its parent package. No
-        # control subsystem or network handler is imported or enabled.
-        importlib.import_module("xpra.net.control.common")
+        # Pinned 6.5.6 needs command-registration helpers during setup and the
+        # mmap exception type during window encoding, even with both protocols
+        # disabled. Load only these helpers before parent-package blocking.
+        # No control subsystem or mmap connection handler is enabled.
+        for helper in ("xpra.net.control.common", "xpra.net.mmap.common"):
+            importlib.import_module(helper)
         original(selected, mode)
         if not all(
             getattr(features, name, False) is True for name in ("keyboard", "pointer", "window")

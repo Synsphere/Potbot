@@ -180,7 +180,7 @@ def test_feature_selection_precedes_guard_import_and_never_changes_readonly_star
         assert selected is not options and selected.readonly is False and options.readonly is True
         assert mode == "seamless"
         features.keyboard = features.pointer = features.window = True
-        assert events == ["helper"]
+        assert events == ["control-helper", "mmap-helper"]
         events.append("features")
 
     features.set_server_features = select
@@ -189,11 +189,15 @@ def test_feature_selection_precedes_guard_import_and_never_changes_readonly_star
     def imported(name, package=None):
         if name == "xpra.net.control.common":
             assert events == []
-            events.append("helper")
+            events.append("control-helper")
+            return SimpleNamespace()
+        if name == "xpra.net.mmap.common":
+            assert events == ["control-helper"]
+            events.append("mmap-helper")
             return SimpleNamespace()
         if name != "xpra.x11.server.seamless":
             return original_import(name, package)
-        assert events == ["helper", "features"]
+        assert events == ["control-helper", "mmap-helper", "features"]
         events.append("class")
         return SimpleNamespace(SeamlessServer=object)
 
@@ -205,13 +209,13 @@ def test_feature_selection_precedes_guard_import_and_never_changes_readonly_star
     assert events == [] and not ready()
     features.set_server_features(options, "seamless")
     assert ready() and options.readonly is True
-    assert events == ["helper", "features", "class", "guard"]
-    assert features.control is False
+    assert events == ["control-helper", "mmap-helper", "features", "class", "guard"]
+    assert features.control is False and features.mmap is False
     with pytest.raises(ValueError):
         features.set_server_features(options, "seamless")
 
 
-@pytest.mark.parametrize("unsafe", ["readwrite_startup", "control_enabled"])
+@pytest.mark.parametrize("unsafe", ["readwrite_startup", "control_enabled", "mmap_enabled"])
 def test_unrestricted_startup_or_unexpected_feature_cannot_install_the_server(
     display, monkeypatch, unsafe
 ):
@@ -238,7 +242,9 @@ def test_unrestricted_startup_or_unexpected_feature_cannot_install_the_server(
             )
         },
     )
-    features.set_server_features = lambda selected, mode: setattr(features, "control", True)
+    features.set_server_features = lambda selected, mode: setattr(
+        features, "mmap" if unsafe == "mmap_enabled" else "control", True
+    )
     monkeypatch.setattr(implementation.importlib, "import_module", lambda name: SimpleNamespace())
     ready = implementation.configure_native_features(features, gate, lambda callback: None)
     with pytest.raises(ValueError):
