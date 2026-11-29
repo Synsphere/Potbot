@@ -6,14 +6,20 @@ At storage-support commit `b46d83b640cca6f9537523d2876a73601836800e`,
 [rendered acceptance run 46256136256](https://github.com/Synsphere/Potbot/actions/runs/46256136256)
 failed twice in plain Playwright. Its mapped, visible and focused page timed out
 on the first native-view screenshot after six seconds. The other three profiles
-passed. The current repair prefers the compositor surface for both Playwright
-profiles; Patchright keeps its existing native-view preference. The timeout,
+passed. Preferring the compositor surface for both Playwright profiles then
+passed all 20 rendered cases at PR head `88ce6a3`. A later combined-head run
+[46259950157](https://github.com/Synsphere/Potbot/actions/runs/46259950157) at
+`8b46a282f5bdc98efce738b350cdda48a0df9113` reproduced the identical six-second
+native-view stall in Patchright. This is therefore not specific to Playwright.
+The current repair prefers compositor capture for every engine/stealth profile.
+The [Chrome DevTools protocol](https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot)
+also documents surface capture as its default. The timeout,
 completed-error-only alternate read, exclusive capture ownership and permanent
 timeout/cancellation fence remain unchanged. No mutating action is retried.
 
 The regression models a native-view request that never completes and requires
-both Playwright profiles to obtain pixels without starting it. All four engine/
-stealth combinations still exercise the single deadline, precise error fallback
+both engines with and without stealth to obtain pixels without starting it.
+All four combinations still exercise the single deadline, precise error fallback
 and fencing rules. Hosted rendered acceptance must pass all five cases in every
 profile, including three independent cold starts with decoded 1280 by 800 JPEGs,
 before this repair is described as qualified on that matrix. Native Xpra and

@@ -57,11 +57,13 @@ def test_private_capture_is_one_bounded_view_request_and_exact_bytes():
         validate_command({"op": "cdp", "method": "Page.captureScreenshot"})
 
 
+@pytest.mark.parametrize("engine", ["playwright", "patchright"])
 @pytest.mark.parametrize("stealth", [False, True])
-def test_playwright_surface_does_not_start_a_stalled_native_view_request(stealth):
+def test_surface_does_not_start_a_stalled_native_view_request(engine, stealth):
     async def scenario():
         worker = browser()
         worker.stealth = stealth
+        worker.engine = engine
 
         async def capture(method, params):
             if not params["fromSurface"]:
@@ -84,11 +86,13 @@ def test_playwright_surface_does_not_start_a_stalled_native_view_request(stealth
     asyncio.run(scenario())
 
 
+@pytest.mark.parametrize("engine", ["playwright", "patchright"])
 @pytest.mark.parametrize("stealth", [False, True])
-def test_playwright_completed_surface_unavailable_tries_native_view_once(stealth):
+def test_completed_surface_unavailable_tries_native_view_once(engine, stealth):
     worker = browser()
     worker.stealth = stealth
-    engine_error = type("Error", (Exception,), {"__module__": "playwright._impl._errors"})
+    worker.engine = engine
+    engine_error = type("Error", (Exception,), {"__module__": engine + "._impl._errors"})
     worker.cdp.send.side_effect = [
         engine_error(
             "CDPSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot"
@@ -310,7 +314,7 @@ def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(
     worker = browser()
     worker.stealth = stealth
     worker.engine = engine
-    preferred = engine == "playwright"
+    preferred = True
     cancelled = []
     budgets = []
     original_timeout = asyncio.timeout
@@ -363,7 +367,7 @@ def test_native_capture_unavailable_uses_the_other_private_capture_path(engine):
     worker.cdp.send.side_effect = [failure, {"data": base64.b64encode(JPEG).decode()}]
     assert sample(worker)["frame"]["sha256"] == hashlib.sha256(JPEG).hexdigest()
     assert worker.cdp.send.await_count == 2
-    assert worker.cdp.send.await_args_list[1].args[1]["fromSurface"] is (engine != "playwright")
+    assert worker.cdp.send.await_args_list[1].args[1]["fromSurface"] is False
 
 
 @pytest.mark.parametrize("stealth", [False, True])

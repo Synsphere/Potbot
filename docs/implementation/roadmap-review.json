@@ -4516,7 +4516,7 @@
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "63994f51ac8574646f24cedfe5ea9085e8e76a2a5981362afdf0d975f80c1838",
+          "sha256": "ab8248afea1781d3e0f6699b912f23c988d895235e49637e27a21ebf4f756ba6",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
@@ -4560,7 +4560,7 @@
         {
           "path": "tests/unit/test_browser_capture_recovery.py",
           "symbol": "test_capture_timeout_fences_subsequent_requests",
-          "sha256": "1a9c92e0bde1befbd5a605863d2efa756dd60bcb494c071d7d3001914873cbe5",
+          "sha256": "8de62537e02e64833ab39f7683c575a3e5c1cacb43daa755106339abe79dae02",
           "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
@@ -71608,12 +71608,12 @@
     },
     {
       "path": "docs/implementation/browser-rendered-capture-recovery.md",
-      "sha256": "a11d9df6d93a668fe5e2656ab1b666317b550c659eaa3dd19c6a5ee8b721322c",
+      "sha256": "d6454382775393dff7d5f90929468bec710e58a9a950c769ac3228259aab8a8c",
       "families": [
         "browser"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "November17 timeout fencing and host channel retirement reviewed separately from historical November1 completed-error fallback and graphical acceptance. November29 plain-Playwright surface preference and independently reproduced native-view stall reviewed; hosted matrix and native Xpra qualification remain separate from regression fixtures.",
+      "assessment": "November17 timeout fencing and host channel retirement reviewed separately from historical November1 completed-error fallback and graphical acceptance. November29 plain-Playwright surface preference and independently reproduced native-view stall reviewed; hosted matrix and native Xpra qualification remain separate from regression fixtures. The same mapped-view stall later reproduced in Patchright; compositor-first behavior now covers both engines and stealth modes while preserving deadline/fencing rules.",
       "narrative": [
         {
           "locator": "line:1-2",
@@ -71623,35 +71623,35 @@
           ]
         },
         {
-          "locator": "line:3-28",
-          "sha256": "83b1de43f3383f5fbdcb08f6ce188d68da4ae19eba0d1661290d6e37b26dcdbc",
+          "locator": "line:3-34",
+          "sha256": "ee963d352af778692b62cebc06e53cfd52bce29c5a263bc5b79b4da457442fde",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:29-59",
+          "locator": "line:35-65",
           "sha256": "efa92c1b753b54b4def3b30f7cdba639d4fa6449a7752794fcbe824a528eccf6",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:60-64",
+          "locator": "line:66-70",
           "sha256": "cbc508cf6691534f70b5b4fb5a00c03e13a1f387553a112f128d5e7ed367708c",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:65-80",
+          "locator": "line:71-86",
           "sha256": "8dc798bd4a01e6a10c00dd815cf08d9ce6badb1e71eb41886aff6f8784982f89",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:81-110",
+          "locator": "line:87-116",
           "sha256": "b4d03c5e130d134fc2ecea3aa7408f3231df73f1586f7c4165ecc5501c42f7e9",
           "families": [
             "browser"
