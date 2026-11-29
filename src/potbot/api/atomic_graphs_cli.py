@@ -57,6 +57,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     proposal.add_argument("--subject-ref", required=True)
     proposal.add_argument("--item-key", required=True)
     proposal.add_argument("--expected-head", type=UUID)
+    proposal.add_argument("--valid-from", help="inclusive timestamp or open; omitted is unknown")
+    proposal.add_argument("--valid-until", help="exclusive timestamp or open; omitted is unknown")
     for name in ("memory-approve", "memory-reject"):
         decision = commands.add_parser(name, help=name.removeprefix("memory-") + " a proposal")
         decision.add_argument("revision_id", type=UUID)
@@ -66,6 +68,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     memory_inspect.add_argument("revision_id", type=UUID)
     memory_head = commands.add_parser("memory-head", help="read the current accepted workflow")
     memory_head.add_argument("item_id", type=UUID)
+    history = commands.add_parser("memory-as-of", help="read accepted workflow history")
+    history.add_argument("item_id", type=UUID)
+    history.add_argument("--valid-at", required=True)
+    history.add_argument("--known-at", required=True)
     args = parser.parse_args(argv)
 
     from potbot.api.operations_cli import _setup_token
@@ -77,9 +83,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         database, context = database_context(args)
         if args.command.startswith("memory-"):
             from potbot.memory.workflow_admission import WorkflowMemoryService
+            from potbot.memory.workflow_validity import WorkflowValidity
 
             memory = WorkflowMemoryService(database)
             if args.command == "memory-propose":
+                validity = None
+                if args.valid_from is not None or args.valid_until is not None:
+                    validity = WorkflowValidity(args.valid_from, args.valid_until)
                 result = memory.propose(
                     context,
                     args.snapshot_id,
@@ -89,6 +99,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     args.review_sha256,
                     args.expected_head,
                     setup_token=_setup_token(),
+                    validity=validity,
                 )
             elif args.command in {"memory-approve", "memory-reject"}:
                 result = memory.decide(
@@ -100,6 +111,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 )
             elif args.command == "memory-inspect":
                 result = memory.inspect(context, args.revision_id)
+            elif args.command == "memory-as-of":
+                result = memory.as_of(
+                    context, args.item_id, valid_at=args.valid_at, known_at=args.known_at
+                )
             else:
                 result = memory.head(context, args.item_id)
             print(json.dumps(result, sort_keys=True), flush=True)
