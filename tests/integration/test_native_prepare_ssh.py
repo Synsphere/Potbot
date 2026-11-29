@@ -160,8 +160,17 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
             NativeReleaseCache(cache),
         )
         operations = RemoteProvisioning(app_env.db)
-        operations.request(app_env.context, selected, SETUP)
-        inspected = operator.process(selected["requestId"])
+        # Every retry is another real read-only observation; never synthesize readiness.
+        for _ in range(15):
+            selected["requestId"] = str(uuid4())
+            operations.request(app_env.context, selected, SETUP)
+            inspected = operator.process(selected["requestId"])
+            if (
+                inspected["state"] != "inspected"
+                or inspected["receipt"]["observation"]["systemd_running"]
+            ):
+                break
+            time.sleep(2)
         if inspected["state"] != "inspected":
             pytest.fail(
                 inspected["reason"] + "\n" + server_log.read_bytes()[:8192].decode(errors="replace")

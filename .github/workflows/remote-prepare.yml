@@ -56,6 +56,16 @@ jobs:
           # Provisioning requires protected ancestors; retain that production guard.
           sudo chown root:root /opt /srv
           sudo chmod 0755 /opt /srv
+      - name: Wait for the actual native service manager
+        run: |
+          for attempt in $(seq 1 30); do
+            state="$(systemctl is-system-running 2>/dev/null || true)"
+            printf 'Native target systemd state: %s\n' "$state"
+            case "$state" in running|degraded) exit 0;; esac
+            sleep 2
+          done
+          echo 'A running native systemd manager is required; no fallback is qualified.'
+          exit 1
       - name: Verify real SSH, signed offline install, lost acknowledgement and protected native GUI progress
         run: >-
           uv run --locked python -m pytest -q

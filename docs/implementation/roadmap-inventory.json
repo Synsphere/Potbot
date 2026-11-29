@@ -37225,12 +37225,12 @@
     },
     {
       "path": ".github/workflows/remote-prepare.yml",
-      "sha256": "10d4976b9386eb5c50070523c38a8f8f373aff7548132b48e5fac51b6b726109",
-      "bytes": 5551,
+      "sha256": "fe4747548fe2e95871232e170039f448081a1060119108bae598142f4fe313ad",
+      "bytes": 6001,
       "kind": "narrative_text",
-      "text_sha256": "10d4976b9386eb5c50070523c38a8f8f373aff7548132b48e5fac51b6b726109",
-      "characters": 5551,
-      "lines": 93,
+      "text_sha256": "fe4747548fe2e95871232e170039f448081a1060119108bae598142f4fe313ad",
+      "characters": 6001,
+      "lines": 103,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37494,7 +37494,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "9965bf9f8bb10431fc8d7b67c7b770a6292c3e1a766344e5436cf4765eee00ea",
+  "review_sha256": "1025116a25f4c77e88031b5776099c4a130c37ee2006b6cb3d6681d22fadda28",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133574,8 +133574,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "78f4428504449c85a9ad7f4589fa9dd044c7613dcc63d3f36f0205c8d3906307",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "1be1a937d81210850422ecbbce44efc299d9bdc3add9c39763c550329022e7e3",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },

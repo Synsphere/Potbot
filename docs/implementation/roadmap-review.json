@@ -5974,8 +5974,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "78f4428504449c85a9ad7f4589fa9dd044c7613dcc63d3f36f0205c8d3906307",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "1be1a937d81210850422ecbbce44efc299d9bdc3add9c39763c550329022e7e3",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },
@@ -93577,7 +93577,7 @@
       },
       {
         "path": ".github/workflows/remote-prepare.yml",
-        "sha256": "10d4976b9386eb5c50070523c38a8f8f373aff7548132b48e5fac51b6b726109",
+        "sha256": "fe4747548fe2e95871232e170039f448081a1060119108bae598142f4fe313ad",
         "scope": "RW03 real ephemeral SSH/offline pip plus protected PostgreSQL/HTTP/Qt acceptance.",
         "qualification_limit": "Required fixture acceptance; inspect actual results. Synthetic packages/keys do not qualify production Syn custody or transport."
       }
@@ -98705,7 +98705,7 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "78f4428504449c85a9ad7f4589fa9dd044c7613dcc63d3f36f0205c8d3906307",
+          "sha256": "1be1a937d81210850422ecbbce44efc299d9bdc3add9c39763c550329022e7e3",
           "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification."
         }
       ],
