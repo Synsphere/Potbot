@@ -277,3 +277,33 @@ def test_parser_packets_never_release_x11_keys_outside_the_main_loop(display):
     assert server.cleared == 0
     watchdog()
     assert server.readonly and server.cleared == 1
+
+
+def test_pinned_websocket_pong_keeps_byte_items_separate_from_packet_label():
+    from potbot.tools.native_xpra_guard import install_websocket_compatibility
+
+    class Protocol:
+        def __init__(self):
+            self._write_lock = threading.Lock()
+            self.written = []
+
+        def raw_write(self, items, packet_type=""):
+            assert self._write_lock.locked()
+            self.written.append((items, packet_type))
+
+        def _process_ws_ping(self, payload):
+            pytest.fail("Pinned reversed raw_write call must not run")
+
+    install_websocket_compatibility(Protocol, lambda payload: b"pong:" + bytes(payload))
+    protocol = Protocol()
+    protocol._process_ws_ping(memoryview(b"fresh-challenge"))
+    assert protocol.written == [((b"pong:fresh-challenge",), "ws-pong")]
+    with pytest.raises(ValueError, match="already installed"):
+        install_websocket_compatibility(Protocol, bytes)
+
+
+def test_unknown_websocket_hooks_refuse_compatibility_installation():
+    from potbot.tools.native_xpra_guard import install_websocket_compatibility
+
+    with pytest.raises(ValueError, match="unavailable"):
+        install_websocket_compatibility(type("Unknown", (), {}), bytes)

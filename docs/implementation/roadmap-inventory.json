@@ -37562,7 +37562,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "03762dcd05ed8d2ff984b36763902478b35ac7328a130cf6fb675d08d658b3f9",
+  "review_sha256": "915c163be5475fec0119b82de25df9097a9ad97dfed510375839b63de741597f",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133806,13 +133806,13 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "6036b4cab0aa46acc328172eef9f7892311c3445601ed70f303b8518dcd59ae2",
+          "sha256": "a9d3ce26743f9666c55882d23d2eade0152df0ad4c11be4afeb040c3de00b2ae",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
           "path": "src/potbot/tools/native_gui_stream.py",
           "symbol": "NativeGuiStream",
-          "sha256": "7c484d416d0bc2897cf8bc0a5d64fafc7e08a7001956f1ee3d7f09906aea036f",
+          "sha256": "389afb90f293db2b8b3c794a3e39f53adec44f9d7b15c69c4401fb476f94b7c2",
           "basis": "One original stream, current direct view/input authority, epoch and Unix peer binding, monotonic chunk exchange and no uncertain input replay."
         },
         {
@@ -133952,13 +133952,13 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "9558da339158fd0a52688f156498c20510fbbe119715377f3f186e7de979a396",
+          "sha256": "71e366cecd540d35d359236edf41f9ad02b21575827a85bbab1294b634c847ad",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
         },
         {
           "path": "scripts/ci_native_xpra_viewer_qt.py",
           "symbol": "main",
-          "sha256": "9e34015e62b6cee76c737b3490a3fbf69e6ea032b3ac8eae3eb24ad384ddc625",
+          "sha256": "ac2f34df7c59d5a83a94a51f3c46df8c0997d0a77a645ff913c61d7dfcdbb8cc",
           "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance."
         },
         {

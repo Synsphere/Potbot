@@ -8,6 +8,7 @@ reply closes the viewer; input is never replayed on a new connection.
 from __future__ import annotations
 
 import base64
+import secrets
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -85,6 +86,10 @@ class NativeGuiStream:
                 or self.display.snapshot()["guiEpoch"] != epoch
             ):
                 raise ScopeDeniedError("The private native display endpoint changed")
+            # A fresh protocol pong qualifies this authenticated local socket,
+            # including the pinned server's keepalive compatibility adapter.
+            if not upstream.ping(secrets.token_bytes(16)).wait(3):
+                raise ScopeDeniedError("The private native display did not answer its challenge")
         except Exception:
             upstream.close()
             raise

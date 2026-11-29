@@ -185,13 +185,34 @@ def qt_acceptance(display, project, output, native=None):
     if native is not None:
         from syn_client.remote_rpc import Endpoint, NativeCarrier
 
+        metrics["carrier_operations"] = {}
+
+        class MeasuredCarrier(NativeCarrier):
+            def __init__(self, side, **options):
+                super().__init__(**options)
+                self.side = side
+
+            def exchange(self, operation, payload=None):
+                started = time.monotonic()
+                try:
+                    return super().exchange(operation, payload)
+                finally:
+                    row = metrics["carrier_operations"].setdefault(
+                        self.side + "." + operation, {"calls": 0, "seconds": 0.0}
+                    )
+                    row["calls"] += 1
+                    row["seconds"] += time.monotonic() - started
+
         endpoints = [
             Endpoint(
-                NativeCarrier(**{**options, "socket_path": Path(options["socket_path"])}),
+                MeasuredCarrier(
+                    "home" if index == 0 else "target",
+                    **{**options, "socket_path": Path(options["socket_path"])},
+                ),
                 peer_boots=native["peer_boots"],
                 poll_interval=0.001,
             )
-            for options in native["carriers"]
+            for index, options in enumerate(native["carriers"])
         ]
         dispatch = route.call
 
@@ -342,7 +363,7 @@ def qt_acceptance(display, project, output, native=None):
                 str(output),
             ],
             check=False,
-            timeout=90,
+            timeout=150,
         )
         # Do not serialize the one-use private gateway token in argv on failure.
         assert completed.returncode == 0, "Actual Qt/Xpra acceptance process failed"

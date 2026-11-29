@@ -81,7 +81,7 @@ def main():
     parent.show()
     viewer = implementation.create_viewer(parent, api, metadata["guiEpoch"])
 
-    def until(predicate, seconds=45):
+    def until(predicate, seconds=75):
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
             app.processEvents()

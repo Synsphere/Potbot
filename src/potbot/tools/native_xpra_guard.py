@@ -37,7 +37,7 @@ XPRA_VERSION = "6.5.6"
 # Upstream aliases converge on these actual seamless handlers. Deny both even
 # while input is leased: termination belongs to the Root application supervisor.
 TERMINATION = ("_process_window_close", "_process_window_signal")
-# Check at the UI handler as well as dispatch, so an expired lease cannot ride
+# Check at each UI handler, so an expired lease cannot ride
 # a queued keyboard/pointer callback into a later main-loop iteration.
 INPUT_HANDLERS = (
     "_process_key_action",
@@ -210,6 +210,28 @@ def install_guard(
     server_class._potbot_native_guard = True
 
 
+def install_websocket_compatibility(protocol_class: Any, pong: Callable[[Any], bytes]) -> None:
+    """Correct pinned 6.5.6's reversed raw_write arguments for a WebSocket pong.
+
+    Upstream protocol.py passes the packet label where SocketProtocol expects
+    byte items. Keep ordinary keepalive and the maintained frame encoder.
+    """
+    if getattr(protocol_class, "_potbot_pong_compatibility", False):
+        raise ValueError("Native WebSocket compatibility already installed")
+    if any(
+        not callable(getattr(protocol_class, name, None))
+        for name in ("_process_ws_ping", "raw_write")
+    ):
+        raise ValueError("Pinned native WebSocket hooks are unavailable")
+
+    def reply(protocol: Any, payload: Any) -> None:
+        with protocol._write_lock:
+            protocol.raw_write((pong(payload),), packet_type="ws-pong")
+
+    protocol_class._process_ws_ping = reply
+    protocol_class._potbot_pong_compatibility = True
+
+
 def configure_native_features(
     features: Any, gate: NativeInputGate, schedule: Callable[[Callable[[], bool]], Any]
 ) -> Callable[[], bool]:
@@ -312,6 +334,13 @@ def main(argv: list[str] | None = None) -> int:
         if xpra.__version__ != XPRA_VERSION:
             raise ValueError("Native Xpra installation differs from its pinned adapter")
         xpra_main = importlib.import_module("xpra.scripts.main").main
+        websocket = importlib.import_module("xpra.net.websockets.protocol")
+        header = importlib.import_module("xpra.net.websockets.header")
+        opcode = importlib.import_module("xpra.net.websockets.common").OPCODE
+        install_websocket_compatibility(
+            websocket.WebSocketProtocol,
+            lambda payload: header.encode_hybi_header(opcode.PONG, len(payload)) + bytes(payload),
+        )
 
         gate = NativeInputGate(
             args.input_state,
