@@ -2,18 +2,22 @@
 
 from __future__ import annotations
 
+import json
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 import pytest
 
+from potbot.api.atomic_graphs_cli import main as graphs_cli
 from potbot.cogs.contracts import CogSignature, TypedCogValue
 from potbot.controller.atomic_graph_runtime import AtomicGraphService, AtomicLaunchBinding
 from potbot.controller.atomic_scheduler import AtomicAdmissionPlanner, ProposedLeaf, RegisteredLeaf
 from potbot.controller.atomic_tasks import AtomicOperation, TaskGraph
 from potbot.domain.errors import RevisionConflictError, ScopeDeniedError, StateMismatchError
 from potbot.domain.syn import SynRef
-from potbot.memory.workflow_admission import NOTICE, WorkflowMemoryService
+from potbot.memory.workflow_admission import NOTICE, WorkflowMemoryService, _checked_decision
+from potbot.memory.workflow_validity import WorkflowValidity
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
 from potbot.persistence.database import Database, migrate, provision_principal, provision_workspace
 from potbot.persistence.outbox import FixtureWorker, Outbox
@@ -83,13 +87,28 @@ def _workflow(rig, key, *, accepted=True):
 
 
 def _propose(
-    rig, graph_id, *, key="inspect-artifacts", expected_head=None, digest=None, ref=SUBJECT
+    rig,
+    graph_id,
+    *,
+    key="inspect-artifacts",
+    expected_head=None,
+    digest=None,
+    ref=SUBJECT,
+    validity=None,
 ):
     value, service, memory, snapshot = rig
     if digest is None:
         digest = service.review_reuse(value.actor, graph_id)["review_sha256"]
     return memory.propose(
-        value.actor, snapshot, ref, key, graph_id, digest, expected_head, setup_token=value.token[0]
+        value.actor,
+        snapshot,
+        ref,
+        key,
+        graph_id,
+        digest,
+        expected_head,
+        setup_token=value.token[0],
+        validity=validity,
     )
 
 
@@ -129,6 +148,13 @@ def test_verified_workflow_requires_exact_operator_decision_and_keeps_outbox_pri
     assert _decide(rig, proposal) == decision
     assert reopened.head(value.actor, item)["head"] == {"proposal": proposal, "decision": decision}
     assert proposal["ember"]["visibility"] == "private"
+    legacy_validity = reopened.as_of(
+        value.actor,
+        item,
+        valid_at=decision["recorded_at"],
+        known_at=decision["recorded_at"],
+    )
+    assert legacy_validity["status"] == "validity_unknown" and legacy_validity["head"] is None
     with app_env.db.transaction(value.actor) as connection:
         notice = connection.execute(
             "SELECT id,event_id,status FROM outbox_jobs WHERE workspace_id=%s AND job_type=%s",
@@ -145,6 +171,13 @@ def test_verified_workflow_requires_exact_operator_decision_and_keeps_outbox_pri
     other_memory = WorkflowMemoryService(app_env.other_db, setup_token=lambda: value.token[0])
     with pytest.raises(ScopeDeniedError):
         other_memory.inspect(other, revision)
+    with pytest.raises(ScopeDeniedError):
+        other_memory.as_of(
+            other,
+            item,
+            valid_at=decision["recorded_at"],
+            known_at=decision["recorded_at"],
+        )
     with app_env.other_db.transaction(other) as connection:
         assert (
             connection.execute("SELECT id FROM outbox_jobs WHERE job_type=%s", (NOTICE,)).fetchall()
@@ -239,6 +272,111 @@ def test_direct_sql_decision_without_native_proof_cannot_be_read_as_accepted(rig
         )
     with pytest.raises(StateMismatchError, match="decision verification failed"):
         memory.head(value.actor, UUID(proposal["item_id"]))
+
+
+def test_late_correction_uses_independent_query_times_and_preserves_original(
+    rig, monkeypatch, capsys
+):
+    value, _, memory, _ = rig
+    original_graph, _ = _workflow(rig, "original")
+    correction_graph, _ = _workflow(rig, "correction")
+    original = _propose(rig, original_graph, validity=WorkflowValidity("open", "open"))
+    first = _decide(rig, original)
+    item = UUID(original["item_id"])
+    start = "2026-11-10T09:00:00.123+01:00"
+    end = "2026-11-11T08:00:00Z"
+    validity = WorkflowValidity(start, end)
+    expected = UUID(original["revision_id"])
+    correction = _propose(rig, correction_graph, expected_head=expected, validity=validity)
+    assert _propose(rig, correction_graph, expected_head=expected, validity=validity) == correction
+    other_interval = _propose(
+        rig, correction_graph, expected_head=expected, validity=WorkflowValidity("open", end)
+    )
+    assert other_interval["proposal_sha256"] != correction["proposal_sha256"]
+    assert other_interval["revision_id"] != correction["revision_id"]
+    assert _decide(rig, other_interval, approve=False)["decision"] == "rejected"
+    second = _decide(rig, correction)
+    assert second["generation"] == 2
+    assert memory.inspect(value.actor, expected) == {"proposal": original, "decision": first}
+    valid = "2026-11-10T08:00:00.123000Z"
+    old_cut, new_cut = first["recorded_at"], second["recorded_at"]
+    before = (datetime.fromisoformat(old_cut) - timedelta(microseconds=1)).isoformat()
+
+    def as_of(valid_at, known_at):
+        return memory.as_of(value.actor, item, valid_at=valid_at, known_at=known_at)
+
+    assert as_of(valid, before)["status"] == "no_applicable_revision"
+    assert as_of(valid, old_cut)["head"]["decision"] == first
+    assert as_of(valid, new_cut)["head"]["decision"] == second
+    assert (
+        as_of(valid, new_cut)["head"]["proposal"]["ember"]["value"]["validity"]
+        == validity.to_dict()
+    )
+    assert as_of(end, new_cut)["head"]["decision"] == first
+    assert as_of("2026-11-10T08:00:00.122999Z", new_cut)["head"]["decision"] == first
+
+    with value.env.db.transaction(value.actor) as connection:
+        stored = dict(
+            connection.execute(
+                "SELECT * FROM memory_admissions WHERE revision_id=%s",
+                (UUID(correction["revision_id"]),),
+            ).fetchone()
+        )
+    stored["created_at"] += timedelta(seconds=1)
+    with pytest.raises(StateMismatchError, match="decision verification failed"):
+        _checked_decision(stored, value.token[0])
+
+    monkeypatch.setattr(
+        "potbot.api.atomic_graphs_cli.database_context", lambda _: (value.env.db, value.actor)
+    )
+    monkeypatch.setattr("potbot.memory.workflow_admission.WorkflowMemoryService", lambda _: memory)
+    assert (
+        graphs_cli(
+            [
+                "--workspace",
+                str(value.actor.workspace_id),
+                "--principal",
+                str(value.actor.principal_id),
+                "memory-as-of",
+                str(item),
+                "--valid-at",
+                valid,
+                "--known-at",
+                new_cut,
+            ]
+        )
+        == 0
+    )
+    assert json.loads(capsys.readouterr().out) == as_of(valid, new_cut)
+
+
+def test_unknown_bound_blocks_only_a_potentially_applicable_older_revision(rig):
+    value, _, memory, _ = rig
+    graph, _ = _workflow(rig, "unknown-bound")
+    original = _propose(rig, graph, validity=WorkflowValidity("open", "open"))
+    first = _decide(rig, original)
+    proposal = _propose(
+        rig,
+        graph,
+        expected_head=UUID(original["revision_id"]),
+        validity=WorkflowValidity(valid_until="2026-12-01T00:00:00Z"),
+    )
+    changed = _decide(rig, proposal)
+    item = UUID(original["item_id"])
+    with_unknown = memory.as_of(
+        value.actor,
+        item,
+        valid_at="2026-11-30T00:00:00Z",
+        known_at=changed["recorded_at"],
+    )
+    assert with_unknown["status"] == "validity_unknown" and with_unknown["head"] is None
+    outside = memory.as_of(
+        value.actor,
+        item,
+        valid_at="2026-12-01T00:00:00Z",
+        known_at=changed["recorded_at"],
+    )
+    assert outside["head"]["decision"] == first
 
 
 def test_workflow_memory_migration_preserves_existing_events_and_outbox(app_env):
