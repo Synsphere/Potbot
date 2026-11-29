@@ -12,6 +12,7 @@ LABEL org.opencontainers.image.title="Potbot PixelCue CPU analysis worker" \
 COPY --from=python-runtime /usr/local /opt/potbot/pixelcue/runtime
 COPY sandbox/image/requirements-pixelcue.txt /opt/potbot/pixelcue/requirements.txt
 RUN mkdir -p /home/.tmp \
+    && chmod 1777 /home/.tmp \
     && apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
         tesseract-ocr tesseract-ocr-eng libmagic1 libgl1 libglib2.0-0 \
