@@ -5991,7 +5991,7 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "da71651feb53677a12da01d865bd82ddcb5fba12d80f2017fde076d7738a0548",
+          "sha256": "45e3abaefa523d242c031a1808cfe5e8c94555e7591ac2421738eb192a81becf",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
@@ -6137,7 +6137,7 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "937089309c6ad1c6805493f7f206b21f1f789e75a12127da72b49c928fc7f542",
+          "sha256": "4c0d31c15f3f816d870242dd75cda586f221ae8baccabc57dccb50f6be7fb830",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
         },
         {
@@ -99210,7 +99210,7 @@
         {
           "path": "src/potbot/tools/native_xpra_guard.py",
           "symbol": "install_guard",
-          "sha256": "da71651feb53677a12da01d865bd82ddcb5fba12d80f2017fde076d7738a0548",
+          "sha256": "45e3abaefa523d242c031a1808cfe5e8c94555e7591ac2421738eb192a81becf",
           "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
         },
         {
@@ -99296,7 +99296,7 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "937089309c6ad1c6805493f7f206b21f1f789e75a12127da72b49c928fc7f542",
+          "sha256": "4c0d31c15f3f816d870242dd75cda586f221ae8baccabc57dccb50f6be7fb830",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim."
         },
         {

@@ -180,15 +180,20 @@ def test_feature_selection_precedes_guard_import_and_never_changes_readonly_star
         assert selected is not options and selected.readonly is False and options.readonly is True
         assert mode == "seamless"
         features.keyboard = features.pointer = features.window = True
+        assert events == ["helper"]
         events.append("features")
 
     features.set_server_features = select
     original_import = implementation.importlib.import_module
 
     def imported(name, package=None):
+        if name == "xpra.net.control.common":
+            assert events == []
+            events.append("helper")
+            return SimpleNamespace()
         if name != "xpra.x11.server.seamless":
             return original_import(name, package)
-        assert events == ["features"]
+        assert events == ["helper", "features"]
         events.append("class")
         return SimpleNamespace(SeamlessServer=object)
 
@@ -199,7 +204,9 @@ def test_feature_selection_precedes_guard_import_and_never_changes_readonly_star
     ready = implementation.configure_native_features(features, gate, lambda callback: None)
     assert events == [] and not ready()
     features.set_server_features(options, "seamless")
-    assert ready() and options.readonly is True and events == ["features", "class", "guard"]
+    assert ready() and options.readonly is True
+    assert events == ["helper", "features", "class", "guard"]
+    assert features.control is False
     with pytest.raises(ValueError):
         features.set_server_features(options, "seamless")
 
@@ -232,6 +239,7 @@ def test_unrestricted_startup_or_unexpected_feature_cannot_install_the_server(
         },
     )
     features.set_server_features = lambda selected, mode: setattr(features, "control", True)
+    monkeypatch.setattr(implementation.importlib, "import_module", lambda name: SimpleNamespace())
     ready = implementation.configure_native_features(features, gate, lambda callback: None)
     with pytest.raises(ValueError):
         features.set_server_features(

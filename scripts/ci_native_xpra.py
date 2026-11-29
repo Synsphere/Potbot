@@ -210,6 +210,7 @@ def main():
     assert os.getuid() == 0 and os.environ.get("GITHUB_ACTIONS") == "true"
     assert os.environ.get("POTBOT_NATIVE_REMOTE_CI") == "1"
     import xpra
+    from xpra.net import compression, packet_encoding
     from xpra.net.bytestreams import SocketConnection
     from xpra.net.protocol.socket_handler import SocketProtocol
     from xpra.os_util import gi_import
@@ -223,6 +224,9 @@ def main():
     from potbot.tools.remote_effect_journal import EffectJournal
 
     assert xpra.__version__ == "6.5.6"
+    # The standalone protocol fixture bypasses Xpra CLI network initialization.
+    packet_encoding.init_all()
+    compression.init_all()
     GLib = gi_import("GLib")
     context = GLib.MainContext.default()
     workspace, node = uuid4(), uuid4()
