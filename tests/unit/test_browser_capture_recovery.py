@@ -57,6 +57,32 @@ def test_private_capture_is_one_bounded_view_request_and_exact_bytes():
         validate_command({"op": "cdp", "method": "Page.captureScreenshot"})
 
 
+def test_stealth_surface_does_not_start_a_stalled_native_view_request():
+    async def scenario():
+        worker = browser()
+        worker.stealth = True
+
+        async def capture(method, params):
+            if not params["fromSurface"]:
+                # Reproduce the observed mapped-window first-frame stall.
+                await asyncio.Future()
+            return {"data": base64.b64encode(JPEG).decode("ascii")}
+
+        worker.cdp.send.side_effect = capture
+        async with asyncio.timeout(0.1):
+            result = await worker.execute({"op": "sample", "image": True})
+        assert base64.b64decode(result["frame"]["base64"], validate=True) == JPEG
+        assert result["frame"]["sha256"] == hashlib.sha256(JPEG).hexdigest()
+        worker.cdp.send.assert_awaited_once_with(
+            "Page.captureScreenshot", {**PARAMS, "fromSurface": True}
+        )
+        worker.page.screenshot.assert_not_awaited()
+        worker.page.evaluate.assert_not_awaited()
+        assert not worker.capture_fenced
+
+    asyncio.run(scenario())
+
+
 def test_omit_image_has_digest_and_no_encoded_bytes():
     worker = browser({"data": base64.b64encode(JPEG).decode()})
     frame = sample(worker, image=False)["frame"]
@@ -248,11 +274,14 @@ def test_fenced_wire_worker_reports_once_then_awaits_teardown(monkeypatch):
     worker.close.assert_awaited_once()
 
 
-@pytest.mark.parametrize("fallback", [False, True])
-def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(monkeypatch, fallback):
+@pytest.mark.parametrize(("fallback", "stealth"), [(False, False), (True, False), (False, True)])
+def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(
+    monkeypatch, fallback, stealth
+):
     from potbot.tools import xpra_browser_worker as module
 
     worker = browser()
+    worker.stealth = stealth
     cancelled = []
     budgets = []
     original_timeout = asyncio.timeout
@@ -277,7 +306,7 @@ def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(monkeypat
     with pytest.raises(TimeoutError):
         sample(worker)
     assert budgets == [6.0]
-    assert cancelled == [fallback]
+    assert cancelled == [fallback or stealth]
     assert worker.cdp.send.await_count == 1 + int(fallback)
     with pytest.raises(RuntimeError, match="capture is unresolved"):
         sample(worker)

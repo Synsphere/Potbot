@@ -524,12 +524,13 @@ class BrowserWorker:
     async def _capture_jpeg(self) -> bytes:
         """Capture the visible page through the *private* CDP session.
 
-        Prefer Chromium's native view snapshot for this headed worker. The
-        surface path reapplies device emulation and resizes the view, which can
-        stall its first frame even after X11 reports a mapped window. A completed
-        native capture failure may use the surface path once. A timeout or cancellation cannot
-        prove that Chromium stopped its request, so fence the worker across
-        later calls and let its owner tear down the session. Both paths remain
+        Playwright with stealth can stall its first native-view capture even
+        after its headed window is mapped and visible. Start that profile with
+        the compositor surface read, without issuing the unreliable view request.
+        Other profiles retain native view first and may use the surface once
+        after a completed, specific capture-unavailable error. A timeout or
+        cancellation cannot prove that Chromium stopped its request, so fence
+        later calls and let the owner tear down the session. Both paths remain
         private reads; neither broadens public CDP authority or retries actions.
         """
         if self.capture_fenced:
@@ -545,9 +546,10 @@ class BrowserWorker:
         # One deadline covers both paths. Do not cancel a cold surface read
         # early merely to reserve time for a fallback that only a completed
         # native error may authorize.
+        paths = (True,) if self.engine == "playwright" and self.stealth else (False, True)
         try:
             async with asyncio.timeout(6.0):
-                for from_surface in (False, True):
+                for from_surface in paths:
                     try:
                         reply = await self.cdp.send(
                             "Page.captureScreenshot",

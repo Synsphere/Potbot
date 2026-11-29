@@ -36845,12 +36845,12 @@
     },
     {
       "path": ".github/workflows/browser-rendered-acceptance.yml",
-      "sha256": "25032f0485e5cedf0b34e2fbfcf21786a676662e0e63ecf8b6ad91ebde0c3af8",
-      "bytes": 6007,
+      "sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
+      "bytes": 6110,
       "kind": "narrative_text",
-      "text_sha256": "25032f0485e5cedf0b34e2fbfcf21786a676662e0e63ecf8b6ad91ebde0c3af8",
-      "characters": 6007,
-      "lines": 136,
+      "text_sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
+      "characters": 6110,
+      "lines": 137,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37324,7 +37324,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "b308a0751c5dc37e05d6e16d41313bacf8896ae0b50b910d845de27002cc2492",
+  "review_sha256": "2effea1ed3576382d792348cbb797f3e241c630aa5e3b79fefc90cdf29df454c",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -131686,8 +131686,8 @@
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "9807c230ce3009ceb4da64d92170ac49eeae8a377a8554061f7942458d9f9725",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran."
+          "sha256": "6e5b8e46a85de70c22647b4289e6a4368199246ac3a623e5200394a5e61ecf81",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth selects a private surface capture before any native-view request, with the unchanged six-second budget and unresolved-request fence; other profiles retain their existing path. Real profile qualification remains separately gated."
         },
         {
           "path": "src/potbot/tools/syn_browser_route.py",
@@ -131718,8 +131718,8 @@
         {
           "path": "tests/unit/test_browser_capture_recovery.py",
           "symbol": "test_capture_timeout_fences_subsequent_requests",
-          "sha256": "70d27849644faa1b8f525a80a3367037bff17d99ad305d64df30bc6babf55d17",
-          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open."
+          "sha256": "3778a97f9521c91b6ee8254f7207ccc56bc4fb0b3dee3baeb86b16d0322e5f50",
+          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth selects a private surface capture before any native-view request, with the unchanged six-second budget and unresolved-request fence; other profiles retain their existing path. Real profile qualification remains separately gated."
         }
       ],
       "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main.",
