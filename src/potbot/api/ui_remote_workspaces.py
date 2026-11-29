@@ -21,6 +21,9 @@ def register_remote_planning_routes(
     actor: Callable[..., WorkspaceContext],
     headers: dict[str, str],
 ) -> None:
+    from potbot.api.ui_remote_connections import register_remote_connection_routes
+
+    register_remote_connection_routes(app, database, actor, headers)
     operations = RemoteProvisioning(database)
 
     def preview(context: WorkspaceContext, value: dict[str, object]) -> dict[str, object]:

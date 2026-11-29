@@ -37,6 +37,8 @@ PATHS = {
     "node_controls": "/v1/ui/swarm/control",
     "remote_preview": "/v1/ui/swarm/provisioning/preview",
     "remote_requests": "/v1/ui/swarm/provisioning/requests",
+    "remote_connections": "/v1/ui/swarm/connections/requests",
+    "remote_use": "/v1/ui/swarm/connections/requests",
 }
 MAX_RESPONSE = 524288
 Transport = Callable[[str, str, dict[str, str], bytes | None], tuple[int, bytes]]
@@ -552,7 +554,13 @@ class NativeSettingsClient:
         self.transport = transport
 
     def _call(
-        self, resource: str, method: str = "GET", body: Any = None, *, request_id: str | None = None
+        self,
+        resource: str,
+        method: str = "GET",
+        body: Any = None,
+        *,
+        request_id: str | None = None,
+        subresource: str | None = None,
     ) -> Any:
         headers = {
             "Authorization": "Bearer " + self.connection.token,
@@ -569,26 +577,45 @@ class NativeSettingsClient:
                 "remote_requests": 131072,
             }.get(resource, 4096):
                 raise NativeSettingsError("configuration")
-        if method != "GET" and resource in {
-            "requests",
-            "live_configuration",
-            "node_controls",
-            "remote_requests",
-        }:
+        if method != "GET" and (
+            resource
+            in {
+                "requests",
+                "live_configuration",
+                "node_controls",
+                "remote_requests",
+                "remote_connections",
+            }
+            or resource == "remote_use"
+            and subresource == "runs"
+        ):
             try:
                 headers["X-Potbot-Setup-Token"] = _token(self.connection.setup())
             except Exception:
                 raise NativeSettingsError("setup") from None
         path = PATHS[resource]
         if request_id is not None:
-            if resource != "remote_requests" or method != "GET":
+            if (
+                resource not in {"remote_requests", "remote_connections", "remote_use"}
+                or resource != "remote_use"
+                and method != "GET"
+            ):
                 raise NativeSettingsError("configuration")
             path += "/" + _uuid(request_id)
+        if resource == "remote_use":
+            allowed = {"GET": {"use"}, "POST": {"runs", "run-status", "run-result"}}
+            if request_id is None or subresource not in allowed.get(method, set()):
+                raise NativeSettingsError("configuration")
+            path += "/" + str(subresource)
+        elif subresource is not None:
+            raise NativeSettingsError("configuration")
         status, raw = self.transport(method, self.connection.base + path, headers, encoded)
         if status != (
             202
             if resource == "requests"
-            or resource in {"node_controls", "remote_requests"}
+            or resource == "remote_use"
+            and subresource == "runs"
+            or resource in {"node_controls", "remote_requests", "remote_connections"}
             and method == "POST"
             else 200
         ):
@@ -601,7 +628,13 @@ class NativeSettingsClient:
             raise NativeSettingsError("invalid_response") from None
 
     def read(self, resource: str, principal_id: str | None = None) -> dict[str, Any]:
-        if resource not in PATHS or resource in {"requests", "remote_preview", "remote_requests"}:
+        if resource not in PATHS or resource in {
+            "requests",
+            "remote_preview",
+            "remote_requests",
+            "remote_connections",
+            "remote_use",
+        }:
             raise NativeSettingsError("configuration")
         if resource == "preferences":
             self.read("catalogue", principal_id)
@@ -646,6 +679,54 @@ class NativeSettingsClient:
                 else self._call("remote_requests", request_id=accepted["requestId"])
             )
             return public_progress(raw, accepted, context)
+        except NativeSettingsError:
+            raise
+        except Exception:
+            raise NativeSettingsError("invalid_response") from None
+
+    def connection_operation(
+        self, principal_id: str, value: Any, *, submit: bool = False
+    ) -> dict[str, Any]:
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.domain.remote_connections import progress, review
+
+        try:
+            selected = review(value)
+            context = WorkspaceContext(UUID(self.connection.workspace_id), UUID(principal_id))
+            self.read("catalogue", principal_id)
+            raw = (
+                self._call("remote_connections", "POST", selected)
+                if submit
+                else self._call("remote_connections", request_id=selected["requestId"])
+            )
+            return progress(raw, selected, context)
+        except NativeSettingsError:
+            raise
+        except Exception:
+            raise NativeSettingsError("invalid_response") from None
+
+    def read_connections(self, principal_id: str) -> dict[str, Any]:
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.domain.remote_connections import SCHEMA, progress
+
+        try:
+            context = WorkspaceContext(UUID(self.connection.workspace_id), UUID(principal_id))
+            self.read("catalogue", principal_id)
+            value = self._call("remote_connections")
+            if (
+                set(value) != {"schema", "workspaceId", "principalId", "requests", "truncated"}
+                or value["schema"] != SCHEMA
+                or value["workspaceId"] != str(context.workspace_id)
+                or value["principalId"] != principal_id
+                or type(value["truncated"]) is not bool
+                or type(value["requests"]) is not list
+                or len(value["requests"]) > 100
+            ):
+                raise ValueError
+            rows = [progress(row, row["review"], context) for row in value["requests"]]
+            if len({row["requestId"] for row in rows}) != len(rows):
+                raise ValueError
+            return {**value, "requests": rows}
         except NativeSettingsError:
             raise
         except Exception:

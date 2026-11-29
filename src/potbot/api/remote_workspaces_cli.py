@@ -51,6 +51,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.tools.remote_provisioner import main as process_provisioning
 
         return process_provisioning(argv[1:])
+    if argv and argv[0] == "process-connections":
+        from potbot.tools.remote_connector import main as process_connections
+
+        return process_connections(argv[1:])
+    if argv and argv[0] == "run-native":
+        from potbot.tools.remote_workspace_runner import main as run_native
+
+        return run_native(argv[1:])
     parser = argparse.ArgumentParser(prog="potbot remote-workspace")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("probe", help="print native facts on this host without changing it")
@@ -58,6 +66,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser(
         "process-provisioning",
         help="process reviewed SSH and bootstrap requests as the native operator",
+    )
+    commands.add_parser(
+        "process-connections",
+        help="consume reviewed Connect requests with installed native Syn pins",
+    )
+    commands.add_parser(
+        "run-native", help="run an installed target-native Syn controller without a Home database"
     )
     for name in ("bind-ssh", "inspect-ssh"):
         ssh = commands.add_parser(
