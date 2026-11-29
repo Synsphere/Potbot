@@ -240,7 +240,7 @@ def test_download_checks_pinned_release_before_staging(
     class Opener:
         def open(self, request, *, timeout):
             assert request.full_url == (
-                "https://github.com/kieransimkin/potbot/releases/download/"
+                "https://github.com/Synsphere/Potbot/releases/download/"
                 "v0.5.0.dev13/potbot-wsl-kernel-6.18.54.1-test-wsl-x86_64.zip"
             )
             assert request.get_header("Authorization") is None
@@ -284,7 +284,7 @@ def test_download_checks_pinned_release_before_staging(
 def test_kernel_asset_redirect_accepts_only_github_download_hosts():
     handler = wsl_kernel._AssetRedirect()
     request = wsl_kernel.urllib.request.Request(
-        "https://github.com/kieransimkin/potbot/releases/download/v0.5.0.dev13/bundle.zip"
+        "https://github.com/Synsphere/Potbot/releases/download/v0.5.0.dev13/bundle.zip"
     )
     request.add_header("Proxy-Authorization", "Basic fixture")
     request.add_header("Authorization", "Bearer fixture")
@@ -295,6 +295,15 @@ def test_kernel_asset_redirect_accepts_only_github_download_hosts():
     assert not any(redirected.has_header(name) for name in request.headers)
     with pytest.raises(ScopeDeniedError, match="Untrusted Potbot release asset redirect"):
         handler.redirect_request(request, None, 302, "", {}, "https://example.org/bundle.zip")
+    with pytest.raises(ScopeDeniedError, match="Untrusted Potbot release asset redirect"):
+        handler.redirect_request(
+            request,
+            None,
+            301,
+            "",
+            {},
+            "https://github.com/another-owner/potbot/releases/download/v0.5.0.dev13/bundle.zip",
+        )
     with pytest.raises(ScopeDeniedError, match="Untrusted Potbot release asset redirect"):
         handler.redirect_request(
             request, None, 302, "", {}, "https://release-assets.githubusercontent.com:x/bundle.zip"
