@@ -1555,7 +1555,7 @@
         {
           "path": "src/potbot/syn_release/operator.py",
           "symbol": "SynOperatorDeployment",
-          "sha256": "cf147e508f35696d1191743991b0dfc9fff76963be21d4110d4cfb18358ce82a",
+          "sha256": "c77ab045c02dc37a0a25247f4e4aa648b89831816089e48c652adcb6c6c4cce7",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {

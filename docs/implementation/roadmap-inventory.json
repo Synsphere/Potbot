@@ -37570,7 +37570,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "c1ff93b2507362a4790378b69b6c3034284506dfb48341b63c24380474061aa6",
+  "review_sha256": "f00a921a88ba3aef2adabec63a28431999d2923d9f4237de5db159b78ee34f69",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129475,7 +129475,7 @@
         {
           "path": "src/potbot/syn_release/operator.py",
           "symbol": "SynOperatorDeployment",
-          "sha256": "cf147e508f35696d1191743991b0dfc9fff76963be21d4110d4cfb18358ce82a",
+          "sha256": "c77ab045c02dc37a0a25247f4e4aa648b89831816089e48c652adcb6c6c4cce7",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
