@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from potbot.persistence.database import Database
 
 REVALIDATE = "workflow_memory_revalidate"
+REVALIDATION_POLICY = "potbot-workflow-applicability/v1"
 _MAX_FANOUT = 128
 
 
@@ -110,12 +111,19 @@ def _accepted(
 
 
 def _target(
-    conn: Any, actor: WorkspaceContext, repo: UUID, target: str, token: str
+    conn: Any,
+    actor: WorkspaceContext,
+    repo: UUID,
+    target: str,
+    token: str,
+    *,
+    generation: int | None = None,
 ) -> dict[str, Any] | None:
     row = conn.execute(
         "SELECT * FROM workflow_memory_targets WHERE workspace_id=%s AND principal_id=%s "
-        "AND repository_id=%s AND target=%s ORDER BY generation DESC LIMIT 1",
-        (actor.workspace_id, actor.principal_id, repo, target),
+        "AND repository_id=%s AND target=%s AND (%s::bigint IS NULL OR generation=%s) "
+        "ORDER BY generation DESC LIMIT 1",
+        (actor.workspace_id, actor.principal_id, repo, target, generation, generation),
     ).fetchone()
     if row is None:
         return None
@@ -401,7 +409,7 @@ class WorkflowApplicabilityService:
                 ),
                 job_type=REVALIDATE,
                 event_id=event["id"],
-                policy_version=EVALUATOR,
+                policy_version=REVALIDATION_POLICY,
             )
             requests.append({**details, "outbox_id": str(job["id"])})
         return requests
@@ -431,73 +439,89 @@ class WorkflowApplicabilityService:
             _lock(conn, actor, repo)
             _lock_item(conn, item)
             head = _head(conn, actor, item)
-            identity = {**_scope(actor, repo), "item_id": str(item), "target": target}
-            if head is None:
-                return _unknown(identity, "no_accepted_revision")
-            decision = _checked_decision(head, token)
-            _admitted_proposal(conn, actor, head, token)
-            revision = head["revision_id"]
-            identity["revision_id"] = str(revision)
-            identity["proposal_sha256"] = decision["proposal_sha256"]
-            row = conn.execute(
-                "SELECT * FROM workflow_memory_guards WHERE workspace_id=%s AND principal_id=%s AND revision_id=%s",
-                (actor.workspace_id, actor.principal_id, revision),
-            ).fetchone()
-            if row is None:
-                return _unknown(identity, "no_guard")
-            guard = _guard(row, actor, repo, item, revision, token)
+            return self._assess_locked(conn, actor, repo, item, target, token, head, assess=assess)
+
+    @staticmethod
+    def _assess_locked(
+        conn: Any,
+        actor: WorkspaceContext,
+        repo: UUID,
+        item: UUID,
+        target: str,
+        token: str,
+        head: dict[str, Any] | None,
+        *,
+        assess: bool,
+        observed: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        identity = {**_scope(actor, repo), "item_id": str(item), "target": target}
+        if head is None:
+            return _unknown(identity, "no_accepted_revision")
+        decision = _checked_decision(head, token)
+        _admitted_proposal(conn, actor, head, token)
+        revision = head["revision_id"]
+        identity["revision_id"] = str(revision)
+        identity["proposal_sha256"] = decision["proposal_sha256"]
+        row = conn.execute(
+            "SELECT * FROM workflow_memory_guards WHERE workspace_id=%s AND principal_id=%s AND revision_id=%s",
+            (actor.workspace_id, actor.principal_id, revision),
+        ).fetchone()
+        if row is None:
+            return _unknown(identity, "no_guard")
+        guard = _guard(row, actor, repo, item, revision, token)
+        if observed is None:
             observed = _target(conn, actor, repo, target, token)
-            if observed is None:
-                return _unknown(identity, "no_target_observation")
-            clauses = dependencies(guard["definition"])
-            available = observations(observed["manifest"])
-            values = {key: available.get(key) for key in row["dependency_keys"]}
-            inputs = {
-                **identity,
-                "kind": "assessment",
-                "evaluator": EVALUATOR,
-                "guard_sha256": row["digest"],
-                "pins": observed["manifest"]["pins"],
-                "values": values,
-                "versions": {key: observed["versions"].get(key, 0) for key in values},
-            }
-            cache_id = content_hash(inputs)
-            previous = conn.execute(
-                "SELECT * FROM workflow_memory_assessments WHERE workspace_id=%s "
-                "AND principal_id=%s AND cache_sha256=%s",
-                (actor.workspace_id, actor.principal_id, cache_id),
-            ).fetchone()
-            if previous is not None:
-                if previous["target"] != target or previous["revision_id"] != revision:
-                    raise StateMismatchError(
-                        "Workflow applicability cache scope differs from its receipt"
-                    )
-                body = _checked(previous, token, {**inputs, "cache_sha256": cache_id})
-                return {**body, "cache_hit": True}
-            if not assess:
-                return _unknown({**identity, "cache_sha256": cache_id}, "assessment_required")
-            status, reasons = evaluate(clauses, values)
-            now = conn.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
-            body = {
-                **inputs,
-                "status": status,
-                "reasons": reasons,
-                "cache_sha256": cache_id,
-                "recorded_at": now.astimezone(UTC).isoformat(),
-            }
-            conn.execute(
-                "INSERT INTO workflow_memory_assessments(workspace_id,principal_id,revision_id,"
-                "target,cache_sha256,body,digest,proof_mac) VALUES (%s,%s,%s,%s,%s,%s::jsonb,%s,%s)",
-                (
-                    actor.workspace_id,
-                    actor.principal_id,
-                    revision,
-                    target,
-                    cache_id,
-                    *_signed(token, body),
-                ),
-            )
-            return {**body, "cache_hit": False}
+        if observed is None:
+            return _unknown(identity, "no_target_observation")
+        clauses = dependencies(guard["definition"])
+        available = observations(observed["manifest"])
+        values = {key: available.get(key) for key in row["dependency_keys"]}
+        inputs = {
+            **identity,
+            "kind": "assessment",
+            "evaluator": EVALUATOR,
+            "guard_sha256": row["digest"],
+            "pins": observed["manifest"]["pins"],
+            "values": values,
+            "versions": {key: observed["versions"].get(key, 0) for key in values},
+        }
+        cache_id = content_hash(inputs)
+        previous = conn.execute(
+            "SELECT * FROM workflow_memory_assessments WHERE workspace_id=%s "
+            "AND principal_id=%s AND cache_sha256=%s",
+            (actor.workspace_id, actor.principal_id, cache_id),
+        ).fetchone()
+        if previous is not None:
+            if previous["target"] != target or previous["revision_id"] != revision:
+                raise StateMismatchError(
+                    "Workflow applicability cache scope differs from its receipt"
+                )
+            body = _checked(previous, token, {**inputs, "cache_sha256": cache_id})
+            return {**body, "cache_hit": True}
+        if not assess:
+            return _unknown({**identity, "cache_sha256": cache_id}, "assessment_required")
+        status, reasons = evaluate(clauses, values)
+        now = conn.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
+        body = {
+            **inputs,
+            "status": status,
+            "reasons": reasons,
+            "cache_sha256": cache_id,
+            "recorded_at": now.astimezone(UTC).isoformat(),
+        }
+        conn.execute(
+            "INSERT INTO workflow_memory_assessments(workspace_id,principal_id,revision_id,"
+            "target,cache_sha256,body,digest,proof_mac) VALUES (%s,%s,%s,%s,%s,%s::jsonb,%s,%s)",
+            (
+                actor.workspace_id,
+                actor.principal_id,
+                revision,
+                target,
+                cache_id,
+                *_signed(token, body),
+            ),
+        )
+        return {**body, "cache_hit": False}
 
 
 def _unknown(identity: dict[str, str], reason: str) -> dict[str, Any]:

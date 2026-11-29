@@ -289,3 +289,149 @@ def test_debugger_child_is_started_once_and_requires_explicit_recovery(monkeypat
     records = (service.service_home() / "supervisor.jsonl").read_text().splitlines()
     stops = [json.loads(record) for record in records if "service.debugger_stopped" in record]
     assert len(stops) == 1 and stops[0]["recovery_required"] is True
+
+
+def test_revalidation_setting_preserves_scope_and_applies_on_next_start(
+    monkeypatch, tmp_path, capsys
+):
+    monkeypatch.setattr(service, "project_root", lambda: tmp_path)
+    monkeypatch.setattr(service, "credential_profile", lambda *_: "default")
+    config = service.ServiceConfig(
+        str(uuid4()),
+        str(uuid4()),
+        str(tmp_path / "providers.json"),
+        schema="custom",
+        port=9000,
+    )
+    service._atomic_configuration(config)
+    path = service.config_path()
+    legacy = json.loads(path.read_text())
+    del legacy["workflow_revalidation"]
+    path.write_text(json.dumps(legacy))
+    assert service.ServiceConfig.load(path) == config
+    assert service.main(["revalidation", "enable"]) == 0
+    result = json.loads(capsys.readouterr().out)["data"]
+    assert result == {
+        "workflow_revalidation_configured": True,
+        "changed": True,
+        "applies_on_next_start": True,
+    }
+    enabled = service.ServiceConfig.load(path)
+    assert enabled.workflow_revalidation
+    assert service.replace(enabled, workflow_revalidation=False) == config
+    assert service.main(["revalidation", "disable"]) == 0
+    assert service.ServiceConfig.load(path) == config
+
+
+def test_service_restarts_only_the_exited_scoped_revalidation_child(monkeypatch, tmp_path):
+    monkeypatch.setattr(service, "project_root", lambda: tmp_path)
+    monkeypatch.setattr(service, "credential_profile", lambda *_: "default")
+    monkeypatch.setenv("POTBOT_ADMIN_DSN", "administrative-dsn-must-not-reach-child")
+    launched = []
+    terminated = []
+
+    class Stop:
+        count = 0
+
+        def is_set(self):
+            return self.count >= 2
+
+        def wait(self, _):
+            self.count += 1
+
+    def popen(command, **options):
+        launched.append(command)
+        assert "POTBOT_ADMIN_DSN" not in options["env"]
+        is_revalidation = command[3] == "worker"
+        died = is_revalidation and sum(c[3] == "worker" for c in launched) == 1
+        return SimpleNamespace(
+            pid=len(launched),
+            returncode=1 if died else None,
+            poll=lambda: 1 if died else None,
+            terminate=lambda: terminated.append(command[3]),
+            wait=lambda **_: 0,
+        )
+
+    config = service.ServiceConfig(
+        str(uuid4()),
+        str(uuid4()),
+        str(tmp_path / "providers.json"),
+        schema="scoped_schema",
+        workflow_revalidation=True,
+    )
+    monkeypatch.setattr(service.subprocess, "Popen", popen)
+    monkeypatch.setattr(
+        service,
+        "threading",
+        SimpleNamespace(
+            Thread=lambda **kw: SimpleNamespace(start=lambda: None),
+            Lock=threading.Lock,
+        ),
+    )
+    assert (
+        service._supervise_owned(config, SimpleNamespace(stopped=Stop(), check_stop=lambda: None))
+        == 0
+    )
+    assert [command[3] for command in launched] == [
+        "serve",
+        "jobs",
+        "atomic-graphs",
+        "worker",
+        "worker",
+    ]
+    assert (
+        launched[-2][4:]
+        == launched[-1][4:]
+        == [
+            "--workspace-id",
+            config.workspace_id,
+            "--principal-id",
+            config.principal_id,
+            "--schema",
+            "scoped_schema",
+            "revalidate",
+        ]
+    )
+    assert terminated == ["serve", "jobs", "atomic-graphs", "worker"]
+
+
+def test_revalidation_child_waits_for_schema_and_authority_without_restarting(monkeypatch, capsys):
+    from potbot.domain.errors import ScopeDeniedError
+    from potbot.persistence import worker_cli
+
+    context = object()
+    calls = []
+    handlers = {}
+
+    def install_handler(sig, handler):
+        handlers[sig] = handler
+        return worker_cli.signal.SIG_DFL
+
+    def require_schema(actor):
+        assert actor is context
+        calls.append("schema")
+        if calls.count("schema") < 3:
+            raise CapabilityUnavailableError("test schema")
+
+    def run_once(actor, *, lease_seconds):
+        assert actor is context and lease_seconds == 30
+        calls.append("worker")
+        if calls.count("worker") == 1:
+            raise ScopeDeniedError("test vault")
+        handlers[worker_cli.signal.SIGTERM](worker_cli.signal.SIGTERM, None)
+        return {"status": "completed"}
+
+    pauses = []
+    monkeypatch.setattr(worker_cli.signal, "signal", install_handler)
+    monkeypatch.setattr(worker_cli.time, "sleep", pauses.append)
+    worker = SimpleNamespace(require_schema=require_schema, run_once=run_once)
+    assert worker_cli._run_revalidation(worker, context, 30) == 0
+    assert calls == ["schema", "schema", "schema", "worker", "worker"]
+    assert pauses == [5, 5, 5]
+    messages = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [(msg["state"], msg["reason"]) for msg in messages[:3]] == [
+        ("waiting", "schema_unavailable"),
+        ("waiting", "authority_unavailable"),
+        ("resumed", None),
+    ]
+    assert messages[3]["result"] == {"status": "completed"}
