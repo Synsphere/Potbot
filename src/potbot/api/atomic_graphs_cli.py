@@ -12,6 +12,8 @@ import math
 import signal
 import time
 from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
 from uuid import UUID
 
 from potbot.api.jobs_cli import add_scope_arguments, database_context
@@ -25,6 +27,25 @@ def _interval(value: str) -> float:
     if not math.isfinite(result) or not 0.25 <= result <= 30:
         raise argparse.ArgumentTypeError("interval must be between 0.25 and 30 seconds")
     return result
+
+
+def _read_applicability_json(path: Path) -> object:
+    from potbot.domain.errors import InvalidInputError
+
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        mapping = dict(pairs)
+        if len(mapping) != len(pairs):
+            raise InvalidInputError("Applicability JSON cannot contain duplicate keys")
+        return mapping
+
+    try:
+        with path.open("rb") as file:
+            payload = file.read(65537)
+        if len(payload) <= 65536:
+            return json.loads(payload.decode("utf-8"), object_pairs_hook=unique)
+    except (OSError, ValueError, RecursionError):
+        pass
+    raise InvalidInputError("Applicability input requires a bounded UTF-8 JSON file")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -72,6 +93,32 @@ def main(argv: Sequence[str] | None = None) -> int:
     history.add_argument("item_id", type=UUID)
     history.add_argument("--valid-at", required=True)
     history.add_argument("--known-at", required=True)
+    bind = commands.add_parser(
+        "memory-bind-guard", help="bind an approved revision to checked preconditions"
+    )
+    bind.add_argument("item_id", type=UUID)
+    bind.add_argument("--head", required=True, type=UUID)
+    bind.add_argument("--definition", required=True, type=Path)
+    bind.add_argument("--need", type=UUID)
+    bind.add_argument("--need-target")
+    bind.add_argument("--confirm", required=True, action="store_true")
+    observe = commands.add_parser(
+        "memory-observe-target", help="record measured applicability inputs"
+    )
+    observe.add_argument("repository_id", type=UUID)
+    observe.add_argument("target")
+    observe.add_argument("--manifest", required=True, type=Path)
+    observe.add_argument("--expected-observation")
+    observe.add_argument("--confirm", required=True, action="store_true")
+    target = commands.add_parser("memory-target", help="read the current target observation")
+    target.add_argument("repository_id", type=UUID)
+    target.add_argument("target")
+    applicability = commands.add_parser(
+        "memory-applicability", help="read or assess current workflow applicability"
+    )
+    applicability.add_argument("item_id", type=UUID)
+    applicability.add_argument("target")
+    applicability.add_argument("--assess", action="store_true")
     args = parser.parse_args(argv)
 
     from potbot.api.operations_cli import _setup_token
@@ -81,6 +128,40 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         database, context = database_context(args)
+        if args.command in {
+            "memory-bind-guard",
+            "memory-observe-target",
+            "memory-applicability",
+            "memory-target",
+        }:
+            from potbot.memory.workflow_applicability import WorkflowApplicabilityService
+
+            check = WorkflowApplicabilityService(database)
+            if args.command == "memory-bind-guard":
+                result = check.bind(
+                    context,
+                    args.item_id,
+                    args.head,
+                    _read_applicability_json(args.definition),
+                    setup_token=_setup_token(),
+                    need=args.need,
+                    need_target=args.need_target,
+                )
+            elif args.command == "memory-observe-target":
+                result = check.observe(
+                    context,
+                    args.repository_id,
+                    args.target,
+                    _read_applicability_json(args.manifest),
+                    expected=args.expected_observation,
+                    setup_token=_setup_token(),
+                )
+            elif args.command == "memory-target":
+                result = check.target(context, args.repository_id, args.target)
+            else:
+                result = check.applicability(context, args.item_id, args.target, assess=args.assess)
+            print(json.dumps(result, sort_keys=True), flush=True)
+            return 0
         if args.command.startswith("memory-"):
             from potbot.memory.workflow_admission import WorkflowMemoryService
             from potbot.memory.workflow_validity import WorkflowValidity

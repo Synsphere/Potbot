@@ -54,7 +54,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "c267f617187163d83e1d62391752b53e396d62069b1f341942217e671e49d118",
+          "sha256": "210738b53fedc82a9283cdf9d5e68efde0f44b89ccd2c05cb34a50b15ff89ef0",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ],
@@ -131,11 +131,8 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "c267f617187163d83e1d62391752b53e396d62069b1f341942217e671e49d118",
-          "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
-          "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added.",
-          "historical_symbol_sha256": "11748680ebd2ef02bc60d7ebfd12c45c47d7494d5cf5660c85a47197a0ce8324",
-          "symbol_sha256_basis": "UTF-8 AST source segment at the reviewed current file"
+          "sha256": "210738b53fedc82a9283cdf9d5e68efde0f44b89ccd2c05cb34a50b15ff89ef0",
+          "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "src/potbot/controller/task_execution.py",
@@ -2912,11 +2909,8 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "c267f617187163d83e1d62391752b53e396d62069b1f341942217e671e49d118",
-          "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
-          "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added.",
-          "historical_symbol_sha256": "11748680ebd2ef02bc60d7ebfd12c45c47d7494d5cf5660c85a47197a0ce8324",
-          "symbol_sha256_basis": "UTF-8 AST source segment at the reviewed current file"
+          "sha256": "210738b53fedc82a9283cdf9d5e68efde0f44b89ccd2c05cb34a50b15ff89ef0",
+          "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ],
       "tests": [
@@ -4170,7 +4164,7 @@
       "status": "planned",
       "code": [],
       "tests": [],
-      "assessment": "The canonical 32-stage graph programme retains its planning registry. The separately reviewed workflow-memory subset supplies evidence for part of MG04.1, MG04.2 and MG04.3.",
+      "assessment": "The canonical 32-stage graph programme retains its planning registry. The independently reviewed workflow-memory subset supplies evidence for parts of MG04.1 through MG04.4.",
       "support_scope": "Requirement/acceptance registry only; no runtime implementation evidence is asserted.",
       "remaining": [
         "Implement admitted owner identity/finite graph allocation, source relationships and lifecycle before retrieval/federation",
@@ -4204,6 +4198,24 @@
           "symbol": "WorkflowValidity",
           "sha256": "6d2959467bb4df50cd1bfc812d16cf72594b01f2c8f04376065f6d0a07ae7bdc",
           "basis": "Checked half-open intervals that retain the supplied offset and distinguish open from unknown."
+        },
+        {
+          "path": "src/potbot/memory/workflow_applicability.py",
+          "symbol": "applicability",
+          "sha256": "c49f3fe5e5c7489b2ea845e8d59e0506fe68901218a6aa5d8cde0c3d3411b183",
+          "basis": "Exact versioned cache bound to the current accepted workflow, evaluator and measured inputs."
+        },
+        {
+          "path": "src/potbot/memory/workflow_applicability.py",
+          "symbol": "_invalidate",
+          "sha256": "c49f3fe5e5c7489b2ea845e8d59e0506fe68901218a6aa5d8cde0c3d3411b183",
+          "basis": "Indexed dependency intersection with scoped durable revalidation and exact linked-need reopening."
+        },
+        {
+          "path": "src/potbot/memory/workflow_guards.py",
+          "symbol": "evaluate",
+          "sha256": "a75bf13a92e9055ff660423b95e768c41718366c096cae5d854a0e538863129a",
+          "basis": "Constrained predicates distinguish a mismatch from unknown or unsupported evidence."
         }
       ],
       "tests": [
@@ -4230,10 +4242,22 @@
           "symbol": "test_unknown_bound_blocks_only_a_potentially_applicable_older_revision",
           "sha256": "80ff0ede8ef89a2543a415ce469831b6aa6cf63c5a10268343885bee8822c462",
           "basis": "Unknown validity retains uncertainty where the revision might apply and allows the earlier approval elsewhere."
+        },
+        {
+          "path": "tests/integration/test_workflow_applicability.py",
+          "symbol": "test_only_changed_guard_revalidates_and_only_its_target_reopens_the_need",
+          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
+          "basis": "A changed version fences the previously assessed dependent workflow and reopens only the matching target need."
+        },
+        {
+          "path": "tests/integration/test_workflow_applicability.py",
+          "symbol": "test_cache_identity_changes_with_pins_and_evaluator_and_concurrent_reports_compare_and_swap",
+          "sha256": "ae5872fc0983bb9a4162dadca07c983fc797b2c24364cef63becd4022b5f77de",
+          "basis": "Pin and evaluator changes compute new assessments; competing publications advance only one observation."
         }
       ],
-      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity.",
-      "support_scope": "Verified atomic-workflow proposals, approvals and as-of reads in disposable PostgreSQL. General claim history, index invalidation and recall remain separate.",
+      "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation.",
+      "support_scope": "Verified atomic-workflow proposals, approvals, as-of reads and scoped applicability in disposable PostgreSQL. General claim history and retrieval remain separate.",
       "remaining": [
         "Qualify the workflow adoption path on an installed controller",
         "Finish general object-memory identity, applicability, deletion and recall"
@@ -4415,7 +4439,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "c267f617187163d83e1d62391752b53e396d62069b1f341942217e671e49d118",
+          "sha256": "210738b53fedc82a9283cdf9d5e68efde0f44b89ccd2c05cb34a50b15ff89ef0",
           "basis": "Additive migration40 extends the existing skill authority and preserves previous checksums and genuine authored sessions U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
@@ -5571,7 +5595,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "c267f617187163d83e1d62391752b53e396d62069b1f341942217e671e49d118",
+          "sha256": "210738b53fedc82a9283cdf9d5e68efde0f44b89ccd2c05cb34a50b15ff89ef0",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
@@ -83936,13 +83960,13 @@
     },
     {
       "path": "docs/implementation/r7-6-workflow-memory-approval.md",
-      "sha256": "a7b052c8bc3b3660706118c4bac1bcd1006f745325ab53585cfe542b94fb09d4",
+      "sha256": "17613021e1e5e02c8bc6401e3ca12c90b6a3b951ed73edbd09ab483b35e5e6fd",
       "families": [
         "workflow-memory",
         "accounting"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "Operator commands preserve exact review, approval and predecessor evidence for verified workflow memory. Deployed operator acceptance and later recall or deletion remain separate. Dated workflow corrections add independent valid-time and recorded-time inspection.",
+      "assessment": "Operator commands preserve exact review, approval and predecessor evidence for verified workflow memory. Deployed operator acceptance and later recall or deletion remain separate. Dated workflow corrections add independent valid-time and recorded-time inspection. The guard and observation commands preserve exact assessment identity and scoped revalidation receipts.",
       "narrative": [
         {
           "locator": "line:1-24",
@@ -83972,9 +83996,18 @@
           ]
         },
         {
-          "locator": "line:58-98",
-          "sha256": "1834651e554253a32c25c014e72532c219d6d1f6d00ddfa73506c11791d737df",
+          "locator": "line:58-95",
+          "sha256": "83a4b2fa1ace2c0dc61ef6466250d902b87f319b382aeff59eaace55b37df241",
           "excerpt": "## Record and inspect a dated correction\n\nOn a new proposal, set `--valid-from` and `--valid-until` for the interval\nwhere its reviewed workflow applies. The st",
+          "families": [
+            "workflow-memory",
+            "accounting"
+          ]
+        },
+        {
+          "locator": "line:96-158",
+          "sha256": "0a4f828a8b79b2cbf0d9050f1a0141c4871e91e6f627f6fab5862a882b56f7e5",
+          "excerpt": "## Check an approved workflow on a specific target\n\nBind an explicit guard to the accepted revision. Use a stable repository target\nsuch as `installed` or `stag",
           "families": [
             "workflow-memory",
             "accounting"
@@ -85673,11 +85706,12 @@
       "key": "object-memory:MG04.4",
       "requirement_sha256": "88e6f2b31659441a781df4342b667c9c3931e4be8c939f051f62e99eeb200635",
       "families": [
-        "object-memory"
+        "object-memory",
+        "workflow-memory"
       ],
-      "status": "planned",
-      "assessment": "Requirement: Evaluate and invalidate applicability guards. All 32 MG stages and R01-R32/A01-A32 remain not_started/not_run. Registered context triples are not per-object memory graphs, effective Ember policy, accepted memory or federation.",
-      "next_action": "For MG04.4 (Evaluate and invalidate applicability guards): Follow existing MG dependency cut starting with MG01 identity/contracts; preserve one PostgreSQL authority and no telemetry recursion."
+      "status": "partial",
+      "assessment": "The approved-workflow subset supports constrained checked predicates, exact cached inputs, indexed dependency revalidation and explicit linked-need reopening.",
+      "next_action": "Connect authenticated collection and revalidation workers, then extend the same current eligibility policy to generic claim and recall surfaces."
     },
     {
       "key": "object-memory:MG05.1",
