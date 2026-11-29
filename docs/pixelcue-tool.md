@@ -104,6 +104,11 @@ before starting the native worker; drive automount policy stays under the
 existing host administrator's control. Native result bytes remain in the same
 content-addressed artifact store read by the Windows service.
 
+Windows result reads open the existing object with a native handle, refuse
+reparse points and changed canonical paths, and deny write/delete sharing during
+verification. Whole-object and bounded-range reads retain the same independent
+size and complete SHA-256 checks used by the Linux artifact owner.
+
 ![Actual confined OCR-guided canvas fixture](images/app-understanding-canvas.jpg)
 
 *Original fixture acceptance from the app workflow, separate from native

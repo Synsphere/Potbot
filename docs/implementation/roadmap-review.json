@@ -2724,7 +2724,7 @@
         {
           "path": "src/potbot/persistence/artifacts.py",
           "symbol": "LocalArtifactBackend",
-          "sha256": "014ee0ae79f3ceb16a999c6bd5777e5bb9188f005000af75dad0bf5156d93143",
+          "sha256": "e74f2e80fd64f1b02c9ac14ac823a95290d6174c8ae7e9eb5abad332eba7509c",
           "symbol_sha256": "5c47359674750919d1b1735545ec15c3783e9b8a8e49fb24046f389b92363df5",
           "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior. U04-T follow-on: Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior."
         },
@@ -82976,7 +82976,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "013131dc8a77086417f37a2669caf766c497dad464a9b7d19020b9ffcf4e0f2f",
+      "sha256": "ea24036fc0f4283e7149814f0be1329f51e21c9d8a0ab8515636879f371c255a",
       "families": [
         "tool-schema",
         "models",
@@ -83006,8 +83006,8 @@
           ]
         },
         {
-          "locator": "line:61-112",
-          "sha256": "9d31b34e0c190347d8c0bbc053312efbcf466295de75073226854f865c1947bc",
+          "locator": "line:61-117",
+          "sha256": "317dfca3730bd67deb7df7454ee081834862b31d21d7bff0c7ba54b4a4cd9ee5",
           "excerpt": "## Production job registration\n\nThe ordinary native job worker recognises the exact PixelCue operation,\nentrypoint and semantic ports. Its loader calls `install",
           "families": [
             "tool-schema",
@@ -83016,7 +83016,7 @@
           ]
         },
         {
-          "locator": "line:113-156",
+          "locator": "line:118-161",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
           "families": [
@@ -83026,7 +83026,7 @@
           ]
         },
         {
-          "locator": "line:157-175",
+          "locator": "line:162-180",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
           "families": [
@@ -83036,7 +83036,7 @@
           ]
         },
         {
-          "locator": "line:176-200",
+          "locator": "line:181-205",
           "sha256": "c340440f698dd4a9cd75b06552df8a32eb26e741a8e8a4d69474b01d2d134ed4",
           "excerpt": "## Result and interpretation\n\nThe typed `potbot.pixelcue-analysis/1` result contains source name/hash/size,\nPixelCue version, completed/partial state, explicit ",
           "families": [
@@ -83046,7 +83046,7 @@
           ]
         },
         {
-          "locator": "line:201-224",
+          "locator": "line:206-229",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
           "families": [
@@ -96283,7 +96283,7 @@
         {
           "path": "src/potbot/persistence/artifacts.py",
           "symbol": "LocalArtifactBackend",
-          "sha256": "014ee0ae79f3ceb16a999c6bd5777e5bb9188f005000af75dad0bf5156d93143",
+          "sha256": "e74f2e80fd64f1b02c9ac14ac823a95290d6174c8ae7e9eb5abad332eba7509c",
           "symbol_sha256": "5c47359674750919d1b1735545ec15c3783e9b8a8e49fb24046f389b92363df5",
           "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior."
         },
