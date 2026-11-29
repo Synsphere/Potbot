@@ -12,7 +12,6 @@ import io
 import os
 import re
 import stat
-import tempfile
 import zipfile
 from dataclasses import asdict
 from pathlib import Path
@@ -22,6 +21,7 @@ from potbot.domain.remote_provisioning import document
 from potbot.syn_release.contracts import inspect_requirements, inspect_wheel
 from potbot.tools.remote_preflight import ReleasePin
 from potbot.tools.remote_ssh import RemoteFailure
+from potbot.tools.temporary import TemporaryDirectory
 
 MAX_PAYLOAD = 64 * 1024 * 1024
 
@@ -115,7 +115,7 @@ class NativeReleaseCache:
             primary = 0
             with (
                 zipfile.ZipFile(io.BytesIO(payload)) as archive,
-                tempfile.TemporaryDirectory(prefix="verified-", dir=self.directory) as temporary,
+                TemporaryDirectory(prefix="verified-", dir=self.directory) as temporary,
             ):
                 entries = archive.infolist()
                 if len(entries) != len(records) or {

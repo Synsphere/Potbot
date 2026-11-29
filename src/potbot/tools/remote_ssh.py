@@ -8,7 +8,6 @@ import secrets
 import shlex
 import stat
 import subprocess
-import tempfile
 import threading
 import time
 import zlib
@@ -23,6 +22,7 @@ from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.domain.remote_provisioning import document, inspection
 from potbot.domain.remote_workspaces import RemoteNode
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.tools.temporary import TemporaryDirectory
 
 MAX_PACKET = 96 * 1024 * 1024
 
@@ -198,7 +198,7 @@ class OpenSSH:
         self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         if self.directory.resolve(strict=True) != self.directory:
             raise RemoteFailure("native_private_storage_redirected")
-        with tempfile.TemporaryDirectory(prefix="ssh-", dir=self.directory) as temporary:
+        with TemporaryDirectory(prefix="ssh-", dir=self.directory) as temporary:
             known = Path(temporary) / "known_hosts"
             alias = "potbot-" + node.id.hex + "-" + str(node.generation)
             known.write_text(alias + " " + node.ssh_public_key + "\n", encoding="ascii")

@@ -5894,8 +5894,8 @@
         {
           "path": "src/potbot/tools/remote_ssh.py",
           "symbol": "OpenSSH",
-          "sha256": "f96d76ac984ecd0386b2ea3e6f673285fb88c487cb5f92dbff1910eb692c8d4a",
-          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs."
+          "sha256": "90bcd36680cfea78a1fc8e4697eeba3298cefc05034c52ed18efccd301ce3e7c",
+          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "src/potbot/tools/remote_provisioner.py",
@@ -5906,8 +5906,8 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "338cfd42650c99c3c7ac5ae3dd28386ec4995a2b3f916964757b8d52be6392b8",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply."
+          "sha256": "b85b587e0c9a539dfbc492a3c0687f9994ab4c167846751ff718726f37360aa6",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
@@ -5974,8 +5974,8 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "95b1b5faa64c7c4d0af2d6a598911f87301918e6c12b3c40a1127986ebcc7faf",
-          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "f1369ff54a9bc222e6c2189a4f30d34c6081ce51cdf44b5ae6b4c3e117c5bc3b",
+          "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
         }
       ]
     },
@@ -98655,7 +98655,7 @@
         {
           "path": "src/potbot/tools/remote_ssh.py",
           "symbol": "OpenSSH",
-          "sha256": "f96d76ac984ecd0386b2ea3e6f673285fb88c487cb5f92dbff1910eb692c8d4a",
+          "sha256": "90bcd36680cfea78a1fc8e4697eeba3298cefc05034c52ed18efccd301ce3e7c",
           "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs."
         },
         {
@@ -98667,7 +98667,7 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "338cfd42650c99c3c7ac5ae3dd28386ec4995a2b3f916964757b8d52be6392b8",
+          "sha256": "b85b587e0c9a539dfbc492a3c0687f9994ab4c167846751ff718726f37360aa6",
           "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply."
         },
         {
@@ -98705,7 +98705,7 @@
         {
           "path": "tests/integration/test_native_prepare_ssh.py",
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
-          "sha256": "95b1b5faa64c7c4d0af2d6a598911f87301918e6c12b3c40a1127986ebcc7faf",
+          "sha256": "f1369ff54a9bc222e6c2189a4f30d34c6081ce51cdf44b5ae6b4c3e117c5bc3b",
           "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification."
         }
       ],

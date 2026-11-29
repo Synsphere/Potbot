@@ -25,6 +25,7 @@ from potbot.persistence.database import admin_connection
 from potbot.tools.remote_provisioner import NativeProvisioner
 from potbot.tools.remote_release_material import NativeReleaseCache
 from potbot.tools.remote_ssh import OpenSSH, RemoteFailure, bind_identity
+from potbot.tools.temporary import TemporaryDirectory
 from tests.integration.test_live_controls import SETUP
 from tests.integration.test_remote_workspaces import _owners
 from tests.remote_provisioning_fixtures import (
@@ -43,15 +44,17 @@ pytestmark = [
 ]
 
 
-def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_path):
+def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_path, request):
     assert os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("RUNNER_OS") == "Linux"
     import pwd
 
     with pytest.raises(KeyError):
         pwd.getpwnam("potbot-node")
     _owners(app_env)
-    fixture = tmp_path / "ssh"
-    fixture.mkdir(mode=0o700)
+    # StrictModes checks ancestors too: authorized keys must not live below /tmp.
+    owned_keys = TemporaryDirectory(prefix="potbot-ssh-fixture-", dir=Path.home())
+    request.addfinalizer(owned_keys.cleanup)
+    fixture = Path(owned_keys.name)
     client_key, host_key = fixture / "client", fixture / "server"
     for key in (client_key, host_key):
         subprocess.run(
@@ -124,10 +127,10 @@ def test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery(app_env, tmp_pat
         operations = RemoteProvisioning(app_env.db)
         operations.request(app_env.context, selected, SETUP)
         inspected = operator.process(selected["requestId"])
-        assert inspected["state"] == "inspected", (
-            inspected["reason"],
-            server_log.read_bytes()[:8192].decode(errors="replace"),
-        )
+        if inspected["state"] != "inspected":
+            pytest.fail(
+                inspected["reason"] + "\n" + server_log.read_bytes()[:8192].decode(errors="replace")
+            )
         assert inspected["receipt"]["observation"]["systemd_running"]
         accepted = prepare_review(inspected)
         accepted["input"]["releases"] = releases
