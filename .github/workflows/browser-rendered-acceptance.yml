@@ -56,6 +56,7 @@ jobs:
       POTBOT_RUN_BROWSER_RENDERED: '1'
       POTBOT_BROWSER_TEST_BINARY: engine
       POTBOT_BROWSER_LIVE_PROFILE: ${{ matrix.profile }}
+      POTBOT_BROWSER_RENDERED_CAPTURE_DIR: ${{ github.workspace }}/artifacts/browser-rendered/captures
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

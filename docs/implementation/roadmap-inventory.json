@@ -263,6 +263,20 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/images/native-inventory-details-models.png",
+      "sha256": "de89b76dd285e24e2ce19209dbf1e8e52e8afe0c972e67ef95c4474312504125",
+      "bytes": 68669,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-inventory-details-tools.png",
+      "sha256": "4c1c93e202337fa778decd8939a3828e49f97b2d8aab6c64060361fec12dc64f",
+      "bytes": 72033,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/images/native-settings-appearance.png",
       "sha256": "a03c5faf0c6cbca97419f65507b6099301eb0fe81ca34429f5452fe97059194a",
       "bytes": 43169,
@@ -1125,6 +1139,16 @@
       "text_sha256": "6b80a3c8f509ee557db97d18a89f89f3f8297196c4474458963dc0b10deb71a2",
       "characters": 7594,
       "lines": 127,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "sha256": "93ee5e94dddf583c8f40ba1c8e27103926bf1c68ea9d473bda20616e26f67f38",
+      "bytes": 5630,
+      "kind": "narrative_text",
+      "text_sha256": "93ee5e94dddf583c8f40ba1c8e27103926bf1c68ea9d473bda20616e26f67f38",
+      "characters": 5630,
+      "lines": 95,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36899,12 +36923,12 @@
     },
     {
       "path": ".github/workflows/browser-rendered-acceptance.yml",
-      "sha256": "25032f0485e5cedf0b34e2fbfcf21786a676662e0e63ecf8b6ad91ebde0c3af8",
-      "bytes": 6007,
+      "sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
+      "bytes": 6110,
       "kind": "narrative_text",
-      "text_sha256": "25032f0485e5cedf0b34e2fbfcf21786a676662e0e63ecf8b6ad91ebde0c3af8",
-      "characters": 6007,
-      "lines": 136,
+      "text_sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
+      "characters": 6110,
+      "lines": 137,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37019,12 +37043,12 @@
     },
     {
       "path": ".github/workflows/live-controls.yml",
-      "sha256": "ae9b7a12960b44e97bd0b51c9bfb301bc7d00bdcf752d499d8745725bfb155c0",
-      "bytes": 8038,
+      "sha256": "3c96ce16f1f5baa1933058e9aa56cccfea4a2a472c6872c3f62c7908704d84a4",
+      "bytes": 8102,
       "kind": "narrative_text",
-      "text_sha256": "ae9b7a12960b44e97bd0b51c9bfb301bc7d00bdcf752d499d8745725bfb155c0",
-      "characters": 8038,
-      "lines": 143,
+      "text_sha256": "3c96ce16f1f5baa1933058e9aa56cccfea4a2a472c6872c3f62c7908704d84a4",
+      "characters": 8102,
+      "lines": 144,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37049,12 +37073,12 @@
     },
     {
       "path": ".github/workflows/native-settings.yml",
-      "sha256": "3f5819c204f06a57a3300d4ce98120cad3d14f70c58605751f4221d531c9a619",
-      "bytes": 7630,
+      "sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
+      "bytes": 8441,
       "kind": "narrative_text",
-      "text_sha256": "3f5819c204f06a57a3300d4ce98120cad3d14f70c58605751f4221d531c9a619",
-      "characters": 7630,
-      "lines": 142,
+      "text_sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
+      "characters": 8441,
+      "lines": 150,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37388,7 +37412,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d7a22c07781544379d99aaf5e348b2b6835a9360c0b73450a276c0faafc3cb56",
+  "review_sha256": "28df1833837c2c34d573c919f6d09964f30593fcaf2028fd6fb7c8e830335215",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -116706,6 +116730,42 @@
       ]
     },
     {
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "locator": "line:1-14",
+      "sha256": "7d6aa8b90820217b4a382791da5b6403d261a5b2bc405fd2d03e5b4bb0283db6",
+      "excerpt": "# Model file sets and installed tool details in the Python GUI\n\nOpen **Models** or **Tools** in the Python desktop and choose **Refresh**. The\nselected workspac",
+      "review_families": [
+        "native-inventory-metadata"
+      ]
+    },
+    {
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "locator": "line:15-34",
+      "sha256": "4df470219d32b3cc992255e1ded56a596778e3758dcb6798496159c66a0e90aa",
+      "excerpt": "## Model details\n\nFor GGUF, Safetensors, ONNX and PyTorch `.bin` file observations, an adjacent\n`config.json` can report model type, architecture names, dtype, ",
+      "review_families": [
+        "native-inventory-metadata"
+      ]
+    },
+    {
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "locator": "line:35-53",
+      "sha256": "0ceaff041c7cc4b61fe186289d8a4e930daaa4205736fb48b3a675eec76e49d0",
+      "excerpt": "## Tool details\n\n![Declared Python dependencies and command names](../images/native-inventory-details-tools.png)\n\n*Actual Qt fixture capture from the same Windo",
+      "review_families": [
+        "native-inventory-metadata"
+      ]
+    },
+    {
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "locator": "line:54-95",
+      "sha256": "06ab501dffe614b058a2ea81748ea39cc3281bb06ff23efbb80f3b045c0b3be4",
+      "excerpt": "## Inspection boundaries and API compatibility\n\nThe native operator still supplies the existing workspace-bound\n`potbot-local-inventory/v1` profile to the backe",
+      "review_families": [
+        "native-inventory-metadata"
+      ]
+    },
+    {
       "source": "docs/implementation/ci-postgres-partitions.md",
       "locator": "line:1-69",
       "sha256": "46be370d18fcbd175da496cf9db6558c5d5118f18a6366d68e1dfbaf59862687",
@@ -125638,7 +125698,9 @@
       "review_families": [
         "recovery",
         "models",
-        "downloads"
+        "downloads",
+        "devices",
+        "syn-release"
       ]
     },
     {
@@ -125649,7 +125711,9 @@
       "review_families": [
         "recovery",
         "models",
-        "downloads"
+        "downloads",
+        "devices",
+        "syn-release"
       ]
     },
     {
@@ -129601,8 +129665,8 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "345a38ac52a7e92c2dd295e696c3fe0d9b42fc83fd3237429788e246040656a3",
-          "basis": "inspected integration owner; not whole-requirement implementation proof"
+          "sha256": "2286174c2295b39a4f22adec625fb1b041356beddf17521bcf5924d27aa097b7",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution."
         },
         {
           "path": "src/potbot/api/ui_operations.py",
@@ -129945,8 +130009,8 @@
         {
           "path": "tests/unit/test_tool_inventory.py",
           "symbol": "test_every_committed_python_path_has_an_explicit_source_inventory_owner",
-          "sha256": "f122b011c1e0a305db43495eb678bdc087a294696e4fdba3649949a5fd1d6801",
-          "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification."
+          "sha256": "ba0610ce0ea675ceda80dd9f12cb11608a77684edba9eaa258f84ba81af621b6",
+          "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification. Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed."
         }
       ],
       "assessment": "The merged U04-C read-only catalogue and partial linked accounting are retained. U04-E completes the supported operation workbench: signed worker eligibility, explicit one-check/one-run launch, current dispatch revalidation, owned progress, cancellation and verified results for existing native Cog and hosted model handlers. Fixture/database acceptance does not qualify a deployed host or live provider. U04-A adds acquired skill installation/control records and the complete portable-data workshop while retaining conservative operation readiness. Actual imported Context reads independently verify the current signed approval and complete package. U04-X follow-on: adds a complete executable acquisition workbench while keeping pretest records outside operation readiness and reporting withdrawn installations as unavailable. Released records still require existing task, Cog, credential and resource admission. U04-D follow-on: completes the supported source-to-acquisition review: bounded curated/ClawHub/skills.sh/MCP observations, independent source/publisher admission, deterministic task search, verified installed-skill preference, exact package/recipe inspection, sandbox prerequisite measurements and same-transaction U04-A/U04-X handoffs. Every candidate remains non-executable. U04-M follow-on: adds a principal-scoped retained live MCP catalogue with exact definitions, currentness, admitted configured-tool matching and metadata-only references. Registry discovery remains separate from installed owner and task execution authority. U04-Q follow-on: binds admitted qualification suites to exact installed discovery references and existing task, repository and semantic-release identities. Newer active or failed attempts prevent older reports from appearing current. U04-S follow-on: composes current retained registry observations, installed operations and configured live MCP references into one bounded task-bound corpus with progressive existing-owner inspection and exact reviewed handoffs. U04-T follow-on: adds verified canonical Cog descriptions and ports plus the hosted-generation handler description to existing discovery sources, then preserves the exact selected owner through execution review. Current root installer/desktop modules now reuse explicit startup/persistence owners; a committed-path namespace regression catches later omissions before the full PostgreSQL lane. No fallback owner or runtime qualification is added.",
@@ -130040,7 +130104,7 @@
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
           "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
-          "basis": "Source inspection of the installed debugger service and its focused tests Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -131893,8 +131957,8 @@
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "9807c230ce3009ceb4da64d92170ac49eeae8a377a8554061f7942458d9f9725",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran."
+          "sha256": "0f85632e69ce8d3211a1396f03ad851f815913b9deb33fe6640573820a01b697",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
           "path": "src/potbot/tools/syn_browser_route.py",
@@ -131937,8 +132001,8 @@
         {
           "path": "tests/unit/test_browser_capture_recovery.py",
           "symbol": "test_capture_timeout_fences_subsequent_requests",
-          "sha256": "70d27849644faa1b8f525a80a3367037bff17d99ad305d64df30bc6babf55d17",
-          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open."
+          "sha256": "cd9ac259b2cf8e04dcdd97f5565cad24bbd9c1b769692b5cdaa4e589a9d7152c",
+          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
           "path": "tests/unit/test_app_understanding.py",
@@ -132827,7 +132891,7 @@
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
           "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -133269,6 +133333,75 @@
           "basis": "Actual PostgreSQL original-attempt replay and changed-manifest conflict."
         }
       ]
+    },
+    {
+      "id": "native-inventory-metadata",
+      "owners": [
+        "U01",
+        "U02",
+        "U04",
+        "U07",
+        "U16"
+      ],
+      "status": "implemented_unqualified",
+      "code": [
+        {
+          "path": "src/potbot/tools/inventory_details.py",
+          "symbol": "MetadataInspection",
+          "sha256": "6080648aa70bd7f529cdb8128de36af0add282ded4b65fce202a2cfba501d6e7",
+          "basis": "Bounded allowlisted sidecars and package headers; payloads and commands are not executed."
+        },
+        {
+          "path": "src/potbot/domain/inventory_details.py",
+          "symbol": "project_metadata",
+          "sha256": "5eab2b54ebea3aca752c6497e5cd9db41fcbd818abe70e11beb38764ba46b0c9",
+          "basis": "Public metadata projection refuses inconsistent completeness and omits unknown fields."
+        },
+        {
+          "path": "src/potbot/controller/settings.py",
+          "symbol": "SettingsService",
+          "sha256": "4b9c72a061564197511b1880fef01045cea584b1487d6ee70a46180d420f0cc9",
+          "basis": "Existing workspace authorization and inventory APIs, with an explicit bounded response subset."
+        },
+        {
+          "path": "src/potbot/desktop_settings.py",
+          "symbol": "create_settings_widget",
+          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/unit/test_inventory_details.py",
+          "symbol": "test_model_metadata_and_missing_shards_never_read_weight_bytes",
+          "sha256": "bc84c98757d176aaa4c72d2208ceff742ab74747dda2d985eadcde9d42f26a8f",
+          "basis": "Real temporary files and explicit no-execution guards; not model loading."
+        },
+        {
+          "path": "tests/unit/test_inventory_response_bound.py",
+          "symbol": "test_large_metadata_is_a_bounded_subset_that_the_native_client_accepts",
+          "sha256": "4f9055dac1e65212fc1262cf6e671901b8d08d014b20c790f81a64673959c5e1",
+          "basis": "Both model and tool response limits retain a valid native projection."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
+        },
+        {
+          "path": "tests/integration/test_desktop_settings.py",
+          "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
+          "sha256": "6a1ab1148f0704a3c70b3c6b6b81ce50862558647ca7a289406bc4c91273bd2a",
+          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
+        }
+      ],
+      "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission.",
+      "support_scope": "112 combined inventory/live-control Windows cases passed under Python 3.12.13; 85 inventory/desktop cases passed under Python 3.14. Eight web projections also passed. The original Python 3.12 worker-thread GC crash was reproduced before the fixture fix. Exact-head Windows/Linux and genuine PostgreSQL CI receipts remain separate, as do installed-host and inference qualification.",
+      "remaining": [
+        "Reviewed artifact registration, execution probes and installation remain separate native lifecycle work; manual accessibility and installed-host acceptance remain open."
+      ],
+      "next_action": "Inspect exact-source native and PostgreSQL CI receipts, then extend the existing reviewed model/tool lifecycle owners."
     }
   ]
 }

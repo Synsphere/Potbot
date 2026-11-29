@@ -2224,8 +2224,8 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "345a38ac52a7e92c2dd295e696c3fe0d9b42fc83fd3237429788e246040656a3",
-          "basis": "inspected integration owner; not whole-requirement implementation proof"
+          "sha256": "2286174c2295b39a4f22adec625fb1b041356beddf17521bcf5924d27aa097b7",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution."
         },
         {
           "path": "src/potbot/api/ui_operations.py",
@@ -2568,8 +2568,8 @@
         {
           "path": "tests/unit/test_tool_inventory.py",
           "symbol": "test_every_committed_python_path_has_an_explicit_source_inventory_owner",
-          "sha256": "f122b011c1e0a305db43495eb678bdc087a294696e4fdba3649949a5fd1d6801",
-          "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification."
+          "sha256": "ba0610ce0ea675ceda80dd9f12cb11608a77684edba9eaa258f84ba81af621b6",
+          "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification. Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed."
         }
       ],
       "assessment": "The merged U04-C read-only catalogue and partial linked accounting are retained. U04-E completes the supported operation workbench: signed worker eligibility, explicit one-check/one-run launch, current dispatch revalidation, owned progress, cancellation and verified results for existing native Cog and hosted model handlers. Fixture/database acceptance does not qualify a deployed host or live provider. U04-A adds acquired skill installation/control records and the complete portable-data workshop while retaining conservative operation readiness. Actual imported Context reads independently verify the current signed approval and complete package. U04-X follow-on: adds a complete executable acquisition workbench while keeping pretest records outside operation readiness and reporting withdrawn installations as unavailable. Released records still require existing task, Cog, credential and resource admission. U04-D follow-on: completes the supported source-to-acquisition review: bounded curated/ClawHub/skills.sh/MCP observations, independent source/publisher admission, deterministic task search, verified installed-skill preference, exact package/recipe inspection, sandbox prerequisite measurements and same-transaction U04-A/U04-X handoffs. Every candidate remains non-executable. U04-M follow-on: adds a principal-scoped retained live MCP catalogue with exact definitions, currentness, admitted configured-tool matching and metadata-only references. Registry discovery remains separate from installed owner and task execution authority. U04-Q follow-on: binds admitted qualification suites to exact installed discovery references and existing task, repository and semantic-release identities. Newer active or failed attempts prevent older reports from appearing current. U04-S follow-on: composes current retained registry observations, installed operations and configured live MCP references into one bounded task-bound corpus with progressive existing-owner inspection and exact reviewed handoffs. U04-T follow-on: adds verified canonical Cog descriptions and ports plus the hosted-generation handler description to existing discovery sources, then preserves the exact selected owner through execution review. Current root installer/desktop modules now reuse explicit startup/persistence owners; a committed-path namespace regression catches later omissions before the full PostgreSQL lane. No fallback owner or runtime qualification is added.",
@@ -2663,7 +2663,7 @@
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
           "sha256": "81a662ef50bf01f47ac5a98cee3cb01d949d59ac4ac431a7d62d6ed008f1f395",
-          "basis": "Source inspection of the installed debugger service and its focused tests Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -4516,8 +4516,8 @@
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "9807c230ce3009ceb4da64d92170ac49eeae8a377a8554061f7942458d9f9725",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran."
+          "sha256": "0f85632e69ce8d3211a1396f03ad851f815913b9deb33fe6640573820a01b697",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
           "path": "src/potbot/tools/syn_browser_route.py",
@@ -4560,8 +4560,8 @@
         {
           "path": "tests/unit/test_browser_capture_recovery.py",
           "symbol": "test_capture_timeout_fences_subsequent_requests",
-          "sha256": "70d27849644faa1b8f525a80a3367037bff17d99ad305d64df30bc6babf55d17",
-          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open."
+          "sha256": "cd9ac259b2cf8e04dcdd97f5565cad24bbd9c1b769692b5cdaa4e589a9d7152c",
+          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
           "path": "tests/unit/test_app_understanding.py",
@@ -5403,7 +5403,7 @@
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
         }
       ],
-      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1–16 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished.",
+      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished.",
       "support_scope": "Current fixture, judge/calibration and ledger definitions, not completed B00-B10 external benchmark campaigns. U04-D follow-on: The deterministic forty-request discovery set checks class selection and hard exclusions, with adversarial name/popularity/keyword repetition and exact installed-owner preference. These retrieval fixtures are not general reasoning, tool execution or task-success benchmarks. U04-Q follow-on: Failed assertions, peer errors, malformed/changed outputs and missing stopped evidence cannot produce a successful task report. Server-provided success flags and hashes are not independent expected results. U04-S follow-on: Retrieval score, installation and provider-authored text are not general success measurements. Passing synthetic fixtures do not substitute for independent deployed model/task evidence. U04-T follow-on: Passing applies only to fixed assertions. It does not complete a whole task, independently qualify a deployed provider/host, or turn a truncated UI preview into outcome evidence. T05-A follow-on: Supported means verified cited-source agreement only. Different values remain unresolved; retrieval time does not replace publication time, and no need or task is automatically resolved.",
       "remaining": [
         "Freeze chronological tasks, independent graders, exact returned patch and real cost/time/resource provenance",
@@ -5450,7 +5450,7 @@
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
           "sha256": "f3c835b944415cbd971fd122534f0ca9d73bcce5804ec92c19932bd422d92785",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -5892,6 +5892,75 @@
           "basis": "Actual PostgreSQL original-attempt replay and changed-manifest conflict."
         }
       ]
+    },
+    {
+      "id": "native-inventory-metadata",
+      "owners": [
+        "U01",
+        "U02",
+        "U04",
+        "U07",
+        "U16"
+      ],
+      "status": "implemented_unqualified",
+      "code": [
+        {
+          "path": "src/potbot/tools/inventory_details.py",
+          "symbol": "MetadataInspection",
+          "sha256": "6080648aa70bd7f529cdb8128de36af0add282ded4b65fce202a2cfba501d6e7",
+          "basis": "Bounded allowlisted sidecars and package headers; payloads and commands are not executed."
+        },
+        {
+          "path": "src/potbot/domain/inventory_details.py",
+          "symbol": "project_metadata",
+          "sha256": "5eab2b54ebea3aca752c6497e5cd9db41fcbd818abe70e11beb38764ba46b0c9",
+          "basis": "Public metadata projection refuses inconsistent completeness and omits unknown fields."
+        },
+        {
+          "path": "src/potbot/controller/settings.py",
+          "symbol": "SettingsService",
+          "sha256": "4b9c72a061564197511b1880fef01045cea584b1487d6ee70a46180d420f0cc9",
+          "basis": "Existing workspace authorization and inventory APIs, with an explicit bounded response subset."
+        },
+        {
+          "path": "src/potbot/desktop_settings.py",
+          "symbol": "create_settings_widget",
+          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/unit/test_inventory_details.py",
+          "symbol": "test_model_metadata_and_missing_shards_never_read_weight_bytes",
+          "sha256": "bc84c98757d176aaa4c72d2208ceff742ab74747dda2d985eadcde9d42f26a8f",
+          "basis": "Real temporary files and explicit no-execution guards; not model loading."
+        },
+        {
+          "path": "tests/unit/test_inventory_response_bound.py",
+          "symbol": "test_large_metadata_is_a_bounded_subset_that_the_native_client_accepts",
+          "sha256": "4f9055dac1e65212fc1262cf6e671901b8d08d014b20c790f81a64673959c5e1",
+          "basis": "Both model and tool response limits retain a valid native projection."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
+        },
+        {
+          "path": "tests/integration/test_desktop_settings.py",
+          "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
+          "sha256": "6a1ab1148f0704a3c70b3c6b6b81ce50862558647ca7a289406bc4c91273bd2a",
+          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
+        }
+      ],
+      "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission.",
+      "support_scope": "112 combined inventory/live-control Windows cases passed under Python 3.12.13; 85 inventory/desktop cases passed under Python 3.14. Eight web projections also passed. The original Python 3.12 worker-thread GC crash was reproduced before the fixture fix. Exact-head Windows/Linux and genuine PostgreSQL CI receipts remain separate, as do installed-host and inference qualification.",
+      "remaining": [
+        "Reviewed artifact registration, execution probes and installation remain separate native lifecycle work; manual accessibility and installed-host acceptance remain open."
+      ],
+      "next_action": "Inspect exact-source native and PostgreSQL CI receipts, then extend the existing reviewed model/tool lifecycle owners."
     }
   ],
   "sources": [
@@ -72201,7 +72270,7 @@
         {
           "locator": "line:1-26",
           "sha256": "b17ead570703927dcd429abc65882566b72db5d47f23ac38bf43d66e0f5bc57f",
-          "excerpt": "# Native desktop implementation\n\nPotbot now has two intentional user interfaces:\n\n- **Native local Qt 6 client** — the default local surface on Windows, macOS a",
+          "excerpt": "# Native desktop implementation\n\nPotbot now has two intentional user interfaces:\n\n- **Native local Qt 6 client** \u2014 the default local surface on Windows, macOS a",
           "families": [
             "frontend",
             "recovery"
@@ -76426,7 +76495,7 @@
         {
           "locator": "line:45-208",
           "sha256": "535f53b812e2861b68a5f26913b82d310e59e1aeb4d109dfaa142254e784a6cc",
-          "excerpt": "## Current delivery order — 18 November 2026\n\nThe current batch finishes the remaining supported T05 implementation with\n[T05-B specialist research](t05-b-speci",
+          "excerpt": "## Current delivery order \u2014 18 November 2026\n\nThe current batch finishes the remaining supported T05 implementation with\n[T05-B specialist research](t05-b-speci",
           "families": [
             "audit",
             "durable",
@@ -76501,7 +76570,7 @@
         {
           "locator": "line:275-280",
           "sha256": "092663dafe878c1956a3843788aa7a58148603391dc7efc03a2ab4bf50b05224",
-          "excerpt": "### Wave 0 — Inventory, reconcile and pin (U00)\n\nPin current main SHA. Enumerate every `docs/` plan, issue, PR, stage-status document and CI acceptance job. Bui",
+          "excerpt": "### Wave 0 \u2014 Inventory, reconcile and pin (U00)\n\nPin current main SHA. Enumerate every `docs/` plan, issue, PR, stage-status document and CI acceptance job. Bui",
           "families": [
             "audit",
             "durable",
@@ -76516,7 +76585,7 @@
         {
           "locator": "line:281-286",
           "sha256": "382e3775074d6d89fbfe589167a208ad320459466fe816e1e619c4a2326bceab",
-          "excerpt": "### Wave 1 — Secure durable foundation (U01–U03, U06)\n\nExtend existing PostgreSQL/Syn execution rather than introducing a second job engine. Add fenced leases, ",
+          "excerpt": "### Wave 1 \u2014 Secure durable foundation (U01\u2013U03, U06)\n\nExtend existing PostgreSQL/Syn execution rather than introducing a second job engine. Add fenced leases, ",
           "families": [
             "audit",
             "durable",
@@ -76531,7 +76600,7 @@
         {
           "locator": "line:287-290",
           "sha256": "ee0b5d377f44b86a968882f762dcddf5486951504484fae6f57bbdc4b5d897cf",
-          "excerpt": "### Wave 2 — Tools, plugins, transport and browser (U04–U05, U11–U12)\n\nComplete existing T01–T04 milestones, typed Cog contracts, debugger, discovery, concurren",
+          "excerpt": "### Wave 2 \u2014 Tools, plugins, transport and browser (U04\u2013U05, U11\u2013U12)\n\nComplete existing T01\u2013T04 milestones, typed Cog contracts, debugger, discovery, concurren",
           "families": [
             "audit",
             "durable",
@@ -76546,7 +76615,7 @@
         {
           "locator": "line:291-294",
           "sha256": "9b8568dc87a1fd913d2775e2cea463e8cc54271de5fdbd471a3846c47413462e",
-          "excerpt": "### Wave 3 — Intelligence and memory (U07–U10)\n\nQualify actual local/hosted models and inference costs. Integrate live multi-model reasoning graphs, scheduling,",
+          "excerpt": "### Wave 3 \u2014 Intelligence and memory (U07\u2013U10)\n\nQualify actual local/hosted models and inference costs. Integrate live multi-model reasoning graphs, scheduling,",
           "families": [
             "audit",
             "durable",
@@ -76561,7 +76630,7 @@
         {
           "locator": "line:295-300",
           "sha256": "9a38ce04ac2df10970d4c69ae459dab6757ed121e4c0135233670ccf0927cca1",
-          "excerpt": "### Wave 4 — Frontend and empirical optimization (U13–U14)\n\nFinish real backend streaming, workspace controls, monitoring sprite, graph checkpoint timeline, pro",
+          "excerpt": "### Wave 4 \u2014 Frontend and empirical optimization (U13\u2013U14)\n\nFinish real backend streaming, workspace controls, monitoring sprite, graph checkpoint timeline, pro",
           "families": [
             "audit",
             "durable",
@@ -76576,7 +76645,7 @@
         {
           "locator": "line:301-306",
           "sha256": "80b60f56644c374154018b6472010f50693d60ee0bd0831560224d401b134c72",
-          "excerpt": "### Wave 5 — Automation and release (U15–U16)\n\nAdd durable event subscriptions, schedules, A2A and channels under the same operator policy. Qualify all supporte",
+          "excerpt": "### Wave 5 \u2014 Automation and release (U15\u2013U16)\n\nAdd durable event subscriptions, schedules, A2A and channels under the same operator policy. Qualify all supporte",
           "families": [
             "audit",
             "durable",
@@ -76681,7 +76750,7 @@
         {
           "locator": "line:407-411",
           "sha256": "c6f1c77f80e48b91c4a197f815afa2760f516f5eff7fc07b87bbbe7ffc5b2197",
-          "excerpt": "## Cross-agent ecosystem compatibility (C00–C09)\n\nAdd the companion [cross-agent compatibility plan](cross-agent-compatibility.md) as a required cross-cutting w",
+          "excerpt": "## Cross-agent ecosystem compatibility (C00\u2013C09)\n\nAdd the companion [cross-agent compatibility plan](cross-agent-compatibility.md) as a required cross-cutting w",
           "families": [
             "audit",
             "durable",
@@ -76696,7 +76765,7 @@
         {
           "locator": "line:412-420",
           "sha256": "a3a63964c24da210b3a841a4fa93e2529b30a3e255e67e78853aea0f4d0192ad",
-          "excerpt": "## External skill ecosystem discovery and native execution (S00–S10)\n\nThe cross-agent C00–C09 programme is extended by [external skill ecosystem integration](po",
+          "excerpt": "## External skill ecosystem discovery and native execution (S00\u2013S10)\n\nThe cross-agent C00\u2013C09 programme is extended by [external skill ecosystem integration](po",
           "families": [
             "audit",
             "durable",
@@ -76711,7 +76780,7 @@
         {
           "locator": "line:421-425",
           "sha256": "28dfd2784d97841df10d40c27bf4c7f21bc278c11ace17b0339a9ee74ece1daa",
-          "excerpt": "## Agent benchmarking and testing (B00–B10)\n\nAdd [Potbot agent benchmarking and testing](potbot-agent-benchmarking-plan.md) as the qualification specification f",
+          "excerpt": "## Agent benchmarking and testing (B00\u2013B10)\n\nAdd [Potbot agent benchmarking and testing](potbot-agent-benchmarking-plan.md) as the qualification specification f",
           "families": [
             "audit",
             "durable",
@@ -79898,10 +79967,12 @@
       "families": [
         "recovery",
         "models",
-        "downloads"
+        "downloads",
+        "devices",
+        "syn-release"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. Current startup text reconciled after main-branch instance/progress, firewall-diagnostic and database-handoff updates. Documentation is not a new runtime witness.",
+      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates. Current startup text reconciled after main-branch instance/progress, firewall-diagnostic and database-handoff updates. Documentation is not a new runtime witness. Current source units retain the audited Xpra startup/shutdown changes and their separate host-acceptance boundary.",
       "narrative": [
         {
           "locator": "line:1-12",
@@ -79910,7 +79981,8 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:13-65",
@@ -79918,8 +79990,11 @@
           "families": [
             "recovery",
             "models",
-            "downloads"
-          ]
+            "downloads",
+            "devices",
+            "syn-release"
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:66-163",
@@ -79927,8 +80002,11 @@
           "families": [
             "recovery",
             "models",
-            "downloads"
-          ]
+            "downloads",
+            "devices",
+            "syn-release"
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:164-218",
@@ -79937,7 +80015,8 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:219-253",
@@ -79946,7 +80025,8 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:254-277",
@@ -79955,7 +80035,8 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:278-291",
@@ -79964,7 +80045,8 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         },
         {
           "locator": "line:292-317",
@@ -79973,7 +80055,8 @@
             "recovery",
             "models",
             "downloads"
-          ]
+          ],
+          "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.; Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Shared library/download admission and verified transfer records are present. Downloaded is not installed, selected, runnable or qualified; caches require the owning project and shared mount policy. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The earlier 4a5f7c1 startup guidance added per-user instance/shutdown ownership and bounded Windows/WSL custody/database firewall handoff. These are source claims with separate actual-host gates."
         }
       ]
     },
@@ -82487,7 +82570,7 @@
         {
           "locator": "line:9-21",
           "sha256": "e9d76da4095ca376886ba3a976621d8da9a89bc5a3911653e94db09355917fcb",
-          "excerpt": "## Open and control a run\n\nUse **Research → Checked reasoning** with the normal authenticated operator session and loopback Potbot controller. Select your exist",
+          "excerpt": "## Open and control a run\n\nUse **Research \u2192 Checked reasoning** with the normal authenticated operator session and loopback Potbot controller. Select your exist",
           "families": [
             "durable",
             "models",
@@ -82728,7 +82811,7 @@
           ],
           "locator": "line:15-39",
           "sha256": "9c3ef18cbc49fe5a167aa3a42a5e9a1a76d26775cf8cf2a48b9b8ebea0369d1e",
-          "excerpt": "## Open the settings workbench\n\nUse **Menu → All settings**, **Local model inventory**, **Local tool inventory**\nor **Workspace swarm**. The workspace selector "
+          "excerpt": "## Open the settings workbench\n\nUse **Menu \u2192 All settings**, **Local model inventory**, **Local tool inventory**\nor **Workspace swarm**. The workspace selector "
         },
         {
           "families": [
@@ -83017,7 +83100,7 @@
         {
           "locator": "line:8-40",
           "sha256": "1f06f0415d44bd9da35b906cb957c69dd3322df3f97ca5e3e4609e882a07087c",
-          "excerpt": "## Edit workspace configuration\n\nIn **Settings**, choose **Live workspace configuration…**. Eight fields can be\noverridden: policy versions, reasoning models, c",
+          "excerpt": "## Edit workspace configuration\n\nIn **Settings**, choose **Live workspace configuration\u2026**. Eight fields can be\noverridden: policy versions, reasoning models, c",
           "families": [
             "frontend",
             "configuration",
@@ -83039,7 +83122,7 @@
         {
           "locator": "line:68-98",
           "sha256": "1220edbd32ccd45cc6cdd2059bde778a060b74d1ad20a7d06c77e5792554771e",
-          "excerpt": "## Drain, restart and inspect completion\n\nOpen **Workspace swarm → Node drain and restart…**. Select a supervised node and\nchoose **Review drain** or **Review r",
+          "excerpt": "## Drain, restart and inspect completion\n\nOpen **Workspace swarm \u2192 Node drain and restart\u2026**. Select a supervised node and\nchoose **Review drain** or **Review r",
           "families": [
             "frontend",
             "configuration",
@@ -83226,6 +83309,73 @@
             "sandbox",
             "skills"
           ]
+        }
+      ]
+    },
+    {
+      "path": "docs/images/native-inventory-details-models.png",
+      "sha256": "de89b76dd285e24e2ce19209dbf1e8e52e8afe0c972e67ef95c4474312504125",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "implemented_unqualified_inventory_metadata",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "narrative": []
+    },
+    {
+      "path": "docs/images/native-inventory-details-tools.png",
+      "sha256": "4c1c93e202337fa778decd8939a3828e49f97b2d8aab6c64060361fec12dc64f",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "implemented_unqualified_inventory_metadata",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "sha256": "93ee5e94dddf583c8f40ba1c8e27103926bf1c68ea9d473bda20616e26f67f38",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "implemented_unqualified_inventory_metadata",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "narrative": [
+        {
+          "locator": "line:1-14",
+          "sha256": "7d6aa8b90820217b4a382791da5b6403d261a5b2bc405fd2d03e5b4bb0283db6",
+          "excerpt": "# Model file sets and installed tool details in the Python GUI\n\nOpen **Models** or **Tools** in the Python desktop and choose **Refresh**. The\nselected workspac",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+        },
+        {
+          "locator": "line:15-34",
+          "sha256": "4df470219d32b3cc992255e1ded56a596778e3758dcb6798496159c66a0e90aa",
+          "excerpt": "## Model details\n\nFor GGUF, Safetensors, ONNX and PyTorch `.bin` file observations, an adjacent\n`config.json` can report model type, architecture names, dtype, ",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+        },
+        {
+          "locator": "line:35-53",
+          "sha256": "0ceaff041c7cc4b61fe186289d8a4e930daaa4205736fb48b3a675eec76e49d0",
+          "excerpt": "## Tool details\n\n![Declared Python dependencies and command names](../images/native-inventory-details-tools.png)\n\n*Actual Qt fixture capture from the same Windo",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+        },
+        {
+          "locator": "line:54-95",
+          "sha256": "06ab501dffe614b058a2ea81748ea39cc3281bb06ff23efbb80f3b045c0b3be4",
+          "excerpt": "## Inspection boundaries and API compatibility\n\nThe native operator still supplies the existing workspace-bound\n`potbot-local-inventory/v1` profile to the backe",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
         }
       ]
     }
@@ -83904,8 +84054,8 @@
         "skills"
       ],
       "status": "partial",
-      "assessment": "Requirement: inventory/pin official specifications and sample package fixtures, mapping existing T01–T48 and C00–C09 milestones (no duplicate infrastructure).. C00-C09 and external-skill S00-S10 require pinned behavioral compatibility. Sampled directory entries and outbound model adapters do not supply cross-agent tool/skill compatibility. Managed skill drafts/releases/resources and controlled shared projections exist. Native authoring is not full OpenClaw/Codex/Claude parsing, hooks, aliases, install or portable execution compatibility. U04-D follow-on: records current primary registry API contracts with strict named fixtures and explicit unsupported behavior; no broader vendor behavioral qualification is inferred.",
-      "next_action": "For S00 (inventory/pin official specifications and sample package fixtures, mapping existing T01–T48 and C00–C09 milestones (no duplicate infrastructure).): Map C/S requirements onto T/U owners; start C00/S00 fixtures without a second registry, scheduler or authorization service. Extend the current skill catalogue and canonical Cog tool gateway under C/S milestones; preserve unsupported reports."
+      "assessment": "Requirement: inventory/pin official specifications and sample package fixtures, mapping existing T01\u2013T48 and C00\u2013C09 milestones (no duplicate infrastructure).. C00-C09 and external-skill S00-S10 require pinned behavioral compatibility. Sampled directory entries and outbound model adapters do not supply cross-agent tool/skill compatibility. Managed skill drafts/releases/resources and controlled shared projections exist. Native authoring is not full OpenClaw/Codex/Claude parsing, hooks, aliases, install or portable execution compatibility. U04-D follow-on: records current primary registry API contracts with strict named fixtures and explicit unsupported behavior; no broader vendor behavioral qualification is inferred.",
+      "next_action": "For S00 (inventory/pin official specifications and sample package fixtures, mapping existing T01\u2013T48 and C00\u2013C09 milestones (no duplicate infrastructure).): Map C/S requirements onto T/U owners; start C00/S00 fixtures without a second registry, scheduler or authorization service. Extend the current skill catalogue and canonical Cog tool gateway under C/S milestones; preserve unsupported reports."
     },
     {
       "key": "external-skills:S01",
@@ -89034,8 +89184,8 @@
         "patches"
       ],
       "status": "partial",
-      "assessment": "Requirement: Multiple reasoners, independent coder candidates, settled work before selection, qualified finding reuse, and composed patches verified as new candidates. Original P057–P071; [Phase 6 controller][phase6], [model prompts][prompt18].. Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial. The scripted patch vertical slice applies bounded text patches to isolated exact states and uses separate baseline/candidate verification. Scripted or agent-authored tests do not establish arbitrary coding capability.",
-      "next_action": "For RD06 (Multiple reasoners, independent coder candidates, settled work before selection, qualified finding reuse, and composed patches verified as new candidates. Original P057–P071; [Phase 6 controller][phase6], [model prompts][prompt18].): Extend PostgresReasoningStore, SteeringInbox and current graph; keep independent verifier and task-wide budgets authoritative. Reuse current candidate verification and immutable manifests; never promote application or source evidence to correctness."
+      "assessment": "Requirement: Multiple reasoners, independent coder candidates, settled work before selection, qualified finding reuse, and composed patches verified as new candidates. Original P057\u2013P071; [Phase 6 controller][phase6], [model prompts][prompt18].. Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial. The scripted patch vertical slice applies bounded text patches to isolated exact states and uses separate baseline/candidate verification. Scripted or agent-authored tests do not establish arbitrary coding capability.",
+      "next_action": "For RD06 (Multiple reasoners, independent coder candidates, settled work before selection, qualified finding reuse, and composed patches verified as new candidates. Original P057\u2013P071; [Phase 6 controller][phase6], [model prompts][prompt18].): Extend PostgresReasoningStore, SteeringInbox and current graph; keep independent verifier and task-wide budgets authoritative. Reuse current candidate verification and immutable manifests; never promote application or source evidence to correctness."
     },
     {
       "key": "recent-development:RD07",
@@ -89064,7 +89214,7 @@
         "research"
       ],
       "status": "partial",
-      "assessment": "Requirement: Repository and external research, libraries/tools/internal workflows, reuse/adapt/build, examples and discriminating experiments. [Reasoning policy][policy], [Phase 7][phase7], original P072–P084.. Immutable repository inspection/audit and solve-graph linkage exist. General external source acquisition, evaluated example adaptation and authoritative need resolution still require admitted providers and independent effect evidence. T05-B/R7.1 follow-on: Adds seven scientific/archive providers with original metadata lineage; independent reuse/adapt/build and substantive coding verification remain separate work.",
+      "assessment": "Requirement: Repository and external research, libraries/tools/internal workflows, reuse/adapt/build, examples and discriminating experiments. [Reasoning policy][policy], [Phase 7][phase7], original P072\u2013P084.. Immutable repository inspection/audit and solve-graph linkage exist. General external source acquisition, evaluated example adaptation and authoritative need resolution still require admitted providers and independent effect evidence. T05-B/R7.1 follow-on: Adds seven scientific/archive providers with original metadata lineage; independent reuse/adapt/build and substantive coding verification remain separate work.",
       "next_action": "Continue R7.2 admitted atomic task scheduling through existing operation discovery, selected execution, graph and budget owners, then R7.3-R7.6 agentic evaluation and routing. New Syn integration, custody/enrollment rollout, transport cutovers and independent Agent installations are deferred at the user's request until Syn is ready for a release; resume by pinning and qualifying the released package. Existing authority checks remain enforced. Live research/provider/account quality, aggregate rate coordination, installed PDF/native host qualification and broader G07 formats retain separate gates. The historical U00 next milestone remains U01-A."
     },
     {
@@ -89198,8 +89348,8 @@
         "compatibility"
       ],
       "status": "partial",
-      "assessment": "Requirement: Browser networking sufficient for admitted real workflows and ecosystem compatibility. [S39 egress/input][egress40], [C00–C09][compat].. Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. C00-C09 and external-skill S00-S10 require pinned behavioral compatibility. Sampled directory entries and outbound model adapters do not supply cross-agent tool/skill compatibility.",
-      "next_action": "For RD21 (Browser networking sufficient for admitted real workflows and ecosystem compatibility. [S39 egress/input][egress40], [C00–C09][compat].): Rerun all four rendered profiles at the final patch commit, then qualify installed multi-Agent Xpra, private cookies/sockets, egress, provenance and operator lifecycle recovery. Map C/S requirements onto T/U owners; start C00/S00 fixtures without a second registry, scheduler or authorization service."
+      "assessment": "Requirement: Browser networking sufficient for admitted real workflows and ecosystem compatibility. [S39 egress/input][egress40], [C00\u2013C09][compat].. Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. C00-C09 and external-skill S00-S10 require pinned behavioral compatibility. Sampled directory entries and outbound model adapters do not supply cross-agent tool/skill compatibility.",
+      "next_action": "For RD21 (Browser networking sufficient for admitted real workflows and ecosystem compatibility. [S39 egress/input][egress40], [C00\u2013C09][compat].): Rerun all four rendered profiles at the final patch commit, then qualify installed multi-Agent Xpra, private cookies/sockets, egress, provenance and operator lifecycle recovery. Map C/S requirements onto T/U owners; start C00/S00 fixtures without a second registry, scheduler or authorization service."
     },
     {
       "key": "recent-development:RD22",
@@ -89272,8 +89422,8 @@
         "memory-admission"
       ],
       "status": "partial",
-      "assessment": "Requirement: Evidence-backed current state, history, disagreements, correction and model-change notifications. [Context stages 4/8][ctxplan], [inspection][ctx45], original P087–P092.. Application context migrations 29-33, registered-object lifecycle, projections, scoped RPC and ordinary worker launch integration exist. Root MODEL/MEMORY and standalone Stage 2 SQLite describe historical development contracts. General immutable memory proposals, accepted-head CAS, bitemporal correction, applicability, feedback/episodes/procedures and deletion-safe lifecycle are retained future requirements. Context triples and vectors do not implement them.",
-      "next_action": "For RD28 (Evidence-backed current state, history, disagreements, correction and model-change notifications. [Context stages 4/8][ctxplan], [inspection][ctx45], original P087–P092.): Extend Stage 10D rather than importing the standalone prototype as the authoritative application store. Build the admitted-memory slice on PostgreSQL/context identities and monitored Cogs; no parallel admission authority."
+      "assessment": "Requirement: Evidence-backed current state, history, disagreements, correction and model-change notifications. [Context stages 4/8][ctxplan], [inspection][ctx45], original P087\u2013P092.. Application context migrations 29-33, registered-object lifecycle, projections, scoped RPC and ordinary worker launch integration exist. Root MODEL/MEMORY and standalone Stage 2 SQLite describe historical development contracts. General immutable memory proposals, accepted-head CAS, bitemporal correction, applicability, feedback/episodes/procedures and deletion-safe lifecycle are retained future requirements. Context triples and vectors do not implement them.",
+      "next_action": "For RD28 (Evidence-backed current state, history, disagreements, correction and model-change notifications. [Context stages 4/8][ctxplan], [inspection][ctx45], original P087\u2013P092.): Extend Stage 10D rather than importing the standalone prototype as the authoritative application store. Build the admitted-memory slice on PostgreSQL/context identities and monitored Cogs; no parallel admission authority."
     },
     {
       "key": "recent-development:RD29",
@@ -89313,8 +89463,8 @@
         "retrieval"
       ],
       "status": "partial",
-      "assessment": "Requirement: Purpose-specific semantic retrieval and explicit applicability. [Vocabulary registry][profiles], [semantic integration][semantics], original P090–P110.. Pinned native Type catalogs, strict typed validation and exact snapshot lookup exist. Seven question profiles, typed descendants, semantic opposition/guards and all-examples completeness remain broader obligations. Standard local/named embedding and exact vector foundations exist, with supervised encoder and explicit immutable encoding identities. Hybrid memory quality, scoped eligibility, ANN and custom learned spaces are not thereby qualified.",
-      "next_action": "For RD32 (Purpose-specific semantic retrieval and explicit applicability. [Vocabulary registry][profiles], [semantic integration][semantics], original P090–P110.): Extend existing catalog and retrieval contracts with exact coverage manifests and semantic conformance, not another Type root. Finish standard-before-custom E01-E06/P095-P110 gates and keep E07-E09 optional experiments separate."
+      "assessment": "Requirement: Purpose-specific semantic retrieval and explicit applicability. [Vocabulary registry][profiles], [semantic integration][semantics], original P090\u2013P110.. Pinned native Type catalogs, strict typed validation and exact snapshot lookup exist. Seven question profiles, typed descendants, semantic opposition/guards and all-examples completeness remain broader obligations. Standard local/named embedding and exact vector foundations exist, with supervised encoder and explicit immutable encoding identities. Hybrid memory quality, scoped eligibility, ANN and custom learned spaces are not thereby qualified.",
+      "next_action": "For RD32 (Purpose-specific semantic retrieval and explicit applicability. [Vocabulary registry][profiles], [semantic integration][semantics], original P090\u2013P110.): Extend existing catalog and retrieval contracts with exact coverage manifests and semantic conformance, not another Type root. Finish standard-before-custom E01-E06/P095-P110 gates and keep E07-E09 optional experiments separate."
     },
     {
       "key": "recent-development:RD33",
@@ -89323,8 +89473,8 @@
         "retrieval"
       ],
       "status": "partial",
-      "assessment": "Requirement: Standard local embeddings first, then measured semantic/custom spaces. [Embeddings][embeddings], [named embeddings][named], addendum E01–E09.. Standard local/named embedding and exact vector foundations exist, with supervised encoder and explicit immutable encoding identities. Hybrid memory quality, scoped eligibility, ANN and custom learned spaces are not thereby qualified.",
-      "next_action": "For RD33 (Standard local embeddings first, then measured semantic/custom spaces. [Embeddings][embeddings], [named embeddings][named], addendum E01–E09.): Finish standard-before-custom E01-E06/P095-P110 gates and keep E07-E09 optional experiments separate."
+      "assessment": "Requirement: Standard local embeddings first, then measured semantic/custom spaces. [Embeddings][embeddings], [named embeddings][named], addendum E01\u2013E09.. Standard local/named embedding and exact vector foundations exist, with supervised encoder and explicit immutable encoding identities. Hybrid memory quality, scoped eligibility, ANN and custom learned spaces are not thereby qualified.",
+      "next_action": "For RD33 (Standard local embeddings first, then measured semantic/custom spaces. [Embeddings][embeddings], [named embeddings][named], addendum E01\u2013E09.): Finish standard-before-custom E01-E06/P095-P110 gates and keep E07-E09 optional experiments separate."
     },
     {
       "key": "recent-development:RD34",
@@ -89333,8 +89483,8 @@
         "memory-admission"
       ],
       "status": "planned",
-      "assessment": "Requirement: Immediate learning and correctable user feedback. Original P111–P117; [memory modernization][modern], [object memory][mg].. General immutable memory proposals, accepted-head CAS, bitemporal correction, applicability, feedback/episodes/procedures and deletion-safe lifecycle are retained future requirements. Context triples and vectors do not implement them.",
-      "next_action": "For RD34 (Immediate learning and correctable user feedback. Original P111–P117; [memory modernization][modern], [object memory][mg].): Build the admitted-memory slice on PostgreSQL/context identities and monitored Cogs; no parallel admission authority."
+      "assessment": "Requirement: Immediate learning and correctable user feedback. Original P111\u2013P117; [memory modernization][modern], [object memory][mg].. General immutable memory proposals, accepted-head CAS, bitemporal correction, applicability, feedback/episodes/procedures and deletion-safe lifecycle are retained future requirements. Context triples and vectors do not implement them.",
+      "next_action": "For RD34 (Immediate learning and correctable user feedback. Original P111\u2013P117; [memory modernization][modern], [object memory][mg].): Build the admitted-memory slice on PostgreSQL/context identities and monitored Cogs; no parallel admission authority."
     },
     {
       "key": "recent-development:RD35",
@@ -89344,8 +89494,8 @@
         "recovery"
       ],
       "status": "partial",
-      "assessment": "Requirement: Qualified accepted memory, targeted invalidation, forgetting and deletion-safe recovery. Original P085–P094/P143–P144; [MG04/MG06][mg].. General immutable memory proposals, accepted-head CAS, bitemporal correction, applicability, feedback/episodes/procedures and deletion-safe lifecycle are retained future requirements. Context triples and vectors do not implement them. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.",
-      "next_action": "For RD35 (Qualified accepted memory, targeted invalidation, forgetting and deletion-safe recovery. Original P085–P094/P143–P144; [MG04/MG06][mg].): Build the admitted-memory slice on PostgreSQL/context identities and monitored Cogs; no parallel admission authority. Retain exact release source/manifest and immutable assets; collect real migration/restore/endurance evidence before baseline certification."
+      "assessment": "Requirement: Qualified accepted memory, targeted invalidation, forgetting and deletion-safe recovery. Original P085\u2013P094/P143\u2013P144; [MG04/MG06][mg].. General immutable memory proposals, accepted-head CAS, bitemporal correction, applicability, feedback/episodes/procedures and deletion-safe lifecycle are retained future requirements. Context triples and vectors do not implement them. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.",
+      "next_action": "For RD35 (Qualified accepted memory, targeted invalidation, forgetting and deletion-safe recovery. Original P085\u2013P094/P143\u2013P144; [MG04/MG06][mg].): Build the admitted-memory slice on PostgreSQL/context identities and monitored Cogs; no parallel admission authority. Retain exact release source/manifest and immutable assets; collect real migration/restore/endurance evidence before baseline certification."
     },
     {
       "key": "recent-development:RD36",
@@ -89364,8 +89514,8 @@
         "evaluation"
       ],
       "status": "partial",
-      "assessment": "Requirement: Model-role comparisons, independent judges, prompt variants, specialists and model/workflow/assumption monitoring. [R6.6][bench23], [R7][atomic24], [B00–B10][bench], original P126–P137.. R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence.",
-      "next_action": "For RD37 (Model-role comparisons, independent judges, prompt variants, specialists and model/workflow/assumption monitoring. [R6.6][bench23], [R7][atomic24], [B00–B10][bench], original P126–P137.): Extend existing evaluation authority and B00-B10 adapters; keep synthetic, live, held-out and unsupported results separate."
+      "assessment": "Requirement: Model-role comparisons, independent judges, prompt variants, specialists and model/workflow/assumption monitoring. [R6.6][bench23], [R7][atomic24], [B00\u2013B10][bench], original P126\u2013P137.. R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence.",
+      "next_action": "For RD37 (Model-role comparisons, independent judges, prompt variants, specialists and model/workflow/assumption monitoring. [R6.6][bench23], [R7][atomic24], [B00\u2013B10][bench], original P126\u2013P137.): Extend existing evaluation authority and B00-B10 adapters; keep synthetic, live, held-out and unsupported results separate."
     },
     {
       "key": "recent-development:RD38",
@@ -89374,8 +89524,8 @@
         "compatibility"
       ],
       "status": "planned",
-      "assessment": "Requirement: OpenClaw/Codex/Claude instructions, skills, tools, hooks/workflows, bidirectional MCP, browser compatibility and external discovery. [C00–C09][compat], [external S00–S10][skills].. C00-C09 and external-skill S00-S10 require pinned behavioral compatibility. Sampled directory entries and outbound model adapters do not supply cross-agent tool/skill compatibility.",
-      "next_action": "For RD38 (OpenClaw/Codex/Claude instructions, skills, tools, hooks/workflows, bidirectional MCP, browser compatibility and external discovery. [C00–C09][compat], [external S00–S10][skills].): Map C/S requirements onto T/U owners; start C00/S00 fixtures without a second registry, scheduler or authorization service."
+      "assessment": "Requirement: OpenClaw/Codex/Claude instructions, skills, tools, hooks/workflows, bidirectional MCP, browser compatibility and external discovery. [C00\u2013C09][compat], [external S00\u2013S10][skills].. C00-C09 and external-skill S00-S10 require pinned behavioral compatibility. Sampled directory entries and outbound model adapters do not supply cross-agent tool/skill compatibility.",
+      "next_action": "For RD38 (OpenClaw/Codex/Claude instructions, skills, tools, hooks/workflows, bidirectional MCP, browser compatibility and external discovery. [C00\u2013C09][compat], [external S00\u2013S10][skills].): Map C/S requirements onto T/U owners; start C00/S00 fixtures without a second registry, scheduler or authorization service."
     },
     {
       "key": "recent-development:RD39",
@@ -89384,8 +89534,8 @@
         "recovery"
       ],
       "status": "partial",
-      "assessment": "Requirement: Complete operational baseline and recoverable release. Original P138–P148/G01–G24; [unified roadmap][unified], [benchmark release gates][bench].. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.",
-      "next_action": "For RD39 (Complete operational baseline and recoverable release. Original P138–P148/G01–G24; [unified roadmap][unified], [benchmark release gates][bench].): Retain exact release source/manifest and immutable assets; collect real migration/restore/endurance evidence before baseline certification."
+      "assessment": "Requirement: Complete operational baseline and recoverable release. Original P138\u2013P148/G01\u2013G24; [unified roadmap][unified], [benchmark release gates][bench].. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required.",
+      "next_action": "For RD39 (Complete operational baseline and recoverable release. Original P138\u2013P148/G01\u2013G24; [unified roadmap][unified], [benchmark release gates][bench].): Retain exact release source/manifest and immutable assets; collect real migration/restore/endurance evidence before baseline certification."
     },
     {
       "key": "semantic-addendum:S01",
@@ -92118,7 +92268,7 @@
       },
       {
         "path": ".github/workflows/browser-rendered-acceptance.yml",
-        "sha256": "25032f0485e5cedf0b34e2fbfcf21786a676662e0e63ecf8b6ad91ebde0c3af8",
+        "sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
         "name": "Browser rendered worker acceptance",
         "state": "active",
         "scope": [
@@ -92128,7 +92278,8 @@
           "Run worker security and evidence-gate regression tests",
           "Exercise real pixels, accessibility, picker, input and worker pipes",
           "Require every rendered case and exact image package pins",
-          "Retain synthetic rendered-worker evidence, not production browser data"
+          "Retain synthetic rendered-worker evidence, not production browser data",
+          "Retains validated before/after and two cold-start viewport JPEGs from each synthetic profile; all four profiles and five rendered cases remain required."
         ],
         "latest_inspected_run": {
           "id": 41524516835,
@@ -92217,7 +92368,8 @@
           "Explicit U04-C unit/API/CLI and PostgreSQL ownership/linked-accounting acceptance with retained JUnit",
           "Dedicated U04-E domain/API/CLI/download and real PostgreSQL controller/worker/HTTP lifecycle acceptance with retained JUnit",
           "Dedicated U04-A portable parser/HTTP/CLI/Context and real PostgreSQL lifecycle/migration/authority acceptance with retained JUnit; browser contract/recovery checks remain separate",
-          "U04-X retains the complete broad PG gate with a finite 1800-second lane and 45-minute verification job; dedicated acquisition acceptance is separately defined"
+          "U04-X retains the complete broad PG gate with a finite 1800-second lane and 45-minute verification job; dedicated acquisition acceptance is separately defined",
+          "The Windows database-handoff test command explicitly installs its existing locked PostgreSQL extra; its closed-port assertion accepts only the driver connection failure or timeout, and still rejects a missing driver."
         ],
         "latest_inspected_run": {
           "id": 41532663749,
@@ -92830,14 +92982,204 @@
       },
       {
         "path": ".github/workflows/native-settings.yml",
-        "sha256": "3f5819c204f06a57a3300d4ce98120cad3d14f70c58605751f4221d531c9a619",
+        "sha256": "6b1ad9657b259db51d9fa1fcb3beff843b0d7e23e536944df4f9061de2b98173",
         "name": "Native Python settings and swarm UI",
         "state": "active",
         "at_reviewed_base": false,
         "scope": [
           "Required Windows/Linux offscreen Qt interaction, scope and recovery tests",
           "Native Qt actions through HTTP handlers and disposable PostgreSQL",
-          "No skipped native/database acceptance; labelled Qt fixture captures"
+          "No skipped native/database acceptance; labelled Qt fixture captures",
+          " ",
+          "C",
+          "F",
+          "G",
+          "0",
+          "4",
+          " ",
+          "a",
+          "l",
+          "s",
+          "o",
+          " ",
+          "r",
+          "e",
+          "q",
+          "u",
+          "i",
+          "r",
+          "e",
+          "s",
+          " ",
+          "b",
+          "o",
+          "u",
+          "n",
+          "d",
+          "e",
+          "d",
+          " ",
+          "m",
+          "e",
+          "t",
+          "a",
+          "d",
+          "a",
+          "t",
+          "a",
+          "/",
+          "r",
+          "e",
+          "s",
+          "p",
+          "o",
+          "n",
+          "s",
+          "e",
+          " ",
+          "c",
+          "a",
+          "s",
+          "e",
+          "s",
+          " ",
+          "a",
+          "n",
+          "d",
+          " ",
+          "r",
+          "e",
+          "a",
+          "l",
+          " ",
+          "m",
+          "o",
+          "d",
+          "e",
+          "l",
+          "/",
+          "t",
+          "o",
+          "o",
+          "l",
+          " ",
+          "Q",
+          "t",
+          " ",
+          "d",
+          "e",
+          "t",
+          "a",
+          "i",
+          "l",
+          "s",
+          " ",
+          "t",
+          "h",
+          "r",
+          "o",
+          "u",
+          "g",
+          "h",
+          " ",
+          "P",
+          "o",
+          "s",
+          "t",
+          "g",
+          "r",
+          "e",
+          "S",
+          "Q",
+          "L",
+          ".",
+          " ",
+          "O",
+          "w",
+          "n",
+          "s",
+          " ",
+          "G",
+          "U",
+          "I",
+          "-",
+          "t",
+          "h",
+          "r",
+          "e",
+          "a",
+          "d",
+          " ",
+          "d",
+          "i",
+          "s",
+          "p",
+          "o",
+          "s",
+          "a",
+          "l",
+          " ",
+          "f",
+          "o",
+          "r",
+          " ",
+          "n",
+          "a",
+          "t",
+          "i",
+          "v",
+          "e",
+          " ",
+          "t",
+          "e",
+          "s",
+          "t",
+          " ",
+          "s",
+          "u",
+          "r",
+          "f",
+          "a",
+          "c",
+          "e",
+          "s",
+          " ",
+          "b",
+          "e",
+          "f",
+          "o",
+          "r",
+          "e",
+          " ",
+          "s",
+          "u",
+          "b",
+          "s",
+          "e",
+          "q",
+          "u",
+          "e",
+          "n",
+          "t",
+          " ",
+          "w",
+          "o",
+          "r",
+          "k",
+          "e",
+          "r",
+          " ",
+          "c",
+          "o",
+          "l",
+          "l",
+          "e",
+          "c",
+          "t",
+          "i",
+          "o",
+          "n",
+          "."
         ],
         "qualification_limit": "Only an actual inspected current-head run establishes execution. These fixtures do not qualify an installed production host, model or remote node."
       },
@@ -92864,14 +93206,101 @@
       },
       {
         "path": ".github/workflows/live-controls.yml",
-        "sha256": "ae9b7a12960b44e97bd0b51c9bfb301bc7d00bdcf752d499d8745725bfb155c0",
+        "sha256": "3c96ce16f1f5baa1933058e9aa56cccfea4a2a472c6872c3f62c7908704d84a4",
         "name": "Live configuration and native worker controls",
         "state": "active",
         "at_reviewed_base": false,
         "scope": [
           "Windows/Linux actual Qt review, conflict, recovery and owned-process acceptance without skips",
           "Real PostgreSQL/RLS, task snapshot immutability, drain fencing, holds, uncertain leases and startup failure",
-          "Actual existing restricted jobs worker restart with empty queue and Qt/HTTP/SQL/process receipt"
+          "Actual existing restricted jobs worker restart with empty queue and Qt/HTTP/SQL/process receipt",
+          " ",
+          "O",
+          "w",
+          "n",
+          "s",
+          " ",
+          "G",
+          "U",
+          "I",
+          "-",
+          "t",
+          "h",
+          "r",
+          "e",
+          "a",
+          "d",
+          " ",
+          "d",
+          "i",
+          "s",
+          "p",
+          "o",
+          "s",
+          "a",
+          "l",
+          " ",
+          "f",
+          "o",
+          "r",
+          " ",
+          "n",
+          "a",
+          "t",
+          "i",
+          "v",
+          "e",
+          " ",
+          "t",
+          "e",
+          "s",
+          "t",
+          " ",
+          "s",
+          "u",
+          "r",
+          "f",
+          "a",
+          "c",
+          "e",
+          "s",
+          " ",
+          "b",
+          "e",
+          "f",
+          "o",
+          "r",
+          "e",
+          " ",
+          "s",
+          "u",
+          "b",
+          "s",
+          "e",
+          "q",
+          "u",
+          "e",
+          "n",
+          "t",
+          " ",
+          "w",
+          "o",
+          "r",
+          "k",
+          "e",
+          "r",
+          " ",
+          "c",
+          "o",
+          "l",
+          "l",
+          "e",
+          "c",
+          "t",
+          "i",
+          "o",
+          "n",
+          "."
         ],
         "qualification_limit": "Only inspected exact-source executed results establish these contracts. Fixtures do not qualify production hosts, remote transports or inference."
       },
@@ -97802,6 +98231,96 @@
           "basis": "Owner-only live overrides and session-bound live review journals; app INSERT/UPDATE and DELETE of native facts are denied separately while claim/review row-lock reads remain available."
         }
       ]
+    },
+    {
+      "id": "CFG04/native-inventory-metadata",
+      "implementation_base": "4a5f7c138b8863b03a9a3ac7d2509477a8eb5b1f",
+      "source_commit": "2dc7e68f44ea71e577ff602bb9863217e7cc4b0a",
+      "reviewed_on": "2026-11-28",
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "review_family": "native-inventory-metadata",
+      "runtime_qualified": false,
+      "evidence_boundary": "84 local Windows cases and eight existing web projection cases passed. Required Windows/Linux Qt and genuine PostgreSQL lanes retain their own executed receipts. Source evidence and fixture captures do not qualify inference, installed production nodes or remote transport.",
+      "code_evidence": [
+        {
+          "path": "src/potbot/tools/inventory_details.py",
+          "symbol": "MetadataInspection",
+          "sha256": "6080648aa70bd7f529cdb8128de36af0add282ded4b65fce202a2cfba501d6e7",
+          "basis": "Bounded allowlisted sidecars and package headers; payloads and commands are not executed."
+        },
+        {
+          "path": "src/potbot/domain/inventory_details.py",
+          "symbol": "project_metadata",
+          "sha256": "5eab2b54ebea3aca752c6497e5cd9db41fcbd818abe70e11beb38764ba46b0c9",
+          "basis": "Public metadata projection refuses inconsistent completeness and omits unknown fields."
+        },
+        {
+          "path": "src/potbot/controller/settings.py",
+          "symbol": "SettingsService",
+          "sha256": "4b9c72a061564197511b1880fef01045cea584b1487d6ee70a46180d420f0cc9",
+          "basis": "Existing workspace authorization and inventory APIs, with an explicit bounded response subset."
+        },
+        {
+          "path": "src/potbot/desktop_settings.py",
+          "symbol": "create_settings_widget",
+          "sha256": "8f5782be919b73042d88dcf45caeebfbe734c3c59d47636ac20a44f94792304e",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API."
+        }
+      ],
+      "test_evidence": [
+        {
+          "path": "tests/unit/test_inventory_details.py",
+          "symbol": "test_model_metadata_and_missing_shards_never_read_weight_bytes",
+          "sha256": "bc84c98757d176aaa4c72d2208ceff742ab74747dda2d985eadcde9d42f26a8f",
+          "basis": "Real temporary files and explicit no-execution guards; not model loading."
+        },
+        {
+          "path": "tests/unit/test_inventory_response_bound.py",
+          "symbol": "test_large_metadata_is_a_bounded_subset_that_the_native_client_accepts",
+          "sha256": "4f9055dac1e65212fc1262cf6e671901b8d08d014b20c790f81a64673959c5e1",
+          "basis": "Both model and tool response limits retain a valid native projection."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
+          "sha256": "53914831b2761e6a06b525fa815f6e0a4733582f7c95b5c3425b791493ed463f",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport."
+        },
+        {
+          "path": "tests/integration/test_desktop_settings.py",
+          "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
+          "sha256": "a98e6fecba9236164e3cf4e57ae47577d4713f23d188e33b05cbffafb76dd5c8",
+          "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately."
+        }
+      ],
+      "next_action": "Inspect exact-source native and PostgreSQL CI receipts, then extend the existing reviewed model/tool lifecycle owners."
+    },
+    {
+      "id": "CFG04/gui-thread-fixture-disposal",
+      "implementation_base": "84c212efc5a915e98b60129daf0f769dea8d4b84",
+      "source_commit": "e3084340a58f68592f8d528961937aee6946815d",
+      "reviewed_on": "2026-11-28",
+      "source": "docs/implementation/cfg04-native-inventory-metadata.md",
+      "review_family": "native-inventory-metadata",
+      "runtime_qualified": false,
+      "evidence_boundary": "112 combined inventory/live-control Windows cases passed under Python 3.12.13; 85 inventory/desktop cases passed under Python 3.14. Eight web projections also passed. The original Python 3.12 worker-thread GC crash was reproduced before the fixture fix. Exact-head Windows/Linux and genuine PostgreSQL CI receipts remain separate, as do installed-host and inference qualification.",
+      "code_evidence": [
+        {
+          "path": "tests/native_qt_cleanup.py",
+          "symbol": "dispose_qt_widgets",
+          "sha256": "aac468e6a6ae439805abfdee2d79ed83c31818c8bd16384d735e6ca8434186ef",
+          "basis": "Test-only cleanup waits for owned pools and delivers Qt DeferredDelete on the GUI thread, without disabling garbage collection."
+        }
+      ],
+      "test_evidence": [
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_owned_widgets_are_destroyed_on_the_gui_thread",
+          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "basis": "An actual destroyed signal records the GUI thread and the native wrapper becomes invalid before subsequent worker activity."
+        }
+      ],
+      "next_action": "Inspect the fresh CI receipts at the follow-up head; retain fixture and production qualification boundaries."
     }
   ],
   "current_delivery_order": {
