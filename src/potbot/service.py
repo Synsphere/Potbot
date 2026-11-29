@@ -424,20 +424,43 @@ def install(args: argparse.Namespace) -> dict[str, Any]:
 # Only fixed stage identifiers are accepted from the child process; never
 # copy arbitrary child output or custody credentials into the GUI status file.
 _XPRA_STAGES = {
-    "custody-quiesce", "custody-prepare", "custody-network", "custody-authority",
-    "custody-tcp", "custody-auth", "custody-tcp-failed", "custody-auth-failed",
-    "custody-ready", "wsl-launch", "secret-service", "operator-starting",
-    "operator-health", "xpra-starting", "xpra-wsl-ready", "runtime-failed",
-    "custody-firewall", "custody-firewall-admin", "custody-firewall-declined",
+    "custody-quiesce",
+    "custody-prepare",
+    "custody-network",
+    "custody-authority",
+    "custody-tcp",
+    "custody-auth",
+    "custody-tcp-failed",
+    "custody-auth-failed",
+    "custody-ready",
+    "wsl-launch",
+    "secret-service",
+    "operator-starting",
+    "operator-health",
+    "xpra-starting",
+    "xpra-wsl-ready",
+    "runtime-failed",
+    "custody-firewall",
+    "custody-firewall-admin",
+    "custody-firewall-declined",
     "custody-firewall-failed",
-    "database-prepare", "database-firewall", "database-firewall-admin",
-    "database-firewall-declined", "database-firewall-failed",
-    "database-health", "database-ready", "database-failed",
+    "database-prepare",
+    "database-firewall",
+    "database-firewall-admin",
+    "database-firewall-declined",
+    "database-firewall-failed",
+    "database-health",
+    "database-ready",
+    "database-failed",
 }
 _XPRA_STARTUP_FAILURES = {
-    "custody-tcp-failed", "custody-auth-failed",
-    "custody-firewall-declined", "custody-firewall-failed",
-    "database-firewall-declined", "database-firewall-failed", "database-failed",
+    "custody-tcp-failed",
+    "custody-auth-failed",
+    "custody-firewall-declined",
+    "custody-firewall-failed",
+    "database-firewall-declined",
+    "database-firewall-failed",
+    "database-failed",
 }
 
 
@@ -477,10 +500,15 @@ def _write_xpra_status(home: Path, workspace: str, stage: str, ready: bool) -> N
     from potbot.core_runtime import _private_write
 
     try:
-        _private_write(home / "xpra-status.json", {
-            "workspace": workspace, "stage": stage, "ready": ready,
-            "updated": time.time(),
-        })
+        _private_write(
+            home / "xpra-status.json",
+            {
+                "workspace": workspace,
+                "stage": stage,
+                "ready": ready,
+                "updated": time.time(),
+            },
+        )
     except OSError:
         # Windows may briefly hold the status file open in the desktop reader.
         # The next supervisor tick retries; this is not a runtime authority file.
@@ -850,7 +878,9 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             if xpra_token is not None:
                 xpra_process = children.get("xpra")
                 ready = bool(
-                    not xpra_blocked and xpra_process is not None and xpra_process.poll() is None
+                    not xpra_blocked
+                    and xpra_process is not None
+                    and xpra_process.poll() is None
                     and _xpra_health(config.workspace_id, xpra_token)
                 )
                 with xpra_lock:
@@ -860,11 +890,15 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
                 # Report a whole-launch timeout without forcibly reaping an
                 # operator that might own indeterminate workspace operations.
                 timed_out = bool(
-                    xpra_process is not None and xpra_process.poll() is None
+                    xpra_process is not None
+                    and xpra_process.poll() is None
                     and time.monotonic() - xpra_started > 900
                 )
                 stage = _xpra_display_stage(
-                    stage, ready=ready, blocked=xpra_blocked, timed_out=timed_out,
+                    stage,
+                    ready=ready,
+                    blocked=xpra_blocked,
+                    timed_out=timed_out,
                 )
                 _write_xpra_status(home, config.workspace_id, stage, ready)
             stopped.wait(0.5 if operator_attachment is not None else 5)

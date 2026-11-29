@@ -20,9 +20,14 @@ def running(monkeypatch, tmp_path):
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "local"))
     monkeypatch.setattr(oneclick, "project_root", lambda: tmp_path)
     monkeypatch.setattr(oneclick, "_probe", lambda *args, **kwargs: True)
-    monkeypatch.setattr(oneclick, "CredentialStore", lambda _: SimpleNamespace(get=lambda _: "token"))
+    monkeypatch.setattr(
+        oneclick, "CredentialStore", lambda _: SimpleNamespace(get=lambda _: "token")
+    )
     config = SimpleNamespace(
-        frontend_enabled=True, workspace_id="this-workspace", host="127.0.0.1", port=8765,
+        frontend_enabled=True,
+        workspace_id="this-workspace",
+        host="127.0.0.1",
+        port=8765,
     )
 
     def response(*args, **kwargs):
@@ -35,8 +40,9 @@ def running(monkeypatch, tmp_path):
     status.parent.mkdir(parents=True)
 
     def publish(stage, **extra):
-        document = dict(workspace=config.workspace_id, stage=stage, ready=stage == "ready",
-                        updated=time.time())
+        document = dict(
+            workspace=config.workspace_id, stage=stage, ready=stage == "ready", updated=time.time()
+        )
         document.update(extra)
         status.write_text(json.dumps(document))
 
@@ -51,7 +57,9 @@ def test_live_backend_and_gui_require_xpra_ready(running, stage):
     assert oneclick._healthy(config) is (stage == "ready")
 
 
-@pytest.mark.parametrize("extra", [{"workspace": "another-workspace"}, {"updated": 0}, {"ready": False}])
+@pytest.mark.parametrize(
+    "extra", [{"workspace": "another-workspace"}, {"updated": 0}, {"ready": False}]
+)
 def test_rejects_foreign_stale_or_unready_status(running, extra):
     config, _, _, publish = running
     publish("ready", **extra)
@@ -94,16 +102,26 @@ def test_rejects_supervisor_generation_change_during_probe(monkeypatch, running)
     assert not oneclick._healthy(config)
 
 
-@pytest.mark.parametrize("stage", [
-    "custody-tcp-failed", "custody-auth-failed", "custody-firewall-failed",
-    "custody-firewall-declined", "restart-limit", "startup-timeout",
-    "database-firewall-declined", "database-firewall-failed", "database-failed",
-])
+@pytest.mark.parametrize(
+    "stage",
+    [
+        "custody-tcp-failed",
+        "custody-auth-failed",
+        "custody-firewall-failed",
+        "custody-firewall-declined",
+        "restart-limit",
+        "startup-timeout",
+        "database-firewall-declined",
+        "database-firewall-failed",
+        "database-failed",
+    ],
+)
 def test_terminal_runtime_failure_aborts_wait_immediately(running, stage):
     config, lease, _, publish = running
     publish(stage)
     waiter = SimpleNamespace(
-        root=lease.root, check_stop=lambda: None,
+        root=lease.root,
+        check_stop=lambda: None,
         stopped=SimpleNamespace(wait=lambda _: pytest.fail("Startup retried a terminal failure")),
     )
     with pytest.raises(CapabilityUnavailableError, match="Potbot Xpra startup failed"):

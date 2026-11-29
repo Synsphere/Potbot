@@ -722,8 +722,11 @@ def _parent_environment(
 
 
 def _health_via_wsl(
-    manager: WslOperatorHost, environment: dict[str, str], client: str,
-    *, timeout: float = 5,
+    manager: WslOperatorHost,
+    environment: dict[str, str],
+    client: str,
+    *,
+    timeout: float = 5,
 ) -> bool:
     try:
         result = subprocess.run(
@@ -756,13 +759,14 @@ def _tcp_via_wsl(manager: WslOperatorHost, host: str, port: int, *, timeout: flo
 
     # A bare TCP probe carries no credentials and never grants access.
     code = (
-        "import socket,sys;"
-        "s=socket.create_connection((sys.argv[1],int(sys.argv[2])),2);s.close()"
+        "import socket,sys;s=socket.create_connection((sys.argv[1],int(sys.argv[2])),2);s.close()"
     )
     try:
         result = subprocess.run(
             manager.command("/usr/bin/python3.12", ["-I", "-c", code, host, str(port)]),
-            capture_output=True, timeout=timeout, check=False,
+            capture_output=True,
+            timeout=timeout,
+            check=False,
             env=windows_environment(),
         )
         return result.returncode == 0
@@ -838,9 +842,15 @@ def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
                     from .custody_firewall import ensure_custody_firewall
 
                     ensure_custody_firewall(
-                        manager, python=python, host=host, guest=guest, port=port,
-                        authority_pid=parent.pid, controller_created=_process_creation_filetime(),
-                        tcp_probe=lambda: _tcp_via_wsl(manager, host, port), stage=_custody_stage,
+                        manager,
+                        python=python,
+                        host=host,
+                        guest=guest,
+                        port=port,
+                        authority_pid=parent.pid,
+                        controller_created=_process_creation_filetime(),
+                        tcp_probe=lambda: _tcp_via_wsl(manager, host, port),
+                        stage=_custody_stage,
                     )
                     break
                 time.sleep(0.2)
@@ -887,7 +897,8 @@ def windows_host_custody(manager: WslOperatorHost) -> Iterator[dict[str, str]]:
                 _custody_stage(stage)
                 reason = (
                     "authenticated health check failed"
-                    if connected else "WSL-to-Windows TCP connection failed"
+                    if connected
+                    else "WSL-to-Windows TCP connection failed"
                 )
                 raise CapabilityUnavailableError(
                     f"Syn parent keystore {reason}; inspect {log_path}"

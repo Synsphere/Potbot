@@ -64,7 +64,9 @@ with InstanceLease(role, root=root) as lease:
 """
     child = subprocess.Popen(
         [sys.executable, "-c", code, str(root), role, "yes" if ignores_stop else "no"],
-        text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
     )
     deadline = time.monotonic() + 5
     while not is_running(role, root=root):
@@ -82,7 +84,9 @@ def test_stop_notifies_all_generations_before_waiting(shutdown_root):
         for child in children:
             _, error = child.communicate(timeout=5)
             assert child.returncode == 0, error
-        assert not any(is_running(role, root=shutdown_root) for role in ("startup", "desktop", "service"))
+        assert not any(
+            is_running(role, root=shutdown_root) for role in ("startup", "desktop", "service")
+        )
     finally:
         for child in children:
             if child.poll() is None:
@@ -143,7 +147,10 @@ def test_fallback_that_loses_to_queued_service_waits_for_the_winner(shutdown_roo
     monkeypatch.setattr(oneclick.subprocess, "Popen", lambda *a, **k: rejected)
     monkeypatch.setattr(oneclick, "_healthy", lambda _: True)
     monkeypatch.setattr(oneclick, "_gui_accepts_current_password", lambda: True)
-    with InstanceLease("service", root=shutdown_root), InstanceLease("startup", root=shutdown_root) as lease:
+    with (
+        InstanceLease("service", root=shutdown_root),
+        InstanceLease("startup", root=shutdown_root) as lease,
+    ):
         assert oneclick._foreground(object(), lease=lease, open_browser=False) == 0
         assert is_running("service", root=shutdown_root)
 

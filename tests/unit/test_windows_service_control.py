@@ -23,7 +23,9 @@ def windows(monkeypatch):
 
 
 @pytest.mark.parametrize("include_desktop", [False, True])
-def test_stop_passes_paths_as_encoded_data_and_excludes_caller(windows, monkeypatch, tmp_path, include_desktop):
+def test_stop_passes_paths_as_encoded_data_and_excludes_caller(
+    windows, monkeypatch, tmp_path, include_desktop
+):
     root = tmp_path / "space ' quote $(never-run)"
     root.mkdir()
     invocations = []
@@ -54,16 +56,21 @@ def test_stop_passes_paths_as_encoded_data_and_excludes_caller(windows, monkeypa
 
 def test_stop_absent_task_is_success(windows, monkeypatch, tmp_path):
     monkeypatch.setattr(
-        control.subprocess, "run",
+        control.subprocess,
+        "run",
         lambda *a, **k: SimpleNamespace(returncode=0, stdout=b"POTBOT_TASK_STOP=absent\r\n"),
     )
     control.stop_registered_task(tmp_path)
 
 
 @pytest.mark.parametrize("code,output", [(20, b""), (21, b""), (22, b""), (0, b"untrusted-output")])
-def test_stop_refusal_and_unverified_success_are_errors(windows, monkeypatch, tmp_path, code, output):
+def test_stop_refusal_and_unverified_success_are_errors(
+    windows, monkeypatch, tmp_path, code, output
+):
     monkeypatch.setattr(
-        control.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=code, stdout=output),
+        control.subprocess,
+        "run",
+        lambda *a, **k: SimpleNamespace(returncode=code, stdout=output),
     )
     with pytest.raises(CapabilityUnavailableError) as failure:
         control.stop_registered_task(tmp_path)

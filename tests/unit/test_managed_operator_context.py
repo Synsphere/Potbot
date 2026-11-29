@@ -20,8 +20,10 @@ def scope(tmp_path):
     paths = SimpleNamespace(workspace_id=uuid4(), controller_ledger=private / "ledger")
     principal = uuid4()
     document = {
-        "profile": "potbot.operator-context/1", "workspace_id": str(paths.workspace_id),
-        "principal_id": str(principal), "schema": "private_schema",
+        "profile": "potbot.operator-context/1",
+        "workspace_id": str(paths.workspace_id),
+        "principal_id": str(principal),
+        "schema": "private_schema",
     }
     path = private / "operator-context.json"
     path.write_text(json.dumps(document))
@@ -31,10 +33,16 @@ def scope(tmp_path):
 
 def test_private_scope_preserves_exact_ids_and_custom_schema(scope):
     paths, principal, _, path = scope
-    assert _managed_context_scope(paths, str(path)) == (paths.workspace_id, principal, "private_schema")
+    assert _managed_context_scope(paths, str(path)) == (
+        paths.workspace_id,
+        principal,
+        "private_schema",
+    )
 
 
-@pytest.mark.parametrize("problem", ["public-file", "public-parent", "symlink", "hardlink", "other-path"])
+@pytest.mark.parametrize(
+    "problem", ["public-file", "public-parent", "symlink", "hardlink", "other-path"]
+)
 def test_scope_refuses_unsafe_storage(scope, problem):
     paths, _, _, path = scope
     if problem == "public-file":
@@ -55,10 +63,16 @@ def test_scope_refuses_unsafe_storage(scope, problem):
         _managed_context_scope(paths, str(path))
 
 
-@pytest.mark.parametrize("changes", [
-    {"profile": "unknown"}, {"workspace_id": "bad-id"}, {"principal_id": None},
-    {"schema": "public;drop table x"}, {"unexpected": "data"},
-])
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"profile": "unknown"},
+        {"workspace_id": "bad-id"},
+        {"principal_id": None},
+        {"schema": "public;drop table x"},
+        {"unexpected": "data"},
+    ],
+)
 def test_scope_refuses_invalid_document(scope, changes):
     paths, _, document, path = scope
     document.update(changes)

@@ -41,6 +41,7 @@ _SOURCE_TOP = (
     "uv.lock",
     "src",
     "scripts",
+    "skills",
     "sandbox/clients",
     "sandbox/qualification",
     "native/potbot-cgroup-join",
@@ -722,7 +723,9 @@ def _wsl_environment(
 
 @contextmanager
 def _windows_database_connection(
-    manager: WslOperatorHost, custody: dict[str, str], application_dsn: str,
+    manager: WslOperatorHost,
+    custody: dict[str, str],
+    application_dsn: str,
 ) -> Iterator[str]:
     """Keep the native database on loopback while admitting its WSL operator."""
     from potbot.syn_release.custody_firewall import ensure_custody_firewall
@@ -748,12 +751,20 @@ def _windows_database_connection(
             if target is not None:
                 host, guest = _wsl_network_identity(manager)
                 if host != custody.get("POTBOT_PARENT_KEYSTORE_HOST"):
-                    raise StateMismatchError("Managed WSL network changed during database preparation")
+                    raise StateMismatchError(
+                        "Managed WSL network changed during database preparation"
+                    )
                 relay = resources.enter_context(PostgresRelay(host, guest, target=target))
                 ensure_custody_firewall(
-                    manager, python=Path(sys.executable), host=host, guest=guest, port=relay.port,
-                    authority_pid=os.getpid(), controller_created=_process_creation_filetime(),
-                    tcp_probe=lambda: _tcp_via_wsl(manager, host, relay.port), stage=stage,
+                    manager,
+                    python=Path(sys.executable),
+                    host=host,
+                    guest=guest,
+                    port=relay.port,
+                    authority_pid=os.getpid(),
+                    controller_created=_process_creation_filetime(),
+                    tcp_probe=lambda: _tcp_via_wsl(manager, host, relay.port),
+                    stage=stage,
                     purpose="database",
                 )
                 dsn = rewrite_for_relay(application_dsn, host, relay.port)
@@ -789,15 +800,21 @@ except Exception as error:
 
 
 def _probe_wsl_database(
-    manager: WslOperatorHost, python: str, environment: dict[str, str],
+    manager: WslOperatorHost,
+    python: str,
+    environment: dict[str, str],
 ) -> None:
     """Verify the actual guest login without printing its connection string."""
     print("POTBOT_CORE_STAGE=database-health", flush=True)
     try:
         result = subprocess.run(
             manager.command(python, ["-I", "-B", "-c", _DATABASE_PROBE]),
-            env=environment, stdin=subprocess.DEVNULL, capture_output=True,
-            text=True, timeout=20, check=False,
+            env=environment,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=20,
+            check=False,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         record = json.loads(result.stdout) if len(result.stdout) <= 4096 else None
@@ -817,7 +834,8 @@ def _probe_wsl_database(
             detail += ")"
     print("POTBOT_CORE_STAGE=database-failed", flush=True)
     raise CapabilityUnavailableError(
-        "Managed WSL cannot authenticate to the application database" + detail
+        "Managed WSL cannot authenticate to the application database"
+        + detail
         + "; inspect the Windows PostgreSQL log and configured application connection"
     )
 
@@ -842,7 +860,13 @@ def _supervise_windows_core_runtime(python: str, state: str) -> int:
                 manager.command(
                     python,
                     [
-                        "-I", "-B", "-m", "potbot.wsl_core_runtime", "run", "--state", state,
+                        "-I",
+                        "-B",
+                        "-m",
+                        "potbot.wsl_core_runtime",
+                        "run",
+                        "--state",
+                        state,
                         "--parent-stdin",
                     ],
                 ),
@@ -1089,8 +1113,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (DomainError, OSError, ValueError, subprocess.TimeoutExpired) as error:
         print(
             "Managed WSL startup operation timed out"
-            if isinstance(error, subprocess.TimeoutExpired) else str(error),
-            file=sys.stderr, flush=True,
+            if isinstance(error, subprocess.TimeoutExpired)
+            else str(error),
+            file=sys.stderr,
+            flush=True,
         )
         return 1
     return 1

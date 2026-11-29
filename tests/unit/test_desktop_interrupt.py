@@ -46,7 +46,10 @@ def test_failed_early_stop_request_does_not_raise_inside_qt_timer(monkeypatch, t
 
 @pytest.mark.parametrize("stop_code,expected", [(0, 130), (1, 1)])
 def test_interrupt_runs_full_stop_after_desktop_lease_is_released(
-    monkeypatch, tmp_path, stop_code, expected,
+    monkeypatch,
+    tmp_path,
+    stop_code,
+    expected,
 ):
     monkeypatch.setenv("POTBOT_PROJECT_ROOT", str(tmp_path))
     before = signal.getsignal(signal.SIGINT)
@@ -95,7 +98,9 @@ def test_previous_handler_restored_on_desktop_failure(monkeypatch, tmp_path):
     assert not instance.is_running("desktop", root=tmp_path)
 
 
-@pytest.mark.skipif(os.name != "posix", reason="real POSIX signal delivery; Windows uses console events")
+@pytest.mark.skipif(
+    os.name != "posix", reason="real POSIX signal delivery; Windows uses console events"
+)
 def test_real_sigint_does_not_interrupt_python_callback():
     code = """import os, signal
 from potbot.desktop import _capture_interrupt
@@ -109,7 +114,10 @@ with _capture_interrupt() as interrupt:
 assert signal.getsignal(signal.SIGINT) == previous
 """
     result = subprocess.run(
-        [sys.executable, "-c", code], capture_output=True, text=True, timeout=10,
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        timeout=10,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "callback-completed"

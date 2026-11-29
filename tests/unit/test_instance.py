@@ -37,7 +37,9 @@ def isolate_windows_instances(monkeypatch, tmp_path):
 def _owner(root: Path, code: str = _OWNER) -> subprocess.Popen[str]:
     process = subprocess.Popen(
         [sys.executable, "-c", code, str(root)],
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
     )
     deadline = time.monotonic() + 10
     while not (root / "ready").exists():
@@ -124,6 +126,7 @@ def test_windows_preparation_responds_to_cooperative_stop(monkeypatch, tmp_path)
 
     monkeypatch.setattr(windows_core_runtime, "prepare_windows_core_runtime", prepare)
     with instance.InstanceLease("service", root=tmp_path) as lease:
+
         def wait_for_preparation():
             try:
                 service._prepare_windows(None, "unused-test-token", lease)
@@ -184,7 +187,9 @@ def test_launcher_event_name_is_bounded_and_checked_read_only(monkeypatch):
 def test_existing_supervisor_rejects_second_before_preparation(monkeypatch, tmp_path):
     monkeypatch.setattr(service, "project_root", lambda: tmp_path)
     monkeypatch.setattr(
-        service, "_supervise_owned", lambda *args: pytest.fail("Duplicate reached preparation"),
+        service,
+        "_supervise_owned",
+        lambda *args: pytest.fail("Duplicate reached preparation"),
     )
     config = service.ServiceConfig("unused", "unused", str(tmp_path / "policy.json"))
     with instance.InstanceLease("service", root=tmp_path):
