@@ -4516,7 +4516,7 @@
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "0f85632e69ce8d3211a1396f03ad851f815913b9deb33fe6640573820a01b697",
+          "sha256": "ab8248afea1781d3e0f6699b912f23c988d895235e49637e27a21ebf4f756ba6",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
@@ -4560,7 +4560,7 @@
         {
           "path": "tests/unit/test_browser_capture_recovery.py",
           "symbol": "test_capture_timeout_fences_subsequent_requests",
-          "sha256": "cd9ac259b2cf8e04dcdd97f5565cad24bbd9c1b769692b5cdaa4e589a9d7152c",
+          "sha256": "8de62537e02e64833ab39f7683c575a3e5c1cacb43daa755106339abe79dae02",
           "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
         },
         {
@@ -71608,12 +71608,12 @@
     },
     {
       "path": "docs/implementation/browser-rendered-capture-recovery.md",
-      "sha256": "40b128775ee4b03805e17825215fa85d86c590c4d88ba327ad87fcfcb788bf3c",
+      "sha256": "d6454382775393dff7d5f90929468bec710e58a9a950c769ac3228259aab8a8c",
       "families": [
         "browser"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "November17 timeout fencing and host channel retirement reviewed separately from historical November1 completed-error fallback and graphical acceptance.",
+      "assessment": "November17 timeout fencing and host channel retirement reviewed separately from historical November1 completed-error fallback and graphical acceptance. November29 plain-Playwright surface preference and independently reproduced native-view stall reviewed; hosted matrix and native Xpra qualification remain separate from regression fixtures. The same mapped-view stall later reproduced in Patchright; compositor-first behavior now covers both engines and stealth modes while preserving deadline/fencing rules.",
       "narrative": [
         {
           "locator": "line:1-2",
@@ -71623,28 +71623,35 @@
           ]
         },
         {
-          "locator": "line:3-33",
+          "locator": "line:3-34",
+          "sha256": "ee963d352af778692b62cebc06e53cfd52bce29c5a263bc5b79b4da457442fde",
+          "families": [
+            "browser"
+          ]
+        },
+        {
+          "locator": "line:35-65",
           "sha256": "efa92c1b753b54b4def3b30f7cdba639d4fa6449a7752794fcbe824a528eccf6",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:34-38",
+          "locator": "line:66-70",
           "sha256": "cbc508cf6691534f70b5b4fb5a00c03e13a1f387553a112f128d5e7ed367708c",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:39-54",
+          "locator": "line:71-86",
           "sha256": "8dc798bd4a01e6a10c00dd815cf08d9ce6badb1e71eb41886aff6f8784982f89",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:55-84",
+          "locator": "line:87-116",
           "sha256": "b4d03c5e130d134fc2ecea3aa7408f3231df73f1586f7c4165ecc5501c42f7e9",
           "families": [
             "browser"
@@ -83509,6 +83516,55 @@
           "locator": "line:87-101",
           "sha256": "8274fbc7f3c377aef6a163ae2c2e06a8d3042f16feed9b8205d094dbdba8ee55",
           "excerpt": "## Verification and continuation\n\nThe focused local Windows run executes 98 tests without skips: 43 foundation,\n21 planning/HTTP/recovery, five new Qt journeys "
+        }
+      ]
+    },
+    {
+      "path": "docs/wsl-storage-migration.md",
+      "sha256": "852ca9409218c142e2f98c43ab7213bfbf72ef71ef4f5fa30f78e36392d9090f",
+      "families": [
+        "foundation",
+        "configuration",
+        "syn-release"
+      ],
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "assessment": "Documents the explicit offline storage-move retention API, preserved Windows custody and native-copy/rollback requirements. Filesystem/registry fixtures passed; actual platform relocation and ordinary native execution still require separate live evidence.",
+      "narrative": [
+        {
+          "locator": "line:1-26",
+          "sha256": "bf9ae39bc315aff61abce1ea0905c5e63d50e3ba11f8135fea9a370c9b5e4f3a",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        },
+        {
+          "locator": "line:27-63",
+          "sha256": "2a5712caa1f9efece8420de639f0fdca89ebce27193416460745d74452021cc4",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        },
+        {
+          "locator": "line:64-87",
+          "sha256": "80898bf776ef424e51d725db2f016e23d7e1a3980269af8a724b77e39064552e",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
+        },
+        {
+          "locator": "line:88-103",
+          "sha256": "5149466e89cb7537b4653c738ae9ea0a06cc88e0286f55f732b07d173cbe78a0",
+          "families": [
+            "foundation",
+            "configuration",
+            "syn-release"
+          ]
         }
       ]
     }
