@@ -41,6 +41,7 @@ _SOURCE_TOP = (
     "uv.lock",
     "src",
     "scripts",
+    "skills",
     "sandbox/clients",
     "sandbox/qualification",
     "native/potbot-cgroup-join",

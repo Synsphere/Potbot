@@ -185,10 +185,9 @@ def test_actual_probe_hides_driver_error_details():
     )
     assert result.returncode == 1
     record = json.loads(result.stdout)
-    assert set(record) == {"ready", "error_type", "sqlstate"}
-    assert record["ready"] is False and record["sqlstate"] is None
-    # libpq can report either an immediate refusal or a Windows socket timeout.
+    # A blocked loopback port can time out on Windows instead of refusing immediately.
     assert record["error_type"] in {"OperationalError", "ConnectionTimeout"}
+    assert record == {"ready": False, "error_type": record["error_type"], "sqlstate": None}
     assert "do-not-print" not in result.stdout + result.stderr
 
 
