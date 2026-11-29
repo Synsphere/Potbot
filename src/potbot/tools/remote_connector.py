@@ -73,11 +73,23 @@ class NativeConnector:
         accepted = self.authenticate(row)
         source = prepared(connection, self.context, accepted)
         value = self.profile.value
+        deployment = connection.execute(
+            "SELECT * FROM native_workspace_deployments WHERE workspace_id=%s ORDER BY revision DESC LIMIT 1",
+            (UUID(value["target_workspace_id"]),),
+        ).fetchone()
         if (
             accepted["prepareReceiptSha256"] != value["prepare_receipt_sha256"]
             or source["review"]["manifestSha256"] != value["manifest_sha256"]
             or source["review"]["input"]["node"]["id"] != value["node_id"]
             or source["review"]["input"]["target_workspace_id"] != value["target_workspace_id"]
+            or deployment is None
+            or str(deployment["node_id"]) != value["node_id"]
+            or str(deployment["owner_principal_id"]) != value["target_owner_principal_id"]
+            or deployment["environment_sha256"] != value["environment_sha256"]
+            or deployment["root_path"] != source["review"]["input"]["project_root"]
+            or deployment["execution_mode"] != "base_os"
+            or deployment["execution_account"]
+            != "potbot-w-" + UUID(value["target_workspace_id"]).hex[:16]
         ):
             raise ScopeDeniedError(
                 "Connect differs from the native operator's installed preparation"

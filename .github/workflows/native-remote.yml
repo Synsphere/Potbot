@@ -43,3 +43,34 @@ jobs:
           path: artifacts/native-remote-linux.xml
           if-no-files-found: warn
           retention-days: 14
+  protected-connections:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      POTBOT_TEST_DSN: postgresql://potbot_test:potbot_test_only@127.0.0.1:55432/potbot_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: "0.12.23"
+          python-version: "3.12"
+          enable-cache: false
+      - run: uv sync --locked --extra postgres --extra semantics --extra credentials --extra web --extra security --dev
+      - run: docker compose up --detach --wait --wait-timeout 90
+      - name: Verify actual owner/setup HTTP and protected PostgreSQL observations
+        run: uv run --locked python -m pytest -q tests/integration/test_remote_connections.py --junitxml=artifacts/remote-connections-sql.xml
+      - if: always()
+        run: docker compose down --volumes --remove-orphans --timeout 10
+      - name: Record routine qualification assessment
+        if: always()
+        run: |
+          echo 'Blogworthiness: FAIL. Routine protected API/database fixture replay. Evidence: this job and remote-connections-sql.xml. Syn observations in these tests are explicitly synthetic.' >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: remote-connections-sql
+          path: artifacts/remote-connections-sql.xml
+          if-no-files-found: warn
+          retention-days: 14
