@@ -601,6 +601,17 @@ def _terminate_cgroup(cgroup: Path, *, attempts: int = 40, interval: float = 0.0
     return False
 
 
+def _wait_for_scoped_trace_shutdown(
+    cgroup: Path, collector: TaskstatsExitStream | ScopedTaskstatsClient
+) -> None:
+    """Let the owned launcher stop tracees before any whole-cgroup fallback."""
+    deadline = time.monotonic() + 5
+    while _cgroup_populated(cgroup) and collector.healthy:
+        if time.monotonic() >= deadline:
+            return
+        time.sleep(0.01)
+
+
 class WorkerMonitorSession:
     """One process tree: host-owned cgroup + secure trace files + live snapshot."""
 
@@ -811,8 +822,10 @@ class WorkerMonitorSession:
             if self._thread.is_alive():
                 self._fault = "monitor_unresponsive"
         try:
-            # Terminate any detached descendants by *cgroup identity*, never by
-            # a potentially recycled PID, before taking lifetime counters.
+            if self._scoped_launch is not None and self._kernel is not None:
+                _wait_for_scoped_trace_shutdown(self.cgroup, self._kernel)
+            # The launcher preserves strace while stopping its tracees. Keep a
+            # bounded whole-cgroup fallback if that shutdown cannot be confirmed.
             if not _terminate_cgroup(self.cgroup):
                 self._fault = self._fault or "descendants_not_stopped"
                 confirmed_stopped = False
@@ -1011,7 +1024,7 @@ def _psi(resource: str) -> dict[str, float]:
 
 
 def _composite_load(cpu_fraction: float, pressure: dict[str, dict[str, float]]) -> float:
-    """0–100% aggregate saturation from busy CPU or Linux scheduler stalls.
+    """0â€“100% aggregate saturation from busy CPU or Linux scheduler stalls.
 
     PSI reports time stalled (CPU contention, memory reclaim or I/O latency).
     Use max rather than sum to avoid double-counting correlated bottlenecks.

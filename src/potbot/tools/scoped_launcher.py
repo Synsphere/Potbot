@@ -7,11 +7,13 @@ import json
 import os
 import re
 import select
+import signal
 import socket
 import stat
 import struct
 import subprocess
 import sys
+import time
 from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
@@ -286,6 +288,38 @@ def _validate_worker(request: dict[str, Any], fds: list[int]) -> list[int]:
     return targets
 
 
+def _stop_scoped_tracees(cgroup_fd: int, tracer: subprocess.Popen[bytes]) -> None:
+    """Stop only this leaf's tracees; retain strace until it records their exits."""
+    deadline = time.monotonic() + 5
+    while tracer.poll() is None:
+        fd = os.open("cgroup.procs", os.O_RDONLY | os.O_NOFOLLOW, dir_fd=cgroup_fd)
+        try:
+            raw = os.read(fd, 65537)
+        finally:
+            os.close(fd)
+        tokens = raw.split()
+        if len(raw) > 65536 or any(not token.isdigit() or int(token) <= 1 for token in tokens):
+            raise CapabilityUnavailableError("Scoped guest process membership is invalid")
+        # cgroup.procs reports PIDs in this launcher's private PID namespace.
+        # The bound directory excludes the supervisor and independent auditor.
+        for pid in sorted({int(token) for token in tokens} - {tracer.pid}):
+            try:
+                process = os.pidfd_open(pid)
+            except ProcessLookupError:
+                continue
+            try:
+                try:
+                    signal.pidfd_send_signal(process, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            finally:
+                os.close(process)
+        if time.monotonic() >= deadline:
+            raise CapabilityUnavailableError("Scoped trace shutdown exceeded its deadline")
+        time.sleep(0.01)
+    tracer.wait(timeout=5)
+
+
 def _finish_scoped_worker(
     channel: socket.socket,
     worker: subprocess.Popen[bytes],
@@ -302,9 +336,7 @@ def _finish_scoped_worker(
     def stop_owned_guest() -> None:
         # The directory descriptor was bound to this run before exec. A lost
         # proxy never authorizes replay or stopping another cgroup.
-        with os.fdopen(os.open("cgroup.kill", os.O_WRONLY, dir_fd=cgroup_fd), "wb") as kill:
-            kill.write(b"1\n")
-        worker.wait(timeout=5)
+        _stop_scoped_tracees(cgroup_fd, worker)
 
     disconnected = channel in ready
     if disconnected:

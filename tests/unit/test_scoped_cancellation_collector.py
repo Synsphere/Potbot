@@ -68,6 +68,12 @@ def _run(tmp_path: Path, monkeypatch, *, event: str, reply_lost: bool = False, a
                     raise audit_exit
                 return audit_exit
 
+        def stop_tracees(_cgroup_fd, worker):
+            # Tracee-stop mechanics have their own pidfd regression tests.
+            (cgroup / "cgroup.kill").write_bytes(b"1\n")
+            worker.wait(timeout=5)
+
+        monkeypatch.setattr(launcher, "_stop_scoped_tracees", stop_tracees)
         worker, auditor = Worker(), Auditor()
         launcher._finish_scoped_worker(
             channel, worker, auditor, cgroup_fd, worker_exit, auditor_exit

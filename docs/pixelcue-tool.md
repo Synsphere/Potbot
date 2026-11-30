@@ -67,8 +67,10 @@ recoverable relay lifetimes; retain uncertain jobs and reconcile process-stop
 and budget evidence before starting a new invocation.
 
 A cancelled invocation can disconnect its launch proxy before the controller
-has sealed the stop audit. The scoped launcher stops only that run's cgroup and
-keeps its independent exit collector alive until coverage and collector close,
+has sealed the stop audit. The scoped launcher stops that leaf's guest processes
+through pidfds while retaining its tracer to record their exits. The controller
+allows up to five seconds for this bounded trace shutdown before whole-cgroup
+fallback. Its independent exit collector remains alive through coverage and close
 within the existing thirty-second cleanup deadline. A collector failure still
 fences qualification. The cancelled job remains indeterminate; only independent
 process-stop evidence can support lease and budget reconciliation, with no replay.
