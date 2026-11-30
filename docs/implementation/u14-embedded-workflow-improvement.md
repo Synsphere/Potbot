@@ -15,14 +15,31 @@ run, Potbot freezes private evidence for each stage and its explicitly named
 model alternatives. A reviewed synthesis recipe can use a verified failure
 on another task to add a short instruction for the matching check. A later
 verified success clears the instruction for subsequent runs. The workbench
-shows the denominators behind each model's history. A new plan can choose
-the next eligible baseline in its declared order.
+shows the denominators behind each model's history.
 
-The two-task test uses a real PostgreSQL queue and scripted provider replies.
-Protected model comparisons, measured resource ordering, admission of reusable
-user or skill memories, and expansion to the named research workflows remain
-open. The SI rows below retain their full acceptance criteria.
-[Implemented behaviour and example](r7-4-l-stage-guidance.md#learn-from-earlier-checked-stages).
+A new ordinary run now uses those outcomes to choose among the step's reviewed
+model and prompt alternatives. Two successive factual failures can give another
+configuration a turn. Two verified passes for that alternative can earn it the
+next comparable task. A routine repeat of measured work can also compare
+configurations that already pass. Two distinct exact input matches with lower
+verified charges on both can change the choice. When actual charges are
+unknown, fewer provider-reported tokens on both inputs can qualify if the
+estimated charge never rises. The receipt names the metric and records the
+quality counts and paired totals. Each task still dispatches its usual
+number of jobs.
+
+An optional workflow step ID and exact workflow and skill revisions allow
+different task inputs to contribute to one step's history. The normal run,
+review and billing records supply the memory for this decision. A short window,
+independent grades, retained counterevidence and review checks at dispatch
+limit where it applies. Whole-workflow completion and the original review
+authority remain part of admission.
+
+The PostgreSQL scenarios cover the reviewed alternatives and the dispatch
+boundary using scripted responses. Protected model comparisons, physical
+resource ordering, admission of new reusable workflow or skill memories and
+integration into other runners remain open.
+[Operator procedure and fixture capture](r7-4-l-stage-guidance.md#use-outcomes-from-ordinary-work).
 
 ### Paired synthesis comparisons in normal use
 
@@ -51,13 +68,13 @@ The per-model audit records full passes, verdicts and source IDs separately.
 Each model still missed both venue cases. No deployment gained a preference
 from these four cases.
 
-The next SI01/SI03 comparison should isolate two changes on fresh venue tasks.
-Have the controller name the most frequent status, including ties and empty
-samples. Separately, attach the subject of each excerpt so the model can match
-the evidence to the selected status. Include an insufficient-evidence case,
-keep conflicting excerpts visible, and retain the same verdict-and-citation
-grader. SI04 still requires independently reviewed cases and whole-workflow
-evidence before changing the preferred model.
+SI01 now has a reviewed subject-linked synthesis profile. It names the most
+frequent status, keeps ties and empty samples explicit and associates excerpts
+with the subjects named in their source data. Replaying the four development
+packets checks those associations and retains every quote. The next SI03
+accuracy comparison needs fresh venue tasks, an insufficient-evidence case,
+conflicting sources and the same verdict-and-citation grader. Only production
+receipts or independently qualified cases can affect a workflow preference.
 [Research evidence and measured comparison](r7-3-g-checked-synthesis.md#controller-prepared-research-evidence).
 
 This extends **U14-L**, **U08/U09/U10/U11**, **R7.3–R7.6**, **B06/B09/B10**,

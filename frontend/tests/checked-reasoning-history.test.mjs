@@ -42,10 +42,45 @@ test("a stage selects the first available named model and refuses malformed fall
   const stages = REASONING_ROLES.map(role => ({ role, policy_id: preferred, request: {} }));
   const plan = { stages, task: "Example", evidence: [], constraints: [] };
   const option = { policy_id: backup, request: {} };
+  const workflow_step = { schema: "potbot-workflow-step/v1", step_id: "venues", workflow_revision: "a".repeat(64), skill_revision: null };
+  assert.deepEqual(reasoningPlan({ ...plan, workflow_step }), { ...plan, workflow_step });
+  assert.equal(reasoningPlan({ ...plan, workflow_step: { ...workflow_step, skill_revision: "latest" } }), null);
   stages[1].fallbacks = [option];
   assert.deepEqual(reasoningPlan(plan), plan);
   for (const bad of [[], [option, option, option], [{ ...option, unknown: true }]]) {
     stages[1].fallbacks = bad;
     assert.equal(reasoningPlan(plan), null);
   }
+});
+
+test("model choices expose verified outcomes and costs without carrying source data or trial keys", () => {
+  const options = [{ policy_id: preferred, model: "first", status: "available" },
+    { policy_id: backup, model: "second", status: "available", context_profile: "research_subjects_v1" }];
+  const tasks = (a, b, c, d) => ({ [preferred]: { passed: a, failed: b }, [backup]: { passed: c, failed: d } });
+  const parse = (learning, candidates = options, id = backup) => reasoningStatus({ ...status, model_choices: {
+    synthesizer: { selected_policy_id: id, candidates, learning: { sample_window: 32, ...learning } },
+  } }, run)?.model_choices.synthesizer;
+  const pins = { trial_key: "f".repeat(64), trial_scope: "a".repeat(64) };
+  const win = { reason: "verified_alternative", tasks: tasks(0, 2, 2, 0), scope: { private: "prior content" } };
+  assert.deepEqual(parse(win).learning, { reason: win.reason, tasks: win.tasks });
+  assert.equal(parse({ ...win, tasks: tasks(0, 1, 2, 0) }), undefined);
+  assert.equal(parse({ ...win, tasks: tasks(0, 2, 1, 0) }), undefined);
+  assert.equal(parse(win, options, preferred), undefined);
+  assert.equal(parse(win, [options[0], { ...options[1], status: "held" }]), undefined);
+  for (const [reason, counts] of [["comparison_trial", tasks(0, 2, 0, 0)], ["repeated_input_trial", tasks(2, 0, 0, 0)]]) {
+    assert.deepEqual(parse({ reason, tasks: counts, ...pins }).learning, { reason, tasks: counts });
+    assert.equal(parse({ reason, tasks: counts }), undefined);
+  }
+  const costs = { metric: "money_microunits", matched_inputs: 2, first_total: 36, selected_total: 24 };
+  const cheaper = { reason: "lower_verified_cost", tasks: tasks(2, 0, 2, 0), usage_comparison: costs };
+  assert.deepEqual(parse(cheaper).learning, cheaper);
+  const tokens = { ...cheaper, reason: "lower_reported_tokens", usage_comparison: { ...costs, metric: "provider_tokens" } };
+  assert.deepEqual(parse(tokens).learning, tokens);
+  assert.equal(parse({ ...tokens, usage_comparison: costs }), undefined);
+  for (const change of [{ matched_inputs: 1 }, { matched_inputs: 3 }, { selected_total: 36 },
+    { first_total: Number.MAX_SAFE_INTEGER + 1 }, { selected_total: null }]) {
+    assert.equal(parse({ ...cheaper, usage_comparison: { ...costs, ...change } }), undefined);
+  }
+  assert.equal(parse({ ...cheaper, tasks: tasks(2, 1, 2, 0) }), undefined);
+  assert.equal(parse({ ...cheaper, tasks: tasks(31, 0, 2, 0) }), undefined);
 });

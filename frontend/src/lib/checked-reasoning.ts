@@ -16,8 +16,15 @@ export type StepHistory = PerformanceCounts & {
   step: Role; model: string; alternatives: (PerformanceCounts & { policy_id: string })[];
   review_current: boolean; verification_focus: "counts" | "minimum_cost" | null;
 };
+const learningReasons = ["declared_order", "comparison_trial", "verified_alternative", "no_new_comparison", "repeated_input_trial", "lower_verified_cost", "lower_reported_tokens"] as const;
+export type StepLearning = {
+  reason: typeof learningReasons[number];
+  tasks: Record<string, { passed: number; failed: number }>;
+  usage_comparison?: { metric: "provider_tokens" | "money_microunits"; matched_inputs: number; first_total: number; selected_total: number };
+};
 export type StageModelChoice = {
-  selected_policy_id: string; candidates: { model: string; policy_id: string; status: "available" | "held" | "canary_only" }[];
+  learning?: StepLearning;
+  selected_policy_id: string; candidates: { model: string; policy_id: string; context_profile?: string; status: "available" | "held" | "canary_only" }[];
 };
 type ModelChoices = Partial<Record<Role, StageModelChoice>>;
 export type ReasoningStatus = {
@@ -65,10 +72,17 @@ export function guidanceConstraints(value: unknown): string[] | null {
 export function reasoningPlan(value: unknown): Record<string, unknown> | null {
   const row = object(value);
   const required = ["task", "constraints", "evidence", "stages"];
-  const permitted = [...required, "answer_check", "evidence_citations"];
+  const permitted = [...required, "answer_check", "evidence_citations", "workflow_step"];
   if (!row || !required.every(key => Object.hasOwn(row, key)) ||
       Object.keys(row).some(key => !permitted.includes(key)) ||
       !Array.isArray(row.stages) || row.stages.length !== REASONING_ROLES.length) return null;
+  if (Object.hasOwn(row, "workflow_step")) {
+    const step = object(row.workflow_step);
+    if (!step || Object.keys(step).sort().join(",") !== "schema,skill_revision,step_id,workflow_revision" ||
+        step.schema !== "potbot-workflow-step/v1" || typeof step.step_id !== "string" ||
+        !/^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$/.test(step.step_id) ||
+        !hash(step.workflow_revision) || (step.skill_revision !== null && !hash(step.skill_revision))) return null;
+  }
   for (const [index, value] of row.stages.entries()) {
     const stage = object(value);
     if (!stage || Object.keys(stage).some(key => !["role", "request", "policy_id", "fallbacks"].includes(key)) ||
@@ -129,6 +143,33 @@ function stageHistory(value: unknown): StepHistory[] | null {
   return result;
 }
 
+function stepLearning(value: unknown, ids: string[]): StepLearning | null {
+  const row = object(value), tasks = object(row?.tasks);
+  const reason = learningReasons.find(item => item === row?.reason);
+  if (!reason || row?.sample_window !== 32 || !tasks || Object.keys(tasks).length !== ids.length ||
+      ((reason === "comparison_trial" || reason === "repeated_input_trial") && (!hash(row.trial_key) || !hash(row.trial_scope)))) return null;
+  const result: StepLearning = { reason, tasks: {} };
+  let total = 0;
+  for (const id of ids) {
+    const counts = object(tasks[id]), passed = counts?.passed, failed = counts?.failed;
+    if (typeof passed !== "number" || !Number.isInteger(passed) || passed < 0 ||
+        typeof failed !== "number" || !Number.isInteger(failed) || failed < 0) return null;
+    total += passed + failed;
+    result.tasks[id] = { passed, failed };
+  }
+  if (reason === "lower_verified_cost" || reason === "lower_reported_tokens") {
+    const costs = object(row.usage_comparison);
+    const metric = reason === "lower_verified_cost" ? "money_microunits" : "provider_tokens";
+    if (costs?.metric !== metric) return null;
+    const matched = costs.matched_inputs, first = costs?.first_total, selected = costs?.selected_total;
+    if (typeof matched !== "number" || !Number.isInteger(matched) || matched < 2 ||
+        typeof first !== "number" || !Number.isSafeInteger(first) ||
+        typeof selected !== "number" || !Number.isSafeInteger(selected) || selected < 0 || first <= selected) return null;
+    result.usage_comparison = { metric, matched_inputs: matched, first_total: first, selected_total: selected };
+  }
+  return total <= 32 ? result : null;
+}
+
 function modelChoices(value: unknown): ModelChoices | null {
   const rows = object(value);
   if (!rows || Object.keys(rows).some(k => !REASONING_ROLES.some(role => role === k))) return null;
@@ -144,11 +185,27 @@ function modelChoices(value: unknown): ModelChoices | null {
       if (!option || !uuid(option.policy_id) || typeof option.model !== "string" ||
           !option.model || option.model.length > 512 || (option.status !== "available" &&
           option.status !== "held" && option.status !== "canary_only")) return null;
-      candidates.push({ model: option.model, policy_id: option.policy_id, status: option.status });
+      const profile = option.context_profile;
+      if (profile !== undefined && profile !== "research_subjects_v1" && profile !== "checked_step_feedback_v1") return null;
+      candidates.push({ model: option.model, policy_id: option.policy_id, status: option.status,
+        ...(typeof profile === "string" ? { context_profile: profile } : {}) });
     }
-    if (new Set(candidates.map(candidate => candidate.policy_id)).size !== candidates.length ||
-        candidates.find(c => c.status === "available")?.policy_id !== row.selected_policy_id) return null;
-    result[role] = { selected_policy_id: row.selected_policy_id, candidates };
+    const available = candidates.filter(c => c.status === "available").map(c => c.policy_id);
+    if (new Set(candidates.map(c => c.policy_id)).size !== candidates.length || !available.includes(row.selected_policy_id)) return null;
+    const learned = Object.hasOwn(row, "learning") ? stepLearning(row.learning, available) : null;
+    if (Object.hasOwn(row, "learning") && !learned) return null;
+    const failureChoice = learned?.reason === "verified_alternative" || learned?.reason === "comparison_trial";
+    const resourceChoice = learned?.reason === "repeated_input_trial" || learned?.reason === "lower_verified_cost" ||
+      learned?.reason === "lower_reported_tokens";
+    if ((failureChoice || resourceChoice) !== (row.selected_policy_id !== available[0])) return null;
+    if (learned) {
+      const first = learned.tasks[available[0]], selected = learned.tasks[row.selected_policy_id];
+      if ((failureChoice && first.failed < 2) ||
+          (learned.reason === "verified_alternative" && selected.passed < 2) ||
+          (resourceChoice && (first.passed < 2 || first.failed > 0 || selected.failed > 0)) ||
+          (learned.usage_comparison && learned.usage_comparison.matched_inputs > Math.min(first.passed, selected.passed))) return null;
+    }
+    result[role] = { selected_policy_id: row.selected_policy_id, candidates, ...(learned ? { learning: learned } : {}) };
   }
   return result;
 }

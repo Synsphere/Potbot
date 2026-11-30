@@ -10,6 +10,7 @@ from potbot.controller.checked_reasoning import CheckedReasoning
 from potbot.controller.model_reasoning_results import ReasoningFactCheckError
 from potbot.controller.model_route_bindings import compile_route_request
 from potbot.controller.reasoning_route_choices import select_stage_routes, split_route_choices
+from potbot.controller.reasoning_step_selection import workflow_identity
 from potbot.controller.research_evidence import ResearchEvidence
 from potbot.controller.research_workbench import ResearchWorkbench
 from potbot.controller.routed_reasoning_evidence import (
@@ -50,7 +51,7 @@ def _key(run_id: UUID, stage: int) -> str:
 
 def _plan(value: object) -> tuple[dict[str, Any], UUID, dict[str, Any] | None]:
     required = {"task", "constraints", "evidence", "stages"}
-    fields = required | {"answer_check", "evidence_citations"}
+    fields = required | {"answer_check", "evidence_citations", "workflow_step"}
     if not isinstance(value, dict) or not required <= set(value) <= fields:
         raise InvalidInputError("Routed reasoning needs one task, evidence and its stage plan")
     try:
@@ -60,6 +61,8 @@ def _plan(value: object) -> tuple[dict[str, Any], UUID, dict[str, Any] | None]:
         plan: dict[str, Any] = json.loads(raw)
     except (UnicodeError, ValueError):
         raise InvalidInputError("Routed reasoning plan exceeds its JSON bounds") from None
+    if "workflow_step" in plan:
+        workflow_identity(plan["workflow_step"])
     if "answer_check" in plan:
         plan["answer_check"] = fact_check(plan["answer_check"])
     citations = (
@@ -189,6 +192,8 @@ class RoutedReasoning:
             raise InvalidInputError("Routed reasoning requires a run UUID")
         submitted, choices, choice_hash = split_route_choices(plan)
         selected, episode_id, citations = _plan(submitted)
+        if "workflow_step" in selected and choice_hash is None:
+            choice_hash = content_hash(plan)
         with self.database.transaction(actor) as conn:
             # Serialize repeated starts even before a row exists. The task and
             # route triggers retain responsibility for actual admission.
@@ -229,11 +234,14 @@ class RoutedReasoning:
                 ]
 
             selection = None
-            if choices:
+            if choices or "workflow_step" in selected:
                 selection = {
                     "request_sha256": choice_hash,
                     "stages": select_stage_routes(conn, actor, selected, choices),
                 }
+                if "workflow_step" in selected:
+                    # Routing metadata is frozen with the original request digest, outside model input.
+                    selection["workflow_step"] = selected.pop("workflow_step")
             for stage in selected["stages"]:
                 policy = conn.execute(
                     "SELECT p.manifest,r.recipe FROM model_route_policies p "

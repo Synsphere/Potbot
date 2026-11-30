@@ -23,6 +23,7 @@ from potbot.domain.operation_workbench import canonical_uuid, operation_id, pars
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.prompt_compiler import CHECKED_STEP_FEEDBACK, compile_reasoning_prompt
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
+from potbot.models.research_step import RESEARCH_SUBJECTS
 
 
 def _structured_target(recipe: dict[str, Any], executor: dict[str, Any]) -> None:
@@ -73,7 +74,10 @@ def prompt_recipe(value: object) -> dict[str, Any]:
     if (
         not isinstance(value, dict)
         or not required <= set(value) <= required | {"context_profile"}
-        or ("context_profile" in value and value["context_profile"] != CHECKED_STEP_FEEDBACK)
+        or (
+            "context_profile" in value
+            and value["context_profile"] not in (CHECKED_STEP_FEEDBACK, RESEARCH_SUBJECTS)
+        )
         or value.get("schema") != "potbot-route-prompt-recipe/v1"
     ):
         raise InvalidInputError("Route prompt recipe fields differ")
@@ -254,6 +258,8 @@ def persist_compilation(
         return
     from psycopg.types.json import Jsonb
 
+    from potbot.controller.reasoning_step_selection import verify_selection_pin
+
     digest = compilation_digest(decision, compilation)
     existing = conn.execute(
         "SELECT binding_sha256 FROM model_route_compiled_prompts WHERE workspace_id=%s AND decision_id=%s",
@@ -263,6 +269,7 @@ def persist_compilation(
         if existing["binding_sha256"] != digest:
             raise StateMismatchError("Allocation cannot replace its compiled input provenance")
         return
+    verify_selection_pin(conn, actor, decision)
     conn.execute(
         "INSERT INTO model_route_compiled_prompts(workspace_id,decision_id,principal_id,facts,prompt_sha256,recipe_sha256,binding_sha256) VALUES(%s,%s,%s,%s,%s,%s,%s)",
         (

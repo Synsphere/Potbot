@@ -18,7 +18,12 @@ from potbot.models.reasoning_schema import (
     ROLE_SCHEMA_VARIANT,
     STRUCTURED_ROLES,
 )
-from potbot.models.research_step import RESEARCH_FACTS, prepare_research_evidence
+from potbot.models.research_step import (
+    RESEARCH_FACTS,
+    RESEARCH_SUBJECTS,
+    prepare_research_evidence,
+    subject_evidence,
+)
 
 PromptVariant = Literal["generic", "family", "model_role", "model_role_schema_v1"]
 
@@ -219,7 +224,10 @@ def compile_reasoning_prompt(
         role not in STRUCTURED_ROLES or output_contract != "json_object_v1"
     ):
         raise InvalidInputError("Structured output requires a supported JSON reasoning role")
-    if context_profile is not None and (
+    if context_profile == RESEARCH_SUBJECTS:
+        if role != "synthesizer" or variant not in {"model_role", ROLE_SCHEMA_VARIANT}:
+            raise InvalidInputError("Subject evidence requires a model-aware synthesis recipe")
+    elif context_profile is not None and (
         context_profile != CHECKED_STEP_FEEDBACK
         or role != "synthesizer"
         or variant != ROLE_SCHEMA_VARIANT
@@ -233,7 +241,10 @@ def compile_reasoning_prompt(
         "context": context or {},
     }
     encoded = _encode_facts(facts)
-    if any(record.get("schema") == RESEARCH_FACTS for record in evidence):
+    if context_profile == RESEARCH_SUBJECTS:
+        facts["evidence"] = subject_evidence(evidence)
+        encoded = _encode_facts(facts)
+    elif any(record.get("schema") == RESEARCH_FACTS for record in evidence):
         facts["evidence"] = [prepare_research_evidence(record) for record in evidence]
         encoded = _encode_facts(facts)
     instruction = _ROLE_INSTRUCTIONS[role]
@@ -293,6 +304,11 @@ def compile_reasoning_prompt(
             raise InvalidInputError("Verification focus must match the current frozen check")
         system += " " + _VERIFICATION_INSTRUCTIONS[focus]
         version = CHECKED_STEP_FEEDBACK
+    if context_profile == RESEARCH_SUBJECTS:
+        version = RESEARCH_SUBJECTS
+        system += " Use the named subjects to find the relevant excerpts. Read the complete quote."
+        if variant != ROLE_SCHEMA_VARIANT:
+            system += " If the excerpts neither establish nor contradict the claim, report insufficient evidence."
     # No raw model tokenizer delimiters, tool call syntax or private thinking tags.
     user = "Authoritative task and evidence packet (JSON data):\n" + encoded
     identity_body = {

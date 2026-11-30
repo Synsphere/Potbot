@@ -40,11 +40,43 @@ Only the fixed instruction and its short focus code travel with the current task
 
 Set a stage's `policy_id` and unfilled `request` to its first preference. An optional `fallbacks` array accepts one or two further objects with those same two fields, in preference order. Each option must cover the same task, stage role, atomic kind, independent reviewer, evaluation plan and compatible output contract. Hosted options keep the same provider and input limits. Native options also keep the same agent, repository state, request type and model input limits.
 
-Potbot selects the first named baseline with a current independent review in the shadow stage. A regression, expired or held review, or reservation for a canary makes a route ineligible. The workbench lists the choices and comparable counts for each model. When none is eligible the controller declines to save the plan. A retry using the original run ID returns the saved choice. If its admission later changes, the running task stops at the ordinary check. The next new plan can select an eligible fallback.
+When a plan starts, Potbot checks every named baseline against its current independent review. Only an admitted shadow-stage baseline is eligible. A regression, expired review or canary reservation removes it from consideration. A run with no eligible choice stops before any job is queued. Retrying the same run ID returns its saved selection. A changed review between planning and dispatch stops that stage.
 
-These observations can identify a model and step worth testing. Choosing the smallest deployment still requires paired comparisons on protected cases and measured resource use. General workflow lessons have their own admission and revalidation path. [Workflow memory approval](r7-6-workflow-memory-approval.md) · [Embedded improvement plan](u14-embedded-workflow-improvement.md).
+### Use outcomes from ordinary work
 
-The PostgreSQL tests exercise a failed count on one task, a checked answer on another, an unrelated check, a frozen retry and a fallback completing through the worker. Compiler controls compare both prompts on identical records under the same factual grader. The provider responses are fixtures, so these tests measure the controller's behaviour. [Integration scenarios](../../tests/integration/test_reasoning_step_feedback.py) · [Prompt controls](../../tests/unit/test_checked_step_profile.py).
+A shared workflow template can name its model and prompt alternatives once. Each subsequent run uses the ordinary checked-reasoning CLI or workbench. The controller looks back over up to 32 settled runs on the same repository, owned by the same principal, for that role and the eligible policies. It compares the workflow and skill revisions, constraints, request limits and type of factual check. Each other task supplies at most one grade per configuration. A synthesis can earn a grade from its independent factual check. For other roles, a favorable grade requires an acceptable outcome review and a completed workflow. Unchecked replies, inconclusive reviews and runs that needed a separate operator instruction supply no favorable comparison.
+
+| Evidence at plan start | What runs on the current task |
+| --- | --- |
+| New step, changed revision or too little evidence | First currently admitted configuration in the declared order. |
+| First choice failed its last two graded tasks | One ordinary task can try a reviewed alternative. Concurrent starts share the opportunity. A failed alternative gives the next eligible option a turn. |
+| Alternative passed its last two graded tasks while the first choice still has two failures | The same alternative and its reviewed prompt recipe. |
+| Reliable first choice has verified usage on two different inputs, and one of those workloads recurs | One comparison on the naturally repeated work. The controller can try an alternative on up to two distinct observed workloads in the window. |
+| Both passed on at least two identical pairs of compiled inputs, with a lower recorded charge on every pair | The first qualifying cheaper alternative. A failure on either route, a missing charge on a matched input or a tie prevents this preference. |
+| Both passed on the same compiled inputs and actual charges are unknown | Fewer provider-reported tokens on every pair can decide the choice if the settled cost estimate also stays level or falls on each pair. |
+
+To group different tasks under a shared workflow step, supply the optional top-level `workflow_step` record below. Use actual revision digests from the workflow and skill. The runner adds the reasoning role to the identity. A literal source excerpt cannot set this field. Without the record, checked synthesis can still compare like factual checks. Other roles use the task text as part of their scope.
+
+```json
+{
+  "schema": "potbot-workflow-step/v1",
+  "workflow_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "skill_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "step_id": "venue-status"
+}
+```
+
+The workbench shows the reason, observed pass and failure counts, the selected context profile and the unit behind any comparison. Hosted measurements use the settled invocation on each exact stage input, including upstream outputs. The current gateway records a provider token count and estimates money from the rate card. A monetary preference requires measured or provider-reported charges. Unknown local resource use stays unknown. Operators can place the smallest qualified deployment first, then use these results to see whether its whole workflow meets the required quality.
+
+![Checked-reasoning workbench showing the selected configuration and its evidence from ordinary tasks](../media/ongoing-step-choice.png)
+
+*The workbench component rendered from a PostgreSQL integration run. Its scripted provider exposed two model identities. Across the two matched inputs the fixture reported 30 tokens for the first configuration and 18 for the selected one. Both passed both checks.*
+
+### Give a smaller model the relevant source context
+
+A reviewed synthesis recipe can select `research_subjects_v1`. The compiler tallies every label, names the most frequent labels and preserves ties. For a capacity-constrained decision it keeps the eligible offers and all cheapest ties. A `potbot-research-excerpt/v1` record contains a source `id`, its literal `quote` and a list of named `subjects` supplied by the workflow. The packet keeps contrary and untagged quotes too. With several fact sets it makes no inferred link between the tables and the sources.
+
+On the saved venue-recording case the packet now names *completed*. Its source establishes that the event happened and leaves the recording release unknown. On the venue-date case it names *provisional* and keeps the source that forbids advertising a confirmed date. These are checks of the input that the model receives. A fresh independent model comparison is needed to measure any change in judgment accuracy. [Four saved development cases](../../examples/agentic-benchmark/research-source-judgments.json) · [Routing and source controls](../../tests/unit/test_ongoing_step_selection.py) · [Real queue integration test](../../tests/integration/test_ongoing_step_selection.py).
 
 ## Evidence
 

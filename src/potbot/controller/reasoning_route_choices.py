@@ -3,9 +3,17 @@
 from __future__ import annotations
 
 import json
+from functools import partial
 from typing import Any
 from uuid import UUID
 
+from potbot.controller.reasoning_step_selection import (
+    choose_configuration,
+    recent_grades,
+    step_scope,
+    trial_available,
+    workload_digest,
+)
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.model_routing import bind_route_request
@@ -105,13 +113,13 @@ def select_stage_routes(
 
     decisions = {}
     facts = {k: plan[k] for k in ("task", "constraints", "evidence")} | {"context": {}}
-    for stage in plan["stages"]:
+    for phase, stage in enumerate(plan["stages"]):
         role = stage["role"]
         if role not in choices:
             continue
         options = [{"policy_id": stage["policy_id"], "request": stage["request"]}, *choices[role]]
         rows = conn.execute(
-            "SELECT p.id,p.manifest,p.reviewer_id,p.stage,r.recipe,"
+            "SELECT p.id,p.epoch,p.manifest,p.reviewer_id,p.stage,r.recipe,"
             "model_route_current(p.workspace_id,p.id) AS review_id,"
             "EXISTS(SELECT 1 FROM model_route_canaries c WHERE c.workspace_id=p.workspace_id "
             "AND c.candidate_id=p.id) AS reserved_canary FROM model_route_policies p "
@@ -124,7 +132,8 @@ def select_stage_routes(
             raise ScopeDeniedError("Each stage alternative requires an owned compiled policy")
         scopes = set()
         candidates = []
-        chosen = None
+        eligible_ids: list[str] = []
+        pins: dict[str, str] = {}
         for option in options:
             row = policies[option["policy_id"]]
             manifest, recipe = row["manifest"], row["recipe"]
@@ -150,6 +159,12 @@ def select_stage_routes(
                 {
                     "policy_id": option["policy_id"],
                     "model": recipe["model"],
+                    "epoch": row["epoch"],
+                    **(
+                        {"context_profile": recipe["context_profile"]}
+                        if recipe.get("context_profile")
+                        else {}
+                    ),
                     "review_id": str(row["review_id"]) if row["review_id"] else None,
                     "status": "canary_only"
                     if row["reserved_canary"]
@@ -158,16 +173,33 @@ def select_stage_routes(
                     else "held",
                 }
             )
-            if chosen is None and eligible:
-                chosen = option
+            if eligible:
+                eligible_ids.append(option["policy_id"])
+                pins[option["policy_id"]] = content_hash(
+                    [option["policy_id"], row["epoch"], str(row["review_id"])]
+                )
+
         if len(scopes) != 1:
             raise StateMismatchError(
                 "Stage alternatives require the same reviewer, evaluation plan, task kind and output contract"
             )
-        if chosen is None:
+        if not eligible_ids:
             raise StateMismatchError(
                 "No currently admitted model among the named stage alternatives"
             )
-        stage.update(chosen)
-        decisions[role] = {"selected_policy_id": chosen["policy_id"], "candidates": candidates}
+        selection: dict[str, Any] = {"candidates": candidates}
+        scope = step_scope(plan, phase)
+        episode_id = UUID(stage["request"]["episode_id"])
+        grades = recent_grades(conn, actor, episode_id, phase, scope, eligible_ids)
+        selected_id, selection["learning"] = choose_configuration(
+            eligible_ids,
+            grades,
+            scope,
+            pins,
+            workload_digest(plan),
+            partial(trial_available, conn, actor, episode_id, role),
+        )
+        stage.update(next(option for option in options if option["policy_id"] == selected_id))
+        selection["selected_policy_id"] = selected_id
+        decisions[role] = selection
     return decisions
