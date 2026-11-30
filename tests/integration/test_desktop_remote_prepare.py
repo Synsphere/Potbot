@@ -93,7 +93,9 @@ def test_native_ssh_request_review_prepare_and_readback_use_real_http_sql(app_en
         assert result["state"] == "prepared", result["reason"]
         QTest.mouseClick(dialog.refresh_request, Qt.MouseButton.LeftButton)
         until(lambda: dialog._progress["state"] == "prepared" and not dialog._busy)
-        assert dialog._progress == result and not dialog.step_buttons[4].isEnabled()
+        until(lambda: not dialog._connection_busy)
+        assert dialog._progress == result and dialog.step_buttons[4].isEnabled()
+        assert not dialog.step_buttons[5].isEnabled()
         capture(dialog, "native-postgres-remote-prepared")
         from pathlib import Path
 

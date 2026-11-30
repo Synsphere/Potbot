@@ -45,7 +45,9 @@ raise SystemExit(main(sys.argv[1:]))
 
 @pytest.fixture(autouse=True)
 def prior_schema(monkeypatch):
-    prefix = application_migrations()[:-1]
+    migrations = application_migrations()
+    boundary = next(item for item in migrations if item.name == "workflow_revalidation_schema")
+    prefix = tuple(item for item in migrations if item.version < boundary.version)
     assert prefix[-1].name == "workflow_applicability_schema"
     monkeypatch.setattr(
         postgres_qualification_fixture, "migrate", lambda dsn: migrate(dsn, migrations=prefix)
@@ -132,7 +134,8 @@ def test_supervised_revalidation_resumes_after_schema_and_vault_recover(
         try:
             wait_for(lambda: saw("schema_unavailable"))
             assert outbox.inspect(actor, job_id)["attempts"] == 0
-            assert migrate(app_env.admin_dsn)[-1] == 63
+            expected = tuple(item.version for item in application_migrations())
+            assert tuple(migrate(app_env.admin_dsn)) == expected
             wait_for(lambda: saw("authority_unavailable"))
             assert outbox.inspect(actor, job_id)["attempts"] == 0
             ready.touch()

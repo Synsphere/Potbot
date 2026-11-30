@@ -277,9 +277,23 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/images/native-remote-application-windows-fixture.png",
+      "sha256": "585091b9bb2a523f47547b5cade8d85c57f8e4f50c213967e654c0392f937a06",
+      "bytes": 67851,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/images/native-remote-bootstrap-prepared.png",
       "sha256": "df690029cc66017a81c5855459aef47d8273f33af4ef7a9c95a35a4ed4f211e7",
       "bytes": 80558,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-remote-connect-fixture.png",
+      "sha256": "0b804d112c2ab8d1ef857f25029ade6d51c239e45b394a31b99745938ab955e6",
+      "bytes": 37596,
       "kind": "media",
       "interpretation": "asset_identity_only"
     },
@@ -305,9 +319,37 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/images/native-remote-syn-xpra-ci.png",
+      "sha256": "eff4562935cb5df0196dabd9d6b4a768a88d3f6a13f3cc7bd48d9640c09289bf",
+      "bytes": 51316,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-remote-use-inventory-fixture.png",
+      "sha256": "bc0b053d103477663cb78e5ce855cbf0169e30cc1e2f31a1601a00d3733a5347",
+      "bytes": 28697,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-remote-use-result-fixture.png",
+      "sha256": "cfe7bd9404e0b37598f4e8bef24277571786379e2c62a4fcbe218722356509cd",
+      "bytes": 22914,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/images/native-remote-workspace.png",
       "sha256": "269de08773aec2cf7163ae762f016bceea83b1a8772bd2a40df0c08dbd3c3798",
       "bytes": 75554,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/images/native-remote-xpra-wire-ci.png",
+      "sha256": "a0ac97ec3ccb74ae924e0545f58b72be6f883ba6ea04ea0b8b873e467f2eba7d",
+      "bytes": 51591,
       "kind": "media",
       "interpretation": "asset_identity_only"
     },
@@ -1765,12 +1807,12 @@
     },
     {
       "path": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "sha256": "986ca7db0b74af8dd8db38acba25b04dcfd502a4f16eec4f3af0ac24477259ba",
-      "bytes": 7635,
+      "sha256": "d8b26f144b1d08151b026aa93ea912a2527d8aa2d4184a7ce9c22553f99ba61b",
+      "bytes": 7799,
       "kind": "narrative_text",
-      "text_sha256": "986ca7db0b74af8dd8db38acba25b04dcfd502a4f16eec4f3af0ac24477259ba",
-      "characters": 7625,
-      "lines": 135,
+      "text_sha256": "d8b26f144b1d08151b026aa93ea912a2527d8aa2d4184a7ce9c22553f99ba61b",
+      "characters": 7789,
+      "lines": 137,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -1785,12 +1827,32 @@
     },
     {
       "path": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "sha256": "2a195ac9c67bcdcfff95264ad19087993991b521d2ce614dd61c0cf0a420c1bb",
-      "bytes": 9815,
+      "sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
+      "bytes": 11824,
       "kind": "narrative_text",
-      "text_sha256": "2a195ac9c67bcdcfff95264ad19087993991b521d2ce614dd61c0cf0a420c1bb",
-      "characters": 9811,
-      "lines": 171,
+      "text_sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
+      "characters": 11820,
+      "lines": 201,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/rw04-native-connect-use.md",
+      "sha256": "6c465664d9811db5557949b0bde8f43433bccfbf1cf500d08cfe8e001ed5cfae",
+      "bytes": 26171,
+      "kind": "narrative_text",
+      "text_sha256": "6c465664d9811db5557949b0bde8f43433bccfbf1cf500d08cfe8e001ed5cfae",
+      "characters": 26161,
+      "lines": 430,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/rw04-windows-home-bridge.md",
+      "sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
+      "bytes": 6210,
+      "kind": "narrative_text",
+      "text_sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
+      "characters": 6210,
+      "lines": 110,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37213,6 +37275,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": ".github/workflows/native-remote.yml",
+      "sha256": "444a0ec56e7463dd662f66dbbb56004cb00712132cf54367a0e138142c7ce57c",
+      "bytes": 10062,
+      "kind": "narrative_text",
+      "text_sha256": "444a0ec56e7463dd662f66dbbb56004cb00712132cf54367a0e138142c7ce57c",
+      "characters": 10062,
+      "lines": 184,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": ".github/workflows/native-settings.yml",
       "sha256": "67f156bf9d448a69c2ae4093db5f4563e727f6af3a1524165a85f91cb53ad413",
       "bytes": 9490,
@@ -37304,12 +37376,12 @@
     },
     {
       "path": ".github/workflows/remote-prepare.yml",
-      "sha256": "fe4747548fe2e95871232e170039f448081a1060119108bae598142f4fe313ad",
-      "bytes": 6001,
+      "sha256": "47a80ab6ba0d3cbac0d956c507db1c8133073a9a6b10694f177568df3532518e",
+      "bytes": 6296,
       "kind": "narrative_text",
-      "text_sha256": "fe4747548fe2e95871232e170039f448081a1060119108bae598142f4fe313ad",
-      "characters": 6001,
-      "lines": 103,
+      "text_sha256": "47a80ab6ba0d3cbac0d956c507db1c8133073a9a6b10694f177568df3532518e",
+      "characters": 6296,
+      "lines": 106,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37573,7 +37645,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "87f37e58593193e706dcd4fee59a725b18a7be9eccb1e21a1dc2800f5f7aa0de",
+  "review_sha256": "2c137fc5d34ff52ffaca17601c3512de62217f53d2dba1175f58ae006a6f133c",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119238,8 +119310,8 @@
     },
     {
       "source": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "locator": "line:1-17",
-      "sha256": "e1e54bd3fa27f37aa05556a4e5bf6ad35529f5671c95d6250987714b783b9633",
+      "locator": "line:1-19",
+      "sha256": "a4701abdb8d2e6bab30d59726faf2ff9b5d3dffd97b4a00a46cc29afc620b4f3",
       "excerpt": "# Native remote workspace foundation (RW01 / RW02 planning slice)\n\nThis guide records the original planning slice. The\n[RW03 SSH inspection and Prepare guide](r",
       "review_families": [
         "native-remote-workspaces"
@@ -119247,7 +119319,7 @@
     },
     {
       "source": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "locator": "line:18-58",
+      "locator": "line:20-60",
       "sha256": "4ebfc8c4e02c1637539d80d920d82b0056bdfaa0c3414897fb0523254c71ca25",
       "excerpt": "## Try the non-mutating commands\n\nUse an already installed core environment; no database, models or desktop extras\nare required for these commands:\n\n```bash\npyt",
       "review_families": [
@@ -119256,7 +119328,7 @@
     },
     {
       "source": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "locator": "line:59-103",
+      "locator": "line:61-105",
       "sha256": "71706a64b8bbb04e2a69d40dfc2c20cf18839d5e06e0c861d31e0a4adf027b17",
       "excerpt": "## Records and operator services\n\nMigration **58** follows the model-routing and checked-reasoning migrations.\nIt adds these records.\n\n| Record | Contract |\n| -",
       "review_families": [
@@ -119265,7 +119337,7 @@
     },
     {
       "source": "docs/implementation/rw01-native-remote-workspace-foundation.md",
-      "locator": "line:104-135",
+      "locator": "line:106-137",
       "sha256": "78a9a98b668c61301fcc527c4925da3326b2bb1895b8f41a13b4fcd476c54da8",
       "excerpt": "## Verification and next slice\n\nRun focused portable checks through the maintained Windows wrapper or equivalent\nLinux environment:\n\n```powershell\npwsh ./script",
       "review_families": [
@@ -119319,8 +119391,8 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:64-108",
-      "sha256": "b515b6b57d07501c06f4cf1b1b7a11b7931bf5e37266069cdf83ea4fd890ff82",
+      "locator": "line:64-138",
+      "sha256": "e8bcd028ecaa2f44cc73c059f3bd16c06c8818bbba1432a851d0b1b0f3b2aaf7",
       "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first",
       "review_families": [
         "native-remote-workspaces"
@@ -119328,7 +119400,7 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:109-136",
+      "locator": "line:139-166",
       "sha256": "76d6cddb4f5a43af6c876bbfc94171ac474d793a595878d0e2298248c98bebe8",
       "excerpt": "## Reconnect without replaying installation\n\n![Actual Qt controls for reconciling an interrupted original attempt](../images/native-remote-prepare-recovery.png)",
       "review_families": [
@@ -119337,9 +119409,126 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:137-171",
+      "locator": "line:167-201",
       "sha256": "a781158e6fc08f452e66b17615f1819235af28a9a551e7f2ca6f97f8290e0356",
       "excerpt": "## Authority and verification boundaries\n\n`POST /v1/ui/swarm/provisioning/requests` requires the existing bearer,\nworkspace/principal scope, allowed Origin, set",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:1-8",
+      "sha256": "f8fc20ff809f6c1137fdc90ad3ab1f5df144eed4065847416fc71fd5cb21be77",
+      "excerpt": "# Native Connect and Use in the Python GUI\n\nThis is a source-candidate guide for [Potbot PR 118](https://github.com/Synsphere/Potbot/pull/118)\nand [Syn PR 58](h",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:9-44",
+      "sha256": "b4a556bc68f2b5719ed776df6e60127884764dcbb7bccf1d88253c52cea443f4",
+      "excerpt": "## Continue after Prepare\n\nOpen **Workspace swarm \u2192 Set up remote workspace** in the Python GUI. The flow\nnow has Machine, Workspace, Review, Prepare, Connect a",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:45-129",
+      "sha256": "685cb6c48ca68dad18919ea6b14c6be294119254c63dd0516b9a94e26520d798",
+      "excerpt": "## Install the native operator configuration\n\nPrepare installs versioned package environments and retained accounts. The\noperator must separately install indepe",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:130-165",
+      "sha256": "5f1780be6261a0bd1e0fd366710c3b5bc57fd99f9debdd6ab2f817345c975f75",
+      "excerpt": "## Give the local Home API its own account\n\nThe Linux Home API and Cog worker can use a separately selected non-Root account.\nAdd the optional `broker_client` o",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:166-205",
+      "sha256": "3f58de226e0cf19c84282e5abdd81ea8b1256c92199137975c498c47f77b4cb4",
+      "excerpt": "## Configure the separate native display service\n\nApplication recipes additionally require a Root-installed `potbot.native-gui/1`\nprofile. Its exact canonical b",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:206-224",
+      "sha256": "9b4f94cec2f2d6eec9c216a8db11e26202ac66831ee85d86de441c50b2fbaff5",
+      "excerpt": "## Verify the live route\n\nConnect uses a fresh challenge through native Syn over actual\nTCP/Noise/Yamux/GossipSub. It verifies two distinct enrolled leaf identi",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:225-266",
+      "sha256": "1890771bec9b70412f2ec58aae17076c03bd8195b5aa51214b54bc77f1b8d432",
+      "excerpt": "## Inspect installed recipes and run a checked Home task\n\n![Actual Python GUI native inventory and explicit task-run approval](../images/native-remote-use-inven",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:267-337",
+      "sha256": "fa916429494f4b68e7a6697a006a29e80d96be80978385acb9e5d15c4fa3f9fe",
+      "excerpt": "## Manage native application windows\n\nChoose **Manage application windows** on Use. The Python window lists installed\napplication recipes and original sessions,",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-native-connect-use.md",
+      "locator": "line:338-430",
+      "sha256": "f1d29ce7acbfe44c70954f7ee935600af8c91503d83c116d6b39fd395c1faff6",
+      "excerpt": "## Evidence and remaining acceptance\n\nAt `5359f69`, 88 focused native contract, SQLite, socket and authority cases\npassed locally; six Linux-only startup cases ",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-windows-home-bridge.md",
+      "locator": "line:1-25",
+      "sha256": "97189f12a1e3f4a95357d024e0523c83e6c31ffa0d39de4e715f904a300c1d2d",
+      "excerpt": "# Windows Home API and remote Cog handoff\n\nThis is a source-candidate extension of [native Connect and Use](rw04-native-connect-use.md).\nThe Python GUI continue",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-windows-home-bridge.md",
+      "locator": "line:26-55",
+      "sha256": "8d7611beeecb26ec5d4cbe412e4e262f5807ccbda66edf979c64ee1573168892",
+      "excerpt": "## Select the retained installation\n\nThe service option `--remote-api-bridge-config` names an absolute Windows JSON\nfile. It is saved as `remote_api_bridge_conf",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-windows-home-bridge.md",
+      "locator": "line:56-83",
+      "sha256": "79d10d06f1fb5bb935825b2accc75a7d8b40de4e0714373fb863096d1b632d67",
+      "excerpt": "## Runtime and recovery\n\nBefore dispatch, the bridge verifies the retained installation and exact selected\ncontroller. Pending setup, a storage-migration fence,",
+      "review_families": [
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/implementation/rw04-windows-home-bridge.md",
+      "locator": "line:84-110",
+      "sha256": "7bd5c8f71b4bf1a41b0c7d899937974499bb935eb5b9ba3e95a1ff3d0b7751f3",
+      "excerpt": "## Evidence boundary\n\nThe integrated preview passes 160 focused cases locally, with 15 POSIX-only\ncases skipped on Windows. These include bridge, broker, dispat",
       "review_families": [
         "native-remote-workspaces"
       ]
@@ -128007,8 +128196,8 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "5285adc37fc88a09f0c89d6bd7fea7fd111009d1602c12903cde4b305057d4b2",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         }
       ],
       "tests": [
@@ -128084,8 +128273,8 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "5285adc37fc88a09f0c89d6bd7fea7fd111009d1602c12903cde4b305057d4b2",
-          "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
           "path": "src/potbot/controller/task_execution.py",
@@ -129225,16 +129414,16 @@
         {
           "path": "src/potbot/domain/task_execution.py",
           "symbol": "parse_binding",
-          "sha256": "1448418cf9f8c99da85db6153c4f24338085c5f45e02c7c79d4b12597de2d3d9",
+          "sha256": "3ea0bfea07df5b123d6284e8de414135a548fdeb41f1b22b2025331232fca995",
           "symbol_sha256": "c1e321e5fcac77d1db9757e77ac7f79eb7099b5d5b1450af9ccfc9a6c3ac83d7",
-          "basis": "Validates complete exact immutable selection/task/input/assertion/consumer provenance and digests. U04-T follow-on: Validates complete exact immutable selection/task/input/assertion/consumer provenance and digests."
+          "basis": "Validates complete exact immutable selection/task/input/assertion/consumer provenance and digests. U04-T follow-on: Validates complete exact immutable selection/task/input/assertion/consumer provenance and digests. RW04 includes remote execution consumers in the checked binding digest; existing input and task authorization remain enforced."
         },
         {
           "path": "src/potbot/domain/task_execution.py",
           "symbol": "execution_consumer_sha256",
-          "sha256": "1448418cf9f8c99da85db6153c4f24338085c5f45e02c7c79d4b12597de2d3d9",
+          "sha256": "3ea0bfea07df5b123d6284e8de414135a548fdeb41f1b22b2025331232fca995",
           "symbol_sha256": "9bdffba0ca90e8caf9cadeddb8251c39860fb4c3debd56ccf9e34d09fc6f8b19",
-          "basis": "Pins execution, admission, verification and shared assertion implementation source. U04-T follow-on: Pins execution, admission, verification and shared assertion implementation source."
+          "basis": "Pins execution, admission, verification and shared assertion implementation source. U04-T follow-on: Pins execution, admission, verification and shared assertion implementation source. RW04 includes remote execution consumers in the checked binding digest; existing input and task authorization remain enforced."
         },
         {
           "path": "src/potbot/controller/task_execution.py",
@@ -129517,8 +129706,8 @@
         {
           "path": "src/potbot/syn_release/contracts.py",
           "symbol": "require_forward_upgrade",
-          "sha256": "8aeeb208b2d0d2f873622ccd842faab3cf116a2c127017c081b3a828e70484cf",
-          "basis": "Reviewed source after SYN-R06 lifecycle changes. Disposable official-package results remain separate."
+          "sha256": "e3798185177b437da854ff3b62b159d7406eef3d2edde5b0cee31e4c2e4f9e64",
+          "basis": "Reviewed source after SYN-R06 lifecycle changes. Disposable official-package results remain separate. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/syn_release/operator_transition.py",
@@ -130204,8 +130393,8 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "3ac1c74f101d94323be3a9cf8686877e379d4b8969230708495a2226857c5367",
-          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries."
+          "sha256": "a9a8532efcb60de78026f7eee33ed9a558d9eebd1fd41c4f1e8a499f513a6428",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive."
         },
         {
           "path": "src/potbot/api/ui_operations.py",
@@ -130343,8 +130532,8 @@
         {
           "path": "tests/integration/test_tool_inventory.py",
           "symbol": "test_committed_inventory_cog_durable_stats_and_workspace_api",
-          "sha256": "282f351373922ada8ec48c49d84c159c8109e08470f6b242d6da13063732341e",
-          "basis": "source inspection; test definition is not an individual executed result"
+          "sha256": "dfb8cc5ab3d1d834b0ee036a218c9c9a71f56cc4dabf569379dc92d520e833e0",
+          "basis": "source inspection; test definition is not an individual executed result RW04 captures a source-only inventory profile excluding docs media so the fixture stays below its existing 32 MiB bound; no snapshot size limit is relaxed."
         },
         {
           "path": "tests/unit/test_operation_catalogue.py",
@@ -130892,8 +131081,8 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "5285adc37fc88a09f0c89d6bd7fea7fd111009d1602c12903cde4b305057d4b2",
-          "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         }
       ],
       "tests": [
@@ -131217,8 +131406,8 @@
         {
           "path": "src/potbot/tools/native_model_worker.py",
           "symbol": "run_inference",
-          "sha256": "0baacf10da4921fbca8243c66ac7462351a655d3d87a6ac8f457cf3fae9409ae",
-          "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
+          "sha256": "af1aac3a69c1958131e15a7af05cee697db218a272b47e4edb0fb02afa845d6f",
+          "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only. RW04 permits explicit native Root-selected immutable engine/model paths while retaining the original sandbox defaults and result accounting; no actual native model qualification is claimed."
         },
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
@@ -132330,8 +132519,8 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "5285adc37fc88a09f0c89d6bd7fea7fd111009d1602c12903cde4b305057d4b2",
-          "basis": "Additive migration40 extends the existing skill authority and preserves previous checksums and genuine authored sessions U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "basis": "Additive migration40 extends the existing skill authority and preserves previous checksums and genuine authored sessions U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
           "path": "src/potbot/controller/registry_sources.py",
@@ -133486,14 +133675,14 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "5285adc37fc88a09f0c89d6bd7fea7fd111009d1602c12903cde4b305057d4b2",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "sha256": "15e9c153e9b19a02d6be885299589f1bcffdb26a3dc33c494721331bddfac3c9",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -133879,12 +134068,14 @@
         "U16"
       ],
       "status": "implemented_unqualified",
-      "assessment": "Native GUI adds authenticated pinned SSH observations and separately approved offline bootstrap preparation with durable original-attempt recovery.",
-      "support_scope": "116 focused Windows native/settings/planning checks and 27 separate SSH/security cases passed. A read-only nominated-host inspection authenticated existing SSH custody. Required PostgreSQL/Qt and real ephemeral-host installation CI must be inspected independently; production Prepare, Syn enrollment, service activation and runtime qualification remain separate.",
+      "assessment": "Python Connect/Use and manual application source candidate reuses protected Prepare/Home jobs/native Syn transport with durable effects, original application intents, separate GUI custody and offline native Qt window presentation.",
+      "support_scope": "At5359f69,88 focused native cases pass with6 Linux-only startup skips on Windows; strict Linux-context typing616 modules and Ruff pass. All63 published migration checksums remain unchanged in both histories; unshipped connections are64. Genuine native Syn/Xpra6.5.6/Qt acceptance passes two real application surfaces, pointer/keyboard input, read-only release, original-PID retention, separate Stop and display-unit fencing. Actual40 fresh credential updates/mid-scope lock/descriptor acceptance passes. Mean native RPC time is0.59s in the passed32-call fixture. The two native accounts share one CI kernel, and Home profile admission/direct-grant replication remain synthetic. No physical host/model/60fps/accessibility qualification; source and runtime acceptance remain separate. Windows native API/job handoff source passes50 focused bridge/broker/dispatch/viewer cases and typing618 modules. WSL and native route peers are synthetic in those portable cases; installed and physical qualification remains false.",
       "remaining": [
-        "Production base-OS signed bundle availability and exact host manifest approval; native Syn enrollment, service activation and fresh transport challenge; manual accessibility and installed production qualification."
+        "Independently trusted native production bundles, physical-host manifest and retained private enrollment/activation; fresh distinct-host tool/model and two-application recovery/revocation acceptance.",
+        "Measured at least60fps acceptance, general shared multi-target group multiplexing and manual accessibility review.",
+        "Qualify the explicit local API UID/GID boundary and review the installed Windows Home-to-Linux handoff before physical acceptance."
       ],
-      "next_action": "Inspect RW03 native SSH/SQL/Qt CI, then provide independently trusted production bundles and a concrete approved host manifest before any real Prepare.",
+      "next_action": "Complete exact-head CI, then independently trusted compatible releases and retained Home/target installation; qualify the real managed Windows/WSL handoff, physical tools/models/two-app recovery/revocation and measured at least60fps operation.",
       "code": [
         {
           "path": "src/potbot/domain/remote_workspaces.py",
@@ -133919,14 +134110,14 @@
         {
           "path": "src/potbot/api/ui_remote_workspaces.py",
           "symbol": "register_remote_planning_routes",
-          "sha256": "c0d3526b6bc88e6d8cbd259362efad357ba4dc15f020dc9a044fd5e2aeafc7d1",
-          "basis": "Existing bearer/origin and ordinary RLS transaction; preview performs no remote operation or protected-state write. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "00ec60052a53138d62ce6afa7c5e8c0735ad15b782931b04483bd85f14298875",
+          "basis": "Existing bearer/origin and ordinary RLS transaction; preview performs no remote operation or protected-state write. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 additionally registers protected native Connect/Use routes; the existing preview remains read-only."
         },
         {
           "path": "src/potbot/desktop_provisioning.py",
           "symbol": "create_provisioning_dialog",
-          "sha256": "10b53b0ce72384d6859ad813bc16c6f28b84d6adfd83ce033631ff54a5a1874c",
-          "basis": "Actual native Machine, Workspace and Review forms; later runtime stages remain unavailable. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "892d823b03b2b973437a2565751f431a4cc5a3671e89a24ebaf9be9c4df8fd3e",
+          "basis": "Actual native Machine, Workspace and Review forms; later runtime stages remain unavailable. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 adds Connect and Use after protected preparation, including original-review recovery and scope invalidation."
         },
         {
           "path": "src/potbot/desktop_provisioning_state.py",
@@ -133937,8 +134128,8 @@
         {
           "path": "src/potbot/tools/remote_ssh.py",
           "symbol": "OpenSSH",
-          "sha256": "bf8e27576f22a6e6b800acc79ab17b3fa374f5ff8344b722659019c182aa3186",
-          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "529d9fc1bd62525eaf4d618a189a6875a4b7b0b42681a2adb262469330a3220d",
+          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_provisioner.py",
@@ -133949,14 +134140,146 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "b85b587e0c9a539dfbc492a3c0687f9994ab4c167846751ff718726f37360aa6",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
           "symbol": "main",
-          "sha256": "06d96919f82c5b33b85b061f85d02d3afab38aa9c0416bf447bcf32c6afb36a7",
-          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "d3f5cd8957b0e4f995401868e40c2c337bbf2664f4ebd390770d921e571f8bf7",
+          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
+        },
+        {
+          "path": "src/potbot/tools/remote_connector.py",
+          "symbol": "NativeConnector",
+          "sha256": "2c9456d5b983a9e63b3caffa16feabb1db4bc562b8ba3d894054dc0ffaa0438b",
+          "basis": "Native owner/setup validation, exact native deployment and current target-owned direct grant, durable service-start intent and fresh authenticated observations."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_route.py",
+          "symbol": "NativeRemoteRoute",
+          "sha256": "b5e5db52bd68e7b9ff7f3bdb4008a3c7632054ac475a260a2735d8b4fe0fcbbd",
+          "basis": "Actual native Syn RPC and measured TCP/Noise/Yamux/GossipSub, fresh boot/challenge/assignment/policy pins; no SSH dispatch fallback."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_broker.py",
+          "symbol": "NativeRouteOwner",
+          "sha256": "b61a1e41f0dbf16b9ba68ee56a79bf261464ded997e16ef1709db27b48ff610a",
+          "basis": "One Root-owned receive queue and Unix broker; fresh direct authority is read by the owner, never replaced by a worker. Explicit local non-Root API UID/GID pins preserve the sole Root receiver and fresh grant checks. Exact-head disposable peer-credential acceptance is required. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+        },
+        {
+          "path": "src/potbot/tools/native_remote_services.py",
+          "symbol": "activate",
+          "sha256": "cd79e7f596f6ef90e475f21c91bc27d1fd008e04b0a738d39a5b02e8f40fb0a9",
+          "basis": "Exact Root-installed preparation/service profile and unit bytes; start private native custody without implicit unlock or replacement identity."
+        },
+        {
+          "path": "src/potbot/tools/remote_workspace_runner.py",
+          "symbol": "NativeWorkspaceRunner",
+          "sha256": "22e7a12975ea1c2a2ee78297de0e2e3edb5f6bb6c3cefc01f64793868c9075de",
+          "basis": "Pinned direct Home sender, fresh scoped control/effect leases and target grant replica; model readiness remains false; GUI readiness requires a fresh local display/backend status and does not prove end-to-end viewer qualification."
+        },
+        {
+          "path": "src/potbot/tools/native_workspace_executor.py",
+          "symbol": "SystemdNativeExecutor",
+          "sha256": "f24c7ffad39fab24a17383dbc09d76442e69026a7195973256138c67b5cff6a4",
+          "basis": "Actual workspace UID, durable intent, node resource reservations and reconciliation of the complete owned cgroup before terminal capacity release. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+        },
+        {
+          "path": "src/potbot/controller/remote_cog_dispatch.py",
+          "symbol": "RemoteCogDispatcher",
+          "sha256": "261066fee4c914d7374ac437c5f6d3dcb130759b6447c722f7c2422b1c33318a",
+          "basis": "Existing Home task/job/budget/artifact pipeline dispatches one stable effect, rechecks live authority and verifies typed committed output."
+        },
+        {
+          "path": "src/potbot/tools/native_remote_model_worker.py",
+          "symbol": "main",
+          "sha256": "abb4519bb696e9f30fc399eb8943076317606154f65fb395c21712a38a1dbe8c",
+          "basis": "Root-pinned CPU model adapter reuses the maintained typed model worker with project-local weights/caches; no physical inference acceptance yet."
+        },
+        {
+          "path": "src/potbot/desktop_remote_connections.py",
+          "symbol": "create_connection_panel",
+          "sha256": "df3eb2de96a7a17b0ff32a58884062f5ab60a176d0616fe7c1f14ff9b809dd2f",
+          "basis": "Actual Qt confirmed Connect/reconnect/disconnect and saved original request recovery; private prompts stay in native Syn."
+        },
+        {
+          "path": "src/potbot/desktop_remote_use.py",
+          "symbol": "create_remote_use_panel",
+          "sha256": "102c64e19393fcf6a4f04b9baf62d57ec57f4c3b21ceb4ddeeb93aa207893750",
+          "basis": "Actual Qt installed native inventories, checked Home task launch, retained job inspection and verified result presentation."
+        },
+        {
+          "path": "src/potbot/tools/native_applications.py",
+          "symbol": "NativeApplications",
+          "sha256": "303b2778f7748bba6452b89ae79f32adf3e99be407b0df564c1d09a2de794974",
+          "basis": "Manual original application intent before PID 1; jobs and applications share one atomic capacity ledger; unacknowledged absent starts retain capacity, and whole-cgroup retirement precedes release."
+        },
+        {
+          "path": "src/potbot/tools/native_gui_service.py",
+          "symbol": "GuardedSession",
+          "sha256": "6fdd34e17f649ea30c2edce676a875213f1ee7795b5121aff7739bf2dc566d5b",
+          "basis": "Separate native GUI account reuses the maintained Xpra lifecycle, selects Xorg/Xdummy and checks the actual loaded protected driver; full real-Xpra acceptance pending."
+        },
+        {
+          "path": "src/potbot/tools/native_xpra_guard.py",
+          "symbol": "install_guard",
+          "sha256": "a9d3ce26743f9666c55882d23d2eade0152df0ad4c11be4afeb040c3de00b2ae",
+          "basis": "Pinned 6.5.6 adapter separates fresh Root input leases from view and denies raw close/signal/server control. Synthetic hook tests are not actual Xpra wire acceptance."
+        },
+        {
+          "path": "src/potbot/tools/native_gui_stream.py",
+          "symbol": "NativeGuiStream",
+          "sha256": "389afb90f293db2b8b3c794a3e39f53adec44f9d7b15c69c4401fb476f94b7c2",
+          "basis": "One original stream, current direct view/input authority, epoch and Unix peer binding, monotonic chunk exchange and no uncertain input replay."
+        },
+        {
+          "path": "src/potbot/controller/remote_applications.py",
+          "symbol": "RemoteApplications",
+          "sha256": "9966422808e652006c5d75015dc999e147c053c324abaeefa6393044d8f406e0",
+          "basis": "Home owner/setup/origin and original SQL application intent before native dispatch; bounded public observations and separate viewer lease. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+        },
+        {
+          "path": "src/potbot/desktop_remote_applications.py",
+          "symbol": "create_application_window",
+          "sha256": "d06a760512dec76d48224d3daef95ec56686120d4b824311a2f6be86ab4c74a3",
+          "basis": "Actual Python Qt manager for fixed installed recipes, original commands, application state and separately approved launch/Stop/view/input/detach."
+        },
+        {
+          "path": "src/potbot/desktop_remote_viewer.py",
+          "symbol": "create_viewer",
+          "sha256": "90f9e5c391aa504114b46079c3d56052522a19c0fc0a5a75199df4ade9e89fe4",
+          "basis": "Qt WebEngine offline decoder imports one native dock per Xpra window generation using maintained frame contracts; actual synthetic bitmap fixture passes, real wire/performance pending."
+        },
+        {
+          "path": "src/potbot/desktop_remote_viewer_server.py",
+          "symbol": "ViewerServer",
+          "sha256": "1318d1642aa0edeeb95070868f057245810579c4fa613dacf5c3d41fff7eb95c",
+          "basis": "Pinned public offline archive, one-use loopback ticket and same-origin Host checks keep Home credentials in Python. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "BridgeSettings",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "WindowsNativeApiBridge",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/syn_release/remote_api_bridge.py",
+          "symbol": "native_request",
+          "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
+          "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/tools/remote_release_material.py",
+          "symbol": "release_records",
+          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
+          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed."
         }
       ],
       "tests": [
@@ -134000,13 +134323,13 @@
           "path": "tests/unit/test_remote_provisioning.py",
           "symbol": "test_offline_bundle_checks_signature_all_bytes_lock_and_primary_version",
           "sha256": "093b71a8984bac24d0b8e8335c50ac13c837875f65cd1ca08c2e854d0d9c8d7d",
-          "basis": "Executed local security suite; actual cryptographic fixture packages, no production model/runtime claim. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "basis": "Executed local security suite; actual cryptographic fixture packages, no production model/runtime claim. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 updates the migration-tail expectation while retaining real signed offline bundle checks."
         },
         {
           "path": "tests/unit/test_desktop_remote_prepare_qt.py",
           "symbol": "test_native_authenticated_inspection_then_reviewed_prepare_and_restart",
-          "sha256": "9da16b6229196e6a1a8d2f7af2e5be36ef18b43b6aa93a282019c16fb253a168",
-          "basis": "Executed actual Qt journey using synthetic native receipts, with retained original request and attempt."
+          "sha256": "fad643666db1d2aa24aaeb3bb6e27c1b0d04bd445df62b48538471516df8582c",
+          "basis": "Executed actual Qt journey using synthetic native receipts, with retained original request and attempt. RW04 permits Connect after the protected prepared receipt; this remains actual Qt with synthetic backend observations."
         },
         {
           "path": "tests/integration/test_remote_provisioning.py",
@@ -134019,6 +134342,156 @@
           "symbol": "test_real_pinned_ssh_signed_bootstrap_and_lost_ack_recovery",
           "sha256": "d987ee34e82cb333917b71237c1fe7dc299a7773306c66ec9e754bb843e4f839",
           "basis": "Required ephemeral Ubuntu SSH/pip/SQL acceptance definition; fixtures are distinct from production Syn qualification. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+        },
+        {
+          "path": "tests/unit/test_desktop_remote_connect_qt.py",
+          "symbol": "test_use_runs_only_after_confirmation_and_retains_home_job_after_disconnect",
+          "sha256": "328706fbaeae30106ae0a7bfe941985ff547324d5c5d60a6a4bc8c6089b441c9",
+          "basis": "Executed Windows offscreen Qt with explicitly synthetic API observations; explicit run and result inspection after disconnect."
+        },
+        {
+          "path": "tests/unit/test_desktop_remote_connect_qt.py",
+          "symbol": "test_lost_run_reply_recovers_same_request_without_an_automatic_second_run",
+          "sha256": "328706fbaeae30106ae0a7bfe941985ff547324d5c5d60a6a4bc8c6089b441c9",
+          "basis": "Executed actual Qt restart recovers one original run and performs no automatic second submission."
+        },
+        {
+          "path": "tests/unit/test_remote_cog_dispatch.py",
+          "symbol": "test_slow_terminal_output_refreshes_read_authority_without_renewing_finished_effect",
+          "sha256": "c3f51d6e44c4da99cf5d8c93af5202ab20a352ee2c79e7740ba42e049bd9af6d",
+          "basis": "Executed synthetic RPC with real effect/grant validation and clock advancement beyond 25 seconds; result hash and one effect are retained."
+        },
+        {
+          "path": "tests/integration/test_remote_connections.py",
+          "symbol": "test_connect_setup_origin_sql_forgery_and_distinct_target_owner",
+          "sha256": "ac08152424a4738b8b1e20c397f1348613a876d5fe70765b09a77f92eaaeda6d",
+          "basis": "Required real PostgreSQL/HTTP owner/setup/RLS test with synthetic Syn observations; inspect exact-head CI result separately."
+        },
+        {
+          "path": "tests/integration/test_remote_connections.py",
+          "symbol": "test_explicit_activation_retains_intent_before_ssh_and_never_replays_unknown_start",
+          "sha256": "ac08152424a4738b8b1e20c397f1348613a876d5fe70765b09a77f92eaaeda6d",
+          "basis": "Required actual SQL activation-intent/replay protection; SSH startup is a synthetic uncertain-reply fixture."
+        },
+        {
+          "path": "tests/integration/test_native_remote_linux.py",
+          "symbol": "test_actual_workspace_uid_result_duplicate_and_controller_restart",
+          "sha256": "47f91454ebc4404fdfd4af86d911e4509ec5b2615c641aed9a9c0c98b80aa0e1",
+          "basis": "Actual Linux systemd UID/result/duplicate/reopened-journal acceptance passed on an ephemeral CI host; no Syn custody claim from this test."
+        },
+        {
+          "path": "tests/integration/test_native_remote_services_linux.py",
+          "symbol": "test_real_private_bus_starts_locked_and_reuses_installed_units_without_new_identity",
+          "sha256": "efbb8e85aca662e7e3e0bcef3900447f008efe904df613d302225b174b5b4db9",
+          "basis": "Required actual systemd/private-bus/UID/dependency lifecycle using synthetic service programs; does not prove Syn enrollment through those units."
+        },
+        {
+          "path": "tests/unit/test_remote_application_viewer_authority.py",
+          "symbol": "test_lost_input_acknowledgement_closes_original_viewer_and_never_replays_input",
+          "sha256": "d3713c48fc8a09085508cba5aaac10ff606c8fbde12dc9b20c3c76e3601a2c62",
+          "basis": "Real direct grants with synthetic RPC prove Home disconnect prevents lease renewal and an uncertain input acknowledgement cannot become stream-pump input replay."
+        },
+        {
+          "path": "scripts/ci_native_xpra.py",
+          "symbol": "main",
+          "sha256": "ed9b366e89f8097b571910e9d85a589710454f90d295e2e670b11a2e3ea52de3",
+          "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result."
+        },
+        {
+          "path": "scripts/ci_native_xpra_viewer_qt.py",
+          "symbol": "main",
+          "sha256": "61ad6cad58aa0fca0cf9631f8685c75888a125e49192e2d6f35b57f652483078",
+          "basis": "Required actual Qt HTML5 decoder presents two real Xpra application surfaces and forwards approved pointer/keyboard events; the CI gateway is synthetic and cannot qualify native Syn, physical hosts or performance. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result. Current viewer batches adjacent queued Xpra bytes within the unchanged packet bound so press/release need not span slow RPCs; bounded empty-frame regressions and exact-head native acceptance remain distinct from performance qualification. The type-only diagnostic excludes normal idle timeouts for the formatted recv call; no frame locals or exception text are emitted."
+        },
+        {
+          "path": "tests/unit/test_native_applications.py",
+          "symbol": "test_reopened_intent_and_new_kernel_never_reconstruct_a_start",
+          "sha256": "92f72579ecd6596a0f0ed6db66a76ff4dc09fcea51eab3aa7e97732e5e3da260",
+          "basis": "Actual SQLite with synthetic OS manager proves absent unacknowledged starts retain capacity, cannot be declared stopped, and never relaunch automatically."
+        },
+        {
+          "path": "tests/integration/test_native_remote_linux.py",
+          "symbol": "test_actual_native_application_recovers_original_pid_and_detach_does_not_stop_it",
+          "sha256": "47f91454ebc4404fdfd4af86d911e4509ec5b2615c641aed9a9c0c98b80aa0e1",
+          "basis": "Required actual Linux systemd/workspace UID/original PID/whole-cgroup case; its display binding is synthetic and does not qualify Xpra."
+        },
+        {
+          "path": "tests/integration/test_remote_applications.py",
+          "symbol": "test_actual_application_setup_origin_boundary_and_committed_intent_before_native_launch",
+          "sha256": "e939a07465ef04fc98503223ac8f20d14512dc3fca5cfffc7105297c92827790",
+          "basis": "Required real PostgreSQL/HTTP retained application intent and duplicate handling; native RPC is synthetic."
+        },
+        {
+          "path": "tests/unit/test_desktop_remote_applications_qt.py",
+          "symbol": "test_detach_and_scope_invalidation_do_not_send_stop_but_stop_is_separate",
+          "sha256": "0f1deb78eefe4cbcb6a35a95e5f32f85c116611b884bfcb3c7974aee6772fbea",
+          "basis": "Actual Windows Qt controls with synthetic API records; launch approval and viewer detach remain distinct from Stop."
+        },
+        {
+          "path": "scripts/ci_native_viewer_qt.py",
+          "symbol": "main",
+          "sha256": "ad7e90a2b1c8821e4c0bd6ecc56eddcf07a0c6592325026d911c16110d625bd9",
+          "basis": "Actual native Windows QPA or Linux XCB dock/frame/input-control/detach/restore/cleanup fixture with synthetic Xpra bitmap events; no real wire, Syn, physical host or performance claim."
+        },
+        {
+          "path": "tests/integration/test_native_remote_broker_linux.py",
+          "symbol": "test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation",
+          "sha256": "3ff4dfc39071f2291d2fb5461554072f159c5983e1d7705bc961f949d2058fe8",
+          "basis": "Disposable Linux local IPC checks a separate actual UID/GID and fresh revocation with a synthetic route; exact-head execution is required. No native Syn or physical-host qualification. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. The independent account uses the base-OS interpreter and an exact Root-owned copy of only public Python sources outside runner-private storage; actual peer/refusal/revocation acceptance still requires its exact-head CI. The independent-account fixture now excludes generated dependency, build and cache directories before traversing the two exact public source packages."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_windows_home_profiles_remain_scoped_and_reuse_the_sole_native_broker",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_unknown_reply_is_never_replayed_and_contains_no_private_diagnostic",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_stopped_wsl_host_is_observed_without_starting_it",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_remote_api_bridge.py",
+          "symbol": "test_service_passes_reviewed_bridge_only_to_api_and_job_worker",
+          "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
+          "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_locked_production_metadata_fits_before_payload_io",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_complete_record_limits_fail_before_archive_read",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_standalone_root_and_ssh_bounds_cover_the_same_complete_packet",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_large_locked_data_wheel_has_a_separate_bounded_bootstrap_allowance",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_many_wheels_still_require_actual_complete_signature_and_payload",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
         }
       ]
     },
@@ -134145,8 +134618,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "3229932be97d37de4aa4260a73dd101ecfe0ef6c7e5527fef3e9ca76286eea1e",
-          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor."
+          "sha256": "15e9c153e9b19a02d6be885299589f1bcffdb26a3dc33c494721331bddfac3c9",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         }
       ],
       "tests": [
@@ -134207,8 +134680,8 @@
         {
           "path": "tests/integration/test_workflow_revalidation_supervision.py",
           "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
-          "sha256": "40eef2dd0c99d889c94c41ea7f4cd8b078b5a9383c16812339abe49afcdeff96",
-          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once."
+          "sha256": "b7380a8a77363fb08aa0404faef0dcb91d86210c7fad4d4351de1c285914f9d5",
+          "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required."
         }
       ],
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",

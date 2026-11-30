@@ -52,6 +52,7 @@ class WorkspaceXServer:
         display: int | None = None,
         xpra_executable: str = "xpra",
         readonly_mode: bool = False,
+        session_factory: Callable[..., XpraSeamlessSession] | None = None,
     ) -> None:
         if not isinstance(workspace_id, UUID):
             raise ValueError("workspace ID must be a UUID")
@@ -67,6 +68,9 @@ class WorkspaceXServer:
             raise ValueError("invalid Xpra readonly mode")
         self.readonly_mode = readonly_mode
         self.xpra_executable = xpra_executable
+        # Only the installed service composes a session adapter; no client can
+        # select it. Existing sandbox/audit callers retain the same default.
+        self.session_factory = session_factory or XpraSeamlessSession
         self.auth_file = root / ".potbot" / "x11" / "Xauthority"
         self.session_file = root / ".potbot" / "x11" / "session.json"
         self._xpra: XpraSeamlessSession | None = None
@@ -183,7 +187,7 @@ class WorkspaceXServer:
             if merged.returncode:
                 raise XpraBridgeError("cannot provision sandbox Xauthority")
             os.chmod(self.auth_file, 0o600)
-            self._xpra = XpraSeamlessSession(
+            self._xpra = self.session_factory(
                 self.sandbox_root,
                 self.display,
                 self.auth_file,

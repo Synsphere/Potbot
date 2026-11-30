@@ -20,7 +20,9 @@ from uuid import UUID, uuid4
 if sys.platform != "linux":
     raise RuntimeError("This fixed program runs only on the reviewed native Linux host")
 
-MAX_PACKET = 96 * 1024 * 1024
+MAX_PACKET = 384 * 1024 * 1024
+MAX_RELEASE_BYTES = 256 * 1024 * 1024
+MAX_RELEASE_FILES = 256
 JOURNAL = Path("/var/lib/potbot-native-preparation")
 
 
@@ -409,6 +411,8 @@ def main(value: dict[str, Any]) -> dict[str, Any]:
         for package in value["releases"]:
             if package["pin"] not in manifest["releases"]:
                 raise Refused("native_release_selection_invalid")
+            if not 2 <= len(package["files"]) <= MAX_RELEASE_FILES:
+                raise Refused("native_release_file_invalid")
             names = set()
             for item in package["files"]:
                 name = item["name"]
@@ -422,7 +426,7 @@ def main(value: dict[str, Any]) -> dict[str, Any]:
                 content = base64.b64decode(item["data"], validate=True)
                 total += len(content)
                 if (
-                    total > 64 * 1024 * 1024
+                    total > MAX_RELEASE_BYTES
                     or len(content) != item["bytes"]
                     or hashlib.sha256(content).hexdigest() != digest(item["sha256"])
                 ):

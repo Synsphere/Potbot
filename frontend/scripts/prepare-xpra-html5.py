@@ -110,13 +110,13 @@ def main() -> int:
     if result.stdout.strip() != REVISION:
         parser.error(f"expected exact Xpra HTML5 revision {REVISION}")
     dirty = subprocess.run(
-        ["git", "-C", str(upstream), "status", "--porcelain", "--untracked-files=no"],
+        ["git", "-C", str(upstream), "status", "--porcelain", "--untracked-files=all"],
         capture_output=True,
         check=True,
         text=True,
     )
     if dirty.stdout.strip():
-        parser.error("upstream Xpra HTML5 checkout has uncommitted tracked changes")
+        parser.error("upstream Xpra HTML5 checkout has uncommitted or untracked changes")
     source = upstream / "html5"
     original = source / "index.html"
     license_file = upstream / "LICENSE"
