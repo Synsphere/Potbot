@@ -20,12 +20,13 @@ from typing import Any, Literal, TypedDict, cast
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.checked_synthesis_bench import (
-    CHECKED_ARMS,
     FACT_GRADER,
+    SCHEMA_ARMS,
     BenchmarkVariant,
     case_facts,
     compile_checked,
 )
+from potbot.evaluation.research_context_bench import is_research_case
 from potbot.models.prompt_compiler import (
     CompiledPrompt,
     PromptVariant,
@@ -356,7 +357,7 @@ def rubric_score(case: RoleCase, output: str) -> float:
 
 
 def prompt_for_case(model: str, case: RoleCase, variant: BenchmarkVariant) -> CompiledPrompt:
-    if case.grader == FACT_GRADER or variant in CHECKED_ARMS:
+    if case.grader == FACT_GRADER or variant in SCHEMA_ARMS or is_research_case(case):
         return compile_checked(model, case, variant)
     task = case.task
     # Make the response contract part of the task, NOT the hidden grader reference.

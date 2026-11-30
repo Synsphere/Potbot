@@ -25,8 +25,8 @@ from potbot.evaluation.agentic_model_bench import (
 )
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
-    CHECKED_ARMS,
     CHECKED_TRANSPORT,
+    SCHEMA_ARMS,
     BenchmarkVariant,
     check_matrix,
 )
@@ -176,7 +176,7 @@ def validated_atomic_observations(
         for value in (row.elapsed_ms, row.input_tokens, row.output_tokens, row.billed_microunits):
             _reject(value is not None and (type(value) is not int or value < 0), "Invalid metric")
         if row.status in {"completed", "identity_mismatch"}:
-            if row.variant in CHECKED_ARMS:
+            if row.variant in SCHEMA_ARMS:
                 _reject(
                     row.generation_origin != CHECKED_TRANSPORT or identity == "unknown",
                     "Checked observations require the declared schema transport and model label",

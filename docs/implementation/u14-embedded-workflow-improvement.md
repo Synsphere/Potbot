@@ -36,6 +36,30 @@ development comparison. Protected qualification, bounded automatic admission of
 new benchmark jobs and per-skill deployment promotion remain open.
 [Measured comparison and operator commands](r7-3-g-checked-synthesis.md).
 
+### Count and filter before source judgment
+
+SI01 and SI03 now cover two research steps in the ordinary prompt compiler.
+A tagged evidence record supplies complete label counts or the eligible offers
+and all lowest-cost ties. The routed job retains the input observations and
+source excerpts. The four earlier numerical cases pass the existing factual
+grader with this controller operation.
+
+A frozen development comparison then measured the models on the interpretation
+that remained. On four fresh claims, SmolLM2 360M scored 0/4 with either input.
+Qwen2.5-Coder 1.5B moved from 1/4 to 2/4 by citing the correct eligible offer.
+The per-model audit records full passes, verdicts and source IDs separately.
+Each model still missed both venue cases. No deployment gained a preference
+from these four cases.
+
+The next SI01/SI03 comparison should isolate two changes on fresh venue tasks.
+Have the controller name the most frequent status, including ties and empty
+samples. Separately, attach the subject of each excerpt so the model can match
+the evidence to the selected status. Include an insufficient-evidence case,
+keep conflicting excerpts visible, and retain the same verdict-and-citation
+grader. SI04 still requires independently reviewed cases and whole-workflow
+evidence before changing the preferred model.
+[Research evidence and measured comparison](r7-3-g-checked-synthesis.md#controller-prepared-research-evidence).
+
 This extends **U14-L**, **U08/U09/U10/U11**, **R7.3–R7.6**, **B06/B09/B10**,
 and **RD32–RD37**. Keep their existing identifiers, owners and qualification
 gates. PostgreSQL, the reasoning graph, memory admission, PromptCompiler,

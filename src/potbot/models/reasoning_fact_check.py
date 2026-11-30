@@ -28,7 +28,7 @@ def _minimum_cost(value: dict[str, Any]) -> dict[str, Any]:
         raise InvalidInputError("A minimum cost check requires its threshold and records")
     threshold = safe_integer(value["minimum_capacity"], "Minimum capacity")
     records = value["records"]
-    if not isinstance(records, list) or not 1 <= len(records) <= _MAX_RECORDS:
+    if not isinstance(records, list) or len(records) > _MAX_RECORDS:
         raise InvalidInputError("A minimum cost check requires a bounded list of records")
     normalized: list[dict[str, Any]] = []
     for row in records:
@@ -43,8 +43,6 @@ def _minimum_cost(value: dict[str, Any]) -> dict[str, Any]:
         )
     if len({row["id"] for row in normalized}) != len(normalized):
         raise InvalidInputError("Choice IDs must be distinct")
-    if not any(row["capacity"] >= threshold for row in normalized):
-        raise InvalidInputError("At least one record must meet the minimum capacity")
     return {"kind": "minimum_cost", "minimum_capacity": threshold, "records": normalized}
 
 
@@ -67,14 +65,24 @@ def _counts(value: dict[str, Any]) -> dict[str, Any]:
     return {"kind": "counts", "labels": allowed, "values": list(values)}
 
 
-def fact_check(value: object) -> dict[str, Any]:
-    """Validate and copy the explicit facts supplied in the reasoning plan."""
+def fact_records(value: object) -> dict[str, Any]:
+    """Validate bounded observations, including a selection with no eligible record."""
     if isinstance(value, dict):
         if value.get("kind") == "minimum_cost":
             return _minimum_cost(value)
         if value.get("kind") == "counts":
             return _counts(value)
     raise InvalidInputError("Unsupported reasoning fact check")
+
+
+def fact_check(value: object) -> dict[str, Any]:
+    """A graded selection must admit at least one correct answer."""
+    frozen = fact_records(value)
+    if frozen["kind"] == "minimum_cost" and not any(
+        row["capacity"] >= frozen["minimum_capacity"] for row in frozen["records"]
+    ):
+        raise InvalidInputError("At least one record must meet the minimum capacity")
+    return frozen
 
 
 def _object(properties: dict[str, Any]) -> dict[str, Any]:

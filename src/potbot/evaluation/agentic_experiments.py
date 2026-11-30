@@ -22,11 +22,11 @@ from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
     BenchmarkVariant,
-    case_facts,
     check_matrix,
     paired_results,
+    response_schema,
 )
-from potbot.models.reasoning_fact_check import fact_answer_schema
+from potbot.evaluation.research_context_bench import RESEARCH_ARMS
 
 _EVIDENCE = {
     "candidate_package",
@@ -174,12 +174,13 @@ def freeze_atomic_experiment(
     if openai_profiles:
         payload.setdefault("transport_profiles", {})["openai_cheap_v1"] = openai_profiles
     if checked:
-        payload["checked_synthesis"] = {
+        key = "research_context" if variants[0] in RESEARCH_ARMS else "checked_synthesis"
+        payload[key] = {
             "transport": CHECKED_TRANSPORT,
             "temperature": 0,
             "seed": 42,
             "response_schema_sha256": {
-                case.id: content_hash(fact_answer_schema(case_facts(case))) for case in suite.cases
+                case.id: content_hash(response_schema(case)) for case in suite.cases
             },
         }
     if execution_order != "shuffled":
@@ -326,6 +327,11 @@ def audit_atomic_experiment(
         **(
             {"paired_checked_prompts": paired_results(suite, models, plan["repeat"], indexed)}
             if "checked_synthesis" in rebuilt
+            else {}
+        ),
+        **(
+            {"paired_research_context": paired_results(suite, models, plan["repeat"], indexed)}
+            if "research_context" in rebuilt
             else {}
         ),
         "uncovered_atomic_kinds": sorted(

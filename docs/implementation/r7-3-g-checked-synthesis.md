@@ -81,10 +81,73 @@ changed the next prompt. This pilot measured what the change did to answers.
 The earlier full-workflow experiment found 16/16 supported count fields when
 the controller computed counts, up from 4/16 with its predecessor. Those
 workflow fields and the exact step answers in this pilot have different
-denominators. The next comparison should let the controller perform exact
-aggregation and filtering, then test a smaller model on the research judgments
-that still require interpretation. Neither prompt earned a routing change.
+denominators. The source-judgment comparison below follows up on those failures.
+Neither checked prompt earned a routing change.
 
 [Fresh case definitions](../../examples/agentic-benchmark/checked-research-development.json) Â·
 [Frozen experiment procedure](r7-3-f-frozen-experiments.md) Â·
 [Ordinary stage feedback](r7-4-l-stage-guidance.md)
+
+## Controller-prepared research evidence
+
+For a source judgment, supply the observations in the normal reasoning plan's
+`evidence` list. The compiler recognizes the following record. Keep literal
+excerpts and their source identities in adjacent evidence records.
+
+```json
+[
+  {"schema":"potbot-research-facts/v1","facts":{"kind":"counts","labels":["listed","held"],"values":["listed","listed"]}},
+  {"id":"A","quote":"The listing still requires confirmation."}
+]
+```
+
+The worker receives counts of two listed and zero held alongside the original
+quote. For `minimum_cost`, supply `minimum_capacity` and records with `id`,
+`capacity` and `cost`. The worker sees all eligible rows and every cheapest
+eligible ID. An empty eligible set yields two empty lists. Missing or invalid
+observations fail validation. Potbot checks input and rendered size, and retains
+the raw records in the normal route's compilation binding. Use this projection
+for questions about eligible offers. A task that needs individual rejected
+rows can still carry those rows as literal evidence.
+
+On the four numerical cases from the preceding pilot, all four controller
+projections passed the original factual grader. Both tied offers passed when
+checked separately. Each small model had passed one of those four cases with
+either prompt.
+
+### Fresh source judgments, 30 November 2026
+
+![Verdict and citation correctness for each of four cases across the two models and both evidence presentations. Qwen gained one correct citation on the export case.](../media/research-source-judgments.svg)
+
+*Each cell shows which parts of one actual response matched the frozen answer.
+The recording case required an insufficient-evidence verdict and no citation.*
+
+| Installed model | Raw evidence, full passes | Prepared evidence, full passes | Correct verdicts, raw / prepared | Correct citations, raw / prepared |
+| --- | ---: | ---: | ---: | ---: |
+| SmolLM2 360M | 0/4 | 0/4 | 2/4 · 2/4 | 1/4 · 1/4 |
+| Qwen2.5-Coder 1.5B | 1/4 | 2/4 | 2/4 · 2/4 | 1/4 · 2/4 |
+
+Qwen gave the same verdict on offline exports both times. The raw prompt led it
+to cite a statement about an undersized offer. With prepared evidence it cited
+Teal, one of the two cheapest eligible offers. Both models missed the recording
+case with either presentation. Evidence that a performance took place left its
+recording-release status unknown.
+
+The comparison used four authored development cases, one repeat, 16 generations
+and one low-priority CPU core. The local llama.cpp servers loaded the installed
+GGUF files. Within each pair the task, source excerpts, instruction, schema,
+temperature, seed and target were identical. The existing JSON subset payload
+grader required the verdict and source ID to match together. Across eight
+answers per arm, input fell from 2,903 to 2,808 tokens. These measurements cover
+individual steps. The earlier GPU pilot tested numerical answers and used a
+different inference runtime. Model preference and whole-workflow qualification
+remain open.
+
+Use the existing `prepare-experiment`, `run` and `audit-experiment` commands
+above with the source-judgment suite and the two variants
+`research_raw,research_prepared`. The audit's `paired_research_context` groups
+complete pairs by target, split and fact kind. Each arm includes full passes,
+separate `field_passes` for the verdict and citation, and the measured tokens.
+Incomplete pairs have their own denominator. Reference answers stay outside
+the compiled prompt and decoder schema.
+[Source-judgment cases](../../examples/agentic-benchmark/research-source-judgments.json).

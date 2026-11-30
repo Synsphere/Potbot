@@ -18,6 +18,7 @@ from potbot.models.reasoning_schema import (
     ROLE_SCHEMA_VARIANT,
     STRUCTURED_ROLES,
 )
+from potbot.models.research_step import RESEARCH_FACTS, prepare_research_evidence
 
 PromptVariant = Literal["generic", "family", "model_role", "model_role_schema_v1"]
 
@@ -167,6 +168,16 @@ class CompiledPrompt:
     identity: str
 
 
+def _encode_facts(facts: dict[str, Any]) -> str:
+    try:
+        encoded = json.dumps(facts, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError, RecursionError):
+        raise InvalidInputError("prompt inputs must be JSON serializable") from None
+    if len(encoded.encode("utf-8")) > _MAX_DATA_BYTES:
+        raise InvalidInputError("reasoning prompt exceeds its byte bound")
+    return encoded
+
+
 def compile_reasoning_prompt(
     *,
     model: str,
@@ -221,12 +232,10 @@ def compile_reasoning_prompt(
         "evidence": list(evidence),
         "context": context or {},
     }
-    try:
-        encoded = json.dumps(facts, sort_keys=True, ensure_ascii=False, allow_nan=False)
-    except (TypeError, ValueError):
-        raise InvalidInputError("prompt inputs must be JSON serializable") from None
-    if len(encoded.encode("utf-8")) > _MAX_DATA_BYTES:
-        raise InvalidInputError("reasoning prompt exceeds its byte bound")
+    encoded = _encode_facts(facts)
+    if any(record.get("schema") == RESEARCH_FACTS for record in evidence):
+        facts["evidence"] = [prepare_research_evidence(record) for record in evidence]
+        encoded = _encode_facts(facts)
     instruction = _ROLE_INSTRUCTIONS[role]
     if role == "synthesizer" and variant == ROLE_SCHEMA_VARIANT:
         instruction = (
