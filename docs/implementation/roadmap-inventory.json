@@ -1864,12 +1864,12 @@
     },
     {
       "path": "docs/implementation/rw04-windows-home-bridge.md",
-      "sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
-      "bytes": 6210,
+      "sha256": "b88ab160566354387704c0ec04d3d1066f43f866ff7f3f3b0bb88b14fa576617",
+      "bytes": 6553,
       "kind": "narrative_text",
-      "text_sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
-      "characters": 6210,
-      "lines": 110,
+      "text_sha256": "b88ab160566354387704c0ec04d3d1066f43f866ff7f3f3b0bb88b14fa576617",
+      "characters": 6553,
+      "lines": 116,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37700,7 +37700,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "b9fe3cb2dbbe0dbd69f02d472a307f18c1676f25f6135dbbcf1254c75e76d875",
+  "review_sha256": "c983ba91303335b5014b31fdd99b84d5ece61765abfb29147869030fcc58679c",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119683,8 +119683,8 @@
     },
     {
       "source": "docs/implementation/rw04-windows-home-bridge.md",
-      "locator": "line:56-83",
-      "sha256": "79d10d06f1fb5bb935825b2accc75a7d8b40de4e0714373fb863096d1b632d67",
+      "locator": "line:56-89",
+      "sha256": "761b13772a64cb537df5aded6eb83effaecc1326765583857f50b78335a3be11",
       "excerpt": "## Runtime and recovery\n\nBefore dispatch, the bridge verifies the retained installation and exact selected\ncontroller. Pending setup, a storage-migration fence,",
       "review_families": [
         "native-remote-workspaces"
@@ -119692,7 +119692,7 @@
     },
     {
       "source": "docs/implementation/rw04-windows-home-bridge.md",
-      "locator": "line:84-110",
+      "locator": "line:90-116",
       "sha256": "7bd5c8f71b4bf1a41b0c7d899937974499bb935eb5b9ba3e95a1ff3d0b7751f3",
       "excerpt": "## Evidence boundary\n\nThe integrated preview passes 160 focused cases locally, with 15 POSIX-only\ncases skipped on Windows. These include bridge, broker, dispat",
       "review_families": [
@@ -134592,6 +134592,12 @@
           "symbol": "wheel_identity",
           "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
           "basis": "Read exactly one top-level wheel metadata record within256KiB before decompression; refuse missing/multiple roots and duplicate Name/Version headers. Nested vendored records cannot establish the primary identity. All original archive/signature/hash/version gates remain."
+        },
+        {
+          "path": "src/potbot/syn_release/wsl_controller.py",
+          "symbol": "_stage_controller_wheel",
+          "sha256": "dd4a969d6052b41686b0d3707e7ad68b7a8a4a6fd9ccb9c1037c0ccbe08e20aa",
+          "basis": "Keep the original valid wheel basename inside the independently selected digest directory. The bounded native stdin receiver, payload digest, operator ownership, private permissions and exact selected controller receipt remain unchanged."
         }
       ],
       "tests": [
@@ -134822,6 +134828,12 @@
           "symbol": "test_excess_metadata_is_rejected_before_member_read",
           "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
           "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_syn_operator_deployment.py",
+          "symbol": "test_wsl_controller_transfer_keeps_pip_filename_and_content_pin",
+          "sha256": "289a264ca2506dce7a5bfe630b7dfd9a40ef76e2c096a0c7dfd7725f1d8a4034",
+          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required."
         }
       ]
     },
