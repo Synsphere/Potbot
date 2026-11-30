@@ -292,6 +292,9 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
     from potbot import desktop, desktop_settings, oneclick
     from potbot.desktop_state import DesktopStatus
 
+    monkeypatch.setattr(
+        "potbot.instance.runtime_home", lambda root=None: tmp_path / "instance-leases"
+    )
     factory = desktop_settings.create_settings_widget
     api, starts, errors = FixtureAPI(), [], []
     monkeypatch.setattr(
@@ -426,3 +429,116 @@ def test_native_owned_widgets_are_destroyed_on_the_gui_thread(application, tmp_p
     dispose_qt_widgets([widget])
     assert not isValid(widget)
     assert destroyed_on == [threading.get_ident()]
+
+
+def inventory_setup_fixture(monkeypatch, tmp_path, api):
+    from potbot import service
+
+    monkeypatch.setattr(service, "project_root", lambda: tmp_path)
+    monkeypatch.setenv("POTBOT_CREDENTIAL_PROFILE", "default")
+    config = service.ServiceConfig(
+        api.wire["catalogue"]["workspaceId"],
+        api.wire["catalogue"]["principalId"],
+        str(tmp_path / "providers.json"),
+        workflow_revalidation=True,
+    )
+    service._atomic_configuration(config)
+    project = tmp_path / "project-fixture"
+    (project / "models").mkdir(parents=True)
+    (project / "packages").mkdir()
+    profile = tmp_path / "inventory-fixture.json"
+    profile.write_text(
+        json.dumps(
+            {
+                "schema": "potbot-local-inventory/v1",
+                "workspace_id": config.workspace_id,
+                "project_root": str(project),
+                "node_label": "Explicit temporary fixture",
+                "model_roots": ["models"],
+                "tool_roots": ["packages"],
+            }
+        )
+    )
+    return service, config, profile
+
+
+@pytest.mark.parametrize("section", ["models", "tools"])
+def test_native_inventory_profile_review_save_and_disable(native, monkeypatch, tmp_path, section):
+    api = FixtureAPI()
+    service, config, profile = inventory_setup_fixture(monkeypatch, tmp_path, api)
+    widget, _ = native(api=api)
+    widget.open_section(section)
+    until(lambda: widget._document and widget._document.get("kind") == section and not widget._busy)
+    original = service.config_path().read_bytes()
+    QTest.mouseClick(widget.configure_inventory, Qt.MouseButton.LeftButton)
+    dialog = widget.inventory_configuration_dialog
+    assert dialog.isVisible() and not dialog.save.isEnabled()
+    assert not widget.target.isEnabled()
+    dialog.path.setText(str(profile))
+    QTest.mouseClick(dialog.preview, Qt.MouseButton.LeftButton)
+    assert dialog.selection and "Explicit temporary fixture" in dialog.details.toPlainText()
+    assert service.config_path().read_bytes() == original
+    assert not dialog.save.isEnabled()
+    dialog.confirm.setChecked(True)
+    assert dialog.save.isEnabled()
+    capture(dialog, "native-inventory-configuration")
+    QTest.mouseClick(dialog.save, Qt.MouseButton.LeftButton)
+    assert not dialog.isVisible() and widget.target.isEnabled()
+    saved = service.ServiceConfig.load(service.config_path())
+    assert saved.inventory_profile == str(profile)
+    assert service.replace(saved, inventory_profile=None) == config
+    assert "next service start" in widget.operation.text()
+    assert all(method == "GET" for method, _, _ in api.calls)
+    QTest.mouseClick(widget.configure_inventory, Qt.MouseButton.LeftButton)
+    dialog = widget.inventory_configuration_dialog
+    assert dialog.path.text() == str(profile)
+    dialog.disable.setChecked(True)
+    QTest.mouseClick(dialog.preview, Qt.MouseButton.LeftButton)
+    assert dialog.selection["profile"] is None
+    dialog.confirm.setChecked(True)
+    QTest.mouseClick(dialog.save, Qt.MouseButton.LeftButton)
+    assert service.ServiceConfig.load(service.config_path()) == config
+
+
+def test_native_inventory_profile_edit_cancel_and_stale_save_preserve_configuration(
+    native, monkeypatch, tmp_path
+):
+    api = FixtureAPI()
+    service, config, profile = inventory_setup_fixture(monkeypatch, tmp_path, api)
+    widget, _ = native(api=api)
+    widget.open_section("models")
+    until(
+        lambda: widget._document and widget._document.get("kind") == "models" and not widget._busy
+    )
+    original = service.config_path().read_bytes()
+    QTest.mouseClick(widget.configure_inventory, Qt.MouseButton.LeftButton)
+    dialog = widget.inventory_configuration_dialog
+    dialog.path.setText(str(profile))
+    QTest.mouseClick(dialog.preview, Qt.MouseButton.LeftButton)
+    dialog.confirm.setChecked(True)
+    dialog.path.setText(str(profile) + ".missing")
+    assert dialog.selection is None and not dialog.save.isEnabled()
+    QTest.keyClick(dialog, Qt.Key.Key_Escape)
+    assert service.config_path().read_bytes() == original and widget.target.isEnabled()
+    QTest.mouseClick(widget.configure_inventory, Qt.MouseButton.LeftButton)
+    dialog = widget.inventory_configuration_dialog
+    dialog.path.setText(str(profile))
+    QTest.mouseClick(dialog.preview, Qt.MouseButton.LeftButton)
+    dialog.confirm.setChecked(True)
+    service._atomic_configuration(service.replace(config, log_content=True))
+    changed = service.config_path().read_bytes()
+    QTest.mouseClick(dialog.save, Qt.MouseButton.LeftButton)
+    assert dialog.isVisible() and dialog.selection is None
+    assert "not confirmed" in dialog.notice.text()
+    assert service.config_path().read_bytes() == changed
+    QTest.keyClick(dialog, Qt.Key.Key_Escape)
+
+
+def test_remote_inspection_does_not_offer_local_inventory_configuration(native):
+    home, other = FixtureAPI(), FixtureAPI(str(uuid4()))
+    widget, _ = native(clients=[home.client(), other.client("Other workspace")])
+    widget.open_section("tools")
+    until(lambda: widget._document and widget._document.get("kind") == "tools" and not widget._busy)
+    widget.target.setCurrentIndex(1)
+    until(lambda: widget._principal and not widget._busy)
+    assert not widget.configure_inventory.isEnabled()

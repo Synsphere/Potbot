@@ -57,7 +57,7 @@ jobs:
         run: >-
           uv run --locked --extra desktop --extra credentials python -m pytest -q
           tests/unit/test_desktop.py tests/unit/test_desktop_settings_client.py
-          tests/unit/test_desktop_settings_qt.py tests/unit/test_desktop_provisioning_qt.py
+          tests/unit/test_desktop_settings_qt.py tests/unit/test_service_inventory.py tests/unit/test_desktop_provisioning_qt.py
           tests/unit/test_desktop_remote_prepare_qt.py
           tests/unit/test_remote_planning.py tests/unit/test_inventory_details.py
           tests/unit/test_inventory_response_bound.py
@@ -76,9 +76,9 @@ jobs:
       - name: Verify formatting and types against the installed Qt runtime
         shell: bash
         run: |
-          files='src/potbot/desktop_provisioning.py src/potbot/desktop_provisioning_state.py src/potbot/tools/remote_planning.py src/potbot/api/ui_remote_workspaces.py src/potbot/desktop.py src/potbot/desktop_settings.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py src/potbot/desktop_inventory.py src/potbot/domain/inventory_details.py src/potbot/tools/inventory_details.py src/potbot/tools/local_inventory.py src/potbot/controller/settings.py'
-          uv run --locked --extra desktop --extra credentials ruff check $files tests/native_qt_cleanup.py tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
-          uv run --locked --extra desktop --extra credentials ruff format --check $files tests/native_qt_cleanup.py tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
+          files='src/potbot/desktop_provisioning.py src/potbot/desktop_provisioning_state.py src/potbot/tools/remote_planning.py src/potbot/api/ui_remote_workspaces.py src/potbot/desktop.py src/potbot/desktop_settings.py src/potbot/desktop_inventory_configuration.py src/potbot/service_inventory.py src/potbot/desktop_settings_client.py src/potbot/desktop_settings_state.py src/potbot/desktop_inventory.py src/potbot/domain/inventory_details.py src/potbot/tools/inventory_details.py src/potbot/tools/local_inventory.py src/potbot/controller/settings.py'
+          uv run --locked --extra desktop --extra credentials ruff check $files tests/native_qt_cleanup.py tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_service_inventory.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
+          uv run --locked --extra desktop --extra credentials ruff format --check $files tests/native_qt_cleanup.py tests/unit/test_inventory_response_bound.py tests/unit/test_inventory_details.py tests/unit/test_service_inventory.py tests/unit/test_desktop_settings_client.py tests/unit/test_desktop_settings_qt.py tests/integration/test_desktop_settings.py
           uv run --locked --extra desktop --extra credentials mypy $files
           uv run --locked --extra desktop --extra credentials mypy --config-file tests/fixtures/mypy-native-headless.toml --cache-dir .potbot/native-settings/mypy-headless $files
       - name: Retain native fixture captures and test results
