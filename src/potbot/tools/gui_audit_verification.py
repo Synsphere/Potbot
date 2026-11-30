@@ -140,6 +140,27 @@ def _canonical_uuid(value: Any) -> UUID:
     return parsed
 
 
+def _terminal_syscalls(nodes: list[dict[str, Any]], receipt: dict[str, Any]) -> int:
+    """Verify separately counted non-returning calls against observed task deaths."""
+    total = 0
+    for node in nodes:
+        counters = node.get("syscall_lifetime", {})
+        if not isinstance(counters, dict):
+            raise ValueError("invalid per-process syscall lifetime")
+        count = _nonnegative(counters.get("terminally_interrupted_syscalls", 0))
+        if count > 1 or (count and (node.get("exit") or {}).get("state") != "signalled"):
+            raise ValueError("interrupted syscall lacks an observed terminal signal")
+        total += count
+    if _nonnegative(receipt.get("terminally_interrupted_syscalls", 0)) != total:
+        raise ValueError("terminal syscall count differs from process records")
+    if total and (
+        receipt.get("file_index_completed_syscalls_only") is not True
+        or receipt.get("terminal_syscall_outcomes_unknown") is not True
+    ):
+        raise ValueError("terminal syscall outcomes must remain explicitly unknown")
+    return total
+
+
 def _verify_child(
     child: Path, workspace_id: UUID, run_id: UUID, *, identity_kind: str, subject_id: UUID | None
 ) -> dict[str, Any]:
@@ -206,6 +227,7 @@ def _verify_child(
         }:
             raise ValueError("process has no observed exit")
         processes[pid] = parent
+    terminally_interrupted = _terminal_syscalls(nodes, receipt)
     roots = sorted(pid for pid, parent in processes.items() if parent is None)
     if len(roots) != 1 or tree_index.get("roots") != roots:
         raise ValueError("GUI process tree root differs")
@@ -285,7 +307,7 @@ def _verify_child(
         raise ValueError("GUI cgroup resource totals missing")
     for field in ("cpu_usec", "read_bytes", "write_bytes", "memory_peak_bytes"):
         _nonnegative(usage.get(field))
-    return {
+    result = {
         "schema": "potbot-gui-audit-integrity-s16/v1",
         "workspaceId": str(workspace_id),
         "runId": str(run_id),
@@ -299,6 +321,13 @@ def _verify_child(
         "writeBytes": usage["write_bytes"],
         "peakMemoryBytes": usage["memory_peak_bytes"],
     }
+    if terminally_interrupted:
+        result.update(
+            terminallyInterruptedSyscalls=terminally_interrupted,
+            interruptedSyscallOutcomes="unknown",
+            fileIndexScope="completed_syscalls",
+        )
+    return result
 
 
 def verify_gui_run(

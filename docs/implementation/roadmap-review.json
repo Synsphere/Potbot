@@ -740,7 +740,7 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_scope",
-          "sha256": "cb0c41c471c6b3fbb06d3d1202a5cb76f9ce0351622bd43402121e6f1de0954b",
+          "sha256": "a8b7732fd49917af46aa1fb5d54e6517001756180497395ef30782f6d05c27d1",
           "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
         }
       ],
@@ -943,7 +943,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
+          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -83378,7 +83378,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
+      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
       "families": [
         "tool-schema",
         "models",
@@ -83397,8 +83397,8 @@
           ]
         },
         {
-          "locator": "line:13-73",
-          "sha256": "643e657ccc8a118712899e7716a6b185b3295110598e1aea01547510efbfa21d",
+          "locator": "line:13-89",
+          "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
           "families": [
             "tool-schema",
             "models",
@@ -83406,7 +83406,7 @@
           ]
         },
         {
-          "locator": "line:74-172",
+          "locator": "line:90-188",
           "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
           "families": [
             "tool-schema",
@@ -83415,7 +83415,7 @@
           ]
         },
         {
-          "locator": "line:173-216",
+          "locator": "line:189-232",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "families": [
             "tool-schema",
@@ -83424,7 +83424,7 @@
           ]
         },
         {
-          "locator": "line:217-235",
+          "locator": "line:233-251",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "families": [
             "tool-schema",
@@ -83433,7 +83433,7 @@
           ]
         },
         {
-          "locator": "line:236-266",
+          "locator": "line:252-282",
           "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
           "families": [
             "tool-schema",
@@ -83442,7 +83442,7 @@
           ]
         },
         {
-          "locator": "line:267-290",
+          "locator": "line:283-306",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "families": [
             "tool-schema",
