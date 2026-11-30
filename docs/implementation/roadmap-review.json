@@ -6408,8 +6408,8 @@
         {
           "path": "tests/unit/test_syn_operator_deployment.py",
           "symbol": "test_wsl_controller_transfer_keeps_pip_filename_and_content_pin",
-          "sha256": "289a264ca2506dce7a5bfe630b7dfd9a40ef76e2c096a0c7dfd7725f1d8a4034",
-          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required."
+          "sha256": "cfbff547cf2b26310457e19388cb233bfed51a04e9d47df83c1adf72e6ce4644",
+          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required. The Windows transfer regression explicitly uses the existing managed-host fixture, supplying its Windows environment on Linux without changing the production allowlist or receiver."
         }
       ]
     },
@@ -100510,8 +100510,8 @@
         {
           "path": "tests/unit/test_syn_operator_deployment.py",
           "symbol": "test_wsl_controller_transfer_keeps_pip_filename_and_content_pin",
-          "sha256": "289a264ca2506dce7a5bfe630b7dfd9a40ef76e2c096a0c7dfd7725f1d8a4034",
-          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required."
+          "sha256": "cfbff547cf2b26310457e19388cb233bfed51a04e9d47df83c1adf72e6ce4644",
+          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required. The Windows transfer regression explicitly uses the existing managed-host fixture, supplying its Windows environment on Linux without changing the production allowlist or receiver."
         }
       ],
       "next_action": "Complete exact-head CI, then independently trusted compatible releases and retained Home/target installation; qualify the real managed Windows/WSL handoff, physical tools/models/two-app recovery/revocation and measured at least60fps operation."
