@@ -101,7 +101,7 @@ bundles. Existing Windows/WSL release capsules are not converted automatically.
 Missing or invalid material blocks preparation; a self-declared catalogue pin
 does not establish trust.
 
-The dev23 candidate sizes this contract against the official signed Syn0.11.4
+The dev24 candidate sizes this contract against the official signed Syn0.11.4
 default Linux/CPython3.12 dependency lock, rather than the tiny disposable CI
 packages. Its 127 published binary wheels total 156,493,722 bytes (149.24 MiB).
 Bounded ZIP-directory observations total 477,653,571 expanded bytes (455.53 MiB).

@@ -1827,10 +1827,10 @@
     },
     {
       "path": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "sha256": "4b5d0b0a27692bc9d0d1d24c1bd495bfdf6485cce42f14d727d68413c9022968",
+      "sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
       "bytes": 11824,
       "kind": "narrative_text",
-      "text_sha256": "4b5d0b0a27692bc9d0d1d24c1bd495bfdf6485cce42f14d727d68413c9022968",
+      "text_sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
       "characters": 11820,
       "lines": 201,
       "interpretation": "source_content_not_runtime_evidence"
@@ -1847,10 +1847,10 @@
     },
     {
       "path": "docs/implementation/rw04-windows-home-bridge.md",
-      "sha256": "031c50c8ca50860150253f7ae471db7d3ace9eebdff412e4bebe07dbd5e7cc80",
+      "sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
       "bytes": 6210,
       "kind": "narrative_text",
-      "text_sha256": "031c50c8ca50860150253f7ae471db7d3ace9eebdff412e4bebe07dbd5e7cc80",
+      "text_sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
       "characters": 6210,
       "lines": 110,
       "interpretation": "source_content_not_runtime_evidence"
@@ -2682,12 +2682,12 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
-      "bytes": 15679,
+      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
+      "bytes": 16793,
       "kind": "narrative_text",
-      "text_sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
-      "characters": 15677,
-      "lines": 290,
+      "text_sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
+      "characters": 16791,
+      "lines": 306,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36894,12 +36894,12 @@
     },
     {
       "path": "src/potbot/tools/worker_telemetry.py",
-      "sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
-      "bytes": 50412,
+      "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
+      "bytes": 52005,
       "kind": "narrative_text",
-      "text_sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
-      "characters": 50410,
-      "lines": 1204,
+      "text_sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
+      "characters": 51995,
+      "lines": 1235,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37645,7 +37645,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "25030cd29118750c0c9505037e05841426edfa8c9247bac56ff9157a1112670a",
+  "review_sha256": "2c137fc5d34ff52ffaca17601c3512de62217f53d2dba1175f58ae006a6f133c",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119392,7 +119392,7 @@
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
       "locator": "line:64-138",
-      "sha256": "0b57d246d322c7d3ee30fe48f2f0f193f7eb2857466d536643b0ce3f28b919b0",
+      "sha256": "e8bcd028ecaa2f44cc73c059f3bd16c06c8818bbba1432a851d0b1b0f3b2aaf7",
       "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first",
       "review_families": [
         "native-remote-workspaces"
@@ -119527,7 +119527,7 @@
     {
       "source": "docs/implementation/rw04-windows-home-bridge.md",
       "locator": "line:84-110",
-      "sha256": "f21b3a03306994634cd40d6f92d83edbe6c3ea279e6f18134701babdb2743a98",
+      "sha256": "7bd5c8f71b4bf1a41b0c7d899937974499bb935eb5b9ba3e95a1ff3d0b7751f3",
       "excerpt": "## Evidence boundary\n\nThe integrated preview passes 160 focused cases locally, with 15 POSIX-only\ncases skipped on Windows. These include bridge, broker, dispat",
       "review_families": [
         "native-remote-workspaces"
@@ -124783,8 +124783,8 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:13-73",
-      "sha256": "643e657ccc8a118712899e7716a6b185b3295110598e1aea01547510efbfa21d",
+      "locator": "line:13-89",
+      "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
       "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
       "review_families": [
         "tool-schema",
@@ -124794,7 +124794,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:74-172",
+      "locator": "line:90-188",
       "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
       "excerpt": "## Production job registration\n\nThe default workspace name is `Potbot`. `potbot admin workspace-create`\nuses that name when `--name` is omitted; an explicit nam",
       "review_families": [
@@ -124805,7 +124805,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:173-216",
+      "locator": "line:189-232",
       "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
       "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
       "review_families": [
@@ -124816,7 +124816,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:217-235",
+      "locator": "line:233-251",
       "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
       "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
       "review_families": [
@@ -124827,7 +124827,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:236-266",
+      "locator": "line:252-282",
       "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
       "excerpt": "## Result and interpretation\n\n`coverage.exhaustive` describes source-frame selection. A single-frame image\ncan have complete frame selection; sparse video sampl",
       "review_families": [
@@ -124838,7 +124838,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:267-290",
+      "locator": "line:283-306",
       "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
       "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
       "review_families": [
@@ -128882,7 +128882,7 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_scope",
-          "sha256": "cb0c41c471c6b3fbb06d3d1202a5cb76f9ce0351622bd43402121e6f1de0954b",
+          "sha256": "a8b7732fd49917af46aa1fb5d54e6517001756180497395ef30782f6d05c27d1",
           "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
         }
       ],
@@ -129085,7 +129085,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
+          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {

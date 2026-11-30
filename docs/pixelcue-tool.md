@@ -66,6 +66,22 @@ carrier must fence new work. Keep the Syn-owned unlocked session separate from
 recoverable relay lifetimes; retain uncertain jobs and reconcile process-stop
 and budget evidence before starting a new invocation.
 
+A cancelled invocation can disconnect its launch proxy before the controller
+has sealed the stop audit. The scoped launcher stops that leaf's guest processes
+through pidfds while retaining its tracer to record their exits. The controller
+allows up to five seconds for this bounded trace shutdown before whole-cgroup
+fallback. Its independent exit collector remains alive through coverage and close
+within the existing thirty-second cleanup deadline. A collector failure still
+fences qualification. The cancelled job remains indeterminate; only independent
+process-stop evidence can support lease and budget reconciliation, with no replay.
+
+A syscall interrupted by an observed terminal signal has no return value. Its
+sealed raw entry is retained and its outcome is counted separately as unknown.
+The file-access index counts completed calls; it must not imply that an
+interrupted call had no effect or completed successfully. Independent verification
+requires matching interruption totals and observed signalled exits. Missing or
+mismatched continuations without that terminal evidence still fail qualification.
+
 The normal qualified-image, Syn identity/heartbeat, native grants, task, policy,
 budget, resource audit and stopped-process checks still apply. An installed
 executable, a schema or a unit test does not qualify that production route.

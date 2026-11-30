@@ -97,7 +97,7 @@ independent-account socket test accepts the selected UID/GID and refuses a
 foreign UID, wrong primary GID, changed profile and fresh revocation. Target
 authority in that test is synthetic. The base-OS interpreter reads a Root-owned
 copy of the exact public Python packages outside the runner home; shared-user
-home, cache and environment permissions are preserved. The integrated dev23
+home, cache and environment permissions are preserved. The integrated dev24
 preview and its merged Syn0.11.4 source pin still require fresh CI.
 
 The existing genuine native Syn/Xpra/Qt lane passes two real application windows,

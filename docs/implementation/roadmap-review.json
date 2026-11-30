@@ -740,7 +740,7 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_scope",
-          "sha256": "cb0c41c471c6b3fbb06d3d1202a5cb76f9ce0351622bd43402121e6f1de0954b",
+          "sha256": "a8b7732fd49917af46aa1fb5d54e6517001756180497395ef30782f6d05c27d1",
           "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
         }
       ],
@@ -943,7 +943,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "2095b8b9f33db45763aaaa26fc4e9ca2039a3f3e4f39ba87196bf208380c28d1",
+          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -83662,7 +83662,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "669a24768fc2bf0d1b257ee2933b1401b94497e5fd25b9c44599a2b742a93686",
+      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
       "families": [
         "tool-schema",
         "models",
@@ -83681,8 +83681,8 @@
           ]
         },
         {
-          "locator": "line:13-73",
-          "sha256": "643e657ccc8a118712899e7716a6b185b3295110598e1aea01547510efbfa21d",
+          "locator": "line:13-89",
+          "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
           "families": [
             "tool-schema",
             "models",
@@ -83690,7 +83690,7 @@
           ]
         },
         {
-          "locator": "line:74-172",
+          "locator": "line:90-188",
           "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
           "families": [
             "tool-schema",
@@ -83699,7 +83699,7 @@
           ]
         },
         {
-          "locator": "line:173-216",
+          "locator": "line:189-232",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "families": [
             "tool-schema",
@@ -83708,7 +83708,7 @@
           ]
         },
         {
-          "locator": "line:217-235",
+          "locator": "line:233-251",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "families": [
             "tool-schema",
@@ -83717,7 +83717,7 @@
           ]
         },
         {
-          "locator": "line:236-266",
+          "locator": "line:252-282",
           "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
           "families": [
             "tool-schema",
@@ -83726,7 +83726,7 @@
           ]
         },
         {
-          "locator": "line:267-290",
+          "locator": "line:283-306",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "families": [
             "tool-schema",
@@ -84222,13 +84222,13 @@
       "families": [
         "native-remote-workspaces"
       ],
-      "sha256": "4b5d0b0a27692bc9d0d1d24c1bd495bfdf6485cce42f14d727d68413c9022968",
+      "sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
       "narrative": [
         {
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:1-13",
           "sha256": "23a944d683f9c6371a04701f8995d1801b07532f02986223e6860a8ff3f68c08",
           "excerpt": "# Authenticated SSH inspection and native Prepare\n\nIn the Python GUI, open **Workspace swarm \u2192 Set up remote workspace**. Machine,\nWorkspace and Review retain t"
@@ -84237,7 +84237,7 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:14-63",
           "sha256": "e5fb305cff253ad992655d2517c1142a5b8314b98efbf2a31a11ec6f47417d13",
           "excerpt": "## Inspect an existing host\n\nEnter the address, port, login user, public Ed25519 host key and matching SHA-256\nfingerprint obtained independently. Export **publ"
@@ -84246,16 +84246,16 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:64-138",
-          "sha256": "0b57d246d322c7d3ee30fe48f2f0f193f7eb2857466d536643b0ce3f28b919b0",
+          "sha256": "e8bcd028ecaa2f44cc73c059f3bd16c06c8818bbba1432a851d0b1b0f3b2aaf7",
           "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first"
         },
         {
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:139-166",
           "sha256": "76d6cddb4f5a43af6c876bbfc94171ac474d793a595878d0e2298248c98bebe8",
           "excerpt": "## Reconnect without replaying installation\n\n![Actual Qt controls for reconciling an interrupted original attempt](../images/native-remote-prepare-recovery.png)"
@@ -84264,7 +84264,7 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:167-201",
           "sha256": "a781158e6fc08f452e66b17615f1819235af28a9a551e7f2ca6f97f8290e0356",
           "excerpt": "## Authority and verification boundaries\n\n`POST /v1/ui/swarm/provisioning/requests` requires the existing bearer,\nworkspace/principal scope, allowed Origin, set"
@@ -84608,7 +84608,7 @@
     {
       "path": "docs/implementation/rw04-windows-home-bridge.md",
       "disposition": "reviewed",
-      "sha256": "031c50c8ca50860150253f7ae471db7d3ace9eebdff412e4bebe07dbd5e7cc80",
+      "sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
       "families": [
         "native-remote-workspaces"
       ],
@@ -84618,7 +84618,7 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed configuration contract, actual Qt fixture media and passed disposable Linux peer evidence. Installed Windows/WSL, physical-host, model and performance acceptance remain pending.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:1-25",
           "sha256": "97189f12a1e3f4a95357d024e0523c83e6c31ffa0d39de4e715f904a300c1d2d",
           "excerpt": "# Windows Home API and remote Cog handoff\n\nThis is a source-candidate extension of [native Connect and Use](rw04-native-connect-use.md).\nThe Python GUI continue"
@@ -84627,7 +84627,7 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed configuration contract, actual Qt fixture media and passed disposable Linux peer evidence. Installed Windows/WSL, physical-host, model and performance acceptance remain pending.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:26-55",
           "sha256": "8d7611beeecb26ec5d4cbe412e4e262f5807ccbda66edf979c64ee1573168892",
           "excerpt": "## Select the retained installation\n\nThe service option `--remote-api-bridge-config` names an absolute Windows JSON\nfile. It is saved as `remote_api_bridge_conf"
@@ -84636,7 +84636,7 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed configuration contract, actual Qt fixture media and passed disposable Linux peer evidence. Installed Windows/WSL, physical-host, model and performance acceptance remain pending.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:56-83",
           "sha256": "79d10d06f1fb5bb935825b2accc75a7d8b40de4e0714373fb863096d1b632d67",
           "excerpt": "## Runtime and recovery\n\nBefore dispatch, the bridge verifies the retained installation and exact selected\ncontroller. Pending setup, a storage-migration fence,"
@@ -84645,9 +84645,9 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed configuration contract, actual Qt fixture media and passed disposable Linux peer evidence. Installed Windows/WSL, physical-host, model and performance acceptance remain pending.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:84-110",
-          "sha256": "f21b3a03306994634cd40d6f92d83edbe6c3ea279e6f18134701babdb2743a98",
+          "sha256": "7bd5c8f71b4bf1a41b0c7d899937974499bb935eb5b9ba3e95a1ff3d0b7751f3",
           "excerpt": "## Evidence boundary\n\nThe integrated preview passes 160 focused cases locally, with 15 POSIX-only\ncases skipped on Windows. These include bridge, broker, dispat"
         }
       ]
