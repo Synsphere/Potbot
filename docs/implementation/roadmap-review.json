@@ -1564,8 +1564,8 @@
         {
           "path": "src/potbot/syn_release/contracts.py",
           "symbol": "require_forward_upgrade",
-          "sha256": "8aeeb208b2d0d2f873622ccd842faab3cf116a2c127017c081b3a828e70484cf",
-          "basis": "Reviewed source after SYN-R06 lifecycle changes. Disposable official-package results remain separate."
+          "sha256": "e3798185177b437da854ff3b62b159d7406eef3d2edde5b0cee31e4c2e4f9e64",
+          "basis": "Reviewed source after SYN-R06 lifecycle changes. Disposable official-package results remain separate. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/syn_release/operator_transition.py",
@@ -5986,8 +5986,8 @@
         {
           "path": "src/potbot/tools/remote_ssh.py",
           "symbol": "OpenSSH",
-          "sha256": "bf8e27576f22a6e6b800acc79ab17b3fa374f5ff8344b722659019c182aa3186",
-          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "529d9fc1bd62525eaf4d618a189a6875a4b7b0b42681a2adb262469330a3220d",
+          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_provisioner.py",
@@ -5998,14 +5998,14 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "b85b587e0c9a539dfbc492a3c0687f9994ab4c167846751ff718726f37360aa6",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
           "symbol": "main",
-          "sha256": "06d96919f82c5b33b85b061f85d02d3afab38aa9c0416bf447bcf32c6afb36a7",
-          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added."
+          "sha256": "d3f5cd8957b0e4f995401868e40c2c337bbf2664f4ebd390770d921e571f8bf7",
+          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_connector.py",
@@ -6132,6 +6132,12 @@
           "symbol": "native_request",
           "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
           "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/tools/remote_release_material.py",
+          "symbol": "release_records",
+          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
+          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed."
         }
       ],
       "tests": [
@@ -6314,6 +6320,36 @@
           "symbol": "test_service_passes_reviewed_bridge_only_to_api_and_job_worker",
           "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
           "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_locked_production_metadata_fits_before_payload_io",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_complete_record_limits_fail_before_archive_read",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_standalone_root_and_ssh_bounds_cover_the_same_complete_packet",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_large_locked_data_wheel_has_a_separate_bounded_bootstrap_allowance",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_many_wheels_still_require_actual_complete_signature_and_payload",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
         }
       ]
     },
@@ -84186,13 +84222,13 @@
       "families": [
         "native-remote-workspaces"
       ],
-      "sha256": "76802cc6fbb4a5a2ef259b455119108038bbc36f99de5e470c5d9213a28b8c73",
+      "sha256": "4b5d0b0a27692bc9d0d1d24c1bd495bfdf6485cce42f14d727d68413c9022968",
       "narrative": [
         {
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
+          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
           "locator": "line:1-13",
           "sha256": "23a944d683f9c6371a04701f8995d1801b07532f02986223e6860a8ff3f68c08",
           "excerpt": "# Authenticated SSH inspection and native Prepare\n\nIn the Python GUI, open **Workspace swarm \u2192 Set up remote workspace**. Machine,\nWorkspace and Review retain t"
@@ -84201,7 +84237,7 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
+          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
           "locator": "line:14-63",
           "sha256": "e5fb305cff253ad992655d2517c1142a5b8314b98efbf2a31a11ec6f47417d13",
           "excerpt": "## Inspect an existing host\n\nEnter the address, port, login user, public Ed25519 host key and matching SHA-256\nfingerprint obtained independently. Export **publ"
@@ -84210,17 +84246,17 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:64-110",
-          "sha256": "12feb8478c85824e35ea0a0274e7ae43308bff3ba5a2041215c057bc86524dee",
+          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "locator": "line:64-138",
+          "sha256": "0b57d246d322c7d3ee30fe48f2f0f193f7eb2857466d536643b0ce3f28b919b0",
           "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first"
         },
         {
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:111-138",
+          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "locator": "line:139-166",
           "sha256": "76d6cddb4f5a43af6c876bbfc94171ac474d793a595878d0e2298248c98bebe8",
           "excerpt": "## Reconnect without replaying installation\n\n![Actual Qt controls for reconciling an interrupted original attempt](../images/native-remote-prepare-recovery.png)"
         },
@@ -84228,8 +84264,8 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Implemented native source/controls and explicitly bounded evidence, with remaining independent runtime acceptance.",
-          "locator": "line:139-173",
+          "assessment": "Reviewed actual native widget media, authenticated SSH/Prepare authority and measured production material limits. ZIP metadata sizing is distinguished from complete-byte verification and installed qualification.",
+          "locator": "line:167-201",
           "sha256": "a781158e6fc08f452e66b17615f1819235af28a9a551e7f2ca6f97f8290e0356",
           "excerpt": "## Authority and verification boundaries\n\n`POST /v1/ui/swarm/provisioning/requests` requires the existing bearer,\nworkspace/principal scope, allowed Origin, set"
         }
@@ -94568,9 +94604,9 @@
       },
       {
         "path": ".github/workflows/remote-prepare.yml",
-        "sha256": "fe4747548fe2e95871232e170039f448081a1060119108bae598142f4fe313ad",
+        "sha256": "47a80ab6ba0d3cbac0d956c507db1c8133073a9a6b10694f177568df3532518e",
         "scope": "RW03 real ephemeral SSH/offline pip plus protected PostgreSQL/HTTP/Qt acceptance.",
-        "qualification_limit": "Required fixture acceptance; inspect actual results. Synthetic packages/keys do not qualify production Syn custody or transport."
+        "qualification_limit": "Required fixture acceptance; inspect actual results. Synthetic packages/keys do not qualify production Syn custody or transport. Measured production metadata, separate expansion ceilings and complete signed-cache cases run here; three Linux wheel builds and actual full production offline installation remain required."
       },
       {
         "path": ".github/workflows/native-remote.yml",
@@ -99652,8 +99688,8 @@
         {
           "path": "src/potbot/tools/remote_ssh.py",
           "symbol": "OpenSSH",
-          "sha256": "bf8e27576f22a6e6b800acc79ab17b3fa374f5ff8344b722659019c182aa3186",
-          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs."
+          "sha256": "529d9fc1bd62525eaf4d618a189a6875a4b7b0b42681a2adb262469330a3220d",
+          "basis": "Pinned noninteractive OpenSSH, node-bound native identity reference and fixed read-only/native programs. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_provisioner.py",
@@ -99664,14 +99700,14 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "b85b587e0c9a539dfbc492a3c0687f9994ab4c167846751ff718726f37360aa6",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply."
+          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
           "symbol": "main",
-          "sha256": "06d96919f82c5b33b85b061f85d02d3afab38aa9c0416bf447bcf32c6afb36a7",
-          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation."
+          "sha256": "d3f5cd8957b0e4f995401868e40c2c337bbf2664f4ebd390770d921e571f8bf7",
+          "basis": "Fixed native bootstrap of dedicated accounts, models root and offline versioned wheel environments; never Syn enrollment or service activation. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
         },
         {
           "path": "src/potbot/desktop_provisioning.py",
@@ -99924,6 +99960,12 @@
           "symbol": "native_request",
           "sha256": "d7f9d973757aea4d378c8056f2240dca1c7ff21ccdbc1607a22c772565900d31",
           "basis": "Explicit retained installation/controller/cohort pins, scoped bounded messages, sanitized local handoff and uncertainty without replay. Source candidate; actual Windows/WSL deployment remains required."
+        },
+        {
+          "path": "src/potbot/tools/remote_release_material.py",
+          "symbol": "release_records",
+          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
+          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed."
         }
       ],
       "test_evidence": [
@@ -100046,6 +100088,36 @@
           "symbol": "test_service_passes_reviewed_bridge_only_to_api_and_job_worker",
           "sha256": "352d1cbf3b68519bd2af8663909924ca516786360734697d8b10df569d394baf",
           "basis": "Portable contract test with synthetic WSL manager/native route and actual Python parsing/service composition. Fifty focused local cases pass; no installed WSL/physical/model/performance result."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_locked_production_metadata_fits_before_payload_io",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_complete_record_limits_fail_before_archive_read",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_standalone_root_and_ssh_bounds_cover_the_same_complete_packet",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_large_locked_data_wheel_has_a_separate_bounded_bootstrap_allowance",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_limits.py",
+          "symbol": "test_many_wheels_still_require_actual_complete_signature_and_payload",
+          "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
+          "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
         }
       ],
       "next_action": "Complete exact-head CI, then independently trusted compatible releases and retained Home/target installation; qualify the real managed Windows/WSL handoff, physical tools/models/two-app recovery/revocation and measured at least60fps operation."

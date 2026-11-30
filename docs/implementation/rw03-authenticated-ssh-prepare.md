@@ -101,6 +101,34 @@ bundles. Existing Windows/WSL release capsules are not converted automatically.
 Missing or invalid material blocks preparation; a self-declared catalogue pin
 does not establish trust.
 
+The dev23 candidate sizes this contract against the official signed Syn0.11.4
+default Linux/CPython3.12 dependency lock, rather than the tiny disposable CI
+packages. Its 127 published binary wheels total 156,493,722 bytes (149.24 MiB).
+Bounded ZIP-directory observations total 477,653,571 expanded bytes (455.53 MiB).
+The [retained material reference](../../tests/fixtures/native-bootstrap-syn-0.11.4-linux312.json)
+records the exact lock hash and filenames. These are sizing observations;
+complete dependency bytes were neither downloaded nor hash-verified by that
+inspection. Fastecdsa2.3.2, python-baseconv1.2.2 and varint1.0.2 still require
+verified Linux wheel builds in release CI. No source build runs on the target.
+
+| Capacity contract | Fixed maximum |
+| --- | --- |
+| Flat files in each independently signed component | 256 |
+| Wheel ZIP and file bytes in each component | 256 MiB |
+| Combined decoded release files accepted by the Root installer | 256 MiB |
+| Encoded SSH command packet, including Base64 and metadata | 384 MiB |
+| Expanded bytes in one bootstrap dependency wheel | 256 MiB |
+| Verified installed tree in each component | 512 MiB and 30,000 files |
+
+The ordinary Syn capsule wheel check keeps its existing 128 MiB expansion
+maximum. The separately signed bootstrap cache explicitly selects the larger
+bound needed by the locked 187,185,493-byte geonamescache data wheel. All archive
+path, encryption, symlink, hash, signature, primary-version and exact-lock checks
+remain required. Both ends reject excess bytes before accepting prepared state.
+The production bundle factory must still verify every source/payload hash,
+build the three missing wheels and demonstrate the complete offline installation.
+These capacity tests alone do not qualify an installed native runtime.
+
 **Bootstrap prepared; enrollment required** means the retained resources and
 installed package trees were verified. Syn enrollment, service activation,
 remote transport, tools, models and application windows remain unqualified.
