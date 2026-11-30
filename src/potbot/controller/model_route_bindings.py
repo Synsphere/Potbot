@@ -21,8 +21,9 @@ from potbot.domain.errors import (
 from potbot.domain.model_routing import bind_route_request, route_target
 from potbot.domain.operation_workbench import canonical_uuid, operation_id, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
-from potbot.models.prompt_compiler import compile_reasoning_prompt
+from potbot.models.prompt_compiler import CHECKED_STEP_FEEDBACK, compile_reasoning_prompt
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
+from potbot.models.research_step import RESEARCH_SUBJECTS
 
 
 def _structured_target(recipe: dict[str, Any], executor: dict[str, Any]) -> None:
@@ -69,9 +70,14 @@ def checked_output_spec(
 
 
 def prompt_recipe(value: object) -> dict[str, Any]:
+    required = {"schema", "model", "role", "variant", "output_contract"}
     if (
         not isinstance(value, dict)
-        or set(value) != {"schema", "model", "role", "variant", "output_contract"}
+        or not required <= set(value) <= required | {"context_profile"}
+        or (
+            "context_profile" in value
+            and value["context_profile"] not in (CHECKED_STEP_FEEDBACK, RESEARCH_SUBJECTS)
+        )
         or value.get("schema") != "potbot-route-prompt-recipe/v1"
     ):
         raise InvalidInputError("Route prompt recipe fields differ")
@@ -88,6 +94,7 @@ def prompt_recipe(value: object) -> dict[str, Any]:
         variant=value["variant"],
         output_contract="json_object_v1" if value["output_contract"] is not None else None,
         task="Recipe validation only",
+        context_profile=value.get("context_profile"),
     )
     return dict(json.loads(canonical_json(value)))
 
@@ -119,6 +126,7 @@ def compile_route_request(
         evidence=tuple(packet_facts["evidence"]),
         constraints=tuple(packet_facts["constraints"]),
         context=packet_facts["context"],
+        context_profile=selected.get("context_profile"),
     )
     spec = parse_request(request)
     result = spec.to_dict()
@@ -250,6 +258,8 @@ def persist_compilation(
         return
     from psycopg.types.json import Jsonb
 
+    from potbot.controller.reasoning_step_selection import verify_selection_pin
+
     digest = compilation_digest(decision, compilation)
     existing = conn.execute(
         "SELECT binding_sha256 FROM model_route_compiled_prompts WHERE workspace_id=%s AND decision_id=%s",
@@ -259,6 +269,7 @@ def persist_compilation(
         if existing["binding_sha256"] != digest:
             raise StateMismatchError("Allocation cannot replace its compiled input provenance")
         return
+    verify_selection_pin(conn, actor, decision)
     conn.execute(
         "INSERT INTO model_route_compiled_prompts(workspace_id,decision_id,principal_id,facts,prompt_sha256,recipe_sha256,binding_sha256) VALUES(%s,%s,%s,%s,%s,%s,%s)",
         (

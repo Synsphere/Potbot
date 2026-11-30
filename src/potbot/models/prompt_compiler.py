@@ -18,6 +18,12 @@ from potbot.models.reasoning_schema import (
     ROLE_SCHEMA_VARIANT,
     STRUCTURED_ROLES,
 )
+from potbot.models.research_step import (
+    RESEARCH_FACTS,
+    RESEARCH_SUBJECTS,
+    prepare_research_evidence,
+    subject_evidence,
+)
 
 PromptVariant = Literal["generic", "family", "model_role", "model_role_schema_v1"]
 
@@ -39,6 +45,18 @@ _FAMILY_GUIDANCE = {
     "functiongemma": "Requires exact native function template and task-specific qualification; never grant tool authority.",
     "granite4": "Use verified Granite 4 tokenizer and backend tool protocol, not synthetic tool markers.",
     "smollm": "Keep task data small and strict; verify outputs before executing any action.",
+}
+
+CHECKED_STEP_FEEDBACK = "checked_step_feedback_v1"
+_VERIFICATION_INSTRUCTIONS = {
+    "counts": (
+        "Start each listed label at zero. Tally the current values once. Check that the "
+        "counts add up to the number of values and that every label appears in the answer."
+    ),
+    "minimum_cost": (
+        "First discard records below minimum_capacity. Compare costs only among the "
+        "remaining records. Copy the ID, capacity and cost from the same winning record."
+    ),
 }
 
 _MAX_DATA_BYTES = 131072
@@ -155,6 +173,16 @@ class CompiledPrompt:
     identity: str
 
 
+def _encode_facts(facts: dict[str, Any]) -> str:
+    try:
+        encoded = json.dumps(facts, sort_keys=True, ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError, RecursionError):
+        raise InvalidInputError("prompt inputs must be JSON serializable") from None
+    if len(encoded.encode("utf-8")) > _MAX_DATA_BYTES:
+        raise InvalidInputError("reasoning prompt exceeds its byte bound")
+    return encoded
+
+
 def compile_reasoning_prompt(
     *,
     model: str,
@@ -165,6 +193,7 @@ def compile_reasoning_prompt(
     context: dict[str, Any] | None = None,
     variant: PromptVariant = "model_role",
     output_contract: Literal["json_object_v1"] | None = None,
+    context_profile: str | None = None,
 ) -> CompiledPrompt:
     if variant not in {"generic", "family", "model_role", ROLE_SCHEMA_VARIANT}:
         raise InvalidInputError("unsupported prompt candidate variant")
@@ -195,6 +224,15 @@ def compile_reasoning_prompt(
         role not in STRUCTURED_ROLES or output_contract != "json_object_v1"
     ):
         raise InvalidInputError("Structured output requires a supported JSON reasoning role")
+    if context_profile == RESEARCH_SUBJECTS:
+        if role != "synthesizer" or variant not in {"model_role", ROLE_SCHEMA_VARIANT}:
+            raise InvalidInputError("Subject evidence requires a model-aware synthesis recipe")
+    elif context_profile is not None and (
+        context_profile != CHECKED_STEP_FEEDBACK
+        or role != "synthesizer"
+        or variant != ROLE_SCHEMA_VARIANT
+    ):
+        raise InvalidInputError("Checked step feedback requires structured synthesis")
     profile = profile_for_model(model)
     facts = {
         "task": task,
@@ -202,12 +240,13 @@ def compile_reasoning_prompt(
         "evidence": list(evidence),
         "context": context or {},
     }
-    try:
-        encoded = json.dumps(facts, sort_keys=True, ensure_ascii=False, allow_nan=False)
-    except (TypeError, ValueError):
-        raise InvalidInputError("prompt inputs must be JSON serializable") from None
-    if len(encoded.encode("utf-8")) > _MAX_DATA_BYTES:
-        raise InvalidInputError("reasoning prompt exceeds its byte bound")
+    encoded = _encode_facts(facts)
+    if context_profile == RESEARCH_SUBJECTS:
+        facts["evidence"] = subject_evidence(evidence)
+        encoded = _encode_facts(facts)
+    elif any(record.get("schema") == RESEARCH_FACTS for record in evidence):
+        facts["evidence"] = [prepare_research_evidence(record) for record in evidence]
+        encoded = _encode_facts(facts)
     instruction = _ROLE_INSTRUCTIONS[role]
     if role == "synthesizer" and variant == ROLE_SCHEMA_VARIANT:
         instruction = (
@@ -253,6 +292,23 @@ def compile_reasoning_prompt(
             " Your decoder uses a bounded role schema. Keep replies compact and use an empty "
             "list when nothing is supported."
         )
+    if context_profile == CHECKED_STEP_FEEDBACK and context and "checked_step_focus" in context:
+        focus = context["checked_step_focus"]
+        check = context.get("answer_check")
+        if (
+            not isinstance(focus, str)
+            or focus not in _VERIFICATION_INSTRUCTIONS
+            or not isinstance(check, dict)
+            or check.get("kind") != focus
+        ):
+            raise InvalidInputError("Verification focus must match the current frozen check")
+        system += " " + _VERIFICATION_INSTRUCTIONS[focus]
+        version = CHECKED_STEP_FEEDBACK
+    if context_profile == RESEARCH_SUBJECTS:
+        version = RESEARCH_SUBJECTS
+        system += " Use the named subjects to find the relevant excerpts. Read the complete quote."
+        if variant != ROLE_SCHEMA_VARIANT:
+            system += " If the excerpts neither establish nor contradict the claim, report insufficient evidence."
     # No raw model tokenizer delimiters, tool call syntax or private thinking tags.
     user = "Authoritative task and evidence packet (JSON data):\n" + encoded
     identity_body = {

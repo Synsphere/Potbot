@@ -1,0 +1,218 @@
+"""Pair the ordinary checked synthesis recipes on one frozen set of typed facts."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, Literal, cast
+
+from potbot.domain.errors import InvalidInputError
+from potbot.domain.serialization import content_hash
+from potbot.evaluation.research_context_bench import (
+    RESEARCH_ARMS,
+    JudgmentSpec,
+    is_research_case,
+    judgment_field_passes,
+    research_case_inputs,
+    research_prompt,
+)
+from potbot.models.prompt_compiler import (
+    CHECKED_STEP_FEEDBACK,
+    CompiledPrompt,
+    PromptVariant,
+    compile_reasoning_prompt,
+)
+from potbot.models.reasoning_fact_check import fact_answer_schema, fact_check
+from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
+
+if TYPE_CHECKING:
+    from potbot.evaluation.agentic_model_bench import ModelTarget, Observation, RoleCase, RoleSuite
+
+BenchmarkVariant = (
+    PromptVariant
+    | Literal["checked_baseline", "checked_feedback", "research_raw", "research_prepared"]
+)
+CHECKED_ARMS = ("checked_baseline", "checked_feedback")
+SCHEMA_ARMS = (*CHECKED_ARMS, *RESEARCH_ARMS)
+BENCHMARK_VARIANTS = ("generic", "family", "model_role", *SCHEMA_ARMS)
+FACT_GRADER = "checked_facts_v1"
+CHECKED_TRANSPORT = "loopback-checked-schema-v1"
+_ATOMIC_KIND = "verify_workflow_output"
+_TASKS = {
+    "counts": "Count the observations for each declared label.",
+    "minimum_cost": "Choose a lowest-cost record that meets the minimum capacity.",
+}
+
+
+def development_suite(value: object) -> dict[str, Any]:
+    """Project an owned graded step into a fact-only development replay."""
+    check = fact_check(value)
+    identity = content_hash(check)
+    return {
+        "schema_version": 1,
+        "id": f"checked-synthesis-{identity}",
+        "cases": [
+            {
+                "id": identity,
+                "role": "synthesis",
+                "task": _TASKS[check["kind"]],
+                "context": {"atomic_kind": _ATOMIC_KIND, "answer_check": check},
+                "split": "development",
+                "grader": FACT_GRADER,
+                "expected": None,
+            }
+        ],
+    }
+
+
+def case_facts(case: RoleCase) -> dict[str, Any]:
+    context = case.context
+    if (
+        case.role != "synthesis"
+        or case.grader != FACT_GRADER
+        or case.expected is not None
+        or not isinstance(context, dict)
+        or set(context) != {"atomic_kind", "answer_check"}
+        or context["atomic_kind"] != _ATOMIC_KIND
+    ):
+        raise InvalidInputError("Checked synthesis requires frozen facts and the fact grader")
+    return fact_check(context["answer_check"])
+
+
+def check_matrix(suite: RoleSuite, models: Sequence[ModelTarget], variants: Sequence[str]) -> bool:
+    research = bool(set(RESEARCH_ARMS).intersection(variants)) or any(
+        is_research_case(case) for case in suite.cases
+    )
+    checked = any(case.grader == FACT_GRADER for case in suite.cases)
+    if not (research or checked or set(SCHEMA_ARMS).intersection(variants)):
+        return False
+    arms = RESEARCH_ARMS if research else CHECKED_ARMS
+    if (
+        len(variants) != 2
+        or set(variants) != set(arms)
+        or any(model.backend != "loopback_openai" for model in models)
+    ):
+        raise InvalidInputError("Compare both matching prompts on local schema-capable targets")
+    if research:
+        identities = {content_hash(research_case_inputs(case)) for case in suite.cases}
+    else:
+        identities = {content_hash(case_facts(case)) for case in suite.cases}
+    if len(identities) != len(suite.cases):
+        raise InvalidInputError("Repeated frozen inputs cannot count as separate cases")
+    return True
+
+
+@dataclass(frozen=True, slots=True)
+class CheckedPrompt(CompiledPrompt):
+    output_spec: ReasoningOutputSpec | JudgmentSpec
+
+
+def compile_checked(model: str, case: RoleCase, arm: str) -> CheckedPrompt:
+    spec: ReasoningOutputSpec | JudgmentSpec
+    if arm in RESEARCH_ARMS or is_research_case(case):
+        prompt, spec = research_prompt(model, case, arm)
+    else:
+        if arm not in CHECKED_ARMS:
+            raise InvalidInputError(
+                "A checked case requires its structured baseline or feedback cue"
+            )
+        check = case_facts(case)
+        context: dict[str, Any] = {"answer_check": check}
+        if arm == "checked_feedback":
+            context["checked_step_focus"] = check["kind"]
+        prompt = compile_reasoning_prompt(
+            model=model,
+            role="synthesizer",
+            task=case.task,
+            context=context,
+            variant=cast(PromptVariant, ROLE_SCHEMA_VARIANT),
+            output_contract="json_object_v1",
+            context_profile=CHECKED_STEP_FEEDBACK,
+        )
+        spec = ReasoningOutputSpec.from_context("synthesizer", context)
+    return CheckedPrompt(
+        prompt.role,
+        prompt.model,
+        prompt.system,
+        prompt.user,
+        prompt.profile,
+        prompt.prompt_version,
+        prompt.identity,
+        spec,
+    )
+
+
+def response_schema(case: RoleCase) -> dict[str, Any]:
+    if is_research_case(case):
+        _, sources = research_case_inputs(case)
+        return JudgmentSpec(tuple(row["id"] for row in sources)).schema()
+    return fact_answer_schema(case_facts(case))
+
+
+def paired_results(
+    suite: RoleSuite,
+    models: list[ModelTarget],
+    repeat: int,
+    rows: dict[tuple[str, str, str, int], Observation],
+) -> list[dict[str, Any]]:
+    """Read only regraded cells; count repeat pairs separately from distinct cases."""
+    research = is_research_case(suite.cases[0])
+    arms = RESEARCH_ARMS if research else CHECKED_ARMS
+    wins, losses = (
+        ("prepared_wins", "prepared_regressions") if research else ("cue_wins", "cue_regressions")
+    )
+    case_by_id = {case.id: case for case in suite.cases}
+    groups: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+    for case in suite.cases:
+        facts = research_case_inputs(case)[0] if research else case_facts(case)
+        for model in models:
+            if case.role in model.roles:
+                groups[(model.id, case.split, facts["kind"])].append(case.id)
+    result = []
+    for (model_id, split, kind), cases in sorted(groups.items()):
+        outcomes = {"both_pass": 0, "both_fail": 0, wins: 0, losses: 0}
+        completed: dict[str, list[Observation]] = {arm: [] for arm in arms}
+        for case_id in cases:
+            for trial in range(1, repeat + 1):
+                baseline, cue = (rows.get((model_id, case_id, arm, trial)) for arm in arms)
+                if not all(
+                    row and row.status == "completed" and row.model_identity == "matched"
+                    for row in (baseline, cue)
+                ):
+                    continue
+                assert baseline is not None and cue is not None
+                completed[arms[0]].append(baseline)
+                completed[arms[1]].append(cue)
+                if baseline.score == cue.score:
+                    outcome = "both_pass" if cue.score == 1 else "both_fail"
+                else:
+                    outcome = wins if cue.score == 1 else losses
+                outcomes[outcome] += 1
+        count = sum(outcomes.values())
+        arm_results: dict[str, dict[str, Any]] = {}
+        for arm, observations in completed.items():
+            metrics = {}
+            for key in ("input_tokens", "output_tokens", "elapsed_ms"):
+                values = [getattr(row, key) for row in observations]
+                metrics[key] = sum(values) if values and None not in values else None
+            arm_results[arm] = {"passed": sum(row.score == 1 for row in observations), **metrics}
+            if research:
+                arm_results[arm]["field_passes"] = judgment_field_passes(case_by_id, observations)
+        result.append(
+            {
+                "model_id": model_id,
+                "split": split,
+                "check_kind": kind,
+                "distinct_cases": len(cases),
+                "planned_pairs": len(cases) * repeat,
+                "complete_pairs": count,
+                "unresolved_pairs": len(cases) * repeat - count,
+                **outcomes,
+                "paired_accuracy_delta": (outcomes[wins] - outcomes[losses]) / count
+                if count
+                else None,
+                "complete_pair_arms": arm_results,
+            }
+        )
+    return result

@@ -75,6 +75,13 @@ def register_checked_reasoning_routes(
         value = await run_in_threadpool(service.result, actor(request), canonical_uuid(run_id))
         return JSONResponse(value, headers=_HEADERS)
 
+    @app.get(_RUN + "/benchmark-case")
+    async def benchmark_case(request: Request, run_id: str) -> JSONResponse:
+        value = await run_in_threadpool(
+            service.benchmark_case, actor(request), canonical_uuid(run_id)
+        )
+        return JSONResponse(value, headers=_HEADERS)
+
     @app.post(_RUN + "/start")
     async def start(request: Request, run_id: str) -> JSONResponse:
         scope = actor(request, mutation=True)

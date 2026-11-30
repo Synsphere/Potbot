@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="324pt" viewBox="0 0 648 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Research verdict and citation comparison</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Research verdict and citation comparison</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324
+L 648 324
+L 648 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 206.28 144.72
+L 300.6 144.72
+Q 303.84 144.72 303.84 141.48
+L 303.84 114.84
+Q 303.84 111.6 300.6 111.6
+L 206.28 111.6
+Q 203.04 111.6 203.04 114.84
+L 203.04 141.48
+Q 203.04 144.72 206.28 144.72
+z
+" clip-path="url(#paab4007990)" style="fill: #f4dab0"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 314.28 144.72
+L 408.6 144.72
+Q 411.84 144.72 411.84 141.48
+L 411.84 114.84
+Q 411.84 111.6 408.6 111.6
+L 314.28 111.6
+Q 311.04 111.6 311.04 114.84
+L 311.04 141.48
+Q 311.04 144.72 314.28 144.72
+z
+" clip-path="url(#paab4007990)" style="fill: #f4dab0"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 422.28 144.72
+L 516.6 144.72
+Q 519.84 144.72 519.84 141.48
+L 519.84 114.84
+Q 519.84 111.6 516.6 111.6
+L 422.28 111.6
+Q 419.04 111.6 419.04 114.84
+L 419.04 141.48
+Q 419.04 144.72 422.28 144.72
+z
+" clip-path="url(#paab4007990)" style="fill: #e8edf0"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 530.28 144.72
+L 624.6 144.72
+Q 627.84 144.72 627.84 141.48
+L 627.84 114.84
+Q 627.84 111.6 624.6 111.6
+L 530.28 111.6
+Q 527.04 111.6 527.04 114.84
+L 527.04 141.48
+Q 527.04 144.72 530.28 144.72
+z
+" clip-path="url(#paab4007990)" style="fill: #e8edf0"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 206.28 184.32
+L 300.6 184.32
+Q 303.84 184.32 303.84 181.08
+L 303.84 154.44
+Q 303.84 151.2 300.6 151.2
+L 206.28 151.2
+Q 203.04 151.2 203.04 154.44
+L 203.04 181.08
+Q 203.04 184.32 206.28 184.32
+z
+" clip-path="url(#paab4007990)" style="fill: #e8edf0"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 314.28 184.32
+L 408.6 184.32
+Q 411.84 184.32 411.84 181.08
+L 411.84 154.44
+Q 411.84 151.2 408.6 151.2
+L 314.28 151.2
+Q 311.04 151.2 311.04 154.44
+L 311.04 181.08
+Q 311.04 184.32 314.28 184.32
+z
+" clip-path="url(#paab4007990)" style="fill: #e8edf0"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 422.28 184.32
+L 516.6 184.32
+Q 519.84 184.32 519.84 181.08
+L 519.84 154.44
+Q 519.84 151.2 516.6 151.2
+L 422.28 151.2
+Q 419.04 151.2 419.04 154.44
+L 419.04 181.08
+Q 419.04 184.32 422.28 184.32
+z
+" clip-path="url(#paab4007990)" style="fill: #e8edf0"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 530.28 184.32
+L 624.6 184.32
+Q 627.84 184.32 627.84 181.08
+L 627.84 154.44
+Q 627.84 151.2 624.6 151.2
+L 530.28 151.2
+Q 527.04 151.2 527.04 154.44
+L 527.04 181.08
+Q 527.04 184.32 530.28 184.32
+z
+" clip-path="url(#paab4007990)" style="fill: #e8edf0"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 206.28 223.92
+L 300.6 223.92
+Q 303.84 223.92 303.84 220.68
+L 303.84 194.04
+Q 303.84 190.8 300.6 190.8
+L 206.28 190.8
+Q 203.04 190.8 203.04 194.04
+L 203.04 220.68
+Q 203.04 223.92 206.28 223.92
+z
+" clip-path="url(#paab4007990)" style="fill: #f4dab0"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 314.28 223.92
+L 408.6 223.92
+Q 411.84 223.92 411.84 220.68
+L 411.84 194.04
+Q 411.84 190.8 408.6 190.8
+L 314.28 190.8
+Q 311.04 190.8 311.04 194.04
+L 311.04 220.68
+Q 311.04 223.92 314.28 223.92
+z
+" clip-path="url(#paab4007990)" style="fill: #f4dab0"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 422.28 223.92
+L 516.6 223.92
+Q 519.84 223.92 519.84 220.68
+L 519.84 194.04
+Q 519.84 190.8 516.6 190.8
+L 422.28 190.8
+Q 419.04 190.8 419.04 194.04
+L 419.04 220.68
+Q 419.04 223.92 422.28 223.92
+z
+" clip-path="url(#paab4007990)" style="fill: #f4dab0"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 530.28 223.92
+L 624.6 223.92
+Q 627.84 223.92 627.84 220.68
+L 627.84 194.04
+Q 627.84 190.8 624.6 190.8
+L 530.28 190.8
+Q 527.04 190.8 527.04 194.04
+L 527.04 220.68
+Q 527.04 223.92 530.28 223.92
+z
+" clip-path="url(#paab4007990)" style="fill: #16634f"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 206.28 263.52
+L 300.6 263.52
+Q 303.84 263.52 303.84 260.28
+L 303.84 233.64
+Q 303.84 230.4 300.6 230.4
+L 206.28 230.4
+Q 203.04 230.4 203.04 233.64
+L 203.04 260.28
+Q 203.04 263.52 206.28 263.52
+z
+" clip-path="url(#paab4007990)" style="fill: #c7e2f3"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 314.28 263.52
+L 408.6 263.52
+Q 411.84 263.52 411.84 260.28
+L 411.84 233.64
+Q 411.84 230.4 408.6 230.4
+L 314.28 230.4
+Q 311.04 230.4 311.04 233.64
+L 311.04 260.28
+Q 311.04 263.52 314.28 263.52
+z
+" clip-path="url(#paab4007990)" style="fill: #c7e2f3"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 422.28 263.52
+L 516.6 263.52
+Q 519.84 263.52 519.84 260.28
+L 519.84 233.64
+Q 519.84 230.4 516.6 230.4
+L 422.28 230.4
+Q 419.04 230.4 419.04 233.64
+L 419.04 260.28
+Q 419.04 263.52 422.28 263.52
+z
+" clip-path="url(#paab4007990)" style="fill: #16634f"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 530.28 263.52
+L 624.6 263.52
+Q 627.84 263.52 627.84 260.28
+L 627.84 233.64
+Q 627.84 230.4 624.6 230.4
+L 530.28 230.4
+Q 527.04 230.4 527.04 233.64
+L 527.04 260.28
+Q 527.04 263.52 530.28 263.52
+z
+" clip-path="url(#paab4007990)" style="fill: #16634f"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #16322b" x="18" y="31.576289" transform="rotate(-0 18 31.576289)">Which part of the research answer was correct?</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="307.44" y="67.197656" transform="rotate(-0 307.44 67.197656)">SmolLM2 360M</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="523.44" y="67.197656" transform="rotate(-0 523.44 67.197656)">Qwen2.5-Coder 1.5B</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #41534c" x="253.44" y="95.017422" transform="rotate(-0 253.44 95.017422)">Raw</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #41534c" x="361.44" y="95.017852" transform="rotate(-0 361.44 95.017852)">Prepared</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #41534c" x="469.44" y="95.017422" transform="rotate(-0 469.44 95.017422)">Raw</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #41534c" x="577.44" y="95.017852" transform="rotate(-0 577.44 95.017852)">Prepared</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="20.16" y="131.277656" transform="rotate(-0 20.16 131.277656)">Venue date</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #533714" x="253.44" y="131.017852" transform="rotate(-0 253.44 131.017852)">Verdict</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #533714" x="361.44" y="131.017852" transform="rotate(-0 361.44 131.017852)">Verdict</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #404c52" x="469.44" y="131.017852" transform="rotate(-0 469.44 131.017852)">Neither</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #404c52" x="577.44" y="131.017852" transform="rotate(-0 577.44 131.017852)">Neither</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="20.16" y="170.877656" transform="rotate(-0 20.16 170.877656)">Venue recording</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #404c52" x="253.44" y="170.617852" transform="rotate(-0 253.44 170.617852)">Neither</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #404c52" x="361.44" y="170.617852" transform="rotate(-0 361.44 170.617852)">Neither</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #404c52" x="469.44" y="170.617852" transform="rotate(-0 469.44 170.617852)">Neither</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #404c52" x="577.44" y="170.617852" transform="rotate(-0 577.44 170.617852)">Neither</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="20.16" y="210.477656" transform="rotate(-0 20.16 210.477656)">Indexer export</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #533714" x="253.44" y="210.217852" transform="rotate(-0 253.44 210.217852)">Verdict</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #533714" x="361.44" y="210.217852" transform="rotate(-0 361.44 210.217852)">Verdict</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #533714" x="469.44" y="210.217852" transform="rotate(-0 469.44 210.217852)">Verdict</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="577.44" y="210.217852" transform="rotate(-0 577.44 210.217852)">Both</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="20.16" y="250.077656" transform="rotate(-0 20.16 250.077656)">Indexer connector</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17405b" x="253.44" y="249.817852" transform="rotate(-0 253.44 249.817852)">Citation</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17405b" x="361.44" y="249.817852" transform="rotate(-0 361.44 249.817852)">Citation</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="469.44" y="249.817852" transform="rotate(-0 469.44 249.817852)">Both</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="577.44" y="249.817852" transform="rotate(-0 577.44 249.817852)">Both</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #35453f" x="20.16" y="286.998047" transform="rotate(-0 20.16 286.998047)">A full pass needs the correct verdict and the decisive citation, or no citation when evidence is insufficient.</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #53645d" x="20.16" y="308.338242" transform="rotate(-0 20.16 308.338242)">Four development cases, one generation per cell. The source excerpts and grading rules were identical in both arms.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paab4007990">
+   <rect x="0" y="0" width="648" height="324"/>
+  </clipPath>
+ </defs>
+</svg>

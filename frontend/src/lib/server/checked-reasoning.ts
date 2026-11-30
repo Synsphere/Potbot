@@ -62,7 +62,7 @@ export async function checkedReasoningRoute(request: Request, path: string[]): P
         return safeError("The run, principal, or stage changed. Inspect its retained status.", response.status);
       return upstreamFailure(response);
     }
-    const value = await taskDiscoveryJSON(response, action === "result" ? 262_144 : 8192);
+    const value = await taskDiscoveryJSON(response, action === "result" ? 262_144 : 32_768);
     const projected = action === "result"
       ? object(value)?.schema === "potbot.checked-reasoning-result/1" && object(value)?.role === "synthesizer" && reasoningResult(value)
       : reasoningStatus(value, id);

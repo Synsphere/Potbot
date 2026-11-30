@@ -185,6 +185,7 @@ def application_migrations(*, lineage: str = "main") -> tuple[SchemaMigration, .
         (62, "workflow_applicability_schema"),
         (63, "workflow_revalidation_schema"),
         (64, "remote_connection_schema"),
+        (65, "reasoning_step_history_schema"),
     ):
         module = import_module(f"potbot.persistence.{module_name}")
         migrations.append(

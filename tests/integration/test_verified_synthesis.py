@@ -51,7 +51,7 @@ COUNTS = {
 }
 
 
-def _plan_for(r, answer_check):
+def _plan_for(r, answer_check, *, context_profile=None):
     source = r.plan["stages"][-1]
     baseline = r.routing.inspect(r.actor, UUID(source["policy_id"]))["manifest"]["baseline"]
     r.policy_id = uuid4()
@@ -62,6 +62,8 @@ def _plan_for(r, answer_check):
         "variant": ROLE_SCHEMA_VARIANT,
         "output_contract": "json_object_v1",
     }
+    if context_profile is not None:
+        recipe["context_profile"] = context_profile
     r.routing.create(
         r.actor,
         r.policy_id,

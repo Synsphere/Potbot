@@ -6,6 +6,7 @@ import { MAX_REASONING_PLAN, REASONING_ROLE_LABELS, guidanceConstraints, object,
 import { projectOperationListing } from "../../lib/operation-catalogue.ts";
 import { UUID } from "../../lib/operation-workbench.ts";
 import { parseMcpJSON } from "../../lib/task-discovery.ts";
+import { ModelHistory } from "./model-history";
 import styles from "../skills/skills.module.css";
 
 type Workspace = { id: string; name: string };
@@ -173,6 +174,8 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
           <ol>{REASONING_ROLE_LABELS.map((label, index) => <li key={label}
             aria-current={index === status.stage_index ? "step" : undefined}>
             {label} · {status.completed[index] ? "Completed" : index === status.stage_index ? status.state : "Pending"}
+            {status.step_history?.[index] && <ModelHistory history={status.step_history[index]}
+              choice={status.model_choices?.[status.step_history[index].step]} />}
             {status.completed[index] && <details><summary>Stage receipt</summary>
               <dl className={styles.facts}>
                 <dt>Decision</dt><dd><code>{status.completed[index].decision_id}</code></dd>

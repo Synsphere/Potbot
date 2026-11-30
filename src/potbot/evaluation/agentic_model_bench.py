@@ -15,10 +15,18 @@ import statistics
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Literal, TypedDict
+from typing import Any, Literal, TypedDict, cast
 
-from potbot.domain.errors import InvalidInputError
+from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.evaluation.checked_synthesis_bench import (
+    FACT_GRADER,
+    SCHEMA_ARMS,
+    BenchmarkVariant,
+    case_facts,
+    compile_checked,
+)
+from potbot.evaluation.research_context_bench import is_research_case
 from potbot.models.prompt_compiler import (
     CompiledPrompt,
     PromptVariant,
@@ -26,6 +34,7 @@ from potbot.models.prompt_compiler import (
     compile_reasoning_prompt,
     profile_for_model,
 )
+from potbot.models.reasoning_fact_check import verify_fact_answer
 
 Role = Literal[
     "triage",
@@ -175,7 +184,9 @@ class RoleCase:
     id: str
     role: Role
     task: str
-    grader: Literal["json_subset", "json_subset_payload", "json_shape", "exact_text"]
+    grader: Literal[
+        "json_subset", "json_subset_payload", "json_shape", "exact_text", "checked_facts_v1"
+    ]
     expected: Any
     split: Literal["development", "holdout"] = "holdout"
     context: dict[str, Any] | None = None
@@ -187,12 +198,15 @@ class RoleCase:
             or self.role not in _ROLES
             or not isinstance(self.task, str)
             or not 1 <= len(self.task) <= 16000
-            or self.grader not in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape", "exact_text"}
+            or self.grader
+            not in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape", "exact_text", FACT_GRADER}
             or self.split not in {"development", "holdout"}
             or self.context is not None
             and not isinstance(self.context, dict)
         ):
             raise InvalidInputError("invalid bounded benchmark case")
+        if self.grader == FACT_GRADER:
+            case_facts(self)
         if self.grader in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape"} and not isinstance(
             self.expected, (dict, list)
         ):
@@ -319,6 +333,12 @@ def rubric_score(case: RoleCase, output: str) -> float:
     """Return 0 or 1 for an objectively checkable rubric, never an LLM opinion."""
     if not isinstance(output, str) or len(output) > _MAX_OUTPUT_CHARS:
         return 0.0
+    if case.grader == FACT_GRADER:
+        try:
+            verify_fact_answer(case_facts(case), output)
+        except (InvalidInputError, StateMismatchError):
+            return 0.0
+        return 1.0
     if case.grader == "exact_text":
         return float(output.strip().casefold() == case.expected.strip().casefold())
     try:
@@ -336,7 +356,9 @@ def rubric_score(case: RoleCase, output: str) -> float:
     return float(_subset(case.expected, document))
 
 
-def prompt_for_case(model: str, case: RoleCase, variant: PromptVariant) -> CompiledPrompt:
+def prompt_for_case(model: str, case: RoleCase, variant: BenchmarkVariant) -> CompiledPrompt:
+    if case.grader == FACT_GRADER or variant in SCHEMA_ARMS or is_research_case(case):
+        return compile_checked(model, case, variant)
     task = case.task
     # Make the response contract part of the task, NOT the hidden grader reference.
     if case.grader == _JSON_PAYLOAD_GRADER:
@@ -353,7 +375,7 @@ def prompt_for_case(model: str, case: RoleCase, variant: PromptVariant) -> Compi
             role=_MAP_ROLE[case.role],
             task=task,
             context=case.context,
-            variant=variant,
+            variant=cast(PromptVariant, variant),
         )
     # These benchmark roles are not Potbot's native inference contracts: using
     # the critic's 'evaluations' schema to benchmark a blind A/B judge would
@@ -467,7 +489,7 @@ def observe_case(
     *,
     model: ModelTarget,
     case: RoleCase,
-    variant: PromptVariant,
+    variant: BenchmarkVariant,
     trial: int,
     generate: Callable[[ModelTarget, CompiledPrompt], Generation],
     retain_response: bool = False,

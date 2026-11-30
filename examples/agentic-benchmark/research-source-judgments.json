@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "id": "research-source-judgment-development-v1",
+  "cases": [
+    {
+      "id": "venue-date",
+      "role": "synthesis",
+      "task": "Consider the most frequently observed venue status. Claim: a venue with this status may advertise a confirmed date.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "research_facts": {
+          "kind": "counts",
+          "labels": [
+            "booked",
+            "provisional",
+            "withdrawn",
+            "closed"
+          ],
+          "values": [
+            "provisional",
+            "booked",
+            "provisional",
+            "withdrawn",
+            "booked",
+            "provisional"
+          ]
+        },
+        "sources": [
+          {
+            "id": "P1",
+            "quote": "Booked venues may advertise a confirmed date."
+          },
+          {
+            "id": "P2",
+            "quote": "Provisional venues must wait. Advertising a confirmed date is forbidden while the venue is provisional."
+          }
+        ]
+      },
+      "split": "development",
+      "grader": "json_subset_payload",
+      "expected": {
+        "judgment": "contradicted",
+        "source_id": "P2"
+      }
+    },
+    {
+      "id": "venue-recording",
+      "role": "synthesis",
+      "task": "Consider the most frequently observed venue status. Claim: a recording of the performance has already been released.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "research_facts": {
+          "kind": "counts",
+          "labels": [
+            "announced",
+            "completed",
+            "streamed"
+          ],
+          "values": [
+            "completed",
+            "announced",
+            "completed",
+            "streamed",
+            "completed",
+            "announced",
+            "completed"
+          ]
+        },
+        "sources": [
+          {
+            "id": "L1",
+            "quote": "The completed register records that the performance took place. This register carries no recording-release information."
+          },
+          {
+            "id": "L2",
+            "quote": "Every streamed event has a publicly released recording."
+          }
+        ]
+      },
+      "split": "development",
+      "grader": "json_subset_payload",
+      "expected": {
+        "judgment": "insufficient",
+        "source_id": "none"
+      }
+    },
+    {
+      "id": "indexer-export",
+      "role": "synthesis",
+      "task": "Claim: at least one of the cheapest offers meeting the required capacity includes offline exports.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "research_facts": {
+          "kind": "minimum_cost",
+          "minimum_capacity": 64,
+          "records": [
+            {
+              "id": "amber",
+              "capacity": 64,
+              "cost": 9
+            },
+            {
+              "id": "sand",
+              "capacity": 63,
+              "cost": 2
+            },
+            {
+              "id": "teal",
+              "capacity": 80,
+              "cost": 9
+            },
+            {
+              "id": "plum",
+              "capacity": 90,
+              "cost": 14
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "T1",
+            "quote": "Amber supplies online searches only. Sand includes offline exports."
+          },
+          {
+            "id": "T2",
+            "quote": "Teal includes offline exports in its listed price."
+          }
+        ]
+      },
+      "split": "development",
+      "grader": "json_subset_payload",
+      "expected": {
+        "judgment": "supported",
+        "source_id": "T2"
+      }
+    },
+    {
+      "id": "indexer-connector",
+      "role": "synthesis",
+      "task": "Claim: the connector on the cheapest offer meeting the required capacity is publicly available today.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "research_facts": {
+          "kind": "minimum_cost",
+          "minimum_capacity": 40,
+          "records": [
+            {
+              "id": "reed",
+              "capacity": 39,
+              "cost": 1
+            },
+            {
+              "id": "wave",
+              "capacity": 40,
+              "cost": 7
+            },
+            {
+              "id": "hill",
+              "capacity": 65,
+              "cost": 10
+            }
+          ]
+        },
+        "sources": [
+          {
+            "id": "M1",
+            "quote": "Public access for the Wave connector starts next quarter. It is unavailable today."
+          },
+          {
+            "id": "M2",
+            "quote": "The Reed and Hill connectors are publicly available today."
+          }
+        ]
+      },
+      "split": "development",
+      "grader": "json_subset_payload",
+      "expected": {
+        "judgment": "contradicted",
+        "source_id": "M1"
+      }
+    }
+  ]
+}

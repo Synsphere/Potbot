@@ -15,7 +15,7 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_atomic_bench import compare_atomic
 from potbot.evaluation.agentic_experiments import audit_atomic_experiment
 from potbot.evaluation.agentic_model_bench import ModelTarget, RoleSuite, _wilson_lower
-from potbot.models.prompt_compiler import PromptVariant
+from potbot.evaluation.checked_synthesis_bench import BenchmarkVariant
 
 _LIMITS = {
     "minimum_distinct_cases": (12, 200),
@@ -47,7 +47,7 @@ def validate_shadow_policy(
     document: object,
     suite: RoleSuite,
     models: list[ModelTarget],
-    variants: tuple[PromptVariant, ...],
+    variants: tuple[BenchmarkVariant, ...],
 ) -> dict[str, Any]:
     """Require one explicit rule for every planned holdout scope, before dispatch."""
     _require(

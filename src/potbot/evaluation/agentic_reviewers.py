@@ -24,8 +24,8 @@ from potbot.evaluation.agentic_model_bench import (
     judge_case,
     vars_case,
 )
+from potbot.evaluation.checked_synthesis_bench import BenchmarkVariant
 from potbot.models.envelopes import strict_json
-from potbot.models.prompt_compiler import PromptVariant
 
 _DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 _UNKNOWN = {"unknown", "unqualified", "latest"}
@@ -88,9 +88,9 @@ def build_reviewer_bundle(
     *,
     first: str,
     second: str,
-    variants: tuple[PromptVariant, ...] = ("generic", "family", "model_role"),
+    variants: tuple[BenchmarkVariant, ...] = ("generic", "family", "model_role"),
     repeat: int = 1,
-    source_variant: PromptVariant = "generic",
+    source_variant: BenchmarkVariant = "generic",
     source_trial: int = 1,
 ) -> dict[str, Any]:
     """Select one predeclared source cell per task; never pick its best attempt."""
@@ -364,7 +364,7 @@ def calibrate_reviewers(
     document: dict[str, Any],
     models: list[ModelTarget],
     *,
-    variants: tuple[PromptVariant, ...] = ("generic", "family", "model_role"),
+    variants: tuple[BenchmarkVariant, ...] = ("generic", "family", "model_role"),
     repeat: int = 1,
     minimum_pairs: int = 12,
 ) -> dict[str, Any]:

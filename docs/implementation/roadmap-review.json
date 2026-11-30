@@ -54,7 +54,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         }
       ],
@@ -131,7 +131,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
           "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
@@ -185,7 +185,7 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "persist_compilation",
-          "sha256": "f7db2e7075c9a4cbe593db4ff7afb4c2cfe0534e6881920986c45d8c31d397d1",
+          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -209,19 +209,19 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "advance",
-          "sha256": "6ad3ee28bcd1c5c87c19f4799c0bf3b7a41c8bfa835811b6aba2f359b79a97d6",
+          "sha256": "356dad4c452947ccf5538b6742807d88c6fc482d3a6a1ad67edd196e953dcfb9",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "checked_output_spec",
-          "sha256": "f7db2e7075c9a4cbe593db4ff7afb4c2cfe0534e6881920986c45d8c31d397d1",
+          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
           "basis": "Opt-in immutable role schema binding through the existing hosted queue with independent role validation. Exact backend wire checked offline and through the local Ollama adapter. Four completed local cases with three correct answers. Live OpenAI and managed native Syn remain separate gates."
         },
         {
           "path": "src/potbot/api/ui_checked_reasoning.py",
           "symbol": "register_checked_reasoning_routes",
-          "sha256": "d3af3d04163d8e88d0492195995c63856f40bb6c33874994b2fa8c0443d8f858",
+          "sha256": "346f6db82155ad9e066f530bc2050999e97be67db50d515e09508a823128b446",
           "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open."
         }
       ],
@@ -522,7 +522,7 @@
         {
           "path": "tests/integration/test_verified_synthesis.py",
           "symbol": "test_verified_synthesis_uses_frozen_facts_and_preserves_settlement",
-          "sha256": "83b761be04229bb0070671268d1fa6a821349af861e9d60a1637409adbf4160b",
+          "sha256": "08f4d5b75210a5323be89e3019e2a12265cb8ab2d1f3e73ee4a0972e9d0fc9d5",
           "basis": "Independent frozen numeric and count verification of retained replies, including a database completion guard and durable settlement. Two local Qwen workflows passed through a test adapter. Signed native Syn qualification and protected rollout remain open."
         },
         {
@@ -1161,7 +1161,7 @@
         {
           "path": "tests/integration/test_verified_synthesis.py",
           "symbol": "test_verified_synthesis_uses_frozen_facts_and_preserves_settlement",
-          "sha256": "83b761be04229bb0070671268d1fa6a821349af861e9d60a1637409adbf4160b",
+          "sha256": "08f4d5b75210a5323be89e3019e2a12265cb8ab2d1f3e73ee4a0972e9d0fc9d5",
           "basis": "Independent frozen numeric and count verification of retained replies, including a database completion guard and durable settlement. Two local Qwen workflows passed through a test adapter. Signed native Syn qualification and protected rollout remain open."
         },
         {
@@ -2939,7 +2939,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
           "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         }
       ],
@@ -3240,13 +3240,13 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "checked_route_binding",
-          "sha256": "f7db2e7075c9a4cbe593db4ff7afb4c2cfe0534e6881920986c45d8c31d397d1",
+          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "worker_admission_identity",
-          "sha256": "f7db2e7075c9a4cbe593db4ff7afb4c2cfe0534e6881920986c45d8c31d397d1",
+          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -3282,7 +3282,7 @@
         {
           "path": "src/potbot/models/reasoning_fact_check.py",
           "symbol": "verify_fact_answer",
-          "sha256": "04664e9c5dee722e801fedf27d6684f5339c6cc5e5c0c19f8860e9c7969574a0",
+          "sha256": "8d1fc31544cb2d585d613304b5d58adb4d81fbf1b0a83987603737bc73ea136d",
           "basis": "Independent frozen numeric and count verification of retained replies, including a database completion guard and durable settlement. Two local Qwen workflows passed through a test adapter. Signed native Syn qualification and protected rollout remain open."
         },
         {
@@ -3473,7 +3473,7 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "PromptProfile",
-          "sha256": "96cf5b741711c6fa8b0852ba36cbe6863f0d6da9b7783db6b022301d9a2e2add",
+          "sha256": "3c12a0ab9d3314b9166c64c3d68fbc142bffa4d3a929e72149ac9911b2e0bfed",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -3486,14 +3486,20 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "compile_reasoning_prompt",
-          "sha256": "96cf5b741711c6fa8b0852ba36cbe6863f0d6da9b7783db6b022301d9a2e2add",
+          "sha256": "3c12a0ab9d3314b9166c64c3d68fbc142bffa4d3a929e72149ac9911b2e0bfed",
           "basis": "Reviewed persistent baseline-only shadow decisions, authenticated separate reviewer, exact signed job binding, database-clock and revocation fencing, no replay, and explicitly opt-in syntax-only prompt evaluation. No model promotion or installed-runtime qualification."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "compile_route_request",
-          "sha256": "f7db2e7075c9a4cbe593db4ff7afb4c2cfe0534e6881920986c45d8c31d397d1",
+          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
+        },
+        {
+          "path": "src/potbot/models/research_step.py",
+          "symbol": "subject_evidence",
+          "sha256": "af040f07e9078e41f1f7cbc977f82872909aaf78e20d06b0990c1895971ce7ef",
+          "basis": "Reviewed source projection for ties, unsupported claims and competing excerpts."
         }
       ],
       "tests": [
@@ -3553,9 +3559,15 @@
           "symbol": "test_completion_and_valid_json_do_not_replace_the_reasoning_role_contract",
           "sha256": "ff3ffc0bae25c67da7d6a4e8155db622810fa273220290987a2ff75545c48fde",
           "basis": "Owner-only original checked job result, compiled input provenance, bounded native artifact/deployment report, shared role validation and retained known usage after malformed output. Explicit native/provider fixtures; no engine loading, native token settlement or live model qualification."
+        },
+        {
+          "path": "tests/unit/test_ongoing_step_selection.py",
+          "symbol": "test_saved_research_sources_keep_their_text_and_match_only_named_subjects",
+          "sha256": "711069b9857536dc5d0fdeecb8b98633875703a0afb346aef3637833d14003ec",
+          "basis": "Replays the four frozen development packets and checks provenance."
         }
       ],
-      "assessment": "Recipient rendering/token budgeting, typed envelopes and model-aware prompt compilation exist. A universal deterministic PromptCompiler/ContextEngine with full semantic final eligibility remains incomplete. T05-B/R7.1 follow-on: Carries source-linked user context into subsequent model packets and checks context epochs before admitting an external effect. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open.",
+      "assessment": "Recipient rendering/token budgeting, typed envelopes and model-aware prompt compilation exist. A universal deterministic PromptCompiler/ContextEngine with full semantic final eligibility remains incomplete. T05-B/R7.1 follow-on: Carries source-linked user context into subsequent model packets and checks context epochs before admitting an external effect. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. A reviewed synthesis context profile preserves all source quotes and links literal subject IDs to current controller-prepared facts.",
       "support_scope": "Current exact packet/template and bounded proposal contracts; source syntax is not authority. T05-B/R7.1 follow-on: Changed facts retain source/principal/hash/revision and remain distinct from independently verified tool evidence. Stale generated evidence questions require reassessment; prompt recompilation cannot replay a sent call.",
       "remaining": [
         "Qualify deterministic manifests, compaction, semantic meaning and every model/context producer",
@@ -3633,7 +3645,7 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "_check_facts",
-          "sha256": "6ad3ee28bcd1c5c87c19f4799c0bf3b7a41c8bfa835811b6aba2f359b79a97d6",
+          "sha256": "356dad4c452947ccf5538b6742807d88c6fc482d3a6a1ad67edd196e953dcfb9",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open."
         },
         {
@@ -3645,7 +3657,7 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "guide",
-          "sha256": "6ad3ee28bcd1c5c87c19f4799c0bf3b7a41c8bfa835811b6aba2f359b79a97d6",
+          "sha256": "356dad4c452947ccf5538b6742807d88c6fc482d3a6a1ad67edd196e953dcfb9",
           "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate."
         },
         {
@@ -3653,6 +3665,12 @@
           "symbol": "ModelRouteCanaries",
           "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "src/potbot/controller/reasoning_step_selection.py",
+          "symbol": "choose_configuration",
+          "sha256": "ded087c0f95404091acd0c0c8909861dfb6fd74c7185376f81ac3307728f8b42",
+          "basis": "Evidence-scoped selection among independently admitted ordinary stage routes."
         }
       ],
       "tests": [
@@ -3755,7 +3773,7 @@
         {
           "path": "tests/integration/test_verified_synthesis.py",
           "symbol": "test_verified_synthesis_uses_frozen_facts_and_preserves_settlement",
-          "sha256": "83b761be04229bb0070671268d1fa6a821349af861e9d60a1637409adbf4160b",
+          "sha256": "08f4d5b75210a5323be89e3019e2a12265cb8ab2d1f3e73ee4a0972e9d0fc9d5",
           "basis": "Independent frozen numeric and count verification of retained replies, including a database completion guard and durable settlement. Two local Qwen workflows passed through a test adapter. Signed native Syn qualification and protected rollout remain open."
         },
         {
@@ -3775,9 +3793,15 @@
           "symbol": "test_rollback_fences_queued_candidate_and_keeps_lost_reply_indeterminate",
           "sha256": "048321f3ddd8d49f839a03eaf834f2c5b0da63ff4951d07cfc1b6e18f83d11e8",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
+        },
+        {
+          "path": "tests/integration/test_ongoing_step_selection.py",
+          "symbol": "test_normal_jobs_sample_and_prefer_a_model_and_recipe",
+          "sha256": "2ec6d90858d9135a9e85abf56730d944d4af4f95c2487767b56bcdfc01434b43",
+          "basis": "PostgreSQL queue and scripted provider exercise quality recovery and paired token comparisons."
         }
       ],
-      "assessment": "Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial. T05-B/R7.1 follow-on: Connects urgent/deferred/background components to the existing single reasoning owner with immutable source ranges, explicit predecessors, context epochs and dispatch fencing. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection. R7.4-L fences stage guidance before the checked allocation.",
+      "assessment": "Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial. T05-B/R7.1 follow-on: Connects urgent/deferred/background components to the existing single reasoning owner with immutable source ranges, explicit predecessors, context epochs and dispatch fencing. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection. R7.4-L fences stage guidance before the checked allocation. Reviewed stage alternatives can now change on a normal run after verified comparable outcomes. The fixture exercises concurrent selection, frozen retries and a changed independent review.",
       "support_scope": "Current graph/store/lease contracts and real database restart/stale-writer tests, not a new scheduler or proof of live model superiority. T05-B/R7.1 follow-on: An accepted urgent directive fences subsequent work; in-flight outcomes and task budget holds retain their actual receipts. Current-goal changes wait for a confirmed predecessor, next-goal work remains pending for a future admitted scheduler, and background facts never become independently verified evidence.",
       "remaining": [
         "R7.1 supplies bounded urgent/deferred/background integration; R7.2 atomic leaves, admitted next-goal execution and parallel scheduling remain to be connected to the existing owners.",
@@ -4377,7 +4401,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
           "basis": "Additive migration40 extends the existing skill authority and preserves previous checksums and genuine authored sessions U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
@@ -4968,7 +4992,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "ModelTarget",
-          "sha256": "7be412be3af5d344b93ba4186e7d70efee21fe5db912980eb286b61c7a59a152",
+          "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -5048,19 +5072,19 @@
         {
           "path": "src/potbot/evaluation/agentic_atomic_bench.py",
           "symbol": "validated_atomic_observations",
-          "sha256": "0e4a81ac5ec2aa1170b1230b2a86274e63ce823dfc9f8107d6483dacb817d7ca",
+          "sha256": "301ba2b1b4b9604dd660946cc5c040abd3036027ee4fadbf15ac10bd870c0116",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
           "path": "src/potbot/evaluation/agentic_reviewers.py",
           "symbol": "build_reviewer_bundle",
-          "sha256": "a740c58c0f952ac9c6ea46a431291bc1abb78cd8f571cbec0e1c910ddd00a278",
+          "sha256": "516914bddc09c90f74a1cd34d606bdcd41ba2bb8cfc732c86249ddc940d75c36",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
           "path": "src/potbot/evaluation/agentic_reviewers.py",
           "symbol": "calibrate_reviewers",
-          "sha256": "a740c58c0f952ac9c6ea46a431291bc1abb78cd8f571cbec0e1c910ddd00a278",
+          "sha256": "516914bddc09c90f74a1cd34d606bdcd41ba2bb8cfc732c86249ddc940d75c36",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
@@ -5072,7 +5096,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "returned_model_identity",
-          "sha256": "7be412be3af5d344b93ba4186e7d70efee21fe5db912980eb286b61c7a59a152",
+          "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
           "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing."
         },
         {
@@ -5090,31 +5114,31 @@
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "freeze_atomic_experiment",
-          "sha256": "8afd0f953101dfaf8762def70fa8d36b8e0d0b17c0a9f7449713282213f4f17d",
+          "sha256": "d3fb048c73fb18100809ea10ea91f556c1f00dea89fe16af839793351087d34e",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "audit_atomic_experiment",
-          "sha256": "8afd0f953101dfaf8762def70fa8d36b8e0d0b17c0a9f7449713282213f4f17d",
+          "sha256": "d3fb048c73fb18100809ea10ea91f556c1f00dea89fe16af839793351087d34e",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "e519f2057b261ad7ab9be418f399c3853c73ceb90af7184ca7d989f119d8cb0f",
+          "sha256": "26e4877f9b111b931c265b38b02499063225ff815856fac31ca37e4cf0389292",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "src/potbot/evaluation/agentic_shadow.py",
           "symbol": "validate_shadow_policy",
-          "sha256": "b27fecd4598d604db1bfb75ceed0425453a023b2e3ef65ffb735581ecbd03fd3",
+          "sha256": "94e756063cac515197c28f9d4bf2e13576afae3da73f77d1224ac34a2defb37e",
           "basis": "R7.4-A frozen offline criteria, original full-cohort regrading and paired quality/resource limits. Hypothetical choices do not qualify a baseline, live route, shadow traffic or promotion."
         },
         {
           "path": "src/potbot/evaluation/agentic_shadow.py",
           "symbol": "evaluate_atomic_shadow",
-          "sha256": "b27fecd4598d604db1bfb75ceed0425453a023b2e3ef65ffb735581ecbd03fd3",
+          "sha256": "94e756063cac515197c28f9d4bf2e13576afae3da73f77d1224ac34a2defb37e",
           "basis": "R7.4-A frozen offline criteria, original full-cohort regrading and paired quality/resource limits. Hypothetical choices do not qualify a baseline, live route, shadow traffic or promotion."
         },
         {
@@ -5138,7 +5162,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_transport.py",
           "symbol": "BenchmarkTransport",
-          "sha256": "cf4e716332ce7a27ab8776f241edfe2045662794cd2d50e1b41382285628fb69",
+          "sha256": "489391603c09aa699747951eb145e63abfc3e26f6da102be7f7956acb3f58c2a",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -5198,7 +5222,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "rubric_score",
-          "sha256": "7be412be3af5d344b93ba4186e7d70efee21fe5db912980eb286b61c7a59a152",
+          "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
           "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules."
         }
       ],
@@ -5533,7 +5557,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "ba11f2e07d553c79998e74f49629e8b725261079cfaffd6b77727df1b0578e90",
+          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
@@ -83216,11 +83240,13 @@
         "durable",
         "models",
         "reasoning",
-        "accounting"
+        "accounting",
+        "prompt",
+        "research"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate.",
-      "sha256": "26f50172dda508caf92304da38b199531fe618e4f46c7c66907bf9906c03e835",
+      "assessment": "Checked stage guidance, independently admitted configurations and inspectable resource comparisons on ordinary tasks. The examples use a scripted provider.",
+      "sha256": "fba28310a818372982f68b5354dedfe456a0cc368f9a74f7405361cc9806d4b8",
       "narrative": [
         {
           "locator": "line:1-8",
@@ -83245,14 +83271,58 @@
           ]
         },
         {
-          "locator": "line:17-21",
+          "locator": "line:17-26",
+          "sha256": "7685a313e888c2c3237685b10f3389f688769aa3f815ef8ce5959f4bcdc2049e",
+          "excerpt": "## Learn from earlier checked stages\n\nOpen **Model history** under a stage to see what happened when the same reviewed model and prompt policy handled comparabl",
+          "families": [
+            "reasoning",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:27-38",
+          "sha256": "4b2e99f6ae1ec3d66e49caef78fd0a49fe6a4e1be0d07b5dee789b86196ed7ec",
+          "excerpt": "### Tailor the synthesis prompt\n\nTo enable feedback for a deployment, include `\"context_profile\": \"checked_step_feedback_v1\"` in its reviewed `synthesizer` reci",
+          "families": [
+            "prompt",
+            "reasoning"
+          ]
+        },
+        {
+          "locator": "line:39-44",
+          "sha256": "4112ca036002781b3fc644ed62642a7cc33933674ac3404b6fde02b509cc7b6d",
+          "excerpt": "### Name models for each step\n\nSet a stage's `policy_id` and unfilled `request` to its first preference. An optional `fallbacks` array accepts one or two furthe",
+          "families": [
+            "models",
+            "reasoning"
+          ]
+        },
+        {
+          "locator": "line:45-74",
+          "sha256": "3729c7886ac028ef49e7fa1178508fd3b250227205a4f481b12d2ec85daaf71a",
+          "excerpt": "### Use outcomes from ordinary work\n\nA shared workflow template can name its model and prompt alternatives once. Each subsequent run uses the ordinary checked-r",
+          "families": [
+            "accounting",
+            "reasoning",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:75-80",
+          "sha256": "6a68324ece2e202f8423f75eaebe620aa98c1e23c44771727cdb3d16ba20518a",
+          "excerpt": "### Give a smaller model the relevant source context\n\nA reviewed synthesis recipe can select `research_subjects_v1`. The compiler tallies every label, names the",
+          "families": [
+            "prompt",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:81-85",
           "sha256": "8f5c9c8abd6300d01bdb54d004f1e03838bd2911e3adc431258e777cd6f388b7",
           "excerpt": "## Evidence\n\nThe PostgreSQL test saved guidance after the controller had read the next stage and before it allocated the check. It observed an empty queue after",
           "families": [
             "durable",
-            "models",
-            "reasoning",
-            "accounting"
+            "reasoning"
           ]
         }
       ]
@@ -84651,6 +84721,258 @@
           "excerpt": "## Evidence boundary\n\nThe integrated preview passes 160 focused cases locally, with 15 POSIX-only\ncases skipped on Windows. These include bridge, broker, dispat"
         }
       ]
+    },
+    {
+      "path": "docs/implementation/media/embedded-workflow-improvement.svg",
+      "families": [
+        "evaluation",
+        "reasoning",
+        "workflow-memory"
+      ],
+      "disposition": "design_illustration",
+      "assessment": "Design for reusing task receipts in reasoning, memory and evaluation. Host deployment remains a separate qualification.",
+      "sha256": "bc2d9cb9ef4a55011ab3b7d9bb0d91451ff913b9f63bc2cfcac139ab3908709c",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/r7-3-g-checked-synthesis.md",
+      "families": [
+        "evaluation",
+        "prompt",
+        "research",
+        "models"
+      ],
+      "disposition": "development_evidence_with_qualification_limits",
+      "assessment": "Paired small-model development experiments, unchanged graders and their limits. Source judgment and complete answers have separate denominators.",
+      "sha256": "e1bbf8b16ca7f645bc24a977e50307ef8b8d1bdb44a44a0cc5edd1977007d30c",
+      "narrative": [
+        {
+          "locator": "line:1-7",
+          "sha256": "ca863646922615e391b2ecdbdf361398cdd0d5fd6fd97df12f77e1cfcb7e1738",
+          "excerpt": "# Comparing the checked synthesis prompts\n\nWhen a research step has a count or a minimum-cost decision, Potbot can test the\nprompt on the same model and the sam",
+          "families": [
+            "evaluation",
+            "prompt"
+          ]
+        },
+        {
+          "locator": "line:8-28",
+          "sha256": "570efbb2ea2986a4c108666ffacf0c06bfcab98b1c53b4556180641db1ba8c47",
+          "excerpt": "## Use a case from an ordinary task\n\nA graded synthesis now includes a `benchmark_case` reference in its normal\ncontroller status, whether the answer passed or ",
+          "families": [
+            "evaluation",
+            "reasoning"
+          ]
+        },
+        {
+          "locator": "line:29-59",
+          "sha256": "0d3ef66327e11b2f251c5e218974899f855210d5c941dc472643fcec7f65fbb9",
+          "excerpt": "## Run a paired comparison\n\nUse a configured local OpenAI-compatible endpoint with JSON Schema support.\nThe target file declares the exact deployment revision, ",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:60-90",
+          "sha256": "1de23d67d3938ff8e4cbf2d11ff2749faab2d860fc19b535b9ce9bfa56cf8196",
+          "excerpt": "## First measured pilot, 30 November 2026\n\n![Case-level grades for both models and prompts. Each passed only the tied eligible offer.](../media/checked-synthesi",
+          "families": [
+            "evaluation",
+            "models",
+            "prompt"
+          ]
+        },
+        {
+          "locator": "line:91-117",
+          "sha256": "ff991f6e97c7abb421ee59aad6df90e0ca00290dfa8c4a30a9d28c47c2ba5590",
+          "excerpt": "## Controller-prepared research evidence\n\nFor a source judgment, supply the observations in the normal reasoning plan's\n`evidence` list. The compiler recognizes",
+          "families": [
+            "research",
+            "prompt"
+          ]
+        },
+        {
+          "locator": "line:118-153",
+          "sha256": "544c02a2fd65b5905064e239f6e82efe681ae0091ff2f486f0c3a1492f4d69bd",
+          "excerpt": "### Fresh source judgments, 30 November 2026\n\n![Verdict and citation correctness for each of four cases across the two models and both evidence presentations. Q",
+          "families": [
+            "evaluation",
+            "research",
+            "prompt"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/implementation/u14-embedded-workflow-improvement.md",
+      "families": [
+        "reasoning",
+        "prompt",
+        "evaluation",
+        "workflow-memory",
+        "skills",
+        "context",
+        "models"
+      ],
+      "disposition": "implementation_plan_with_verified_subset",
+      "assessment": "Records the continuing improvement plan, the reviewed checked-runner subset and the remaining protected model and runtime qualification.",
+      "sha256": "f2cb512ed979671213218921cd791122b8137a9b49c75ef47ab67ad99e4cea94",
+      "narrative": [
+        {
+          "locator": "line:1-10",
+          "sha256": "57b0ec284abc7ade31509fe174684e93bb9fb848650641a951e8438aa0b5a9d0",
+          "excerpt": "# Embedded improvement of reasoning, memory and model use\n\n**Required by Kieran, 29 November 2026. Implementation started in checked reasoning.** Potbot's\nnorma",
+          "families": [
+            "reasoning",
+            "evaluation",
+            "workflow-memory"
+          ]
+        },
+        {
+          "locator": "line:11-43",
+          "sha256": "448f8eb05036355f82ec6416f64839c53111151d5163496a616bbf91794c7d44",
+          "excerpt": "### First implementation in checked reasoning\n\nThe first slice connects parts of SI00, SI02, SI04 and SI06. On a new checked\nrun, Potbot freezes private evidenc",
+          "families": [
+            "reasoning",
+            "models",
+            "prompt"
+          ]
+        },
+        {
+          "locator": "line:44-55",
+          "sha256": "6cb1872dff18efa2578e0b72670daa146d700cee2e689b23f46ce96bc14478cc",
+          "excerpt": "### Paired synthesis comparisons in normal use\n\nA graded checked run now exposes a private development case through its normal\nstatus, CLI and operator API. The",
+          "families": [
+            "evaluation",
+            "prompt"
+          ]
+        },
+        {
+          "locator": "line:56-90",
+          "sha256": "cb5d7c444d72e0f8a109640f805fd9b5a0e6d8dfbc07feabb6e99633f9899f53",
+          "excerpt": "### Count and filter before source judgment\n\nSI01 and SI03 now cover two research steps in the ordinary prompt compiler.\nA tagged evidence record supplies compl",
+          "families": [
+            "research",
+            "prompt",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:91-121",
+          "sha256": "61bb0a18dd6de3d65f65dafc05d3e1bfe35cb549eaa4e40f00b7262f69a597ae",
+          "excerpt": "## Required behavior during ordinary use\n\n1. At normal task planning, retrieve applicable admitted workflows, skills and\n   lessons. Compile a bounded context p",
+          "families": [
+            "reasoning",
+            "evaluation",
+            "workflow-memory"
+          ]
+        },
+        {
+          "locator": "line:122-156",
+          "sha256": "21340850d344f684239f78564ddeb5e5558fa69198705d045a0bad4996622503",
+          "excerpt": "## One shared workflow contract, tailored presentations\n\nNormalize frequently used workflows and skills into the existing versioned\nworkflow/skill records. Pres",
+          "families": [
+            "skills",
+            "context",
+            "prompt"
+          ]
+        },
+        {
+          "locator": "line:157-198",
+          "sha256": "d5f484579ba070088d0c55afcc014f431e16bade6f1ea11fba5933f5f41a0d61",
+          "excerpt": "## Evidence-based preferences for every skill and workflow step\n\nExtend the existing model-role evaluation and routing records with a preference\nprojection keye",
+          "families": [
+            "skills",
+            "models",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:199-231",
+          "sha256": "822acfbb884ef75e378f2cd2487f5a3fd3c139ac9402515abe49c8219c661bf5",
+          "excerpt": "## Integration with reasoning and admitted memory\n\n| Existing owner | Required connection and retained invariant |\n| --- | --- |\n| [R7.1/R7.2 reasoning and atom",
+          "families": [
+            "reasoning",
+            "workflow-memory"
+          ]
+        },
+        {
+          "locator": "line:232-266",
+          "sha256": "63635a99dd0d6322e78a65ffb74538c15d2db627f59481f5f00fb65a5b616808",
+          "excerpt": "## Embedded benchmarking and analysis\n\nObservational telemetry from ordinary use identifies candidates and problems;\nit does not prove a causal gain. Use compat",
+          "families": [
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:267-302",
+          "sha256": "7ef36a820422f21012254e4e654d43330042b989b30d873b44d6209ffa902166",
+          "excerpt": "## Admission, resource limits and normal job scheduling\n\nNormal run finalizers emit deduplicated improvement observations into existing\njobs/outbox records. Exi",
+          "families": [
+            "accounting",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:303-335",
+          "sha256": "33e76f61a307f742d86c3ab2c4224fbc28ca3ecebfd589444af4fc6b30250c56",
+          "excerpt": "## Implementation sequence and acceptance\n\nThe SI identifiers below are a local crosswalk within U14-L; they do not\nrenumber R7, B00\u2013B10, P, MG or the 48 canoni",
+          "families": [
+            "reasoning",
+            "evaluation",
+            "workflow-memory"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/media/checked-step-history.png",
+      "families": [
+        "frontend",
+        "reasoning",
+        "models"
+      ],
+      "disposition": "asset_identity_only_not_execution_evidence",
+      "assessment": "Workbench capture from a checked task with a previous factual failure.",
+      "sha256": "318a547e9e33a0155247ed5d39732cb5ba9e6a34f00c5297f12e6498595a42e9",
+      "narrative": []
+    },
+    {
+      "path": "docs/media/checked-synthesis-pilot.svg",
+      "families": [
+        "evaluation",
+        "prompt",
+        "models"
+      ],
+      "disposition": "asset_identity_only_not_execution_evidence",
+      "assessment": "Recorded two-arm, four-case factual pilot for two installed models.",
+      "sha256": "c4725f090b6e89631c9a97648606338ec55c734e1bdd710ed6dec1d55e3a00db",
+      "narrative": []
+    },
+    {
+      "path": "docs/media/ongoing-step-choice.png",
+      "families": [
+        "frontend",
+        "reasoning",
+        "accounting"
+      ],
+      "disposition": "asset_identity_only_not_execution_evidence",
+      "assessment": "Captured workbench receipt for two matched inputs with fixture token totals of 30 and 18.",
+      "sha256": "3abc159e5613a5cea5824aedf4bc0cfda0711bc595cfcd2b769afad864eafc40",
+      "narrative": []
+    },
+    {
+      "path": "docs/media/research-source-judgments.svg",
+      "families": [
+        "evaluation",
+        "research",
+        "prompt"
+      ],
+      "disposition": "asset_identity_only_not_execution_evidence",
+      "assessment": "Recorded development verdict and citation comparison on two models and four source cases.",
+      "sha256": "c63eb67023c4cbc046e3a9d173c41859eca2a421e71d83ab5c35f2360f61ab18",
+      "narrative": []
     }
   ],
   "requirements": [
