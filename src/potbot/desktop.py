@@ -343,6 +343,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                     self._startup_error = ""
             self._apply(probe_status())
 
+    if QApplication.instance() is None:
+        QApplication.setAttribute(Qt.ApplicationAttribute.AA_ShareOpenGLContexts, True)
     application = QApplication.instance() or QApplication([])
     application.setApplicationName("Potbot")
     application.setOrganizationName("Synsphere")

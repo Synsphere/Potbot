@@ -351,8 +351,10 @@ def verify_manifest(raw: bytes, signature: bytes, policy: Policy) -> Release:
     return Release(policy, raw, signature, runtime, tuple(assets))
 
 
-def inspect_wheel(path: Path) -> None:
+def inspect_wheel(path: Path, *, maximum_expanded_bytes: int = 134_217_728) -> None:
     """Check archive structure without unpacking or importing any package code."""
+    if type(maximum_expanded_bytes) is not int or not 0 < maximum_expanded_bytes <= 268_435_456:
+        raise InvalidInputError("Unsupported wheel expansion bound")
     try:
         with zipfile.ZipFile(path) as wheel:
             names: set[str] = set()
@@ -371,7 +373,7 @@ def inspect_wheel(path: Path) -> None:
                     or item.filename in names
                     or item.flag_bits & 1
                     or stat.S_ISLNK(item.external_attr >> 16)
-                    or expanded > 134_217_728
+                    or expanded > maximum_expanded_bytes
                 ):
                     raise ScopeDeniedError("Unsafe Syn wheel member or expansion size")
                 names.add(item.filename)

@@ -2,7 +2,9 @@
 
 This guide records the original planning slice. The
 [RW03 SSH inspection and Prepare guide](rw03-authenticated-ssh-prepare.md)
-describes its implemented follow-on; Syn enrollment and Connect remain pending.
+describes its implemented follow-on. The [RW04 Connect and Use candidate](rw04-native-connect-use.md)
+now adds native connection and execution adapters; production enrollment, application windows
+and physical-host qualification remain pending.
 
 This increment starts the remote workspace plan with immutable native deployment
 records, direct workspace-control grants and a deterministic installation plan.

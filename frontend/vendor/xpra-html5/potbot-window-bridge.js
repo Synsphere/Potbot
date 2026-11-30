@@ -8,8 +8,17 @@
   const channel = new URLSearchParams(location.search).get("potbot_channel") || "";
   if (!/^[a-f0-9]{32}$/.test(channel) || window.parent === window) return;
   const MAX_W = 1920, MAX_H = 1200;
-  let FRAME_MS = 34;
-  let xpra = null, live = true, nextGeneration = 0;
+  const native = new URLSearchParams(location.search).get("potbot_native") === "1";
+  let FRAME_MS = native ? Math.floor(1000 / 60) : 34;
+  let xpra = null, live = true, nextGeneration = 0, nativeInput = false;
+  function inputMode(enabled) {
+    nativeInput = enabled;
+    if (!native || !xpra) return;
+    if (!enabled && xpra.connected) xpra.release_keys();
+    // Root remains authoritative. The decoder must also learn about an
+    // acknowledged lease after its initial read-only server hello.
+    xpra.server_readonly = !enabled;
+  }
   const states = new Map();
   const identifier = wid => Number.isSafeInteger(wid) && wid > 0 && wid <= 0xffffffff
     ? `xwin-${wid.toString(16)}` : null;
@@ -175,20 +184,37 @@
     return result;
   };
   window.PotbotXpraBridge = {
-    bindClient(client) { xpra = client; client.reconnect = false; },
-    onClose() { live = false; for (const state of states.values()) {
+    bindClient(client) {
+      xpra = client; client.reconnect = false;
+      if (native) client.server_readonly = true;
+    },
+    onClose() { inputMode(false); live = false; for (const state of states.values()) {
       if (state.timer) clearTimeout(state.timer);
       state.visible = false;
     } emit("disconnected"); },
-    ready() { live = true; emit("ready"); },
+    ready() {
+      live = true;
+      // Preserve the upstream on_connect keyboard initialization that our
+      // window-only callback replaces. Server/read-only lease checks remain.
+      if (xpra) xpra.capture_keyboard = true;
+      if (native) inputMode(nativeInput);
+      emit("ready");
+    },
   };
   window.addEventListener("message", event => {
     if (event.source !== window.parent || event.origin !== location.origin) return;
     const command = event.data;
-    if (!command || command.type !== "potbot:xpra-control" || command.channel !== channel ||
-        !xpra?.connected) return;
+    if (!command || command.type !== "potbot:xpra-control" || command.channel !== channel) return;
+    if (command.action === "set-input") {
+      if (native && typeof command.enabled === "boolean") inputMode(command.enabled);
+      return;
+    }
+    if (!xpra?.connected) return;
     if (command.action === "set-fps") {
-      if ([10, 15, 24, 30, 60].includes(command.fps)) FRAME_MS = Math.ceil(1000 / command.fps);
+      if (native) {
+        if (Number.isSafeInteger(command.fps) && command.fps >= 60 && command.fps <= 240)
+          FRAME_MS = Math.floor(1000 / command.fps);
+      } else if ([10, 15, 24, 30, 60].includes(command.fps)) FRAME_MS = Math.ceil(1000 / command.fps);
       return;
     }
     const match = /^xwin-([a-f0-9]{1,8})$/.exec(command.id || "");

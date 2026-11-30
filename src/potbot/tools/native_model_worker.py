@@ -10,7 +10,7 @@ import os
 import re
 import stat
 import sys
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -47,7 +47,12 @@ def blob_path(digest: str) -> Path:
 
 @contextmanager
 def verified_file(
-    root: Path, relative: Path, expected: str | None, max_bytes: int
+    root: Path,
+    relative: Path,
+    expected: str | None,
+    max_bytes: int,
+    *,
+    expected_uid: int | None = None,
 ) -> Iterator[tuple[int, int]]:
     """Open an immutable asset. Hold a verified inode through any backend load."""
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -67,6 +72,8 @@ def verified_file(
             if (
                 not stat.S_ISREG(before.st_mode)
                 or before.st_mode & 0o222
+                or expected_uid is not None
+                and before.st_uid != expected_uid
                 or not 0 < before.st_size <= max_bytes
             ):
                 raise ValueError("Expected a bounded, immutable installed file")
@@ -82,6 +89,19 @@ def verified_file(
                 ) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
                     raise ValueError("Installed file digest changed")
             yield descriptor, before.st_size
+            after = os.fstat(descriptor)
+            if any(
+                getattr(before, name) != getattr(after, name)
+                for name in (
+                    "st_dev",
+                    "st_ino",
+                    "st_uid",
+                    "st_mode",
+                    "st_size",
+                    "st_mtime_ns",
+                )
+            ):
+                raise ValueError("Installed model asset changed during inference")
         finally:
             os.close(descriptor)
     finally:
@@ -132,6 +152,11 @@ def run_inference(
     request: dict[str, Any],
     deployment: dict[str, Any],
     engine_sha256: str,
+    *,
+    engine_root: Path = ENGINE_ROOT,
+    model_root: Path = MODEL_ROOT,
+    engine_library: Path = ENGINE_LIBRARY,
+    expected_asset_uid: int | None = None,
 ) -> tuple[str, str, dict[str, int]]:
     installed_backend(
         deployment["backend"],
@@ -139,21 +164,35 @@ def run_inference(
         deployment["usable_context_tokens"],
         deployment["max_output_tokens"],
     )
-    if Path(sys.prefix) != ENGINE_ROOT:
+    if Path(sys.prefix) != engine_root:
         raise ValueError("The sealed engine interpreter is missing")
-    with verified_file(ENGINE_ROOT, ENGINE_LIBRARY, engine_sha256, MAX_ENGINE):
+    with verified_file(
+        engine_root, engine_library, engine_sha256, MAX_ENGINE, expected_uid=expected_asset_uid
+    ):
         llama = importlib.import_module("llama_cpp")
         chat_format = importlib.import_module("llama_cpp.llama_chat_format")
         if llama.__version__ != BACKEND_VERSION:
             raise ValueError("Installed engine version differs")
     weights_digest = deployment["weights_digest"]
     template_digest = deployment["chat_template_digest"]
-    with verified_file(MODEL_ROOT, blob_path(template_digest), template_digest, MAX_TEMPLATE) as (
+    with verified_file(
+        model_root,
+        blob_path(template_digest),
+        template_digest,
+        MAX_TEMPLATE,
+        expected_uid=expected_asset_uid,
+    ) as (
         template_fd,
         template_size,
     ):
         template = os.pread(template_fd, template_size, 0).decode("utf-8")
-    with verified_file(MODEL_ROOT, blob_path(weights_digest), weights_digest, MAX_WEIGHTS) as (
+    with verified_file(
+        model_root,
+        blob_path(weights_digest),
+        weights_digest,
+        MAX_WEIGHTS,
+        expected_uid=expected_asset_uid,
+    ) as (
         model_fd,
         _,
     ):
@@ -231,10 +270,17 @@ def run_inference(
     return text, reason, usage
 
 
-def run_work(client: Any, deployment: dict[str, Any], engine_sha256: str) -> None:
+def run_work(
+    client: Any,
+    deployment: dict[str, Any],
+    engine_sha256: str,
+    *,
+    inference: Callable[[dict[str, Any], dict[str, Any], str], tuple[str, str, dict[str, int]]]
+    | None = None,
+) -> None:
     work = client.work_input()
     request = selected_request(work, deployment)
-    text, finish, usage = run_inference(request, deployment, engine_sha256)
+    text, finish, usage = (inference or run_inference)(request, deployment, engine_sha256)
     value = {
         "schema": SCHEMA,
         "invocation_id": work["invocation_id"],

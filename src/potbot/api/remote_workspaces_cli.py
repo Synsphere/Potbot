@@ -51,6 +51,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.tools.remote_provisioner import main as process_provisioning
 
         return process_provisioning(argv[1:])
+    if argv and argv[0] == "process-connections":
+        from potbot.tools.remote_connector import main as process_connections
+
+        return process_connections(argv[1:])
+    if argv and argv[0] == "run-gui":
+        from potbot.tools.native_gui_service import main as run_gui
+
+        return run_gui(argv[1:])
+    if argv and argv[0] == "run-native":
+        from potbot.tools.remote_workspace_runner import main as run_native
+
+        return run_native(argv[1:])
     parser = argparse.ArgumentParser(prog="potbot remote-workspace")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("probe", help="print native facts on this host without changing it")
@@ -59,6 +71,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         "process-provisioning",
         help="process reviewed SSH and bootstrap requests as the native operator",
     )
+    commands.add_parser(
+        "process-connections",
+        help="consume reviewed Connect requests with installed native Syn pins",
+    )
+    commands.add_parser(
+        "run-native", help="run an installed target-native Syn controller without a Home database"
+    )
+    commands.add_parser("run-gui", help="run the installed separate native display service")
+    services = commands.add_parser(
+        "native-services",
+        help="review or explicitly install/start protected target-native services",
+    )
+    services.add_argument("--profile", type=Path, required=True)
+    services.add_argument("--profile-sha256", required=True)
+    services.add_argument("--action", choices=("review", "install", "activate"), default="review")
+    services.add_argument("--confirm", action="store_true")
     for name in ("bind-ssh", "inspect-ssh"):
         ssh = commands.add_parser(
             name,
@@ -91,7 +119,48 @@ def main(argv: Sequence[str] | None = None) -> int:
     inventory.add_argument("--kind", choices=("models", "tools"), required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command in {"bind-ssh", "inspect-ssh"}:
+        if args.command == "native-services":
+            import hashlib
+            import os
+            import sys
+
+            from potbot.domain.errors import CapabilityUnavailableError
+            from potbot.tools import native_remote_services
+
+            if sys.platform != "linux" or os.getuid() != 0:
+                raise CapabilityUnavailableError(
+                    "Native services require their installed Linux Root controller"
+                )
+            if args.action != "review" and not args.confirm:
+                raise InvalidInputError(
+                    "Installing or starting native services requires explicit confirmation"
+                )
+            selected = native_remote_services.load(args.profile, args.profile_sha256)
+            native_remote_services.checked_installation(selected)
+            if args.action == "review":
+                result = {
+                    "profile": native_remote_services.PROFILE,
+                    "state": "reviewed",
+                    "nodeId": selected["node_id"],
+                    "workspaceId": selected["workspace_id"],
+                    "prepareReceiptSha256": selected["prepare_receipt_sha256"],
+                    "identitiesCreated": False,
+                    "keystoreUnlocked": False,
+                    "units": [
+                        {"name": name, "sha256": hashlib.sha256(raw).hexdigest()}
+                        for name, raw in native_remote_services.units(selected).items()
+                    ],
+                }
+            elif args.action == "install":
+                native_remote_services.install(selected)
+                result = {
+                    "state": "services_installed",
+                    "identitiesCreated": False,
+                    "keystoreUnlocked": False,
+                }
+            else:
+                result = native_remote_services.activate(selected)
+        elif args.command in {"bind-ssh", "inspect-ssh"}:
             from potbot.credentials import CredentialStore, credential_profile
             from potbot.dependencies import project_root
             from potbot.domain.remote_provisioning import document, registration, review

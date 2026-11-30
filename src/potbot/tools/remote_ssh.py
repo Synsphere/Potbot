@@ -24,7 +24,7 @@ from potbot.domain.remote_workspaces import RemoteNode
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.tools.temporary import TemporaryDirectory
 
-MAX_PACKET = 96 * 1024 * 1024
+MAX_PACKET = 384 * 1024 * 1024
 PREPARE_FAILURES = frozenset(
     {
         "invalid_native_prepare_input",

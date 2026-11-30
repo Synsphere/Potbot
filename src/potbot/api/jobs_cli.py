@@ -263,7 +263,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             from potbot.api.observability import EventLogger
             from potbot.controller.job_runner import HostedJobRunner
-            from potbot.controller.native_cog_dispatch import configured_native_cogs
+            from potbot.controller.remote_cog_config import configured_job_cogs
             from potbot.service_credentials import ServiceCredentials
 
             # Fail before announcing a worker if these UUIDs do not match the
@@ -280,7 +280,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if os.environ.get("POTBOT_LOG_CONTENT") == "1"
                 else (),
             )
-            with configured_native_cogs(database, context) as native_cogs:
+            with configured_job_cogs(database, context) as native_cogs:
                 runner = HostedJobRunner(
                     service,
                     hosted_gateway(database, policy, worker_credentials),

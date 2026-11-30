@@ -285,7 +285,10 @@ def test_explicit_fallback_is_pinned_and_never_replayed_after_dispatch(routed, m
 
 @pytest.mark.parametrize("lineage", ["main", "phase3-preview"])
 def test_preexisting_run_retains_original_prompt_after_upgrade(lineage, monkeypatch, request):
-    prefix = tuple(m for m in application_migrations(lineage=lineage) if m.version < 64)
+    migrations = application_migrations(lineage=lineage)
+    history = next(m for m in migrations if m.name == "reasoning_step_history_schema")
+    prefix = tuple(m for m in migrations if m.version < history.version)
+    assert any(m.name == "remote_connection_schema" for m in prefix)
     monkeypatch.setattr(
         postgres_qualification_fixture, "migrate", lambda dsn: migrate(dsn, migrations=prefix)
     )
@@ -317,7 +320,7 @@ def test_preexisting_run_retains_original_prompt_after_upgrade(lineage, monkeypa
     before = revisions()
     versions = migrate(rig.env.admin_dsn)
     upgraded = revisions()
-    assert 64 in versions and upgraded[: len(before)] == before
+    assert history.version in versions and upgraded[: len(before)] == before
     assert migrate(rig.env.admin_dsn) == versions and revisions() == upgraded
     service = RoutedReasoning(rig.env.db)
     retained = service.start(rig.actor, run, rig.plan)

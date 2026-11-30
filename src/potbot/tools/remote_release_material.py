@@ -23,7 +23,9 @@ from potbot.tools.remote_preflight import ReleasePin
 from potbot.tools.remote_ssh import RemoteFailure
 from potbot.tools.temporary import TemporaryDirectory
 
-MAX_PAYLOAD = 64 * 1024 * 1024
+MAX_PAYLOAD = 256 * 1024 * 1024
+MAX_FILES = 256
+MAX_EXPANDED_WHEEL = 256 * 1024 * 1024
 
 
 def read_regular(path: Path, maximum: int) -> bytes:
@@ -50,6 +52,34 @@ def read_regular(path: Path, maximum: int) -> bytes:
     ):
         raise ValueError
     return value
+
+
+def release_records(rows: Any) -> dict[str, dict[str, Any]]:
+    """Validate the complete signed flat wheel set before reading its archive."""
+    if type(rows) is not list or not 2 <= len(rows) <= MAX_FILES:
+        raise ValueError("Invalid native release file count")
+    records: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        if (
+            type(row) is not dict
+            or set(row) != {"name", "sha256", "bytes"}
+            or not isinstance(row["name"], str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+\-]{0,180}", row["name"])
+            or row["name"] in records
+            or not (row["name"].endswith(".whl") or row["name"] == "requirements.txt")
+            or not isinstance(row["sha256"], str)
+            or not re.fullmatch("[0-9a-f]{64}", row["sha256"])
+            or type(row["bytes"]) is not int
+            or not 0 < row["bytes"] <= MAX_PAYLOAD
+        ):
+            raise ValueError("Invalid native release file record")
+        records[row["name"]] = row
+    if (
+        "requirements.txt" not in records
+        or sum(row["bytes"] for row in records.values()) > MAX_PAYLOAD
+    ):
+        raise ValueError("Native release exceeds its complete file bound")
+    return records
 
 
 class NativeReleaseCache:
@@ -86,28 +116,9 @@ class NativeReleaseCache:
                 or manifest["version"] != pin.version
                 or manifest["distribution"]
                 != {"syn": "syn", "potbot-runner": "potbot"}[pin.component]
-                or type(manifest["files"]) is not list
-                or not 2 <= len(manifest["files"]) <= 128
             ):
                 raise ValueError
-            records = {}
-            for row in manifest["files"]:
-                if (
-                    set(row) != {"name", "sha256", "bytes"}
-                    or row["name"] in records
-                    or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+\-]{0,180}", row["name"])
-                    or not (row["name"].endswith(".whl") or row["name"] == "requirements.txt")
-                    or not re.fullmatch("[0-9a-f]{64}", row["sha256"])
-                    or type(row["bytes"]) is not int
-                    or not 0 < row["bytes"] <= MAX_PAYLOAD
-                ):
-                    raise ValueError
-                records[row["name"]] = row
-            if (
-                "requirements.txt" not in records
-                or sum(row["bytes"] for row in records.values()) > MAX_PAYLOAD
-            ):
-                raise ValueError
+            records = release_records(manifest["files"])
             payload = read_regular(folder / "payload.zip", MAX_PAYLOAD)
             if hashlib.sha256(payload).hexdigest() != pin.payload_sha256:
                 raise ValueError
@@ -139,7 +150,7 @@ class NativeReleaseCache:
                     target = Path(temporary) / entry.orig_filename
                     target.write_bytes(content)
                     if target.suffix == ".whl":
-                        inspect_wheel(target)
+                        inspect_wheel(target, maximum_expanded_bytes=MAX_EXPANDED_WHEEL)
                         from email.parser import BytesParser
 
                         with zipfile.ZipFile(target) as wheel:

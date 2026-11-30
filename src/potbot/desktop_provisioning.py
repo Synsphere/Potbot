@@ -108,6 +108,7 @@ def create_provisioning_dialog(
             self.resize(1120, 840)
             self.setMinimumSize(760, 540)
             self._busy = self._invalidated = self._pending_close = False
+            self._connection_busy = self._use_busy = False
             self._jobs: dict[int, Task] = {}
             self._serial = 0
             self._kind = ""
@@ -331,11 +332,35 @@ def create_provisioning_dialog(
             form.addRow(progress_actions)
             form.addRow(
                 self.label(
-                    "Bootstrap preparation does not qualify tools, models, application windows or the Syn route. Connect and Use remain unavailable."
+                    "Bootstrap preparation does not qualify tools, models or application windows. Continue to Connect to enroll and qualify the native Syn route."
                 )
             )
             self.pages.addWidget(prepare)
             self.step_buttons[3].clicked.connect(lambda: self._step(3))
+            from potbot.desktop_remote_connections import create_connection_panel
+            from potbot.desktop_remote_use import create_remote_use_panel
+
+            self.connection_panel = create_connection_panel(
+                self,
+                client,
+                principal,
+                directory=journal.storage.directory.with_name("remote-connections"),
+            )
+            self.use_panel = create_remote_use_panel(
+                self,
+                client,
+                principal,
+                directory=journal.storage.directory.with_name("remote-runs"),
+            )
+            self.connection_panel.readinessChanged.connect(self._connection_changed)
+            self.connection_panel.busyChanged.connect(
+                lambda busy: self._child_busy("connection", busy)
+            )
+            self.use_panel.busyChanged.connect(lambda busy: self._child_busy("use", busy))
+            self.pages.addWidget(self.connection_panel)
+            self.pages.addWidget(self.use_panel)
+            self.step_buttons[4].clicked.connect(lambda: self._step(4))
+            self.step_buttons[5].clicked.connect(lambda: self._step(5))
             actions = QGridLayout()
             self.back = QPushButton("Back")
             self.back.clicked.connect(lambda: self._step(max(0, self.pages.currentIndex() - 1)))
@@ -406,6 +431,9 @@ def create_provisioning_dialog(
             self.resources.clear()
             self.gates.clear()
             self.prepare_confirm.setChecked(False)
+            if hasattr(self, "connection_panel"):
+                self.connection_panel.clear_preparation()
+                self.use_panel.set_connection(None)
             self.notice.setText(
                 "Selections changed. Generate a fresh backend review before saving or exporting."
             )
@@ -425,7 +453,21 @@ def create_provisioning_dialog(
             ).to_dict()
 
         def _next(self) -> None:
-            if self._busy or self._invalidated:
+            if self._busy or self._connection_busy or self._use_busy or self._invalidated:
+                return
+            if (
+                self.pages.currentIndex() == 3
+                and self._progress
+                and self._progress["state"] == "prepared"
+            ):
+                self._step(4)
+                return
+            if (
+                self.pages.currentIndex() == 4
+                and self.connection_panel.progress
+                and self.connection_panel.progress["state"] == "connected"
+            ):
+                self._step(5)
                 return
             if (
                 self.pages.currentIndex() == 3
@@ -544,7 +586,7 @@ def create_provisioning_dialog(
             self._busy = False
             value, error = payload
             if self._invalidated or self._pending_close:
-                super().reject()
+                self.reject()
                 return
             if error:
                 self.notice.setText(
@@ -716,7 +758,12 @@ def create_provisioning_dialog(
                     )
 
         def _controls(self) -> None:
-            enabled = not self._busy and not self._invalidated
+            enabled = (
+                not self._busy
+                and not self._connection_busy
+                and not self._use_busy
+                and not self._invalidated
+            )
             self.pages.setEnabled(enabled)
             self.back.setEnabled(enabled and self.pages.currentIndex() > 0)
             self.next.setEnabled(
@@ -726,13 +773,25 @@ def create_provisioning_dialog(
                     or self.pages.currentIndex() == 3
                     and self._progress is not None
                     and self._progress["state"] == "inspected"
+                    or self.pages.currentIndex() == 3
+                    and self._progress is not None
+                    and self._progress["state"] == "prepared"
+                    or self.pages.currentIndex() == 4
+                    and self.connection_panel.progress is not None
+                    and self.connection_panel.progress["state"] == "connected"
                     or self.pages.currentIndex() == 2
                     and self._can_prepare()
                 )
             )
             self.next.setText(
                 "Continue to workspace"
-                if self.pages.currentIndex() in {0, 3}
+                if self.pages.currentIndex() == 0
+                or self.pages.currentIndex() == 3
+                and (not self._progress or self._progress["state"] != "prepared")
+                else "Continue to Connect"
+                if self.pages.currentIndex() == 3
+                else "Use remote workspace"
+                if self.pages.currentIndex() >= 4
                 else "Review Prepare controls"
                 if self.pages.currentIndex() == 2
                 else "Generate backend review"
@@ -748,6 +807,14 @@ def create_provisioning_dialog(
             self.restore_request.setEnabled(enabled and bool(self._remote_saved))
             self.step_buttons[3].setEnabled(
                 enabled and (self._can_prepare() or self._remote_review is not None)
+            )
+            self.step_buttons[4].setEnabled(
+                enabled and self.connection_panel.preparation is not None
+            )
+            self.step_buttons[5].setEnabled(
+                enabled
+                and self.connection_panel.progress is not None
+                and self.connection_panel.progress["state"] == "connected"
             )
             self.prepare_button.setEnabled(
                 enabled and self.prepare_confirm.isChecked() and self._can_prepare()
@@ -944,6 +1011,29 @@ def create_provisioning_dialog(
                 self.poll_timer.stop()
             else:
                 self.poll_timer.start()
+            if value["state"] == "prepared":
+                self.connection_panel.set_preparation(value)
+
+        def _connection_changed(self, value: dict[str, Any] | None) -> None:
+            self.use_panel.set_connection(value)
+            if value is None and self.pages.currentIndex() == 5:
+                self._step(4)
+            self._controls()
+
+        def _child_busy(self, kind: str, busy: bool) -> None:
+            if kind == "connection":
+                self._connection_busy = busy
+            else:
+                self._use_busy = busy
+            if (
+                not self._busy
+                and not self._connection_busy
+                and not self._use_busy
+                and (self._pending_close or self._invalidated)
+            ):
+                self.reject()
+            else:
+                self._controls()
 
         def _restore_remote(self) -> None:
             if self._busy or not self._remote_saved:
@@ -1047,33 +1137,39 @@ def create_provisioning_dialog(
 
         def invalidate_scope(self, *_args: Any) -> None:
             self.poll_timer.stop()
+            self.connection_panel.invalidate_scope()
+            self.use_panel.invalidate_scope()
             self._invalidated = True
             self._input = self._preview = None
             self.fingerprint.clear()
             self.resources.clear()
             self.gates.clear()
             self._controls()
-            if not self._busy:
+            if not self._busy and not self._connection_busy and not self._use_busy:
                 super().reject()
 
         def reject(self) -> None:
             self.poll_timer.stop()
-            if self._busy:
+            if self._busy or self._connection_busy or self._use_busy:
                 self._pending_close = True
                 self.notice.setText(
                     "Finishing the current bounded review operation before returning Home…"
                 )
                 return
             self._invalidated = True
+            self.connection_panel.invalidate_scope()
+            self.use_panel.invalidate_scope()
             super().reject()
 
         def closeEvent(self, event: Any) -> None:
             self.poll_timer.stop()
-            if self._busy:
+            if self._busy or self._connection_busy or self._use_busy:
                 self.reject()
                 event.ignore()
             else:
                 self._invalidated = True
+                self.connection_panel.invalidate_scope()
+                self.use_panel.invalidate_scope()
                 super().closeEvent(event)
 
     return ProvisioningDialog()

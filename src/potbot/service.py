@@ -52,6 +52,7 @@ class ServiceConfig:
     operator_manifest: str | None = None
     scoped_worker_launcher: bool = False
     native_cog_config: str | None = None
+    remote_api_bridge_config: str | None = None
     debugger_forwarding: str | None = None
     frontend_enabled: bool = False
     workflow_revalidation: bool = False
@@ -112,6 +113,12 @@ class ServiceConfig:
                 not self.scoped_worker_launcher
                 or not isinstance(self.native_cog_config, str)
                 or not Path(self.native_cog_config).is_absolute()
+            ):
+                raise ValueError
+            if self.remote_api_bridge_config is not None and (
+                sys.platform != "win32"
+                or not isinstance(self.remote_api_bridge_config, str)
+                or not Path(self.remote_api_bridge_config).is_absolute()
             ):
                 raise ValueError
             if self.debugger_forwarding is not None and (
@@ -373,11 +380,22 @@ def install(args: argparse.Namespace) -> dict[str, Any]:
         native_cog_config=str(args.native_cog_config.absolute())
         if getattr(args, "native_cog_config", None) is not None
         else None,
+        remote_api_bridge_config=str(args.remote_api_bridge_config.absolute())
+        if getattr(args, "remote_api_bridge_config", None) is not None
+        else None,
         debugger_forwarding=str(args.debugger_forwarding.absolute())
         if getattr(args, "debugger_forwarding", None) is not None
         else None,
     )
     config.validate()
+    if config.remote_api_bridge_config is not None:
+        from potbot.syn_release.contracts import document
+        from potbot.syn_release.remote_api_bridge import BridgeSettings
+        from potbot.tools.remote_release_material import read_regular
+
+        BridgeSettings.parse(
+            document(read_regular(Path(config.remote_api_bridge_config), 4096)), context
+        )
     if config.debugger_forwarding is not None:
         from potbot.debugging.service import read_registration
 
@@ -697,6 +715,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     env = dict(os.environ)
     env.pop("POTBOT_ADMIN_DSN", None)  # Privileged migration authority never reaches workers.
     env.pop("POTBOT_NATIVE_COG_CONFIG", None)
+    env.pop("POTBOT_REMOTE_API_BRIDGE", None)
     env["POTBOT_CREDENTIAL_PROFILE"] = config.credential_profile
     env["POTBOT_PROJECT_ROOT"] = str(project_root())
     env["POTBOT_LOG_FILE"] = str(home / "worker.jsonl")
@@ -768,6 +787,12 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             ],
             **commands,
         }
+    if config.remote_api_bridge_config is not None:
+        for component in ("api", "worker"):
+            child_envs[component] = {
+                **env,
+                "POTBOT_REMOTE_API_BRIDGE": config.remote_api_bridge_config,
+            }
     if xpra_token is not None:
         from potbot.core_runtime import frontend_bridge_environment
 
@@ -962,6 +987,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     install_parser.add_argument(
         "--native-cog-config", type=Path, help="administrator-owned native Cog worker profile"
+    )
+    install_parser.add_argument(
+        "--remote-api-bridge-config",
+        type=Path,
+        help="Windows Home's explicitly pinned managed-WSL native API and remote Cog bridge",
     )
     install_parser.add_argument(
         "--debugger-forwarding", type=Path, help="administrator-owned debugger session registration"
