@@ -151,7 +151,7 @@ def _stage_controller_wheel(
     wheel: Path,
     expected: str,
 ) -> str:
-    native = f"/home/{OPERATOR_USER}/.local/share/potbot/incoming/{expected}.whl"
+    native = f"/home/{OPERATOR_USER}/.local/share/potbot/incoming/{expected}/{wheel.name}"
     result = subprocess.run(
         [
             manager.wsl,

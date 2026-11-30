@@ -60,6 +60,12 @@ controller. Pending setup, a storage-migration fence, a pending controller or a
 required restart blocks dispatch. It observes the running distro list first;
 an ordinary profile refresh cannot start a stopped WSL host.
 
+Controller acquisition stages the original wheel basename inside a private
+directory named for its selected SHA256. This preserves the standard package
+filename required by pip while retaining bounded stdin transfer, content-hash
+verification and operator-owned paths. A bare digest with a `.whl` suffix is
+not an installable wheel filename.
+
 The fixed managed-host command runs the installed controller as the existing WSL
 operator account. Its environment uses the maintained Windows host allowlist.
 API tokens, database credentials and custody-bridge variables are not forwarded.

@@ -1,0 +1,35 @@
+{
+  "profile": "potbot.native-bootstrap-metadata-reference/1",
+  "source": "Published Syn0.11.4 signed default dependency lock; exact wheel hashes independently downloaded and verified",
+  "syn_manifest_sha256": "683dfdf690a91dfdfd7f8c951bd7fe3baf74ca1bc42319d349dd892cc7c39ce4",
+  "dependencies": {
+    "pydantic": {
+      "distribution": "pydantic",
+      "version": "2.13.4",
+      "filename": "pydantic-2.13.4-py3-none-any.whl",
+      "wheel_sha256": "45a282cde31d808236fd7ea9d919b128653c8b38b393d1c4ab335c62924d9aba",
+      "wheel_bytes": 472262,
+      "full_wheel_hash_verified": true,
+      "metadata_records": 1,
+      "top_level_records": 1,
+      "top_level_metadata_bytes": 109397,
+      "nested_records": 0,
+      "installed_or_executed": false
+    },
+    "setuptools": {
+      "distribution": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "wheel_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "wheel_bytes": 876263,
+      "full_wheel_hash_verified": true,
+      "metadata_records": 13,
+      "top_level_records": 1,
+      "top_level_metadata_bytes": 6581,
+      "nested_records": 12,
+      "installed_or_executed": false
+    }
+  },
+  "complete_runtime_installation": false,
+  "package_code_executed": false
+}

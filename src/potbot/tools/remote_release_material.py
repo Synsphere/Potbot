@@ -14,6 +14,7 @@ import re
 import stat
 import zipfile
 from dataclasses import asdict
+from email.parser import BytesParser
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,25 @@ from potbot.tools.temporary import TemporaryDirectory
 MAX_PAYLOAD = 256 * 1024 * 1024
 MAX_FILES = 256
 MAX_EXPANDED_WHEEL = 256 * 1024 * 1024
+MAX_WHEEL_METADATA = 256 * 1024
+
+
+def wheel_identity(path: Path) -> tuple[str, str]:
+    """Read the wheel's own bounded identity, preserving nested vendor records."""
+    with zipfile.ZipFile(path) as wheel:
+        metadata = [
+            entry
+            for entry in wheel.infolist()
+            if entry.filename.endswith(".dist-info/METADATA")
+            and len(entry.filename.split("/")) == 2
+        ]
+        if len(metadata) != 1 or not 0 < metadata[0].file_size <= MAX_WHEEL_METADATA:
+            raise ValueError("Missing, ambiguous or oversized wheel identity")
+        details = BytesParser().parsebytes(wheel.read(metadata[0]))
+    names, versions = details.get_all("Name", []), details.get_all("Version", [])
+    if len(names) != 1 or len(versions) != 1 or not names[0] or not versions[0]:
+        raise ValueError("Missing or ambiguous wheel identity headers")
+    return str(names[0]), str(versions[0])
 
 
 def read_regular(path: Path, maximum: int) -> bytes:
@@ -151,27 +171,11 @@ class NativeReleaseCache:
                     target.write_bytes(content)
                     if target.suffix == ".whl":
                         inspect_wheel(target, maximum_expanded_bytes=MAX_EXPANDED_WHEEL)
-                        from email.parser import BytesParser
-
-                        with zipfile.ZipFile(target) as wheel:
-                            metadata = [
-                                name
-                                for name in wheel.namelist()
-                                if name.endswith(".dist-info/METADATA")
-                            ]
-                            if len(metadata) != 1 or wheel.getinfo(metadata[0]).file_size > 65536:
+                        name, version = wheel_identity(target)
+                        if re.sub(r"[-_.]+", "-", name).lower() == manifest["distribution"]:
+                            if version != pin.version:
                                 raise ValueError
-                            details = BytesParser().parsebytes(wheel.read(metadata[0]))
-
-                            def normalized(name: str) -> str:
-                                return re.sub(r"[-_.]+", "-", name).lower()
-
-                            if normalized(details["Name"] or "") == normalized(
-                                manifest["distribution"]
-                            ):
-                                if details["Version"] != pin.version:
-                                    raise ValueError
-                                primary += 1
+                            primary += 1
                     else:
                         inspect_requirements(target)
                     files.append({**record, "data": base64.b64encode(content).decode("ascii")})

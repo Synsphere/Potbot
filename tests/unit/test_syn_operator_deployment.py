@@ -457,6 +457,35 @@ def test_wsl_controller_digest_is_checked_before_native_install(managed_host, tm
     assert calls == []
 
 
+def test_wsl_controller_transfer_keeps_pip_filename_and_content_pin(
+    tmp_path, monkeypatch, managed_host
+):
+    import hashlib
+    from pathlib import PurePosixPath
+
+    from packaging.utils import parse_wheel_filename
+
+    from potbot.syn_release import wsl_controller
+
+    manager, _, _ = managed_host
+    selected = tmp_path / "potbot-0.5.0.dev26-py3-none-any.whl"
+    selected.write_bytes(b"reviewed controller bytes")
+    expected = hashlib.sha256(selected.read_bytes()).hexdigest()
+    sent = {}
+
+    def transfer(argv, **kwargs):
+        sent.update(argv=argv, **kwargs)
+        return SimpleNamespace(stdout=b"", stderr=b"", returncode=0)
+
+    monkeypatch.setattr(wsl_controller.subprocess, "run", transfer)
+    native = PurePosixPath(wsl_controller._stage_controller_wheel(manager, selected, expected))
+    distribution, version, _build, _tags = parse_wheel_filename(native.name)
+    assert distribution == "potbot" and str(version) == "0.5.0.dev26"
+    assert native.parent.name == expected
+    assert sent["argv"][-2:] == [str(native), expected]
+    assert hashlib.sha256(sent["input"]).hexdigest() == expected
+
+
 def test_wsl_controller_retries_same_pin_and_keeps_previous_selection_on_failure(
     managed_host, tmp_path, monkeypatch
 ):

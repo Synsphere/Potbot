@@ -1844,12 +1844,12 @@
     },
     {
       "path": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
-      "bytes": 11824,
+      "sha256": "d93d12eab08b7f82659c5694334feb1ffab02d6fc1f2673df37f7a92b931f224",
+      "bytes": 12807,
       "kind": "narrative_text",
-      "text_sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
-      "characters": 11820,
-      "lines": 201,
+      "text_sha256": "d93d12eab08b7f82659c5694334feb1ffab02d6fc1f2673df37f7a92b931f224",
+      "characters": 12803,
+      "lines": 215,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -1864,12 +1864,12 @@
     },
     {
       "path": "docs/implementation/rw04-windows-home-bridge.md",
-      "sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
-      "bytes": 6210,
+      "sha256": "b88ab160566354387704c0ec04d3d1066f43f866ff7f3f3b0bb88b14fa576617",
+      "bytes": 6553,
       "kind": "narrative_text",
-      "text_sha256": "46cc07e90cb768e767f1801a4adfbe86ee936744dd280b68b630e1dd234fb04a",
-      "characters": 6210,
-      "lines": 110,
+      "text_sha256": "b88ab160566354387704c0ec04d3d1066f43f866ff7f3f3b0bb88b14fa576617",
+      "characters": 6553,
+      "lines": 116,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37431,12 +37431,12 @@
     },
     {
       "path": ".github/workflows/remote-prepare.yml",
-      "sha256": "47a80ab6ba0d3cbac0d956c507db1c8133073a9a6b10694f177568df3532518e",
-      "bytes": 6296,
+      "sha256": "eaf9382ff395eecf9e3b55e339d2fbc67de9e8b79a1d536366e182187ccb3663",
+      "bytes": 6548,
       "kind": "narrative_text",
-      "text_sha256": "47a80ab6ba0d3cbac0d956c507db1c8133073a9a6b10694f177568df3532518e",
-      "characters": 6296,
-      "lines": 106,
+      "text_sha256": "eaf9382ff395eecf9e3b55e339d2fbc67de9e8b79a1d536366e182187ccb3663",
+      "characters": 6548,
+      "lines": 108,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37700,7 +37700,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "3d6a208efdae0cd10f0a12eae9fc0766984423ff90aa0e66a360ab542dced31e",
+  "review_sha256": "3898a896b78a1211f90c9d95e31a53cac4e1a39122e343be8d34b397474d4827",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119557,8 +119557,8 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:64-138",
-      "sha256": "e8bcd028ecaa2f44cc73c059f3bd16c06c8818bbba1432a851d0b1b0f3b2aaf7",
+      "locator": "line:64-152",
+      "sha256": "af64fcfefd5fd63dc917b59eb6873aac66168ec0daad655719d8c166c81507a9",
       "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first",
       "review_families": [
         "native-remote-workspaces"
@@ -119566,7 +119566,7 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:139-166",
+      "locator": "line:153-180",
       "sha256": "76d6cddb4f5a43af6c876bbfc94171ac474d793a595878d0e2298248c98bebe8",
       "excerpt": "## Reconnect without replaying installation\n\n![Actual Qt controls for reconciling an interrupted original attempt](../images/native-remote-prepare-recovery.png)",
       "review_families": [
@@ -119575,7 +119575,7 @@
     },
     {
       "source": "docs/implementation/rw03-authenticated-ssh-prepare.md",
-      "locator": "line:167-201",
+      "locator": "line:181-215",
       "sha256": "a781158e6fc08f452e66b17615f1819235af28a9a551e7f2ca6f97f8290e0356",
       "excerpt": "## Authority and verification boundaries\n\n`POST /v1/ui/swarm/provisioning/requests` requires the existing bearer,\nworkspace/principal scope, allowed Origin, set",
       "review_families": [
@@ -119683,8 +119683,8 @@
     },
     {
       "source": "docs/implementation/rw04-windows-home-bridge.md",
-      "locator": "line:56-83",
-      "sha256": "79d10d06f1fb5bb935825b2accc75a7d8b40de4e0714373fb863096d1b632d67",
+      "locator": "line:56-89",
+      "sha256": "761b13772a64cb537df5aded6eb83effaecc1326765583857f50b78335a3be11",
       "excerpt": "## Runtime and recovery\n\nBefore dispatch, the bridge verifies the retained installation and exact selected\ncontroller. Pending setup, a storage-migration fence,",
       "review_families": [
         "native-remote-workspaces"
@@ -119692,7 +119692,7 @@
     },
     {
       "source": "docs/implementation/rw04-windows-home-bridge.md",
-      "locator": "line:84-110",
+      "locator": "line:90-116",
       "sha256": "7bd5c8f71b4bf1a41b0c7d899937974499bb935eb5b9ba3e95a1ff3d0b7751f3",
       "excerpt": "## Evidence boundary\n\nThe integrated preview passes 160 focused cases locally, with 15 POSIX-only\ncases skipped on Windows. These include bridge, broker, dispat",
       "review_families": [
@@ -134446,8 +134446,8 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred. Bootstrap metadata identity now uses one bounded top-level record, preserving vendored metadata and all original wheel bytes. Genuine Pydantic109397-byte and Setuptools13-record shapes plus ambiguity and pre-read refusal cases are verified; production installation remains unqualified."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
@@ -134584,8 +134584,20 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "release_records",
-          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
-          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed."
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed. Bootstrap metadata identity now uses one bounded top-level record, preserving vendored metadata and all original wheel bytes. Genuine Pydantic109397-byte and Setuptools13-record shapes plus ambiguity and pre-read refusal cases are verified; production installation remains unqualified."
+        },
+        {
+          "path": "src/potbot/tools/remote_release_material.py",
+          "symbol": "wheel_identity",
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Read exactly one top-level wheel metadata record within256KiB before decompression; refuse missing/multiple roots and duplicate Name/Version headers. Nested vendored records cannot establish the primary identity. All original archive/signature/hash/version gates remain."
+        },
+        {
+          "path": "src/potbot/syn_release/wsl_controller.py",
+          "symbol": "_stage_controller_wheel",
+          "sha256": "dd4a969d6052b41686b0d3707e7ad68b7a8a4a6fd9ccb9c1037c0ccbe08e20aa",
+          "basis": "Keep the original valid wheel basename inside the independently selected digest directory. The bounded native stdin receiver, payload digest, operator ownership, private permissions and exact selected controller receipt remain unchanged."
         }
       ],
       "tests": [
@@ -134798,6 +134810,30 @@
           "symbol": "test_many_wheels_still_require_actual_complete_signature_and_payload",
           "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
           "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_locked_dependency_metadata_is_accepted_without_rewriting_wheels",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_signed_material_cannot_supply_an_ambiguous_or_unbounded_identity",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_excess_metadata_is_rejected_before_member_read",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_syn_operator_deployment.py",
+          "symbol": "test_wsl_controller_transfer_keeps_pip_filename_and_content_pin",
+          "sha256": "cfbff547cf2b26310457e19388cb233bfed51a04e9d47df83c1adf72e6ce4644",
+          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required. The Windows transfer regression explicitly uses the existing managed-host fixture, supplying its Windows environment on Linux without changing the production allowlist or receiver."
         }
       ]
     },

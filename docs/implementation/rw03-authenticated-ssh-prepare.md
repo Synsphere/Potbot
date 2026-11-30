@@ -118,6 +118,7 @@ verified Linux wheel builds in release CI. No source build runs on the target.
 | Combined decoded release files accepted by the Root installer | 256 MiB |
 | Encoded SSH command packet, including Base64 and metadata | 384 MiB |
 | Expanded bytes in one bootstrap dependency wheel | 256 MiB |
+| Top-level wheel identity metadata | 256 KiB |
 | Verified installed tree in each component | 512 MiB and 30,000 files |
 
 The ordinary Syn capsule wheel check keeps its existing 128 MiB expansion
@@ -128,6 +129,19 @@ remain required. Both ends reject excess bytes before accepting prepared state.
 The production bundle factory must still verify every source/payload hash,
 build the three missing wheels and demonstrate the complete offline installation.
 These capacity tests alone do not qualify an installed native runtime.
+
+The bootstrap reader identifies a wheel from its single top-level
+`.dist-info/METADATA` record. Nested records belonging to vendored libraries
+remain in the original package and cannot supply its identity. This matters for
+the signed default lock: Pydantic 2.13.4 has a 109,397-byte metadata record, while
+Setuptools 84.2.1 includes twelve nested records alongside its own. The fixed
+256 KiB metadata limit is checked before reading that member; missing, multiple
+or ambiguous identity records and headers are refused. The
+[exact metadata reference](../../tests/fixtures/native-bootstrap-wheel-metadata.json)
+retains the independently verified wheel hashes and observed sizes. Wheel, licence and data bytes are
+preserved. These fixes require a preview newer than the published dev24 reader.
+The bare-OS installer continues to use binary-only hashed pip installation and
+`importlib.metadata` for its final primary-version observation.
 
 **Bootstrap prepared; enrollment required** means the retained resources and
 installed package trees were verified. Syn enrollment, service activation,
