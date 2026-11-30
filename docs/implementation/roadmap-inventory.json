@@ -2620,12 +2620,12 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "3c12c9deb55b54117d3222846c48c427798b11c2f6641c6df41fd07f1e4cbd71",
-      "bytes": 16319,
+      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
+      "bytes": 16793,
       "kind": "narrative_text",
-      "text_sha256": "3c12c9deb55b54117d3222846c48c427798b11c2f6641c6df41fd07f1e4cbd71",
-      "characters": 16317,
-      "lines": 299,
+      "text_sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
+      "characters": 16791,
+      "lines": 306,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -36832,12 +36832,12 @@
     },
     {
       "path": "src/potbot/tools/worker_telemetry.py",
-      "sha256": "9129d83dfda8a4dd4541f9f7c57ccceaa3b182b71231a966ce14575625a09e96",
-      "bytes": 50958,
+      "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
+      "bytes": 52005,
       "kind": "narrative_text",
-      "text_sha256": "9129d83dfda8a4dd4541f9f7c57ccceaa3b182b71231a966ce14575625a09e96",
-      "characters": 50953,
-      "lines": 1217,
+      "text_sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
+      "characters": 51995,
+      "lines": 1235,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37573,7 +37573,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7fbbaaa6da7c099c45887960e095365cad47e39c0e29cb79d6d66a2a8c2f0ed3",
+  "review_sha256": "87f37e58593193e706dcd4fee59a725b18a7be9eccb1e21a1dc2800f5f7aa0de",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -124594,8 +124594,8 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:13-82",
-      "sha256": "e85b74053f52fde17d7c597dd6e851925bb76933b6e1778537a54fd72571b7f2",
+      "locator": "line:13-89",
+      "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
       "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
       "review_families": [
         "tool-schema",
@@ -124605,7 +124605,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:83-181",
+      "locator": "line:90-188",
       "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
       "excerpt": "## Production job registration\n\nThe default workspace name is `Potbot`. `potbot admin workspace-create`\nuses that name when `--name` is omitted; an explicit nam",
       "review_families": [
@@ -124616,7 +124616,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:182-225",
+      "locator": "line:189-232",
       "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
       "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
       "review_families": [
@@ -124627,7 +124627,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:226-244",
+      "locator": "line:233-251",
       "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
       "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
       "review_families": [
@@ -124638,7 +124638,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:245-275",
+      "locator": "line:252-282",
       "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
       "excerpt": "## Result and interpretation\n\n`coverage.exhaustive` describes source-frame selection. A single-frame image\ncan have complete frame selection; sparse video sampl",
       "review_families": [
@@ -124649,7 +124649,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:276-299",
+      "locator": "line:283-306",
       "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
       "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
       "review_families": [
@@ -128896,7 +128896,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "9129d83dfda8a4dd4541f9f7c57ccceaa3b182b71231a966ce14575625a09e96",
+          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {

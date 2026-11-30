@@ -75,6 +75,13 @@ within the existing thirty-second cleanup deadline. A collector failure still
 fences qualification. The cancelled job remains indeterminate; only independent
 process-stop evidence can support lease and budget reconciliation, with no replay.
 
+A syscall interrupted by an observed terminal signal has no return value. Its
+sealed raw entry is retained and its outcome is counted separately as unknown.
+The file-access index counts completed calls; it must not imply that an
+interrupted call had no effect or completed successfully. Independent verification
+requires matching interruption totals and observed signalled exits. Missing or
+mismatched continuations without that terminal evidence still fail qualification.
+
 The normal qualified-image, Syn identity/heartbeat, native grants, task, policy,
 budget, resource audit and stopped-process checks still apply. An installed
 executable, a schema or a unit test does not qualify that production route.

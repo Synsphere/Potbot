@@ -33,7 +33,7 @@ from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError
 from potbot.tools.scoped_launcher import ScopedWorkerLaunch
 from potbot.tools.scoped_taskstats import ScopedTaskstatsClient
 from potbot.tools.taskstats_exit import TaskstatsExitStream
-from potbot.tools.worker_audit import file_access_index, process_tree, write_process_tree
+from potbot.tools.worker_audit import _TERMINAL, file_access_index, process_tree, write_process_tree
 
 _TRACE_LINE = re.compile(r"^\s*(?P<stamp>\d+\.\d+)\s+(?P<call>[A-Za-z_][A-Za-z_0-9]*)\(")
 _TRACE_RESUMED = re.compile(
@@ -187,9 +187,18 @@ def _trace_events(
     count = 0
     pending: tuple[str, str, str] | None = None
     malformed = 0
+    terminally_interrupted = 0
     total_duration_us = 0
     with path.open("r", encoding="utf-8", errors="replace") as raw:
         for line in raw:
+            terminal = _TERMINAL.fullmatch(line)
+            if terminal is not None and pending is not None and terminal["signal"] is not None:
+                # A verified terminal signal has no syscall return to resume.
+                # Retain the entry in the sealed raw trace and count its unknown
+                # outcome separately; never invent a successful file access.
+                terminally_interrupted += 1
+                pending = None
+                continue
             match = _TRACE_LINE.match(line)
             resumed = _TRACE_RESUMED.match(line)
             if match:
@@ -386,6 +395,8 @@ def _trace_events(
         integrity["unpaired_syscalls"] = integrity.get("unpaired_syscalls", 0) + malformed
     if timing is not None:
         timing["syscall_wall_usec"] = total_duration_us
+        if terminally_interrupted:
+            timing["terminally_interrupted_syscalls"] = terminally_interrupted
     return count
 
 
@@ -910,6 +921,13 @@ class WorkerMonitorSession:
                 "finished_at": time.time(),
                 "syscall_counts": dict(counts),
                 "file_event_count": event_count,
+                "file_index_completed_syscalls_only": True,
+                "terminally_interrupted_syscalls": sum(
+                    row.get("terminally_interrupted_syscalls", 0) for row in per_pid.values()
+                ),
+                "terminal_syscall_outcomes_unknown": any(
+                    row.get("terminally_interrupted_syscalls", 0) for row in per_pid.values()
+                ),
                 "trace_sha256": sha.hexdigest(),
                 "trace_integrity": integrity,
                 "per_pid_syscall_lifetime_in_process_tree": True,
@@ -1024,7 +1042,7 @@ def _psi(resource: str) -> dict[str, float]:
 
 
 def _composite_load(cpu_fraction: float, pressure: dict[str, dict[str, float]]) -> float:
-    """0â€“100% aggregate saturation from busy CPU or Linux scheduler stalls.
+    """0Ã¢â‚¬â€œ100% aggregate saturation from busy CPU or Linux scheduler stalls.
 
     PSI reports time stalled (CPU contention, memory reclaim or I/O latency).
     Use max rather than sum to avoid double-counting correlated bottlenecks.

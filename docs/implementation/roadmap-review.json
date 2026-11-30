@@ -943,7 +943,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "9129d83dfda8a4dd4541f9f7c57ccceaa3b182b71231a966ce14575625a09e96",
+          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -83378,7 +83378,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "3c12c9deb55b54117d3222846c48c427798b11c2f6641c6df41fd07f1e4cbd71",
+      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
       "families": [
         "tool-schema",
         "models",
@@ -83397,8 +83397,8 @@
           ]
         },
         {
-          "locator": "line:13-82",
-          "sha256": "e85b74053f52fde17d7c597dd6e851925bb76933b6e1778537a54fd72571b7f2",
+          "locator": "line:13-89",
+          "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
           "families": [
             "tool-schema",
             "models",
@@ -83406,7 +83406,7 @@
           ]
         },
         {
-          "locator": "line:83-181",
+          "locator": "line:90-188",
           "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
           "families": [
             "tool-schema",
@@ -83415,7 +83415,7 @@
           ]
         },
         {
-          "locator": "line:182-225",
+          "locator": "line:189-232",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "families": [
             "tool-schema",
@@ -83424,7 +83424,7 @@
           ]
         },
         {
-          "locator": "line:226-244",
+          "locator": "line:233-251",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "families": [
             "tool-schema",
@@ -83433,7 +83433,7 @@
           ]
         },
         {
-          "locator": "line:245-275",
+          "locator": "line:252-282",
           "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
           "families": [
             "tool-schema",
@@ -83442,7 +83442,7 @@
           ]
         },
         {
-          "locator": "line:276-299",
+          "locator": "line:283-306",
           "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
           "families": [
             "tool-schema",
