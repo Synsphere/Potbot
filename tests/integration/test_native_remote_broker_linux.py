@@ -72,7 +72,25 @@ def test_actual_nonroot_api_peer_exact_scope_and_fresh_revocation(native):
     count = total = 0
     for package in packages:
         for current, directories, files in os.walk(package):
-            directories[:] = [name for name in directories if name != "__pycache__"]
+            generated = {
+                "__pycache__",
+                ".cache",
+                ".tmp",
+                ".pytest_cache",
+                ".mypy_cache",
+                ".ruff_cache",
+                ".venv",
+                "venv",
+                "node_modules",
+                ".pnpm-store",
+                ".uv-cache",
+                ".git",
+                "build",
+                "dist",
+                "target",
+                "obj",
+            }
+            directories[:] = [name for name in directories if name not in generated]
             assert not any((Path(current) / name).is_symlink() for name in directories)
             target = sources / package.name / Path(current).relative_to(package)
             target.mkdir(mode=0o755, parents=True, exist_ok=True)

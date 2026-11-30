@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import select
 import socket
 import stat
@@ -221,12 +222,23 @@ def _windows_filesystem_mounts(mountinfo: str) -> tuple[str, ...]:
         fields = before.split()
         filesystem = after.split(" ", 1)[0].casefold() if separator else ""
         if len(fields) >= 5 and filesystem in {"9p", "drvfs"}:
-            mounts.append(fields[4])
+            # /proc mountinfo escapes whitespace and backslashes using octal.
+            # Decode only its defined escapes; argv remains an unshelled path.
+            mountpoint = re.sub(
+                r"\\(040|011|012|134)", lambda match: chr(int(match.group(1), 8)), fields[4]
+            )
+            if not mountpoint.startswith("/") or "\x00" in mountpoint:
+                raise CapabilityUnavailableError("Invalid Windows mountpoint in worker scope")
+            mounts.append(mountpoint)
     return tuple(mounts)
 
 
 def _known_wsl_infrastructure_mount(mountpoint: str) -> bool:
     if mountpoint in _WSL_INFRASTRUCTURE_SHARES:
+        return True
+    # WSL propagates other distributions' shared mounts below this bridge.
+    # Detach only in the worker's private namespace; preserve the peer's mount.
+    if mountpoint.startswith("/mnt/wsl/"):
         return True
     return any(
         mountpoint == prefix or mountpoint.startswith(prefix + "/")
@@ -449,6 +461,9 @@ def _accept(
                 "--kill-child",
                 "--pid",
                 "--net",
+                "--mount",
+                "--propagation",
+                "private",
                 "--mount-proc",
                 sys.executable,
                 "-I",

@@ -481,6 +481,17 @@ _SCOPED_PROBE_PHASES = frozenset(
 )
 
 
+def _create_worker_cgroup(path: Path) -> None:
+    # The separate accounting auditor must traverse this kernel directory even
+    # when its controller uses a private umask. Audit files remain mode 0600.
+    path.mkdir(mode=0o755)
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        os.fchmod(fd, 0o755)
+    finally:
+        os.close(fd)
+
+
 def qualify_scoped_worker(endpoint: Path) -> None:
     phase = "monitor-config"
     leaf: Path | None = None
@@ -497,7 +508,7 @@ def qualify_scoped_worker(endpoint: Path) -> None:
         leaf = config.cgroup_root / worker_id.hex
 
         phase = "cgroup-create"
-        leaf.mkdir(mode=0o755)
+        _create_worker_cgroup(leaf)
 
         phase = "cgroup-readback"
         _cgroup_usage(leaf)
@@ -629,7 +640,7 @@ class WorkerMonitorSession:
         _private_root(self._active_dir)
         self._active_live = self._active_dir / (str(self.worker_id) + ".json")
         self.cgroup = config.cgroup_root / self.worker_id.hex
-        self.cgroup.mkdir(mode=0o755)
+        _create_worker_cgroup(self.cgroup)
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self._fault: str | None = None

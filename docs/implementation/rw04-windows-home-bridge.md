@@ -83,19 +83,22 @@ settings catalogue alone does not establish those prerequisites.
 
 ## Evidence boundary
 
-Fifty focused bridge, broker, dispatch and viewer-authority cases pass locally,
-including changed installation/profile pins, closed message shapes, foreign
-scope, lost replies, stopped WSL, explicit service selection and environment
-separation. The WSL manager and route in these cases are synthetic; they do not
-qualify a running managed WSL deployment. Strict Linux-context typing covers
-618 source modules.
+The integrated preview passes 160 focused cases locally, with 15 POSIX-only
+cases skipped on Windows. These include bridge, broker, dispatch,
+viewer-authority and the current enrollment/recovery contracts. Changed
+installation/profile pins, foreign scope, lost replies, stopped WSL, explicit
+service selection and environment separation are covered. The WSL manager and
+route in the portable cases are synthetic. Strict Linux-context typing covers
+620 source modules.
 
-The separate disposable Linux UID/GID test exercises a real local socket and
-independent account with synthetic target authority. Its initial attempt exposed
-an inaccessible runner-private Python interpreter. The fixture now selects the
-base-OS interpreter and a Root-owned copy of the exact public Python packages
-outside the runner home for that independent account. Its exact-head rerun remains
-required. Shared-user home, cache and environment permissions are preserved.
+The [disposable Linux job at d5660e0](https://github.com/Synsphere/Potbot/actions/runs/46326194400/job/141545444580)
+passes 111 portable cases and nine actual Root/systemd/socket cases. Its
+independent-account socket test accepts the selected UID/GID and refuses a
+foreign UID, wrong primary GID, changed profile and fresh revocation. Target
+authority in that test is synthetic. The base-OS interpreter reads a Root-owned
+copy of the exact public Python packages outside the runner home; shared-user
+home, cache and environment permissions are preserved. The integrated dev23
+preview and its merged Syn0.11.4 source pin still require fresh CI.
 
 The existing genuine native Syn/Xpra/Qt lane passes two real application windows,
 input release, original-PID recovery and separate Stop on one disposable kernel.

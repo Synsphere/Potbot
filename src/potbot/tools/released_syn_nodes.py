@@ -225,7 +225,10 @@ class ReleasedSynWorkerNodeMesh(SynWorkerNodeMesh):
                     received = self.transport.call(agent, "receive")
                     for entry in received["reply"]["result"]["messages"]:
                         self._receive_native(agent, entry)
-                self._closed.wait(0.1)
+                # One Agent has no peer deliveries; keep the native status
+                # check at the heartbeat cadence instead of spawning ten
+                # receive clients per second against its credential service.
+                self._closed.wait(self.interval if len(self.transport.agents) == 1 else 0.1)
         except BaseException:
             self._fault.set()
         finally:

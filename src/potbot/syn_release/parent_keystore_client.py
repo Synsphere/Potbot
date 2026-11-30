@@ -33,6 +33,10 @@ class ParentKeystoreError(RuntimeError):
     """The parent keystore transport or authorization boundary refused a request."""
 
 
+class ParentKeystoreRefused(ParentKeystoreError):
+    """An authenticated parent response refused the operation; never replay it."""
+
+
 def _canonical(value: object) -> bytes:
     return json.dumps(
         value,
@@ -147,9 +151,7 @@ def request_with_config(
     if not isinstance(result, dict) or set(result) not in ({"ok", "result"}, {"ok", "error"}):
         raise ParentKeystoreError("Parent keystore result is invalid")
     if result["ok"] is not True:
-        raise ParentKeystoreError(
-            "Parent keystore denied request: " + str(result.get("error", "unknown"))[:200]
-        )
+        raise ParentKeystoreRefused("Parent keystore denied request")
     return result["result"]
 
 
@@ -231,6 +233,14 @@ def _legacy_main() -> int:
         result = request(body, surface=_legacy_surface(body), timeout=310.0)
         sys.stdout.write(
             json.dumps({"ok": True, "result": result}, sort_keys=True, separators=(",", ":")) + "\n"
+        )
+        return 0
+    except ParentKeystoreRefused:
+        # A verified refusal is an answered request, not a pre-submission
+        # connection failure. Return only a fixed public error; never echo
+        # arbitrary vault errors or invite automatic replay of a mutation.
+        sys.stdout.write(
+            '{"ok":false,"error":"Windows custody refused the operation; reconcile retained state before retrying"}\n'
         )
         return 0
     except ParentKeystoreError:

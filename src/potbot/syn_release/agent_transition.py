@@ -25,7 +25,14 @@ ENROLLMENT_RELEASE_PAIRS: frozenset[tuple[str, str]] = frozenset(
         (
             "bb496a73ebd9d37018f6274a6dc29e4e20f03b96b9ab4e687289dcf6a2ac9a6e",
             "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc",
-        )
+        ),
+        # Signed 0.11.3 adds an optional recovery path and journal vocabulary.
+        # Both readers must still prove the same pre-transition native state.
+        # No reverse pair is admitted after recovery events are committed.
+        (
+            "8eaab4896e8a7d0561c8223d8e597f170d863e582387cd735ee2243daddac3bc",
+            "4547e234b8362ab8e258cc32a49c3ea7aa5a11c03a1bf6115799a81f3ace10ae",
+        ),
     }
 )
 

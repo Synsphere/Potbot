@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: Synsphere/syn
-          ref: 7d975fc783be866cb5ceb2d07e4129198478fdcc
+          ref: ebb6c92b830fd7796c27cf0c39e28ef5565c3f12
           path: .potbot/native-xpra-syn
           persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: Synsphere/syn
-          ref: 7d975fc783be866cb5ceb2d07e4129198478fdcc
+          ref: ebb6c92b830fd7796c27cf0c39e28ef5565c3f12
           path: .potbot/native-syn-candidate
           persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9

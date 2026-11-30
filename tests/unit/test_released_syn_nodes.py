@@ -237,3 +237,27 @@ def test_heartbeat_receives_only_from_bound_native_agent_and_loss_faults_workers
     mesh = ReleasedSynWorkerNodeMesh(transport, interval_seconds=1)
     with mesh.running():
         asyncio.run(run(mesh, transport))
+
+
+@pytest.mark.parametrize("count,expected_wait", [(1, 5.0), (2, 0.1)])
+def test_native_receive_polling_matches_fixed_cohort_size(count, expected_wait):
+    transport = PublicTransportDouble()
+    transport._agents = transport.agents[:count]
+    mesh = ReleasedSynWorkerNodeMesh(transport)
+    waits = []
+
+    class OneRound:
+        stopped = False
+
+        def is_set(self):
+            return self.stopped
+
+        def wait(self, delay):
+            waits.append(delay)
+            self.stopped = True
+            return True
+
+    mesh._closed = OneRound()
+    mesh._drain()
+    assert waits == [expected_wait]
+    assert transport.probes == [(agent, False) for agent in transport.agents]
