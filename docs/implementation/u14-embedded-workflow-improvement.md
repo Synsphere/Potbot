@@ -24,6 +24,18 @@ user or skill memories, and expansion to the named research workflows remain
 open. The SI rows below retain their full acceptance criteria.
 [Implemented behaviour and example](r7-4-l-stage-guidance.md#learn-from-earlier-checked-stages).
 
+### Paired synthesis comparisons in normal use
+
+A graded checked run now exposes a private development case through its normal
+status, CLI and operator API. The existing R7.3 experiment runner reuses the
+production compiler, structured answer contract and factual verifier to compare
+the original prompt with its cue on the same deployment. The first 16 measured
+local generations produced two correct answers per arm across eight pairs.
+Both models missed the same three of four fresh cases. SI03 now has a measured
+development comparison. Protected qualification, bounded automatic admission of
+new benchmark jobs and per-skill deployment promotion remain open.
+[Measured comparison and operator commands](r7-3-g-checked-synthesis.md).
+
 This extends **U14-L**, **U08/U09/U10/U11**, **R7.3–R7.6**, **B06/B09/B10**,
 and **RD32–RD37**. Keep their existing identifiers, owners and qualification
 gates. PostgreSQL, the reasoning graph, memory admission, PromptCompiler,

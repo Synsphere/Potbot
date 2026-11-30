@@ -18,7 +18,15 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_atomic_bench import validated_atomic_observations
 from potbot.evaluation.agentic_dataset import atomic_input_identity
 from potbot.evaluation.agentic_model_bench import ModelTarget, RoleSuite, prompt_for_case
-from potbot.models.prompt_compiler import PromptVariant
+from potbot.evaluation.checked_synthesis_bench import (
+    BENCHMARK_VARIANTS,
+    CHECKED_TRANSPORT,
+    BenchmarkVariant,
+    case_facts,
+    check_matrix,
+    paired_results,
+)
+from potbot.models.reasoning_fact_check import fact_answer_schema
 
 _EVIDENCE = {
     "candidate_package",
@@ -73,7 +81,7 @@ def freeze_atomic_experiment(
     suite: RoleSuite,
     models: list[ModelTarget],
     *,
-    variants: tuple[PromptVariant, ...],
+    variants: tuple[BenchmarkVariant, ...],
     repeat: int,
     shuffle_seed: int,
     evidence: dict[str, Any],
@@ -88,7 +96,7 @@ def freeze_atomic_experiment(
         and 0 <= shuffle_seed < 2**32
         and bool(variants)
         and len(set(variants)) == len(variants)
-        and not set(variants) - {"generic", "family", "model_role"}
+        and not set(variants) - set(BENCHMARK_VARIANTS)
         and 1 <= len(models) <= 16
         and len({model.id for model in models}) == len(models)
         and type(suite.schema_version) is int
@@ -103,6 +111,7 @@ def freeze_atomic_experiment(
         from potbot.evaluation.agentic_shadow import validate_shadow_policy
 
         validate_shadow_policy(evidence["shadow_policy"], suite, models, variants)
+    checked = check_matrix(suite, models, variants)
     kinds = {kind.name for kind in ATOMIC_KINDS}
     seen: set[str] = set()
     count = 0
@@ -164,6 +173,15 @@ def freeze_atomic_experiment(
     }
     if openai_profiles:
         payload.setdefault("transport_profiles", {})["openai_cheap_v1"] = openai_profiles
+    if checked:
+        payload["checked_synthesis"] = {
+            "transport": CHECKED_TRANSPORT,
+            "temperature": 0,
+            "seed": 42,
+            "response_schema_sha256": {
+                case.id: content_hash(fact_answer_schema(case_facts(case))) for case in suite.cases
+            },
+        }
     if execution_order != "shuffled":
         payload["execution_order"] = execution_order
     return {**payload, "plan_sha256": content_hash(payload)}
@@ -174,7 +192,7 @@ def admit_atomic_experiment(
     suite: RoleSuite,
     models: list[ModelTarget],
     *,
-    variants: tuple[PromptVariant, ...],
+    variants: tuple[BenchmarkVariant, ...],
     repeat: int,
     shuffle_seed: int,
     evidence: dict[str, Any],
@@ -305,6 +323,11 @@ def audit_atomic_experiment(
         "total_billed_microunits": None if unknown_cost else known_cost,
         "complete_for_analysis": not (missing or uncertain or mismatched),
         "cohorts": comparisons,
+        **(
+            {"paired_checked_prompts": paired_results(suite, models, plan["repeat"], indexed)}
+            if "checked_synthesis" in rebuilt
+            else {}
+        ),
         "uncovered_atomic_kinds": sorted(
             {kind.name for kind in ATOMIC_KINDS}
             - {(case.context or {})["atomic_kind"] for case in suite.cases}

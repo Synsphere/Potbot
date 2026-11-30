@@ -95,7 +95,31 @@ def test_failure_updates_next_matching_task_and_verified_success_clears_focus(ro
 
     a = service.start(routed.actor, run_a, plan_a)
     assert all(s["attempts"] == 0 for s in a["step_history"])
+    # Development replay becomes available only after an independently graded response.
+    from potbot.evaluation.agentic_model_bench import RoleSuite, rubric_score
+
+    with pytest.raises(StateMismatchError):
+        service.benchmark_case(routed.actor, run_a)
     _, failed = complete(run_a)
+    suite = service.benchmark_case(routed.actor, run_a)
+    (case,) = RoleSuite.from_dict(suite).cases
+    assert case.split == "development" and case.expected is None
+    assert "benchmark_case" not in a
+    assert failed["benchmark_case"] == {"id": case.id, "split": "development", "fact_passed": False}
+    from tests.integration import test_ui_checked_reasoning as operator
+
+    with operator._client(routed) as client:
+        path = f"/v1/ui/checked-reasoning/{run_a}/benchmark-case"
+        assert operator._ok(client.get(path, headers=operator._headers(routed))) == suite
+        assert (
+            client.get(path, headers={"Authorization": f"Bearer {operator._OTHER}"}).status_code
+            == 404
+        )
+    assert case.context == {"atomic_kind": "verify_workflow_output", "answer_check": COUNTS}
+    assert "prior-only-doc-92" not in json.dumps(suite) and str(run_a) not in json.dumps(suite)
+    assert rubric_score(case, '{"counts":{"ready":0,"held":0,"blocked":0}}') == 0
+    with pytest.raises(ScopeDeniedError):
+        RoutedReasoning(routed.env.other_db).benchmark_case(routed.reviewer, run_a)
     assert failed["error_code"] == "answer_check_failed"
     assert all("checked_step_focus" not in packet["context"] for packet, _ in sent)
 
@@ -136,6 +160,10 @@ def test_failure_updates_next_matching_task_and_verified_success_clears_focus(ro
             )
     final_stage, done = complete(run_b)
     assert done["state"] == "completed"
+    (fresh,) = RoleSuite.from_dict(service.benchmark_case(routed.actor, run_b)).cases
+    assert done["benchmark_case"] == {"id": fresh.id, "split": "development", "fact_passed": True}
+    assert fresh.id != case.id and rubric_score(fresh, '{"counts":{"blue":1,"green":2}}') == 1
+    assert service.benchmark_case(routed.actor, run_a) == suite
     assert (
         service.result(routed.actor, run_b)["semantic_correctness"]
         == "verified_against_frozen_records"

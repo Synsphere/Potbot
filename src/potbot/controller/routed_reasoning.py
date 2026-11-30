@@ -144,6 +144,17 @@ class RoutedReasoning:
             "error_code": row["error_code"],
             "completed": row["results"],
             **(
+                {
+                    "benchmark_case": {
+                        "id": content_hash(row["plan"]["answer_check"]),
+                        "split": "development",
+                        "fact_passed": row["fact_verdict"],
+                    }
+                }
+                if row.get("fact_verdict") is not None
+                else {}
+            ),
+            **(
                 {"model_choices": row["route_choices"]["stages"]}
                 if row.get("route_choices")
                 else {}
@@ -160,6 +171,15 @@ class RoutedReasoning:
 
     def inspect(self, actor: WorkspaceContext, run_id: UUID) -> dict[str, Any]:
         return self._view(self._read_owned(actor, run_id))
+
+    def benchmark_case(self, actor: WorkspaceContext, run_id: UUID) -> dict[str, Any]:
+        """Read the typed facts of a graded synthesis as a private development case."""
+        from potbot.evaluation.checked_synthesis_bench import development_suite
+
+        row = self._read_owned(actor, run_id)
+        if row.get("fact_verdict") is None:
+            raise StateMismatchError("A retained independent factual verdict is required")
+        return development_suite(row["plan"]["answer_check"])
 
     def start(self, actor: WorkspaceContext, run_id: UUID, plan: object) -> dict[str, Any]:
         """Freeze a plan under a running task and an explicit idempotency identity."""

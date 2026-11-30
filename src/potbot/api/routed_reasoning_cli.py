@@ -26,6 +26,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser("inspect", help="inspect original phase and job identities")
     commands.add_parser("advance", help="take one controller step through the ordinary job queue")
     commands.add_parser("result", help="read the retained completed synthesis")
+    replay = commands.add_parser(
+        "benchmark-case", help="read a graded step as a private development suite"
+    )
     stop = commands.add_parser("interrupt", help="fence dispatch and request cancellation")
     stop.add_argument("--confirm", action="store_true", required=True)
     follow = commands.add_parser(
@@ -34,6 +37,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     follow.add_argument("--interval", type=float, default=1.0)
     for command in (
         start,
+        replay,
         commands.choices["inspect"],
         commands.choices["advance"],
         commands.choices["result"],
@@ -63,6 +67,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = service.inspect(actor, run_id)
         elif args.command == "result":
             result = service.result(actor, run_id)
+        elif args.command == "benchmark-case":
+            result = service.benchmark_case(actor, run_id)
         elif args.command == "interrupt":
             result = service.interrupt(actor, run_id)
         elif args.command == "advance":
@@ -84,7 +90,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         return 130
     except Exception as error:
-        read_only = args.command in {"inspect", "result"}
+        read_only = args.command in {"inspect", "result", "benchmark-case"}
         response = error_response(
             error, semantics=OperationSemantics(read_only=read_only, idempotency_key=not read_only)
         )

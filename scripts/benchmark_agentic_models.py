@@ -18,7 +18,7 @@ from collections.abc import Callable
 from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from uuid import UUID, uuid4
 
 from potbot.domain.errors import InvalidInputError, SchemaViolationError
@@ -36,11 +36,14 @@ from potbot.evaluation.agentic_model_bench import (
 )
 from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.agentic_monitor import HealthEvent, review_health_events
+from potbot.evaluation.checked_synthesis_bench import (
+    BENCHMARK_VARIANTS,
+    CHECKED_ARMS,
+    BenchmarkVariant,
+    check_matrix,
+)
 from potbot.models.hosted_policy import HostedPolicy
-from potbot.models.prompt_compiler import PromptVariant
 from potbot.service_credentials import ServiceCredentials
-
-_VARIANTS: tuple[PromptVariant, ...] = ("generic", "family", "model_role")
 
 
 def _read(path: Path, *, limit: int = 1024 * 1024) -> Any:
@@ -158,8 +161,9 @@ def _private_write(path: Path, contents: str) -> None:
 
 
 def _preflight(
-    models: list[ModelTarget], suite: RoleSuite, variants: list[PromptVariant], repeat: int
+    models: list[ModelTarget], suite: RoleSuite, variants: list[BenchmarkVariant], repeat: int
 ) -> dict[str, Any]:
+    check_matrix(suite, models, variants)
     matrix = [
         (case.id, case.role, model.id, variant, trial)
         for case in suite.cases
@@ -191,14 +195,14 @@ def _preflight(
     }
 
 
-def _parsed_variants(raw: str) -> list[PromptVariant]:
+def _parsed_variants(raw: str) -> list[BenchmarkVariant]:
     variants = raw.split(",")
     if (
         not variants
-        or any(v not in _VARIANTS for v in variants)
+        or any(v not in BENCHMARK_VARIANTS for v in variants)
         or len(set(variants)) != len(variants)
     ):
-        raise InvalidInputError("choose distinct prompt variants: generic,family,model_role")
+        raise InvalidInputError("Choose distinct supported benchmark prompt variants")
     return variants  # type: ignore[return-value]
 
 
@@ -257,6 +261,7 @@ def _deployment_admission(
             "qualified": False,
             "server_loaded_identity_authenticated": False,
         }
+    assert root is not None
     from potbot.evaluation.agentic_deployments import inspect_benchmark_deployments
     from potbot.models.envelopes import strict_json
 
@@ -286,10 +291,14 @@ def _experiment_admission(
     args: argparse.Namespace,
     suite: RoleSuite,
     models: list[ModelTarget],
-    variants: list[PromptVariant],
+    variants: list[BenchmarkVariant],
 ) -> dict[str, Any] | None:
     path = getattr(args, "experiment_plan", None)
     if path is None:
+        if set(variants).intersection(CHECKED_ARMS) and getattr(args, "command", "run") == "run":
+            raise InvalidInputError(
+                "Checked comparisons require their exact frozen experiment plan"
+            )
         if getattr(args, "shadow_policy", None) is not None:
             raise InvalidInputError("shadow criteria require their frozen experiment plan")
         return None
@@ -322,7 +331,7 @@ def _execute(
     args: argparse.Namespace,
     suite: RoleSuite,
     models: list[ModelTarget],
-    variants: list[PromptVariant],
+    variants: list[BenchmarkVariant],
     policy: HostedPolicy | None,
     *,
     run_id: str | None = None,
@@ -482,7 +491,8 @@ def _execute(
                 by_case.setdefault((row.case_id, row.variant, row.trial), []).append(row)
         pairs = 0
         cases = {case.id: case for case in suite.cases}
-        for (case_id, variant, trial), sample in sorted(by_case.items()):
+        for (case_id, observed_variant, trial), sample in sorted(by_case.items()):
+            variant = cast(BenchmarkVariant, observed_variant)
             passing = [r for r in sample if r.score == 1]
             failing = [r for r in sample if r.score == 0]
             if not passing or not failing or pairs >= args.max_judge_pairs:
@@ -630,10 +640,10 @@ def main(
             group.add_argument("--min-samples", type=int, default=12)
             group.add_argument("--store-text", action="store_true")
     for name in ("prepare-experiment", "audit-experiment", "shadow-routing"):
-        experiment = command.add_parser(name)
-        experiment.add_argument("--suite", type=Path, required=True)
-        experiment.add_argument("--models", type=Path, required=True)
-        experiment.add_argument("--output", type=Path, required=True)
+        experiment_command = command.add_parser(name)
+        experiment_command.add_argument("--suite", type=Path, required=True)
+        experiment_command.add_argument("--models", type=Path, required=True)
+        experiment_command.add_argument("--output", type=Path, required=True)
         for binding in (
             "candidate-package",
             "gold-review",
@@ -642,17 +652,17 @@ def main(
             "review-bundle",
             "shadow-policy",
         ):
-            experiment.add_argument("--" + binding, type=Path)
+            experiment_command.add_argument("--" + binding, type=Path)
         if name == "prepare-experiment":
-            experiment.add_argument("--variants", default="generic,family,model_role")
-            experiment.add_argument("--repeat", type=int, default=1)
-            experiment.add_argument("--shuffle-seed", type=int, default=42)
-            experiment.add_argument(
+            experiment_command.add_argument("--variants", default="generic,family,model_role")
+            experiment_command.add_argument("--repeat", type=int, default=1)
+            experiment_command.add_argument("--shuffle-seed", type=int, default=42)
+            experiment_command.add_argument(
                 "--execution-order", choices=("shuffled", "model_blocks_v1"), default="shuffled"
             )
         else:
-            experiment.add_argument("--experiment-plan", type=Path, required=True)
-            experiment.add_argument("--results", type=Path, required=True)
+            experiment_command.add_argument("--experiment-plan", type=Path, required=True)
+            experiment_command.add_argument("--results", type=Path, required=True)
     prepare = command.add_parser("prepare-atomic-dataset")
     prepare.add_argument("--suite", type=Path, required=True)
     prepare.add_argument("--provenance", type=Path, required=True)

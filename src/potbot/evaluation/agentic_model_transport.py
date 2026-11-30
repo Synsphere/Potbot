@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
+from potbot.evaluation.checked_synthesis_bench import CHECKED_TRANSPORT, CheckedPrompt
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.providers import (
     HostedProviderClient,
@@ -86,6 +87,8 @@ class BenchmarkTransport:
     def request(self, target: ModelTarget, prompt: CompiledPrompt) -> Generation:
         from potbot.evaluation.agentic_model_bench import Generation
 
+        if isinstance(prompt, CheckedPrompt) and target.backend != "loopback_openai":
+            raise InvalidInputError("Checked benchmark requests require the local schema transport")
         if target.backend == "deterministic":
             from potbot.evaluation.agentic_reference import generate_reference
 
@@ -166,6 +169,19 @@ class BenchmarkTransport:
             "max_tokens": target.max_output_tokens,
             "stream": False,
         }
+        if isinstance(prompt, CheckedPrompt):
+            data.update(
+                temperature=0,
+                seed=42,
+                response_format={
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": prompt.output_spec.name,
+                        "strict": True,
+                        "schema": prompt.output_spec.schema(),
+                    },
+                },
+            )
         started = time.monotonic()
         own_client = self.http_client is None
         client = self.http_client or httpx.Client(
@@ -201,7 +217,17 @@ class BenchmarkTransport:
             or len(body["choices"]) != 1
         ):
             raise InvalidInputError("invalid loopback completion document")
-        result = body["choices"][0].get("message", {}).get("content")
+        choice = body["choices"][0]
+        if isinstance(prompt, CheckedPrompt) and (
+            not isinstance(choice, dict)
+            or choice.get("finish_reason") != "stop"
+            or not isinstance(choice.get("message"), dict)
+            or choice["message"].get("role") != "assistant"
+            or choice["message"].get("refusal")
+            or not isinstance(body.get("model"), str)
+        ):
+            raise InvalidInputError("Checked comparison needs an identified, finished reply")
+        result = choice.get("message", {}).get("content")
         if not isinstance(result, str):
             raise InvalidInputError("non-text local response is unavailable")
         local_usage = body.get("usage") or {}
@@ -216,4 +242,5 @@ class BenchmarkTransport:
             else None,
             billed_microunits=None,
             returned_model=body.get("model"),
+            origin=CHECKED_TRANSPORT if isinstance(prompt, CheckedPrompt) else "measured",
         )

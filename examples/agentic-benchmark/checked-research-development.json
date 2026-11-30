@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "id": "research-synthesis-development-2026-11-30",
+  "cases": [
+    {
+      "id": "venue-status-quiet",
+      "role": "synthesis",
+      "task": "Count the observations for each declared label.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "answer_check": {
+          "kind": "counts",
+          "labels": [
+            "listed",
+            "confirmed",
+            "pending",
+            "closed"
+          ],
+          "values": [
+            "pending",
+            "listed",
+            "pending",
+            "confirmed",
+            "listed",
+            "pending",
+            "confirmed"
+          ]
+        }
+      },
+      "split": "development",
+      "grader": "checked_facts_v1",
+      "expected": null
+    },
+    {
+      "id": "venue-status-mixed",
+      "role": "synthesis",
+      "task": "Count the observations for each declared label.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "answer_check": {
+          "kind": "counts",
+          "labels": [
+            "current",
+            "archived",
+            "unverified"
+          ],
+          "values": [
+            "unverified",
+            "current",
+            "archived",
+            "current",
+            "unverified",
+            "unverified",
+            "current",
+            "archived",
+            "current"
+          ]
+        }
+      },
+      "split": "development",
+      "grader": "checked_facts_v1",
+      "expected": null
+    },
+    {
+      "id": "indexer-threshold",
+      "role": "synthesis",
+      "task": "Choose a lowest-cost record that meets the minimum capacity.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "answer_check": {
+          "kind": "minimum_cost",
+          "minimum_capacity": 48,
+          "records": [
+            {
+              "id": "birch",
+              "capacity": 47,
+              "cost": 2
+            },
+            {
+              "id": "maple",
+              "capacity": 64,
+              "cost": 12
+            },
+            {
+              "id": "oak",
+              "capacity": 48,
+              "cost": 8
+            },
+            {
+              "id": "pine",
+              "capacity": 96,
+              "cost": 19
+            }
+          ]
+        }
+      },
+      "split": "development",
+      "grader": "checked_facts_v1",
+      "expected": null
+    },
+    {
+      "id": "indexer-tied-offers",
+      "role": "synthesis",
+      "task": "Choose a lowest-cost record that meets the minimum capacity.",
+      "context": {
+        "atomic_kind": "verify_workflow_output",
+        "answer_check": {
+          "kind": "minimum_cost",
+          "minimum_capacity": 72,
+          "records": [
+            {
+              "id": "west",
+              "capacity": 80,
+              "cost": 13
+            },
+            {
+              "id": "east",
+              "capacity": 72,
+              "cost": 13
+            },
+            {
+              "id": "north",
+              "capacity": 65,
+              "cost": 4
+            },
+            {
+              "id": "south",
+              "capacity": 96,
+              "cost": 18
+            }
+          ]
+        }
+      },
+      "split": "development",
+      "grader": "checked_facts_v1",
+      "expected": null
+    }
+  ]
+}

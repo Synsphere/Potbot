@@ -23,7 +23,13 @@ from potbot.evaluation.agentic_model_bench import (
     returned_model_identity,
     rubric_score,
 )
-from potbot.models.prompt_compiler import PromptVariant
+from potbot.evaluation.checked_synthesis_bench import (
+    BENCHMARK_VARIANTS,
+    CHECKED_ARMS,
+    CHECKED_TRANSPORT,
+    BenchmarkVariant,
+    check_matrix,
+)
 
 
 def _reject(condition: bool, message: str) -> None:
@@ -49,7 +55,7 @@ def validated_atomic_observations(
     suite: RoleSuite,
     models: list[ModelTarget],
     *,
-    variants: tuple[PromptVariant, ...],
+    variants: tuple[BenchmarkVariant, ...],
     repeat: int,
 ) -> dict[tuple[str, str, str, int], Observation]:
     """Recheck bounded retained bytes; this does not authenticate provider claims."""
@@ -58,9 +64,10 @@ def validated_atomic_observations(
         or not 1 <= repeat <= 5
         or not variants
         or len(set(variants)) != len(variants)
-        or bool(set(variants) - {"generic", "family", "model_role"}),
+        or bool(set(variants) - set(BENCHMARK_VARIANTS)),
         "Invalid observation matrix bounds",
     )
+    check_matrix(suite, models, variants)
     targets = {model.id: model for model in models}
     _reject(
         not 1 <= len(targets) <= 16 or len(targets) != len(models),
@@ -145,7 +152,7 @@ def validated_atomic_observations(
             or not 1 <= row.trial <= repeat,
             "Observation differs from its declared model, input or matrix",
         )
-        variant: PromptVariant = row.variant  # type: ignore[assignment]
+        variant: BenchmarkVariant = row.variant  # type: ignore[assignment]
         _reject(
             row.prompt_sha256 != prompt_for_case(model.model, case, variant).identity,
             "Observation prompt identity differs",
@@ -169,6 +176,11 @@ def validated_atomic_observations(
         for value in (row.elapsed_ms, row.input_tokens, row.output_tokens, row.billed_microunits):
             _reject(value is not None and (type(value) is not int or value < 0), "Invalid metric")
         if row.status in {"completed", "identity_mismatch"}:
+            if row.variant in CHECKED_ARMS:
+                _reject(
+                    row.generation_origin != CHECKED_TRANSPORT or identity == "unknown",
+                    "Checked observations require the declared schema transport and model label",
+                )
             _reject(
                 not isinstance(row.response, str)
                 or len(row.response.encode("utf-8")) > 65536
@@ -216,7 +228,7 @@ def compare_atomic(
     *,
     baseline: str,
     candidate: str,
-    variants: tuple[PromptVariant, ...] = ("generic", "family", "model_role"),
+    variants: tuple[BenchmarkVariant, ...] = ("generic", "family", "model_role"),
     repeat: int = 1,
     minimum_cases: int = 12,
 ) -> dict[str, Any]:
@@ -232,9 +244,10 @@ def compare_atomic(
         or not 4 <= minimum_cases <= 200
         or not variants
         or len(set(variants)) != len(variants)
-        or bool(set(variants) - {"generic", "family", "model_role"}),
+        or bool(set(variants) - set(BENCHMARK_VARIANTS)),
         "Invalid atomic comparison bounds",
     )
+    check_matrix(suite, models, variants)
     targets = {model.id: model for model in models}
     _reject(
         len(targets) != len(models)
