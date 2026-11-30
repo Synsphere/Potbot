@@ -1,0 +1,173 @@
+"""Resolve explicitly ordered, independently reviewed alternatives before the first dispatch."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+from uuid import UUID
+
+from potbot.domain.auth import WorkspaceContext
+from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
+from potbot.domain.model_routing import bind_route_request
+from potbot.domain.operation_workbench import canonical_uuid, parse_request
+from potbot.domain.serialization import canonical_json, content_hash
+from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
+
+
+def split_route_choices(plan: object) -> tuple[object, dict[str, list[dict[str, Any]]], str | None]:
+    """Strip the optional shortlist before validating the ordinary three-stage plan."""
+    if (
+        not isinstance(plan, dict)
+        or not isinstance(plan.get("stages"), list)
+        or not any(isinstance(stage, dict) and "fallbacks" in stage for stage in plan["stages"])
+    ):
+        return plan, {}, None
+    raw = canonical_json(plan)
+    try:
+        size = len(raw.encode())
+    except UnicodeEncodeError:
+        raise InvalidInputError("Stage alternatives must be valid UTF-8") from None
+    if size > 32768:
+        raise InvalidInputError("Stage alternatives must fit the original plan bound")
+    normalized = json.loads(raw)
+    choices = {}
+    seen = set()
+    for stage in normalized["stages"]:
+        if not isinstance(stage, dict) or not isinstance(stage.get("role"), str):
+            raise InvalidInputError("Each stage needs an explicit role")
+        policy = canonical_uuid(stage.get("policy_id"))
+        if policy in seen:
+            raise InvalidInputError("A policy can occupy only one place in the plan")
+        seen.add(policy)
+        if "fallbacks" not in stage:
+            continue
+        items = stage.pop("fallbacks")
+        if not isinstance(items, list) or not 1 <= len(items) <= 2:
+            raise InvalidInputError("Supply one or two explicit stage fallbacks")
+        options = []
+        primary = parse_request(stage.get("request"))
+        for item in items:
+            if not isinstance(item, dict) or set(item) != {"policy_id", "request"}:
+                raise InvalidInputError("A fallback needs a policy and exact request template")
+            fallback = canonical_uuid(item["policy_id"])
+            spec = parse_request(item["request"])
+            if (
+                fallback in seen
+                or spec.episode_id != primary.episode_id
+                or spec.job_type != primary.job_type
+            ):
+                raise InvalidInputError(
+                    "Fallbacks must be distinct and use the same task and execution type"
+                )
+            if spec.job_type == "model.generate" and (
+                len(spec.selected_models) != 1
+                or len(primary.selected_models) != 1
+                or spec.selected_models[0]["provider"] != primary.selected_models[0]["provider"]
+                or spec.input != primary.input
+            ):
+                raise InvalidInputError(
+                    "Hosted fallbacks must keep the provider and request limits"
+                )
+            if spec.job_type == "cog.execute" and (
+                spec.input.get("type_ref") != primary.input.get("type_ref")
+                or spec.input["agent_id"] != primary.input["agent_id"]
+                or spec.input["repository_state_id"] != primary.input["repository_state_id"]
+                or not isinstance(primary.input.get("value"), dict)
+                or not isinstance(spec.input.get("value"), dict)
+                or {
+                    k: v
+                    for k, v in spec.input["value"].items()
+                    if k not in {"deployment_sha256", "model"}
+                }
+                != {
+                    k: v
+                    for k, v in primary.input["value"].items()
+                    if k not in {"deployment_sha256", "model"}
+                }
+            ):
+                raise InvalidInputError(
+                    "Native fallbacks must keep the request contract and limits"
+                )
+            seen.add(fallback)
+            options.append({"policy_id": str(fallback), "request": spec.to_dict()})
+        choices[stage["role"]] = options
+    return normalized, choices, content_hash(plan)
+
+
+def select_stage_routes(
+    conn: Any,
+    actor: WorkspaceContext,
+    plan: dict[str, Any],
+    choices: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    """Select once from the caller's ordered admitted policies. Later fences still apply."""
+    from potbot.controller.model_route_bindings import compile_route_request
+
+    decisions = {}
+    facts = {k: plan[k] for k in ("task", "constraints", "evidence")} | {"context": {}}
+    for stage in plan["stages"]:
+        role = stage["role"]
+        if role not in choices:
+            continue
+        options = [{"policy_id": stage["policy_id"], "request": stage["request"]}, *choices[role]]
+        rows = conn.execute(
+            "SELECT p.id,p.manifest,p.reviewer_id,p.stage,r.recipe,"
+            "model_route_current(p.workspace_id,p.id) AS review_id,"
+            "EXISTS(SELECT 1 FROM model_route_canaries c WHERE c.workspace_id=p.workspace_id "
+            "AND c.candidate_id=p.id) AS reserved_canary FROM model_route_policies p "
+            "JOIN model_route_prompt_recipes r ON r.workspace_id=p.workspace_id AND r.policy_id=p.id "
+            "WHERE p.workspace_id=%s AND p.principal_id=%s AND p.id=ANY(%s::uuid[])",
+            (actor.workspace_id, actor.principal_id, [UUID(item["policy_id"]) for item in options]),
+        ).fetchall()
+        policies = {str(row["id"]): row for row in rows}
+        if len(policies) != len(options):
+            raise ScopeDeniedError("Each stage alternative requires an owned compiled policy")
+        scopes = set()
+        candidates = []
+        chosen = None
+        for option in options:
+            row = policies[option["policy_id"]]
+            manifest, recipe = row["manifest"], row["recipe"]
+            if manifest["role"] != "reasoning" or recipe["role"] != role:
+                raise StateMismatchError("A stage alternative has a different reasoning role")
+            scopes.add(
+                (
+                    row["reviewer_id"],
+                    manifest["atomic_kind"],
+                    manifest["evaluation_plan_sha256"],
+                    recipe["output_contract"],
+                    recipe["variant"] == ROLE_SCHEMA_VARIANT,
+                )
+            )
+            exact, _ = compile_route_request(recipe, facts, option["request"], fill=True)
+            bind_route_request(manifest["baseline"], exact)
+            eligible = (
+                row["stage"] == "shadow"
+                and row["review_id"] is not None
+                and not row["reserved_canary"]
+            )
+            candidates.append(
+                {
+                    "policy_id": option["policy_id"],
+                    "model": recipe["model"],
+                    "review_id": str(row["review_id"]) if row["review_id"] else None,
+                    "status": "canary_only"
+                    if row["reserved_canary"]
+                    else "available"
+                    if eligible
+                    else "held",
+                }
+            )
+            if chosen is None and eligible:
+                chosen = option
+        if len(scopes) != 1:
+            raise StateMismatchError(
+                "Stage alternatives require the same reviewer, evaluation plan, task kind and output contract"
+            )
+        if chosen is None:
+            raise StateMismatchError(
+                "No currently admitted model among the named stage alternatives"
+            )
+        stage.update(chosen)
+        decisions[role] = {"selected_policy_id": chosen["policy_id"], "candidates": candidates}
+    return decisions

@@ -9,6 +9,7 @@ from uuid import UUID
 from potbot.controller.checked_reasoning import CheckedReasoning
 from potbot.controller.model_reasoning_results import ReasoningFactCheckError
 from potbot.controller.model_route_bindings import compile_route_request
+from potbot.controller.reasoning_route_choices import select_stage_routes, split_route_choices
 from potbot.controller.research_evidence import ResearchEvidence
 from potbot.controller.research_workbench import ResearchWorkbench
 from potbot.controller.routed_reasoning_evidence import (
@@ -143,6 +144,14 @@ class RoutedReasoning:
             "error_code": row["error_code"],
             "completed": row["results"],
             **(
+                {"model_choices": row["route_choices"]["stages"]}
+                if row.get("route_choices")
+                else {}
+            ),
+            **(
+                {"step_history": row["step_history"]} if row.get("step_history") is not None else {}
+            ),
+            **(
                 {"operator_constraints": row["operator_constraints"]}
                 if row["operator_constraints"] is not None
                 else {}
@@ -158,7 +167,8 @@ class RoutedReasoning:
 
         if not isinstance(run_id, UUID):
             raise InvalidInputError("Routed reasoning requires a run UUID")
-        selected, episode_id, citations = _plan(plan)
+        submitted, choices, choice_hash = split_route_choices(plan)
+        selected, episode_id, citations = _plan(submitted)
         with self.database.transaction(actor) as conn:
             # Serialize repeated starts even before a row exists. The task and
             # route triggers retain responsibility for actual admission.
@@ -167,14 +177,21 @@ class RoutedReasoning:
                 (f"{actor.workspace_id}/routed-reasoning/{run_id}",),
             )
             prior = conn.execute(
-                "SELECT plan,plan_sha256 FROM routed_reasoning_runs "
+                "SELECT plan,plan_sha256,route_choices FROM routed_reasoning_runs "
                 "WHERE workspace_id=%s AND principal_id=%s AND id=%s",
                 (actor.workspace_id, actor.principal_id, run_id),
             ).fetchone()
             if prior is not None:
-                if not matches_frozen_plan(
-                    prior["plan"], prior["plan_sha256"], selected, citations
-                ):
+                if prior["route_choices"] is not None:
+                    matches = (
+                        choice_hash == prior["route_choices"]["request_sha256"]
+                        and content_hash(prior["plan"]) == prior["plan_sha256"]
+                    )
+                else:
+                    matches = not choices and matches_frozen_plan(
+                        prior["plan"], prior["plan_sha256"], selected, citations
+                    )
+                if not matches:
                     raise StateMismatchError("A reasoning run cannot be rebound to a new plan")
                 return self._view(self._read(conn, actor, run_id))
 
@@ -191,6 +208,12 @@ class RoutedReasoning:
                     freeze_citations(conn, actor, episode_id, citations, self.research),
                 ]
 
+            selection = None
+            if choices:
+                selection = {
+                    "request_sha256": choice_hash,
+                    "stages": select_stage_routes(conn, actor, selected, choices),
+                }
             for stage in selected["stages"]:
                 policy = conn.execute(
                     "SELECT p.manifest,r.recipe FROM model_route_policies p "
@@ -217,8 +240,8 @@ class RoutedReasoning:
                 bind_route_request(policy["manifest"]["baseline"], exact)
             created = conn.execute(
                 "INSERT INTO routed_reasoning_runs "
-                "(workspace_id,id,principal_id,episode_id,contract_revision_id,plan,plan_sha256) "
-                "SELECT e.workspace_id,%s,%s,e.id,e.active_contract_id,%s,%s FROM episodes e "
+                "(workspace_id,id,principal_id,episode_id,contract_revision_id,plan,plan_sha256,route_choices) "
+                "SELECT e.workspace_id,%s,%s,e.id,e.active_contract_id,%s,%s,%s FROM episodes e "
                 "WHERE e.workspace_id=%s AND e.id=%s AND e.status='running' "
                 "AND e.active_contract_id IS NOT NULL ON CONFLICT DO NOTHING RETURNING id",
                 (
@@ -226,6 +249,7 @@ class RoutedReasoning:
                     actor.principal_id,
                     Jsonb(selected),
                     content_hash(selected),
+                    Jsonb(selection) if selection is not None else None,
                     actor.workspace_id,
                     episode_id,
                 ),
@@ -302,6 +326,9 @@ class RoutedReasoning:
             context["critiques"] = self._verified(actor, receipts[1])["parsed"]
             if "answer_check" in row["plan"]:
                 context["answer_check"] = row["plan"]["answer_check"]
+                history = row.get("step_history")
+                if history and (focus := history[2]["verification_focus"]) is not None:
+                    context["checked_step_focus"] = focus
         if row["operator_constraints"] is not None:
             context["operator_constraints"] = row["operator_constraints"]
         return _facts(row["plan"], context)

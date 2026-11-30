@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610" role="img" aria-labelledby="title desc">
+  <title id="title">Potbot improvement inside normal usage</title>
+  <desc id="desc">Proposed design. Ordinary tasks produce step evidence. Existing memory curates applicable lessons, existing evaluation jobs compare changes, and admitted prompt, context, workflow and model preferences return to normal reasoning. Budgets, permissions and independent checks cover the entire loop.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#65cfb9"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#edf5fc}.title{font-size:27px;font-weight:700}.head{font-size:20px;font-weight:700}.body{font-size:16px;fill:#c6d6e5}.small{font-size:15px;fill:#9ab3c9}.box{fill:#163247;stroke:#416178;stroke-width:1.5}.line{fill:none;stroke:#65cfb9;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="610" rx="16" fill="#0a1b2a"/>
+  <text x="40" y="49" class="title">Everyday tasks improve the next task</text>
+  <text x="40" y="78" class="small">Proposed integration with existing Potbot reasoning, memory, evaluation and routing</text>
+  <rect x="40" y="113" width="300" height="145" rx="12" class="box"/>
+  <text x="60" y="147" class="head">1. Normal reasoning</text>
+  <text x="60" y="177" class="body">Admitted workflow and skill steps</text>
+  <text x="60" y="202" class="body">Qualified model + prompt + context</text>
+  <text x="60" y="227" class="body">Tools, independent checks, receipts</text>
+  <rect x="400" y="113" width="300" height="145" rx="12" class="box"/>
+  <text x="420" y="147" class="head">2. Actual step outcomes</text>
+  <text x="420" y="177" class="body">Success, failure, unknown, flaky</text>
+  <text x="420" y="202" class="body">Corrections + costs + resources</text>
+  <text x="420" y="227" class="body">Exact source and deployment pins</text>
+  <rect x="760" y="113" width="300" height="145" rx="12" class="box"/>
+  <text x="780" y="147" class="head">3. Existing memory</text>
+  <text x="780" y="177" class="body">Propose and admit narrow lessons</text>
+  <text x="780" y="202" class="body">Scope, counterevidence, lineage</text>
+  <text x="780" y="227" class="body">Correct, invalidate and forget</text>
+  <rect x="760" y="327" width="300" height="145" rx="12" class="box"/>
+  <text x="780" y="361" class="head">4. Existing evaluation jobs</text>
+  <text x="780" y="391" class="body">Bounded candidates + fixed grader</text>
+  <text x="780" y="416" class="body">Protected paired cases + ablations</text>
+  <text x="780" y="441" class="body">Step and complete-workflow quality</text>
+  <rect x="400" y="327" width="300" height="145" rx="12" class="box"/>
+  <text x="420" y="361" class="head">5. Existing promotion</text>
+  <text x="420" y="391" class="body">Versioned prompt/context/skill</text>
+  <text x="420" y="416" class="body">Per-step preferred + fallback model</text>
+  <text x="420" y="441" class="body">Shadow, canary, admit and rollback</text>
+  <rect x="40" y="327" width="300" height="145" rx="12" class="box"/>
+  <text x="60" y="361" class="head">6. Next ordinary task</text>
+  <text x="60" y="391" class="body">Smallest reliable model per step</text>
+  <text x="60" y="416" class="body">Explain preference and evidence</text>
+  <text x="60" y="441" class="body">Monitor drift and delayed defects</text>
+  <path d="M340 185 H390" class="line"/><path d="M700 185 H750" class="line"/>
+  <path d="M910 258 V317" class="line"/><path d="M760 399 H710" class="line"/>
+  <path d="M400 399 H350" class="line"/><path d="M190 327 V268" class="line"/>
+  <rect x="40" y="509" width="1020" height="65" rx="10" fill="#10382f" stroke="#3d8c78"/>
+  <text x="60" y="536" class="body">Across the loop: one job ledger and memory admission lifecycle; finite cost, time and hardware budgets.</text>
+  <text x="60" y="560" class="body">Preserve permissions and source truth. A development pilot does not qualify a live route.</text>
+</svg>
