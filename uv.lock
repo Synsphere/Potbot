@@ -1086,7 +1086,7 @@ wheels = [
 
 [[package]]
 name = "potbot"
-version = "0.5.0.dev25"
+version = "0.5.0.dev26"
 source = { editable = "." }
 
 [package.optional-dependencies]

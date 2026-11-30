@@ -6022,8 +6022,8 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred. Bootstrap metadata identity now uses one bounded top-level record, preserving vendored metadata and all original wheel bytes. Genuine Pydantic109397-byte and Setuptools13-record shapes plus ambiguity and pre-read refusal cases are verified; production installation remains unqualified."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
@@ -6160,8 +6160,14 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "release_records",
-          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
-          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed."
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed. Bootstrap metadata identity now uses one bounded top-level record, preserving vendored metadata and all original wheel bytes. Genuine Pydantic109397-byte and Setuptools13-record shapes plus ambiguity and pre-read refusal cases are verified; production installation remains unqualified."
+        },
+        {
+          "path": "src/potbot/tools/remote_release_material.py",
+          "symbol": "wheel_identity",
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Read exactly one top-level wheel metadata record within256KiB before decompression; refuse missing/multiple roots and duplicate Name/Version headers. Nested vendored records cannot establish the primary identity. All original archive/signature/hash/version gates remain."
         }
       ],
       "tests": [
@@ -6374,6 +6380,24 @@
           "symbol": "test_many_wheels_still_require_actual_complete_signature_and_payload",
           "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
           "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_locked_dependency_metadata_is_accepted_without_rewriting_wheels",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_signed_material_cannot_supply_an_ambiguous_or_unbounded_identity",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_excess_metadata_is_rejected_before_member_read",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
         }
       ]
     },
@@ -84292,13 +84316,13 @@
       "families": [
         "native-remote-workspaces"
       ],
-      "sha256": "b5d78ab7a7f31f05e6e47a8b3271049fefabe46d7c7b902d086067d8d10aedbd",
+      "sha256": "d93d12eab08b7f82659c5694334feb1ffab02d6fc1f2673df37f7a92b931f224",
       "narrative": [
         {
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. Published dev24 bytes and the other owner live session are preserved; this metadata correction is an unreleased increment. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:1-13",
           "sha256": "23a944d683f9c6371a04701f8995d1801b07532f02986223e6860a8ff3f68c08",
           "excerpt": "# Authenticated SSH inspection and native Prepare\n\nIn the Python GUI, open **Workspace swarm \u2192 Set up remote workspace**. Machine,\nWorkspace and Review retain t"
@@ -84307,26 +84331,26 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. Published dev24 bytes and the other owner live session are preserved; this metadata correction is an unreleased increment. Physical, full-production bundle installation and performance remain unqualified.",
           "locator": "line:14-63",
           "sha256": "e5fb305cff253ad992655d2517c1142a5b8314b98efbf2a31a11ec6f47417d13",
           "excerpt": "## Inspect an existing host\n\nEnter the address, port, login user, public Ed25519 host key and matching SHA-256\nfingerprint obtained independently. Export **publ"
         },
         {
+          "locator": "line:64-152",
+          "sha256": "af64fcfefd5fd63dc917b59eb6873aac66168ec0daad655719d8c166c81507a9",
+          "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first",
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
-          "locator": "line:64-138",
-          "sha256": "e8bcd028ecaa2f44cc73c059f3bd16c06c8818bbba1432a851d0b1b0f3b2aaf7",
-          "excerpt": "## Review and prepare\n\nAfter inspection, continue to Workspace, select the exact Syn and minimal runner\nrelease pins, and generate the backend review. The first"
+          "assessment": "Reviewed authenticated Prepare controls/media, exact original dependency-byte observations and the bounded top-level identity correction. Physical, complete production offline installation and performance remain unqualified."
         },
         {
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
-          "locator": "line:139-166",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. Published dev24 bytes and the other owner live session are preserved; this metadata correction is an unreleased increment. Physical, full-production bundle installation and performance remain unqualified.",
+          "locator": "line:153-180",
           "sha256": "76d6cddb4f5a43af6c876bbfc94171ac474d793a595878d0e2298248c98bebe8",
           "excerpt": "## Reconnect without replaying installation\n\n![Actual Qt controls for reconciling an interrupted original attempt](../images/native-remote-prepare-recovery.png)"
         },
@@ -84334,8 +84358,8 @@
           "families": [
             "native-remote-workspaces"
           ],
-          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. This unreleased preview isdev24; publisheddev23 and the other owner live session are preserved. Physical, full-production bundle installation and performance remain unqualified.",
-          "locator": "line:167-201",
+          "assessment": "Reviewed retained actual Qt captures, authenticated setup/bridge contracts and production material evidence. Published dev24 bytes and the other owner live session are preserved; this metadata correction is an unreleased increment. Physical, full-production bundle installation and performance remain unqualified.",
+          "locator": "line:181-215",
           "sha256": "a781158e6fc08f452e66b17615f1819235af28a9a551e7f2ca6f97f8290e0356",
           "excerpt": "## Authority and verification boundaries\n\n`POST /v1/ui/swarm/provisioning/requests` requires the existing bearer,\nworkspace/principal scope, allowed Origin, set"
         }
@@ -94926,9 +94950,9 @@
       },
       {
         "path": ".github/workflows/remote-prepare.yml",
-        "sha256": "47a80ab6ba0d3cbac0d956c507db1c8133073a9a6b10694f177568df3532518e",
+        "sha256": "eaf9382ff395eecf9e3b55e339d2fbc67de9e8b79a1d536366e182187ccb3663",
         "scope": "RW03 real ephemeral SSH/offline pip plus protected PostgreSQL/HTTP/Qt acceptance.",
-        "qualification_limit": "Required fixture acceptance; inspect actual results. Synthetic packages/keys do not qualify production Syn custody or transport. Measured production metadata, separate expansion ceilings and complete signed-cache cases run here; three Linux wheel builds and actual full production offline installation remain required."
+        "qualification_limit": "Required fixture acceptance; inspect actual results. Synthetic packages/keys do not qualify production Syn custody or transport. Measured production metadata, separate expansion ceilings and complete signed-cache cases run here; three Linux wheel builds and actual full production offline installation remain required. Includes bounded top-level metadata and vendored-record signed-cache regressions; actual complete production installation remains separate."
       },
       {
         "path": ".github/workflows/native-remote.yml",
@@ -100022,8 +100046,8 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "NativeReleaseCache",
-          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
-          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred."
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Real Ed25519 and complete offline payload/pin verification before privileged apply. Production bootstrap capacity is bounded against the signed Syn0.11.4 default dependency lock:256MiB decoded material,256 files and384MiB encoded packet. The ordinary Syn wheel expansion default remains128MiB. No production installation or new trust root is inferred. Bootstrap metadata identity now uses one bounded top-level record, preserving vendored metadata and all original wheel bytes. Genuine Pydantic109397-byte and Setuptools13-record shapes plus ambiguity and pre-read refusal cases are verified; production installation remains unqualified."
         },
         {
           "path": "src/potbot/tools/remote_prepare_program.py",
@@ -100286,8 +100310,14 @@
         {
           "path": "src/potbot/tools/remote_release_material.py",
           "symbol": "release_records",
-          "sha256": "4b15b17e144a4b3c1460e5e7aab44bdd4043a1da592b7dce7b1c1fec562a4871",
-          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed."
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Validate the complete signed file set before archive I/O. The actual127-wheel default runtime and component/lock records exceed the previous count/size ceilings; limits remain fixed and unknown names, fields, duplicates and aggregate excess fail closed. Bootstrap metadata identity now uses one bounded top-level record, preserving vendored metadata and all original wheel bytes. Genuine Pydantic109397-byte and Setuptools13-record shapes plus ambiguity and pre-read refusal cases are verified; production installation remains unqualified."
+        },
+        {
+          "path": "src/potbot/tools/remote_release_material.py",
+          "symbol": "wheel_identity",
+          "sha256": "aac8de343e59444cc8b2190dd29afd35c805b5ccc93e57f41f7ef64cc0344fc8",
+          "basis": "Read exactly one top-level wheel metadata record within256KiB before decompression; refuse missing/multiple roots and duplicate Name/Version headers. Nested vendored records cannot establish the primary identity. All original archive/signature/hash/version gates remain."
         }
       ],
       "test_evidence": [
@@ -100440,6 +100470,24 @@
           "symbol": "test_many_wheels_still_require_actual_complete_signature_and_payload",
           "sha256": "8c8439aec89260eab8d3275aa5c1cfe13864166bf9e2ff5484395a7bee76d459",
           "basis": "Twelve focused cases use real locked metadata and explicitly disposable signatures/archives. The combined production-material/provisioning suite passes46 cases as the actual Windows operator. Full production wheel build, signature and offline installation remain pending."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_locked_dependency_metadata_is_accepted_without_rewriting_wheels",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_signed_material_cannot_supply_an_ambiguous_or_unbounded_identity",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
+        },
+        {
+          "path": "tests/unit/test_native_bootstrap_metadata.py",
+          "symbol": "test_excess_metadata_is_rejected_before_member_read",
+          "sha256": "3599b5eb26b3717b5d6857a2931eb7c46524dcd482c6e626f5d21906e976991c",
+          "basis": "Seven real-signature fixture cases cover the observed109397-byte Pydantic metadata and13-record Setuptools shape, byte preservation, nested-only/multiple-root/duplicate-header refusal, and excess metadata rejected before member read.53 combined provisioning/material cases pass locally. The two exact public dependency wheels independently reproduce refusal before this correction and acceptance afterward; no wheel code executes."
         }
       ],
       "next_action": "Complete exact-head CI, then independently trusted compatible releases and retained Home/target installation; qualify the real managed Windows/WSL handoff, physical tools/models/two-app recovery/revocation and measured at least60fps operation."

@@ -11,6 +11,8 @@ on:
       - 'tests/**remote*prepare*.py'
       - 'tests/integration/test_native_prepare_ssh.py'
       - 'tests/unit/test_native_bootstrap_limits.py'
+      - 'tests/unit/test_native_bootstrap_metadata.py'
+      - 'tests/fixtures/native-bootstrap-wheel-metadata.json'
       - 'tests/fixtures/native-bootstrap-syn-0.11.4-linux312.json'
       - 'src/potbot/syn_release/contracts.py'
       - '.github/workflows/remote-prepare.yml'
@@ -45,8 +47,8 @@ jobs:
       - name: Check exact public contracts and installed platform types
         run: |
           files='src/potbot/domain/remote_provisioning.py src/potbot/controller/remote_provisioning.py src/potbot/tools/remote_ssh.py src/potbot/tools/remote_probe_program.py src/potbot/tools/remote_prepare_program.py src/potbot/tools/remote_release_material.py src/potbot/tools/remote_provisioner.py src/potbot/persistence/remote_provisioning_schema.py src/potbot/api/ui_remote_workspaces.py src/potbot/api/remote_workspaces_cli.py'
-          uv run --locked ruff check $files tests/remote_provisioning_fixtures.py tests/unit/test_remote_provisioning.py tests/unit/test_native_bootstrap_limits.py tests/unit/test_desktop_remote_prepare_qt.py tests/integration/test_remote_provisioning.py tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
-          uv run --locked ruff format --check $files tests/remote_provisioning_fixtures.py tests/unit/test_remote_provisioning.py tests/unit/test_native_bootstrap_limits.py tests/unit/test_desktop_remote_prepare_qt.py tests/integration/test_remote_provisioning.py tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
+          uv run --locked ruff check $files tests/remote_provisioning_fixtures.py tests/unit/test_remote_provisioning.py tests/unit/test_native_bootstrap_limits.py tests/unit/test_native_bootstrap_metadata.py tests/unit/test_desktop_remote_prepare_qt.py tests/integration/test_remote_provisioning.py tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
+          uv run --locked ruff format --check $files tests/remote_provisioning_fixtures.py tests/unit/test_remote_provisioning.py tests/unit/test_native_bootstrap_limits.py tests/unit/test_native_bootstrap_metadata.py tests/unit/test_desktop_remote_prepare_qt.py tests/integration/test_remote_provisioning.py tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
           uv run --locked mypy $files
       - name: Start only the owned disposable PostgreSQL service
         run: docker compose -p remote-prepare-tests up --detach --wait --wait-timeout 90
@@ -72,7 +74,7 @@ jobs:
       - name: Verify real SSH, signed offline install, lost acknowledgement and protected native GUI progress
         run: >-
           uv run --locked python -m pytest -q
-          tests/unit/test_remote_provisioning.py tests/unit/test_native_bootstrap_limits.py tests/unit/test_desktop_remote_prepare_qt.py
+          tests/unit/test_remote_provisioning.py tests/unit/test_native_bootstrap_limits.py tests/unit/test_native_bootstrap_metadata.py tests/unit/test_desktop_remote_prepare_qt.py
           tests/integration/test_remote_provisioning.py
           tests/integration/test_native_prepare_ssh.py tests/integration/test_desktop_remote_prepare.py
           --junitxml=artifacts/remote-prepare/acceptance.xml
