@@ -96,7 +96,7 @@ review files. A signed run requires its exact experiment plan. The plan retains
 digests of both files, and the report audit recomputes the review and checks
 the retained summary. Model packets continue to contain task inputs alone.
 
-The signed path leaves qualification and routing promotion open. Verify actual
-holdout access isolation, reviewer custody and independently measured
-model-server resources before promotion. These statements authenticate retained
-contents. The live credential and promotion gates remain in the service.
+[R7.3-I protected holdout admission](r7-3-i-protected-holdout-admission.md) adds
+a signed release for separate development and holdout suites and checks local
+evaluator custody. Earlier access, independent model-server measurements and
+the existing promotion gates retain their separate evidence requirements.

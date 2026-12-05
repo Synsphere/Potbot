@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -11,7 +12,7 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from potbot.domain.errors import InvalidInputError
-from potbot.domain.serialization import canonical_json
+from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_candidate_dataset import (
     gold_review_request,
     prepare_candidate_package,
@@ -289,6 +290,210 @@ def test_cli_freezes_executes_and_rechecks_the_authenticated_review(
     assert audit["authenticated_gold_review"] == report["candidate_dataset_review"]
     assert "holdout_isolation" in audit["unknown_measurements"]
     report["candidate_dataset_review"]["reviewer_identity_authenticated"] = False
+    report_path.write_text(canonical_json(report), encoding="utf-8")
+    with pytest.raises(SystemExit, match="2"):
+        cli.main(audit_args)
+
+
+@pytest.fixture
+def protected_benchmark(candidate, exchange):
+    from potbot.evaluation.agentic_holdout import (
+        RELEASE_SCHEMA,
+        holdout_release_message,
+        prepare_holdout_protocol,
+    )
+
+    suite, package, _, _ = candidate
+    trust, _, review, _, _, reviewer, reviewer_id = exchange
+    authentication = _sign(package, exchange)
+    development_case = replace(
+        suite.cases[0],
+        id="known-failure",
+        task="Classify the development receipt.",
+        split="development",
+        expected={"status": "failed"},
+        context={
+            "atomic_kind": "check_exit_status",
+            "reference_input": {"state": "completed", "exit_code": 1},
+        },
+    )
+    development = RoleSuite("development-fixture", (development_case,))
+    target = ModelTarget(
+        "reference", REFERENCE_MODEL, "deterministic", ("status",), reference_identity()
+    )
+    settings = dict(variants=("generic",), repeat=1, shuffle_seed=42, execution_order="shuffled")
+    protocol = prepare_holdout_protocol(
+        development, [target], assignment=authentication["assignment"], trust=trust, **settings
+    )
+    evidence = {
+        "candidate_package": package,
+        "gold_review": review,
+        "gold_trust": trust,
+        "gold_authentication": authentication,
+        "dataset_card": None,
+        "deployment_bindings": None,
+        "review_bundle": None,
+        "holdout_development_suite": {
+            "schema_version": 1,
+            "id": development.id,
+            "cases": [asdict(development_case)],
+        },
+        "holdout_release": {
+            "schema": RELEASE_SCHEMA,
+            "protocol_sha256": content_hash(protocol),
+            "reviewer": _proof(reviewer, reviewer_id, holdout_release_message(protocol)),
+        },
+    }
+    return suite, target, protocol, settings, evidence
+
+
+def test_holdout_protocol_binds_a_disjoint_cohort_and_retains_no_private_inputs(
+    protected_benchmark,
+):
+    from potbot.evaluation.agentic_experiments import freeze_atomic_experiment
+
+    suite, target, protocol, settings, evidence = protected_benchmark
+    plan = freeze_atomic_experiment(suite, [target], evidence=evidence, **settings)
+    verified = plan["protected_holdout"]
+    assert verified["protocol_sha256"] == content_hash(protocol)
+    assert verified["holdout_cases"] == 1
+    assert verified["release_sha256"] == content_hash(evidence["holdout_release"])
+    public_protocol = canonical_json(protocol)
+    for private in (
+        suite.cases[0].task,
+        evidence["gold_authentication"]["opening"],
+        evidence["candidate_package"]["package_sha256"],
+        '"expected"',
+    ):
+        assert private not in public_protocol
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["repeat", "seed", "known_input", "private_cohort", "other_signer", "missing_gold"],
+)
+def test_rejects_holdout_scope_changes_and_development_exposure(protected_benchmark, change):
+    from potbot.evaluation.agentic_experiments import freeze_atomic_experiment
+
+    suite, target, _, settings, evidence = protected_benchmark
+    if change == "repeat":
+        settings["repeat"] = 2
+    elif change == "seed":
+        settings["shuffle_seed"] = 43
+    elif change == "known_input":
+        evidence["holdout_development_suite"]["cases"][0]["context"] = suite.cases[0].context
+    elif change == "private_cohort":
+        evidence["holdout_development_suite"]["cases"][0]["split"] = "holdout"
+    elif change == "other_signer":
+        evidence["holdout_release"]["reviewer"] = evidence["gold_authentication"]["author"]
+    else:
+        del evidence["gold_authentication"]
+        del evidence["gold_trust"]
+    with pytest.raises(InvalidInputError):
+        freeze_atomic_experiment(suite, [target], evidence=evidence, **settings)
+
+
+@pytest.mark.skipif(
+    os.name != "posix" or os.geteuid() == 0, reason="POSIX evaluator custody needs a non-root owner"
+)
+def test_cli_protected_holdout_custody_run_and_regrade(tmp_path: Path, protected_benchmark):
+    suite, target, protocol, _, evidence = protected_benchmark
+    custody = tmp_path / "custody"
+    custody.mkdir(mode=0o700)
+
+    def write(directory: Path, name: str, value: object) -> Path:
+        path = directory / (name + ".json")
+        path.write_text(canonical_json(value), encoding="utf-8")
+        path.chmod(0o600)
+        return path
+
+    development = write(tmp_path, "development", evidence["holdout_development_suite"])
+    models = write(tmp_path, "models", {"schema_version": 1, "models": [asdict(target)]})
+    trust = write(tmp_path, "trust", evidence["gold_trust"])
+    assignment = write(tmp_path, "assignment", evidence["gold_authentication"]["assignment"])
+    public = tmp_path / "protocol.json"
+    assert (
+        cli.main(
+            [
+                "prepare-holdout-protocol",
+                "--development-suite",
+                str(development),
+                "--models",
+                str(models),
+                "--gold-assignment",
+                str(assignment),
+                "--gold-trust",
+                str(trust),
+                "--variants",
+                "generic",
+                "--output",
+                str(public),
+            ]
+        )
+        == 0
+    )
+    assert json.loads(public.read_bytes())["protocol"] == protocol
+
+    candidate_path = write(custody, "package", evidence["candidate_package"])
+    common = [
+        "--holdout-custody",
+        str(custody),
+        "--holdout-development-suite",
+        str(development),
+        "--holdout-release",
+        str(write(custody, "release", evidence["holdout_release"])),
+        "--suite",
+        str(write(custody, "suite", evidence["candidate_package"]["suite"])),
+        "--models",
+        str(models),
+        "--gold-trust",
+        str(trust),
+        "--candidate-package",
+        str(candidate_path),
+        "--gold-review",
+        str(write(custody, "review", evidence["gold_review"])),
+        "--gold-authentication",
+        str(write(custody, "gold", evidence["gold_authentication"])),
+    ]
+    plan_path = custody / "plan.json"
+    prepare = ["prepare-experiment", *common, "--variants", "generic", "--output", str(plan_path)]
+    candidate_path.chmod(0o644)
+    with pytest.raises(SystemExit, match="2"):
+        cli.main(prepare)
+    candidate_path.chmod(0o600)
+    alias = custody / "package-link.json"
+    alias.hardlink_to(candidate_path)
+    with pytest.raises(SystemExit, match="2"):
+        cli.main(prepare)
+    alias.unlink()
+    with pytest.raises(SystemExit, match="2"):
+        cli.main(prepare[:-1] + [str(tmp_path / "exposed.json")])
+    assert cli.main(prepare) == 0
+    assert not (tmp_path / "exposed.json").exists()
+    execution = [*common, "--variants", "generic", "--experiment-plan", str(plan_path)]
+    assert cli.main(["preflight", *execution]) == 0
+    assert cli.main(["run", *execution, "--store-text", "--output-dir", str(custody)]) == 0
+    report_path = next(custody.glob("*/report.json"))
+    report = json.loads(report_path.read_bytes())
+    assert report["suite_sha256"] == suite.identity
+    assert report["protected_holdout"]["holdout_cases"] == 1
+    assert report["results"][0]["score"] == 1
+    audit_path = custody / "audit.json"
+    audit_args = [
+        "audit-experiment",
+        *common,
+        "--experiment-plan",
+        str(plan_path),
+        "--results",
+        str(report_path),
+        "--output",
+        str(audit_path),
+    ]
+    assert cli.main(audit_args) == 0
+    audit = json.loads(audit_path.read_bytes())
+    assert audit["protected_holdout"] == report["protected_holdout"]
+    assert audit["complete_for_analysis"] and audit["qualified"] is False
+    report["protected_holdout"]["holdout_cases"] = 2
     report_path.write_text(canonical_json(report), encoding="utf-8")
     with pytest.raises(SystemExit, match="2"):
         cli.main(audit_args)

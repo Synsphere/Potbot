@@ -301,6 +301,45 @@ def _deployment_admission(
     return inspect_benchmark_deployments(document, models, suite, project_root=root)
 
 
+def _add_holdout_arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--holdout-custody", type=Path)
+    parser.add_argument("--holdout-development-suite", type=Path)
+    parser.add_argument("--holdout-release", type=Path)
+
+
+def _check_holdout_paths(args: argparse.Namespace) -> None:
+    paths = [args.holdout_custody, args.holdout_development_suite, args.holdout_release]
+    if all(path is None for path in paths):
+        return
+    if any(path is None for path in paths) or not all(
+        (args.candidate_package, args.gold_review, args.gold_trust, args.gold_authentication)
+    ):
+        raise InvalidInputError(
+            "Protected holdout custody, release, development and gold are required"
+        )
+
+    from potbot.evaluation.agentic_holdout import verify_holdout_custody
+
+    inputs = [
+        args.suite,
+        args.candidate_package,
+        args.gold_review,
+        args.gold_authentication,
+        args.holdout_release,
+    ]
+    inputs.extend(
+        path
+        for name in ("experiment_plan", "results", "review_bundle")
+        if (path := getattr(args, name, None)) is not None
+    )
+    outputs: list[Path] = []
+    if args.command == "run":
+        outputs.append(args.output_dir)
+    elif getattr(args, "output", None) is not None:
+        outputs.append(args.output.parent)
+    verify_holdout_custody(args.holdout_custody, inputs=inputs, output_directories=outputs)
+
+
 def _experiment_evidence(args: argparse.Namespace) -> dict[str, Any]:
     evidence = {
         name: _strict_read(getattr(args, name)) if getattr(args, name, None) else None
@@ -312,8 +351,9 @@ def _experiment_evidence(args: argparse.Namespace) -> dict[str, Any]:
             "review_bundle",
         )
     }
-    if getattr(args, "shadow_policy", None) is not None:
-        evidence["shadow_policy"] = _strict_read(args.shadow_policy)
+    for name in ("shadow_policy", "holdout_development_suite", "holdout_release"):
+        if (path := getattr(args, name, None)) is not None:
+            evidence[name] = _strict_read(path)
     evidence.update(_gold_evidence(args))
     return evidence
 
@@ -332,6 +372,10 @@ def _experiment_admission(
             )
         if getattr(args, "shadow_policy", None) is not None:
             raise InvalidInputError("shadow criteria require their frozen experiment plan")
+        if getattr(args, "holdout_release", None) is not None:
+            raise InvalidInputError(
+                "Protected holdout evaluation requires its frozen experiment plan"
+            )
         return None
     from potbot.evaluation.agentic_experiments import (
         admit_atomic_experiment,
@@ -618,6 +662,8 @@ def _execute(
         "qualified": False,
         "auto_promoted": False,
     }
+    if experiment is not None and "protected_holdout" in experiment:
+        report["protected_holdout"] = experiment["protected_holdout"]
     if execution_order != "shuffled":
         report["execution"]["execution_order"] = execution_order
     if any(m.backend == "loopback_ollama_v1" for m in models):
@@ -655,6 +701,7 @@ def main(
         group.add_argument("--project-root", type=Path)
         group.add_argument("--experiment-plan", type=Path)
         group.add_argument("--shadow-policy", type=Path)
+        _add_holdout_arguments(group)
         group.add_argument("--shuffle-seed", type=int, default=42)
         group.add_argument(
             "--execution-order", choices=("shuffled", "model_blocks_v1"), default="shuffled"
@@ -688,6 +735,7 @@ def main(
             "shadow-policy",
         ):
             experiment_command.add_argument("--" + binding, type=Path)
+        _add_holdout_arguments(experiment_command)
         if name == "prepare-experiment":
             experiment_command.add_argument("--variants", default="generic,family,model_role")
             experiment_command.add_argument("--repeat", type=int, default=1)
@@ -698,6 +746,15 @@ def main(
         else:
             experiment_command.add_argument("--experiment-plan", type=Path, required=True)
             experiment_command.add_argument("--results", type=Path, required=True)
+    holdout = command.add_parser("prepare-holdout-protocol")
+    for item in ("development-suite", "models", "gold-assignment", "gold-trust", "output"):
+        holdout.add_argument("--" + item, type=Path, required=True)
+    holdout.add_argument("--variants", default="generic,family,model_role")
+    holdout.add_argument("--repeat", type=int, default=1)
+    holdout.add_argument("--shuffle-seed", type=int, default=42)
+    holdout.add_argument(
+        "--execution-order", choices=("shuffled", "model_blocks_v1"), default="shuffled"
+    )
     prepare = command.add_parser("prepare-atomic-dataset")
     prepare.add_argument("--suite", type=Path, required=True)
     prepare.add_argument("--provenance", type=Path, required=True)
@@ -762,6 +819,37 @@ def main(
         args = parser.parse_args(argv)
         if planned_run_id is not None and not isinstance(planned_run_id, UUID):
             raise InvalidInputError("A scheduled benchmark needs a UUID run identity")
+        if hasattr(args, "holdout_custody"):
+            _check_holdout_paths(args)
+        if args.command == "prepare-holdout-protocol":
+            from potbot.evaluation.agentic_holdout import (
+                holdout_release_message,
+                prepare_holdout_protocol,
+            )
+
+            protocol = prepare_holdout_protocol(
+                RoleSuite.from_dict(_strict_read(args.development_suite)),
+                _targets(args.models),
+                variants=tuple(_parsed_variants(args.variants)),
+                repeat=args.repeat,
+                shuffle_seed=args.shuffle_seed,
+                execution_order=args.execution_order,
+                assignment=_strict_read(args.gold_assignment, limit=64 * 1024),
+                trust=_strict_read(args.gold_trust, limit=64 * 1024),
+            )
+            _private_write(
+                args.output,
+                canonical_json(
+                    {
+                        "protocol_sha256": content_hash(protocol),
+                        "protocol": protocol,
+                        "signing_message": holdout_release_message(protocol),
+                    }
+                )
+                + "\n",
+            )
+            print("Prepared the holdout protocol for independent release.")
+            return 0
         if args.command in {"prepare-experiment", "audit-experiment", "shadow-routing"}:
             from potbot.evaluation.agentic_experiments import (
                 audit_atomic_experiment,
@@ -1027,7 +1115,8 @@ def main(
             _private_write(args.output, canonical_json(payload) + "\n")
             print(f"Audited {len(documents)} report(s); recommendations remain advisory.")
             return 0
-        suite = RoleSuite.from_dict(_read(args.suite))
+        suite_doc = _strict_read(args.suite) if args.holdout_custody else _read(args.suite)
+        suite = RoleSuite.from_dict(suite_doc)
         models = _targets(args.models)
         variants = _parsed_variants(args.variants)
         if not 1 <= args.repeat <= 5:
@@ -1039,6 +1128,8 @@ def main(
             plan["deployment_inspection"] = _deployment_admission(args, suite, models)
             plan["candidate_dataset_review"] = _candidate_admission(args, suite, experiment)
             plan["experiment_plan_sha256"] = experiment["plan_sha256"] if experiment else None
+            if experiment is not None and "protected_holdout" in experiment:
+                plan["protected_holdout"] = experiment["protected_holdout"]
             if review_bundle_sha256 is not None:
                 plan["review_bundle_sha256"] = review_bundle_sha256
             if args.dataset_card is not None:
@@ -1069,6 +1160,8 @@ def main(
         policy = HostedPolicy.read(args.provider_policy) if args.provider_policy else None
         run_id = str(planned_run_id or uuid4())
         destination = args.output_dir / run_id
+        if experiment is not None and "protected_holdout" in experiment:
+            destination.mkdir(mode=0o700)
         _private_write(
             destination / "run.json",
             canonical_json(
