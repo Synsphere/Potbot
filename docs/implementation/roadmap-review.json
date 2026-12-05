@@ -943,7 +943,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
+          "sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -1012,7 +1012,7 @@
         {
           "path": "tests/unit/test_worker_telemetry.py",
           "symbol": "test_trace_parser_records_pid_and_access_mode_without_disclosing_buffers",
-          "sha256": "8be52dcb3a83527baa5fb78140977216ae1d64c6c67e248aadd161e7acb5d98d",
+          "sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {

@@ -36966,12 +36966,12 @@
     },
     {
       "path": "src/potbot/tools/worker_telemetry.py",
-      "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
-      "bytes": 52005,
+      "sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
+      "bytes": 52344,
       "kind": "narrative_text",
-      "text_sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
-      "characters": 51995,
-      "lines": 1235,
+      "text_sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
+      "characters": 52334,
+      "lines": 1241,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37106,12 +37106,12 @@
     },
     {
       "path": "tests/unit/test_worker_telemetry.py",
-      "sha256": "8be52dcb3a83527baa5fb78140977216ae1d64c6c67e248aadd161e7acb5d98d",
-      "bytes": 13256,
+      "sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
+      "bytes": 13777,
       "kind": "narrative_text",
-      "text_sha256": "8be52dcb3a83527baa5fb78140977216ae1d64c6c67e248aadd161e7acb5d98d",
-      "characters": 13256,
-      "lines": 336,
+      "text_sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
+      "characters": 13777,
+      "lines": 347,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37717,7 +37717,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "870e7869e35e55ce418c44672f8b2400e1d5c2da41fd78b06574b4ed927e3954",
+  "review_sha256": "04f97c3e68d6e90857b365b91141adff3b2ee5b3590bf0ef22fa091079ba60cc",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -129435,7 +129435,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "c7eeea1d0106ed095bc1f891cf958aa02f0e6cebc882747c0357df54bc12565a",
+          "sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -129504,7 +129504,7 @@
         {
           "path": "tests/unit/test_worker_telemetry.py",
           "symbol": "test_trace_parser_records_pid_and_access_mode_without_disclosing_buffers",
-          "sha256": "8be52dcb3a83527baa5fb78140977216ae1d64c6c67e248aadd161e7acb5d98d",
+          "sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {
