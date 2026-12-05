@@ -1744,12 +1744,12 @@
     },
     {
       "path": "docs/implementation/r7-4-k-checked-reasoning-workbench.md",
-      "sha256": "8b9c623c676697c1d461132fffc23b551d7e8e42e6a0db588d3a8710426ecfcb",
-      "bytes": 4694,
+      "sha256": "ae06cd3bc05bc790570dde24169a35d720f70ec8c8ac5aa339784f65f6d3f3c7",
+      "bytes": 5819,
       "kind": "narrative_text",
-      "text_sha256": "8b9c623c676697c1d461132fffc23b551d7e8e42e6a0db588d3a8710426ecfcb",
-      "characters": 4692,
-      "lines": 54,
+      "text_sha256": "ae06cd3bc05bc790570dde24169a35d720f70ec8c8ac5aa339784f65f6d3f3c7",
+      "characters": 5817,
+      "lines": 73,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37700,7 +37700,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "3898a896b78a1211f90c9d95e31a53cac4e1a39122e343be8d34b397474d4827",
+  "review_sha256": "38947e9765e7ca604c3b2f436af8db194aaaa04f39dbb97352c51f787580c827",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118928,7 +118928,19 @@
     },
     {
       "source": "docs/implementation/r7-4-k-checked-reasoning-workbench.md",
-      "locator": "line:48-54",
+      "locator": "line:48-66",
+      "sha256": "6f425f409c281b6d4067cde109e8e6a513d933d8112aeccf338cfc42dde81db7",
+      "excerpt": "## Use a local CPU model\n\nRun Ollama on the worker host at `127.0.0.1:11438` with cloud features disabled and its model store inside the project. Add an exact m",
+      "review_families": [
+        "models",
+        "reasoning",
+        "prompt",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-4-k-checked-reasoning-workbench.md",
+      "locator": "line:67-73",
       "sha256": "865937a2e7840e5b7db1b9d180fa5d94a605f8870d2a096118a689e8e63aeb82",
       "excerpt": "## Verification\n\nDisposable PostgreSQL tests drive all three roles through the operator adapter, restart, reject a stale advance, and recover the original settl",
       "review_families": [
@@ -128609,7 +128621,7 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "persist_compilation",
-          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
+          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -128639,7 +128651,7 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "checked_output_spec",
-          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
+          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
           "basis": "Opt-in immutable role schema binding through the existing hosted queue with independent role validation. Exact backend wire checked offline and through the local Ollama adapter. Four completed local cases with three correct answers. Live OpenAI and managed native Syn remain separate gates."
         },
         {
@@ -130699,7 +130711,7 @@
         {
           "path": "src/potbot/controller/operation_checks.py",
           "symbol": "OperationChecks",
-          "sha256": "b5e4dc0edb154754071c6f7556bf28be2053579ac688bafc69143ea1b615edf7",
+          "sha256": "fd7e100a49da9818cbf0e01270e1171d2d2874d56856819983aab9604ec4d190",
           "basis": "Configured-worker native/hosted observations without dispatch effects; current binding revalidation before execution U04-T current-source review: Selected worker checks bind the exact discovery selection and execution digest, enforce canonical native ports and revalidate current selected authority before existing readiness checks."
         },
         {
@@ -131628,19 +131640,19 @@
         {
           "path": "src/potbot/models/providers/client.py",
           "symbol": "HostedProviderClient",
-          "sha256": "39db506aa319b79421e6b2c59038734e74031856edda4a577500f4ee72c9a730",
+          "sha256": "76e5e19fe91edc0675ef93413b9f6df97c415e10ddfbb9dc3c3dc08629cb3aad",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
           "path": "src/potbot/controller/operation_checks.py",
           "symbol": "_hosted",
-          "sha256": "b5e4dc0edb154754071c6f7556bf28be2053579ac688bafc69143ea1b615edf7",
+          "sha256": "fd7e100a49da9818cbf0e01270e1171d2d2874d56856819983aab9604ec4d190",
           "basis": "Selected configured provider policy/credential/prompt/budget checks without inference calls U04-T current-source review: Selected worker checks bind the exact discovery selection and execution digest, enforce canonical native ports and revalidate current selected authority before existing readiness checks."
         },
         {
           "path": "src/potbot/models/providers/contracts.py",
           "symbol": "ProviderRequest",
-          "sha256": "26e3f2aedf358bcc5ee04ba8f2f4d09fb9766d35c382dbc510ef7fc5f35ce98a",
+          "sha256": "7c5151ba7625f343ce895fe5611f13cbe1a7e50f467bce1d915543bad3b0a4bb",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -131664,13 +131676,13 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "checked_route_binding",
-          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
+          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "worker_admission_identity",
-          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
+          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -131720,6 +131732,12 @@
           "symbol": "AppObserver",
           "sha256": "4db7b447452d1d2bc1298dccde0edcd83293aac1dc11d735dfc04878efdce8da",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
+        },
+        {
+          "path": "src/potbot/models/providers/ollama_cpu.py",
+          "sha256": "b26468cb9a10f3c841244ce4675b961cc5feca8d3028c4cc60531123f9da0661",
+          "symbol": "ollama_cpu_events",
+          "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage."
         }
       ],
       "tests": [
@@ -131824,9 +131842,15 @@
           "symbol": "test_actual_window_ocr_maps_to_its_logical_viewport",
           "sha256": "1a9ce3e6f60c614646ab72243b9c45b4b41912b2e6bf6df0a9cad6f2bcc161b2",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
+        },
+        {
+          "path": "tests/unit/test_ollama_cpu_route.py",
+          "sha256": "f9901905a7e80ee3e51d4a2d9cd28ec163ce4576212ffffaee69b5eb83262965",
+          "symbol": "test_local_generation_checks_pin_context_and_cpu_residency",
+          "basis": "Fixture verifies manifest and context fencing before dispatch and rejects a non-CPU result."
         }
       ],
-      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts.",
+      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts.",
       "support_scope": "Provider and model protocol definitions and deterministic fixture evidence, not all five default model quality/capacity qualification. Eligibility does not call a provider or establish actual model quality/capacity.",
       "remaining": [
         "Qualify actual tokenizer/template/model revision, low-VRAM capacity and cost/latency",
@@ -131897,7 +131921,7 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "PromptProfile",
-          "sha256": "3c12a0ab9d3314b9166c64c3d68fbc142bffa4d3a929e72149ac9911b2e0bfed",
+          "sha256": "95c7e2002c7d33c31e2f9607989f6f8e08569b682f61ec841ca71da3c71bd70a",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -131910,13 +131934,13 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "compile_reasoning_prompt",
-          "sha256": "3c12a0ab9d3314b9166c64c3d68fbc142bffa4d3a929e72149ac9911b2e0bfed",
+          "sha256": "95c7e2002c7d33c31e2f9607989f6f8e08569b682f61ec841ca71da3c71bd70a",
           "basis": "Reviewed persistent baseline-only shadow decisions, authenticated separate reviewer, exact signed job binding, database-clock and revocation fencing, no replay, and explicitly opt-in syntax-only prompt evaluation. No model promotion or installed-runtime qualification."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "compile_route_request",
-          "sha256": "d6a1a33f71ec248e0b24f75e8aefe265b741c1e8ee48d71a9b36bdaa8c854aa7",
+          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -131989,9 +132013,15 @@
           "symbol": "test_saved_research_sources_keep_their_text_and_match_only_named_subjects",
           "sha256": "711069b9857536dc5d0fdeecb8b98633875703a0afb346aef3637833d14003ec",
           "basis": "Replays the four frozen development packets and checks provenance."
+        },
+        {
+          "path": "tests/unit/test_ollama_cpu_route.py",
+          "sha256": "f9901905a7e80ee3e51d4a2d9cd28ec163ce4576212ffffaee69b5eb83262965",
+          "symbol": "test_short_context_retains_frozen_answer_sources_and_operator_constraints",
+          "basis": "The structured synthesis context keeps the frozen evidence, answer check and operator constraints."
         }
       ],
-      "assessment": "Recipient rendering/token budgeting, typed envelopes and model-aware prompt compilation exist. A universal deterministic PromptCompiler/ContextEngine with full semantic final eligibility remains incomplete. T05-B/R7.1 follow-on: Carries source-linked user context into subsequent model packets and checks context epochs before admitting an external effect. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. A reviewed synthesis context profile preserves all source quotes and links literal subject IDs to current controller-prepared facts.",
+      "assessment": "Recipient rendering/token budgeting, typed envelopes and model-aware prompt compilation exist. A universal deterministic PromptCompiler/ContextEngine with full semantic final eligibility remains incomplete. T05-B/R7.1 follow-on: Carries source-linked user context into subsequent model packets and checks context epochs before admitting an external effect. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. A reviewed synthesis context profile preserves all source quotes and links literal subject IDs to current controller-prepared facts. A reviewed compact synthesis context can omit intermediary reasoning while retaining the factual answer check and operator constraints.",
       "support_scope": "Current exact packet/template and bounded proposal contracts; source syntax is not authority. T05-B/R7.1 follow-on: Changed facts retain source/principal/hash/revision and remain distinct from independently verified tool evidence. Stale generated evidence questions require reassessment; prompt recompilation cannot replay a sent call.",
       "remaining": [
         "Qualify deterministic manifests, compaction, semantic meaning and every model/context producer",
@@ -132558,7 +132588,7 @@
         {
           "path": "src/potbot/controller/operation_checks.py",
           "symbol": "OperationChecks",
-          "sha256": "b5e4dc0edb154754071c6f7556bf28be2053579ac688bafc69143ea1b615edf7",
+          "sha256": "fd7e100a49da9818cbf0e01270e1171d2d2874d56856819983aab9604ec4d190",
           "symbol_sha256": "248fe1877eb0a23d8045bd2be6c0dd7072b1f82208e6f5dbb5252452a9d22620",
           "basis": "Existing worker checks enforce exact selected canonical metadata and installed port compatibility. U04-T follow-on: Existing worker checks enforce exact selected canonical metadata and installed port compatibility."
         }
