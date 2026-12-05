@@ -1,7 +1,7 @@
 """Versioned, bounded opt-in Ollama benchmark transport; no production RPC route.
 
 The v1 profile is immutable. A changed generation policy requires another
-profile/backend version and a separately frozen experiment, never silent tuning.
+profile or a named variant and a separately frozen experiment.
 Server manifest/residency checks are declarations, not weight attestation.
 """
 
@@ -22,6 +22,26 @@ from potbot.evaluation.agentic_ollama_process import (
     finish_ollama_process_memory,
     snapshot_ollama_process,
 )
+from potbot.evaluation.agentic_qwen import (
+    QwenAtomicPrompt,
+    qwen_atomic_profile,
+    validate_qwen_target,
+)
+from potbot.evaluation.checked_synthesis_bench import QWEN_WORKFLOW_ARMS, QwenWorkflowPrompt
+from potbot.models.providers.contracts import (
+    OLLAMA_CPU_PROVIDER,
+    ProviderRequest,
+    ProviderSelection,
+)
+from potbot.models.providers.ollama_cpu import (
+    CPU_OPTIONS,
+    DEFAULT_SEED,
+    DEFAULT_TEMPERATURE,
+    GENERATION_SETTINGS,
+    ollama_cpu_chat_body,
+    parse_ollama_cpu_completion,
+)
+from potbot.models.qwen_workflow import QWEN_WORKFLOW_VARIANT
 
 if TYPE_CHECKING:
     from potbot.evaluation.agentic_model_bench import Generation, ModelTarget
@@ -30,9 +50,9 @@ if TYPE_CHECKING:
 BACKEND = OLLAMA_BACKEND
 
 
-def transport_profile() -> dict[str, Any]:
+def transport_profile(*, qwen_atomic: bool = False, qwen_workflow: bool = False) -> dict[str, Any]:
     """Fresh detached identity; imports and plan preparation never contact a model."""
-    return {
+    profile: dict[str, Any] = {
         "schema": "potbot.ollama-benchmark/1",
         "think": False,
         "temperature": 0,
@@ -46,6 +66,17 @@ def transport_profile() -> dict[str, Any]:
         "automatic_retry": False,
         "manifest_before_and_residency_after": True,
     }
+    if qwen_atomic:
+        profile["variant_override"] = qwen_atomic_profile()
+    if qwen_workflow:
+        profile["workflow_profile"] = {
+            "variant": QWEN_WORKFLOW_VARIANT,
+            "arms": list(QWEN_WORKFLOW_ARMS),
+            **GENERATION_SETTINGS,
+            "options": {**CPU_OPTIONS, "temperature": DEFAULT_TEMPERATURE, "seed": DEFAULT_SEED},
+            "response_schema": "compiled_workflow_contract",
+        }
+    return profile
 
 
 def expected_manifest(revision: str) -> str:
@@ -106,6 +137,46 @@ def generate_ollama(
         raise InvalidInputError("Not a versioned native Ollama benchmark target")
     base, digest = validate_ollama_url(target.base_url), expected_manifest(target.revision)
     profile = transport_profile()
+    format_fields: dict[str, Any] = {}
+    if isinstance(prompt, QwenAtomicPrompt):
+        validate_qwen_target(target)
+        if prompt.model != target.model:
+            raise InvalidInputError("Qwen atomic prompt differs from its target model")
+        schema = prompt.response_schema()
+        if schema is not None:
+            format_fields["format"] = schema
+    workflow_request = None
+    if isinstance(prompt, QwenWorkflowPrompt):
+        if prompt.model != target.model:
+            raise InvalidInputError("Qwen workflow prompt differs from its target model")
+        workflow_request = ProviderRequest(
+            ProviderSelection(OLLAMA_CPU_PROVIDER, target.model),
+            prompt=prompt.user,
+            system=prompt.system,
+            max_output_tokens=target.max_output_tokens,
+            response_format="json_schema",
+            output_spec=prompt.output_spec,
+            ollama_manifest_sha256=digest,
+        )
+        body = ollama_cpu_chat_body(workflow_request)
+    else:
+        body = {
+            "model": target.model,
+            "messages": [
+                {"role": "system", "content": prompt.system},
+                {"role": "user", "content": prompt.user},
+            ],
+            "stream": False,
+            "think": False,
+            "keep_alive": profile["keep_alive"],
+            **format_fields,
+            "options": {
+                "temperature": profile["temperature"],
+                "seed": profile["seed"],
+                "num_ctx": profile["num_ctx"],
+                "num_predict": target.max_output_tokens,
+            },
+        }
     listener = snapshot_ollama_process(base) if measure_process_memory else None
     started = time.monotonic()
     deadline = started + profile["timeout_seconds"]
@@ -123,28 +194,7 @@ def generate_ollama(
         )
         if len(matched) != 1 or matched[0].get("digest") != digest:
             raise InvalidInputError("Installed Ollama manifest differs from the frozen target")
-        reply = _json(
-            client,
-            "POST",
-            base + "/chat",
-            deadline,
-            {
-                "model": target.model,
-                "messages": [
-                    {"role": "system", "content": prompt.system},
-                    {"role": "user", "content": prompt.user},
-                ],
-                "stream": False,
-                "think": False,
-                "keep_alive": profile["keep_alive"],
-                "options": {
-                    "temperature": profile["temperature"],
-                    "seed": profile["seed"],
-                    "num_ctx": profile["num_ctx"],
-                    "num_predict": target.max_output_tokens,
-                },
-            },
-        )
+        reply = _json(client, "POST", base + "/chat", deadline, body)
         message = reply.get("message") if isinstance(reply, dict) else None
         if (
             not isinstance(reply, dict)
@@ -165,6 +215,8 @@ def generate_ollama(
         deployment = None
         completed_at = time.monotonic()
         if reply["model"] == target.model:
+            if workflow_request is not None:
+                parse_ollama_cpu_completion(workflow_request, reply)
             resident = _json(client, "GET", base + "/ps", deadline)
             rows = resident.get("models") if isinstance(resident, dict) else None
             loaded = (
@@ -174,6 +226,10 @@ def generate_ollama(
             )
             if len(loaded) != 1 or loaded[0].get("digest") != digest:
                 raise InvalidInputError("Loaded Ollama manifest differs from the frozen target")
+            if workflow_request is not None and (
+                type(loaded[0].get("size_vram")) is not int or loaded[0]["size_vram"] != 0
+            ):
+                raise InvalidInputError("Qwen workflow benchmark requires CPU residency")
             completed_at = time.monotonic()
             process_memory = (
                 finish_ollama_process_memory(base, digest, listener)

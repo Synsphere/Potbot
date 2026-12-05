@@ -38,10 +38,12 @@ from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.agentic_monitor import HealthEvent, review_health_events
 from potbot.evaluation.agentic_ollama_process import PROCESS_PROFILE_KEY
 from potbot.evaluation.agentic_qualification_policy import POLICY_KEY
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
 from potbot.evaluation.agentic_reviewers import PROTECTED_REVIEW_KEY
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_ARMS,
+    QWEN_WORKFLOW_ARMS,
     BenchmarkVariant,
     check_matrix,
 )
@@ -478,6 +480,9 @@ def _experiment_admission(
             raise InvalidInputError(
                 "Checked comparisons require their exact frozen experiment plan"
             )
+        qwen_arms = (QWEN_ATOMIC_VARIANT, *QWEN_WORKFLOW_ARMS)
+        if set(qwen_arms).intersection(variants) and getattr(args, "command", "run") == "run":
+            raise InvalidInputError("Qwen comparisons require their exact frozen experiment plan")
         if getattr(args, "shadow_policy", None) is not None:
             raise InvalidInputError("shadow criteria require their frozen experiment plan")
         if getattr(args, "holdout_release", None) is not None:
@@ -788,7 +793,12 @@ def _execute(
     if any(m.backend == "loopback_ollama_v1" for m in models):
         from potbot.evaluation.agentic_ollama_transport import transport_profile
 
-        report["transport_profiles"] = {"loopback_ollama_v1": transport_profile()}
+        report["transport_profiles"] = {
+            "loopback_ollama_v1": transport_profile(
+                qwen_atomic=QWEN_ATOMIC_VARIANT in variants,
+                qwen_workflow=bool(set(QWEN_WORKFLOW_ARMS).intersection(variants)),
+            )
+        }
     from potbot.evaluation.agentic_openai_profile import profile_for_target
 
     openai_profiles = {m.id: p for m in models if (p := profile_for_target(m)) is not None}

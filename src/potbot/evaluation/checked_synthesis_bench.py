@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, Literal, cast
 
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, validate_qwen_matrix
 from potbot.evaluation.research_context_bench import (
     RESEARCH_ARMS,
     JudgmentSpec,
@@ -23,6 +24,11 @@ from potbot.models.prompt_compiler import (
     PromptVariant,
     compile_reasoning_prompt,
 )
+from potbot.models.qwen_workflow import (
+    QWEN_WORKFLOW_VARIANT,
+    SMALL_QWEN_MODELS,
+    compact_qwen_packet,
+)
 from potbot.models.reasoning_fact_check import fact_answer_schema, fact_check
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
 
@@ -31,11 +37,28 @@ if TYPE_CHECKING:
 
 BenchmarkVariant = (
     PromptVariant
-    | Literal["checked_baseline", "checked_feedback", "research_raw", "research_prepared"]
+    | Literal[
+        "checked_baseline",
+        "checked_feedback",
+        "research_raw",
+        "research_prepared",
+        "qwen_atomic_v1",
+        "qwen_workflow_wrapped_v1",
+        "qwen_workflow_v1",
+    ]
 )
 CHECKED_ARMS = ("checked_baseline", "checked_feedback")
 SCHEMA_ARMS = (*CHECKED_ARMS, *RESEARCH_ARMS)
-BENCHMARK_VARIANTS = ("generic", "family", "model_role", *SCHEMA_ARMS)
+QWEN_WORKFLOW_WRAPPED = "qwen_workflow_wrapped_v1"
+QWEN_WORKFLOW_ARMS = (QWEN_WORKFLOW_WRAPPED, QWEN_WORKFLOW_VARIANT)
+BENCHMARK_VARIANTS = (
+    "generic",
+    "family",
+    "model_role",
+    *SCHEMA_ARMS,
+    QWEN_ATOMIC_VARIANT,
+    *QWEN_WORKFLOW_ARMS,
+)
 FACT_GRADER = "checked_facts_v1"
 CHECKED_TRANSPORT = "loopback-checked-schema-v1"
 _ATOMIC_KIND = "verify_workflow_output"
@@ -81,6 +104,23 @@ def case_facts(case: RoleCase) -> dict[str, Any]:
 
 
 def check_matrix(suite: RoleSuite, models: Sequence[ModelTarget], variants: Sequence[str]) -> bool:
+    if set(QWEN_WORKFLOW_ARMS).intersection(variants):
+        if (
+            QWEN_WORKFLOW_VARIANT not in variants
+            or set(variants) - set(QWEN_WORKFLOW_ARMS)
+            or any(
+                model.model not in SMALL_QWEN_MODELS or model.backend != "loopback_ollama_v1"
+                for model in models
+            )
+        ):
+            raise InvalidInputError(
+                "Native Qwen workflow benchmarks require checked synthesis targets"
+            )
+        for case in suite.cases:
+            case_facts(case)
+        return False
+    if QWEN_ATOMIC_VARIANT in variants:
+        validate_qwen_matrix(suite, models)
     research = bool(set(RESEARCH_ARMS).intersection(variants)) or any(
         is_research_case(case) for case in suite.cases
     )
@@ -140,6 +180,39 @@ def compile_checked(model: str, case: RoleCase, arm: str) -> CheckedPrompt:
         prompt.prompt_version,
         prompt.identity,
         spec,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class QwenWorkflowPrompt(CompiledPrompt):
+    output_spec: ReasoningOutputSpec
+
+
+def compile_qwen_workflow(model: str, case: RoleCase, arm: str) -> QwenWorkflowPrompt:
+    if model not in SMALL_QWEN_MODELS:
+        raise InvalidInputError("Native Qwen workflow benchmarking requires a supported model")
+    case_facts(case)
+    original = compile_checked(model, case, "checked_baseline")
+    assert isinstance(original.output_spec, ReasoningOutputSpec)
+    user = (
+        compact_qwen_packet(model, original.user) if arm == QWEN_WORKFLOW_VARIANT else original.user
+    )
+    return QwenWorkflowPrompt(
+        original.role,
+        model,
+        original.system,
+        user,
+        original.profile,
+        arm,
+        content_hash(
+            {
+                "variant": arm,
+                "compiled_prompt": original.identity,
+                "user": user,
+                "output_schema": original.output_spec.fingerprint,
+            }
+        ),
+        original.output_spec,
     )
 
 

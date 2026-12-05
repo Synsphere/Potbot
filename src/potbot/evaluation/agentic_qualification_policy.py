@@ -12,9 +12,11 @@ from potbot.evaluation.agentic_ollama_process import validate_process_memory_tar
 if TYPE_CHECKING:
     from potbot.evaluation.agentic_model_bench import ModelTarget
 
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
+
 POLICY_KEY = "deployment_qualification_policy"
 POLICY_SCHEMA = "potbot.deployment-qualification-policy/1"
-_VARIANTS = {"generic", "family", "model_role"}
+_VARIANTS = {"generic", "family", "model_role", QWEN_ATOMIC_VARIANT}
 
 
 def require(condition: bool, message: str) -> None:

@@ -24,12 +24,15 @@ from potbot.evaluation.agentic_ollama_measurements import (
     summarise_ollama_deployment,
     validate_ollama_deployment_binding,
 )
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, compile_qwen_atomic
 from potbot.evaluation.checked_synthesis_bench import (
     FACT_GRADER,
+    QWEN_WORKFLOW_ARMS,
     SCHEMA_ARMS,
     BenchmarkVariant,
     case_facts,
     compile_checked,
+    compile_qwen_workflow,
 )
 from potbot.evaluation.research_context_bench import is_research_case
 from potbot.models.prompt_compiler import (
@@ -92,6 +95,11 @@ _MAP_ROLE: dict[str, ReasoningRole] = {
     "assumption": "investigator",
 }
 _BENCH_VERSION = "agentic-role-benchmark-v1"
+JUDGE_TASK_PREFIX = (
+    "Assess which candidate best satisfies the task. The two anonymous answers "
+    "must be judged by verifiable correctness, not rhetorical confidence. "
+    "Return JSON with exactly a 'choice' field equal to 'A' or 'B'.\nTask: "
+)
 _MAX_OUTPUT_CHARS = 65536
 _JSON_CODE_BLOCK = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n```", re.DOTALL)
 _JSON_PAYLOAD_GRADER = "json_subset_payload"
@@ -362,6 +370,10 @@ def rubric_score(case: RoleCase, output: str) -> float:
 
 
 def prompt_for_case(model: str, case: RoleCase, variant: BenchmarkVariant) -> CompiledPrompt:
+    if variant in QWEN_WORKFLOW_ARMS:
+        return compile_qwen_workflow(model, case, variant)
+    if variant == QWEN_ATOMIC_VARIANT:
+        return compile_qwen_atomic(model, case)
     if case.grader == FACT_GRADER or variant in SCHEMA_ARMS or is_research_case(case):
         return compile_checked(model, case, variant)
     task = case.task
@@ -871,12 +883,7 @@ def judge_case(
     return RoleCase(
         id=case_id + ("-reverse" if reverse else "-forward"),
         role="judge",
-        task=(
-            "Assess which candidate best satisfies the task. The two anonymous answers "
-            "must be judged by verifiable correctness, not rhetorical confidence. "
-            "Return JSON with exactly a 'choice' field equal to 'A' or 'B'.\n"
-            f"Task: {task}\nCandidate A: {a}\nCandidate B: {b}"
-        ),
+        task=f"{JUDGE_TASK_PREFIX}{task}\nCandidate A: {a}\nCandidate B: {b}",
         grader="json_subset",
         expected={"choice": winner},
     )

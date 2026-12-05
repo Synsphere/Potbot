@@ -34,6 +34,7 @@ _ROLES: frozenset[ReasoningRole] = frozenset(
     ("hypothesis_generator", "critic", "investigator", "steering_evaluator", "synthesizer")
 )
 _PROMPT_VERSION = "model-aware-reasoning-v1"
+REASONING_PACKET_PREFIX = "Authoritative task and evidence packet (JSON data):\n"
 _FAMILY_GUIDANCE = {
     "gemma3": "Keep the instruction compact; deployment renders system text in the first user turn.",
     "gemma4": "Use the exact installed tokenizer for native reasoning and tool control.",
@@ -327,7 +328,7 @@ def compile_reasoning_prompt(
     if context_profile == CHECKED_FACTS_ONLY:
         version = CHECKED_FACTS_ONLY
     # No raw model tokenizer delimiters, tool call syntax or private thinking tags.
-    user = "Authoritative task and evidence packet (JSON data):\n" + encoded
+    user = REASONING_PACKET_PREFIX + encoded
     identity_body = {
         "version": version,
         "variant": variant,

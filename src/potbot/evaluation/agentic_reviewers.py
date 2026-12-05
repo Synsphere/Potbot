@@ -24,6 +24,7 @@ from potbot.evaluation.agentic_model_bench import (
     judge_case,
     vars_case,
 )
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
 from potbot.evaluation.checked_synthesis_bench import BenchmarkVariant
 from potbot.models.envelopes import strict_json
 
@@ -270,7 +271,7 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
             "Protected reviewer release identity differs",
         )
     _require(
-        bundle["source_variant"] in {"generic", "family", "model_role"}
+        bundle["source_variant"] in {"generic", "family", "model_role", QWEN_ATOMIC_VARIANT}
         and type(bundle["source_trial"]) is int
         and 1 <= bundle["source_trial"] <= 5,
         "Invalid reviewer source cell",

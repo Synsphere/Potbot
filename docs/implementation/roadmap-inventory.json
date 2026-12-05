@@ -1359,6 +1359,13 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/implementation/media/r7-3-m-qwen-workflow-tuning.png",
+      "sha256": "a60664392d5ec00a18da196d37bd5c077f50b690c4fd0e6305023925b6e79ee1",
+      "bytes": 41469,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/implementation/media/remote-workspace-foundation.svg",
       "sha256": "73d2ccec3f744c49b449d39626bee026d54a2d5e09e6418c6e3203da01d19358",
       "bytes": 3626,
@@ -1711,6 +1718,16 @@
       "text_sha256": "aacdc18864a86b979cb2645ea497f83e2d7cfa57a2319b7424ef365ee0fb3daf",
       "characters": 7744,
       "lines": 69,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/r7-3-m-qwen-workflow-tuning.md",
+      "sha256": "33fe8f7181cc8b118beb2f5e92c46819fc5d34ffb793fea8deb74e5e297c2e27",
+      "bytes": 4589,
+      "kind": "narrative_text",
+      "text_sha256": "33fe8f7181cc8b118beb2f5e92c46819fc5d34ffb793fea8deb74e5e297c2e27",
+      "characters": 4534,
+      "lines": 44,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37771,7 +37788,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "6f7cd488bb77591bedaa3bae0f7c0e0edc5185d613e288ca0ccae95b76e5d0d5",
+  "review_sha256": "76a0f3389b1caa1c533d75440354af88126582c3819e4dffb18ff4695e71e21e",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118613,6 +118630,36 @@
       ]
     },
     {
+      "source": "docs/implementation/r7-3-m-qwen-workflow-tuning.md",
+      "locator": "line:1-6",
+      "sha256": "d140d25ad7d0e78cf21da8d72b61f0dcd48a5478b3a4233c9bf6e0c2c5d13bf8",
+      "excerpt": "# R7.3-M Qwen workflow tuning\n\nPotbot's normal Ollama policy uses a compact task and data packet for `qwen2.5-coder:1.5b`, `qwen3.5:0.8b`, and `qwen3.5:2b`. The",
+      "review_families": [
+        "audit",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-m-qwen-workflow-tuning.md",
+      "locator": "line:7-24",
+      "sha256": "31f51cd3cd32d0611e3c49f4e76ba1e956665618f877507a5a4d079128c87061",
+      "excerpt": "## What worked on the installed models\n\n| Model | Atomic diagnostic | Checked research, original \u00e2\u2020\u2019 compact | Observed input tokens, original \u00e2\u2020\u2019 compact |\n| -",
+      "review_families": [
+        "audit",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-m-qwen-workflow-tuning.md",
+      "locator": "line:25-44",
+      "sha256": "41eb91745033d53d90656910d778a6a4a79d51fece82f5dac7a05236aca976fd",
+      "excerpt": "## Benchmark the production layout\n\nUse an independently graded checked synthesis suite with `verify_workflow_output` as the atomic kind. Pin each native Ollama",
+      "review_families": [
+        "audit",
+        "evaluation"
+      ]
+    },
+    {
       "source": "docs/implementation/r7-4-a-offline-routing-shadow.md",
       "locator": "line:1-24",
       "sha256": "6d6fda626bc97c6bea21d79c7be0f1b71dfad567fa6dcff7796268abad0ebd6b",
@@ -131975,7 +132022,7 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "9886542072a819cd1924bf6bf963cade41d0c51a0d10d41104df9e3a0745c21c",
+          "sha256": "2344f0638ee6dc0e77e66858ff3bb91d4fc375faca6ce24f02e923ab5fc748ec",
           "symbol": "ollama_cpu_events",
           "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage."
         }
@@ -132161,7 +132208,7 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "PromptProfile",
-          "sha256": "95c7e2002c7d33c31e2f9607989f6f8e08569b682f61ec841ca71da3c71bd70a",
+          "sha256": "9b37bc3b12784b988ee3aafdb9a6705a2a0e2de0334940132bd280dd57277ec4",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -132174,7 +132221,7 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "compile_reasoning_prompt",
-          "sha256": "95c7e2002c7d33c31e2f9607989f6f8e08569b682f61ec841ca71da3c71bd70a",
+          "sha256": "9b37bc3b12784b988ee3aafdb9a6705a2a0e2de0334940132bd280dd57277ec4",
           "basis": "Reviewed persistent baseline-only shadow decisions, authenticated separate reviewer, exact signed job binding, database-clock and revocation fencing, no replay, and explicitly opt-in syntax-only prompt evaluation. No model promotion or installed-runtime qualification."
         },
         {
@@ -133710,7 +133757,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "ModelTarget",
-          "sha256": "7ef86bc3ede14386c26ab3995d88b1a9bfdef2167d0c823568edbd0ad2db1961",
+          "sha256": "c9e4695b678d0675dec0d83b80c9425137b3bee5cd9ca6159f9407bf2cf6163c",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -133796,13 +133843,13 @@
         {
           "path": "src/potbot/evaluation/agentic_reviewers.py",
           "symbol": "build_reviewer_bundle",
-          "sha256": "22535b9f8ab0b93eb431fab19034752b03c017581ccddc48f49f475f98f56493",
+          "sha256": "89b1a712bc50213bda2da38ad5215413d3d1241e7039f478f1afa5518d7f168b",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
           "path": "src/potbot/evaluation/agentic_reviewers.py",
           "symbol": "calibrate_reviewers",
-          "sha256": "22535b9f8ab0b93eb431fab19034752b03c017581ccddc48f49f475f98f56493",
+          "sha256": "89b1a712bc50213bda2da38ad5215413d3d1241e7039f478f1afa5518d7f168b",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
@@ -133814,7 +133861,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "returned_model_identity",
-          "sha256": "7ef86bc3ede14386c26ab3995d88b1a9bfdef2167d0c823568edbd0ad2db1961",
+          "sha256": "c9e4695b678d0675dec0d83b80c9425137b3bee5cd9ca6159f9407bf2cf6163c",
           "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing."
         },
         {
@@ -133832,19 +133879,19 @@
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "freeze_atomic_experiment",
-          "sha256": "1a4b731f821e4737ef4726ba94e94fca36f502cb60c8ed8f0869ed53266302ee",
+          "sha256": "d6b40ec2c192d3b92d622efc34d87955cb9d6c128e17e67c09ff90598729afdb",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "audit_atomic_experiment",
-          "sha256": "1a4b731f821e4737ef4726ba94e94fca36f502cb60c8ed8f0869ed53266302ee",
+          "sha256": "d6b40ec2c192d3b92d622efc34d87955cb9d6c128e17e67c09ff90598729afdb",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "5cc6e4990baebc1cc289116bd508590ac510d8a56458b2ca650625f0e3e70fd4",
+          "sha256": "eba7baa7dc85f6cf745efc2d706ab8002df487a0a67638795d17abefaf0fda92",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
@@ -133862,13 +133909,13 @@
         {
           "path": "src/potbot/evaluation/agentic_ollama_transport.py",
           "symbol": "generate_ollama",
-          "sha256": "2f1c3d33d89d08899f3a6e27c7a11cbff8777d94c6345071b058b37704dc71e2",
+          "sha256": "c3d8eeb2b4a920a895be4502ea185d982edac30fa5a3ac95eef1156b336222cc",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
           "path": "src/potbot/evaluation/agentic_ollama_transport.py",
           "symbol": "transport_profile",
-          "sha256": "2f1c3d33d89d08899f3a6e27c7a11cbff8777d94c6345071b058b37704dc71e2",
+          "sha256": "c3d8eeb2b4a920a895be4502ea185d982edac30fa5a3ac95eef1156b336222cc",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -133880,7 +133927,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_transport.py",
           "symbol": "BenchmarkTransport",
-          "sha256": "08d83d669075f6636fa142db74b046e52ffa57e2529f88c02f7adf709557e012",
+          "sha256": "361637aa7fb539ba0fbf9fd4108f00909b92f2ce09b12b6437a49fc93f651d9f",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -133940,7 +133987,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "rubric_score",
-          "sha256": "7ef86bc3ede14386c26ab3995d88b1a9bfdef2167d0c823568edbd0ad2db1961",
+          "sha256": "c9e4695b678d0675dec0d83b80c9425137b3bee5cd9ca6159f9407bf2cf6163c",
           "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules."
         },
         {
@@ -133983,7 +134030,31 @@
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
           "symbol": "release_qualification_policy",
           "basis": "Binds the comparison design and the independent observer pin to the signed holdout protocol.",
-          "sha256": "36be9cf47d1f5acbe1922e016c9d9b7e54a425f7a0b312865f96b49bf0189150"
+          "sha256": "d988f37e5a2b44953b651b0c8a2cdda0b13805647673a7d4d8fa8e16d2f1a4f6"
+        },
+        {
+          "path": "src/potbot/models/qwen_workflow.py",
+          "symbol": "compact_qwen_packet",
+          "basis": "Preserves the exact task, evidence and constraints when rendering a small-model prompt.",
+          "sha256": "e6fc66429e964b1be98843c9682ff32be96eeddf7c8d4a76632859bb7fce7480"
+        },
+        {
+          "path": "src/potbot/evaluation/agentic_qwen.py",
+          "symbol": "compile_qwen_atomic",
+          "basis": "Projects explicitly supported atomic evidence and anonymous review cases with fixed recipes.",
+          "sha256": "da085892c81557c38e852c923947504ab7928c9ab282ac7bf6fe2db2ac47ef85"
+        },
+        {
+          "path": "src/potbot/evaluation/checked_synthesis_bench.py",
+          "symbol": "compile_qwen_workflow",
+          "basis": "Compiles the production-style checked synthesis packet with the same role schema.",
+          "sha256": "021ccf2a2abfbb1ec0388be9e98ad6e7f5360bed89b26edd18de3e2b71e904fd"
+        },
+        {
+          "path": "src/potbot/models/providers/ollama_cpu.py",
+          "symbol": "ollama_cpu_chat_body",
+          "basis": "Owns the request payload used by both checked live generation and the workflow benchmark.",
+          "sha256": "2344f0638ee6dc0e77e66858ff3bb91d4fc375faca6ce24f02e923ab5fc748ec"
         }
       ],
       "tests": [
@@ -134305,6 +134376,18 @@
           "symbol": "test_signed_study_regrades_specialist_and_both_reviewer_orders",
           "basis": "Uses the benchmark CLI with signed synthetic gold, both reviewer orientations and device evidence.",
           "sha256": "0b37df6b93b45c8ea8a1055c55e02f6ab1a8634cfc657e35d0bf9476f44d01f3"
+        },
+        {
+          "path": "tests/unit/test_agentic_qwen.py",
+          "symbol": "test_tuned_report_retains_exact_settings_and_regrades_normally",
+          "basis": "Binds a specific native experimental recipe to the frozen comparison and regrader.",
+          "sha256": "68bdf4987d3679c1b773ed0b8e68827a8ffb6b65d5d7e773c723ff1024f08aeb"
+        },
+        {
+          "path": "tests/unit/test_qwen_workflow.py",
+          "symbol": "test_normal_workflow_and_its_benchmark_send_the_same_prompt_and_api_settings",
+          "basis": "Checks matching production and benchmark chat requests across all three tags.",
+          "sha256": "9b4df24d84c1b4cbcea09c67ab68723cf4fd1f6844471033f449625e31051616"
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",

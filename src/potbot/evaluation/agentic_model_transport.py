@@ -16,7 +16,13 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
-from potbot.evaluation.checked_synthesis_bench import CHECKED_TRANSPORT, CheckedPrompt
+from potbot.evaluation.agentic_ollama_measurements import OLLAMA_BACKEND
+from potbot.evaluation.agentic_qwen import QwenAtomicPrompt
+from potbot.evaluation.checked_synthesis_bench import (
+    CHECKED_TRANSPORT,
+    CheckedPrompt,
+    QwenWorkflowPrompt,
+)
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.providers import (
     HostedProviderClient,
@@ -91,6 +97,11 @@ class BenchmarkTransport:
 
         if isinstance(prompt, CheckedPrompt) and target.backend != "loopback_openai":
             raise InvalidInputError("Checked benchmark requests require the local schema transport")
+        if (
+            isinstance(prompt, (QwenAtomicPrompt, QwenWorkflowPrompt))
+            and target.backend != OLLAMA_BACKEND
+        ):
+            raise InvalidInputError("Qwen prompts require the native Ollama transport")
         if target.backend == "deterministic":
             from potbot.evaluation.agentic_reference import generate_reference
 

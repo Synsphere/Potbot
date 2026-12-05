@@ -339,6 +339,7 @@ class HostedInferenceGateway:
             "input_token_allowance": input_allowance,
             "input_accounting": "conservative_byte_estimate",
         }
+        request_hash = content_hash(descriptor)
         with self._lock(context, identity):
             with self.database.transaction(context) as conn:
                 old = conn.execute(
@@ -347,10 +348,21 @@ class HostedInferenceGateway:
                     (context.workspace_id, identity),
                 ).fetchone()
                 if old is not None:
-                    if (
-                        old["request_hash"] != content_hash(descriptor)
-                        or old["policy_hash"] != self.policy.fingerprint
-                    ):
+                    matches = old["request_hash"] == request_hash
+                    if not matches and local_cpu and request.prompt != lease.input["prompt"]:
+                        # Older invocations used the original compiled packet.
+                        # Recognize that hash only to read or reconcile its prior state.
+                        original, allowance, _ = self.policy.request(
+                            selection, lease.input, output_spec=output_spec, legacy_qwen_packet=True
+                        )
+                        matches = old["request_hash"] == content_hash(
+                            {
+                                **descriptor,
+                                "generation": original.to_dict(),
+                                "input_token_allowance": allowance,
+                            }
+                        )
+                    if not matches or old["policy_hash"] != self.policy.fingerprint:
                         raise RevisionConflictError(
                             "A hosted operation cannot change its frozen request or policy."
                         )
@@ -385,7 +397,7 @@ class HostedInferenceGateway:
                         lease.job_id,
                         lease.episode_id,
                         ordinal,
-                        content_hash(descriptor),
+                        request_hash,
                         self.policy.fingerprint,
                         Jsonb(descriptor),
                         Jsonb(self.policy.to_dict()),
@@ -401,7 +413,7 @@ class HostedInferenceGateway:
                     identity,
                     "prepared",
                     {
-                        "request_hash": content_hash(descriptor),
+                        "request_hash": request_hash,
                         "policy_hash": self.policy.fingerprint,
                     },
                 )
