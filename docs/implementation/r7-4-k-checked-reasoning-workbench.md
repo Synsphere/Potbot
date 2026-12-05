@@ -45,6 +45,25 @@ Set `allow_hosted_disclosure` to true only when the operator approves sending th
 
 Potbot verifies the original retained citation and checks the current task contract, repository snapshot, semantic pin, information-need revision and applicable publication freshness. The run freezes at most 1,024 UTF-8 bytes per excerpt as untrusted data with content digests. The prompt receives the selected excerpts and opaque provenance digests. Exact restart or start retry reuses the frozen data without fetching or reopening the source. To revise the plan or add evidence after freezing it, start a separate run with a new UUID. The compatibility chat investigator retains its existing prompt inbox.
 
+## Use a local CPU model
+
+Run Ollama on the worker host at `127.0.0.1:11438` with cloud features disabled and its model store inside the project. Add an exact model rule to the worker's existing provider policy.
+
+```json
+{
+  "provider": "ollama",
+  "model": "qwen3.5:0.8b",
+  "roles": ["reasoning"],
+  "input_microunits_per_million": 0,
+  "output_microunits_per_million": 0,
+  "ollama_manifest_sha256": "<digest from the local model registry>"
+}
+```
+
+Use the live model's 64-character SHA-256 digest from `/api/tags`. The local rule can run with `allow_prompt_disclosure` disabled. The worker checks the model identity before sending the request, then checks the model's CPU residency before accepting the answer and accounting. Use the same reviewed policy for the controller and its job worker.
+
+For [verified synthesis](r7-4-j-verified-synthesis.md), the `checked_facts_only_v1` context profile keeps the frozen answer check, evidence and operator constraints while omitting intermediate reasoning notes. Pin it in the approved prompt recipe for the smaller model and compare its correctness and usage on matched inputs.
+
 ## Verification
 
 Disposable PostgreSQL tests drive all three roles through the operator adapter, restart, reject a stale advance, and recover the original settled synthesis. Negative tests fence cancellation before provider dispatch and preserve an indeterminate hold after reply loss. A separate research fixture settles a synthetic T05 retrieval, admits its exact excerpt to the compiled prompt, and refuses foreign, altered and stale citations. The frontend tests exercise request and response bounds, operator scope and single-send behavior. Hosted replies in these checks are fixtures.

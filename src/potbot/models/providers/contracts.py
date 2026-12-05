@@ -14,12 +14,15 @@ if TYPE_CHECKING:
     from potbot.models.reasoning_schema import ReasoningOutputSpec
 
 PROVIDERS = ("anthropic", "openai", "xai", "gemini", "evolink")
+OLLAMA_CPU_PROVIDER = "ollama"
+OLLAMA_CPU_ORIGIN = "http://127.0.0.1:11438"
 DEFAULT_PROTOCOLS = {
     "anthropic": "messages",
     "openai": "responses",
     "xai": "responses",
     "gemini": "gemini",
     "evolink": "chat_completions",
+    OLLAMA_CPU_PROVIDER: "ollama_chat",
 }
 ALLOWED_PROTOCOLS = {
     "anthropic": {"messages"},
@@ -27,6 +30,7 @@ ALLOWED_PROTOCOLS = {
     "xai": {"responses", "chat_completions"},
     "gemini": {"gemini"},
     "evolink": {"responses", "chat_completions", "messages", "gemini"},
+    OLLAMA_CPU_PROVIDER: {"ollama_chat"},
 }
 ORIGINS = {
     "anthropic": "https://api.anthropic.com",
@@ -75,8 +79,8 @@ def default_protocol(provider: str, model: str) -> str:
 
 
 def provider_name(value: object) -> str:
-    if not isinstance(value, str) or value not in PROVIDERS:
-        raise InvalidInputError("Unknown hosted model provider.")
+    if not isinstance(value, str) or value not in (*PROVIDERS, OLLAMA_CPU_PROVIDER):
+        raise InvalidInputError("Unknown model provider.")
     return value
 
 
@@ -117,7 +121,7 @@ class ProviderSelection:
 
     @property
     def origin(self) -> str:
-        return ORIGINS[self.provider]
+        return OLLAMA_CPU_ORIGIN if self.provider == OLLAMA_CPU_PROVIDER else ORIGINS[self.provider]
 
     @property
     def credential_ref(self) -> str:
@@ -141,10 +145,21 @@ class ProviderRequest:
     response_format: str = "text"
     reasoning_effort: str | None = None
     output_spec: ReasoningOutputSpec | None = None
+    ollama_manifest_sha256: str | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.selection, ProviderSelection):
             raise InvalidInputError("A typed hosted model selection is required.")
+        if self.selection.provider == OLLAMA_CPU_PROVIDER and (
+            not isinstance(self.ollama_manifest_sha256, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", self.ollama_manifest_sha256)
+        ):
+            raise InvalidInputError("Ollama generation requires an exact registry manifest digest.")
+        if (
+            self.selection.provider != OLLAMA_CPU_PROVIDER
+            and self.ollama_manifest_sha256 is not None
+        ):
+            raise InvalidInputError("The Ollama manifest pin requires an Ollama model selection.")
         if self.response_format not in {"text", "json_object", "json_schema"}:
             raise InvalidInputError("Unsupported hosted response format.")
         if self.response_format == "json_schema" or self.output_spec is not None:
@@ -153,16 +168,16 @@ class ProviderRequest:
             if (
                 self.response_format != "json_schema"
                 or not isinstance(self.output_spec, ReasoningOutputSpec)
-                or self.selection.provider != "openai"
-                or self.selection.protocol not in {"responses", "chat_completions"}
+                or self.selection.provider not in {"openai", OLLAMA_CPU_PROVIDER}
             ):
                 raise InvalidInputError(
-                    "Structured reasoning requires a trusted role schema and a native OpenAI protocol."
+                    "Structured reasoning requires a trusted role schema and a supported model protocol."
                 )
         if self.response_format == "json_object" and self.selection.protocol not in {
             "responses",
             "chat_completions",
             "gemini",
+            "ollama_chat",
         }:
             raise InvalidInputError("The selected protocol cannot enforce native JSON output.")
         _text(self.prompt)
@@ -233,6 +248,8 @@ class ProviderRequest:
         schema = self.response_schema
         if schema is not None:
             value["response_schema"] = schema
+        if self.ollama_manifest_sha256 is not None:
+            value["ollama_manifest_sha256"] = self.ollama_manifest_sha256
         return value
 
 

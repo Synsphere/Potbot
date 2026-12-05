@@ -1,0 +1,194 @@
+"""Pinned CPU generation through a dedicated local Ollama listener."""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable, Iterator
+from typing import TYPE_CHECKING, Any
+
+from potbot.domain.errors import InvalidInputError
+from potbot.models.providers.contracts import (
+    OLLAMA_CPU_ORIGIN,
+    ProviderAPIError,
+    ProviderCompleted,
+    ProviderEvent,
+    ProviderRequest,
+    ProviderTextDelta,
+    ProviderUsage,
+)
+from potbot.models.providers.protocols import parse_json
+
+if TYPE_CHECKING:
+    import httpx
+
+CONTEXT_TOKENS = 8192
+
+
+def _json(
+    client: httpx.Client,
+    method: str,
+    path: str,
+    deadline: float,
+    cancelled: Callable[[], bool],
+    *,
+    maximum: int,
+    dispatched: bool,
+    data: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    import httpx
+
+    def remaining() -> float:
+        if cancelled():
+            raise ProviderAPIError("cancelled", dispatched=dispatched)
+        seconds = deadline - time.monotonic()
+        if seconds <= 0:
+            raise ProviderAPIError("deadline_exceeded", dispatched=dispatched)
+        return seconds
+
+    timeout = remaining()
+    try:
+        with client.stream(
+            method,
+            OLLAMA_CPU_ORIGIN + path,
+            json=data,
+            headers={"Accept": "application/json"},
+            follow_redirects=False,
+            timeout=httpx.Timeout(timeout, connect=min(2, timeout)),
+        ) as response:
+            remaining()
+            if response.status_code != 200:
+                raise ProviderAPIError(
+                    "local_model_http_error",
+                    dispatched=dispatched,
+                    status_code=response.status_code,
+                )
+            body = bytearray()
+            for chunk in response.iter_bytes():
+                remaining()
+                body.extend(chunk)
+                if len(body) > maximum:
+                    raise ProviderAPIError("provider_response_too_large", dispatched=dispatched)
+            remaining()
+    except httpx.TimeoutException:
+        raise ProviderAPIError("provider_timeout", dispatched=dispatched) from None
+    except httpx.HTTPError:
+        raise ProviderAPIError("provider_connection_error", dispatched=dispatched) from None
+    try:
+        return parse_json(bytes(body))
+    except ProviderAPIError:
+        raise ProviderAPIError("invalid_provider_json", dispatched=dispatched) from None
+
+
+def _selection(
+    client: httpx.Client,
+    request: ProviderRequest,
+    path: str,
+    deadline: float,
+    cancelled: Callable[[], bool],
+) -> None:
+    dispatched = path == "/api/ps"
+    available = _json(
+        client, "GET", path, deadline, cancelled, maximum=256 * 1024, dispatched=dispatched
+    ).get("models")
+    if not isinstance(available, list):
+        raise ProviderAPIError("invalid_local_model_inventory", dispatched=dispatched)
+    selected = [
+        entry
+        for entry in available
+        if isinstance(entry, dict) and entry.get("name") == request.selection.model
+    ]
+    if (
+        len(selected) != 1
+        or not isinstance(selected[0].get("digest"), str)
+        or selected[0]["digest"].removeprefix("sha256:") != request.ollama_manifest_sha256
+    ):
+        raise ProviderAPIError("unverified_local_model_identity", dispatched=dispatched)
+    if dispatched and (
+        type(selected[0].get("size_vram")) is not int or selected[0]["size_vram"] != 0
+    ):
+        raise ProviderAPIError("unverified_cpu_residency", dispatched=True)
+
+
+def check_ollama_model(client: httpx.Client, request: ProviderRequest) -> None:
+    """Qualify endpoint and manifest visibility without requesting generation."""
+    _selection(client, request, "/api/tags", time.monotonic() + 3, lambda: False)
+
+
+def ollama_cpu_events(
+    client: httpx.Client, request: ProviderRequest, cancelled: Callable[[], bool]
+) -> Iterator[ProviderEvent]:
+    # UTF-8 bytes bound the candidate text conservatively. Keep headroom for
+    # the pinned model's role formatting and requested completion.
+    if (
+        len(request.prompt.encode()) + len(request.system.encode()) + request.max_output_tokens
+        > CONTEXT_TOKENS - 512
+    ):
+        raise ProviderAPIError("local_model_context_limit", dispatched=False)
+    deadline = time.monotonic() + request.timeout_seconds
+    _selection(client, request, "/api/tags", deadline, cancelled)
+    messages = [{"role": "user", "content": request.prompt}]
+    if request.system:
+        messages.insert(0, {"role": "system", "content": request.system})
+    sampling = {
+        "temperature": 0.0 if request.temperature is None else request.temperature,
+        "seed": 0 if request.seed is None else request.seed,
+    }
+    if request.top_p is not None:
+        sampling["top_p"] = request.top_p
+    body: dict[str, Any] = {
+        "model": request.selection.model,
+        "messages": messages,
+        "stream": False,
+        "think": False,
+        "keep_alive": "1m",
+        "options": {
+            **sampling,
+            "num_ctx": CONTEXT_TOKENS,
+            "num_gpu": 0,
+            "num_thread": 1,
+            "num_predict": request.max_output_tokens,
+        },
+    }
+    if request.response_schema is not None:
+        body["format"] = request.response_schema["schema"]
+    elif request.response_format == "json_object":
+        body["format"] = "json"
+    if cancelled():
+        raise ProviderAPIError("cancelled", dispatched=False)
+    result = _json(
+        client,
+        "POST",
+        "/api/chat",
+        deadline,
+        cancelled,
+        maximum=request.max_response_bytes * 4 + 65536,
+        dispatched=True,
+        data=body,
+    )
+    message = result.get("message")
+    reason = result.get("done_reason")
+    prompt_tokens, output_tokens = result.get("prompt_eval_count"), result.get("eval_count")
+    if (
+        result.get("model") != request.selection.model
+        or result.get("done") is not True
+        or reason not in ("stop", "length")
+        or not isinstance(message, dict)
+        or message.get("role") != "assistant"
+        or not isinstance(text := message.get("content"), str)
+        or type(prompt_tokens) is not int
+        or type(output_tokens) is not int
+        or not 0 < prompt_tokens < CONTEXT_TOKENS
+        or not 0 <= output_tokens <= request.max_output_tokens
+        or (output_tokens == 0 and bool(text))
+    ):
+        raise ProviderAPIError("invalid_provider_response", dispatched=True)
+    try:
+        if len(text.encode("utf-8")) > request.max_response_bytes:
+            raise ProviderAPIError("provider_output_limit", dispatched=True)
+        usage = ProviderUsage(prompt_tokens, output_tokens, prompt_tokens + output_tokens)
+    except (InvalidInputError, UnicodeError):
+        raise ProviderAPIError("invalid_provider_usage", dispatched=True) from None
+    _selection(client, request, "/api/ps", deadline, cancelled)
+    if text:
+        yield ProviderTextDelta(text)
+    yield ProviderCompleted(reason, usage, request.selection.model)

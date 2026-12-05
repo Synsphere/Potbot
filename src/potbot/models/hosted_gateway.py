@@ -34,8 +34,10 @@ from potbot.models.providers import (
     HostedProviderClient,
     ProviderAPIError,
     ProviderCompleted,
+    ProviderRequest,
     ProviderTextDelta,
 )
+from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 from potbot.models.stream_redaction import StreamingRedactor
 from potbot.persistence.database import Database
 from potbot.tools.secrets import CaptureRedactor
@@ -65,6 +67,29 @@ class HostedInferenceGateway:
         self.database, self.policy, self.secret_resolver = database, policy, secret_resolver
         self.http_client, self.protected_values = http_client, protected_values
         self.budgets, self.jobs = BudgetLedger(database), JobService(database)
+
+    def check_generation_access(self, request: ProviderRequest) -> None:
+        if request.selection.provider == OLLAMA_CPU_PROVIDER:
+            client = HostedProviderClient(
+                self.secret_resolver, http_client=self.http_client, authorize=self.policy.authorize
+            )
+            try:
+                client.check_local_model(request)
+            finally:
+                client.close()
+        self._credentials_and_redactor(request)
+
+    def _credentials_and_redactor(self, request: ProviderRequest) -> tuple[str, CaptureRedactor]:
+        key = (
+            ""
+            if request.selection.provider == OLLAMA_CPU_PROVIDER
+            else self.secret_resolver(request.selection.credential_ref)
+        )
+        credentials = (key,) if key else ()
+        redactor = CaptureRedactor(tuple(dict.fromkeys((*credentials, *self.protected_values))))
+        if any(pattern in request.disclosure_bytes for pattern in redactor.patterns):
+            raise ScopeDeniedError("A service credential cannot be disclosed in a model prompt.")
+        return key, redactor
 
     @staticmethod
     def operation_id(context: WorkspaceContext, lease: JobLease, ordinal: int) -> UUID:
@@ -284,6 +309,8 @@ class HostedInferenceGateway:
         selection = lease.selected_models[ordinal]
         try:
             output_spec = None
+            if selection["provider"] == OLLAMA_CPU_PROVIDER and lease.operation_check_id is None:
+                raise ScopeDeniedError("Local generation requires a checked research route.")
             if lease.operation_check_id is not None:
                 prior = self.jobs.operation_check(context, lease)
                 if prior is None:
@@ -300,13 +327,7 @@ class HostedInferenceGateway:
             request, input_allowance, rate = self.policy.request(
                 selection, lease.input, output_spec=output_spec
             )
-            key = self.secret_resolver(request.selection.credential_ref)
-            redactor = CaptureRedactor(tuple(dict.fromkeys((key, *self.protected_values))))
-            disclosure = request.disclosure_bytes
-            if any(pattern in disclosure for pattern in redactor.patterns):
-                raise ScopeDeniedError(
-                    "A service credential cannot be disclosed in a model prompt."
-                )
+            key, redactor = self._credentials_and_redactor(request)
         except DomainError as error:
             raise HostedAdmissionError(error) from None
         identity = self.operation_id(context, lease, ordinal)

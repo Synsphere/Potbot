@@ -7,6 +7,7 @@ job payloads cannot supply an endpoint, credential reference or pricing rule.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -14,7 +15,12 @@ from typing import TYPE_CHECKING, Any
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import content_hash
 from potbot.models.providers import ProviderRequest, ProviderSelection, ProviderUsage
-from potbot.models.providers.contracts import ALLOWED_PROTOCOLS, PROVIDERS, model_name
+from potbot.models.providers.contracts import (
+    ALLOWED_PROTOCOLS,
+    OLLAMA_CPU_PROVIDER,
+    model_name,
+    provider_name,
+)
 
 if TYPE_CHECKING:
     from potbot.models.reasoning_schema import ReasoningOutputSpec
@@ -34,6 +40,23 @@ class RateRule:
     output_microunits_per_million: int
     roles: tuple[str, ...] = ("reasoning", "coding")
     protocol: str | None = None
+    ollama_manifest_sha256: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.provider == OLLAMA_CPU_PROVIDER:
+            if (
+                self.model == "*"
+                or not isinstance(self.ollama_manifest_sha256, str)
+                or not re.fullmatch(r"[0-9a-f]{64}", self.ollama_manifest_sha256)
+                or self.input_microunits_per_million != 0
+                or self.output_microunits_per_million != 0
+                or self.roles != ("reasoning",)
+            ):
+                raise InvalidInputError(
+                    "An Ollama rule requires one exact model manifest, reasoning scope and zero fees."
+                )
+        elif self.ollama_manifest_sha256 is not None:
+            raise InvalidInputError("The Ollama manifest pin is only valid for an Ollama rule.")
 
     @classmethod
     def from_dict(cls, value: object) -> RateRule:
@@ -46,12 +69,10 @@ class RateRule:
         if (
             not isinstance(value, dict)
             or not required <= value.keys()
-            or set(value) - required - {"roles", "protocol"}
+            or set(value) - required - {"roles", "protocol", "ollama_manifest_sha256"}
         ):
             raise InvalidInputError("Provider rate rule has unsupported fields.")
-        provider = value["provider"]
-        if not isinstance(provider, str) or provider not in PROVIDERS:
-            raise InvalidInputError("Provider rate rule identifies an unknown provider.")
+        provider = provider_name(value["provider"])
         model = value["model"]
         if model != "*":
             model = model_name(model)
@@ -77,6 +98,7 @@ class RateRule:
             _integer(value["output_microunits_per_million"], "Output rate", 0, 10**12),
             tuple(roles),
             protocol,
+            value.get("ollama_manifest_sha256"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -87,6 +109,11 @@ class RateRule:
             "output_microunits_per_million": self.output_microunits_per_million,
             "roles": list(self.roles),
             "protocol": self.protocol,
+            **(
+                {"ollama_manifest_sha256": self.ollama_manifest_sha256}
+                if self.ollama_manifest_sha256 is not None
+                else {}
+            ),
         }
 
     def charge(
@@ -187,9 +214,11 @@ class HostedPolicy:
         return matches[0]
 
     def authorize(self, request: ProviderRequest) -> None:
-        if not self.allow_prompt_disclosure:
+        if request.selection.provider != OLLAMA_CPU_PROVIDER and not self.allow_prompt_disclosure:
             raise ScopeDeniedError("Hosted prompt disclosure is disabled by the operator policy.")
         rule = self.rule(request.selection.provider, request.selection.model)
+        if request.ollama_manifest_sha256 != rule.ollama_manifest_sha256:
+            raise ScopeDeniedError("The local model pin differs from the operator policy.")
         expected = ProviderSelection(
             request.selection.provider, request.selection.model, rule.protocol
         )
@@ -242,6 +271,7 @@ class HostedPolicy:
             seed=value.get("seed"),
             response_format="json_schema" if output_spec is not None else "text",
             output_spec=output_spec,
+            ollama_manifest_sha256=rule.ollama_manifest_sha256,
         )
         self.authorize(request)
         # Provider tokenizers and hidden template overhead are unavailable here.
