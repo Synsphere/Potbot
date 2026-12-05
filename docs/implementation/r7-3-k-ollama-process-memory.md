@@ -36,6 +36,8 @@ Windows reports the peak working set in bytes. Linux reports the kernel's `VmHWM
 
 An unavailable process, mismatched manifest or ambiguous runner leaves memory unknown and preserves the original quality outcome. Frozen audits report process coverage against planned attempts. The comparison remains advisory alongside the independent gold and deployment gates.
 
+For a signed comparison of independent specialist and reviewer runs with device-wide evidence, use the [protected deployment assessment](r7-3-l-protected-deployment-assessment.md).
+
 ## Example on the Windows CPU listener
 
 In two public JSON fixtures, the Qwen2.5 Coder 1.5B specialist peaked at 1,134.18 MiB and failed both checks. The deterministic reference passed both. The Qwen3.5 0.8B reviewer ran both orientations of each comparison, peaked at 1,766.31 MiB, and made two wrong-answer approvals across four verdicts.

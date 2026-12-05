@@ -24,6 +24,7 @@ from potbot.evaluation.agentic_ollama_process import (
     process_memory_profile,
     validate_process_memory_targets,
 )
+from potbot.evaluation.agentic_qualification_policy import POLICY_KEY
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
@@ -47,6 +48,7 @@ _OPTIONAL_EVIDENCE = {
     "gold_authentication",
     "holdout_development_suite",
     "holdout_release",
+    POLICY_KEY,
 }
 
 
@@ -148,6 +150,33 @@ def freeze_atomic_experiment(
         evidence=evidence,
         gold=gold,
     )
+    if evidence.get(POLICY_KEY) is not None:
+        _require(
+            holdout is not None and measure_process_memory,
+            "Deployment qualification needs a signed holdout and process observation",
+        )
+    from potbot.evaluation.agentic_reviewers import (
+        PROTECTED_REVIEW_KEY,
+        admit_reviewer_models,
+        reviewer_suite,
+    )
+
+    review = evidence.get("review_bundle")
+    protected_review = None
+    if isinstance(review, dict) and PROTECTED_REVIEW_KEY in review:
+        frozen_review, _, subjects = reviewer_suite(review)
+        _require(
+            holdout is None
+            and suite == frozen_review
+            and measure_process_memory
+            and len(models) == 1
+            and models[0].backend == "loopback_ollama_v1"
+            and models[0].roles == ("judge",),
+            "Protected review requires its exact measured local reviewer matrix",
+        )
+        admit_reviewer_models(models, subjects)
+        protected_review = review[PROTECTED_REVIEW_KEY]
+
     checked = check_matrix(suite, models, variants)
     kinds = {kind.name for kind in ATOMIC_KINDS}
     seen: set[str] = set()
@@ -200,6 +229,8 @@ def freeze_atomic_experiment(
     }
     if holdout is not None:
         payload["protected_holdout"] = holdout
+    if protected_review is not None:
+        payload[PROTECTED_REVIEW_KEY] = protected_review
     if measure_process_memory:
         payload[PROCESS_PROFILE_KEY] = process_memory_profile()
     if any(model.backend == "loopback_ollama_v1" for model in models):
@@ -279,8 +310,11 @@ def audit_atomic_experiment(
         evidence=evidence,
         execution_order=plan.get("execution_order", "shuffled"),
     )
+    from potbot.evaluation.agentic_reviewers import PROTECTED_REVIEW_KEY
+
     _require(
         isinstance(document, dict)
+        and document.get(PROTECTED_REVIEW_KEY) == rebuilt.get(PROTECTED_REVIEW_KEY)
         and document.get("experiment_plan_sha256") == rebuilt["plan_sha256"]
         and document.get("model_targets_sha256") == rebuilt["targets_sha256"]
         and document.get(PROCESS_PROFILE_KEY) == rebuilt.get(PROCESS_PROFILE_KEY),

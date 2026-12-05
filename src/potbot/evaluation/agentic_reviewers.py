@@ -31,6 +31,8 @@ _DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 _UNKNOWN = {"unknown", "unqualified", "latest"}
 _SCHEMA = "potbot.atomic-review-suite/1"
 _PROCESS_SCHEMA = "potbot.atomic-review-suite/2"
+_PROTECTED_SCHEMA = "potbot.atomic-review-suite/3"
+PROTECTED_REVIEW_KEY = "protected_review_release_sha256"
 
 
 def _require(condition: bool, message: str) -> None:
@@ -193,6 +195,17 @@ def build_reviewer_bundle(
     }
     if source_layers:
         payload.update(schema=_PROCESS_SCHEMA, subject_model_layers=source_layers)
+    if "protected_holdout" in document:
+        held = document["protected_holdout"]
+        _require(
+            isinstance(held, dict)
+            and isinstance(held.get("release_sha256"), str)
+            and _DIGEST.fullmatch(held["release_sha256"]) is not None,
+            "Protected reviewer inputs need the source holdout release digest",
+        )
+        payload.update(
+            schema=_PROTECTED_SCHEMA, protected_review_release_sha256=held["release_sha256"]
+        )
     return {**payload, "bundle_sha256": content_hash(payload)}
 
 
@@ -215,7 +228,12 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
         "automatic_routing_changes",
         "bundle_sha256",
     }
-    measured = isinstance(bundle, dict) and bundle.get("schema") == _PROCESS_SCHEMA
+    protected = isinstance(bundle, dict) and bundle.get("schema") == _PROTECTED_SCHEMA
+    measured = isinstance(bundle, dict) and (
+        bundle.get("schema") == _PROCESS_SCHEMA or (protected and "subject_model_layers" in bundle)
+    )
+    if protected:
+        fields.add(PROTECTED_REVIEW_KEY)
     if measured:
         fields.add("subject_model_layers")
     _require(
@@ -223,7 +241,7 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
     )
     assert isinstance(bundle, dict)
     _require(
-        bundle["schema"] == (_PROCESS_SCHEMA if measured else _SCHEMA)
+        (protected or bundle["schema"] == (_PROCESS_SCHEMA if measured else _SCHEMA))
         and bundle["qualified"] is False
         and bundle["gold_review_authenticated"] is False
         and type(bundle["automatic_routing_changes"]) is int
@@ -244,6 +262,12 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
         _require(
             isinstance(bundle[name], str) and _DIGEST.fullmatch(bundle[name]) is not None,
             "Reviewer provenance needs exact SHA-256 identities",
+        )
+    if protected:
+        release = bundle[PROTECTED_REVIEW_KEY]
+        _require(
+            isinstance(release, str) and _DIGEST.fullmatch(release) is not None,
+            "Protected reviewer release identity differs",
         )
     _require(
         bundle["source_variant"] in {"generic", "family", "model_role"}
@@ -412,7 +436,8 @@ def calibrate_reviewers(
     admit_reviewer_models(models, subjects)
     _require(
         isinstance(document, dict)
-        and document.get("review_bundle_sha256") == bundle["bundle_sha256"],
+        and document.get("review_bundle_sha256") == bundle["bundle_sha256"]
+        and document.get(PROTECTED_REVIEW_KEY) == bundle.get(PROTECTED_REVIEW_KEY),
         "Reviewer run did not retain this frozen bundle identity",
     )
     indexed = validated_atomic_observations(
