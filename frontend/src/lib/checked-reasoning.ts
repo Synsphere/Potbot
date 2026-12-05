@@ -22,9 +22,12 @@ export type StepLearning = {
   tasks: Record<string, { passed: number; failed: number }>;
   usage_comparison?: { metric: "provider_tokens" | "money_microunits"; matched_inputs: number; first_total: number; selected_total: number };
 };
+const contextProfiles = ["research_subjects_v1", "checked_step_feedback_v1", "checked_facts_only_v1"] as const;
+type ContextProfile = typeof contextProfiles[number];
+type StatusSource = "backend" | "workbench";
 export type StageModelChoice = {
   learning?: StepLearning;
-  selected_policy_id: string; candidates: { model: string; policy_id: string; context_profile?: string; status: "available" | "held" | "canary_only" }[];
+  selected_policy_id: string; candidates: { model: string; policy_id: string; context_profile?: ContextProfile; status: "available" | "held" | "canary_only" }[];
 };
 type ModelChoices = Partial<Record<Role, StageModelChoice>>;
 export type ReasoningStatus = {
@@ -143,11 +146,16 @@ function stageHistory(value: unknown): StepHistory[] | null {
   return result;
 }
 
-function stepLearning(value: unknown, ids: string[]): StepLearning | null {
+function stepLearning(value: unknown, ids: string[], source: StatusSource): StepLearning | null {
   const row = object(value), tasks = object(row?.tasks);
   const reason = learningReasons.find(item => item === row?.reason);
-  if (!reason || row?.sample_window !== 32 || !tasks || Object.keys(tasks).length !== ids.length ||
-      ((reason === "comparison_trial" || reason === "repeated_input_trial") && (!hash(row.trial_key) || !hash(row.trial_scope)))) return null;
+  if (!row || !reason || !tasks || Object.keys(tasks).length !== ids.length) return null;
+  if (source === "backend") {
+    if (row.sample_window !== 32 || ((reason === "comparison_trial" || reason === "repeated_input_trial") &&
+        (!hash(row.trial_key) || !hash(row.trial_scope)))) return null;
+  } else if (Object.keys(row).some(key => !["reason", "tasks", "usage_comparison"].includes(key))) {
+    return null;
+  }
   const result: StepLearning = { reason, tasks: {} };
   let total = 0;
   for (const id of ids) {
@@ -170,7 +178,7 @@ function stepLearning(value: unknown, ids: string[]): StepLearning | null {
   return total <= 32 ? result : null;
 }
 
-function modelChoices(value: unknown): ModelChoices | null {
+function modelChoices(value: unknown, source: StatusSource): ModelChoices | null {
   const rows = object(value);
   if (!rows || Object.keys(rows).some(k => !REASONING_ROLES.some(role => role === k))) return null;
   const result: ModelChoices = {};
@@ -185,14 +193,14 @@ function modelChoices(value: unknown): ModelChoices | null {
       if (!option || !uuid(option.policy_id) || typeof option.model !== "string" ||
           !option.model || option.model.length > 512 || (option.status !== "available" &&
           option.status !== "held" && option.status !== "canary_only")) return null;
-      const profile = option.context_profile;
-      if (profile !== undefined && profile !== "research_subjects_v1" && profile !== "checked_step_feedback_v1") return null;
+      const profile = contextProfiles.find(value => value === option.context_profile);
+      if (option.context_profile !== undefined && !profile) return null;
       candidates.push({ model: option.model, policy_id: option.policy_id, status: option.status,
-        ...(typeof profile === "string" ? { context_profile: profile } : {}) });
+        ...(profile ? { context_profile: profile } : {}) });
     }
     const available = candidates.filter(c => c.status === "available").map(c => c.policy_id);
     if (new Set(candidates.map(c => c.policy_id)).size !== candidates.length || !available.includes(row.selected_policy_id)) return null;
-    const learned = Object.hasOwn(row, "learning") ? stepLearning(row.learning, available) : null;
+    const learned = Object.hasOwn(row, "learning") ? stepLearning(row.learning, available, source) : null;
     if (Object.hasOwn(row, "learning") && !learned) return null;
     const failureChoice = learned?.reason === "verified_alternative" || learned?.reason === "comparison_trial";
     const resourceChoice = learned?.reason === "repeated_input_trial" || learned?.reason === "lower_verified_cost" ||
@@ -210,7 +218,7 @@ function modelChoices(value: unknown): ModelChoices | null {
   return result;
 }
 
-export function reasoningStatus(value: unknown, runId: string): ReasoningStatus | null {
+export function reasoningStatus(value: unknown, runId: string, source: StatusSource = "backend"): ReasoningStatus | null {
   const row = object(value), index = row?.stage_index, state = row?.state;
   if (!row || !uuid(row.run_id) || row.run_id !== runId ||
       (state !== "active" && state !== "completed" && state !== "blocked" && state !== "interrupted") ||
@@ -227,7 +235,7 @@ export function reasoningStatus(value: unknown, runId: string): ReasoningStatus 
     if (!record) return null;
     completed.push(record);
   }
-  const history = stageHistory(row.step_history), choices = modelChoices(row.model_choices);
+  const history = stageHistory(row.step_history), choices = modelChoices(row.model_choices, source);
   if ((Object.hasOwn(row, "step_history") && !history) || (Object.hasOwn(row, "model_choices") && !choices)) return null;
   const constraints = guidanceConstraints(row.operator_constraints);
   if (Object.hasOwn(row, "operator_constraints") && (!constraints || (index !== 1 && index !== 2))) return null;

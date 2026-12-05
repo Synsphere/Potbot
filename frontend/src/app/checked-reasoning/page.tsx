@@ -116,7 +116,7 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
           throw new Error("Result scope changed");
         setResult(original);
       } else {
-        const observed = reasoningStatus(raw, runId);
+        const observed = reasoningStatus(raw, runId, "workbench");
         if (!observed) throw new Error("Status scope changed");
         if (observed.stage_index !== status?.stage_index || observed.operator_constraints) setGuidanceDraft("");
         setStatus(observed);
