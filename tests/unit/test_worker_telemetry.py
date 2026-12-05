@@ -285,6 +285,7 @@ def test_final_audit_receipt_requires_cgroup_release_and_trace_end(
             cgroup_root=cgroup_root,
             max_trace_bytes=1 << 20,
             scoped_taskstats=None,
+            monitor_shutdown_seconds=10.0,
         ),
         uuid4(),
         uuid4(),
@@ -307,6 +308,15 @@ def test_final_audit_receipt_requires_cgroup_release_and_trace_end(
         },
         close=lambda: None,
     )
+    teardown = []
+    monitor._thread = SimpleNamespace(
+        join=lambda *, timeout: teardown.append(("sampler", timeout, monitor._stop.is_set())),
+        is_alive=lambda: False,
+    )
+    monitor._scoped_launch = SimpleNamespace(close=lambda: teardown.append(("launcher",)))
+    monkeypatch.setattr(
+        module, "_wait_for_scoped_trace_shutdown", lambda *_: teardown.append(("trace",))
+    )
     trace = "1793000000.0001 getpid() = 121 <0.0001>\n"
     if terminal:
         trace += "1793000000.0002 +++ exited with 0 +++\n"
@@ -314,6 +324,7 @@ def test_final_audit_receipt_requires_cgroup_release_and_trace_end(
     trace_path.write_text(trace)
     trace_path.chmod(0o644)
     assert monitor.finish(confirmed_stopped=True) is (released and terminal)
+    assert teardown == [("sampler", 10.0, True), ("launcher",), ("trace",)]
     assert trace_path.stat().st_mode & 0o777 == 0o600
     receipt = json.loads((monitor.path / "lifetime.json").read_text())
     assert receipt["audit_complete"] is (released and terminal)

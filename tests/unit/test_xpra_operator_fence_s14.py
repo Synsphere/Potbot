@@ -93,13 +93,19 @@ def test_healthy_session_keeps_display(types_fixture):
     client = Client(ws)
     display = Display(ws)
     apps = Apps()
+    exits = []
     with module.XpraOperatorFence(
-        attachment=client, display=display, applications=apps, check_interval_seconds=0.05
+        attachment=client,
+        display=display,
+        applications=apps,
+        check_interval_seconds=0.05,
+        on_fenced=lambda: exits.append(True),
     ) as fencer:
         assert fencer.require_healthy()["epoch"] == "a"
         time.sleep(0.07)
         assert not fencer.fenced
     assert display.calls == apps.calls == 0
+    assert exits == []
 
 
 def test_owner_failure_stops_apps_and_display_once(types_fixture):
@@ -164,7 +170,13 @@ def test_concurrent_health_requests_only_teardown_once(types_fixture):
     client = Client(ws)
     display = Display(ws)
     apps = Apps()
-    fencer = module.XpraOperatorFence(attachment=client, display=display, applications=apps)
+    exits = []
+    fencer = module.XpraOperatorFence(
+        attachment=client,
+        display=display,
+        applications=apps,
+        on_fenced=lambda: exits.append((apps.calls, display.calls)),
+    )
     client.online = False
     threads = [threading.Thread(target=fencer.healthy) for _ in range(16)]
     for t in threads:
@@ -172,3 +184,4 @@ def test_concurrent_health_requests_only_teardown_once(types_fixture):
     for t in threads:
         t.join()
     assert fencer.fenced and apps.calls == display.calls == 1
+    assert exits == [(1, 1)]

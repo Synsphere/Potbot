@@ -412,6 +412,7 @@ class WorkerMonitorConfig:
     sample_seconds: float = 0.2
     scoped_taskstats: ScopedTaskstatsClient | None = field(default=None, repr=False, compare=False)
     scoped_launcher: Path | None = None
+    monitor_shutdown_seconds: float = 3.0
 
     def __post_init__(self) -> None:
         _private_root(self.audit_root)
@@ -448,11 +449,14 @@ class WorkerMonitorConfig:
         if (
             not 1024 * 1024 <= self.max_trace_bytes <= 4 * 1024**3
             or not 0.05 <= self.sample_seconds <= 2
+            or not 1 <= self.monitor_shutdown_seconds <= 15
         ):
             raise ValueError("worker monitor limits invalid")
 
     @classmethod
-    def from_environment(cls, *, scoped_worker: bool = False) -> WorkerMonitorConfig:
+    def from_environment(
+        cls, *, scoped_worker: bool = False, monitor_shutdown_seconds: float = 3.0
+    ) -> WorkerMonitorConfig:
         root, cgroup, tracer, helper, tracer_sha, helper_sha = (
             os.environ.get(key)
             for key in (
@@ -477,6 +481,7 @@ class WorkerMonitorConfig:
             tracer_sha,
             helper_sha,
             scoped_launcher=Path(launcher) if launcher else None,
+            monitor_shutdown_seconds=monitor_shutdown_seconds,
         )
 
 
@@ -825,13 +830,14 @@ class WorkerMonitorSession:
 
     def finish(self, *, confirmed_stopped: bool) -> bool:
         lifetime: dict[str, Any] | None = None
-        if self._scoped_launch is not None:
-            self._scoped_launch.close()
+        # Let in-flight sampling finish before shutting down its scoped dependencies.
         self._stop.set()
         if self._thread:
-            self._thread.join(timeout=3)
+            self._thread.join(timeout=self.config.monitor_shutdown_seconds)
             if self._thread.is_alive():
                 self._fault = "monitor_unresponsive"
+        if self._scoped_launch is not None:
+            self._scoped_launch.close()
         try:
             if self._scoped_launch is not None and self._kernel is not None:
                 _wait_for_scoped_trace_shutdown(self.cgroup, self._kernel)

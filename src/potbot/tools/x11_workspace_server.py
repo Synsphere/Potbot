@@ -15,6 +15,7 @@ import json
 import os
 import re
 import secrets
+import stat
 import subprocess
 import threading
 import time
@@ -116,6 +117,64 @@ class WorkspaceXServer:
                 os.close(fd)
         raise XpraBridgeError("no private X11 display available")
 
+    def _session_document(self, display: str) -> dict[str, object]:
+        return {
+            "schema_version": 3,
+            "workspace_id": str(self.workspace_id),
+            "display": display,
+            "socket_path": f"/tmp/.X11-unix/X{display[1:]}",
+            "xauthority": str(self.auth_file),
+            "transport": "xpra-native-binary",
+            "frame_transport": "xpra-html5",
+        }
+
+    def _reconcile_inactive_receipt(self) -> None:
+        # The caller holds the workspace runtime lock. Recover only our
+        # ephemeral metadata, leaving X sockets, logs and foreign state alone.
+        message = "stale workspace Xpra session requires reconciliation"
+        try:
+            fd = os.open(self.session_file, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            return
+        except OSError:
+            raise XpraBridgeError(message) from None
+        try:
+            with os.fdopen(fd, "rb") as source:
+                meta = os.fstat(source.fileno())
+                if (
+                    not stat.S_ISREG(meta.st_mode)
+                    or stat.S_IMODE(meta.st_mode) != 0o600
+                    or meta.st_uid != os.getuid()
+                    or meta.st_nlink != 1
+                    or not 0 < meta.st_size <= 2048
+                ):
+                    raise ValueError()
+                record = json.loads(source.read(2049))
+            display = record.get("display") if isinstance(record, dict) else None
+            if (
+                not isinstance(display, str)
+                or not re.fullmatch(r":[1-9][0-9]{2}", display)
+                or record != self._session_document(display)
+            ):
+                raise ValueError()
+            x_socket = f"/tmp/.X11-unix/X{display[1:]}"
+            if os.path.lexists(x_socket) or os.path.lexists(f"/tmp/.X{display[1:]}-lock"):
+                raise ValueError()
+            with open("/proc/net/unix", encoding="utf-8", errors="surrogateescape") as live_sockets:
+                entries = (line.split(maxsplit=7) for line in live_sockets)
+                if any(
+                    fields[7].strip() in (x_socket, "@" + x_socket)
+                    for fields in entries
+                    if len(fields) == 8
+                ):
+                    raise ValueError()
+            current = self.session_file.lstat()
+            if not os.path.samestat(current, meta) or current.st_ctime_ns != meta.st_ctime_ns:
+                raise ValueError()
+            self.session_file.unlink()
+        except (OSError, ValueError):
+            raise XpraBridgeError(message) from None
+
     def start(self) -> None:
         if self._xpra is not None:
             raise XpraBridgeError("workspace Xpra session already started")
@@ -134,9 +193,8 @@ class WorkspaceXServer:
             self._runtime_lock = None
             raise XpraBridgeError("another Xpra session owns this workspace") from None
         try:
+            self._reconcile_inactive_receipt()
             self.display_number = self._claim_display()
-            if self.session_file.exists():
-                raise XpraBridgeError("stale workspace Xpra session requires reconciliation")
             self.auth_file.unlink(missing_ok=True)
             result = subprocess.run(
                 [
@@ -196,17 +254,7 @@ class WorkspaceXServer:
                 gui_audit_factory=self.gui_audit_factory,
             )
             self._xpra.start()
-            payload = json.dumps(
-                {
-                    "schema_version": 3,
-                    "workspace_id": str(self.workspace_id),
-                    "display": self.display,
-                    "socket_path": str(self.socket_path),
-                    "xauthority": str(self.auth_file),
-                    "transport": "xpra-native-binary",
-                    "frame_transport": "xpra-html5",
-                }
-            )
+            payload = json.dumps(self._session_document(self.display))
             fd = os.open(
                 self.session_file, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600
             )
@@ -737,6 +785,12 @@ def main(argv: list[str] | None = None) -> int:
     apps = None
     operator_fence = None
     closed = False
+    http_server: uvicorn.Server
+
+    def retire_fenced_bridge() -> None:
+        # Exit only after the owner-loss guard has fenced apps and stopped the display.
+        # The existing supervisor can then start a new, independently admitted bridge.
+        http_server.should_exit = True
 
     def stop_owned() -> None:
         nonlocal closed
@@ -774,16 +828,28 @@ def main(argv: list[str] | None = None) -> int:
                     attachment=attachment,
                     display=server,
                     applications=apps,
-                ).start()
+                    on_fenced=retire_fenced_bridge,
+                )
         elif os.environ.get("POTBOT_OPERATOR_REQUIRED") == "1":
             raise XpraBridgeError("managed Xpra requires a pinned applications policy")
+        app = create_app(
+            server, token, args.browser_origin, apps, operator_fence, lifespan=lifespan
+        )
+        http_server = uvicorn.Server(
+            uvicorn.Config(
+                app,
+                host="127.0.0.1",
+                port=args.port,
+                access_log=False,
+                timeout_graceful_shutdown=10,
+            )
+        )
+        if operator_fence is not None:
+            operator_fence.start()
         server.start()
         if operator_fence is not None:
             operator_fence.display_started()
             operator_fence.require_healthy()
-        app = create_app(
-            server, token, args.browser_origin, apps, operator_fence, lifespan=lifespan
-        )
         print(
             json.dumps(
                 {
@@ -795,10 +861,10 @@ def main(argv: list[str] | None = None) -> int:
             ),
             flush=True,
         )
-        uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+        http_server.run()
     finally:
         stop_owned()
-    return 0
+    return 1 if operator_fence is not None and operator_fence.fenced else 0
 
 
 if __name__ == "__main__":

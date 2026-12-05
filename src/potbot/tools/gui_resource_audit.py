@@ -155,7 +155,9 @@ class GuiAuditFactory:
     ) -> GuiAuditFactory:
         # Host-only environment chosen by the service manager, not guest input.
         return cls(
-            config=WorkerMonitorConfig.from_environment(scoped_worker=True),
+            config=WorkerMonitorConfig.from_environment(
+                scoped_worker=True, monitor_shutdown_seconds=10.0
+            ),
             runtime=runtime,
             workspace_id=workspace_id,
             principal_id=principal_id,

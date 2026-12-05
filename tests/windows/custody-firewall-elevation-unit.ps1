@@ -125,7 +125,10 @@ public sealed class PotbotFirewallTestProcess : IDisposable {
         $oldOut = [Console]::Out; $oldError = [Console]::Error
         try {
             [Console]::SetOut($output); [Console]::SetError($errorOutput)
-            $code = Invoke-FirewallElevation 'encoded' ('potbot-firewall-' + ('a' * 32)) 1
+            # Cold Windows runners can spend a second on first-use PowerShell and .NET setup.
+            # Keep the short deadline for the deliberately blocked read.
+            $timeout = if ($Scenario -eq 'stall') { 1 } else { 10 }
+            $code = Invoke-FirewallElevation 'encoded' ('potbot-firewall-' + ('a' * 32)) $timeout
             Assert-True $script:TestPipe.WasDisposed 'Pipe was not disposed'
             if ($script:LaunchMode -eq 'child') {
                 Assert-True $script:TestProcess.WasDisposed 'Process handle was not disposed'

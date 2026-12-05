@@ -39,13 +39,15 @@ export async function appProxy(request: Request, op: "list" | "start" | "attach"
   }
   const tail = op === "list" || op === "start" ? "" : `/${sessionId}/${op}`;
   const endpoint = `/v1/xpra/apps${tail}`;
+  // Native startup and audited shutdown can outlast the interactive inventory deadline.
+  const timeout = op === "start" || op === "terminate" ? 30_000 : 7000;
   try {
     const response = await fetch(config.base + endpoint, {
       method: op === "list" ? "GET" : "POST", redirect: "error", cache: "no-store",
       headers: { Authorization: `Bearer ${config.secret}`,
                  ...(op === "start" ? { "Content-Type": "application/json" } : {}) },
       ...(op === "start" ? { body: JSON.stringify({kind}) } : {}),
-      signal: AbortSignal.timeout(7000),
+      signal: AbortSignal.timeout(timeout),
     });
     if (response.status === 503) return safeError("Workspace launcher is not configured.", 503);
     if (response.status === 404) return safeError("Application session not found.", 404);

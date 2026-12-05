@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import socket
 from pathlib import Path
 from uuid import uuid4
 
@@ -217,3 +218,46 @@ def test_restart_rejects_unknown_socket_directory_files(tmp_path: Path, fake_xpr
     unknown.unlink()
     server.start()
     server.stop()
+
+
+@pytest.mark.parametrize("state", ("inactive", "foreign", "listening"))
+def test_restart_reconciles_only_an_inactive_owned_display_receipt(
+    tmp_path: Path, fake_xpra: Path, state: str
+) -> None:
+    require_xauth()
+    root = tmp_path / "receipt"
+    root.mkdir()
+    workspace = uuid4()
+    first = WorkspaceXServer(workspace, root, xpra_executable=str(fake_xpra))
+    second = WorkspaceXServer(workspace, root, xpra_executable=str(fake_xpra))
+    first.start()
+    receipt = json.loads(first.session_file.read_bytes())
+    authority = first.auth_file.read_bytes()
+    ticket = first.ticket()
+    address = str(first.socket_path)
+    first.stop()
+    if state == "foreign":
+        receipt["workspace_id"] = str(uuid4())
+    previous = json.dumps(receipt).encode()
+    first.session_file.write_bytes(previous)
+    first.session_file.chmod(0o600)
+    first.auth_file.write_bytes(authority)
+    first.auth_file.chmod(0o600)
+
+    with socket.socket(socket.AF_UNIX) as listener:
+        if state == "listening":
+            listener.bind("\0" + address)
+            listener.listen()
+        try:
+            if state == "inactive":
+                second.start()
+                assert second.xpra_protocol_socket.is_socket()
+                assert second.auth_file.read_bytes() != authority
+                assert not second.consume_ticket(ticket)
+            else:
+                with pytest.raises(XpraBridgeError, match="requires reconciliation"):
+                    second.start()
+                assert second.session_file.read_bytes() == previous
+                assert second.auth_file.read_bytes() == authority
+        finally:
+            second.stop()

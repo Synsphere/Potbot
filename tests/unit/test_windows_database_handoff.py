@@ -141,7 +141,7 @@ def test_guest_probe_uses_only_environment_for_credentials(monkeypatch, success,
         assert secret not in " ".join(command)
         assert options["env"] is environment
         assert options["stdin"] == subprocess.DEVNULL
-        assert options["timeout"] == 20
+        assert options["timeout"] == 60
         return SimpleNamespace(
             returncode=0 if success else 1,
             stdout=json.dumps(
@@ -169,6 +169,24 @@ def test_guest_probe_uses_only_environment_for_credentials(monkeypatch, success,
         output = capsys.readouterr()
         assert secret not in output.out + output.err
         assert "database-failed" in output.out
+
+
+def test_guest_process_timeout_uses_the_existing_restart_policy(monkeypatch, capsys):
+    manager = SimpleNamespace(command=lambda python, args: [python, *args])
+
+    def invoke(command, **options):
+        assert options["timeout"] == 60
+        raise subprocess.TimeoutExpired(command, options["timeout"], stderr="private probe output")
+
+    monkeypatch.setattr(runtime.subprocess, "run", invoke)
+    with pytest.raises(CapabilityUnavailableError, match="database probe timed out") as error:
+        runtime._probe_wsl_database(manager, "/venv/bin/python", {})
+    observed = capsys.readouterr()
+    assert observed.out.splitlines() == [
+        "POTBOT_CORE_STAGE=database-health",
+        "POTBOT_CORE_STAGE=runtime-failed",
+    ]
+    assert "private probe output" not in str(error.value) + observed.err
 
 
 def test_actual_probe_hides_driver_error_details():

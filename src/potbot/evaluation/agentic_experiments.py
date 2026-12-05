@@ -35,6 +35,7 @@ _EVIDENCE = {
     "deployment_bindings",
     "review_bundle",
 }
+_OPTIONAL_EVIDENCE = {"shadow_policy", "gold_trust", "gold_authentication"}
 
 
 def _require(condition: bool, message: str) -> None:
@@ -104,13 +105,21 @@ def freeze_atomic_experiment(
         "Invalid frozen experiment bounds",
     )
     _require(
-        isinstance(evidence, dict) and _EVIDENCE <= set(evidence) <= _EVIDENCE | {"shadow_policy"},
+        isinstance(evidence, dict) and _EVIDENCE <= set(evidence) <= _EVIDENCE | _OPTIONAL_EVIDENCE,
         "Experiment evidence must declare every supported binding",
     )
     if evidence.get("shadow_policy") is not None:
         from potbot.evaluation.agentic_shadow import validate_shadow_policy
 
         validate_shadow_policy(evidence["shadow_policy"], suite, models, variants)
+    from potbot.evaluation.agentic_gold_authentication import authenticated_experiment_review
+
+    gold = authenticated_experiment_review(suite, evidence)
+    if gold is not None:
+        _require(
+            gold["authentication"]["agreement_authenticated"],
+            "Authenticated gold is incomplete or conflicting",
+        )
     checked = check_matrix(suite, models, variants)
     kinds = {kind.name for kind in ATOMIC_KINDS}
     seen: set[str] = set()
@@ -156,8 +165,7 @@ def freeze_atomic_experiment(
         "evidence_sha256": {
             key: content_hash(evidence[key]) if evidence[key] is not None else None
             for key in sorted(
-                _EVIDENCE
-                | ({"shadow_policy"} if evidence.get("shadow_policy") is not None else set())
+                _EVIDENCE | {key for key in _OPTIONAL_EVIDENCE if evidence.get(key) is not None}
             )
         },
         "cells": cells,
@@ -244,6 +252,14 @@ def audit_atomic_experiment(
         and document.get("model_targets_sha256") == rebuilt["targets_sha256"],
         "Report is not bound to this frozen experiment",
     )
+    from potbot.evaluation.agentic_gold_authentication import authenticated_experiment_review
+
+    gold = authenticated_experiment_review(suite, evidence)
+    if gold is not None:
+        _require(
+            canonical_json(document.get("candidate_dataset_review")) == canonical_json(gold),
+            "Report does not retain its authenticated candidate gold",
+        )
     indexed = validated_atomic_observations(
         document,
         suite,
@@ -341,11 +357,12 @@ def audit_atomic_experiment(
         "prior_registration_authenticated": False,
         "qualified": False,
         "automatic_routing_changes": 0,
+        **({"authenticated_gold_review": gold} if gold is not None else {}),
         "unknown_measurements": [
             "server_loaded_identity",
             "peak_ram",
             "peak_vram",
-            "independent_gold_authentication",
+            *(["independent_gold_authentication"] if gold is None else []),
             "holdout_isolation",
         ],
     }

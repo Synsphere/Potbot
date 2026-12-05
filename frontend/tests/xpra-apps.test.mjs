@@ -36,8 +36,17 @@ test('session projections omit paths, argv, Xauthority and host PIDs',()=>{
 
 test('authenticated BFF routes enforce workspace, origin, kinds and owned session IDs',async t=>{
   const old={};for(const [key,value] of Object.entries(env)){old[key]=process.env[key];process.env[key]=value;}
-  const original=globalThis.fetch;
-  t.after(()=>{globalThis.fetch=original;for(const [k,v] of Object.entries(old)){if(v===undefined) delete process.env[k]; else process.env[k]=v;}});
+  const original = globalThis.fetch;
+  const originalTimeout = AbortSignal.timeout;
+  const timeouts = [];
+  t.after(() => {
+    globalThis.fetch = original;
+    AbortSignal.timeout = originalTimeout;
+    for (const [key, value] of Object.entries(old)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
   const { POST: login }=await import('../src/app/api/ui/auth/login/route.ts');
   const auth=await login(new Request(origin+'/api/ui/auth/login',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({password:env.POTBOT_UI_PASSWORD})}));
   assert.equal(auth.status,200);
@@ -45,6 +54,10 @@ test('authenticated BFF routes enforce workspace, origin, kinds and owned sessio
   const cookie='';
   const baseHeaders={cookie,'x-potbot-workspace':workspaceId, origin};
   let called=0;
+  AbortSignal.timeout = ms => {
+    timeouts.push(ms);
+    return originalTimeout(ms);
+  };
   globalThis.fetch=async (url,opts)=>{
     called++;
     assert.equal(opts.headers.Authorization,`Bearer ${token}`);
@@ -68,6 +81,7 @@ test('authenticated BFF routes enforce workspace, origin, kinds and owned sessio
     {params:Promise.resolve({sessionId:id,operation:'terminate'})});
   assert.equal(stopped.status,200);assert.equal((await stopped.json()).session.state,'exited');
   assert.equal(called,3);
+  assert.deepEqual(timeouts, [7_000, 30_000, 30_000]);
   assert.equal((await mutate(new Request(origin+'/api/ui/xpra/apps/bad/terminate',{method:'POST',headers:baseHeaders}),
     {params:Promise.resolve({sessionId:'bad',operation:'terminate'})})).status,400);
 });
