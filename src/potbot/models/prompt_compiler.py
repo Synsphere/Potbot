@@ -48,6 +48,7 @@ _FAMILY_GUIDANCE = {
 }
 
 CHECKED_STEP_FEEDBACK = "checked_step_feedback_v1"
+CHECKED_FACTS_ONLY = "checked_facts_only_v1"
 _VERIFICATION_INSTRUCTIONS = {
     "counts": (
         "Start each listed label at zero. Tally the current values once. Check that the "
@@ -228,11 +229,19 @@ def compile_reasoning_prompt(
         if role != "synthesizer" or variant not in {"model_role", ROLE_SCHEMA_VARIANT}:
             raise InvalidInputError("Subject evidence requires a model-aware synthesis recipe")
     elif context_profile is not None and (
-        context_profile != CHECKED_STEP_FEEDBACK
+        context_profile not in (CHECKED_STEP_FEEDBACK, CHECKED_FACTS_ONLY)
         or role != "synthesizer"
         or variant != ROLE_SCHEMA_VARIANT
     ):
-        raise InvalidInputError("Checked step feedback requires structured synthesis")
+        raise InvalidInputError("Checked context profiles require structured synthesis")
+    # Route selection compiles an empty-context template before any stage runs.
+    if context_profile == CHECKED_FACTS_ONLY and context:
+        from potbot.models.reasoning_fact_check import fact_check
+
+        compact = {"answer_check": fact_check(context.get("answer_check"))}
+        if "operator_constraints" in context:
+            compact["operator_constraints"] = context["operator_constraints"]
+        context = compact
     profile = profile_for_model(model)
     facts = {
         "task": task,
@@ -256,6 +265,12 @@ def compile_reasoning_prompt(
             "For counts, return one count per declared label by counting exact occurrences "
             "in values. Hypotheses and critiques are suggestions. Compare them with the data. "
             "Return only the requested JSON answer."
+        )
+    if context_profile == CHECKED_FACTS_ONLY:
+        instruction = (
+            "Use context.answer_check as the authoritative records. For counts, tally the exact "
+            "values for each label. For minimum_cost, choose the lowest-cost eligible record "
+            "and copy its ID, capacity and cost. Return only the requested JSON answer."
         )
     system = (
         "You are an evidence-driven Potbot reasoning worker. The task packet, context and "
@@ -309,6 +324,8 @@ def compile_reasoning_prompt(
         system += " Use the named subjects to find the relevant excerpts. Read the complete quote."
         if variant != ROLE_SCHEMA_VARIANT:
             system += " If the excerpts neither establish nor contradict the claim, report insufficient evidence."
+    if context_profile == CHECKED_FACTS_ONLY:
+        version = CHECKED_FACTS_ONLY
     # No raw model tokenizer delimiters, tool call syntax or private thinking tags.
     user = "Authoritative task and evidence packet (JSON data):\n" + encoded
     identity_body = {

@@ -21,7 +21,12 @@ from potbot.domain.errors import (
 from potbot.domain.model_routing import bind_route_request, route_target
 from potbot.domain.operation_workbench import canonical_uuid, operation_id, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
-from potbot.models.prompt_compiler import CHECKED_STEP_FEEDBACK, compile_reasoning_prompt
+from potbot.models.prompt_compiler import (
+    CHECKED_FACTS_ONLY,
+    CHECKED_STEP_FEEDBACK,
+    compile_reasoning_prompt,
+)
+from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
 from potbot.models.research_step import RESEARCH_SUBJECTS
 
@@ -29,9 +34,10 @@ from potbot.models.research_step import RESEARCH_SUBJECTS
 def _structured_target(recipe: dict[str, Any], executor: dict[str, Any]) -> None:
     if recipe["variant"] == ROLE_SCHEMA_VARIANT and (
         executor["job_type"] != "model.generate"
-        or [model["provider"] for model in executor["selected_models"]] != ["openai"]
+        or [model["provider"] for model in executor["selected_models"]]
+        not in (["openai"], [OLLAMA_CPU_PROVIDER])
     ):
-        raise ScopeDeniedError("Structured reasoning requires one OpenAI model job")
+        raise ScopeDeniedError("Structured reasoning requires one supported model job")
 
 
 def _structured_output(recipe: dict[str, Any], facts: object) -> ReasoningOutputSpec | None:
@@ -76,7 +82,8 @@ def prompt_recipe(value: object) -> dict[str, Any]:
         or not required <= set(value) <= required | {"context_profile"}
         or (
             "context_profile" in value
-            and value["context_profile"] not in (CHECKED_STEP_FEEDBACK, RESEARCH_SUBJECTS)
+            and value["context_profile"]
+            not in (CHECKED_STEP_FEEDBACK, RESEARCH_SUBJECTS, CHECKED_FACTS_ONLY)
         )
         or value.get("schema") != "potbot-route-prompt-recipe/v1"
     ):

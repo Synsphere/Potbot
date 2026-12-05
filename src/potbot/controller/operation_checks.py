@@ -34,7 +34,7 @@ from potbot.domain.operation_workbench import (
     verify_launch_authorization,
 )
 from potbot.domain.serialization import content_hash
-from potbot.tools.secrets import CaptureRedactor
+from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 
 if TYPE_CHECKING:
     from potbot.controller.job_runner import HostedJobRunner
@@ -304,6 +304,11 @@ class OperationChecks:
         def policy() -> list[tuple[Any, int, Any]]:
             from potbot.controller.model_route_bindings import checked_output_spec
 
+            if routing_decision_id is None and any(
+                selection["provider"] == OLLAMA_CPU_PROVIDER
+                for selection in request.selected_models
+            ):
+                raise ScopeDeniedError("Local generation requires a checked research route.")
             output_spec = (
                 checked_output_spec(self.jobs.database, actor, decision_id=routing_decision_id)
                 if routing_decision_id is not None
@@ -318,13 +323,7 @@ class OperationChecks:
 
         def credentials() -> None:
             for generation, _allowance, _rate in admitted:
-                key = self.gateway.secret_resolver(generation.selection.credential_ref)
-                redactor = CaptureRedactor(
-                    tuple(dict.fromkeys((key, *self.gateway.protected_values)))
-                )
-                disclosure = generation.disclosure_bytes
-                if any(pattern in disclosure for pattern in redactor.patterns):
-                    raise ScopeDeniedError("A protected value cannot be disclosed in a prompt.")
+                self.gateway.check_generation_access(generation)
 
         check("provider_credentials", credentials)
         demand = {

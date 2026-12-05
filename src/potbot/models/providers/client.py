@@ -12,6 +12,7 @@ from uuid import UUID
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
 from potbot.models.providers.contracts import (
     CATALOG_ORIGINS,
+    OLLAMA_CPU_PROVIDER,
     CatalogModel,
     ProviderAPIError,
     ProviderCompleted,
@@ -23,6 +24,7 @@ from potbot.models.providers.contracts import (
     model_name,
     provider_name,
 )
+from potbot.models.providers.ollama_cpu import check_ollama_model, ollama_cpu_events
 from potbot.models.providers.protocols import (
     StreamDecoder,
     decode_document,
@@ -280,6 +282,12 @@ class HostedProviderClient:
                 status_code=response.status_code,
             )
 
+    def check_local_model(self, request: ProviderRequest) -> None:
+        if request.selection.provider != OLLAMA_CPU_PROVIDER or self._authorize is None:
+            raise ScopeDeniedError("Local model readiness requires an explicit operator rule.")
+        self._authorize(request)
+        check_ollama_model(self._client, request)
+
     def stream(
         self,
         request: ProviderRequest,
@@ -307,6 +315,13 @@ class HostedProviderClient:
 
         try:
             check()
+            if request.selection.provider == OLLAMA_CPU_PROVIDER:
+                yield from ollama_cpu_events(
+                    self._client,
+                    request,
+                    lambda: signal.is_set() or bool(cancelled and cancelled()),
+                )
+                return
             path, body = request_body(request)
             headers = self._headers(request.selection.provider, sse=True)
             if request.selection.protocol == "messages":
@@ -419,6 +434,8 @@ class HostedProviderClient:
     def list_models(self, provider: str) -> list[CatalogModel]:
         """Read all bounded pages, preserving unknown capabilities as unknown."""
         provider_name(provider)
+        if provider == OLLAMA_CPU_PROVIDER:
+            raise ScopeDeniedError("Local models must be pinned in operator policy.")
         deadline = time.monotonic() + 60
         headers = self._headers(provider)
         path = "/v1beta/models" if provider == "gemini" else "/v1/models"
