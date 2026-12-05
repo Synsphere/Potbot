@@ -44,7 +44,7 @@ jobs:
         with:
           version: '0.12.23'
       - name: Install exact locked dev environment
-        run: uv sync --locked --extra providers --dev
+        run: uv sync --locked --extra providers --extra security --dev
       - name: Verify offline model-role and judge calibration contracts
         run: |
           uv run --locked python -m pytest -q \

@@ -1651,12 +1651,12 @@
     },
     {
       "path": "docs/implementation/r7-3-h-authenticated-gold.md",
-      "sha256": "f8fbc3c62c7119186f3227cada90fe5b2d0a6024a46eff88a789958b7bc3ffd5",
-      "bytes": 5043,
+      "sha256": "b7f63e8de81a45f09e403b04d6e6769ceef6c90ef795724fefe5d1e242604872",
+      "bytes": 5174,
       "kind": "narrative_text",
-      "text_sha256": "f8fbc3c62c7119186f3227cada90fe5b2d0a6024a46eff88a789958b7bc3ffd5",
-      "characters": 5043,
-      "lines": 99,
+      "text_sha256": "b7f63e8de81a45f09e403b04d6e6769ceef6c90ef795724fefe5d1e242604872",
+      "characters": 5174,
+      "lines": 102,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37138,11 +37138,11 @@
     },
     {
       "path": ".github/workflows/agentic-model-benchmark.yml",
-      "sha256": "c5f0f057c3e561eb12349bcd37eb929c9c0afdf62f687259d6691b6cb50d31f2",
-      "bytes": 7050,
+      "sha256": "d4da929c9d8174ebadcbb94794abc27f5e12327093c9e8225cf3260289a40f60",
+      "bytes": 7067,
       "kind": "narrative_text",
-      "text_sha256": "c5f0f057c3e561eb12349bcd37eb929c9c0afdf62f687259d6691b6cb50d31f2",
-      "characters": 7050,
+      "text_sha256": "d4da929c9d8174ebadcbb94794abc27f5e12327093c9e8225cf3260289a40f60",
+      "characters": 7067,
       "lines": 137,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37717,7 +37717,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "77032d546bcb128e8c9b303795c8f1fb8c66fdb38c1d29096848f5af08f165af",
+  "review_sha256": "870e7869e35e55ce418c44672f8b2400e1d5c2da41fd78b06574b4ed927e3954",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118410,9 +118410,9 @@
     },
     {
       "source": "docs/implementation/r7-3-h-authenticated-gold.md",
-      "locator": "line:20-58",
-      "sha256": "c9e1d030b6c9ebd862bd6b147adb66825f361db01c71ebc6ee19cc030c1c37f4",
-      "excerpt": "## Prepare and sign the assignment\n\nStart with the frozen candidate package from\n[R7.3-E](r7-3-e-private-dataset-review.md). Supply a local trust file with two\n",
+      "locator": "line:20-61",
+      "sha256": "e1419b517c102f22aed555714a9174fb9501bb09bbe9cb6973cda23b7428e6ff",
+      "excerpt": "## Prepare and sign the assignment\n\nInstall the locked signature verification dependencies with\n`uv sync --locked --extra security` before using the signed work",
       "review_families": [
         "audit",
         "evaluation"
@@ -118420,7 +118420,7 @@
     },
     {
       "source": "docs/implementation/r7-3-h-authenticated-gold.md",
-      "locator": "line:59-99",
+      "locator": "line:62-102",
       "sha256": "6bc2060de352b211e47e5505489af5c4317749c68edd64bf7581bcb2e1fe80d1",
       "excerpt": "## Review and verify the evidence\n\nThe reviewer prepares the existing typed `gold-review.json` answer file. The\nresponse command verifies the author proof and t",
       "review_families": [

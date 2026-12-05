@@ -84947,7 +84947,7 @@
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
       "assessment": "Verified author and reviewer key binding in a deterministic benchmark fixture. Independent reviewer custody, actual access isolation and measured deployments remain separate.",
-      "sha256": "f8fbc3c62c7119186f3227cada90fe5b2d0a6024a46eff88a789958b7bc3ffd5",
+      "sha256": "b7f63e8de81a45f09e403b04d6e6769ceef6c90ef795724fefe5d1e242604872",
       "narrative": [
         {
           "locator": "line:1-19",
@@ -84959,8 +84959,8 @@
           ]
         },
         {
-          "locator": "line:20-58",
-          "sha256": "c9e1d030b6c9ebd862bd6b147adb66825f361db01c71ebc6ee19cc030c1c37f4",
+          "locator": "line:20-61",
+          "sha256": "e1419b517c102f22aed555714a9174fb9501bb09bbe9cb6973cda23b7428e6ff",
           "excerpt": "## Prepare and sign the assignment\n\nStart with the frozen candidate package from\n[R7.3-E](r7-3-e-private-dataset-review.md). Supply a local trust file with two\n",
           "families": [
             "audit",
@@ -84968,7 +84968,7 @@
           ]
         },
         {
-          "locator": "line:59-99",
+          "locator": "line:62-102",
           "sha256": "6bc2060de352b211e47e5505489af5c4317749c68edd64bf7581bcb2e1fe80d1",
           "excerpt": "## Review and verify the evidence\n\nThe reviewer prepares the existing typed `gold-review.json` answer file. The\nresponse command verifies the author proof and t",
           "families": [
@@ -93934,7 +93934,7 @@
       },
       {
         "path": ".github/workflows/agentic-model-benchmark.yml",
-        "sha256": "c5f0f057c3e561eb12349bcd37eb929c9c0afdf62f687259d6691b6cb50d31f2",
+        "sha256": "d4da929c9d8174ebadcbb94794abc27f5e12327093c9e8225cf3260289a40f60",
         "name": "Agentic model benchmark preflight (no paid calls)",
         "state": "active",
         "scope": [

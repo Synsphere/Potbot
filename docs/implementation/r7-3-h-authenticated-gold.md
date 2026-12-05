@@ -19,6 +19,9 @@ opening stays with the candidate owner until the verification step.*
 
 ## Prepare and sign the assignment
 
+Install the locked signature verification dependencies with
+`uv sync --locked --extra security` before using the signed workflow.
+
 Start with the frozen candidate package from
 [R7.3-E](r7-3-e-private-dataset-review.md). Supply a local trust file with two
 independently pinned identities. Each `signer_sha256` is the SHA-256 fingerprint
