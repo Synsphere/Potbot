@@ -23,6 +23,7 @@ from potbot.evaluation.agentic_ollama_process import (
     snapshot_ollama_process,
 )
 from potbot.evaluation.agentic_qwen import (
+    QWEN_WORKFLOW_REVIEW_VARIANT,
     QwenAtomicPrompt,
     qwen_atomic_profile,
     validate_qwen_target,
@@ -50,7 +51,9 @@ if TYPE_CHECKING:
 BACKEND = OLLAMA_BACKEND
 
 
-def transport_profile(*, qwen_atomic: bool = False, qwen_workflow: bool = False) -> dict[str, Any]:
+def transport_profile(
+    *, qwen_atomic: bool = False, qwen_workflow: bool = False, qwen_workflow_review: bool = False
+) -> dict[str, Any]:
     """Fresh detached identity; imports and plan preparation never contact a model."""
     profile: dict[str, Any] = {
         "schema": "potbot.ollama-benchmark/1",
@@ -68,10 +71,14 @@ def transport_profile(*, qwen_atomic: bool = False, qwen_workflow: bool = False)
     }
     if qwen_atomic:
         profile["variant_override"] = qwen_atomic_profile()
-    if qwen_workflow:
+    if qwen_workflow or qwen_workflow_review:
         profile["workflow_profile"] = {
-            "variant": QWEN_WORKFLOW_VARIANT,
-            "arms": list(QWEN_WORKFLOW_ARMS),
+            "variant": QWEN_WORKFLOW_REVIEW_VARIANT
+            if qwen_workflow_review
+            else QWEN_WORKFLOW_VARIANT,
+            "arms": [QWEN_WORKFLOW_REVIEW_VARIANT]
+            if qwen_workflow_review
+            else list(QWEN_WORKFLOW_ARMS),
             **GENERATION_SETTINGS,
             "options": {**CPU_OPTIONS, "temperature": DEFAULT_TEMPERATURE, "seed": DEFAULT_SEED},
             "response_schema": "compiled_workflow_contract",

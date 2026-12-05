@@ -17,6 +17,7 @@ from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_dataset import atomic_input_identity
 from potbot.evaluation.agentic_model_bench import RoleSuite, rubric_score, vars_case
+from potbot.evaluation.checked_synthesis_bench import FACT_GRADER
 
 _MAX_PACKAGE_BYTES = 8 * 1024 * 1024
 _PACKAGE = "potbot.atomic-candidate-package/1"
@@ -205,13 +206,16 @@ def audit_candidate_review(document: object, review: object | None = None) -> di
                 _require(answer["expected"] is None, "Uncertain reviews cannot supply a gold label")
                 reviewed[case.id] = "uncertain"
                 continue
-            # Use the existing rubric's own schema and type requirements.
-            independently_supplied = replace(case, expected=answer["expected"])
-            reviewed[case.id] = (
-                "agrees"
-                if canonical_json(independently_supplied.expected) == canonical_json(case.expected)
-                else "conflicts"
-            )
+            if case.grader == FACT_GRADER:
+                # The suite leaves expected empty because its oracle derives the answer
+                # from the records. The reviewer must submit a real answer to that oracle.
+                agrees = rubric_score(case, canonical_json(answer["expected"])) == 1
+            else:
+                independently_supplied = replace(case, expected=answer["expected"])
+                agrees = canonical_json(independently_supplied.expected) == canonical_json(
+                    case.expected
+                )
+            reviewed[case.id] = "agrees" if agrees else "conflicts"
         reviewer_digest = content_hash({"declared_reviewer": review["reviewer_id"]})
         review_digest = content_hash(review)
     missing = sorted(set(cases) - set(reviewed))

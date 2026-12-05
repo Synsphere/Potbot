@@ -10,15 +10,18 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from uuid import UUID
 
+import httpx
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_candidate_dataset import (
+    audit_candidate_review,
     gold_review_request,
     prepare_candidate_package,
 )
+from potbot.evaluation.agentic_dataset import atomic_input_identity
 from potbot.evaluation.agentic_deployment_qualification import (
     ReviewerStudy,
     audit_deployment_qualification,
@@ -32,10 +35,20 @@ from potbot.evaluation.agentic_gold_authentication import (
     reviewer_signing_message,
 )
 from potbot.evaluation.agentic_holdout import RELEASE_SCHEMA
-from potbot.evaluation.agentic_model_bench import Generation, ModelTarget, RoleCase, RoleSuite
+from potbot.evaluation.agentic_model_bench import (
+    Generation,
+    ModelTarget,
+    RoleCase,
+    RoleSuite,
+    prompt_for_case,
+)
+from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.agentic_ollama_measurements import capture_ollama_deployment
 from potbot.evaluation.agentic_ollama_process import OllamaProcessMemory
 from potbot.evaluation.agentic_qualification_policy import POLICY_KEY, POLICY_SCHEMA
+from potbot.evaluation.agentic_qwen import QWEN_WORKFLOW_REVIEW_VARIANT
+from potbot.evaluation.checked_synthesis_bench import FACT_GRADER
+from potbot.models.qwen_workflow import QWEN_WORKFLOW_VARIANT
 from potbot.security.public import public_identity_descriptor
 from scripts import benchmark_agentic_models as cli
 
@@ -64,29 +77,55 @@ def _proof(key: Ed25519PrivateKey, message: str) -> dict:
     }
 
 
-def _holdout() -> tuple[RoleSuite, RoleSuite, dict]:
-    cases = tuple(
-        RoleCase(
-            f"object-{index}",
-            "evidence",
-            f"Classify the JSON syntax for object {index}.",
-            "json_subset",
-            {"valid": True, "kind": "object"},
-            context={"atomic_kind": "parse_json", "reference_input": {"text": f'{{"n":{index}}}'}},
+def _counts(index: int) -> dict:
+    return {
+        "atomic_kind": "verify_workflow_output",
+        "answer_check": {
+            "kind": "counts",
+            "labels": ["observed", "pending"],
+            "values": ["observed"] * index,
+        },
+    }
+
+
+def _workflow_expected(values: list) -> dict:
+    return {"counts": {"observed": len(values), "pending": 0}}
+
+
+def _holdout(workflow: bool = False) -> tuple[RoleSuite, RoleSuite, dict]:
+    if workflow:
+        cases = tuple(
+            RoleCase(
+                f"count-{n}",
+                "synthesis",
+                f"Tally the labels in checkpoint {n}.",
+                FACT_GRADER,
+                None,
+                context=_counts(n),
+            )
+            for n in range(1, 13)
         )
-        for index in range(12)
-    )
+        development_context = _counts(31)
+    else:
+        cases = tuple(
+            RoleCase(
+                f"object-{index}",
+                "evidence",
+                f"Classify the JSON syntax for object {index}.",
+                "json_subset",
+                {"valid": True, "kind": "object"},
+                context={
+                    "atomic_kind": "parse_json",
+                    "reference_input": {"text": f'{{"n":{index}}}'},
+                },
+            )
+            for index in range(12)
+        )
+        development_context = {"atomic_kind": "parse_json", "reference_input": {"text": '{"n":42}'}}
     suite = RoleSuite("protected-deployment-fixture", cases)
     development = RoleSuite(
         "development-fixture",
-        (
-            replace(
-                cases[-1],
-                id="known",
-                split="development",
-                context={"atomic_kind": "parse_json", "reference_input": {"text": '{"n":42}'}},
-            ),
-        ),
+        (replace(cases[-1], id="known", split="development", context=development_context),),
     )
     package = prepare_candidate_package(
         suite,
@@ -101,8 +140,14 @@ def _holdout() -> tuple[RoleSuite, RoleSuite, dict]:
             "cases": [
                 {
                     "case_id": case.id,
-                    "positive_response": CORRECT,
-                    "negative_responses": [INCORRECT],
+                    "positive_response": (
+                        canonical_json(_workflow_expected(case.context["answer_check"]["values"]))
+                        if workflow
+                        else CORRECT
+                    ),
+                    "negative_responses": [
+                        '{"counts":{"observed":0,"pending":99}}' if workflow else INCORRECT
+                    ],
                 }
                 for case in cases
             ],
@@ -129,8 +174,12 @@ def _gold(suite: RoleSuite, package: dict, reviewer: Ed25519PrivateKey) -> dict:
             {
                 "case_id": case.id,
                 "verdict": "resolved",
-                "expected": case.expected,
-                "rationale": "A complete JSON object with one number.",
+                "expected": (
+                    _workflow_expected(case.context["answer_check"]["values"])
+                    if case.grader == FACT_GRADER
+                    else case.expected
+                ),
+                "rationale": "Independently recomputed the result from the input.",
             }
             for case in suite.cases
         ],
@@ -152,10 +201,10 @@ def _gold(suite: RoleSuite, package: dict, reviewer: Ed25519PrivateKey) -> dict:
     }
 
 
-def _target(name: str, digit: str, role: str) -> ModelTarget:
+def _target(name: str, digit: str, role: str, model: str | None = None) -> ModelTarget:
     return ModelTarget(
         name,
-        name,
+        model or name,
         "loopback_ollama_v1",
         (role,),
         f"sha256:{digit * 64}",
@@ -168,7 +217,21 @@ class _FixtureTransport:
         assert measure_process_memory
 
     def request(self, model, prompt):
-        if model.id == "blind":
+        if prompt.prompt_version == QWEN_WORKFLOW_VARIANT:
+            data = json.loads(prompt.user.split("\nInput data (JSON)\n", 1)[1])
+            counts = _workflow_expected(data["context"]["answer_check"]["values"])
+            if model.id == "baseline":
+                counts["counts"]["pending"] = 99
+            answer = canonical_json(counts)
+        elif prompt.prompt_version == QWEN_WORKFLOW_REVIEW_VARIANT:
+            packet, answers = prompt.user.removeprefix("Task and records (JSON)\n").split(
+                "\nA: ", 1
+            )
+            a, b = answers.split("\nB: ", 1)
+            expected = _workflow_expected(json.loads(packet)["answer_check"]["values"])
+            assert (json.loads(a) == expected) != (json.loads(b) == expected)
+            answer = canonical_json({"choice": "A" if json.loads(a) == expected else "B"})
+        elif model.id == "blind":
             task = json.loads(prompt.user.split("\n", 1)[1])["task"]
             answer = canonical_json({"choice": "A" if f"Candidate A: {CORRECT}" in task else "B"})
         else:
@@ -194,12 +257,15 @@ class _FixtureTransport:
         )
 
 
-@pytest.fixture(scope="module")
-def study(tmp_path_factory):
+@pytest.fixture(scope="module", params=("legacy", "workflow"))
+def study(tmp_path_factory, request):
+    workflow = request.param == "workflow"
+    specialist_variant = QWEN_WORKFLOW_VARIANT if workflow else "generic"
+    reviewer_variant = QWEN_WORKFLOW_REVIEW_VARIANT if workflow else "generic"
     root = tmp_path_factory.mktemp("protected-study")
     custody = root / "custody"
     custody.mkdir(mode=0o700)
-    suite, development, package = _holdout()
+    suite, development, package = _holdout(workflow)
     gold_key, observer = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
     evidence = {
         **_gold(suite, package, gold_key),
@@ -208,23 +274,27 @@ def study(tmp_path_factory):
         "review_bundle": None,
         "holdout_development_suite": json.loads(canonical_json(asdict(development))),
     }
-    specialist = [_target("baseline", "a", "evidence"), _target("candidate", "b", "evidence")]
-    reviewers = [_target("blind", "c", "judge")]
+    role = suite.cases[0].role
+    specialist = [
+        _target("baseline", "a", role, "qwen3.5:0.8b" if workflow else None),
+        _target("candidate", "b", role, "qwen2.5-coder:1.5b" if workflow else None),
+    ]
+    reviewers = [_target("blind", "c", "judge", "qwen3.5:2b" if workflow else None)]
     policy = {
         "schema": POLICY_SCHEMA,
         "specialist": {
             "baseline": "baseline",
             "candidate": "candidate",
-            "atomic_kind": "parse_json",
-            "role": "evidence",
-            "variant": "generic",
+            "atomic_kind": suite.cases[0].context["atomic_kind"],
+            "role": role,
+            "variant": specialist_variant,
             "minimum_cases": 12,
             "minimum_accuracy_lower_95_bps": 6000,
             "maximum_accuracy_drop_bps": 0,
         },
         "reviewer": {
             "targets_sha256": content_hash([asdict(model) for model in reviewers]),
-            "variant": "generic",
+            "variant": reviewer_variant,
             "repeat": 1,
             "shuffle_seed": 11,
             "execution_order": "shuffled",
@@ -263,7 +333,7 @@ def study(tmp_path_factory):
                 "--deployment-qualification-policy",
                 policy_arg,
                 "--variants",
-                "generic",
+                specialist_variant,
                 "--output",
                 str(protocol_output),
             ]
@@ -298,7 +368,9 @@ def study(tmp_path_factory):
         "--deployment-qualification-policy",
         policy_arg,
     ]
-    measured = ["--variants", "generic", "--measure-ollama-process-memory"]
+    measured = ["--measure-ollama-process-memory"]
+    specialist_matrix = ["--variants", specialist_variant]
+    reviewer_matrix = ["--variants", reviewer_variant]
 
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(cli, "BenchmarkTransport", _FixtureTransport)
@@ -314,6 +386,7 @@ def study(tmp_path_factory):
                 [
                     "prepare-experiment",
                     *specialist_args,
+                    *specialist_matrix,
                     *measured,
                     "--output",
                     str(specialist_plan),
@@ -328,8 +401,7 @@ def study(tmp_path_factory):
                 [
                     "run",
                     *specialist_args,
-                    "--variants",
-                    "generic",
+                    *specialist_matrix,
                     "--experiment-plan",
                     str(specialist_plan),
                     *dispatch,
@@ -352,8 +424,9 @@ def study(tmp_path_factory):
             "baseline",
             "--second",
             "candidate",
-            "--variants",
-            "generic",
+            *specialist_matrix,
+            "--source-variant",
+            specialist_variant,
             "--output-dir",
             str(pair_dir),
         ]
@@ -380,6 +453,7 @@ def study(tmp_path_factory):
         prepare_review = [
             "prepare-experiment",
             *review_args,
+            *reviewer_matrix,
             *measured,
             "--output",
             str(review_plan),
@@ -395,8 +469,7 @@ def study(tmp_path_factory):
                     *review_args,
                     "--holdout-custody",
                     str(custody),
-                    "--variants",
-                    "generic",
+                    *reviewer_matrix,
                     "--experiment-plan",
                     str(review_plan),
                     *dispatch,
@@ -467,6 +540,100 @@ def study(tmp_path_factory):
         observer,
         _read(verified),
     )
+
+
+def test_checked_workflow_gold_must_be_an_actual_independent_answer():
+    suite, _, package = _holdout(workflow=True)
+    evidence = _gold(suite, package, Ed25519PrivateKey.generate())
+    review = evidence["gold_review"]
+    assert audit_candidate_review(package, review)["status"] == "declared_agreement"
+    for wrong in (None, {"counts": {"observed": 1, "pending": 1}}):
+        changed = deepcopy(review)
+        changed["answers"][0]["expected"] = wrong
+        audit = audit_candidate_review(package, changed)
+        assert audit["conflicting_case_ids"] == [suite.cases[0].id]
+
+
+def test_checked_holdout_recognizes_reworded_and_reordered_inputs():
+    suite, _, _ = _holdout(workflow=True)
+    original = suite.cases[0]
+    reordered = replace(
+        original,
+        task="Count the same labels using different wording.",
+        context={
+            "atomic_kind": "verify_workflow_output",
+            "answer_check": {
+                "kind": "counts",
+                "labels": ["pending", "observed"],
+                "values": ["observed"],
+            },
+        },
+    )
+    assert original.input_digest != reordered.input_digest
+    assert atomic_input_identity(original) == atomic_input_identity(reordered)
+
+
+def test_checked_reviewer_uses_native_cpu_settings_with_only_a_b_choices():
+    source = _holdout(workflow=True)[0].cases[0]
+    from potbot.evaluation.agentic_model_bench import judge_case
+
+    judge = judge_case(
+        "native",
+        canonical_json({"role": source.role, "task": source.task, "context": source.context}),
+        '{"counts":{"observed":1,"pending":0}}',
+        '{"counts":{"observed":1,"pending":2}}',
+        reference_winner="A",
+    )
+    judge = replace(judge, context={"atomic_kind": "compare_two_answers"})
+    target = _target("blind", "c", "judge", "qwen3.5:2b")
+    requests = []
+
+    def send(request):
+        if request.url.path == "/api/chat":
+            requests.append(json.loads(request.content))
+            return httpx.Response(
+                200,
+                json={
+                    "model": target.model,
+                    "done": True,
+                    "done_reason": "stop",
+                    "message": {"role": "assistant", "content": '{"choice":"A"}'},
+                    "prompt_eval_count": 110,
+                    "eval_count": 7,
+                },
+            )
+        return httpx.Response(
+            200,
+            json={
+                "models": [
+                    {"name": target.model, "digest": "c" * 64, "size_vram": 0},
+                ]
+            },
+        )
+
+    prompt = prompt_for_case(target.model, judge, QWEN_WORKFLOW_REVIEW_VARIANT)
+    with httpx.Client(transport=httpx.MockTransport(send)) as client:
+        assert (
+            BenchmarkTransport(http_client=client).request(target, prompt).text == '{"choice":"A"}'
+        )
+    (wire,) = requests
+    assert wire["think"] is False
+    assert wire["options"] == {
+        "num_ctx": 8192,
+        "num_gpu": 0,
+        "num_thread": 1,
+        "num_predict": 384,
+        "temperature": 0.0,
+        "seed": 0,
+    }
+    assert wire["format"] == {
+        "type": "object",
+        "properties": {
+            "choice": {"type": "string", "enum": ["A", "B"]},
+        },
+        "required": ["choice"],
+        "additionalProperties": False,
+    }
 
 
 def _signed(statement: dict, signer: Ed25519PrivateKey) -> dict:

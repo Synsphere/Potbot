@@ -27,7 +27,7 @@ from potbot.evaluation.agentic_ollama_measurements import (
 from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, compile_qwen_atomic
 from potbot.evaluation.checked_synthesis_bench import (
     FACT_GRADER,
-    QWEN_WORKFLOW_ARMS,
+    QWEN_NATIVE_WORKFLOW_ARMS,
     SCHEMA_ARMS,
     BenchmarkVariant,
     case_facts,
@@ -370,7 +370,7 @@ def rubric_score(case: RoleCase, output: str) -> float:
 
 
 def prompt_for_case(model: str, case: RoleCase, variant: BenchmarkVariant) -> CompiledPrompt:
-    if variant in QWEN_WORKFLOW_ARMS:
+    if variant in QWEN_NATIVE_WORKFLOW_ARMS:
         return compile_qwen_workflow(model, case, variant)
     if variant == QWEN_ATOMIC_VARIANT:
         return compile_qwen_atomic(model, case)

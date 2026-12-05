@@ -12,7 +12,8 @@ from potbot.evaluation.agentic_ollama_process import validate_process_memory_tar
 if TYPE_CHECKING:
     from potbot.evaluation.agentic_model_bench import ModelTarget
 
-from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, QWEN_WORKFLOW_REVIEW_VARIANT
+from potbot.models.qwen_workflow import QWEN_WORKFLOW_VARIANT
 
 POLICY_KEY = "deployment_qualification_policy"
 POLICY_SCHEMA = "potbot.deployment-qualification-policy/1"
@@ -83,7 +84,12 @@ def qualification_policy(raw: object) -> dict[str, Any]:
         )
         and specialist["baseline"] != specialist["candidate"]
         and specialist["atomic_kind"] in {kind.name for kind in ATOMIC_KINDS}
-        and specialist["variant"] in _VARIANTS
+        and specialist["variant"] in _VARIANTS | {QWEN_WORKFLOW_VARIANT}
+        and (
+            specialist["variant"] != QWEN_WORKFLOW_VARIANT
+            or (specialist["role"], specialist["atomic_kind"])
+            == ("synthesis", "verify_workflow_output")
+        )
         and integer(specialist["minimum_cases"], 12, 100)
         and integer(specialist["minimum_accuracy_lower_95_bps"], 1, 10000)
         and integer(specialist["maximum_accuracy_drop_bps"], 0, 10000),
@@ -91,7 +97,11 @@ def qualification_policy(raw: object) -> dict[str, Any]:
     )
     require(
         isinstance(reviewer["variant"], str)
-        and reviewer["variant"] in _VARIANTS
+        and reviewer["variant"] in _VARIANTS | {QWEN_WORKFLOW_REVIEW_VARIANT}
+        and (
+            (specialist["variant"] == QWEN_WORKFLOW_VARIANT)
+            == (reviewer["variant"] == QWEN_WORKFLOW_REVIEW_VARIANT)
+        )
         and isinstance(reviewer["execution_order"], str)
         and reviewer["execution_order"] in {"shuffled", "model_blocks_v1"}
         and integer(reviewer["repeat"], 1, 5)

@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from potbot.models.prompt_compiler import ReasoningRole
 
 QWEN_ATOMIC_VARIANT: Final = "qwen_atomic_v1"
+QWEN_WORKFLOW_REVIEW_VARIANT: Final = "qwen_workflow_review_v1"
 _CODER = "qwen2.5-coder:1.5b"
 _SPECIALISTS = (_CODER, "qwen3.5:0.8b")
 _REVIEWER = "qwen3.5:2b"
@@ -101,34 +102,37 @@ def _reference_text(context: object) -> str:
     return reference["text"]
 
 
-def _review_inputs(task: str) -> tuple[str, str, str]:
+def qwen_review_pair(task: str, role: str) -> tuple[dict[str, Any], str, str]:
     from potbot.evaluation.agentic_model_bench import JUDGE_TASK_PREFIX
 
     # Read the source packet owned by judge_case and preserve both anonymous outputs.
     if not task.startswith(JUDGE_TASK_PREFIX):
-        raise InvalidInputError("Qwen atomic review requires a frozen JSON classification pair")
+        raise InvalidInputError("Qwen review requires a frozen answer pair")
     payload = task.removeprefix(JUDGE_TASK_PREFIX)
     try:
         source, end = json.JSONDecoder().raw_decode(payload)
     except (ValueError, RecursionError):
-        raise InvalidInputError(
-            "Qwen atomic review requires a frozen JSON classification pair"
-        ) from None
+        raise InvalidInputError("Qwen review requires a frozen answer pair") from None
     if (
         not isinstance(source, dict)
         or source.keys() != {"role", "task", "context"}
-        or source["role"] != "evidence"
+        or source["role"] != role
         or not isinstance(source["task"], str)
         or canonical_json(source) != payload[:end]
     ):
-        raise InvalidInputError("Qwen atomic review requires a frozen JSON classification pair")
+        raise InvalidInputError("Qwen review requires a frozen answer pair")
     candidates = payload[end:]
     start, separator = "\nCandidate A: ", "\nCandidate B: "
     if not candidates.startswith(start) or candidates.count(separator) != 1:
-        raise InvalidInputError("Qwen atomic review requires unambiguous A and B outputs")
+        raise InvalidInputError("Qwen review requires unambiguous A and B outputs")
     a, _, b = candidates.removeprefix(start).partition(separator)
     if any(marker in answer for answer in (a, b) for marker in ("\nA: ", "\nB: ")):
-        raise InvalidInputError("Qwen atomic review requires unambiguous A and B outputs")
+        raise InvalidInputError("Qwen review requires unambiguous A and B outputs")
+    return source, a, b
+
+
+def _review_inputs(task: str) -> tuple[str, str, str]:
+    source, a, b = qwen_review_pair(task, "evidence")
     return _reference_text(source["context"]), a, b
 
 

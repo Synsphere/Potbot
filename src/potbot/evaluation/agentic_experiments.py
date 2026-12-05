@@ -25,10 +25,11 @@ from potbot.evaluation.agentic_ollama_process import (
     validate_process_memory_targets,
 )
 from potbot.evaluation.agentic_qualification_policy import POLICY_KEY
-from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, QWEN_WORKFLOW_REVIEW_VARIANT
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
+    QWEN_NATIVE_WORKFLOW_ARMS,
     QWEN_WORKFLOW_ARMS,
     BenchmarkVariant,
     check_matrix,
@@ -242,6 +243,7 @@ def freeze_atomic_experiment(
             "loopback_ollama_v1": transport_profile(
                 qwen_atomic=QWEN_ATOMIC_VARIANT in variants,
                 qwen_workflow=bool(set(QWEN_WORKFLOW_ARMS).intersection(variants)),
+                qwen_workflow_review=QWEN_WORKFLOW_REVIEW_VARIANT in variants,
             )
         }
     from potbot.evaluation.agentic_openai_profile import profile_for_target
@@ -329,7 +331,7 @@ def audit_atomic_experiment(
     )
     from potbot.evaluation.agentic_gold_authentication import authenticated_experiment_review
 
-    if set((QWEN_ATOMIC_VARIANT, *QWEN_WORKFLOW_ARMS)).intersection(rebuilt["variants"]):
+    if set((QWEN_ATOMIC_VARIANT, *QWEN_NATIVE_WORKFLOW_ARMS)).intersection(rebuilt["variants"]):
         _require(
             document.get("transport_profiles") == rebuilt.get("transport_profiles"),
             "Report does not retain its frozen Qwen transport profile",
