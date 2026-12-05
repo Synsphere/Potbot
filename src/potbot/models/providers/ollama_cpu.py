@@ -22,6 +22,9 @@ if TYPE_CHECKING:
     import httpx
 
 CONTEXT_TOKENS = 8192
+REGISTRY_SECONDS = 18
+MODEL_LOAD_SECONDS = 240
+CPU_OPTIONS = {"num_ctx": CONTEXT_TOKENS, "num_gpu": 0, "num_thread": 1}
 
 
 def _json(
@@ -85,11 +88,34 @@ def _selection(
     path: str,
     deadline: float,
     cancelled: Callable[[], bool],
-) -> None:
-    dispatched = path == "/api/ps"
-    available = _json(
-        client, "GET", path, deadline, cancelled, maximum=256 * 1024, dispatched=dispatched
-    ).get("models")
+    *,
+    dispatched: bool = False,
+    allow_unloaded: bool = False,
+) -> bool:
+    for attempt in range(3):
+        try:
+            inventory = _json(
+                client,
+                "GET",
+                path,
+                min(deadline, time.monotonic() + 9),
+                cancelled,
+                maximum=256 * 1024,
+                dispatched=dispatched,
+            )
+            break
+        except ProviderAPIError as error:
+            retryable = error.provider_error_code in {
+                "provider_timeout",
+                "provider_connection_error",
+                "deadline_exceeded",
+            } or error.status_code in {429, 500, 502, 503, 504}
+            remaining = deadline - time.monotonic()
+            if not retryable or attempt == 2 or remaining <= 0:
+                raise
+            time.sleep(min(0.2, remaining))
+
+    available = inventory.get("models")
     if not isinstance(available, list):
         raise ProviderAPIError("invalid_local_model_inventory", dispatched=dispatched)
     selected = [
@@ -97,25 +123,77 @@ def _selection(
         for entry in available
         if isinstance(entry, dict) and entry.get("name") == request.selection.model
     ]
+    if not selected and allow_unloaded:
+        return False
     if (
         len(selected) != 1
         or not isinstance(selected[0].get("digest"), str)
         or selected[0]["digest"].removeprefix("sha256:") != request.ollama_manifest_sha256
     ):
         raise ProviderAPIError("unverified_local_model_identity", dispatched=dispatched)
-    if dispatched and (
+    if path == "/api/ps" and (
         type(selected[0].get("size_vram")) is not int or selected[0]["size_vram"] != 0
     ):
-        raise ProviderAPIError("unverified_cpu_residency", dispatched=True)
+        raise ProviderAPIError("unverified_cpu_residency", dispatched=dispatched)
+    return True
 
 
 def check_ollama_model(client: httpx.Client, request: ProviderRequest) -> None:
-    """Qualify endpoint and manifest visibility without requesting generation."""
-    _selection(client, request, "/api/tags", time.monotonic() + 3, lambda: False)
+    """Qualify endpoint and manifest visibility without loading the model."""
+    _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, lambda: False)
+
+
+def _prepare_model(
+    client: httpx.Client, request: ProviderRequest, cancelled: Callable[[], bool]
+) -> None:
+    _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled)
+    if _selection(
+        client,
+        request,
+        "/api/ps",
+        time.monotonic() + REGISTRY_SECONDS,
+        cancelled,
+        allow_unloaded=True,
+    ):
+        return
+
+    loaded = _json(
+        client,
+        "POST",
+        "/api/chat",
+        time.monotonic() + MODEL_LOAD_SECONDS,
+        cancelled,
+        maximum=8192,
+        dispatched=False,
+        data={
+            "model": request.selection.model,
+            "messages": [],
+            "stream": False,
+            "keep_alive": "5m",
+            "options": CPU_OPTIONS,
+        },
+    )
+    message = loaded.get("message", {})
+    if (
+        loaded.get("model") != request.selection.model
+        or loaded.get("done") is not True
+        or loaded.get("done_reason") != "load"
+        or loaded.get("eval_count", 0) != 0
+        or loaded.get("prompt_eval_count", 0) != 0
+        or not isinstance(message, dict)
+        or message.get("content", "") != ""
+    ):
+        raise ProviderAPIError("invalid_local_model_load", dispatched=False)
+    _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled)
+    _selection(client, request, "/api/ps", time.monotonic() + REGISTRY_SECONDS, cancelled)
 
 
 def ollama_cpu_events(
-    client: httpx.Client, request: ProviderRequest, cancelled: Callable[[], bool]
+    client: httpx.Client,
+    request: ProviderRequest,
+    cancelled: Callable[[], bool],
+    *,
+    before_dispatch: Callable[[], None] | None = None,
 ) -> Iterator[ProviderEvent]:
     # UTF-8 bytes bound the candidate text conservatively. Keep headroom for
     # the pinned model's role formatting and requested completion.
@@ -124,8 +202,7 @@ def ollama_cpu_events(
         > CONTEXT_TOKENS - 512
     ):
         raise ProviderAPIError("local_model_context_limit", dispatched=False)
-    deadline = time.monotonic() + request.timeout_seconds
-    _selection(client, request, "/api/tags", deadline, cancelled)
+    _prepare_model(client, request, cancelled)
     messages = [{"role": "user", "content": request.prompt}]
     if request.system:
         messages.insert(0, {"role": "system", "content": request.system})
@@ -143,9 +220,7 @@ def ollama_cpu_events(
         "keep_alive": "1m",
         "options": {
             **sampling,
-            "num_ctx": CONTEXT_TOKENS,
-            "num_gpu": 0,
-            "num_thread": 1,
+            **CPU_OPTIONS,
             "num_predict": request.max_output_tokens,
         },
     }
@@ -155,6 +230,9 @@ def ollama_cpu_events(
         body["format"] = "json"
     if cancelled():
         raise ProviderAPIError("cancelled", dispatched=False)
+    if before_dispatch is not None:
+        before_dispatch()
+    deadline = time.monotonic() + request.timeout_seconds
     result = _json(
         client,
         "POST",
@@ -188,7 +266,7 @@ def ollama_cpu_events(
         usage = ProviderUsage(prompt_tokens, output_tokens, prompt_tokens + output_tokens)
     except (InvalidInputError, UnicodeError):
         raise ProviderAPIError("invalid_provider_usage", dispatched=True) from None
-    _selection(client, request, "/api/ps", deadline, cancelled)
+    _selection(client, request, "/api/ps", deadline, cancelled, dispatched=True)
     if text:
         yield ProviderTextDelta(text)
     yield ProviderCompleted(reason, usage, request.selection.model)

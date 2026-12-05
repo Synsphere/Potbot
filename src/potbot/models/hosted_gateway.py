@@ -307,9 +307,10 @@ class HostedInferenceGateway:
         if type(ordinal) is not int or not 0 <= ordinal < len(lease.selected_models):
             raise InvalidInputError("The hosted request ordinal is invalid.")
         selection = lease.selected_models[ordinal]
+        local_cpu = selection["provider"] == OLLAMA_CPU_PROVIDER
         try:
             output_spec = None
-            if selection["provider"] == OLLAMA_CPU_PROVIDER and lease.operation_check_id is None:
+            if local_cpu and lease.operation_check_id is None:
                 raise ScopeDeniedError("Local generation requires a checked research route.")
             if lease.operation_check_id is not None:
                 prior = self.jobs.operation_check(context, lease)
@@ -427,6 +428,15 @@ class HostedInferenceGateway:
                 http_client=self.http_client,
                 authorize=self.policy.authorize,
             )
+
+            def record_dispatch() -> None:
+                nonlocal dispatched, started
+                self.jobs.mark_dispatched(context, lease)
+                self._authorize_dispatch(context, lease, identity)
+                dispatched = True
+                if local_cpu:
+                    started = time.monotonic()
+
             try:
                 if cancelled():
                     raise OperationCancelledError("Inference cancelled before admission.")
@@ -435,10 +445,14 @@ class HostedInferenceGateway:
                 )
                 reservation_id = UUID(reservation["id"])
                 self._state(context, identity, "reserved", reservation_id=reservation_id)
-                self.jobs.mark_dispatched(context, lease)
-                self._authorize_dispatch(context, lease, identity)
-                dispatched = True
-                for event in client.stream(request, identity, cancelled):
+                if local_cpu:
+                    events = client.stream(
+                        request, identity, cancelled, before_dispatch=record_dispatch
+                    )
+                else:
+                    record_dispatch()
+                    events = client.stream(request, identity, cancelled)
+                for event in events:
                     if isinstance(event, ProviderTextDelta):
                         safe = stream_redactor.feed(event.text)
                         if safe:

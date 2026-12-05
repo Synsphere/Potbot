@@ -60,7 +60,7 @@ Run Ollama on the worker host at `127.0.0.1:11438` with cloud features disabled 
 }
 ```
 
-Use the live model's 64-character SHA-256 digest from `/api/tags`. The local rule can run with `allow_prompt_disclosure` disabled. The worker checks the model identity before sending the request, then checks the model's CPU residency before accepting the answer and accounting. Use the same reviewed policy for the controller and its job worker.
+Use the live model's 64-character SHA-256 digest from `/api/tags`. The local rule can run with `allow_prompt_disclosure` disabled. The worker retries transient registry errors within a bounded readiness check. When an admitted job needs an unloaded model, the worker loads it on CPU without sending the research prompt. Loading has its own deadline. The inference clock starts at prompt dispatch. The worker verifies the pinned manifest and CPU residency before sending the prompt, then verifies residency again before accepting the answer and accounting. Use the same reviewed policy for the controller and its worker.
 
 For [verified synthesis](r7-4-j-verified-synthesis.md), the `checked_facts_only_v1` context profile keeps the frozen answer check, evidence and operator constraints while omitting intermediate reasoning notes. Pin it in the approved prompt recipe for the smaller model and compare its correctness and usage on matched inputs.
 

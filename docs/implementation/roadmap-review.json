@@ -3204,7 +3204,7 @@
         {
           "path": "src/potbot/models/providers/client.py",
           "symbol": "HostedProviderClient",
-          "sha256": "76e5e19fe91edc0675ef93413b9f6df97c415e10ddfbb9dc3c3dc08629cb3aad",
+          "sha256": "e87d24c356480e6aa79d03afe47812e625215b6b4a158529a9c7d492d65aa234",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -3299,7 +3299,7 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "b26468cb9a10f3c841244ce4675b961cc5feca8d3028c4cc60531123f9da0661",
+          "sha256": "9886542072a819cd1924bf6bf963cade41d0c51a0d10d41104df9e3a0745c21c",
           "symbol": "ollama_cpu_events",
           "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage."
         }
@@ -3409,7 +3409,7 @@
         },
         {
           "path": "tests/unit/test_ollama_cpu_route.py",
-          "sha256": "f9901905a7e80ee3e51d4a2d9cd28ec163ce4576212ffffaee69b5eb83262965",
+          "sha256": "f6b8ed6a5310e7c07a089072374eed2209bc4cc7db3149c4452b1222d16f11b3",
           "symbol": "test_local_generation_checks_pin_context_and_cpu_residency",
           "basis": "Fixture verifies manifest and context fencing before dispatch and rejects a non-CPU result."
         }
@@ -3580,7 +3580,7 @@
         },
         {
           "path": "tests/unit/test_ollama_cpu_route.py",
-          "sha256": "f9901905a7e80ee3e51d4a2d9cd28ec163ce4576212ffffaee69b5eb83262965",
+          "sha256": "f6b8ed6a5310e7c07a089072374eed2209bc4cc7db3149c4452b1222d16f11b3",
           "symbol": "test_short_context_retains_frozen_answer_sources_and_operator_constraints",
           "basis": "The structured synthesis context keeps the frozen evidence, answer check and operator constraints."
         }
@@ -83254,7 +83254,7 @@
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
       "assessment": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The local CPU section documents exact model pins and a bounded synthesis context for checked runs.",
-      "sha256": "ae06cd3bc05bc790570dde24169a35d720f70ec8c8ac5aa339784f65f6d3f3c7",
+      "sha256": "9b069aea6edcfb0c8753be2bb0914e833ddc731027929c443cc7d58ec007ec1b",
       "narrative": [
         {
           "locator": "line:1-8",
@@ -83291,7 +83291,7 @@
         },
         {
           "locator": "line:48-66",
-          "sha256": "6f425f409c281b6d4067cde109e8e6a513d933d8112aeccf338cfc42dde81db7",
+          "sha256": "17c1fc45a08a020dd3f4a6d839c8c11e36532cd3d65ce1ab3c60135d54ce0842",
           "excerpt": "## Use a local CPU model\n\nRun Ollama on the worker host at `127.0.0.1:11438` with cloud features disabled and its model store inside the project. Add an exact m",
           "families": [
             "models",
