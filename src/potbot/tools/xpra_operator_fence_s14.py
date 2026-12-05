@@ -10,6 +10,7 @@ watchdog tears down existing applications and the owned display on owner loss.
 from __future__ import annotations
 
 import threading
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
@@ -35,6 +36,7 @@ class XpraOperatorFence:
         display: WorkspaceXServer,
         applications: Any = None,
         check_interval_seconds: float = 0.2,
+        on_fenced: Callable[[], None] | None = None,
     ) -> None:
         if not isinstance(attachment, OperatorAttachmentClient):
             raise ScopeDeniedError("Xpra operator fencing requires a host-issued client")
@@ -49,6 +51,7 @@ class XpraOperatorFence:
         self.display = display
         self.applications = applications
         self.interval = check_interval_seconds
+        self._on_fenced = on_fenced
         self._closed = threading.Event()
         self._fenced = threading.Event()
         self._started = False
@@ -126,6 +129,8 @@ class XpraOperatorFence:
             self.display.stop()
         except Exception:
             pass
+        if self._on_fenced is not None:
+            self._on_fenced()
 
     def close(self) -> None:
         self._closed.set()

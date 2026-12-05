@@ -227,11 +227,21 @@ def _review_admission(
     return str(bundle["bundle_sha256"])
 
 
-def _candidate_admission(args: argparse.Namespace, suite: RoleSuite) -> dict[str, Any] | None:
+def _gold_evidence(args: argparse.Namespace) -> dict[str, Any]:
+    paths = {name: getattr(args, name, None) for name in ("gold_trust", "gold_authentication")}
+    if bool(paths["gold_trust"]) != bool(paths["gold_authentication"]):
+        raise InvalidInputError("Gold authentication requires a separately pinned trust policy")
+    return {name: _strict_read(path, limit=64 * 1024) for name, path in paths.items() if path}
+
+
+def _candidate_admission(
+    args: argparse.Namespace, suite: RoleSuite, experiment: dict[str, Any] | None = None
+) -> dict[str, Any] | None:
     path = getattr(args, "candidate_package", None)
     review_path = getattr(args, "gold_review", None)
+    gold_evidence = _gold_evidence(args)
     if path is None:
-        if review_path is not None:
+        if review_path is not None or gold_evidence:
             raise InvalidInputError("gold review requires its exact candidate package")
         return None
     if getattr(args, "dataset_card", None) is not None:
@@ -245,7 +255,27 @@ def _candidate_admission(args: argparse.Namespace, suite: RoleSuite) -> dict[str
     frozen, package = candidate_package(document)
     if frozen != suite:
         raise InvalidInputError("candidate suite differs from its frozen package")
-    return audit_candidate_review(package, _strict_read(review_path) if review_path else None)
+    review = _strict_read(review_path) if review_path else None
+    if not gold_evidence:
+        if experiment is not None and "gold_authentication" in experiment["evidence_sha256"]:
+            raise InvalidInputError("Frozen gold authentication is missing at execution admission")
+        return audit_candidate_review(package, review)
+
+    from potbot.evaluation.agentic_gold_authentication import authenticated_experiment_review
+
+    report = authenticated_experiment_review(
+        suite, {**gold_evidence, "candidate_package": package, "gold_review": review}
+    )
+    assert report is not None
+    verified = report["authentication"]
+    if experiment is None or (
+        experiment["evidence_sha256"].get("gold_trust") != verified["trust_sha256"]
+        or experiment["evidence_sha256"].get("gold_authentication")
+        != verified["authentication_sha256"]
+        or experiment["evidence_sha256"].get("gold_review") != report["review_sha256"]
+    ):
+        raise InvalidInputError("Authenticated gold requires its exact frozen experiment evidence")
+    return report
 
 
 def _deployment_admission(
@@ -284,6 +314,7 @@ def _experiment_evidence(args: argparse.Namespace) -> dict[str, Any]:
     }
     if getattr(args, "shadow_policy", None) is not None:
         evidence["shadow_policy"] = _strict_read(args.shadow_policy)
+    evidence.update(_gold_evidence(args))
     return evidence
 
 
@@ -341,7 +372,7 @@ def _execute(
         raise InvalidInputError("repeats must be between one and five")
     experiment = _experiment_admission(args, suite, models, variants)
     review_bundle_sha256 = _review_admission(args, suite, models)
-    candidate_review = _candidate_admission(args, suite)
+    candidate_review = _candidate_admission(args, suite, experiment)
     if candidate_review is not None and candidate_review["status"] != "declared_agreement":
         raise InvalidInputError("candidate gold review is incomplete or conflicting")
     deployment_inspection = _deployment_admission(args, suite, models)
@@ -617,6 +648,8 @@ def main(
         group.add_argument("--dataset-card", type=Path)
         group.add_argument("--candidate-package", type=Path)
         group.add_argument("--gold-review", type=Path)
+        group.add_argument("--gold-trust", type=Path)
+        group.add_argument("--gold-authentication", type=Path)
         group.add_argument("--review-bundle", type=Path)
         group.add_argument("--deployment-bindings", type=Path)
         group.add_argument("--project-root", type=Path)
@@ -647,6 +680,8 @@ def main(
         for binding in (
             "candidate-package",
             "gold-review",
+            "gold-trust",
+            "gold-authentication",
             "dataset-card",
             "deployment-bindings",
             "review-bundle",
@@ -672,6 +707,16 @@ def main(
     gold.add_argument("--candidate-package", type=Path, required=True)
     gold.add_argument("--gold-review", type=Path)
     gold.add_argument("--output", type=Path, required=True)
+    gold.add_argument("--gold-trust", type=Path)
+    gold.add_argument("--gold-authentication", type=Path)
+    assignment = command.add_parser("prepare-atomic-gold-assignment")
+    assignment.add_argument("--candidate-package", type=Path, required=True)
+    assignment.add_argument("--gold-trust", type=Path, required=True)
+    assignment.add_argument("--output-dir", type=Path, required=True)
+    response = command.add_parser("prepare-atomic-gold-response")
+    for item in ("gold-assignment", "gold-trust", "review-request", "gold-review", "author-proof"):
+        response.add_argument("--" + item, type=Path, required=True)
+    response.add_argument("--output", type=Path, required=True)
     build = command.add_parser("build-review-suite")
     build.add_argument("--suite", required=True, type=Path)
     build.add_argument("--models", required=True, type=Path)
@@ -793,19 +838,72 @@ def main(
                 )
             )
             return 0
+        if args.command == "prepare-atomic-gold-assignment":
+            from potbot.evaluation.agentic_candidate_dataset import gold_review_request
+            from potbot.evaluation.agentic_gold_authentication import (
+                author_signing_message,
+                prepare_gold_assignment,
+            )
+
+            package = _strict_read(args.candidate_package)
+            trust = _strict_read(args.gold_trust, limit=64 * 1024)
+            assignment, opening = prepare_gold_assignment(package, trust)
+            args.output_dir.mkdir(mode=0o700, parents=True, exist_ok=False)
+            _private_write(
+                args.output_dir / "gold-assignment.json", canonical_json(assignment) + "\n"
+            )
+            _private_write(
+                args.output_dir / "private-opening.json",
+                canonical_json({"opening": opening}) + "\n",
+            )
+            _private_write(
+                args.output_dir / "review-request.json",
+                canonical_json(gold_review_request(package)) + "\n",
+            )
+            _private_write(
+                args.output_dir / "author-message.txt", author_signing_message(assignment, trust)
+            )
+            print(json.dumps({"assignment_sha256": content_hash(assignment)}))
+            return 0
+        if args.command == "prepare-atomic-gold-response":
+            from potbot.evaluation.agentic_gold_authentication import reviewer_signing_message
+
+            message = reviewer_signing_message(
+                _strict_read(args.gold_assignment, limit=64 * 1024),
+                _strict_read(args.gold_trust, limit=64 * 1024),
+                _strict_read(args.review_request),
+                _strict_read(args.gold_review),
+                _strict_read(args.author_proof, limit=64 * 1024),
+            )
+            _private_write(args.output, message)
+            print("Verified author commitment and prepared the reviewer signing message.")
+            return 0
         if args.command == "audit-atomic-gold-review":
             from potbot.evaluation.agentic_candidate_dataset import audit_candidate_review
 
-            report = audit_candidate_review(
-                _strict_read(args.candidate_package),
-                _strict_read(args.gold_review) if args.gold_review else None,
-            )
+            package = _strict_read(args.candidate_package)
+            review = _strict_read(args.gold_review) if args.gold_review else None
+            gold_evidence = _gold_evidence(args)
+            if gold_evidence:
+                from potbot.evaluation.agentic_gold_authentication import authenticate_gold_review
+
+                report = authenticate_gold_review(
+                    package,
+                    review,
+                    gold_evidence["gold_trust"],
+                    gold_evidence["gold_authentication"],
+                )
+            else:
+                report = audit_candidate_review(package, review)
             _private_write(args.output, canonical_json(report) + "\n")
             print(
                 json.dumps(
                     {
                         "status": report["status"],
                         "case_count": report["case_count"],
+                        "reviewer_identity_authenticated": report[
+                            "reviewer_identity_authenticated"
+                        ],
                         "qualified": False,
                     }
                 )
@@ -939,7 +1037,7 @@ def main(
             review_bundle_sha256 = _review_admission(args, suite, models)
             plan = _preflight(models, suite, variants, args.repeat)
             plan["deployment_inspection"] = _deployment_admission(args, suite, models)
-            plan["candidate_dataset_review"] = _candidate_admission(args, suite)
+            plan["candidate_dataset_review"] = _candidate_admission(args, suite, experiment)
             plan["experiment_plan_sha256"] = experiment["plan_sha256"] if experiment else None
             if review_bundle_sha256 is not None:
                 plan["review_bundle_sha256"] = review_bundle_sha256

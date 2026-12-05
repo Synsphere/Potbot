@@ -855,7 +855,8 @@ def _probe_wsl_database(
             stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
-            timeout=20,
+            # Guest Python startup is separate from the database login bound.
+            timeout=60,
             check=False,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
@@ -863,7 +864,13 @@ def _probe_wsl_database(
         if result.returncode == 0 and record == {"ready": True}:
             print("POTBOT_CORE_STAGE=database-ready", flush=True)
             return
-    except (OSError, ValueError, subprocess.TimeoutExpired):
+    except subprocess.TimeoutExpired:
+        # Let the existing bounded Xpra restart policy recover a stalled guest.
+        print("POTBOT_CORE_STAGE=runtime-failed", flush=True)
+        raise CapabilityUnavailableError(
+            "Managed WSL application database probe timed out"
+        ) from None
+    except (OSError, ValueError):
         record = None
     detail = ""
     if isinstance(record, dict):

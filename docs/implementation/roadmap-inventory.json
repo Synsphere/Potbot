@@ -1621,11 +1621,11 @@
     },
     {
       "path": "docs/implementation/r7-3-e-private-dataset-review.md",
-      "sha256": "b42752b32bf5a3ed27cc459e7d646a031adefd4f8a169be22d994f1b0ca9a1d3",
-      "bytes": 7099,
+      "sha256": "d8b72183a499a3b2fc3ce1f765b191a77902ad12f0e5ac4d27bbd800219cf482",
+      "bytes": 7123,
       "kind": "narrative_text",
-      "text_sha256": "b42752b32bf5a3ed27cc459e7d646a031adefd4f8a169be22d994f1b0ca9a1d3",
-      "characters": 7099,
+      "text_sha256": "d8b72183a499a3b2fc3ce1f765b191a77902ad12f0e5ac4d27bbd800219cf482",
+      "characters": 7123,
       "lines": 124,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -1647,6 +1647,16 @@
       "text_sha256": "e1bbf8b16ca7f645bc24a977e50307ef8b8d1bdb44a44a0cc5edd1977007d30c",
       "characters": 8625,
       "lines": 153,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/r7-3-h-authenticated-gold.md",
+      "sha256": "f8fbc3c62c7119186f3227cada90fe5b2d0a6024a46eff88a789958b7bc3ffd5",
+      "bytes": 5043,
+      "kind": "narrative_text",
+      "text_sha256": "f8fbc3c62c7119186f3227cada90fe5b2d0a6024a46eff88a789958b7bc3ffd5",
+      "characters": 5043,
+      "lines": 99,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37707,7 +37717,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "2313fca6d46968bcb5161c66acee73ebc81d179a19483ffb6c3661583e0d93da",
+  "review_sha256": "5fb19c35ba7715fc82708ff8aa6edb46dcbbfaf1ce715b4112521c4119742ec1",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118279,7 +118289,7 @@
     {
       "source": "docs/implementation/r7-3-e-private-dataset-review.md",
       "locator": "line:65-124",
-      "sha256": "61d6ff471fca9c58ac84e40bc990cda4612cb82a25460b20f38d0148657bf131",
+      "sha256": "2fce5b1c953a0f52f4491c4ba2c5b47b3a7dfc749e837d8b941cf6d7a5e760ff",
       "excerpt": "## Supply independent answers, then inspect agreement\n\nThe reviewer supplies schema `potbot.atomic-gold-review/1`, the exact\n`input_manifest_sha256`, a distinct",
       "review_families": [
         "audit",
@@ -118386,6 +118396,36 @@
         "evaluation",
         "research",
         "prompt"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-h-authenticated-gold.md",
+      "locator": "line:1-19",
+      "sha256": "14ffa4b03c8edc93b4b1075dfa4503294c08193669a9459d55e8823bae3699f7",
+      "excerpt": "# R7.3-H authenticated blind gold review\n\nThe benchmark runner can verify that two different pinned Ed25519 identities\ncommitted to a private dataset and review",
+      "review_families": [
+        "audit",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-h-authenticated-gold.md",
+      "locator": "line:20-58",
+      "sha256": "c9e1d030b6c9ebd862bd6b147adb66825f361db01c71ebc6ee19cc030c1c37f4",
+      "excerpt": "## Prepare and sign the assignment\n\nStart with the frozen candidate package from\n[R7.3-E](r7-3-e-private-dataset-review.md). Supply a local trust file with two\n",
+      "review_families": [
+        "audit",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-h-authenticated-gold.md",
+      "locator": "line:59-99",
+      "sha256": "6bc2060de352b211e47e5505489af5c4317749c68edd64bf7581bcb2e1fe80d1",
+      "excerpt": "## Review and verify the evidence\n\nThe reviewer prepares the existing typed `gold-review.json` answer file. The\nresponse command verifies the author proof and t",
+      "review_families": [
+        "audit",
+        "evaluation"
       ]
     },
     {
@@ -133054,6 +133094,18 @@
           "symbol": "WindowAnalysisStream",
           "sha256": "33c2a449412570798568e41cd42e348bf5ca30c0a5eba599395d113ddc45251e",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
+        },
+        {
+          "path": "src/potbot/tools/xpra_operator_fence_s14.py",
+          "symbol": "XpraOperatorFence",
+          "sha256": "a80f6e31c286402e981ebd2abd5ec247eecc9f113a303be8345ff6925b2516e8",
+          "basis": "Retires the application/display authority before requesting the bridge exit."
+        },
+        {
+          "path": "src/potbot/windows_core_runtime.py",
+          "symbol": "_probe_wsl_database",
+          "sha256": "29defacf757f568a574e4cf32a24b392b0528f19e94779cc92e144fb0fb5237f",
+          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal."
         }
       ],
       "tests": [
@@ -133086,6 +133138,18 @@
           "symbol": "test_uncertain_action_is_fenced_and_never_replayed",
           "sha256": "2833ffca030cc847d3beeed63e0e350e0b65a56c26507ddab7c822e074f83fed",
           "basis": "Optional PixelCue app observation/admission composition; real confined fixture results and retained capture OCR remain distinct from installed production operator/Syn qualification."
+        },
+        {
+          "path": "tests/unit/test_xpra_operator_fence_s14.py",
+          "symbol": "test_concurrent_health_requests_only_teardown_once",
+          "sha256": "23d699912c463a93f87ef7817110073194546d56faa84ce16043bc7292c97d82",
+          "basis": "Concurrent requests notify bridge retirement once."
+        },
+        {
+          "path": "tests/unit/test_windows_database_handoff.py",
+          "symbol": "test_guest_process_timeout_uses_the_existing_restart_policy",
+          "sha256": "dd066bcdf7fbdca888189b4a726c824623823d523c5894f2c185d0d75850c03f",
+          "basis": "Probe timeout is retryable and diagnostics redact the private login material."
         }
       ],
       "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. PixelCue follow-on composes persistent per-window observations, unique control selection, stale-target refusal, admitted input once and explicit outcome verification. The original app-understanding skill and opt-in Xpra/Xorg/Bubblewrap fixtures do not auto-activate a production operator.",
@@ -133584,19 +133648,19 @@
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "freeze_atomic_experiment",
-          "sha256": "d3fb048c73fb18100809ea10ea91f556c1f00dea89fe16af839793351087d34e",
+          "sha256": "5db42a44c9cf89bd7eb1618258b489b2c83c6c8425abeaa2ed4c8ee55ea1be7b",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "audit_atomic_experiment",
-          "sha256": "d3fb048c73fb18100809ea10ea91f556c1f00dea89fe16af839793351087d34e",
+          "sha256": "5db42a44c9cf89bd7eb1618258b489b2c83c6c8425abeaa2ed4c8ee55ea1be7b",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "26e4877f9b111b931c265b38b02499063225ff815856fac31ca37e4cf0389292",
+          "sha256": "1c73c8eb4b6e80022ff411023044fa038d3f99d95b1ada6390e2ea1fdf83e6af",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
@@ -133694,6 +133758,12 @@
           "symbol": "rubric_score",
           "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
           "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules."
+        },
+        {
+          "path": "src/potbot/evaluation/agentic_gold_authentication.py",
+          "symbol": "authenticate_gold_review",
+          "sha256": "d7b61b27c90cf6302650f428a7bca3f5efa03695e40c3a528ec9ab0cd3d05247",
+          "basis": "Opens the salted candidate commitment and verifies the two pinned signers."
         }
       ],
       "tests": [
@@ -133985,6 +134055,12 @@
           "symbol": "test_json_payload_contract_is_opt_in_and_does_not_disclose_the_answer",
           "sha256": "7979d055980231653d579071af6e66d9351c990b7f80bffc907b55d415657bd1",
           "basis": "Confirms separate suite and prompt identities and preserves hidden reference values."
+        },
+        {
+          "path": "tests/unit/test_agentic_gold_authentication.py",
+          "symbol": "test_cli_freezes_executes_and_rechecks_the_authenticated_review",
+          "sha256": "fd36fd66b4b1b881d9c824dd3c8ca6d290f89e17ad7d9ebd80ef9bdc7ced5162",
+          "basis": "Deterministic signed fixture covers CLI preparation, experiment binding, admission and audit."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",
@@ -133993,7 +134069,7 @@
         "Freeze chronological tasks, independent graders, exact returned patch and real cost/time/resource provenance",
         "Compare roles/prompts/routing with uncertainty, regression/security gates and reversible promotion"
       ],
-      "next_action": "Continue R7.3 with independently reviewed protected gold, measured selected small/strong and reviewer deployments using existing pinned local-host profiles, exact runtime/licence/quantization evidence and measured RAM/VRAM. Preserve R7.4 promotion gates and historical U00 qualification decisions."
+      "next_action": "Continue R7.3 with actual protected-data isolation, independently controlled reviewer custody and measured small/strong and reviewer deployments. Use the existing pinned local-host profiles and retain runtime, licence, quantization, RAM and VRAM evidence before promotion."
     },
     {
       "id": "automation",

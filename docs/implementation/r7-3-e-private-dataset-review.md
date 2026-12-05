@@ -110,10 +110,10 @@ the scorer. Reports retain the review audit. Provider disclosure, paid-call
 limits, returned-model checks and durable no-replay journals still apply.
 
 `independently_reviewed`, `reviewer_identity_authenticated`, `secret_holdout` and
-`qualified` remain false, with zero automatic routing changes. Authenticated
-independent review, actual access isolation, distribution quality, live
-small/strong-model and peer-reviewer measurements, and measured deployment
-resources are the remaining R7.3 gates before R7.4 promotion.
+`qualified` stay false for declared review with zero automatic routing changes.
+[R7.3-H](r7-3-h-authenticated-gold.md) binds both pinned identities to the assignment.
+Actual access isolation, distribution quality, live specialist and reviewer
+measurements, and deployment resources remain separate R7.3 gates.
 
 There is no database migration, new scheduler, installed-service change or Syn
 authority change. Rollback selects the preceding runner; retain existing

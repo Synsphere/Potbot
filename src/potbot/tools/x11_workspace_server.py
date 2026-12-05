@@ -737,6 +737,12 @@ def main(argv: list[str] | None = None) -> int:
     apps = None
     operator_fence = None
     closed = False
+    http_server: uvicorn.Server
+
+    def retire_fenced_bridge() -> None:
+        # Exit only after the owner-loss guard has fenced apps and stopped the display.
+        # The existing supervisor can then start a new, independently admitted bridge.
+        http_server.should_exit = True
 
     def stop_owned() -> None:
         nonlocal closed
@@ -774,16 +780,28 @@ def main(argv: list[str] | None = None) -> int:
                     attachment=attachment,
                     display=server,
                     applications=apps,
-                ).start()
+                    on_fenced=retire_fenced_bridge,
+                )
         elif os.environ.get("POTBOT_OPERATOR_REQUIRED") == "1":
             raise XpraBridgeError("managed Xpra requires a pinned applications policy")
+        app = create_app(
+            server, token, args.browser_origin, apps, operator_fence, lifespan=lifespan
+        )
+        http_server = uvicorn.Server(
+            uvicorn.Config(
+                app,
+                host="127.0.0.1",
+                port=args.port,
+                access_log=False,
+                timeout_graceful_shutdown=10,
+            )
+        )
+        if operator_fence is not None:
+            operator_fence.start()
         server.start()
         if operator_fence is not None:
             operator_fence.display_started()
             operator_fence.require_healthy()
-        app = create_app(
-            server, token, args.browser_origin, apps, operator_fence, lifespan=lifespan
-        )
         print(
             json.dumps(
                 {
@@ -795,10 +813,10 @@ def main(argv: list[str] | None = None) -> int:
             ),
             flush=True,
         )
-        uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+        http_server.run()
     finally:
         stop_owned()
-    return 0
+    return 1 if operator_fence is not None and operator_fence.fenced else 0
 
 
 if __name__ == "__main__":
