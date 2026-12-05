@@ -14,12 +14,16 @@ from typing import TYPE_CHECKING, Any
 
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json
+from potbot.evaluation.agentic_ollama_measurements import (
+    OLLAMA_BACKEND,
+    capture_ollama_deployment,
+)
 
 if TYPE_CHECKING:
     from potbot.evaluation.agentic_model_bench import Generation, ModelTarget
     from potbot.models.prompt_compiler import CompiledPrompt
 
-BACKEND = "loopback_ollama_v1"
+BACKEND = OLLAMA_BACKEND
 
 
 def transport_profile() -> dict[str, Any]:
@@ -149,6 +153,7 @@ def generate_ollama(
         ):
             raise InvalidInputError("Ollama completion is unresolved or violates its profile")
         # A returned model mismatch must reach the ordinary runner's stop fence.
+        deployment = None
         if reply["model"] == target.model:
             resident = _json(client, "GET", base + "/ps", deadline)
             rows = resident.get("models") if isinstance(resident, dict) else None
@@ -159,6 +164,7 @@ def generate_ollama(
             )
             if len(loaded) != 1 or loaded[0].get("digest") != digest:
                 raise InvalidInputError("Loaded Ollama manifest differs from the frozen target")
+            deployment = capture_ollama_deployment(target.revision, reply, loaded[0])
         return Generation(
             message["content"],
             round((time.monotonic() - started) * 1000),
@@ -167,6 +173,7 @@ def generate_ollama(
             None,
             reply["model"],
             "ollama-native-v1-" + reply["done_reason"],
+            ollama_deployment=deployment,
         )
     finally:
         if own_client:

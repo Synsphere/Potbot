@@ -5034,7 +5034,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "ModelTarget",
-          "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
+          "sha256": "7ef86bc3ede14386c26ab3995d88b1a9bfdef2167d0c823568edbd0ad2db1961",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -5114,7 +5114,7 @@
         {
           "path": "src/potbot/evaluation/agentic_atomic_bench.py",
           "symbol": "validated_atomic_observations",
-          "sha256": "301ba2b1b4b9604dd660946cc5c040abd3036027ee4fadbf15ac10bd870c0116",
+          "sha256": "8cfbee6fbb49c025ad261b2e82cb10f141f35d601c1990f3c7527574af1a4129",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
@@ -5138,7 +5138,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "returned_model_identity",
-          "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
+          "sha256": "7ef86bc3ede14386c26ab3995d88b1a9bfdef2167d0c823568edbd0ad2db1961",
           "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing."
         },
         {
@@ -5156,19 +5156,19 @@
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "freeze_atomic_experiment",
-          "sha256": "a813265c78c2cb8064b817b5f4b2a701ddcbc0013654c23261e51af01ed6882d",
+          "sha256": "93cd717ffbe6219027756937c94d6b09a473bacfa7f574eeeeedcbbab4b8cad2",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "audit_atomic_experiment",
-          "sha256": "a813265c78c2cb8064b817b5f4b2a701ddcbc0013654c23261e51af01ed6882d",
+          "sha256": "93cd717ffbe6219027756937c94d6b09a473bacfa7f574eeeeedcbbab4b8cad2",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "519add1ba6f81d876bf747ba86e580e1623b25b0d2ca0ec81367e01021e183a1",
+          "sha256": "df6428633e3d4ff5f221478369723aadb103d8d39d353dfa1f6be9d8482971c3",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
@@ -5186,13 +5186,13 @@
         {
           "path": "src/potbot/evaluation/agentic_ollama_transport.py",
           "symbol": "generate_ollama",
-          "sha256": "5a7c935cd717bf3bdcde12515ff51928a9f28d2e8943abe47ff6ce27ea11799e",
+          "sha256": "798559fdaf10e93eea69e8953ab90c4e8bab06fd46c76d103d77a18aae3f1229",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
           "path": "src/potbot/evaluation/agentic_ollama_transport.py",
           "symbol": "transport_profile",
-          "sha256": "5a7c935cd717bf3bdcde12515ff51928a9f28d2e8943abe47ff6ce27ea11799e",
+          "sha256": "798559fdaf10e93eea69e8953ab90c4e8bab06fd46c76d103d77a18aae3f1229",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -5264,7 +5264,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "rubric_score",
-          "sha256": "a79408b207d53ca768a2ee51661d6023305480297bf0668e84452bdc9d764970",
+          "sha256": "7ef86bc3ede14386c26ab3995d88b1a9bfdef2167d0c823568edbd0ad2db1961",
           "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules."
         },
         {
@@ -5278,6 +5278,18 @@
           "symbol": "authenticate_holdout_release",
           "sha256": "5cf1683058fff3e2d5dd2fc578c114a8176203bb625765e74cbdf71e0c91b41b",
           "basis": "Pinned release of a disjoint holdout against the frozen development settings."
+        },
+        {
+          "path": "src/potbot/evaluation/agentic_ollama_measurements.py",
+          "symbol": "capture_ollama_deployment",
+          "basis": "Keeps bounded reported values from the checked chat and matched running-model response.",
+          "sha256": "76b12a4f2a2d91ec1477aba697f677903a42b7086f85aa78aec5198f48aae895"
+        },
+        {
+          "path": "src/potbot/evaluation/agentic_ollama_measurements.py",
+          "symbol": "summarise_ollama_deployment",
+          "basis": "Recomputes role, split, revision and prompt-specific measurement coverage from the attempts.",
+          "sha256": "76b12a4f2a2d91ec1477aba697f677903a42b7086f85aa78aec5198f48aae895"
         }
       ],
       "tests": [
@@ -5477,19 +5489,19 @@
         {
           "path": "tests/unit/test_agentic_ollama_transport.py",
           "symbol": "test_changed_installed_or_loaded_manifest_is_refused_without_replacement_call",
-          "sha256": "df0bdcf9f809a28f7961c938e29b77bbf38acd4f5dd7fd2eec0e30e281df2302",
+          "sha256": "08d1550ece50d53e654812fbcf1049b41419371317766349ed3b9e9f84ac7a0c",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
           "path": "tests/unit/test_agentic_ollama_transport.py",
           "symbol": "test_lost_generation_reply_has_one_post_and_no_ps_or_replay",
-          "sha256": "df0bdcf9f809a28f7961c938e29b77bbf38acd4f5dd7fd2eec0e30e281df2302",
+          "sha256": "08d1550ece50d53e654812fbcf1049b41419371317766349ed3b9e9f84ac7a0c",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
           "path": "tests/unit/test_agentic_ollama_transport.py",
           "symbol": "test_grouped_schedule_runs_each_cell_once_in_stable_model_blocks",
-          "sha256": "df0bdcf9f809a28f7961c938e29b77bbf38acd4f5dd7fd2eec0e30e281df2302",
+          "sha256": "08d1550ece50d53e654812fbcf1049b41419371317766349ed3b9e9f84ac7a0c",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -5581,6 +5593,12 @@
           "symbol": "test_cli_protected_holdout_custody_run_and_regrade",
           "sha256": "fa51a7d517fb8eec63b817761ee93fd2597ccbaf8af9fc94e98097ef48f08f9d",
           "basis": "Deterministic CLI fixture checks local POSIX custody, signed admission and regrade."
+        },
+        {
+          "path": "tests/unit/test_agentic_ollama_transport.py",
+          "symbol": "test_native_deployment_report_regrades_samples_and_rejects_changed_attribution",
+          "basis": "Checks zero, unknown and retained sample coverage, offline regrade and altered attribution.",
+          "sha256": "08d1550ece50d53e654812fbcf1049b41419371317766349ed3b9e9f84ac7a0c"
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",
@@ -84998,7 +85016,7 @@
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
       "assessment": "The benchmark CLI verifies an independent signed release, development/holdout disjointness, exact experiment bindings and local POSIX custody. Historical exposure, actual provider resources and promotion retain separate evidence.",
-      "sha256": "82c3085a46b3a24f7b22cae4eceff58284d54f7ff2b17dc2c1a522813503375c",
+      "sha256": "4f279fd27977dccc1ac7a0c5f4102937b3377dd5e154c062011b5277693f6bd6",
       "narrative": [
         {
           "locator": "line:1-17",
@@ -85020,8 +85038,38 @@
         },
         {
           "locator": "line:44-75",
-          "sha256": "d74fddd9c4cc2e9442d94f2b1b97c6c076297367ee2dd1ce618621310b526c3c",
+          "sha256": "13a563dc613a13104da6c88dec102569d2d6d3bd1b4e8b2010c6f7f50f1b5209",
           "excerpt": "## Run and regrade under the evaluator account\n\nUse a separate non-root Linux or WSL account and a local POSIX filesystem that enforces its access permissions. ",
+          "families": [
+            "audit",
+            "evaluation"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/implementation/r7-3-j-ollama-deployment-measurements.md",
+      "families": [
+        "audit",
+        "evaluation"
+      ],
+      "disposition": "implemented_contract_with_separate_runtime_gates",
+      "assessment": "Native Ollama samples bind a matched completed run and its manifest to server durations and loaded-model measurements. The paired comparison and frozen audit preserve unknown measurements. Process or device peaks and route qualification remain separate.",
+      "sha256": "44afca0b5b8be4cfdcbdb31c22ac1de4735852cdd9ad26e543d130d4c6e10a38",
+      "narrative": [
+        {
+          "locator": "line:1-16",
+          "sha256": "a605044a702cc49bd4b1ae611404739ba17d508bbac5a3015bd3e838885ef6a3",
+          "excerpt": "# R7.3-J Ollama deployment measurements\n\nA local role benchmark can now retain Ollama's loaded model size, VRAM figure, active context length and generation tim",
+          "families": [
+            "audit",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:17-27",
+          "sha256": "ddf471edafe6ace532afb4103352222614e6b88c23617aabb12079b5c56e8447",
+          "excerpt": "## Run and inspect a comparison\n\nUse the existing `loopback_ollama_v1` target with its exact manifest revision, an explicitly authorized local listener and the ",
           "families": [
             "audit",
             "evaluation"
@@ -100728,6 +100776,13 @@
       "source": "docs/implementation/r7-3-i-protected-holdout-admission.md",
       "review_family": "evaluation",
       "evidence_boundary": "A pinned reviewer releases a disjoint private holdout for its exact development protocol. The existing benchmark prepares, runs and regrades inside evaluator-owned custody. Actual earlier access, deployed resource measurements and model promotion stay separate."
+    },
+    {
+      "id": "R7.3-J/ollama-deployment-measurements",
+      "implementation_base": "1b0fc3e6b82211eeca6389f7a8801b95c0f5ddf8",
+      "source": "docs/implementation/r7-3-j-ollama-deployment-measurements.md",
+      "review_family": "evaluation",
+      "evidence_boundary": "Admitted native Ollama attempts retain their measured context, loaded size, VRAM and timings with the frozen manifest revision. The existing benchmark and independent audit report role-level measurement coverage. Device-wide peaks, independent deployed reviewer quality and live promotion still require evidence."
     }
   ],
   "current_delivery_order": {
@@ -100759,11 +100814,12 @@
       "R7.5-A/retained-model-route-drift",
       "R7.5-B/budgeted-benchmark-repeats",
       "R7.3-H/authenticated-blind-gold",
-      "R7.3-I/signed-protected-holdout-admission"
+      "R7.3-I/signed-protected-holdout-admission",
+      "R7.3-J/ollama-deployment-measurements"
     ],
     "next_implementation_milestone": {
       "id": "R7.3",
-      "title": "Independent deployed reviewer and specialist quality and resource measurements before R7.4 promotion",
+      "title": "Independently reviewed deployed specialist and reviewer quality and process peak memory before R7.4 promotion",
       "existing_owners": [
         "existing model benchmark runner",
         "atomic task vocabulary",

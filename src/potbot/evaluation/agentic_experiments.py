@@ -18,6 +18,7 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_atomic_bench import validated_atomic_observations
 from potbot.evaluation.agentic_dataset import atomic_input_identity
 from potbot.evaluation.agentic_model_bench import ModelTarget, RoleSuite, prompt_for_case
+from potbot.evaluation.agentic_ollama_measurements import summarise_ollama_deployment
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
@@ -293,6 +294,14 @@ def audit_atomic_experiment(
         variants=tuple(plan["variants"]),
         repeat=plan["repeat"],
     )
+    deployment = summarise_ollama_deployment(indexed.values())
+    summary = document.get("summary")
+    if isinstance(summary, dict) and "ollama_deployment" in summary:
+        _require(
+            deployment is not None
+            and canonical_json(summary["ollama_deployment"]) == canonical_json(deployment),
+            "Reported Ollama deployment summary differs from its regraded observations",
+        )
     groups: dict[tuple[str, str, str, str, str], list[Any]] = defaultdict(list)
     cases = {case.id: case for case in suite.cases}
     missing = uncertain = mismatched = failed = completed = 0
@@ -366,6 +375,7 @@ def audit_atomic_experiment(
         "total_billed_microunits": None if unknown_cost else known_cost,
         "complete_for_analysis": not (missing or uncertain or mismatched),
         "cohorts": comparisons,
+        **({"ollama_deployment": deployment} if deployment is not None else {}),
         **(
             {"paired_checked_prompts": paired_results(suite, models, plan["repeat"], indexed)}
             if "checked_synthesis" in rebuilt

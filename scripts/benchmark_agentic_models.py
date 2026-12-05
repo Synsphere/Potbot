@@ -77,6 +77,40 @@ def _targets(path: Path) -> list[ModelTarget]:
     return targets
 
 
+def _ollama_deployment_html(summary: dict[str, Any] | None) -> str:
+    if summary is None:
+        return ""
+    fields = (
+        ("loaded_model_size_bytes", 1024**2),
+        ("loaded_model_vram_bytes", 1024**2),
+        ("loaded_context_tokens", 1),
+        ("load_duration_ns", 10**6),
+        ("total_duration_ns", 10**6),
+    )
+    rows = []
+    for cohort in summary["cohorts"]:
+        attempts = cohort["retained_attempts"]
+        stats = cohort["statistics"]
+        metrics = []
+        for field, divisor in fields:
+            measure = stats["metrics"][field] if stats is not None else None
+            metrics.append(
+                "Unknown"
+                if measure is None or measure["median"] is None
+                else f"{measure['median'] / divisor:,.2f} ({measure['reported']}/{attempts})"
+            )
+        cells = [cohort[key] for key in ("model_id", "role", "split", "variant")] + metrics
+        rows.append("<tr>" + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells) + "</tr>")
+    return (
+        "<h2>Ollama deployment measurements</h2>"
+        "<p>Server-reported samples after generation. Each median shows its sample coverage. "
+        "Device-wide memory peaks remain unknown.</p>"
+        "<table><tr><th>Model</th><th>Role</th><th>Split</th><th>Prompt</th>"
+        "<th>Model MiB</th><th>VRAM MiB</th><th>Context tokens</th>"
+        "<th>Load ms</th><th>Server ms</th></tr>" + "".join(rows) + "</table>"
+    )
+
+
 def _report_html(document: dict[str, Any]) -> str:
     rows = document["summary"]["rows"]
     header = "<tr><th>Role</th><th>Model</th><th>Prompt</th><th>Completed</th><th>Pass</th><th>Wilson lower 95%</th><th>Median ms</th><th>Measured billed µunits</th></tr>"
@@ -139,6 +173,7 @@ def _report_html(document: dict[str, Any]) -> str:
         f"<p>Run {html.escape(document['run_id'])}; suite {html.escape(document['suite_sha256'])}</p>"
         f"<p>Execution: {html.escape(document['execution']['status'])}. Returned labels are unauthenticated declarations.</p>"
         f"<table>{header}{body}</table>"
+        f"{_ollama_deployment_html(document['summary'].get('ollama_deployment'))}"
         "<h2>Side-by-side attempts (same suite tasks and input hashes)</h2>"
         "<table><tr><th>Case</th><th>Role</th><th>Model</th><th>Prompt profile</th>"
         "<th>Input profile</th><th>Trial</th><th>Status</th><th>Returned model label</th>"

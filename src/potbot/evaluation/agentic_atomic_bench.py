@@ -23,6 +23,11 @@ from potbot.evaluation.agentic_model_bench import (
     returned_model_identity,
     rubric_score,
 )
+from potbot.evaluation.agentic_ollama_measurements import (
+    OllamaDeploymentSample,
+    ollama_deployment_statistics,
+    validate_ollama_deployment_binding,
+)
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
@@ -47,6 +52,9 @@ def _metrics(rows: list[Observation]) -> dict[str, Any]:
     for name in ("input_tokens", "output_tokens", "billed_microunits"):
         values = [getattr(row, name) for row in rows]
         result[name] = sum(values) if values and all(v is not None for v in values) else None
+    deployment = ollama_deployment_statistics(rows)
+    if deployment is not None:
+        result["ollama_deployment"] = deployment
     return result
 
 
@@ -107,6 +115,11 @@ def validated_atomic_observations(
     indexed: dict[tuple[str, str, str, int], Observation] = {}
     for raw in document["results"]:
         _reject(not isinstance(raw, dict), "Invalid benchmark observation")
+        if "ollama_deployment" in raw:
+            raw = {
+                **raw,
+                "ollama_deployment": OllamaDeploymentSample.from_dict(raw["ollama_deployment"]),
+            }
         try:
             row = Observation(**raw)
         except TypeError:
@@ -173,6 +186,7 @@ def validated_atomic_observations(
             (row.status == "identity_mismatch") != (identity == "mismatch"),
             "Mismatched output cannot acquire a completed attribution",
         )
+        validate_ollama_deployment_binding(row)
         for value in (row.elapsed_ms, row.input_tokens, row.output_tokens, row.billed_microunits):
             _reject(value is not None and (type(value) is not int or value < 0), "Invalid metric")
         if row.status in {"completed", "identity_mismatch"}:

@@ -12,7 +12,11 @@ import httpx
 import pytest
 
 from potbot.domain.errors import InvalidInputError
-from potbot.evaluation.agentic_experiments import admit_atomic_experiment, freeze_atomic_experiment
+from potbot.evaluation.agentic_experiments import (
+    admit_atomic_experiment,
+    audit_atomic_experiment,
+    freeze_atomic_experiment,
+)
 from potbot.evaluation.agentic_model_bench import (
     Generation,
     ModelTarget,
@@ -98,6 +102,30 @@ def test_native_call_has_frozen_controls_no_forced_answers_and_exact_usage():
     assert result.text == '{"valid":true,"kind":"object"}'
     assert (result.input_tokens, result.output_tokens, result.billed_microunits) == (81, 13, None)
     assert result.origin == "ollama-native-v1-stop"
+    assert result.ollama_deployment is None
+
+
+def test_native_measurements_use_only_the_matched_runner_and_bounded_numbers():
+    values = packets()
+    values["/api/ps"]["models"].insert(0, {"name": "other", "digest": DIGEST, "size": 99})
+    values["/api/ps"]["models"][1].update(size=2**30, size_vram=0, context_length=4096)
+    values["/api/chat"].update(
+        total_duration=31_000_000, load_duration=0, prompt_eval_duration=True, eval_duration=-1
+    )
+    calls = []
+    result = invoke(values, calls)
+    assert len(calls) == 3
+    assert result.ollama_deployment.to_dict() == {
+        "schema": "potbot.ollama-deployment-sample/1",
+        "manifest_revision": "sha256:" + DIGEST,
+        "loaded_model_size_bytes": 2**30,
+        "loaded_model_vram_bytes": 0,
+        "loaded_context_tokens": 4096,
+        "total_duration_ns": 31_000_000,
+        "load_duration_ns": 0,
+        "prompt_eval_duration_ns": None,
+        "eval_duration_ns": None,
+    }
 
 
 @pytest.mark.parametrize("path", ["/api/tags", "/api/ps"])
@@ -166,9 +194,12 @@ def test_hidden_thinking_is_refused_and_known_token_limit_remains_visible():
 
 def test_returned_model_change_reaches_the_existing_runner_identity_fence():
     values = packets()
-    values["/api/chat"]["model"] = "wrong-model"
-    result = invoke(values, [])
+    values["/api/chat"].update(model="wrong-model", total_duration=50)
+    calls = []
+    result = invoke(values, calls)
     assert result.returned_model == "wrong-model"
+    assert result.ollama_deployment is None
+    assert [path for _, path, _ in calls] == ["/api/tags", "/api/chat"]
 
 
 @pytest.mark.parametrize(
@@ -264,3 +295,71 @@ def test_grouped_schedule_runs_each_cell_once_in_stable_model_blocks(monkeypatch
     )
     assert report["execution"]["execution_order"] == "model_blocks_v1"
     assert report["qualified"] is False
+    assert "ollama_deployment" not in report["summary"]
+    assert all("ollama_deployment" not in row for row in report["results"])
+
+
+def test_native_deployment_report_regrades_samples_and_rejects_changed_attribution():
+    from dataclasses import replace
+
+    from potbot.evaluation.agentic_model_bench import observe_case, summarise
+
+    values = packets()
+    values["/api/ps"]["models"][0].update(size=1024**2, size_vram=0, context_length=4096)
+    values["/api/chat"].update(total_duration=21_000_000, load_duration=3_000_000)
+    generation = invoke(values, [])
+    small = RoleSuite(suite().id, suite().cases[:2])
+    model = target()
+    evidence = dict.fromkeys(
+        ("candidate_package", "gold_review", "dataset_card", "deployment_bindings", "review_bundle")
+    )
+    plan = freeze_atomic_experiment(
+        small, [model], variants=("generic",), repeat=1, shuffle_seed=42, evidence=evidence
+    )
+    rows = [
+        observe_case(
+            model=model,
+            case=case,
+            variant="generic",
+            trial=1,
+            generate=lambda *_: generation,
+            retain_response=True,
+        )
+        for case in small.cases
+    ]
+    rows[0] = replace(rows[0], ollama_deployment=None)
+    document = {
+        "schema_version": 1,
+        "suite_sha256": small.identity,
+        "model_targets_sha256": plan["targets_sha256"],
+        "experiment_plan_sha256": plan["plan_sha256"],
+        "qualified": False,
+        "auto_promoted": False,
+        "results": [row.to_dict() for row in rows],
+        "summary": summarise(rows),
+    }
+
+    def audit(report):
+        return audit_atomic_experiment(plan, report, small, [model], evidence=evidence)
+
+    summary = document["summary"]["ollama_deployment"]
+    assert audit(document)["ollama_deployment"] == summary
+    (cohort,) = summary["cohorts"]
+    assert cohort["retained_attempts"] == 2
+    assert cohort["statistics"]["retained_samples"] == 1
+    metrics = cohort["statistics"]["metrics"]
+    assert metrics["loaded_model_vram_bytes"] == {"reported": 1, "median": 0, "maximum_observed": 0}
+    assert metrics["eval_duration_ns"] == {"reported": 0, "median": None, "maximum_observed": None}
+    modified = copy.deepcopy(document)
+    modified["summary"]["ollama_deployment"]["cohorts"][0]["retained_attempts"] = 99
+    with pytest.raises(InvalidInputError, match="summary differs"):
+        audit(modified)
+    for field, value in (("manifest_revision", "sha256:" + "b" * 64), ("total_duration_ns", True)):
+        modified = copy.deepcopy(document)
+        modified["results"][1]["ollama_deployment"][field] = value
+        with pytest.raises(InvalidInputError, match="Ollama deployment"):
+            audit(modified)
+
+    old = copy.deepcopy(document)
+    del old["results"][1]["ollama_deployment"], old["summary"]["ollama_deployment"]
+    assert "ollama_deployment" not in audit(old)

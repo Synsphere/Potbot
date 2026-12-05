@@ -19,6 +19,11 @@ from typing import Any, Literal, TypedDict, cast
 
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.evaluation.agentic_ollama_measurements import (
+    OllamaDeploymentSample,
+    summarise_ollama_deployment,
+    validate_ollama_deployment_binding,
+)
 from potbot.evaluation.checked_synthesis_bench import (
     FACT_GRADER,
     SCHEMA_ARMS,
@@ -437,6 +442,7 @@ class Generation:
     billed_microunits: int | None = None
     returned_model: str | None = None
     origin: str = "measured"
+    ollama_deployment: OllamaDeploymentSample | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -467,9 +473,17 @@ class Observation:
     returned_model: str | None = None
     generation_origin: str = "unreported"
     model_identity: str = "unknown"
+    ollama_deployment: OllamaDeploymentSample | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {name: getattr(self, name) for name in self.__dataclass_fields__}
+        result = {
+            name: getattr(self, name)
+            for name in self.__dataclass_fields__
+            if name != "ollama_deployment"
+        }
+        if self.ollama_deployment is not None:
+            result["ollama_deployment"] = self.ollama_deployment.to_dict()
+        return result
 
 
 def returned_model_identity(model: str, returned: str | None) -> str:
@@ -510,7 +524,7 @@ def observe_case(
             r"[A-Za-z0-9_.:/-]{1,80}", generation.origin
         ):
             raise InvalidInputError("invalid generation origin")
-        return Observation(
+        row = Observation(
             model.id,
             model.model,
             model.revision,
@@ -537,7 +551,10 @@ def observe_case(
             generation.returned_model,
             generation.origin,
             identity,
+            ollama_deployment=generation.ollama_deployment,
         )
+        validate_ollama_deployment_binding(row)
+        return row
     except Exception:
         # An attempted remote call may be billable. Never infer a failure means
         # zero cost or that it is safe to replay. Keep exception details private.
@@ -768,6 +785,7 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
                 "qualified": False,
             }
         )
+    ollama_deployment = summarise_ollama_deployment(rows)
     return {
         "schema_version": 1,
         "rows": results,
@@ -775,6 +793,7 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
         "input_comparisons": input_comparisons,
         "n_observations": len(rows),
         "production_qualified": False,
+        **({"ollama_deployment": ollama_deployment} if ollama_deployment is not None else {}),
     }
 
 
