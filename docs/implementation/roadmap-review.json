@@ -93934,7 +93934,7 @@
       },
       {
         "path": ".github/workflows/agentic-model-benchmark.yml",
-        "sha256": "f2273a897b255b76fa0c132dbfc404c8e7ee8207bdbefb876393698e5e0eed43",
+        "sha256": "c5f0f057c3e561eb12349bcd37eb929c9c0afdf62f687259d6691b6cb50d31f2",
         "name": "Agentic model benchmark preflight (no paid calls)",
         "state": "active",
         "scope": [

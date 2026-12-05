@@ -67,6 +67,7 @@ jobs:
             tests/unit/test_agentic_experiments.py \
             tests/unit/test_agentic_experiment_json.py \
             tests/unit/test_agentic_candidate_dataset.py \
+            tests/unit/test_agentic_gold_authentication.py \
             tests/unit/test_agentic_candidate_edges.py \
             tests/unit/test_agentic_deployments.py \
             tests/unit/test_agentic_deployment_reports.py \

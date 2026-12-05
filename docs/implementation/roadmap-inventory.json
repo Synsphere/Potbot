@@ -37138,12 +37138,12 @@
     },
     {
       "path": ".github/workflows/agentic-model-benchmark.yml",
-      "sha256": "f2273a897b255b76fa0c132dbfc404c8e7ee8207bdbefb876393698e5e0eed43",
-      "bytes": 6989,
+      "sha256": "c5f0f057c3e561eb12349bcd37eb929c9c0afdf62f687259d6691b6cb50d31f2",
+      "bytes": 7050,
       "kind": "narrative_text",
-      "text_sha256": "f2273a897b255b76fa0c132dbfc404c8e7ee8207bdbefb876393698e5e0eed43",
-      "characters": 6989,
-      "lines": 136,
+      "text_sha256": "c5f0f057c3e561eb12349bcd37eb929c9c0afdf62f687259d6691b6cb50d31f2",
+      "characters": 7050,
+      "lines": 137,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37717,7 +37717,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "5fb19c35ba7715fc82708ff8aa6edb46dcbbfaf1ce715b4112521c4119742ec1",
+  "review_sha256": "77032d546bcb128e8c9b303795c8f1fb8c66fdb38c1d29096848f5af08f165af",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
