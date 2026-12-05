@@ -293,6 +293,8 @@ class HostedProviderClient:
         request: ProviderRequest,
         operation_id: UUID,
         cancelled: Callable[[], bool] | None = None,
+        *,
+        before_dispatch: Callable[[], None] | None = None,
     ) -> Iterator[ProviderEvent]:
         if not isinstance(request, ProviderRequest) or not isinstance(operation_id, UUID):
             raise InvalidInputError("Hosted dispatch requires a typed request and operation UUID.")
@@ -320,6 +322,7 @@ class HostedProviderClient:
                     self._client,
                     request,
                     lambda: signal.is_set() or bool(cancelled and cancelled()),
+                    before_dispatch=before_dispatch,
                 )
                 return
             path, body = request_body(request)
@@ -333,6 +336,8 @@ class HostedProviderClient:
                 read=min(30, request.timeout_seconds),
                 write=min(10, request.timeout_seconds),
             )
+            if before_dispatch is not None:
+                before_dispatch()
             dispatched = True
             with self._client.stream(
                 "POST",
