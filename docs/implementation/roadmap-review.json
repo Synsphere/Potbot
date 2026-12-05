@@ -2251,8 +2251,8 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "a9a8532efcb60de78026f7eee33ed9a558d9eebd1fd41c4f1e8a499f513a6428",
-          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive."
+          "sha256": "afa026aa03df053ca7cd83a95032dd6985021501aa272b399e01f3137835f209",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification."
         },
         {
           "path": "src/potbot/api/ui_operations.py",
@@ -5563,8 +5563,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "15e9c153e9b19a02d6be885299589f1bcffdb26a3dc33c494721331bddfac3c9",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+          "sha256": "d052e92db0848d615e57c0fd74f9227d6aedd781871602922b50c691972bb00f",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -6445,8 +6445,20 @@
         {
           "path": "src/potbot/desktop_settings.py",
           "symbol": "create_settings_widget",
-          "sha256": "efda91fe84c25aafc9f674817544e593db28a87181a0c0d26aabc173c703b552",
-          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries."
+          "sha256": "dc96e328fc2f725ac0d0c8a4e8e1e1c479799a9338c8801be43ac320537ca5fc",
+          "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
+        },
+        {
+          "path": "src/potbot/service_inventory.py",
+          "symbol": "apply",
+          "sha256": "fc78f19c649c05a74eae71910bda6fa275e11f30ffdd3af65319e347fb958adb",
+          "basis": "Native scope and reviewed profile/configuration comparison before atomic service selection; no directory scan or service restart."
+        },
+        {
+          "path": "src/potbot/desktop_inventory_configuration.py",
+          "symbol": "create_inventory_configuration_dialog",
+          "sha256": "d999eef85d4de6ec61322974da12cb102bf28362e2aa0469aed4966cdad6eeed",
+          "basis": "Actual Qt review with explicit native Home selection and next-start notice; remote inspected workspaces cannot reconfigure this installation."
         }
       ],
       "tests": [
@@ -6465,18 +6477,30 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
-          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
+          "sha256": "26113fd02a126653e5e1bec1314a01c9e57506887bb8d1e1784fa8d136d5ece3",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
         },
         {
           "path": "tests/integration/test_desktop_settings.py",
           "symbol": "test_native_qt_preferences_inventory_and_revocation_use_actual_api_and_ledger",
           "sha256": "6a1ab1148f0704a3c70b3c6b6b81ce50862558647ca7a289406bc4c91273bd2a",
           "basis": "Required disposable PostgreSQL/HTTP/Qt acceptance definition; read the actual CI receipt separately. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection."
+        },
+        {
+          "path": "tests/unit/test_service_inventory.py",
+          "symbol": "test_foreign_native_scope_cannot_select_local_inventory",
+          "sha256": "17402546efb510f34d678c0ac2183a05841f9fb43b2b172e993d507c961672c9",
+          "basis": "Temporary native configuration rejects another workspace, principal, endpoint or credential profile; the same suite checks stale reviews and API argument propagation."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_inventory_profile_review_save_and_disable",
+          "sha256": "26113fd02a126653e5e1bec1314a01c9e57506887bb8d1e1784fa8d136d5ece3",
+          "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart."
         }
       ],
-      "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission.",
-      "support_scope": "112 combined inventory/live-control Windows cases passed under Python 3.12.13; 85 inventory/desktop cases passed under Python 3.14. Eight web projections also passed. The original Python 3.12 worker-thread GC crash was reproduced before the fixture fix. Exact-head Windows/Linux and genuine PostgreSQL CI receipts remain separate, as do installed-host and inference qualification.",
+      "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission. Dev27 adds an operator-selected managed-service inventory profile and native Home review/save/disable controls. Concurrent service/profile changes invalidate the reviewed selection.",
+      "support_scope": "112 combined inventory/live-control Windows cases passed under Python 3.12.13; 85 inventory/desktop cases passed under Python 3.14. Eight web projections also passed. The original Python 3.12 worker-thread GC crash was reproduced before the fixture fix. Exact-head Windows/Linux and genuine PostgreSQL CI receipts remain separate, as do installed-host and inference qualification. Dev27 local source evidence: 46 configuration/metadata/response-bound cases passed; the four final inventory widget cases and isolated desktop-navigation case passed with temporary native configuration and synthetic API records. These selections overlap earlier suites and are not additive. Exact-head required CI and installed profile/API readback remain separate.",
       "remaining": [
         "Reviewed artifact registration, execution probes and installation remain separate native lifecycle work; manual accessibility and installed-host acceptance remain open."
       ],
@@ -6536,8 +6560,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "15e9c153e9b19a02d6be885299589f1bcffdb26a3dc33c494721331bddfac3c9",
-          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
+          "sha256": "d052e92db0848d615e57c0fd74f9227d6aedd781871602922b50c691972bb00f",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
         }
       ],
       "tests": [
@@ -84139,12 +84163,12 @@
     },
     {
       "path": "docs/implementation/cfg04-native-inventory-metadata.md",
-      "sha256": "93ee5e94dddf583c8f40ba1c8e27103926bf1c68ea9d473bda20616e26f67f38",
+      "sha256": "ac726f5b7856078b0cadb4d74ad8816fafe9ae15179b819a2af4b4804dacc50c",
       "families": [
         "native-inventory-metadata"
       ],
       "disposition": "implemented_unqualified_inventory_metadata",
-      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states.",
+      "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states. Dev27 managed-service profile selection, native review controls and the public-safe synthetic Qt capture were inspected; saving applies only on the next service start.",
       "narrative": [
         {
           "locator": "line:1-14",
@@ -84153,34 +84177,43 @@
           "families": [
             "native-inventory-metadata"
           ],
-          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states. Dev27 managed-service profile selection, native review controls and the public-safe synthetic Qt capture were inspected; saving applies only on the next service start."
         },
         {
-          "locator": "line:15-34",
+          "locator": "line:15-79",
+          "sha256": "a3c08394d5e9f8bfd2dd190fa34267899231b0c3a7014724c8c3a514005516c8",
+          "excerpt": "## Configure the managed Home inventory\n\nChoose **Configure local inventory\u2026** on Models or Tools in the Python GUI.\nBrowse to a workspace-bound `potbot-local-i",
+          "families": [
+            "native-inventory-metadata"
+          ],
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states. Dev27 managed-service profile selection, native review controls and the public-safe synthetic Qt capture were inspected; saving applies only on the next service start."
+        },
+        {
+          "locator": "line:80-99",
           "sha256": "4df470219d32b3cc992255e1ded56a596778e3758dcb6798496159c66a0e90aa",
           "excerpt": "## Model details\n\nFor GGUF, Safetensors, ONNX and PyTorch `.bin` file observations, an adjacent\n`config.json` can report model type, architecture names, dtype, ",
           "families": [
             "native-inventory-metadata"
           ],
-          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states. Dev27 managed-service profile selection, native review controls and the public-safe synthetic Qt capture were inspected; saving applies only on the next service start."
         },
         {
-          "locator": "line:35-53",
+          "locator": "line:100-118",
           "sha256": "0ceaff041c7cc4b61fe186289d8a4e930daaa4205736fb48b3a675eec76e49d0",
           "excerpt": "## Tool details\n\n![Declared Python dependencies and command names](../images/native-inventory-details-tools.png)\n\n*Actual Qt fixture capture from the same Windo",
           "families": [
             "native-inventory-metadata"
           ],
-          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states. Dev27 managed-service profile selection, native review controls and the public-safe synthetic Qt capture were inspected; saving applies only on the next service start."
         },
         {
-          "locator": "line:54-95",
+          "locator": "line:119-160",
           "sha256": "06ab501dffe614b058a2ea81748ea39cc3281bb06ff23efbb80f3b045c0b3be4",
           "excerpt": "## Inspection boundaries and API compatibility\n\nThe native operator still supplies the existing workspace-bound\n`potbot-local-inventory/v1` profile to the backe",
           "families": [
             "native-inventory-metadata"
           ],
-          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states."
+          "assessment": "Inspected native metadata UI source and actual Qt fixture captures; file observations and declarations retain separate qualification and permission states. Dev27 managed-service profile selection, native review controls and the public-safe synthetic Qt capture were inspected; saving applies only on the next service start."
         }
       ]
     },
@@ -85008,6 +85041,16 @@
       "disposition": "asset_identity_only_not_execution_evidence",
       "assessment": "Recorded development verdict and citation comparison on two models and four source cases.",
       "sha256": "c63eb67023c4cbc046e3a9d173c41859eca2a421e71d83ab5c35f2360f61ab18",
+      "narrative": []
+    },
+    {
+      "path": "docs/images/native-inventory-configuration.png",
+      "sha256": "b7fb20d4e35798f65c2e0196835f57a48f2498a6bfb40afbf26bac632dbf88ff",
+      "families": [
+        "native-inventory-metadata"
+      ],
+      "disposition": "native_qt_configuration_fixture_capture",
+      "assessment": "Visually inspected actual offscreen Qt review dialog using explicitly synthetic public-safe paths and identities. This image demonstrates the controls, not filesystem validation, installed inventory or service/runtime qualification.",
       "narrative": []
     }
   ],
@@ -94617,7 +94660,7 @@
       },
       {
         "path": ".github/workflows/native-settings.yml",
-        "sha256": "67f156bf9d448a69c2ae4093db5f4563e727f6af3a1524165a85f91cb53ad413",
+        "sha256": "4a6cec241c403167d5e9dc05406049aa6fb7a9cbb32e500c9d7168535f90e0cd",
         "name": "Native Python settings and swarm UI",
         "state": "active",
         "at_reviewed_base": false,

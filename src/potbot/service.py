@@ -9,6 +9,7 @@ are distinct managers; no SYSTEM/root task or shell-script service wrapper is us
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import plistlib
@@ -30,7 +31,12 @@ from potbot.api.observability import EventLogger
 from potbot.credentials import CredentialStore, credential_profile, resolve_postgres_dsn
 from potbot.dependencies import project_root
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import CapabilityUnavailableError, DomainError, InvalidInputError
+from potbot.domain.errors import (
+    CapabilityUnavailableError,
+    DomainError,
+    InvalidInputError,
+    RevisionConflictError,
+)
 from potbot.models.hosted_policy import HostedPolicy
 
 UNIT_NAME = "potbot.service"
@@ -56,12 +62,20 @@ class ServiceConfig:
     debugger_forwarding: str | None = None
     frontend_enabled: bool = False
     workflow_revalidation: bool = False
+    inventory_profile: str | None = None
 
     @classmethod
     def load(cls, path: Path) -> ServiceConfig:
         try:
             with path.open("rb") as reader:
                 raw = reader.read(8193)
+        except OSError:
+            raise InvalidInputError("Service configuration is unavailable or invalid.") from None
+        return cls.from_bytes(raw)
+
+    @classmethod
+    def from_bytes(cls, raw: bytes) -> ServiceConfig:
+        try:
             if len(raw) > 8192:
                 raise ValueError
             record = json.loads(raw)
@@ -69,7 +83,7 @@ class ServiceConfig:
             config = cls(**record)
             config.validate()
             return config
-        except (OSError, ValueError, TypeError, KeyError):
+        except (ValueError, TypeError, KeyError, AttributeError):
             raise InvalidInputError("Service configuration is unavailable or invalid.") from None
 
     def validate(self) -> None:
@@ -98,6 +112,13 @@ class ServiceConfig:
             ):
                 raise ValueError
             if not Path(self.provider_policy).is_absolute():
+                raise ValueError
+            if self.inventory_profile is not None and (
+                not isinstance(self.inventory_profile, str)
+                or not 1 <= len(self.inventory_profile) <= 4096
+                or any(ord(char) < 32 or ord(char) == 127 for char in self.inventory_profile)
+                or not Path(self.inventory_profile).is_absolute()
+            ):
                 raise ValueError
             if self.operator_manifest is not None and (
                 not isinstance(self.operator_manifest, str)
@@ -141,7 +162,15 @@ def config_path() -> Path:
     return service_home() / "config.json"
 
 
-def _atomic_configuration(config: ServiceConfig) -> None:
+def _configuration_snapshot() -> tuple[ServiceConfig, str]:
+    with config_path().open("rb") as source:
+        raw = source.read(8193)
+    return ServiceConfig.from_bytes(raw), hashlib.sha256(raw).hexdigest()
+
+
+def _atomic_configuration(config: ServiceConfig, *, expected_sha256: str | None = None) -> None:
+    from potbot.instance import _Gate
+
     config.validate()
     directory = service_home()
     if directory.exists() and directory.is_symlink():
@@ -149,20 +178,25 @@ def _atomic_configuration(config: ServiceConfig) -> None:
     directory.mkdir(parents=True, exist_ok=True, mode=0o700)
     if os.name != "nt":
         directory.chmod(0o700)
-    target = config_path()
-    if target.is_symlink():
-        raise InvalidInputError("Service configuration cannot be a symbolic link.")
-    temporary = directory / (".config-" + secrets.token_hex(8))
-    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as writer:
-            json.dump(asdict(config), writer, sort_keys=True)
-            writer.write("\n")
-            writer.flush()
-            os.fsync(writer.fileno())
-        os.replace(temporary, target)
-    finally:
-        temporary.unlink(missing_ok=True)
+    with _Gate(directory):
+        target = config_path()
+        if target.is_symlink():
+            raise InvalidInputError("Service configuration cannot be a symbolic link.")
+        if expected_sha256 is not None:
+            _, actual = _configuration_snapshot()
+            if actual != expected_sha256:
+                raise RevisionConflictError("Service configuration changed; review again.")
+        temporary = directory / (".config-" + secrets.token_hex(8))
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as writer:
+                json.dump(asdict(config), writer, sort_keys=True)
+                writer.write("\n")
+                writer.flush()
+                os.fsync(writer.fileno())
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def _manager() -> str:
@@ -383,11 +417,18 @@ def install(args: argparse.Namespace) -> dict[str, Any]:
         remote_api_bridge_config=str(args.remote_api_bridge_config.absolute())
         if getattr(args, "remote_api_bridge_config", None) is not None
         else None,
+        inventory_profile=str(args.inventory_profile.absolute())
+        if getattr(args, "inventory_profile", None) is not None
+        else None,
         debugger_forwarding=str(args.debugger_forwarding.absolute())
         if getattr(args, "debugger_forwarding", None) is not None
         else None,
     )
     config.validate()
+    if config.inventory_profile is not None:
+        from potbot.tools.local_inventory import InventoryProfile
+
+        InventoryProfile.read(Path(config.inventory_profile), UUID(config.workspace_id))
     if config.remote_api_bridge_config is not None:
         from potbot.syn_release.contracts import document
         from potbot.syn_release.remote_api_bridge import BridgeSettings
@@ -612,6 +653,10 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     if config.credential_profile != credential_profile():
         raise InvalidInputError("Service credential profile does not match the running user.")
     stopped = lease.stopped
+    if config.inventory_profile is not None:
+        from potbot.tools.local_inventory import InventoryProfile
+
+        InventoryProfile.read(Path(config.inventory_profile), UUID(config.workspace_id))
     home = service_home()
     home.mkdir(parents=True, exist_ok=True, mode=0o700)
     if home.is_symlink():
@@ -659,6 +704,11 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             "--log-file",
             str(home / "api.jsonl"),
             *(["--log-content"] if config.log_content else []),
+            *(
+                ["--inventory-profile", config.inventory_profile]
+                if config.inventory_profile
+                else []
+            ),
             *(part for origin in config.allowed_origins for part in ("--allowed-origin", origin)),
         ],
         "worker": _service_command()[:2]
@@ -996,6 +1046,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     install_parser.add_argument(
         "--debugger-forwarding", type=Path, help="administrator-owned debugger session registration"
     )
+    install_parser.add_argument(
+        "--inventory-profile", type=Path, help="workspace-bound bounded local inventory profile"
+    )
     install_parser.add_argument("--schema", default="potbot")
     install_parser.add_argument("--host", default="127.0.0.1")
     install_parser.add_argument("--port", type=int, default=8765)
@@ -1013,6 +1066,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     install_parser.add_argument(
         "--log-content", action="store_true", help="opt in to sensitive prompt and response logging"
     )
+    inventory = commands.add_parser(
+        "inventory", help="select or disable the local inventory profile for the next service start"
+    )
+    inventory_choice = inventory.add_mutually_exclusive_group(required=True)
+    inventory_choice.add_argument("--profile", type=Path)
+    inventory_choice.add_argument("--disable", action="store_true")
     revalidation = commands.add_parser(
         "revalidation", help="configure the scoped revalidation worker"
     )
@@ -1025,8 +1084,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = install(args)
         elif args.command == "run":
             return _supervise(ServiceConfig.load(config_path()))
-        elif args.command == "revalidation":
+        elif args.command == "inventory":
+            from potbot import service_inventory
+
             config = ServiceConfig.load(config_path())
+            host = "[" + config.host + "]" if ":" in config.host else config.host
+            scope = (config.workspace_id, config.principal_id, f"http://{host}:{config.port}")
+            selected = service_inventory.review(*scope, args.profile if not args.disable else None)
+            result = service_inventory.apply(*scope, selected)
+        elif args.command == "revalidation":
+            config, expected = _configuration_snapshot()
             if config.credential_profile != credential_profile():
                 raise InvalidInputError(
                     "Service credential profile does not match the running user."
@@ -1034,7 +1101,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             enabled = args.setting == "enable"
             changed = config.workflow_revalidation != enabled
             if changed:
-                _atomic_configuration(replace(config, workflow_revalidation=enabled))
+                _atomic_configuration(
+                    replace(config, workflow_revalidation=enabled), expected_sha256=expected
+                )
             result = {
                 "workflow_revalidation_configured": enabled,
                 "changed": changed,
@@ -1069,6 +1138,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 config = ServiceConfig.load(config_path())
                 result["api_base_url"] = f"http://{config.host}:{config.port}/v1"
                 result["workflow_revalidation_configured"] = config.workflow_revalidation
+                result["inventory_profile_configured"] = config.inventory_profile is not None
                 try:
                     from urllib.request import urlopen
 
