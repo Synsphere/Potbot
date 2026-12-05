@@ -293,6 +293,10 @@ def create_settings_widget(
             inventory_layout = QVBoxLayout(inventory)
             self.inventory_status = self.label("No inventory loaded.")
             inventory_layout.addWidget(self.inventory_status)
+            self.configure_inventory = QPushButton("Configure local inventory…")
+            self.configure_inventory.setObjectName("configureLocalInventory")
+            self.configure_inventory.clicked.connect(self._open_inventory_configuration)
+            inventory_layout.addWidget(self.configure_inventory)
             self.inventory_filter = QComboBox()
             self.inventory_filter.setObjectName("inventoryFilter")
             self.inventory_filter.setAccessibleName("Inventory filter")
@@ -693,7 +697,7 @@ def create_settings_widget(
                 local = data["local"]
                 text = "Backend: " + local["nodeLabel"] + " · read " + data["observedAt"]
                 if local["status"] == "not_configured":
-                    text += "\nNative inventory roots are not configured. The operator must supply --inventory-profile to potbot serve. Registry records are not proof of installation."
+                    text += "\nNative inventory roots are not configured. Use Configure local inventory for this installation, or ask the selected backend operator to supply its inventory profile. Registry records are not proof of installation."
                 if local["status"] == "partial" or data["recordsTruncated"]:
                     text += "\nPartial/bounded inventory; unavailable locations: " + str(
                         local["unavailableRoots"]
@@ -1038,6 +1042,38 @@ def create_settings_widget(
             self._controls()
             dialog.open()
 
+        def _open_inventory_configuration(self) -> None:
+            if self._busy or self._mutating or not self._principal:
+                return
+            from potbot.desktop_inventory_configuration import create_inventory_configuration_dialog
+            from potbot.domain.errors import DomainError
+
+            try:
+                dialog = create_inventory_configuration_dialog(
+                    self, self._client().connection, self._principal
+                )
+            except (DomainError, OSError, ValueError):
+                self.operation.setText(
+                    "Inventory setup requires this installation's native Home workspace. Ask a remote backend's operator to configure its roots."
+                )
+                return
+            self.inventory_configuration_dialog = dialog
+            self._mutating = True
+            self.mutationBusy.emit(True)
+
+            def released(_result: int) -> None:
+                self._mutating = False
+                self.mutationBusy.emit(False)
+                if dialog.result_record is not None:
+                    self.operation.setText(
+                        "Inventory selection saved for the next service start. The running backend keeps its current roots. Refresh after starting the service again."
+                    )
+                self._controls()
+
+            dialog.finished.connect(released)
+            self._controls()
+            dialog.open()
+
         def _open_provisioning(self) -> None:
             if self._busy or self._mutating or not self._principal:
                 return
@@ -1133,6 +1169,13 @@ def create_settings_widget(
             self.live_configuration.setEnabled(available and not self._busy and not self._mutating)
             self.live_nodes.setEnabled(available and not self._busy and not self._mutating)
             self.remote_setup.setEnabled(available and not self._busy and not self._mutating)
+            self.configure_inventory.setEnabled(
+                available
+                and not self._busy
+                and not self._mutating
+                and self._client().connection.workspace_id == self._home
+                and self._client().connection.principal_id == self._principal
+            )
             self.target.setEnabled(not self._mutating)
             self.category.setEnabled(not self._mutating)
             state = self._draft()

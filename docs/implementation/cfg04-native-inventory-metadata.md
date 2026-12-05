@@ -12,6 +12,71 @@ the metadata shown in the details pane. Drag the divider to resize that pane.
 timestamps, model files and configuration declarations are explicit fixtures.
 One of two declared shards is present. No model was loaded.*
 
+## Configure the managed Home inventory
+
+Choose **Configure local inventory…** on Models or Tools in the Python GUI.
+Browse to a workspace-bound `potbot-local-inventory/v1` JSON profile, review its
+project directory and model/package roots, then approve **Save selection**.
+Changing the path clears the review. Cancel leaves the service configuration
+unchanged. A concurrent configuration or profile change requires a fresh review.
+
+![Native review of a temporary inventory configuration](../images/native-inventory-configuration.png)
+
+*Actual Qt offscreen widget with a synthetic project, profile and workspace.
+The dialog shows the reviewed selection before Save. Functional tests separately
+use real temporary profile files. This image demonstrates no production profile,
+model scan, package import or service restart.*
+
+This control is available for this installation's native Home connection.
+Inspecting another workspace continues through its existing inventory API; its
+operator selects the backend's profile. The desktop does not send filesystem
+paths through HTTP or reconfigure a different inspected machine.
+
+The native service retains `inventory_profile` alongside its existing settings
+and passes `--inventory-profile` to the API on its next start. Saving does not
+restart the service or change the running API's roots. Refresh after the next
+start to observe the new selection. **Disable local inventory observations**
+clears the selection for the next start and restores the explicit
+`not_configured` state; it does not remove files or establish an empty machine.
+
+The same native configuration owner supports:
+
+```sh
+potbot service inventory --profile /absolute/path/inventory.json
+potbot service inventory --disable
+```
+
+New installations can use `potbot service install --inventory-profile FILE`
+with their existing installation arguments. The profile's workspace must match
+the service. Existing installations without this optional field remain valid.
+All other service settings and native credentials are retained.
+
+A profile selects existing directories, for example:
+
+```json
+{
+  "schema": "potbot-local-inventory/v1",
+  "workspace_id": "YOUR_EXISTING_HOME_WORKSPACE_UUID",
+  "project_root": "/absolute/path/to/owning-project",
+  "node_label": "This project backend",
+  "model_roots": ["models"],
+  "tool_roots": [".venv/lib/python3.12/site-packages"]
+}
+```
+
+Replace the workspace and paths with actual existing values. On Windows a
+typical explicit package root is `.venv/Lib/site-packages`; JSON project paths
+may use forward slashes. Model roots stay under the owning project's `models/`.
+Selection reads at most the bounded profile, without scanning directories.
+Runtime health, qualification and task permissions remain separate observations.
+
+The widget tests retain review captures and verify approval, cancellation,
+selection invalidation, foreign-workspace denial and concurrent-change refusal.
+The service test checks actual bounded metadata inspection and API command
+propagation. A video of the production native dialog remains unavailable while
+supported Windows capture is failing; this static fixture capture explains the
+controls. Generated artwork would add no implementation evidence here.
+
 ## Model details
 
 For GGUF, Safetensors, ONNX and PyTorch `.bin` file observations, an adjacent
