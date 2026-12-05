@@ -19,6 +19,11 @@ from potbot.evaluation.agentic_atomic_bench import validated_atomic_observations
 from potbot.evaluation.agentic_dataset import atomic_input_identity
 from potbot.evaluation.agentic_model_bench import ModelTarget, RoleSuite, prompt_for_case
 from potbot.evaluation.agentic_ollama_measurements import summarise_ollama_deployment
+from potbot.evaluation.agentic_ollama_process import (
+    PROCESS_PROFILE_KEY,
+    process_memory_profile,
+    validate_process_memory_targets,
+)
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
@@ -94,10 +99,12 @@ def freeze_atomic_experiment(
     shuffle_seed: int,
     evidence: dict[str, Any],
     execution_order: str = "shuffled",
+    measure_process_memory: bool = False,
 ) -> dict[str, Any]:
     """Bind exact inputs, targets, prompt bytes, evidence and bounded cell order."""
     _require(
         execution_order in {"shuffled", "model_blocks_v1"}
+        and type(measure_process_memory) is bool
         and type(repeat) is int
         and 1 <= repeat <= 5
         and type(shuffle_seed) is int
@@ -115,6 +122,8 @@ def freeze_atomic_experiment(
         isinstance(evidence, dict) and _EVIDENCE <= set(evidence) <= _EVIDENCE | _OPTIONAL_EVIDENCE,
         "Experiment evidence must declare every supported binding",
     )
+    if measure_process_memory:
+        validate_process_memory_targets(models)
     if evidence.get("shadow_policy") is not None:
         from potbot.evaluation.agentic_shadow import validate_shadow_policy
 
@@ -191,6 +200,8 @@ def freeze_atomic_experiment(
     }
     if holdout is not None:
         payload["protected_holdout"] = holdout
+    if measure_process_memory:
+        payload[PROCESS_PROFILE_KEY] = process_memory_profile()
     if any(model.backend == "loopback_ollama_v1" for model in models):
         from potbot.evaluation.agentic_ollama_transport import transport_profile
 
@@ -237,6 +248,7 @@ def admit_atomic_experiment(
         shuffle_seed=shuffle_seed,
         evidence=evidence,
         execution_order=execution_order,
+        measure_process_memory=isinstance(document, dict) and PROCESS_PROFILE_KEY in document,
     )
     _require(
         isinstance(document, dict) and canonical_json(document) == canonical_json(rebuilt),
@@ -270,7 +282,8 @@ def audit_atomic_experiment(
     _require(
         isinstance(document, dict)
         and document.get("experiment_plan_sha256") == rebuilt["plan_sha256"]
-        and document.get("model_targets_sha256") == rebuilt["targets_sha256"],
+        and document.get("model_targets_sha256") == rebuilt["targets_sha256"]
+        and document.get(PROCESS_PROFILE_KEY) == rebuilt.get(PROCESS_PROFILE_KEY),
         "Report is not bound to this frozen experiment",
     )
     from potbot.evaluation.agentic_gold_authentication import authenticated_experiment_review
@@ -334,6 +347,7 @@ def audit_atomic_experiment(
         else:
             known_cost += row.billed_microunits
     comparisons = []
+    observed_models = {m.id for m in models if m.backend == "loopback_ollama_v1"}
     for (kind, role, split, model, variant), group in sorted(groups.items()):
         by_case: dict[str, list[Any]] = defaultdict(list)
         for case_id, row in group:
@@ -346,6 +360,16 @@ def audit_atomic_experiment(
             all(row is not None and row.status == "completed" and row.score == 1 for row in rows)
             for rows in by_case.values()
         )
+        process_coverage = {}
+        if PROCESS_PROFILE_KEY in rebuilt and model in observed_models:
+            process_coverage = {
+                "attempts_with_process_memory": sum(
+                    row is not None
+                    and row.ollama_deployment is not None
+                    and row.ollama_deployment.process_memory is not None
+                    for _, row in group
+                )
+            }
         comparisons.append(
             {
                 "atomic_kind": kind,
@@ -358,6 +382,7 @@ def audit_atomic_experiment(
                 "complete_cases": complete,
                 "all_repeats_passed_cases": passed,
                 "verified_pass_fraction_of_planned_cases": passed / len(by_case),
+                **process_coverage,
             }
         )
     return {
@@ -376,6 +401,11 @@ def audit_atomic_experiment(
         "complete_for_analysis": not (missing or uncertain or mismatched),
         "cohorts": comparisons,
         **({"ollama_deployment": deployment} if deployment is not None else {}),
+        **(
+            {PROCESS_PROFILE_KEY: rebuilt[PROCESS_PROFILE_KEY]}
+            if PROCESS_PROFILE_KEY in rebuilt
+            else {}
+        ),
         **(
             {"paired_checked_prompts": paired_results(suite, models, plan["repeat"], indexed)}
             if "checked_synthesis" in rebuilt

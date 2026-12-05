@@ -24,4 +24,4 @@ Ollama reports model bytes, VRAM bytes and loaded context in its running-model r
 
 Potbot retains explicit zero VRAM or duration values. Unavailable or malformed optional measurements stay unknown. Earlier reports can still be audited without a resource sample. Preserve the completed and planned counts when comparing cohorts with different measurement coverage.
 
-This evidence covers server-reported samples after completion. Cold or warm residency before dispatch, device-wide memory peaks, loaded weight attestation and independently qualified routing each require their own evidence. The frozen prompts and sampler controls continue to determine the benchmark inputs.
+This evidence covers server-reported samples after completion. The frozen prompts and sampler controls determine the benchmark inputs. [R7.3-K process memory evidence](r7-3-k-ollama-process-memory.md) adds a frozen OS observation for the matched model runner. Cold or warm residency before dispatch, device-wide memory peaks, loaded weight attestation and independently qualified routing each require their own evidence.

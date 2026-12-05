@@ -18,6 +18,10 @@ from potbot.evaluation.agentic_ollama_measurements import (
     OLLAMA_BACKEND,
     capture_ollama_deployment,
 )
+from potbot.evaluation.agentic_ollama_process import (
+    finish_ollama_process_memory,
+    snapshot_ollama_process,
+)
 
 if TYPE_CHECKING:
     from potbot.evaluation.agentic_model_bench import Generation, ModelTarget
@@ -87,7 +91,11 @@ def _json(client: Any, method: str, url: str, deadline: float, payload: Any = No
 
 
 def generate_ollama(
-    target: ModelTarget, prompt: CompiledPrompt, http_client: Any = None
+    target: ModelTarget,
+    prompt: CompiledPrompt,
+    http_client: Any = None,
+    *,
+    measure_process_memory: bool = False,
 ) -> Generation:
     import httpx
 
@@ -98,6 +106,7 @@ def generate_ollama(
         raise InvalidInputError("Not a versioned native Ollama benchmark target")
     base, digest = validate_ollama_url(target.base_url), expected_manifest(target.revision)
     profile = transport_profile()
+    listener = snapshot_ollama_process(base) if measure_process_memory else None
     started = time.monotonic()
     deadline = started + profile["timeout_seconds"]
     own_client = http_client is None
@@ -154,6 +163,7 @@ def generate_ollama(
             raise InvalidInputError("Ollama completion is unresolved or violates its profile")
         # A returned model mismatch must reach the ordinary runner's stop fence.
         deployment = None
+        completed_at = time.monotonic()
         if reply["model"] == target.model:
             resident = _json(client, "GET", base + "/ps", deadline)
             rows = resident.get("models") if isinstance(resident, dict) else None
@@ -164,10 +174,18 @@ def generate_ollama(
             )
             if len(loaded) != 1 or loaded[0].get("digest") != digest:
                 raise InvalidInputError("Loaded Ollama manifest differs from the frozen target")
-            deployment = capture_ollama_deployment(target.revision, reply, loaded[0])
+            completed_at = time.monotonic()
+            process_memory = (
+                finish_ollama_process_memory(base, digest, listener)
+                if listener is not None and isinstance(rows, list) and len(rows) == 1
+                else None
+            )
+            deployment = capture_ollama_deployment(
+                target.revision, reply, loaded[0], process_memory=process_memory
+            )
         return Generation(
             message["content"],
-            round((time.monotonic() - started) * 1000),
+            round((completed_at - started) * 1000),
             reply["prompt_eval_count"],
             reply["eval_count"],
             None,

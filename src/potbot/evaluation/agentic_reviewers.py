@@ -30,6 +30,7 @@ from potbot.models.envelopes import strict_json
 _DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 _UNKNOWN = {"unknown", "unqualified", "latest"}
 _SCHEMA = "potbot.atomic-review-suite/1"
+_PROCESS_SCHEMA = "potbot.atomic-review-suite/2"
 
 
 def _require(condition: bool, message: str) -> None:
@@ -38,7 +39,9 @@ def _require(condition: bool, message: str) -> None:
 
 
 def model_revision_identity(model: ModelTarget) -> tuple[str, str]:
-    # Moving the same declared weights to another backend does not create a peer.
+    # A content pin still identifies the same source when a model is renamed.
+    if re.fullmatch(r"sha256:[a-f0-9]{64}", model.revision):
+        return "", model.revision
     return model.model, model.revision
 
 
@@ -110,6 +113,7 @@ def build_reviewer_bundle(
         "Source cell must be declared before reviewer task construction",
     )
     pairs: list[dict[str, Any]] = []
+    source_layers: dict[str, str] = {}
     excluded = []
     for case in suite.cases:
         rows = [
@@ -146,9 +150,23 @@ def build_reviewer_bundle(
         }
         pair["pair_id"] = _pair_identity(pair)
         pairs.append(pair)
+        for response in (a, b):
+            process = (
+                response.ollama_deployment.process_memory if response.ollama_deployment else None
+            )
+            if process is not None:
+                layer = process.model_layer_sha256
+                _require(
+                    source_layers.setdefault(response.model_id, layer) == layer,
+                    "A review subject changed its observed model layer",
+                )
     _require(
         1 <= len(pairs) <= 100,
         "Reviewer suite requires one to 100 eligible source tasks; no truncation",
+    )
+    _require(
+        len(set(source_layers.values())) == len(source_layers),
+        "Review subjects share an observed model layer",
     )
     frozen = _suite_for_pairs(pairs)
     payload = {
@@ -173,6 +191,8 @@ def build_reviewer_bundle(
         "qualified": False,
         "automatic_routing_changes": 0,
     }
+    if source_layers:
+        payload.update(schema=_PROCESS_SCHEMA, subject_model_layers=source_layers)
     return {**payload, "bundle_sha256": content_hash(payload)}
 
 
@@ -195,12 +215,15 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
         "automatic_routing_changes",
         "bundle_sha256",
     }
+    measured = isinstance(bundle, dict) and bundle.get("schema") == _PROCESS_SCHEMA
+    if measured:
+        fields.add("subject_model_layers")
     _require(
         isinstance(bundle, dict) and set(bundle) == fields, "Invalid frozen reviewer bundle fields"
     )
     assert isinstance(bundle, dict)
     _require(
-        bundle["schema"] == _SCHEMA
+        bundle["schema"] == (_PROCESS_SCHEMA if measured else _SCHEMA)
         and bundle["qualified"] is False
         and bundle["gold_review_authenticated"] is False
         and type(bundle["automatic_routing_changes"]) is int
@@ -238,6 +261,18 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
         and model_revision_identity(subjects[0]) != model_revision_identity(subjects[1]),
         "Source subject aliases cannot supply independent answers",
     )
+    if measured:
+        layers = bundle["subject_model_layers"]
+        _require(
+            isinstance(layers, dict)
+            and bool(layers)
+            and set(layers) <= {subject.id for subject in subjects}
+            and all(
+                isinstance(layer, str) and _DIGEST.fullmatch(layer) for layer in layers.values()
+            )
+            and len(set(layers.values())) == len(layers),
+            "Invalid observed subject model layers",
+        )
     _require(
         isinstance(bundle["pairs"], list) and 1 <= len(bundle["pairs"]) <= 100,
         "Reviewer pairs must be bounded",
@@ -383,6 +418,13 @@ def calibrate_reviewers(
     indexed = validated_atomic_observations(
         document, suite, models, variants=variants, repeat=repeat
     )
+    source_layers = set(bundle.get("subject_model_layers", {}).values())
+    for row in indexed.values():
+        process = row.ollama_deployment.process_memory if row.ollama_deployment else None
+        _require(
+            process is None or process.model_layer_sha256 not in source_layers,
+            "The reviewer used an observed source model layer",
+        )
     reports = []
     for model in models:
         for variant in variants:

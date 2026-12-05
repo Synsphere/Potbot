@@ -36,6 +36,7 @@ from potbot.evaluation.agentic_model_bench import (
 )
 from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.agentic_monitor import HealthEvent, review_health_events
+from potbot.evaluation.agentic_ollama_process import PROCESS_PROFILE_KEY
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_ARMS,
@@ -77,7 +78,7 @@ def _targets(path: Path) -> list[ModelTarget]:
     return targets
 
 
-def _ollama_deployment_html(summary: dict[str, Any] | None) -> str:
+def _ollama_deployment_html(summary: dict[str, Any] | None, measure_process: bool) -> str:
     if summary is None:
         return ""
     fields = (
@@ -99,15 +100,31 @@ def _ollama_deployment_html(summary: dict[str, Any] | None) -> str:
                 if measure is None or measure["median"] is None
                 else f"{measure['median'] / divisor:,.2f} ({measure['reported']}/{attempts})"
             )
+        if measure_process:
+            readings = stats.get("process_memory", []) if stats is not None else []
+            metrics.append(
+                " / ".join(
+                    f"{sample['maximum_observed_peak_rss_bytes'] / (1024**2):,.2f} "
+                    f"({sample['reported']}/{attempts}, {sample['method']})"
+                    for sample in readings
+                )
+                or "Unknown"
+            )
         cells = [cohort[key] for key in ("model_id", "role", "split", "variant")] + metrics
         rows.append("<tr>" + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells) + "</tr>")
+    process_column = "<th>Runner lifetime peak MiB</th>" if measure_process else ""
+    process_hint = (
+        "<p>Runner memory shows the largest reported process lifetime peak for each OS method.</p>"
+        if measure_process
+        else ""
+    )
     return (
         "<h2>Ollama deployment measurements</h2>"
         "<p>Server-reported samples after generation. Each median shows its sample coverage. "
         "Device-wide memory peaks remain unknown.</p>"
-        "<table><tr><th>Model</th><th>Role</th><th>Split</th><th>Prompt</th>"
+        f"{process_hint}<table><tr><th>Model</th><th>Role</th><th>Split</th><th>Prompt</th>"
         "<th>Model MiB</th><th>VRAM MiB</th><th>Context tokens</th>"
-        "<th>Load ms</th><th>Server ms</th></tr>" + "".join(rows) + "</table>"
+        f"<th>Load ms</th><th>Server ms</th>{process_column}</tr>" + "".join(rows) + "</table>"
     )
 
 
@@ -173,7 +190,7 @@ def _report_html(document: dict[str, Any]) -> str:
         f"<p>Run {html.escape(document['run_id'])}; suite {html.escape(document['suite_sha256'])}</p>"
         f"<p>Execution: {html.escape(document['execution']['status'])}. Returned labels are unauthenticated declarations.</p>"
         f"<table>{header}{body}</table>"
-        f"{_ollama_deployment_html(document['summary'].get('ollama_deployment'))}"
+        f"{_ollama_deployment_html(document['summary'].get('ollama_deployment'), PROCESS_PROFILE_KEY in document)}"
         "<h2>Side-by-side attempts (same suite tasks and input hashes)</h2>"
         "<table><tr><th>Case</th><th>Role</th><th>Model</th><th>Prompt profile</th>"
         "<th>Input profile</th><th>Trial</th><th>Status</th><th>Returned model label</th>"
@@ -519,6 +536,11 @@ def _execute(
         policy=policy,
         credentials=ServiceCredentials() if policy else None,
         local_key=os.environ.get("POTBOT_BENCH_LOCAL_KEY", "local-only"),
+        **(
+            {"measure_process_memory": True}
+            if experiment and PROCESS_PROFILE_KEY in experiment
+            else {}
+        ),
     )
 
     def run_one(model: ModelTarget, packet: Any) -> Any:
@@ -699,6 +721,8 @@ def _execute(
     }
     if experiment is not None and "protected_holdout" in experiment:
         report["protected_holdout"] = experiment["protected_holdout"]
+    if experiment is not None and PROCESS_PROFILE_KEY in experiment:
+        report[PROCESS_PROFILE_KEY] = experiment[PROCESS_PROFILE_KEY]
     if execution_order != "shuffled":
         report["execution"]["execution_order"] = execution_order
     if any(m.backend == "loopback_ollama_v1" for m in models):
@@ -772,6 +796,7 @@ def main(
             experiment_command.add_argument("--" + binding, type=Path)
         _add_holdout_arguments(experiment_command)
         if name == "prepare-experiment":
+            experiment_command.add_argument("--measure-ollama-process-memory", action="store_true")
             experiment_command.add_argument("--variants", default="generic,family,model_role")
             experiment_command.add_argument("--repeat", type=int, default=1)
             experiment_command.add_argument("--shuffle-seed", type=int, default=42)
@@ -904,6 +929,7 @@ def main(
                     shuffle_seed=args.shuffle_seed,
                     evidence=evidence,
                     execution_order=args.execution_order,
+                    measure_process_memory=args.measure_ollama_process_memory,
                 )
             elif args.command == "shadow-routing":
                 from potbot.evaluation.agentic_shadow import evaluate_atomic_shadow
@@ -1165,6 +1191,8 @@ def main(
             plan["experiment_plan_sha256"] = experiment["plan_sha256"] if experiment else None
             if experiment is not None and "protected_holdout" in experiment:
                 plan["protected_holdout"] = experiment["protected_holdout"]
+            if experiment is not None and PROCESS_PROFILE_KEY in experiment:
+                plan[PROCESS_PROFILE_KEY] = experiment[PROCESS_PROFILE_KEY]
             if review_bundle_sha256 is not None:
                 plan["review_bundle_sha256"] = review_bundle_sha256
             if args.dataset_card is not None:

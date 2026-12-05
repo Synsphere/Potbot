@@ -76,12 +76,14 @@ class BenchmarkTransport:
         local_key: str = "local-only",
         client_factory: Callable[..., Any] = HostedProviderClient,
         http_client: Any = None,
+        measure_process_memory: bool = False,
     ) -> None:
         self.policy = policy
         self.credentials = credentials
         self.local_key = local_key
         self.client_factory = client_factory
         self.http_client = http_client
+        self.measure_process_memory = measure_process_memory
         self.execution_blocked = False
 
     def request(self, target: ModelTarget, prompt: CompiledPrompt) -> Generation:
@@ -96,7 +98,9 @@ class BenchmarkTransport:
         if target.backend == "loopback_ollama_v1":
             from potbot.evaluation.agentic_ollama_transport import generate_ollama
 
-            return generate_ollama(target, prompt, self.http_client)
+            return generate_ollama(
+                target, prompt, self.http_client, measure_process_memory=self.measure_process_memory
+            )
         if target.backend == "hosted":
             if self.policy is None or self.credentials is None:
                 raise ScopeDeniedError("hosted benchmark requires an explicit policy and vault")

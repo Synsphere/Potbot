@@ -10,12 +10,14 @@ from statistics import median
 from typing import TYPE_CHECKING, Any
 
 from potbot.domain.errors import InvalidInputError
+from potbot.evaluation.agentic_ollama_process import OllamaProcessMemory
 
 if TYPE_CHECKING:
     from potbot.evaluation.agentic_model_bench import Observation
 
 OLLAMA_BACKEND = "loopback_ollama_v1"
 _SAMPLE_SCHEMA = "potbot.ollama-deployment-sample/1"
+_PROCESS_SAMPLE_SCHEMA = "potbot.ollama-deployment-sample/2"
 _SUMMARY_SCHEMA = "potbot.ollama-deployment-summary/1"
 _RESIDENCY_FIELDS = {
     "loaded_model_size_bytes": ("size", 1),
@@ -46,13 +48,18 @@ class OllamaDeploymentSample:
     load_duration_ns: int | None
     prompt_eval_duration_ns: int | None
     eval_duration_ns: int | None
+    process_memory: OllamaProcessMemory | None = None
 
     def __post_init__(self) -> None:
         metrics = [(getattr(self, field), floor) for field, (_, floor) in _FIELDS.items()]
         if (
             not isinstance(self.manifest_revision, str)
             or not re.fullmatch(r"sha256:[0-9a-f]{64}", self.manifest_revision)
-            or all(value is None for value, _ in metrics)
+            or (self.process_memory is None and all(value is None for value, _ in metrics))
+            or (
+                self.process_memory is not None
+                and not isinstance(self.process_memory, OllamaProcessMemory)
+            )
             or any(
                 value is not None and _known_integer(value, floor) is None
                 for value, floor in metrics
@@ -61,21 +68,45 @@ class OllamaDeploymentSample:
             raise InvalidInputError("Invalid Ollama deployment measurement")
 
     def to_dict(self) -> dict[str, Any]:
-        return {"schema": _SAMPLE_SCHEMA, **asdict(self)}
+        fields: dict[str, Any] = {
+            "schema": _SAMPLE_SCHEMA,
+            "manifest_revision": self.manifest_revision,
+        }
+        fields.update({field: getattr(self, field) for field in _FIELDS})
+        if self.process_memory is not None:
+            fields["schema"] = _PROCESS_SAMPLE_SCHEMA
+            fields["process_memory"] = asdict(self.process_memory)
+        return fields
 
     @classmethod
     def from_dict(cls, value: object) -> OllamaDeploymentSample:
-        if (
-            not isinstance(value, dict)
-            or value.keys() != {"schema", *cls.__dataclass_fields__}
-            or value["schema"] != _SAMPLE_SCHEMA
-        ):
+        base_fields = {"schema", "manifest_revision", *_FIELDS}
+        if not isinstance(value, dict):
             raise InvalidInputError("Invalid Ollama deployment sample fields")
-        return cls(**{field: value[field] for field in cls.__dataclass_fields__})
+        schema = value.get("schema")
+        process = None
+        if schema == _PROCESS_SAMPLE_SCHEMA and value.keys() == base_fields | {"process_memory"}:
+            raw = value["process_memory"]
+            if (
+                not isinstance(raw, dict)
+                or raw.keys() != OllamaProcessMemory.__dataclass_fields__.keys()
+            ):
+                raise InvalidInputError("Invalid Ollama process memory fields")
+            process = OllamaProcessMemory(**raw)
+        elif schema != _SAMPLE_SCHEMA or value.keys() != base_fields:
+            raise InvalidInputError("Invalid Ollama deployment sample fields")
+        return cls(
+            **{field: value[field] for field in base_fields - {"schema"}},
+            process_memory=process,
+        )
 
 
 def capture_ollama_deployment(
-    revision: str, completion: dict[str, Any], resident: dict[str, Any]
+    revision: str,
+    completion: dict[str, Any],
+    resident: dict[str, Any],
+    *,
+    process_memory: OllamaProcessMemory | None = None,
 ) -> OllamaDeploymentSample | None:
     """Project optional values from the already checked response and residency row."""
     metrics = {
@@ -83,11 +114,12 @@ def capture_ollama_deployment(
         for values, fields in ((resident, _RESIDENCY_FIELDS), (completion, _CHAT_FIELDS))
         for field, (provider_field, minimum) in fields.items()
     }
-    if all(value is None for value in metrics.values()):
+    if process_memory is None and all(value is None for value in metrics.values()):
         return None
-    return OllamaDeploymentSample.from_dict(
-        {"schema": _SAMPLE_SCHEMA, "manifest_revision": revision, **metrics}
-    )
+    payload: dict[str, Any] = {"schema": _SAMPLE_SCHEMA, "manifest_revision": revision, **metrics}
+    if process_memory is not None:
+        payload.update(schema=_PROCESS_SAMPLE_SCHEMA, process_memory=asdict(process_memory))
+    return OllamaDeploymentSample.from_dict(payload)
 
 
 def validate_ollama_deployment_binding(row: Observation) -> None:
@@ -115,7 +147,22 @@ def ollama_deployment_statistics(rows: Iterable[Observation]) -> dict[str, Any] 
             "median": median(values) if values else None,
             "maximum_observed": max(values) if values else None,
         }
-    return {"retained_samples": len(samples), "metrics": metrics}
+    result: dict[str, Any] = {"retained_samples": len(samples), "metrics": metrics}
+    processes: dict[str, list[OllamaProcessMemory]] = defaultdict(list)
+    for sample in samples:
+        if sample.process_memory is not None:
+            processes[sample.process_memory.method].append(sample.process_memory)
+    if processes:
+        result["process_memory"] = [
+            {
+                "method": method,
+                "reported": len(group),
+                "distinct_runners": len({sample.runner_sha256 for sample in group}),
+                "maximum_observed_peak_rss_bytes": max(sample.peak_rss_bytes for sample in group),
+            }
+            for method, group in sorted(processes.items())
+        ]
+    return result
 
 
 def summarise_ollama_deployment(rows: Iterable[Observation]) -> dict[str, Any] | None:

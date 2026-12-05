@@ -28,6 +28,11 @@ from potbot.evaluation.agentic_ollama_measurements import (
     ollama_deployment_statistics,
     validate_ollama_deployment_binding,
 )
+from potbot.evaluation.agentic_ollama_process import (
+    PROCESS_PROFILE_KEY,
+    process_memory_profile,
+    validate_process_memory_targets,
+)
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
@@ -92,6 +97,12 @@ def validated_atomic_observations(
         or len(document["results"]) > 1600,
         "Atomic comparison requires bounded unqualified benchmark evidence",
     )
+    if PROCESS_PROFILE_KEY in document:
+        _reject(
+            document[PROCESS_PROFILE_KEY] != process_memory_profile(),
+            "Unknown Ollama process measurement profile",
+        )
+        validate_process_memory_targets(models)
     if "model_targets_sha256" in document:
         _reject(
             document["model_targets_sha256"]
@@ -187,6 +198,12 @@ def validated_atomic_observations(
             "Mismatched output cannot acquire a completed attribution",
         )
         validate_ollama_deployment_binding(row)
+        _reject(
+            row.ollama_deployment is not None
+            and row.ollama_deployment.process_memory is not None
+            and PROCESS_PROFILE_KEY not in document,
+            "Ollama process evidence requires its measurement profile",
+        )
         for value in (row.elapsed_ms, row.input_tokens, row.output_tokens, row.billed_microunits):
             _reject(value is not None and (type(value) is not int or value < 0), "Invalid metric")
         if row.status in {"completed", "identity_mismatch"}:
