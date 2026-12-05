@@ -35,7 +35,13 @@ _EVIDENCE = {
     "deployment_bindings",
     "review_bundle",
 }
-_OPTIONAL_EVIDENCE = {"shadow_policy", "gold_trust", "gold_authentication"}
+_OPTIONAL_EVIDENCE = {
+    "shadow_policy",
+    "gold_trust",
+    "gold_authentication",
+    "holdout_development_suite",
+    "holdout_release",
+}
 
 
 def _require(condition: bool, message: str) -> None:
@@ -120,6 +126,18 @@ def freeze_atomic_experiment(
             gold["authentication"]["agreement_authenticated"],
             "Authenticated gold is incomplete or conflicting",
         )
+    from potbot.evaluation.agentic_holdout import authenticate_holdout_release
+
+    holdout = authenticate_holdout_release(
+        suite,
+        models,
+        variants=variants,
+        repeat=repeat,
+        shuffle_seed=shuffle_seed,
+        execution_order=execution_order,
+        evidence=evidence,
+        gold=gold,
+    )
     checked = check_matrix(suite, models, variants)
     kinds = {kind.name for kind in ATOMIC_KINDS}
     seen: set[str] = set()
@@ -170,6 +188,8 @@ def freeze_atomic_experiment(
         },
         "cells": cells,
     }
+    if holdout is not None:
+        payload["protected_holdout"] = holdout
     if any(model.backend == "loopback_ollama_v1" for model in models):
         from potbot.evaluation.agentic_ollama_transport import transport_profile
 
@@ -259,6 +279,12 @@ def audit_atomic_experiment(
         _require(
             canonical_json(document.get("candidate_dataset_review")) == canonical_json(gold),
             "Report does not retain its authenticated candidate gold",
+        )
+    holdout = rebuilt.get("protected_holdout")
+    if holdout is not None:
+        _require(
+            canonical_json(document.get("protected_holdout")) == canonical_json(holdout),
+            "Report does not retain its authenticated holdout release",
         )
     indexed = validated_atomic_observations(
         document,
@@ -358,6 +384,7 @@ def audit_atomic_experiment(
         "qualified": False,
         "automatic_routing_changes": 0,
         **({"authenticated_gold_review": gold} if gold is not None else {}),
+        **({"protected_holdout": holdout} if holdout is not None else {}),
         "unknown_measurements": [
             "server_loaded_identity",
             "peak_ram",

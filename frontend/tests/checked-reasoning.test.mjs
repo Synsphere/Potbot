@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { reasoningStatus } from "../src/lib/checked-reasoning.ts";
 import { checkedReasoningRoute } from "../src/lib/server/checked-reasoning.ts";
 
 const run = "123e4567-e89b-12d3-a456-426614174001";
@@ -80,6 +81,32 @@ test("checked reasoning forwards exactly the admitted action and leaves retries 
   assert.deepEqual(await result.json(), {
     decision_id: principal, job_id: principal, output_sha256: digest,
     text: "Compared both options.", semantic_correctness: "not_evaluated",
+  });
+
+  await t.test("a completed facts-only choice survives the Home workbench projection", async () => {
+    const baseline = { model: "first", policy_id: workspace, status: "available" };
+    const compact = { model: "compact", policy_id: principal, status: "available", context_profile: "checked_facts_only_v1" };
+    const tasks = { [workspace]: { passed: 2, failed: 0 }, [principal]: { passed: 2, failed: 0 } };
+    const usage = { metric: "provider_tokens", matched_inputs: 2, first_total: 1200, selected_total: 800 };
+    const learned = { reason: "lower_reported_tokens", tasks, usage_comparison: usage };
+    const trial = { reason: "repeated_input_trial", tasks };
+    for (const [safe, proof] of [[learned, {}], [trial, { trial_key: digest, trial_scope: digest }]]) {
+      fixture = { ...status, state: "completed", stage_index: 3, phase: null,
+        completed: [run, workspace, principal].map(id => ({ decision_id: id, output_sha256: digest })),
+        model_choices: { synthesizer: { selected_policy_id: principal, candidates: [baseline, compact],
+          learning: { ...safe, ...proof, sample_window: 32, scope: { raw_context: "private" } } } },
+      };
+      const response = await request([run]);
+      assert.equal(response.status, 200);
+      const projected = await response.json();
+      const visible = reasoningStatus(projected, run, "workbench");
+      assert.equal(visible.state, "completed");
+      assert.deepEqual(visible.model_choices.synthesizer, { selected_policy_id: principal, candidates: [baseline, compact], learning: safe });
+      assert.equal(reasoningStatus(projected, run), null);
+      assert.equal(reasoningStatus(fixture, run, "workbench"), null);
+    }
+    fixture.model_choices.synthesizer.candidates[1] = { ...compact, context_profile: "unrecognized" };
+    assert.equal((await request([run])).status, 502);
   });
 
   await t.test("guide admits one bounded successor-stage command without setup capability", async () => {

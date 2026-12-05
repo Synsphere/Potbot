@@ -1,5 +1,11 @@
 import type { StageModelChoice, StepHistory } from "../../lib/checked-reasoning.ts";
 
+const contextLabels = {
+  research_subjects_v1: "Subject-linked research context",
+  checked_step_feedback_v1: "Checked-step feedback",
+  checked_facts_only_v1: "Checked facts only",
+};
+
 export function ModelHistory({ history, choice }: { history: StepHistory; choice?: StageModelChoice }) {
   const reviews = history.reviewed_acceptable + history.reviewed_regression + history.reviewed_inconclusive;
   const explanations = {
@@ -34,7 +40,7 @@ export function ModelHistory({ history, choice }: { history: StepHistory; choice
       const grades = choice.learning?.tasks[option.policy_id];
       return <li key={option.policy_id}>{option.model} · {option.policy_id === choice.selected_policy_id
         ? "selected" : option.status.replaceAll("_", " ")}
-        {option.context_profile && <span> · {option.context_profile === "research_subjects_v1" ? "Subject-linked research context" : "Checked-step feedback"}</span>}
+        {option.context_profile && <span> · {contextLabels[option.context_profile]}</span>}
         {grades && <span> · Comparable tasks · {grades.passed} passed, {grades.failed} failed.</span>}
         {other && (other.attempts ? <span> · Stage contract passed on {other.adopted} of {other.attempts} attempts.
           {" "}Workflows completed on {other.completed_workflows} of {other.attempts} attempts.</span>
