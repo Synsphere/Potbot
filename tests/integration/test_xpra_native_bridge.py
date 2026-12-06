@@ -220,7 +220,7 @@ def test_restart_rejects_unknown_socket_directory_files(tmp_path: Path, fake_xpr
     server.stop()
 
 
-@pytest.mark.parametrize("state", ("inactive", "foreign", "listening"))
+@pytest.mark.parametrize("state", ("inactive", "abandoned_socket", "foreign", "listening"))
 def test_restart_reconciles_only_an_inactive_owned_display_receipt(
     tmp_path: Path, fake_xpra: Path, state: str
 ) -> None:
@@ -244,14 +244,20 @@ def test_restart_reconciles_only_an_inactive_owned_display_receipt(
     first.auth_file.write_bytes(authority)
     first.auth_file.chmod(0o600)
 
+    if state == "abandoned_socket":
+        with socket.socket(socket.AF_UNIX) as abandoned:
+            abandoned.bind(address)
     with socket.socket(socket.AF_UNIX) as listener:
         if state == "listening":
             listener.bind("\0" + address)
             listener.listen()
         try:
-            if state == "inactive":
+            if state in ("inactive", "abandoned_socket"):
                 second.start()
                 assert second.xpra_protocol_socket.is_socket()
+                if state == "abandoned_socket":
+                    assert str(second.socket_path) != address
+                    assert Path(address).is_socket()
                 assert second.auth_file.read_bytes() != authority
                 assert not second.consume_ticket(ticket)
             else:
@@ -261,3 +267,5 @@ def test_restart_reconciles_only_an_inactive_owned_display_receipt(
                 assert second.auth_file.read_bytes() == authority
         finally:
             second.stop()
+            if state == "abandoned_socket":
+                Path(address).unlink()

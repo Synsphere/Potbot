@@ -12,6 +12,7 @@ import os
 import re
 import shutil
 import signal
+import socket
 import stat
 import subprocess
 import time
@@ -202,6 +203,45 @@ class XpraSeamlessSession:
         except OSError:
             raise XpraSessionError("Xpra network policy could not be verified") from None
 
+    @staticmethod
+    def _protocol_accepting(path: Path) -> bool:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+            connection.settimeout(0.15)
+            try:
+                connection.connect(os.fspath(path))
+            except (ConnectionRefusedError, FileNotFoundError):
+                return False
+        return True
+
+    def _reconcile_dead_protocol_sockets(self) -> None:
+        """Recover only inactive socket inodes inside the owned private directory."""
+        try:
+            entries = list(self.socket_dir.iterdir())
+        except FileNotFoundError:
+            return
+        if not entries:
+            return
+        with open("/proc/net/unix", encoding="utf-8", errors="surrogateescape") as source:
+            bound = {
+                fields[7].strip() for line in source if len(fields := line.split(maxsplit=7)) == 8
+            }
+        inactive = {}
+        for path in entries:
+            before = path.lstat()
+            if (
+                not stat.S_ISSOCK(before.st_mode)
+                or before.st_uid != os.getuid()
+                or str(path) in bound
+                or self._protocol_accepting(path)
+            ):
+                raise XpraSessionError("private Xpra socket is still live or cannot be verified")
+            inactive[path] = before
+        for path, before in inactive.items():
+            after = path.lstat()
+            if not os.path.samestat(before, after) or before.st_ctime_ns != after.st_ctime_ns:
+                raise XpraSessionError("private Xpra socket changed during recovery")
+            path.unlink()
+
     def start(self) -> None:
         if self._process is not None or self._gui_audit_faulted:
             raise XpraSessionError("Xpra session unavailable until operator reconciliation")
@@ -247,11 +287,13 @@ class XpraSeamlessSession:
                 except FileNotFoundError:
                     pass
         self._stopped_cleanly = False
-        if list(self.socket_dir.iterdir()) or self.log_path.exists() or self.log_path.is_symlink():
-            raise XpraSessionError("stale Xpra session needs operator reconciliation")
         if self._log_custody is not None:
-            self._log = self._log_custody.open()
+            self._log = self._log_custody.open(
+                reconcile_sockets=self._reconcile_dead_protocol_sockets
+            )
         else:
+            if list(self.socket_dir.iterdir()) or os.path.lexists(self.log_path):
+                raise XpraSessionError("stale Xpra session needs operator reconciliation")
             fd = os.open(self.log_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
             self._log = os.fdopen(fd, "wb")
         self._log_owned = True
@@ -281,9 +323,14 @@ class XpraSeamlessSession:
             while time.monotonic() < deadline:
                 if not self.running:
                     raise XpraSessionError("Xpra exited before its display was ready")
-                if len(self.socket_files()) == 1 and self.x_socket.is_socket():
+                sockets = self.socket_files()
+                if (
+                    len(sockets) == 1
+                    and self.x_socket.is_socket()
+                    and self._protocol_accepting(sockets[0])
+                ):
                     self._verify_no_tcp_listener()
-                    owned = self.socket_files()[0]
+                    owned = sockets[0]
                     metadata = owned.lstat()
                     self._last_owned_socket = (owned, metadata.st_dev, metadata.st_ino)
                     return
@@ -310,23 +357,28 @@ class XpraSeamlessSession:
                 except ProcessLookupError:
                     pass
                 process.wait(timeout=3)
-        if process is not None and process.poll() is not None:
-            # Xpra may leave its AF_UNIX inode after a clean shutdown. Since
-            # this owner launched and waited for the whole process group, it
-            # may remove only the actual sockets inside its private socket
-            # directory. Unknown files/symlinks remain fail-closed, and no
-            # cleanup occurs for sessions we did not launch.
-            for socket_file in self.socket_files():
-                try:
-                    metadata = socket_file.lstat()
-                    if metadata.st_uid == os.getuid() and stat.S_ISSOCK(metadata.st_mode):
-                        socket_file.unlink()
-                except FileNotFoundError:
-                    pass
+        process_stopped = process is not None and process.poll() is not None
+        audit_complete = audit is None
+        if audit is not None:
+            try:
+                audit_complete = bool(audit.finish(confirmed_stopped=process_stopped))
+            except Exception:
+                audit_complete = False
+        if not audit_complete:
+            self._gui_audit_faulted = True
+        if process_stopped and audit_complete:
+            try:
+                self._reconcile_dead_protocol_sockets()
+            except (OSError, XpraSessionError):
+                # Leave ambiguous sockets available for operator diagnosis.
+                self._gui_audit_faulted = True
         if self._log is not None:
             if self._log_custody is not None:
                 try:
-                    self._log_custody.close(self._log)
+                    self._log_custody.close(
+                        self._log,
+                        confirmed_stopped=process_stopped and not self._gui_audit_faulted,
+                    )
                 except BaseException:
                     # Preserve the private log and mark the display indeterminate.
                     self._gui_audit_faulted = True
@@ -341,26 +393,7 @@ class XpraSeamlessSession:
                     archived = self.log_path.with_name(f"xpra-{time.time_ns()}.log")
                     self.log_path.rename(archived)
             self._log_owned = False
-        # Remember successful termination for a later same-object restart, but
-        # never treat unknown files or changed socket inodes as owned resources.
-        audit_complete = True
-        if audit is not None:
-            try:
-                audit_complete = bool(
-                    audit.finish(
-                        confirmed_stopped=(process is not None and process.poll() is not None)
-                    )
-                )
-            except Exception:
-                audit_complete = False
-        if audit is not None and not audit_complete:
-            self._gui_audit_faulted = True
-        self._stopped_cleanly = (
-            process is not None
-            and process.poll() is not None
-            and audit_complete
-            and not self._gui_audit_faulted
-        )
+        self._stopped_cleanly = process_stopped and audit_complete and not self._gui_audit_faulted
         # The subprocess owns its X11 and protocol sockets. Never delete unknown
         # sockets or restart on top of an ambiguous leftover display.
         for folder in (self.socket_dir, self.runtime_dir, self.socket_dir.parent):

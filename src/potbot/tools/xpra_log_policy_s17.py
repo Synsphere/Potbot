@@ -7,12 +7,15 @@ shared /home or exposed through any guest, browser or public API.
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
 import re
 import stat
 import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import BinaryIO, TypedDict
 from uuid import uuid4
@@ -20,6 +23,8 @@ from uuid import uuid4
 _MAX_ACTIVE = 64 * 1024 * 1024
 _ARCHIVE = re.compile(r"xpra-([0-9]{10,20})-([0-9a-f]{32})\.log\Z")
 _INSTANCE = re.compile(r"[0-9a-f]{32}\Z")
+_LEGACY_LIVE = "xpra.log"
+_LIVE = "xpra-leased.log"
 
 
 class XpraLogInstance(TypedDict):
@@ -107,8 +112,8 @@ def _digest(path: Path, *, max_bytes: int = _MAX_ACTIVE) -> tuple[str, int]:
 class XpraLogCustody:
     """One workspace/display's bounded operator-only log and immutable archives.
 
-    Unrecognized active logs or incomplete archive receipts are *not* cleaned
-    automatically.  Exclusive per-display Xpra session locking stays upstream.
+    New logs carry a writer lock inherited by Xpra through stdout and stderr.
+    A restart can archive an interrupted log after its last writer exits.
     """
 
     def __init__(self, operator_root: Path, display_root: Path) -> None:
@@ -128,7 +133,7 @@ class XpraLogCustody:
             raise XpraLogError("Xpra instance logs were redirected")
         self.instance_dir.mkdir(mode=0o700, exist_ok=True)
         _private_dir(self.instance_dir)
-        self.live_path = self.instance_dir / "xpra.log"
+        self.live_path = self.instance_dir / _LIVE
         self._inode: tuple[int, int] | None = None
         self._started = False
         self._faulted = False
@@ -140,33 +145,77 @@ class XpraLogCustody:
         name = os.environ.get("POTBOT_XPRA_LOG_ROOT", "/var/logs/ai/operator")
         return cls(Path(name), display_root)
 
-    def open(self) -> BinaryIO:
+    @contextmanager
+    def _locked_instance(self) -> Iterator[None]:
+        _private_dir(self.instance_dir)
+        fd = os.open(self.instance_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            yield
+        except BlockingIOError:
+            raise XpraLogError("Xpra log custody is still in use") from None
+        finally:
+            os.close(fd)
+
+    def _inventory(self) -> XpraLogInstance:
+        inventory = inspect_xpra_logs(self.operator_root, limit=4096)
+        return next(
+            item for item in inventory["instances"] if item["namespace"] == self.instance_dir.name
+        )
+
+    def _linked_archive(self, live: os.stat_result) -> Path | None:
+        if live.st_nlink == 1:
+            return None
+        matches = [
+            entry
+            for entry in self.instance_dir.iterdir()
+            if _ARCHIVE.fullmatch(entry.name) and os.path.samestat(live, entry.lstat())
+        ]
+        if live.st_nlink != 2 or len(matches) != 1:
+            raise XpraLogError("interrupted Xpra log has unexpected hard links")
+        return matches[0]
+
+    def open(self, *, reconcile_sockets: Callable[[], None] | None = None) -> BinaryIO:
         if self._started or self._faulted:
             raise XpraLogError("Xpra log custody cannot be reused")
-        _private_dir(self.instance_dir)
-        # Do not let a previous crash's orphaned archive or tampered receipt
-        # disappear behind a new session, even though its live filename is gone.
-        inventory = inspect_xpra_logs(self.operator_root, limit=4096)
-        selected = next(
-            (
-                item
-                for item in inventory["instances"]
-                if item["namespace"] == self.instance_dir.name
-            ),
-            None,
-        )
-        if (
-            selected is None
-            or selected["requiresReconciliation"]
-            or self.live_path.exists()
-            or self.live_path.is_symlink()
-        ):
-            raise XpraLogError("stale Xpra log requires operator reconciliation")
-        fd = os.open(self.live_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
-        stat_result = os.fstat(fd)
-        self._inode = stat_result.st_dev, stat_result.st_ino
-        self._started = True
-        return os.fdopen(fd, "wb")
+        with self._locked_instance():
+            selected = self._inventory()
+            if os.path.lexists(self.instance_dir / _LEGACY_LIVE):
+                raise XpraLogError("older Xpra log requires operator reconciliation")
+            if selected["active"]:
+                fd = os.open(self.live_path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                with os.fdopen(fd, "rb") as old:
+                    # The child's duplicated stdout keeps the previous writer
+                    # locked even if the launching Python process crashed.
+                    fcntl.flock(old.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    current = os.fstat(old.fileno())
+                    if not os.path.samestat(current, self.live_path.lstat()):
+                        raise XpraLogError("interrupted Xpra log changed during recovery")
+                    linked = self._linked_archive(current)
+                    unfinished = linked is not None and not linked.with_suffix(".log.json").exists()
+                    if selected["orphanedArchives"] != int(unfinished):
+                        raise XpraLogError("older Xpra log requires operator reconciliation")
+                    if reconcile_sockets is not None:
+                        reconcile_sockets()
+                    os.fsync(old.fileno())
+                    self._archive(interrupted=True, linked=linked)
+            elif selected["orphanedArchives"]:
+                raise XpraLogError("older Xpra log requires operator reconciliation")
+            elif reconcile_sockets is not None:
+                reconcile_sockets()
+            fd = os.open(
+                self.live_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600
+            )
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                stat_result = os.fstat(fd)
+                output = os.fdopen(fd, "wb")
+            except BaseException:
+                os.close(fd)
+                raise
+            self._inode = stat_result.st_dev, stat_result.st_ino
+            self._started = True
+            return output
 
     @property
     def healthy(self) -> bool:
@@ -184,43 +233,56 @@ class XpraLogCustody:
         except OSError:
             return False
 
-    def close(self, output: BinaryIO) -> None:
-        """Archive exactly the owned inode; preserve all records after a fault."""
-        if not self._started or self._inode is None:
-            raise XpraLogError("Xpra log was not opened by this owner")
-        if self._faulted:
-            raise XpraLogError("Xpra log custody already faulted")
-        try:
-            output.flush()
-            os.fsync(output.fileno())
-            output.close()
-            if not self.healthy:
-                raise XpraLogError("Xpra log changed or exceeded the byte limit")
-            sha, size = _digest(self.live_path)
-            archive = f"xpra-{time.time_ns()}-{uuid4().hex}.log"
-            dest = self.instance_dir / archive
-            if dest.exists() or dest.is_symlink():
-                raise XpraLogError("Xpra archive already exists")
-            os.rename(self.live_path, dest)
-            receipt_path = self.instance_dir / (archive + ".json")
-            record = {
-                "schema": "potbot-xpra-log/v1",
-                "archive": archive,
-                "sha256": sha,
-                "size": size,
-            }
-            encoded = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    def _archive(self, *, interrupted: bool, linked: Path | None = None) -> None:
+        sha, size = _digest(self.live_path)
+        dest = linked or (self.instance_dir / f"xpra-{time.time_ns()}-{uuid4().hex}.log")
+        archive = dest.name
+        receipt_path = dest.with_suffix(".log.json")
+        record = {
+            "schema": "potbot-xpra-log/v2" if interrupted else "potbot-xpra-log/v1",
+            "archive": archive,
+            "sha256": sha,
+            "size": size,
+        }
+        if interrupted:
+            record["outcome"] = "interrupted"
+        encoded = (json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        # Keep the live inode until both the data and receipt are durable.
+        # Its existing link identifies a restart interrupted during archiving.
+        if linked is None:
+            os.link(self.live_path, dest, follow_symlinks=False)
+        if linked is None or not receipt_path.exists():
             fd = os.open(receipt_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
             with os.fdopen(fd, "wb") as receipt:
                 receipt.write(encoded)
                 receipt.flush()
                 os.fsync(receipt.fileno())
-            dfd = os.open(self.instance_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-            try:
-                os.fsync(dfd)
-            finally:
-                os.close(dfd)
-            self._started = False
+        dfd = os.open(self.instance_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(dfd)
+            self.live_path.unlink()
+            os.fsync(dfd)
+        finally:
+            os.close(dfd)
+
+    def close(self, output: BinaryIO, *, confirmed_stopped: bool = True) -> None:
+        """Keep the active log if scope shutdown is uncertain."""
+        if not self._started or self._inode is None:
+            raise XpraLogError("Xpra log was not opened by this owner")
+        if self._faulted:
+            raise XpraLogError("Xpra log custody already faulted")
+        try:
+            with self._locked_instance():
+                output.flush()
+                os.fsync(output.fileno())
+                if not self.healthy:
+                    raise XpraLogError("Xpra log changed or exceeded the byte limit")
+                if confirmed_stopped:
+                    self._archive(interrupted=False)
+                else:
+                    self._faulted = True
+                output.close()
+                self._started = False
         except BaseException:
             self._faulted = True
             try:
@@ -245,22 +307,32 @@ def inspect_xpra_logs(operator_root: Path, *, limit: int = 256) -> XpraLogInvent
         files = list(folder.iterdir())
         if len(files) > 1024:
             raise XpraLogError("operator log archive bound exceeded")
-        live = "xpra.log" in {item.name for item in files}
+        active_names = {_LEGACY_LIVE, _LIVE} & {item.name for item in files}
+        if len(active_names) > 1:
+            raise XpraLogError("ambiguous active Xpra logs")
+        live = bool(active_names)
         orphan = 0
         archived = 0
         known: set[str] = set()
         for entry in files:
-            if entry.name == "xpra.log":
-                _digest(entry)  # A leftover live log always needs reconciliation.
+            if entry.name in active_names:
+                _digest(entry)
                 continue
             if entry.name.endswith(".json"):
                 archive = entry.name[:-5]
                 if not _ARCHIVE.fullmatch(archive):
                     raise XpraLogError("unexpected archive receipt")
                 receipt = _document(entry)
+                fields = {"schema", "archive", "sha256", "size"}
+                valid_schema = (
+                    set(receipt) == fields and receipt["schema"] == "potbot-xpra-log/v1"
+                ) or (
+                    set(receipt) == fields | {"outcome"}
+                    and receipt["schema"] == "potbot-xpra-log/v2"
+                    and receipt["outcome"] == "interrupted"
+                )
                 if (
-                    set(receipt) != {"schema", "archive", "sha256", "size"}
-                    or receipt["schema"] != "potbot-xpra-log/v1"
+                    not valid_schema
                     or receipt["archive"] != archive
                     or type(receipt["size"]) is not int
                     or not 0 <= receipt["size"] <= _MAX_ACTIVE

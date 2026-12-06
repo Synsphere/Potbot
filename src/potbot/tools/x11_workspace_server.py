@@ -15,6 +15,7 @@ import json
 import os
 import re
 import secrets
+import socket
 import stat
 import subprocess
 import threading
@@ -64,7 +65,7 @@ class WorkspaceXServer:
         if display is not None and (type(display) is not int or not 100 <= display <= 999):
             raise ValueError("invalid workspace display number")
         self.workspace_id, self.sandbox_root = workspace_id, root
-        self.display_number = display
+        self.display_number = self._requested_display = display
         if type(readonly_mode) is not bool:
             raise ValueError("invalid Xpra readonly mode")
         self.readonly_mode = readonly_mode
@@ -103,12 +104,14 @@ class WorkspaceXServer:
         root.mkdir(mode=0o700, exist_ok=True)
         if root.stat().st_uid != os.getuid():
             raise XpraBridgeError("display lock owner mismatch")
-        for number in [self.display_number] if self.display_number else range(410, 950):
+        for number in [self._requested_display] if self._requested_display else range(410, 950):
             assert number is not None
             fd = os.open(root / f"X{number}.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
             try:
                 fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                if Path(f"/tmp/.X11-unix/X{number}").exists():
+                if os.path.lexists(f"/tmp/.X11-unix/X{number}") or os.path.lexists(
+                    f"/tmp/.X{number}-lock"
+                ):
                     os.close(fd)
                     continue
                 self._display_lock = fd
@@ -127,6 +130,50 @@ class WorkspaceXServer:
             "transport": "xpra-native-binary",
             "frame_transport": "xpra-html5",
         }
+
+    @staticmethod
+    def _require_abandoned_display(display: str) -> None:
+        address = f"/tmp/.X11-unix/X{display[1:]}"
+        if os.path.lexists(address):
+            info = os.lstat(address)
+            if not stat.S_ISSOCK(info.st_mode) or info.st_uid != os.getuid():
+                raise ValueError("previous X11 socket ownership is unclear")
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
+                probe.settimeout(0.15)
+                try:
+                    probe.connect(address)
+                except (FileNotFoundError, ConnectionRefusedError):
+                    pass
+                else:
+                    raise ValueError("previous X11 server is still listening")
+        with open("/proc/net/unix", encoding="utf-8", errors="surrogateescape") as live_sockets:
+            if any(
+                fields[7].strip() in (address, "@" + address)
+                for line in live_sockets
+                if len(fields := line.split(maxsplit=7)) == 8
+            ):
+                raise ValueError("previous X11 socket is still bound")
+        lock = Path(f"/tmp/.X{display[1:]}-lock")
+        try:
+            fd = os.open(lock, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            return
+        with os.fdopen(fd, "rb") as handle:
+            meta = os.fstat(handle.fileno())
+            if (
+                not stat.S_ISREG(meta.st_mode)
+                or meta.st_uid != os.getuid()
+                or not 1 <= meta.st_size <= 32
+            ):
+                raise ValueError("previous X11 lock ownership is unclear")
+            raw = handle.read(33).strip()
+        if not re.fullmatch(rb"[1-9][0-9]{0,9}", raw) or int(raw) >= 2**31:
+            raise ValueError("previous X11 lock does not identify a process")
+        try:
+            os.kill(int(raw), 0)
+        except ProcessLookupError:
+            return
+        raise ValueError("previous X11 lock still names a live process")
 
     def _reconcile_inactive_receipt(self) -> None:
         # The caller holds the workspace runtime lock. Recover only our
@@ -157,17 +204,9 @@ class WorkspaceXServer:
                 or record != self._session_document(display)
             ):
                 raise ValueError()
-            x_socket = f"/tmp/.X11-unix/X{display[1:]}"
-            if os.path.lexists(x_socket) or os.path.lexists(f"/tmp/.X{display[1:]}-lock"):
-                raise ValueError()
-            with open("/proc/net/unix", encoding="utf-8", errors="surrogateescape") as live_sockets:
-                entries = (line.split(maxsplit=7) for line in live_sockets)
-                if any(
-                    fields[7].strip() in (x_socket, "@" + x_socket)
-                    for fields in entries
-                    if len(fields) == 8
-                ):
-                    raise ValueError()
+            # Leave kernel paths in place. The allocator skips both locks and
+            # sockets when it claims a fresh display.
+            self._require_abandoned_display(display)
             current = self.session_file.lstat()
             if not os.path.samestat(current, meta) or current.st_ctime_ns != meta.st_ctime_ns:
                 raise ValueError()
