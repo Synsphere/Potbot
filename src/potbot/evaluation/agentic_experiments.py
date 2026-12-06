@@ -25,12 +25,12 @@ from potbot.evaluation.agentic_ollama_process import (
     validate_process_memory_targets,
 )
 from potbot.evaluation.agentic_qualification_policy import POLICY_KEY
-from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, QWEN_WORKFLOW_REVIEW_VARIANT
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_TRANSPORT,
     QWEN_NATIVE_WORKFLOW_ARMS,
-    QWEN_WORKFLOW_ARMS,
+    QWEN_PREPARATION_PAIR,
     BenchmarkVariant,
     check_matrix,
     paired_results,
@@ -237,15 +237,9 @@ def freeze_atomic_experiment(
     if measure_process_memory:
         payload[PROCESS_PROFILE_KEY] = process_memory_profile()
     if any(model.backend == "loopback_ollama_v1" for model in models):
-        from potbot.evaluation.agentic_ollama_transport import transport_profile
+        from potbot.evaluation.agentic_ollama_transport import matrix_transport_profile
 
-        payload["transport_profiles"] = {
-            "loopback_ollama_v1": transport_profile(
-                qwen_atomic=QWEN_ATOMIC_VARIANT in variants,
-                qwen_workflow=bool(set(QWEN_WORKFLOW_ARMS).intersection(variants)),
-                qwen_workflow_review=QWEN_WORKFLOW_REVIEW_VARIANT in variants,
-            )
-        }
+        payload["transport_profiles"] = {"loopback_ollama_v1": matrix_transport_profile(variants)}
     from potbot.evaluation.agentic_openai_profile import profile_for_target
 
     openai_profiles = {
@@ -259,6 +253,13 @@ def freeze_atomic_experiment(
             "transport": CHECKED_TRANSPORT,
             "temperature": 0,
             "seed": 42,
+            "response_schema_sha256": {
+                case.id: content_hash(response_schema(case)) for case in suite.cases
+            },
+        }
+    if set(QWEN_PREPARATION_PAIR) <= set(variants):
+        payload["prepared_workflow"] = {
+            "arms": list(QWEN_PREPARATION_PAIR),
             "response_schema_sha256": {
                 case.id: content_hash(response_schema(case)) for case in suite.cases
             },
@@ -462,6 +463,15 @@ def audit_atomic_experiment(
         **(
             {"paired_research_context": paired_results(suite, models, plan["repeat"], indexed)}
             if "research_context" in rebuilt
+            else {}
+        ),
+        **(
+            {
+                "paired_prepared_workflow": paired_results(
+                    suite, models, plan["repeat"], indexed, prepared_workflow=True
+                )
+            }
+            if "prepared_workflow" in rebuilt
             else {}
         ),
         "uncovered_atomic_kinds": sorted(

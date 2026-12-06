@@ -85,6 +85,19 @@ def fact_check(value: object) -> dict[str, Any]:
     return frozen
 
 
+def prepare_fact_answer(value: object) -> dict[str, Any]:
+    """Project validated facts to a deterministic answer for checked synthesis."""
+    frozen = fact_check(value)
+    if frozen["kind"] == "counts":
+        return {"counts": {label: frozen["values"].count(label) for label in frozen["labels"]}}
+
+    selected = min(
+        (row for row in frozen["records"] if row["capacity"] >= frozen["minimum_capacity"]),
+        key=lambda row: (row["cost"], row["id"]),
+    )
+    return {"record_id": selected["id"], "capacity": selected["capacity"], "cost": selected["cost"]}
+
+
 def _object(properties: dict[str, Any]) -> dict[str, Any]:
     return {
         "type": "object",

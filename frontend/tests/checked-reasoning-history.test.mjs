@@ -8,6 +8,47 @@ const backup = "123e4567-e89b-12d3-a456-426614174003";
 const status = { run_id: run, stage_index: 0, state: "active", phase: REASONING_ROLES[0],
   decision_id: null, check_job_id: null, job_id: null, error_code: null, completed: [] };
 
+test("signed prepared-facts study survives both Home status projections", () => {
+  const protected_study = { study_sha256: "a".repeat(64), audit_sha256: "b".repeat(64) };
+  const tasks = { [preferred]: { passed: 0, failed: 0 }, [backup]: { passed: 0, failed: 0 } };
+  const candidates = [
+    { policy_id: preferred, model: "qwen2.5-coder:1.5b", status: "available", context_profile: "checked_facts_prepared_v1" },
+    { policy_id: backup, model: "qwen3.5:0.8b", status: "available", context_profile: "checked_facts_prepared_v1" },
+  ];
+  const choice = { selected_policy_id: backup, candidates, learning: {
+    reason: "signed_protected_study", sample_window: 32, tasks, protected_study,
+  } };
+  const read = (value) => reasoningStatus({ ...status, model_choices: { synthesizer: value } }, run);
+  const view = read(choice);
+  assert.deepEqual(view.model_choices.synthesizer.learning.protected_study, protected_study);
+  assert.deepEqual(reasoningStatus(view, run, "workbench"), view);
+  assert.equal(read({ ...choice, learning: { ...choice.learning, protected_study: null } }), null);
+  assert.equal(read({ ...choice, selected_policy_id: preferred }), null);
+  assert.equal(read({ ...choice, candidates: [candidates[0], { ...candidates[1], context_profile: "checked_facts_only_v1" }] }), null);
+});
+
+test("early step study is exposed only for its reviewed role", () => {
+  const candidates = [
+    { policy_id: preferred, model: "baseline", status: "available" },
+    { policy_id: backup, model: "smaller", status: "available", context_profile: "evidence_first_branches_v1" },
+  ];
+  const proof = { study_sha256: "a".repeat(64), audit_sha256: "b".repeat(64),
+    step_scope_sha256: "c".repeat(64), role: "critic" };
+  const tasks = { [preferred]: { passed: 0, failed: 0 }, [backup]: { passed: 0, failed: 0 } };
+  const project = (role, protected_study, outcomes = tasks) => reasoningStatus({ ...status, model_choices: {
+    [role]: { selected_policy_id: backup, candidates, learning: {
+      reason: "signed_protected_study", protected_study, tasks: outcomes, sample_window: 32,
+    } },
+  } }, run);
+  const state = project("critic", proof);
+  assert.deepEqual(state.model_choices.critic.learning.protected_study, proof);
+  assert.deepEqual(reasoningStatus(state, run, "workbench"), state);
+  assert.equal(project("hypothesis_generator", proof), null);
+  assert.equal(project("synthesizer", proof), null);
+  assert.equal(project("critic", { ...proof, step_scope_sha256: "unbound" }), null);
+  assert.equal(project("critic", proof, { ...tasks, [backup]: { passed: 0, failed: 1 } }), null);
+});
+
 test("stage history preserves denominators and excludes private source fields", () => {
   const rows = REASONING_ROLES.map((step, i) => ({ step, model: "test-model", attempts: 2, tasks: 1,
     adopted: 1, completed_workflows: 0, reviewed_acceptable: 0, reviewed_regression: 0, reviewed_inconclusive: 1,

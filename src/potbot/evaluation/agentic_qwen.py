@@ -19,6 +19,8 @@ if TYPE_CHECKING:
 
 QWEN_ATOMIC_VARIANT: Final = "qwen_atomic_v1"
 QWEN_WORKFLOW_REVIEW_VARIANT: Final = "qwen_workflow_review_v1"
+QWEN_WORKFLOW_REVIEW_PREPARED: Final = "qwen_workflow_review_prepared_v1"
+QWEN_WORKFLOW_REVIEW_ARMS: Final = (QWEN_WORKFLOW_REVIEW_VARIANT, QWEN_WORKFLOW_REVIEW_PREPARED)
 _CODER = "qwen2.5-coder:1.5b"
 _SPECIALISTS = (_CODER, "qwen3.5:0.8b")
 _REVIEWER = "qwen3.5:2b"

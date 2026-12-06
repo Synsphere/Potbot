@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from potbot.domain.errors import InvalidInputError
@@ -23,12 +24,18 @@ from potbot.evaluation.agentic_ollama_process import (
     snapshot_ollama_process,
 )
 from potbot.evaluation.agentic_qwen import (
+    QWEN_ATOMIC_VARIANT,
+    QWEN_WORKFLOW_REVIEW_PREPARED,
     QWEN_WORKFLOW_REVIEW_VARIANT,
     QwenAtomicPrompt,
     qwen_atomic_profile,
     validate_qwen_target,
 )
-from potbot.evaluation.checked_synthesis_bench import QWEN_WORKFLOW_ARMS, QwenWorkflowPrompt
+from potbot.evaluation.checked_synthesis_bench import (
+    QWEN_LEGACY_WORKFLOW_ARMS,
+    QWEN_WORKFLOW_ARMS,
+    QwenWorkflowPrompt,
+)
 from potbot.models.providers.contracts import (
     OLLAMA_CPU_PROVIDER,
     ProviderRequest,
@@ -52,7 +59,11 @@ BACKEND = OLLAMA_BACKEND
 
 
 def transport_profile(
-    *, qwen_atomic: bool = False, qwen_workflow: bool = False, qwen_workflow_review: bool = False
+    *,
+    qwen_atomic: bool = False,
+    qwen_workflow: bool = False,
+    qwen_workflow_review: bool = False,
+    qwen_workflow_review_prepared: bool = False,
 ) -> dict[str, Any]:
     """Fresh detached identity; imports and plan preparation never contact a model."""
     profile: dict[str, Any] = {
@@ -71,19 +82,33 @@ def transport_profile(
     }
     if qwen_atomic:
         profile["variant_override"] = qwen_atomic_profile()
-    if qwen_workflow or qwen_workflow_review:
+    if qwen_workflow or qwen_workflow_review or qwen_workflow_review_prepared:
+        review_arms = [
+            variant
+            for enabled, variant in (
+                (qwen_workflow_review, QWEN_WORKFLOW_REVIEW_VARIANT),
+                (qwen_workflow_review_prepared, QWEN_WORKFLOW_REVIEW_PREPARED),
+            )
+            if enabled
+        ]
         profile["workflow_profile"] = {
-            "variant": QWEN_WORKFLOW_REVIEW_VARIANT
-            if qwen_workflow_review
-            else QWEN_WORKFLOW_VARIANT,
-            "arms": [QWEN_WORKFLOW_REVIEW_VARIANT]
-            if qwen_workflow_review
-            else list(QWEN_WORKFLOW_ARMS),
+            "variant": review_arms[-1] if review_arms else QWEN_WORKFLOW_VARIANT,
+            "arms": review_arms or list(QWEN_LEGACY_WORKFLOW_ARMS),
             **GENERATION_SETTINGS,
             "options": {**CPU_OPTIONS, "temperature": DEFAULT_TEMPERATURE, "seed": DEFAULT_SEED},
             "response_schema": "compiled_workflow_contract",
         }
     return profile
+
+
+def matrix_transport_profile(variants: Sequence[str]) -> dict[str, Any]:
+    """Use the same transport identity when freezing plans and retaining reports."""
+    return transport_profile(
+        qwen_atomic=QWEN_ATOMIC_VARIANT in variants,
+        qwen_workflow=bool(set(QWEN_WORKFLOW_ARMS).intersection(variants)),
+        qwen_workflow_review=QWEN_WORKFLOW_REVIEW_VARIANT in variants,
+        qwen_workflow_review_prepared=QWEN_WORKFLOW_REVIEW_PREPARED in variants,
+    )
 
 
 def expected_manifest(revision: str) -> str:

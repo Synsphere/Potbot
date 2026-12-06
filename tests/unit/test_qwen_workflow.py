@@ -11,24 +11,31 @@ import httpx
 import pytest
 
 from potbot.controller import model_route_bindings
-from potbot.domain.errors import RevisionConflictError
+from potbot.domain.errors import RevisionConflictError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_model_bench import ModelTarget, RoleCase, prompt_for_case
 from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.checked_synthesis_bench import (
     FACT_GRADER,
+    QWEN_WORKFLOW_PREPARED,
     QWEN_WORKFLOW_WRAPPED,
     compile_checked,
 )
 from potbot.models import hosted_gateway
 from potbot.models.hosted_policy import HostedPolicy, RateRule
-from potbot.models.prompt_compiler import REASONING_PACKET_PREFIX, compile_reasoning_prompt
-from potbot.models.providers.ollama_cpu import ollama_cpu_events
+from potbot.models.prompt_compiler import (
+    CHECKED_FACTS_PREPARED,
+    REASONING_PACKET_PREFIX,
+    compile_reasoning_prompt,
+)
+from potbot.models.providers.ollama_cpu import ollama_cpu_chat_body, ollama_cpu_events
 from potbot.models.qwen_workflow import (
     QWEN_WORKFLOW_VARIANT,
     SMALL_QWEN_MODELS,
     compact_qwen_packet,
 )
+from potbot.models.reasoning_fact_check import verify_fact_answer
+from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
 
 _DIGEST = "a" * 64
 _FACTS = {"kind": "counts", "labels": ["yes", "no"], "values": ["yes", "yes"]}
@@ -105,6 +112,74 @@ def test_normal_workflow_and_its_benchmark_send_the_same_prompt_and_api_settings
     }
     assert production["format"] == baseline.output_spec.schema()
     assert production["messages"][0]["content"] == baseline.system
+
+
+@pytest.mark.parametrize(
+    ("check", "answer", "wrong"),
+    [
+        (_FACTS, {"counts": {"yes": 2, "no": 0}}, {"counts": {"yes": 1, "no": 1}}),
+        (
+            {
+                "kind": "minimum_cost",
+                "minimum_capacity": 32,
+                "records": [
+                    {"id": "cheap", "capacity": 31, "cost": 1},
+                    {"id": "later", "capacity": 64, "cost": 8},
+                    {"id": "first", "capacity": 32, "cost": 8},
+                ],
+            },
+            {"record_id": "first", "capacity": 32, "cost": 8},
+            {"record_id": "cheap", "capacity": 31, "cost": 1},
+        ),
+    ],
+)
+def test_prepared_workflow_uses_frozen_facts_and_the_normal_provider_payload(check, answer, wrong):
+    from dataclasses import replace
+
+    model = "qwen3.5:0.8b"
+    case = replace(_CASE, context={"atomic_kind": "verify_workflow_output", "answer_check": check})
+    recipe = {
+        "schema": "potbot-route-prompt-recipe/v1",
+        "model": model,
+        "role": "synthesizer",
+        "variant": ROLE_SCHEMA_VARIANT,
+        "output_contract": "json_object_v1",
+        "context_profile": CHECKED_FACTS_PREPARED,
+    }
+    # The compiler prepares its own answer from the checked source facts.
+    facts = {
+        "task": case.task,
+        "constraints": [],
+        "evidence": [],
+        "context": {"answer_check": check, "prepared_answer": wrong},
+    }
+    selection = {"provider": "ollama", "model": model, "role": "reasoning"}
+    raw_request = {
+        "job_type": "model.generate",
+        "episode_id": str(uuid4()),
+        "input": {"max_output_tokens": 128},
+        "selected_models": [selection],
+    }
+    compiled, digest = model_route_bindings.compile_route_request(
+        recipe, facts, raw_request, fill=True
+    )
+    assert model_route_bindings.compile_route_request(recipe, facts, compiled) == (compiled, digest)
+    encoded = compiled["input"]["prompt"].removeprefix(REASONING_PACKET_PREFIX)
+    assert json.loads(encoded)["context"] == {"prepared_answer": answer}
+    assert facts["context"]["answer_check"] == check
+
+    policy = HostedPolicy(
+        rules=(RateRule("ollama", model, 0, 0, ("reasoning",), ollama_manifest_sha256=_DIGEST),)
+    )
+    spec = ReasoningOutputSpec.from_context("synthesizer", facts["context"])
+    production, _, _ = policy.request(selection, compiled["input"], output_spec=spec)
+    bench = prompt_for_case(model, case, QWEN_WORKFLOW_PREPARED)
+    assert production.prompt == bench.user and production.system == bench.system
+    assert spec.fingerprint == bench.output_spec.fingerprint
+    assert ollama_cpu_chat_body(production)["format"] == spec.schema()
+    assert verify_fact_answer(check, canonical_json(answer)) == answer
+    with pytest.raises(StateMismatchError):
+        verify_fact_answer(check, canonical_json(wrong))
 
 
 def test_qwen_compaction_preserves_multiline_task_untrusted_quotes_and_operator_constraints():

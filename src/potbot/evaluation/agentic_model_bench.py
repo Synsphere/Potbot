@@ -24,7 +24,11 @@ from potbot.evaluation.agentic_ollama_measurements import (
     summarise_ollama_deployment,
     validate_ollama_deployment_binding,
 )
-from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, compile_qwen_atomic
+from potbot.evaluation.agentic_qwen import (
+    QWEN_ATOMIC_VARIANT,
+    QWEN_WORKFLOW_REVIEW_PREPARED,
+    compile_qwen_atomic,
+)
 from potbot.evaluation.checked_synthesis_bench import (
     FACT_GRADER,
     QWEN_NATIVE_WORKFLOW_ARMS,
@@ -33,6 +37,7 @@ from potbot.evaluation.checked_synthesis_bench import (
     case_facts,
     compile_checked,
     compile_qwen_workflow,
+    prepared_review_choice,
 )
 from potbot.evaluation.research_context_bench import is_research_case
 from potbot.models.prompt_compiler import (
@@ -342,10 +347,13 @@ def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return fields
 
 
-def rubric_score(case: RoleCase, output: str) -> float:
+def rubric_score(case: RoleCase, output: str, *, variant: str | None = None) -> float:
     """Return 0 or 1 for an objectively checkable rubric, never an LLM opinion."""
     if not isinstance(output, str) or len(output) > _MAX_OUTPUT_CHARS:
         return 0.0
+    if variant == QWEN_WORKFLOW_REVIEW_PREPARED:
+        choice = prepared_review_choice(case, output)
+        return float(choice is not None and case.expected == {"choice": choice})
     if case.grader == FACT_GRADER:
         try:
             verify_fact_answer(case_facts(case), output)
@@ -548,7 +556,9 @@ def observe_case(
             case.input_digest,
             prompt.identity,
             _hash_text(generation.text),
-            rubric_score(case, generation.text) if identity != "mismatch" else None,
+            rubric_score(case, generation.text, variant=variant)
+            if identity != "mismatch"
+            else None,
             generation.elapsed_ms,
             generation.input_tokens,
             generation.output_tokens,

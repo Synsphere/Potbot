@@ -40,6 +40,11 @@ from potbot.evaluation.checked_synthesis_bench import (
     BenchmarkVariant,
     check_matrix,
 )
+from potbot.evaluation.paired_confidence import (
+    EXACT_DISCORDANCE_95,
+    HOEFFDING_95,
+    exact_discordance_interval_95,
+)
 
 
 def _reject(condition: bool, message: str) -> None:
@@ -225,7 +230,7 @@ def validated_atomic_observations(
                     row.status == "completed"
                     and (
                         type(row.score) not in {int, float}
-                        or row.score != rubric_score(case, row.response)
+                        or row.score != rubric_score(case, row.response, variant=row.variant)
                     )
                 )
                 or (row.status == "identity_mismatch" and row.score is not None),
@@ -262,6 +267,7 @@ def compare_atomic(
     variants: tuple[BenchmarkVariant, ...] = ("generic", "family", "model_role"),
     repeat: int = 1,
     minimum_cases: int = 12,
+    paired_confidence_method: str = HOEFFDING_95,
 ) -> dict[str, Any]:
     """Regrade retained bytes and compare the complete declared holdout matrix.
 
@@ -273,6 +279,7 @@ def compare_atomic(
         or not 1 <= repeat <= 5
         or type(minimum_cases) is not int
         or not 4 <= minimum_cases <= 200
+        or paired_confidence_method not in (HOEFFDING_95, EXACT_DISCORDANCE_95)
         or not variants
         or len(set(variants)) != len(variants)
         or bool(set(variants) - set(BENCHMARK_VARIANTS)),
@@ -329,8 +336,22 @@ def compare_atomic(
                     )
             n = len(differences)
             delta = statistics.mean(differences) if differences else None
-            # Conservative paired Hoeffding interval; trials of a case are one unit.
-            radius = math.sqrt(2 * math.log(40) / n) if n else None
+            interval = None
+            confidence: dict[str, Any] = {}
+            if paired_confidence_method == EXACT_DISCORDANCE_95:
+                wins, losses = differences.count(1), differences.count(-1)
+                if n:
+                    interval = exact_discordance_interval_95(wins, losses, n)
+                confidence = {
+                    "paired_confidence_method": paired_confidence_method,
+                    "candidate_only_passes": wins,
+                    "baseline_only_passes": losses,
+                    "concordant_cases": n - wins - losses,
+                }
+            elif delta is not None:
+                # Retain the historical interval for releases that signed the original rule.
+                radius = math.sqrt(2 * math.log(40) / n)
+                interval = [max(-1.0, delta - radius), min(1.0, delta + radius)]
             comparisons.append(
                 {
                     "atomic_kind": kind,
@@ -342,9 +363,8 @@ def compare_atomic(
                     "indeterminate_attempts": uncertain,
                     "structural_only_cases": structural,
                     "candidate_minus_baseline_accuracy": delta,
-                    "paired_interval_95": [max(-1.0, delta - radius), min(1.0, delta + radius)]
-                    if delta is not None and radius is not None
-                    else None,
+                    "paired_interval_95": interval,
+                    **confidence,
                     "comparison_ready": n >= minimum_cases
                     and not missing
                     and not uncertain

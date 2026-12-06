@@ -25,6 +25,8 @@ from potbot.evaluation.agentic_reviewers import (
     calibrate_reviewers,
     reviewer_suite,
 )
+from potbot.evaluation.checked_synthesis_bench import SIGNED_FACT_CONTROLS
+from potbot.evaluation.paired_confidence import HOEFFDING_95
 
 _DEVICE_SCHEMA = "potbot.qualification-device-observations/1"
 _DEVICE_FIELDS = {"schema", "study_sha256", "device_scope_sha256", "runtime_sha256", "captures"}
@@ -199,6 +201,7 @@ def _specialist_checks(
         variants=(limits["variant"],),
         repeat=plan["repeat"],
         minimum_cases=limits["minimum_cases"],
+        paired_confidence_method=limits.get("paired_confidence_method", HOEFFDING_95),
     )
     (paired,) = comparison["comparisons"]
     candidate = next(row for row in audit["cohorts"] if row["model_id"] == limits["candidate"])
@@ -221,6 +224,8 @@ def _reviewer_checks(
     specialist_models: list[ModelTarget],
     study: ReviewerStudy,
     blockers: list[str],
+    *,
+    evidence: dict[str, Any],
 ) -> dict[str, Any]:
     limits = policy["reviewer"]
     specialist = policy["specialist"]
@@ -246,10 +251,15 @@ def _reviewer_checks(
         variants=(specialist["variant"],),
         repeat=specialist_plan["repeat"],
         source_variant=specialist["variant"],
+        fact_control_package=(
+            evidence.get("candidate_package")
+            if limits.get("pair_source") == SIGNED_FACT_CONTROLS
+            else None
+        ),
     )
     require(
         canonical_json(study.bundle) == canonical_json(expected_bundle),
-        "Reviewer bundle differs from the exact regraded specialist run",
+        "Reviewer bundle differs from the frozen specialist study and its declared pair source",
     )
     suite, _, _ = reviewer_suite(study.bundle)
     reviewer_audit = audit_atomic_experiment(
@@ -276,7 +286,11 @@ def _reviewer_checks(
     approvals, verdicts = row["observed_wrong_answer_approvals"], row["observed_valid_verdicts"]
     if not verdicts or approvals * 10000 > limits["maximum_wrong_approvals_bps"] * verdicts:
         blockers.append("reviewer_wrong_approval_limit")
-    return {"audit": reviewer_audit, "calibration": row}
+    return {
+        "audit": reviewer_audit,
+        "calibration": row,
+        **({"pair_source": limits["pair_source"]} if "pair_source" in limits else {}),
+    }
 
 
 def audit_deployment_qualification(
@@ -313,7 +327,9 @@ def audit_deployment_qualification(
     if reviewer is None:
         blockers.append("reviewer_study_missing")
     else:
-        review = _reviewer_checks(policy, plan, report, suite, models, reviewer, blockers)
+        review = _reviewer_checks(
+            policy, plan, report, suite, models, reviewer, blockers, evidence=evidence
+        )
         review["runner_coverage"] = _runner_coverage(
             reviewer.report, reviewer.plan, reviewer.models, blockers, "reviewer"
         )

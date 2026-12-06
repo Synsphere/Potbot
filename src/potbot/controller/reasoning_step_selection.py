@@ -269,8 +269,10 @@ def choose_configuration(
     pins: dict[str, str],
     workload: str,
     available: Callable[[str, str], bool],
+    *,
+    protected_study: tuple[str, dict[str, str]] | None = None,
 ) -> tuple[str, dict[str, Any]]:
-    """Use declared order on cold starts. Change a step only on comparable verified evidence."""
+    """Use a verified study or comparable live outcomes to change the declared choice."""
     primary = eligible[0]
     first = grades[primary]
     decision: dict[str, Any] = {
@@ -282,6 +284,11 @@ def choose_configuration(
             for p, rows in grades.items()
         },
     }
+    if protected_study is not None:
+        candidate, receipt = protected_study
+        if candidate in eligible[1:] and all(grade.passed for grade in grades[candidate]):
+            decision.update(reason="signed_protected_study", protected_study=receipt)
+            return candidate, decision
     if len(first) < 2 or len(eligible) == 1:
         return primary, decision
     stream = content_hash([scope, pins[primary]])

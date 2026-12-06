@@ -13,6 +13,7 @@ from potbot.models.reasoning_fact_check import fact_answer_schema, fact_check
 ROLE_SCHEMA_VARIANT = "model_role_schema_v1"
 ROLE_SCHEMA_PROMPT_VERSION = "model-aware-reasoning-role-schema-v1"
 PAIRWISE_REVIEWER_ROLE = "pairwise_reviewer"
+PAIRWISE_FACT_REVIEWER_ROLE = "pairwise_fact_reviewer"
 STRUCTURED_ROLES = frozenset({"hypothesis_generator", "critic", "synthesizer"})
 
 
@@ -82,7 +83,7 @@ class ReasoningOutputSpec:
 
     def __post_init__(self) -> None:
         if not isinstance(self.role, str) or self.role not in (
-            STRUCTURED_ROLES | {PAIRWISE_REVIEWER_ROLE}
+            STRUCTURED_ROLES | {PAIRWISE_REVIEWER_ROLE, PAIRWISE_FACT_REVIEWER_ROLE}
         ):
             raise InvalidInputError("The reasoning role has no structured schema")
         if (
@@ -139,6 +140,8 @@ class ReasoningOutputSpec:
             return "potbot_fact_answer_v1"
         if self.role == PAIRWISE_REVIEWER_ROLE:
             return "potbot_pairwise_choice_v1"
+        if self.role == PAIRWISE_FACT_REVIEWER_ROLE:
+            return "potbot_pairwise_fact_matches_v1"
         return (
             "potbot_hypotheses_v1" if self.role == "hypothesis_generator" else "potbot_critique_v1"
         )
@@ -148,6 +151,10 @@ class ReasoningOutputSpec:
             return fact_answer_schema(json.loads(self.answer_check_json))
         if self.role == PAIRWISE_REVIEWER_ROLE:
             return _object({"choice": {"type": "string", "enum": ["A", "B"]}})
+        if self.role == PAIRWISE_FACT_REVIEWER_ROLE:
+            return _object(
+                {"first_matches": {"type": "boolean"}, "second_matches": {"type": "boolean"}}
+            )
         return _hypotheses() if self.role == "hypothesis_generator" else _critique(self.branch_ids)
 
     @property

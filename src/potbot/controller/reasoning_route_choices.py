@@ -19,6 +19,9 @@ from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMisma
 from potbot.domain.model_routing import bind_route_request
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.models.prompt_compiler import CHECKED_FACTS_PREPARED
+from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
+from potbot.models.providers.ollama_cpu import DEFAULT_SEED, DEFAULT_TEMPERATURE
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 
 
@@ -102,6 +105,68 @@ def split_route_choices(plan: object) -> tuple[object, dict[str, list[dict[str, 
     return normalized, choices, content_hash(plan)
 
 
+def protected_study_choice(
+    plan: dict[str, Any],
+    stage: dict[str, Any],
+    policies: dict[str, dict[str, Any]],
+    eligible: list[str],
+    *,
+    scope: dict[str, Any] | None = None,
+) -> tuple[str, dict[str, str]] | None:
+    """Match a study-backed recipe to both independently accepted policies."""
+    role = stage["role"]
+    early = role in ("hypothesis_generator", "critic")
+    if early and (scope is None or scope["workflow"] is None or scope["role"] != role):
+        return None
+    request = stage["request"]
+    limits = request["input"]
+    if (
+        (not early and role != "synthesizer")
+        or (plan.get("answer_check") or {}).get("kind") not in {"counts", "minimum_cost"}
+        or request["job_type"] != "model.generate"
+        or limits.get("temperature") not in (None, DEFAULT_TEMPERATURE)
+        or limits.get("seed") not in (None, DEFAULT_SEED)
+        or limits.get("top_p") is not None
+        or eligible[0] != stage["policy_id"]
+    ):
+        return None
+
+    baseline = policies[eligible[0]]
+    if [model["provider"] for model in request["selected_models"]] != [OLLAMA_CPU_PROVIDER]:
+        return None
+    if early:
+        if (
+            baseline["recipe"]["variant"] != ROLE_SCHEMA_VARIANT
+            or baseline["manifest"]["atomic_kind"] != "verify_workflow_output"
+        ):
+            return None
+        step_pin = content_hash(scope)
+    elif baseline["recipe"].get("context_profile") != CHECKED_FACTS_PREPARED:
+        return None
+    else:
+        step_pin = None
+    for policy_id in eligible[1:]:
+        candidate = policies[policy_id]
+        study = candidate["recipe"].get("protected_study")
+        if (
+            study is not None
+            and candidate["manifest"]["atomic_kind"] == "verify_workflow_output"
+            and candidate["manifest"]["evaluation_plan_sha256"] == study["study_sha256"]
+            and candidate["manifest_sha256"] != baseline["manifest_sha256"]
+            and study["baseline_manifest_sha256"] == baseline["manifest_sha256"]
+            and study["audit_sha256"]
+            == candidate["review_evidence_sha256"]
+            == baseline["review_evidence_sha256"]
+            and study["max_output_tokens"] == limits.get("max_output_tokens")
+            and study.get("step_scope_sha256") == step_pin
+        ):
+            proof = {key: study[key] for key in ("study_sha256", "audit_sha256")}
+            if step_pin is not None:
+                proof.update(role=role, step_scope_sha256=step_pin)
+            return policy_id, proof
+    return None
+
+
 def select_stage_routes(
     conn: Any,
     actor: WorkspaceContext,
@@ -119,11 +184,13 @@ def select_stage_routes(
             continue
         options = [{"policy_id": stage["policy_id"], "request": stage["request"]}, *choices[role]]
         rows = conn.execute(
-            "SELECT p.id,p.epoch,p.manifest,p.reviewer_id,p.stage,r.recipe,"
-            "model_route_current(p.workspace_id,p.id) AS review_id,"
+            "SELECT p.id,p.epoch,p.manifest,p.manifest_sha256,p.reviewer_id,p.stage,r.recipe,"
+            "active.id AS review_id,v.evidence_sha256 AS review_evidence_sha256,"
             "EXISTS(SELECT 1 FROM model_route_canaries c WHERE c.workspace_id=p.workspace_id "
             "AND c.candidate_id=p.id) AS reserved_canary FROM model_route_policies p "
             "JOIN model_route_prompt_recipes r ON r.workspace_id=p.workspace_id AND r.policy_id=p.id "
+            "CROSS JOIN LATERAL (SELECT model_route_current(p.workspace_id,p.id) AS id) active "
+            "LEFT JOIN model_route_reviews v ON v.workspace_id=p.workspace_id AND v.id=active.id "
             "WHERE p.workspace_id=%s AND p.principal_id=%s AND p.id=ANY(%s::uuid[])",
             (actor.workspace_id, actor.principal_id, [UUID(item["policy_id"]) for item in options]),
         ).fetchall()
@@ -198,6 +265,9 @@ def select_stage_routes(
             pins,
             workload_digest(plan),
             partial(trial_available, conn, actor, episode_id, role),
+            protected_study=protected_study_choice(
+                plan, stage, policies, eligible_ids, scope=scope
+            ),
         )
         stage.update(next(option for option in options if option["policy_id"] == selected_id))
         selection["selected_policy_id"] = selected_id

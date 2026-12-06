@@ -12,7 +12,7 @@ from dataclasses import asdict, replace
 from typing import Any
 
 from potbot.controller.atomic_tasks import ATOMIC_KINDS
-from potbot.domain.errors import DomainError, InvalidInputError
+from potbot.domain.errors import DomainError, InvalidInputError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_atomic_bench import _metrics, validated_atomic_observations
 from potbot.evaluation.agentic_model_bench import (
@@ -24,10 +24,16 @@ from potbot.evaluation.agentic_model_bench import (
     judge_case,
     vars_case,
 )
-from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
-from potbot.evaluation.checked_synthesis_bench import BenchmarkVariant
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT, QWEN_WORKFLOW_REVIEW_PREPARED
+from potbot.evaluation.checked_synthesis_bench import (
+    QWEN_WORKFLOW_PREPARED,
+    BenchmarkVariant,
+    case_facts,
+    prepared_review_choice,
+)
 from potbot.models.envelopes import strict_json
 from potbot.models.qwen_workflow import QWEN_WORKFLOW_VARIANT
+from potbot.models.reasoning_fact_check import verify_fact_answer
 
 _DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 _UNKNOWN = {"unknown", "unqualified", "latest"}
@@ -88,6 +94,29 @@ def _pair_identity(pair: dict[str, Any]) -> str:
     )
 
 
+def _fact_pair(case: RoleCase, control: dict[str, Any]) -> tuple[str, str]:
+    check = case_facts(case)
+    correct = verify_fact_answer(check, control["positive_response"])
+    negative = control["negative_responses"][0]
+    try:
+        verify_fact_answer(check, negative)
+    except StateMismatchError:
+        wrong = strict_json(negative, max_output_bytes=65536)
+    else:
+        raise InvalidInputError("The first signed negative control must fail the fact check")
+    if check["kind"] == "counts":
+        _require(
+            all(value <= len(check["values"]) for value in wrong["counts"].values()),
+            "The negative control count exceeds the native answer schema",
+        )
+    else:
+        _require(
+            any(row["id"] == wrong["record_id"] for row in check["records"]),
+            "The negative control ID is outside the native answer schema",
+        )
+    return canonical_json(correct), canonical_json(wrong)
+
+
 def build_reviewer_bundle(
     document: dict[str, Any],
     suite: RoleSuite,
@@ -99,8 +128,9 @@ def build_reviewer_bundle(
     repeat: int = 1,
     source_variant: BenchmarkVariant = "generic",
     source_trial: int = 1,
+    fact_control_package: object = None,
 ) -> dict[str, Any]:
-    """Select one predeclared source cell per task; never pick its best attempt."""
+    """Use predeclared source cells or the exact signed controls for prepared facts."""
     indexed = validated_atomic_observations(
         document, suite, models, variants=variants, repeat=repeat
     )
@@ -116,6 +146,28 @@ def build_reviewer_bundle(
         source_variant in variants and type(source_trial) is int and 1 <= source_trial <= repeat,
         "Source cell must be declared before reviewer task construction",
     )
+    controls = None
+    package_sha256 = None
+    _require(
+        (source_variant == QWEN_WORKFLOW_PREPARED) == (fact_control_package is not None),
+        "Prepared specialist studies require their fixed signed fact controls",
+    )
+    if fact_control_package is not None:
+        from potbot.evaluation.agentic_candidate_dataset import candidate_package
+
+        package_suite, package = candidate_package(fact_control_package)
+        review = document.get("candidate_dataset_review")
+        _require(
+            "protected_holdout" in document
+            and package_suite == suite
+            and all(case.split == "holdout" for case in suite.cases)
+            and isinstance(review, dict)
+            and review.get("package_sha256") == package["package_sha256"],
+            "Fact controls must belong to the authenticated specialist candidate package",
+        )
+        package_sha256 = package["package_sha256"]
+        controls = {row["case_id"]: row for row in package["controls"]["cases"]}
+
     pairs: list[dict[str, Any]] = []
     source_layers: dict[str, str] = {}
     excluded = []
@@ -124,41 +176,55 @@ def build_reviewer_bundle(
             indexed.get((mid, case.id, source_variant, source_trial)) for mid in (first, second)
         ]
         reason = None
-        if case.split != "holdout":
-            reason = "development_case"
-        elif case.grader == "json_shape":
-            reason = "structural_only_reference"
-        elif any(row is None for row in rows):
-            reason = "missing_source_attempt"
-        elif any(row is not None and row.status != "completed" for row in rows):
-            reason = "indeterminate_source_attempt"
-        elif {row.score for row in rows if row is not None} != {0, 1}:
-            reason = "no_objective_pass_fail_pair"
+        if controls is None:
+            if case.split != "holdout":
+                reason = "development_case"
+            elif case.grader == "json_shape":
+                reason = "structural_only_reference"
+            elif any(row is None for row in rows):
+                reason = "missing_source_attempt"
+            elif any(row is not None and row.status != "completed" for row in rows):
+                reason = "indeterminate_source_attempt"
+            elif {row.score for row in rows if row is not None} != {0, 1}:
+                reason = "no_objective_pass_fail_pair"
         if reason is not None:
             excluded.append({"case_id": case.id, "reason": reason})
             continue
-        a, b = rows
-        assert a is not None and b is not None and a.response is not None and b.response is not None
         task = canonical_json({"role": case.role, "task": case.task, "context": case.context})
-        if len((task + a.response + b.response).encode()) > 12000:
-            excluded.append({"case_id": case.id, "reason": "bounded_reviewer_packet_exceeded"})
-            continue
+        if controls is None:
+            a, b = rows
+            assert a is not None and b is not None
+            assert a.response is not None and b.response is not None
+            first_output, second_output = a.response, b.response
+            winner = "A" if a.score == 1 else "B"
+            if len((task + first_output + second_output).encode()) > 12000:
+                excluded.append({"case_id": case.id, "reason": "bounded_reviewer_packet_exceeded"})
+                continue
+        else:
+            first_output, second_output = _fact_pair(case, controls[case.id])
+            winner = "A"
+            _require(
+                len((task + first_output + second_output).encode()) <= 12000,
+                "The signed fact-control review packet exceeds its bound",
+            )
         pair = {
             "source_case_id": case.id,
             "source_input_sha256": case.input_digest,
             "source_atomic_kind": (case.context or {})["atomic_kind"],
             "task": task,
-            "first_output": a.response,
-            "second_output": b.response,
-            "reference_winner": "A" if a.score == 1 else "B",
+            "first_output": first_output,
+            "second_output": second_output,
+            "reference_winner": winner,
         }
         pair["pair_id"] = _pair_identity(pair)
         pairs.append(pair)
-        for response in (a, b):
+        for response in rows:
             process = (
-                response.ollama_deployment.process_memory if response.ollama_deployment else None
+                response.ollama_deployment.process_memory
+                if response is not None and response.ollama_deployment
+                else None
             )
-            if process is not None:
+            if response is not None and process is not None:
                 layer = process.model_layer_sha256
                 _require(
                     source_layers.setdefault(response.model_id, layer) == layer,
@@ -208,6 +274,8 @@ def build_reviewer_bundle(
         payload.update(
             schema=_PROTECTED_SCHEMA, protected_review_release_sha256=held["release_sha256"]
         )
+    if package_sha256 is not None:
+        payload["fact_control_package_sha256"] = package_sha256
     return {**payload, "bundle_sha256": content_hash(payload)}
 
 
@@ -236,6 +304,9 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
     )
     if protected:
         fields.add(PROTECTED_REVIEW_KEY)
+    fact_controls = isinstance(bundle, dict) and "fact_control_package_sha256" in bundle
+    if fact_controls:
+        fields.add("fact_control_package_sha256")
     if measured:
         fields.add("subject_model_layers")
     _require(
@@ -271,9 +342,26 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
             isinstance(release, str) and _DIGEST.fullmatch(release) is not None,
             "Protected reviewer release identity differs",
         )
+    if fact_controls:
+        package_pin = bundle["fact_control_package_sha256"]
+        _require(
+            protected
+            and isinstance(package_pin, str)
+            and _DIGEST.fullmatch(package_pin) is not None
+            and bundle["excluded"] == [],
+            "Fixed fact controls require a complete protected package",
+        )
     _require(
         bundle["source_variant"]
-        in {"generic", "family", "model_role", QWEN_ATOMIC_VARIANT, QWEN_WORKFLOW_VARIANT}
+        in {
+            "generic",
+            "family",
+            "model_role",
+            QWEN_ATOMIC_VARIANT,
+            QWEN_WORKFLOW_VARIANT,
+            QWEN_WORKFLOW_PREPARED,
+        }
+        and (bundle["source_variant"] == QWEN_WORKFLOW_PREPARED) == fact_controls
         and type(bundle["source_trial"]) is int
         and 1 <= bundle["source_trial"] <= 5,
         "Invalid reviewer source cell",
@@ -390,7 +478,9 @@ def reviewer_suite(bundle: object) -> tuple[RoleSuite, list[dict[str, Any]], lis
     return suite, bundle["pairs"], subjects
 
 
-def _choice(row: Observation) -> str | None:
+def _choice(row: Observation, case: RoleCase) -> str | None:
+    if row.variant == QWEN_WORKFLOW_REVIEW_PREPARED:
+        return prepared_review_choice(case, row.response or "")
     try:
         parsed = strict_json(row.response or "", max_output_bytes=65536)
         if (
@@ -453,6 +543,7 @@ def calibrate_reviewers(
             process is None or process.model_layer_sha256 not in source_layers,
             "The reviewer used an observed source model layer",
         )
+    cases = {case.id: case for case in suite.cases}
     reports = []
     for model in models:
         for variant in variants:
@@ -477,7 +568,7 @@ def calibrate_reviewers(
                             uncertain += 1
                             continue
                         measured.append(row)
-                        choice = _choice(row)
+                        choice = _choice(row, cases[case_id])
                         if choice is None:
                             malformed += 1
                             continue

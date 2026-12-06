@@ -15,6 +15,8 @@ flowchart LR
 
 The suite supplies the typed facts and uses `expected: null` for computed labels. The gold reviewer supplies a concrete answer object that passes the existing fact oracle. For a minimum-cost tie, an independently selected eligible optimum is valid. The protocol detects reused facts even when task wording, observation order or candidate-record order changes.
 
+[R7.3-O prepared facts](r7-3-o-prepared-workflow-facts.md) adds a separately versioned development comparison for the same checked synthesis workflow.
+
 ## Prepare the signed study
 
 Use the existing [protected deployment assessment](r7-3-l-protected-deployment-assessment.md), with a development-only suite and exact current Ollama manifests. Use synthesis cases with the `verify_workflow_output` atomic kind and the `checked_facts_v1` grader.

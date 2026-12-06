@@ -4,6 +4,8 @@ const contextLabels = {
   research_subjects_v1: "Subject-linked research context",
   checked_step_feedback_v1: "Checked-step feedback",
   checked_facts_only_v1: "Checked facts only",
+  checked_facts_prepared_v1: "Prepared facts",
+  evidence_first_branches_v1: "Evidence-first research",
 };
 
 export function ModelHistory({ history, choice }: { history: StepHistory; choice?: StageModelChoice }) {
@@ -16,6 +18,9 @@ export function ModelHistory({ history, choice }: { history: StepHistory; choice
     lower_reported_tokens: "Both choices passed on the same inputs. The selected configuration used fewer reported tokens on each.",
     lower_verified_cost: "Both choices passed on the same inputs. The selected configuration cost less on each.",
     no_new_comparison: "The existing evidence supplies no fresh comparison for this task.",
+    signed_protected_study: history.step === "synthesizer"
+      ? "An independently reviewed signed study supports this prepared-facts configuration."
+      : "An independently reviewed signed study supports this workflow step’s configuration.",
   };
   const usage = choice?.learning?.usage_comparison;
   return <details>
@@ -33,6 +38,7 @@ export function ModelHistory({ history, choice }: { history: StepHistory; choice
       history.verification_focus === "counts" ? "Recount each label" : "Filter by capacity before comparing costs"
     }</p>}
     {choice?.learning && <p>{explanations[choice.learning.reason]}</p>}
+    {choice?.learning?.protected_study && <p>Study <code>{choice.learning.protected_study.study_sha256.slice(0, 12)}</code></p>}
     {usage && <p>{usage.matched_inputs} matched inputs · {usage.first_total} {usage.metric === "provider_tokens"
       ? "provider-reported tokens" : "money microunits"} for the first choice, {usage.selected_total} for the selected choice.</p>}
     {choice && <ul aria-label="Model choices at plan start">{choice.candidates.map(option => {
