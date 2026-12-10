@@ -36,14 +36,26 @@ from potbot.evaluation.agentic_model_bench import (
 )
 from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.agentic_monitor import HealthEvent, review_health_events
+from potbot.evaluation.agentic_ollama_process import PROCESS_PROFILE_KEY
+from potbot.evaluation.agentic_qualification_policy import POLICY_KEY
+from potbot.evaluation.agentic_qwen import QWEN_ATOMIC_VARIANT
+from potbot.evaluation.agentic_reviewers import PROTECTED_REVIEW_KEY
 from potbot.evaluation.checked_synthesis_bench import (
     BENCHMARK_VARIANTS,
     CHECKED_ARMS,
+    QWEN_NATIVE_WORKFLOW_ARMS,
     BenchmarkVariant,
     check_matrix,
 )
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.service_credentials import ServiceCredentials
+
+_QUALIFICATION_REVIEWER_FILES = (
+    "qualification_reviewer_plan",
+    "qualification_reviewer_results",
+    "qualification_reviewer_models",
+    "qualification_reviewer_bundle",
+)
 
 
 def _read(path: Path, *, limit: int = 1024 * 1024) -> Any:
@@ -75,6 +87,56 @@ def _targets(path: Path) -> list[ModelTarget]:
     if not 1 <= len(targets) <= 16 or len({m.id for m in targets}) != len(targets):
         raise InvalidInputError("model targets must be distinct and bounded")
     return targets
+
+
+def _ollama_deployment_html(summary: dict[str, Any] | None, measure_process: bool) -> str:
+    if summary is None:
+        return ""
+    fields = (
+        ("loaded_model_size_bytes", 1024**2),
+        ("loaded_model_vram_bytes", 1024**2),
+        ("loaded_context_tokens", 1),
+        ("load_duration_ns", 10**6),
+        ("total_duration_ns", 10**6),
+    )
+    rows = []
+    for cohort in summary["cohorts"]:
+        attempts = cohort["retained_attempts"]
+        stats = cohort["statistics"]
+        metrics = []
+        for field, divisor in fields:
+            measure = stats["metrics"][field] if stats is not None else None
+            metrics.append(
+                "Unknown"
+                if measure is None or measure["median"] is None
+                else f"{measure['median'] / divisor:,.2f} ({measure['reported']}/{attempts})"
+            )
+        if measure_process:
+            readings = stats.get("process_memory", []) if stats is not None else []
+            metrics.append(
+                " / ".join(
+                    f"{sample['maximum_observed_peak_rss_bytes'] / (1024**2):,.2f} "
+                    f"({sample['reported']}/{attempts}, {sample['method']})"
+                    for sample in readings
+                )
+                or "Unknown"
+            )
+        cells = [cohort[key] for key in ("model_id", "role", "split", "variant")] + metrics
+        rows.append("<tr>" + "".join(f"<td>{html.escape(cell)}</td>" for cell in cells) + "</tr>")
+    process_column = "<th>Runner lifetime peak MiB</th>" if measure_process else ""
+    process_hint = (
+        "<p>Runner memory shows the largest reported process lifetime peak for each OS method.</p>"
+        if measure_process
+        else ""
+    )
+    return (
+        "<h2>Ollama deployment measurements</h2>"
+        "<p>Server-reported samples after generation. Each median shows its sample coverage. "
+        "Device-wide memory peaks remain unknown.</p>"
+        f"{process_hint}<table><tr><th>Model</th><th>Role</th><th>Split</th><th>Prompt</th>"
+        "<th>Model MiB</th><th>VRAM MiB</th><th>Context tokens</th>"
+        f"<th>Load ms</th><th>Server ms</th>{process_column}</tr>" + "".join(rows) + "</table>"
+    )
 
 
 def _report_html(document: dict[str, Any]) -> str:
@@ -139,6 +201,7 @@ def _report_html(document: dict[str, Any]) -> str:
         f"<p>Run {html.escape(document['run_id'])}; suite {html.escape(document['suite_sha256'])}</p>"
         f"<p>Execution: {html.escape(document['execution']['status'])}. Returned labels are unauthenticated declarations.</p>"
         f"<table>{header}{body}</table>"
+        f"{_ollama_deployment_html(document['summary'].get('ollama_deployment'), PROCESS_PROFILE_KEY in document)}"
         "<h2>Side-by-side attempts (same suite tasks and input hashes)</h2>"
         "<table><tr><th>Case</th><th>Role</th><th>Model</th><th>Prompt profile</th>"
         "<th>Input profile</th><th>Trial</th><th>Status</th><th>Returned model label</th>"
@@ -206,20 +269,38 @@ def _parsed_variants(raw: str) -> list[BenchmarkVariant]:
     return variants  # type: ignore[return-value]
 
 
+def _review_bundle(args: argparse.Namespace) -> dict[str, Any] | None:
+    path = getattr(args, "review_bundle", None)
+    if path is None:
+        return None
+    from potbot.evaluation.agentic_experiments import read_experiment_document
+
+    bundle = read_experiment_document(path)
+    if not isinstance(bundle, dict):
+        raise InvalidInputError("Invalid reviewer bundle")
+    if PROTECTED_REVIEW_KEY in bundle and getattr(args, "holdout_custody", None) is None:
+        raise InvalidInputError("Protected reviewer inputs require evaluator custody")
+    return bundle
+
+
 def _review_admission(
     args: argparse.Namespace, suite: RoleSuite, models: list[ModelTarget]
 ) -> str | None:
     marked = suite.id.startswith("atomic-review-") or any(
         "review_pair_sha256" in (case.context or {}) for case in suite.cases
     )
-    path = getattr(args, "review_bundle", None)
-    if path is None:
+    bundle = _review_bundle(args)
+    if bundle is None:
         if marked:
             raise InvalidInputError("frozen reviewer tasks require their exact provenance bundle")
         return None
     from potbot.evaluation.agentic_reviewers import admit_reviewer_models, reviewer_suite
 
-    bundle = _read(path, limit=16 * 1024 * 1024)
+    if PROTECTED_REVIEW_KEY in bundle and (
+        getattr(args, "experiment_plan", None) is None
+        or any(model.backend == "hosted" for model in models)
+    ):
+        raise InvalidInputError("Protected review requires a frozen local benchmark")
     frozen, _, subjects = reviewer_suite(bundle)
     if frozen != suite:
         raise InvalidInputError("reviewer suite differs from its frozen bundle")
@@ -305,31 +386,57 @@ def _add_holdout_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--holdout-custody", type=Path)
     parser.add_argument("--holdout-development-suite", type=Path)
     parser.add_argument("--holdout-release", type=Path)
+    parser.add_argument("--deployment-qualification-policy", type=Path)
 
 
 def _check_holdout_paths(args: argparse.Namespace) -> None:
-    paths = [args.holdout_custody, args.holdout_development_suite, args.holdout_release]
-    if all(path is None for path in paths):
+    custody = args.holdout_custody
+    specialist = args.holdout_development_suite is not None or args.holdout_release is not None
+    if not specialist and custody is None:
+        if args.deployment_qualification_policy is not None:
+            raise InvalidInputError("Deployment qualification requires protected holdout custody")
         return
-    if any(path is None for path in paths) or not all(
-        (args.candidate_package, args.gold_review, args.gold_trust, args.gold_authentication)
-    ):
-        raise InvalidInputError(
-            "Protected holdout custody, release, development and gold are required"
+    inputs = [args.suite]
+    if specialist:
+        specialists = (
+            custody,
+            args.holdout_development_suite,
+            args.holdout_release,
+            args.candidate_package,
+            args.gold_review,
+            args.gold_trust,
+            args.gold_authentication,
         )
+        if not all(specialists):
+            raise InvalidInputError(
+                "Protected holdout custody, release, development and gold are required"
+            )
+        inputs.extend(
+            (
+                args.candidate_package,
+                args.gold_review,
+                args.gold_authentication,
+                args.holdout_release,
+            )
+        )
+    elif (
+        getattr(args, "review_bundle", None) is None
+        or args.deployment_qualification_policy is not None
+    ):
+        raise InvalidInputError("Protected evaluator custody needs the exact reviewer bundle")
 
     from potbot.evaluation.agentic_holdout import verify_holdout_custody
 
-    inputs = [
-        args.suite,
-        args.candidate_package,
-        args.gold_review,
-        args.gold_authentication,
-        args.holdout_release,
-    ]
     inputs.extend(
         path
-        for name in ("experiment_plan", "results", "review_bundle")
+        for name in (
+            "experiment_plan",
+            "results",
+            "review_bundle",
+            "deployment_qualification_policy",
+            "device_observations",
+            *_QUALIFICATION_REVIEWER_FILES,
+        )
         if (path := getattr(args, name, None)) is not None
     )
     outputs: list[Path] = []
@@ -348,9 +455,12 @@ def _experiment_evidence(args: argparse.Namespace) -> dict[str, Any]:
             "gold_review",
             "dataset_card",
             "deployment_bindings",
-            "review_bundle",
         )
     }
+    evidence["review_bundle"] = _review_bundle(args)
+    qualification = getattr(args, "deployment_qualification_policy", None)
+    if qualification is not None:
+        evidence[POLICY_KEY] = _strict_read(qualification, limit=64 * 1024)
     for name in ("shadow_policy", "holdout_development_suite", "holdout_release"):
         if (path := getattr(args, name, None)) is not None:
             evidence[name] = _strict_read(path)
@@ -370,6 +480,9 @@ def _experiment_admission(
             raise InvalidInputError(
                 "Checked comparisons require their exact frozen experiment plan"
             )
+        qwen_arms = (QWEN_ATOMIC_VARIANT, *QWEN_NATIVE_WORKFLOW_ARMS)
+        if set(qwen_arms).intersection(variants) and getattr(args, "command", "run") == "run":
+            raise InvalidInputError("Qwen comparisons require their exact frozen experiment plan")
         if getattr(args, "shadow_policy", None) is not None:
             raise InvalidInputError("shadow criteria require their frozen experiment plan")
         if getattr(args, "holdout_release", None) is not None:
@@ -414,6 +527,7 @@ def _execute(
 ) -> dict[str, Any]:
     if not 1 <= args.repeat <= 5:
         raise InvalidInputError("repeats must be between one and five")
+    started_at = datetime.now(UTC).isoformat()
     experiment = _experiment_admission(args, suite, models, variants)
     review_bundle_sha256 = _review_admission(args, suite, models)
     candidate_review = _candidate_admission(args, suite, experiment)
@@ -484,6 +598,11 @@ def _execute(
         policy=policy,
         credentials=ServiceCredentials() if policy else None,
         local_key=os.environ.get("POTBOT_BENCH_LOCAL_KEY", "local-only"),
+        **(
+            {"measure_process_memory": True}
+            if experiment and PROCESS_PROFILE_KEY in experiment
+            else {}
+        ),
     )
 
     def run_one(model: ModelTarget, packet: Any) -> Any:
@@ -664,12 +783,17 @@ def _execute(
     }
     if experiment is not None and "protected_holdout" in experiment:
         report["protected_holdout"] = experiment["protected_holdout"]
+    if experiment is not None and PROCESS_PROFILE_KEY in experiment:
+        report[PROCESS_PROFILE_KEY] = experiment[PROCESS_PROFILE_KEY]
+        report["execution_window"] = {"started_at": started_at, "finished_at": report["created_at"]}
+    if experiment is not None and PROTECTED_REVIEW_KEY in experiment:
+        report[PROTECTED_REVIEW_KEY] = experiment[PROTECTED_REVIEW_KEY]
     if execution_order != "shuffled":
         report["execution"]["execution_order"] = execution_order
     if any(m.backend == "loopback_ollama_v1" for m in models):
-        from potbot.evaluation.agentic_ollama_transport import transport_profile
+        from potbot.evaluation.agentic_ollama_transport import matrix_transport_profile
 
-        report["transport_profiles"] = {"loopback_ollama_v1": transport_profile()}
+        report["transport_profiles"] = {"loopback_ollama_v1": matrix_transport_profile(variants)}
     from potbot.evaluation.agentic_openai_profile import profile_for_target
 
     openai_profiles = {m.id: p for m in models if (p := profile_for_target(m)) is not None}
@@ -680,6 +804,49 @@ def _execute(
 
         report["reference_runtime"] = reference_runtime()
     return report
+
+
+def _audit_retained_experiment(
+    args: argparse.Namespace, suite: RoleSuite, models: list[ModelTarget], evidence: dict[str, Any]
+) -> dict[str, Any]:
+    from potbot.evaluation.agentic_experiments import (
+        audit_atomic_experiment,
+        read_experiment_document,
+    )
+
+    plan = read_experiment_document(args.experiment_plan)
+    report = read_experiment_document(args.results)
+    paths = [getattr(args, name, None) for name in _QUALIFICATION_REVIEWER_FILES]
+    device = getattr(args, "device_observations", None)
+    if evidence.get(POLICY_KEY) is None:
+        if any(paths) or device is not None:
+            raise InvalidInputError("Qualification evidence requires its released policy")
+        return audit_atomic_experiment(plan, report, suite, models, evidence=evidence)
+
+    from potbot.evaluation.agentic_deployment_qualification import (
+        ReviewerStudy,
+        audit_deployment_qualification,
+    )
+
+    if any(paths) and not all(paths):
+        raise InvalidInputError("Qualification needs the complete frozen reviewer study")
+    reviewer = None
+    if all(paths):
+        reviewer = ReviewerStudy(
+            plan=read_experiment_document(args.qualification_reviewer_plan),
+            report=read_experiment_document(args.qualification_reviewer_results),
+            bundle=read_experiment_document(args.qualification_reviewer_bundle),
+            models=_targets(args.qualification_reviewer_models),
+        )
+    return audit_deployment_qualification(
+        plan,
+        report,
+        suite,
+        models,
+        evidence=evidence,
+        reviewer=reviewer,
+        device_observations=_strict_read(device, limit=64 * 1024) if device else None,
+    )
 
 
 def main(
@@ -737,6 +904,7 @@ def main(
             experiment_command.add_argument("--" + binding, type=Path)
         _add_holdout_arguments(experiment_command)
         if name == "prepare-experiment":
+            experiment_command.add_argument("--measure-ollama-process-memory", action="store_true")
             experiment_command.add_argument("--variants", default="generic,family,model_role")
             experiment_command.add_argument("--repeat", type=int, default=1)
             experiment_command.add_argument("--shuffle-seed", type=int, default=42)
@@ -746,7 +914,12 @@ def main(
         else:
             experiment_command.add_argument("--experiment-plan", type=Path, required=True)
             experiment_command.add_argument("--results", type=Path, required=True)
+            if name == "audit-experiment":
+                for attachment in _QUALIFICATION_REVIEWER_FILES:
+                    experiment_command.add_argument("--" + attachment.replace("_", "-"), type=Path)
+                experiment_command.add_argument("--device-observations", type=Path)
     holdout = command.add_parser("prepare-holdout-protocol")
+    holdout.add_argument("--deployment-qualification-policy", type=Path)
     for item in ("development-suite", "models", "gold-assignment", "gold-trust", "output"):
         holdout.add_argument("--" + item, type=Path, required=True)
     holdout.add_argument("--variants", default="generic,family,model_role")
@@ -785,7 +958,9 @@ def main(
     build.add_argument("--variants", default="generic,family,model_role")
     build.add_argument("--repeat", type=int, default=1)
     build.add_argument("--output-dir", required=True, type=Path)
+    build.add_argument("--holdout-custody", type=Path)
     calibration = command.add_parser("calibrate-reviewers")
+    calibration.add_argument("--holdout-custody", type=Path)
     calibration.add_argument("--review-bundle", required=True, type=Path)
     calibration.add_argument("--models", required=True, type=Path)
     calibration.add_argument("--results", required=True, type=Path)
@@ -819,7 +994,7 @@ def main(
         args = parser.parse_args(argv)
         if planned_run_id is not None and not isinstance(planned_run_id, UUID):
             raise InvalidInputError("A scheduled benchmark needs a UUID run identity")
-        if hasattr(args, "holdout_custody"):
+        if hasattr(args, "holdout_release"):
             _check_holdout_paths(args)
         if args.command == "prepare-holdout-protocol":
             from potbot.evaluation.agentic_holdout import (
@@ -836,6 +1011,9 @@ def main(
                 execution_order=args.execution_order,
                 assignment=_strict_read(args.gold_assignment, limit=64 * 1024),
                 trust=_strict_read(args.gold_trust, limit=64 * 1024),
+                qualification=_strict_read(args.deployment_qualification_policy, limit=64 * 1024)
+                if args.deployment_qualification_policy
+                else None,
             )
             _private_write(
                 args.output,
@@ -852,7 +1030,6 @@ def main(
             return 0
         if args.command in {"prepare-experiment", "audit-experiment", "shadow-routing"}:
             from potbot.evaluation.agentic_experiments import (
-                audit_atomic_experiment,
                 freeze_atomic_experiment,
                 read_experiment_document,
             )
@@ -869,6 +1046,7 @@ def main(
                     shuffle_seed=args.shuffle_seed,
                     evidence=evidence,
                     execution_order=args.execution_order,
+                    measure_process_memory=args.measure_ollama_process_memory,
                 )
             elif args.command == "shadow-routing":
                 from potbot.evaluation.agentic_shadow import evaluate_atomic_shadow
@@ -882,20 +1060,22 @@ def main(
                     evidence=evidence,
                 )
             else:
-                payload = audit_atomic_experiment(
-                    read_experiment_document(args.experiment_plan),
-                    read_experiment_document(args.results),
-                    suite,
-                    models,
-                    evidence=evidence,
-                )
+                payload = _audit_retained_experiment(args, suite, models, evidence)
             _private_write(args.output, canonical_json(payload) + "\n")
-            print(json.dumps({"plan_sha256": payload.get("plan_sha256"), "qualified": False}))
+            summary = {"plan_sha256": payload.get("plan_sha256"), "qualified": False}
+            qualification = payload.get("deployment_qualification")
+            if qualification is not None:
+                summary["evidence_ready_for_operator_review"] = qualification[
+                    "evidence_ready_for_operator_review"
+                ]
+                summary["blockers"] = qualification["blockers"]
+            print(json.dumps(summary))
             return (
                 2
                 if (
                     payload.get("complete_for_analysis") is False
                     or payload.get("all_offline_limits_met") is False
+                    or summary.get("evidence_ready_for_operator_review") is False
                 )
                 else 0
             )
@@ -998,10 +1178,27 @@ def main(
             )
             return 0 if report["status"] == "declared_agreement" else 2
         if args.command == "build-review-suite":
+            from potbot.evaluation.agentic_experiments import read_experiment_document
+            from potbot.evaluation.agentic_holdout import verify_holdout_custody
             from potbot.evaluation.agentic_reviewers import build_reviewer_bundle
 
+            if args.holdout_custody is not None:
+                verify_holdout_custody(
+                    args.holdout_custody,
+                    inputs=[args.suite, args.results],
+                    output_directories=[args.output_dir.parent],
+                )
+            report = read_experiment_document(args.results)
+            if (
+                isinstance(report, dict)
+                and "protected_holdout" in report
+                and args.holdout_custody is None
+            ):
+                raise InvalidInputError(
+                    "Protected reviewer construction requires evaluator custody"
+                )
             payload = build_reviewer_bundle(
-                _read(args.results, limit=16 * 1024 * 1024),
+                report,
                 RoleSuite.from_dict(_read(args.suite)),
                 _targets(args.models),
                 first=args.first,
@@ -1028,11 +1225,21 @@ def main(
             )
             return 0
         if args.command == "calibrate-reviewers":
+            from potbot.evaluation.agentic_experiments import read_experiment_document
+            from potbot.evaluation.agentic_holdout import verify_holdout_custody
             from potbot.evaluation.agentic_reviewers import calibrate_reviewers
 
+            if args.holdout_custody is not None:
+                verify_holdout_custody(
+                    args.holdout_custody,
+                    inputs=[args.review_bundle, args.results],
+                    output_directories=[args.output.parent],
+                )
+            bundle = _review_bundle(args)
+            assert bundle is not None
             payload = calibrate_reviewers(
-                _read(args.review_bundle, limit=16 * 1024 * 1024),
-                _read(args.results, limit=16 * 1024 * 1024),
+                bundle,
+                read_experiment_document(args.results),
                 _targets(args.models),
                 variants=tuple(_parsed_variants(args.variants)),
                 repeat=args.repeat,
@@ -1130,6 +1337,8 @@ def main(
             plan["experiment_plan_sha256"] = experiment["plan_sha256"] if experiment else None
             if experiment is not None and "protected_holdout" in experiment:
                 plan["protected_holdout"] = experiment["protected_holdout"]
+            if experiment is not None and PROCESS_PROFILE_KEY in experiment:
+                plan[PROCESS_PROFILE_KEY] = experiment[PROCESS_PROFILE_KEY]
             if review_bundle_sha256 is not None:
                 plan["review_bundle_sha256"] = review_bundle_sha256
             if args.dataset_card is not None:
@@ -1160,7 +1369,9 @@ def main(
         policy = HostedPolicy.read(args.provider_policy) if args.provider_policy else None
         run_id = str(planned_run_id or uuid4())
         destination = args.output_dir / run_id
-        if experiment is not None and "protected_holdout" in experiment:
+        if experiment is not None and (
+            "protected_holdout" in experiment or PROTECTED_REVIEW_KEY in experiment
+        ):
             destination.mkdir(mode=0o700)
         _private_write(
             destination / "run.json",

@@ -13,11 +13,19 @@ from potbot.controller.atomic_tasks import ATOMIC_KINDS
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.agentic_model_bench import RoleCase, RoleSuite
+from potbot.evaluation.checked_synthesis_bench import FACT_GRADER, case_facts
 
 
 def atomic_input_identity(case: RoleCase) -> str:
     """Shared duplicate identity, including reworded structured reference inputs."""
     context = case.context or {}
+    if case.grader == FACT_GRADER:
+        check = case_facts(case)
+        if check["kind"] == "counts":
+            check = {**check, "labels": sorted(check["labels"]), "values": sorted(check["values"])}
+        else:
+            check = {**check, "records": sorted(check["records"], key=lambda row: row["id"])}
+        return content_hash({"atomic_kind": context["atomic_kind"], "input": check})
     return (
         content_hash(
             {"atomic_kind": context.get("atomic_kind"), "input": context["reference_input"]}

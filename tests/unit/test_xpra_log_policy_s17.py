@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -32,13 +35,58 @@ def test_operator_log_archived_with_digest_and_no_guest_file(tmp_path):
     assert list(guest.iterdir()) == []
 
 
-def test_unexpected_stale_live_log_fences_start(tmp_path):
+def test_unleased_legacy_log_fences_start(tmp_path):
     root, guest = fixture(tmp_path)
     owner = XpraLogCustody(root, guest)
-    owner.open().write(b"crash-before-finalize")
+    legacy = owner.instance_dir / "xpra.log"
+    legacy.write_bytes(b"legacy crash")
+    legacy.chmod(0o600)
     assert inspect_xpra_logs(root)["requiresReconciliation"]
     with pytest.raises(XpraLogError):
         XpraLogCustody(root, guest).open()
+    assert legacy.read_bytes() == b"legacy crash"
+
+
+def test_restart_waits_for_the_child_inheriting_the_log_lock(tmp_path):
+    root, guest = fixture(tmp_path)
+    owner = XpraLogCustody(root, guest)
+    output = owner.open()
+    with subprocess.Popen(
+        [sys.executable, "-I", "-B", "-c", "import sys; sys.stdin.read(); print('child log')"],
+        stdin=subprocess.PIPE,
+        stdout=output,
+    ) as child:
+        output.close()
+        with pytest.raises(XpraLogError, match="still in use"):
+            XpraLogCustody(root, guest).open()
+        child.communicate(timeout=8)
+        assert child.returncode == 0
+
+    restart = XpraLogCustody(root, guest)
+    next_output = restart.open()
+    (receipt,) = restart.instance_dir.glob("*.log.json")
+    interrupted = json.loads(receipt.read_bytes())
+    assert interrupted["outcome"] == "interrupted"
+    assert (restart.instance_dir / interrupted["archive"]).read_bytes() == b"child log\n"
+    restart.close(next_output)
+    assert inspect_xpra_logs(root)["requiresReconciliation"] is False
+
+
+def test_restart_finishes_one_owned_archive_link(tmp_path):
+    root, guest = fixture(tmp_path)
+    owner = XpraLogCustody(root, guest)
+    output = owner.open()
+    output.write(b"last known bytes")
+    output.close()
+    archive = owner.instance_dir / ("xpra-9999999999-" + "a" * 32 + ".log")
+    os.link(owner.live_path, archive)
+    assert inspect_xpra_logs(root)["instances"][0]["orphanedArchives"] == 1
+    restart = XpraLogCustody(root, guest)
+    next_output = restart.open()
+    assert archive.read_bytes() == b"last known bytes"
+    assert json.loads(archive.with_suffix(".log.json").read_bytes())["outcome"] == "interrupted"
+    restart.close(next_output)
+    assert inspect_xpra_logs(root)["requiresReconciliation"] is False
 
 
 def test_incomplete_archive_receipt_requires_reconciliation(tmp_path):

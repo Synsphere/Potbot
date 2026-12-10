@@ -17,6 +17,7 @@ from potbot.evaluation.agentic_gold_authentication import (
     _verify,
 )
 from potbot.evaluation.agentic_model_bench import ModelTarget, RoleSuite
+from potbot.evaluation.agentic_qualification_policy import POLICY_KEY, release_qualification_policy
 from potbot.evaluation.checked_synthesis_bench import BenchmarkVariant
 
 PROTOCOL_SCHEMA = "potbot.atomic-holdout-protocol/1"
@@ -33,6 +34,7 @@ def prepare_holdout_protocol(
     execution_order: str,
     assignment: object,
     trust: object,
+    qualification: object = None,
 ) -> dict[str, Any]:
     """Bind the development matrix and opaque gold commitment without opening it."""
     from potbot.evaluation.agentic_experiments import _EVIDENCE, freeze_atomic_experiment
@@ -52,12 +54,16 @@ def prepare_holdout_protocol(
         evidence=dict.fromkeys(_EVIDENCE),
         execution_order=execution_order,
     )
-    return {
+    protocol = {
         "schema": PROTOCOL_SCHEMA,
         "workspace_id": policy["workspace_id"],
         "gold_assignment_sha256": content_hash(bound),
         "development_plan_sha256": tuning_plan["plan_sha256"],
     }
+    if qualification is not None:
+        approved = release_qualification_policy(qualification, models, variants, policy)
+        protocol["qualification_policy_sha256"] = content_hash(approved)
+    return protocol
 
 
 def holdout_release_message(protocol: dict[str, Any]) -> str:
@@ -103,18 +109,39 @@ def authenticate_holdout_release(
         execution_order=execution_order,
         assignment=evidence["gold_authentication"]["assignment"],
         trust=trust,
+        qualification=evidence.get(POLICY_KEY),
     )
     protocol_sha256 = content_hash(protocol)
     if declared["schema"] != RELEASE_SCHEMA or declared["protocol_sha256"] != protocol_sha256:
         raise InvalidInputError("Holdout release differs from the frozen protocol")
     reviewer = _policy(trust)["reviewer"]["signer_sha256"]
     _verify(declared["reviewer"], reviewer, holdout_release_message(protocol), "holdout release")
+    if "qualification_policy_sha256" in protocol:
+        qualification = evidence[POLICY_KEY]
+        specialist = qualification["specialist"]
+        if not (
+            max(specialist["minimum_cases"], qualification["reviewer"]["minimum_pairs"])
+            <= len(suite.cases)
+            <= 100
+            and all(
+                case.role == specialist["role"]
+                and (case.context or {}).get("atomic_kind") == specialist["atomic_kind"]
+                and case.grader != "json_shape"
+                for case in suite.cases
+            )
+        ):
+            raise InvalidInputError("Protected cohort differs from the released objective study")
     return {
         "protocol_sha256": protocol_sha256,
         "release_sha256": content_hash(declared),
         "reviewer_signer_sha256": reviewer,
         "development_suite_sha256": tuning.identity,
         "holdout_cases": len(suite.cases),
+        **(
+            {"qualification_policy_sha256": protocol["qualification_policy_sha256"]}
+            if "qualification_policy_sha256" in protocol
+            else {}
+        ),
     }
 
 

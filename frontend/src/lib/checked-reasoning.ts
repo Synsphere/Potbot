@@ -16,13 +16,17 @@ export type StepHistory = PerformanceCounts & {
   step: Role; model: string; alternatives: (PerformanceCounts & { policy_id: string })[];
   review_current: boolean; verification_focus: "counts" | "minimum_cost" | null;
 };
-const learningReasons = ["declared_order", "comparison_trial", "verified_alternative", "no_new_comparison", "repeated_input_trial", "lower_verified_cost", "lower_reported_tokens"] as const;
+const learningReasons = ["declared_order", "comparison_trial", "verified_alternative", "no_new_comparison", "repeated_input_trial", "lower_verified_cost", "lower_reported_tokens", "signed_protected_study"] as const;
 export type StepLearning = {
   reason: typeof learningReasons[number];
   tasks: Record<string, { passed: number; failed: number }>;
+  protected_study?: { study_sha256: string; audit_sha256: string } & (
+    { role: "hypothesis_generator" | "critic"; step_scope_sha256: string } |
+    { role?: never; step_scope_sha256?: never }
+  );
   usage_comparison?: { metric: "provider_tokens" | "money_microunits"; matched_inputs: number; first_total: number; selected_total: number };
 };
-const contextProfiles = ["research_subjects_v1", "checked_step_feedback_v1", "checked_facts_only_v1"] as const;
+const contextProfiles = ["research_subjects_v1", "checked_step_feedback_v1", "checked_facts_only_v1", "checked_facts_prepared_v1", "evidence_first_branches_v1"] as const;
 type ContextProfile = typeof contextProfiles[number];
 type StatusSource = "backend" | "workbench";
 export type StageModelChoice = {
@@ -153,7 +157,7 @@ function stepLearning(value: unknown, ids: string[], source: StatusSource): Step
   if (source === "backend") {
     if (row.sample_window !== 32 || ((reason === "comparison_trial" || reason === "repeated_input_trial") &&
         (!hash(row.trial_key) || !hash(row.trial_scope)))) return null;
-  } else if (Object.keys(row).some(key => !["reason", "tasks", "usage_comparison"].includes(key))) {
+  } else if (Object.keys(row).some(key => !["reason", "tasks", "usage_comparison", "protected_study"].includes(key))) {
     return null;
   }
   const result: StepLearning = { reason, tasks: {} };
@@ -165,6 +169,19 @@ function stepLearning(value: unknown, ids: string[], source: StatusSource): Step
     total += passed + failed;
     result.tasks[id] = { passed, failed };
   }
+  if (reason === "signed_protected_study") {
+    const proof = object(row.protected_study);
+    if (!proof || !hash(proof.study_sha256) || !hash(proof.audit_sha256)) return null;
+    const study = { study_sha256: proof.study_sha256, audit_sha256: proof.audit_sha256 };
+    const keys = Object.keys(proof).sort().join(",");
+    if (keys === "audit_sha256,study_sha256") {
+      result.protected_study = study;
+    } else if (keys === "audit_sha256,role,step_scope_sha256,study_sha256" &&
+        (proof.role === "hypothesis_generator" || proof.role === "critic") &&
+        hash(proof.step_scope_sha256)) {
+      result.protected_study = { ...study, role: proof.role, step_scope_sha256: proof.step_scope_sha256 };
+    } else return null;
+  } else if (Object.hasOwn(row, "protected_study")) return null;
   if (reason === "lower_verified_cost" || reason === "lower_reported_tokens") {
     const costs = object(row.usage_comparison);
     const metric = reason === "lower_verified_cost" ? "money_microunits" : "provider_tokens";
@@ -205,12 +222,22 @@ function modelChoices(value: unknown, source: StatusSource): ModelChoices | null
     const failureChoice = learned?.reason === "verified_alternative" || learned?.reason === "comparison_trial";
     const resourceChoice = learned?.reason === "repeated_input_trial" || learned?.reason === "lower_verified_cost" ||
       learned?.reason === "lower_reported_tokens";
-    if ((failureChoice || resourceChoice) !== (row.selected_policy_id !== available[0])) return null;
+    const studyChoice = learned?.reason === "signed_protected_study";
+    if ((failureChoice || resourceChoice || studyChoice) !== (row.selected_policy_id !== available[0])) return null;
+    if (studyChoice) {
+      const proof = learned?.protected_study;
+      if (role === "synthesizer") {
+        if (proof?.role || ![available[0], row.selected_policy_id].every(id =>
+          candidates.find(option => option.policy_id === id)?.context_profile === "checked_facts_prepared_v1"
+        )) return null;
+      } else if (proof?.role !== role) return null;
+    }
     if (learned) {
       const first = learned.tasks[available[0]], selected = learned.tasks[row.selected_policy_id];
       if ((failureChoice && first.failed < 2) ||
           (learned.reason === "verified_alternative" && selected.passed < 2) ||
           (resourceChoice && (first.passed < 2 || first.failed > 0 || selected.failed > 0)) ||
+          (studyChoice && selected.failed > 0) ||
           (learned.usage_comparison && learned.usage_comparison.matched_inputs > Math.min(first.passed, selected.passed))) return null;
     }
     result[role] = { selected_policy_id: row.selected_policy_id, candidates, ...(learned ? { learning: learned } : {}) };

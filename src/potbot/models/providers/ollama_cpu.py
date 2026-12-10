@@ -25,6 +25,9 @@ CONTEXT_TOKENS = 8192
 REGISTRY_SECONDS = 18
 MODEL_LOAD_SECONDS = 240
 CPU_OPTIONS = {"num_ctx": CONTEXT_TOKENS, "num_gpu": 0, "num_thread": 1}
+GENERATION_SETTINGS = {"stream": False, "think": False, "keep_alive": "1m"}
+DEFAULT_TEMPERATURE = 0.0
+DEFAULT_SEED = 0
 
 
 def _json(
@@ -188,13 +191,8 @@ def _prepare_model(
     _selection(client, request, "/api/ps", time.monotonic() + REGISTRY_SECONDS, cancelled)
 
 
-def ollama_cpu_events(
-    client: httpx.Client,
-    request: ProviderRequest,
-    cancelled: Callable[[], bool],
-    *,
-    before_dispatch: Callable[[], None] | None = None,
-) -> Iterator[ProviderEvent]:
+def ollama_cpu_chat_body(request: ProviderRequest) -> dict[str, Any]:
+    """Build the generation payload shared by the workflow and its benchmark."""
     # UTF-8 bytes bound the candidate text conservatively. Keep headroom for
     # the pinned model's role formatting and requested completion.
     if (
@@ -202,22 +200,19 @@ def ollama_cpu_events(
         > CONTEXT_TOKENS - 512
     ):
         raise ProviderAPIError("local_model_context_limit", dispatched=False)
-    _prepare_model(client, request, cancelled)
     messages = [{"role": "user", "content": request.prompt}]
     if request.system:
         messages.insert(0, {"role": "system", "content": request.system})
     sampling = {
-        "temperature": 0.0 if request.temperature is None else request.temperature,
-        "seed": 0 if request.seed is None else request.seed,
+        "temperature": DEFAULT_TEMPERATURE if request.temperature is None else request.temperature,
+        "seed": DEFAULT_SEED if request.seed is None else request.seed,
     }
     if request.top_p is not None:
         sampling["top_p"] = request.top_p
     body: dict[str, Any] = {
         "model": request.selection.model,
         "messages": messages,
-        "stream": False,
-        "think": False,
-        "keep_alive": "1m",
+        **GENERATION_SETTINGS,
         "options": {
             **sampling,
             **CPU_OPTIONS,
@@ -228,6 +223,50 @@ def ollama_cpu_events(
         body["format"] = request.response_schema["schema"]
     elif request.response_format == "json_object":
         body["format"] = "json"
+    return body
+
+
+def parse_ollama_cpu_completion(
+    request: ProviderRequest,
+    result: dict[str, Any],
+) -> tuple[str, str, ProviderUsage]:
+    """Use the same completion bounds for the workflow and its benchmark."""
+    message = result.get("message")
+    reason = result.get("done_reason")
+    prompt_tokens, output_tokens = result.get("prompt_eval_count"), result.get("eval_count")
+    if (
+        result.get("model") != request.selection.model
+        or result.get("done") is not True
+        or reason not in ("stop", "length")
+        or not isinstance(message, dict)
+        or message.get("role") != "assistant"
+        or message.get("thinking") not in (None, "")
+        or not isinstance(text := message.get("content"), str)
+        or type(prompt_tokens) is not int
+        or type(output_tokens) is not int
+        or not 0 < prompt_tokens < CONTEXT_TOKENS
+        or not 0 <= output_tokens <= request.max_output_tokens
+        or (output_tokens == 0 and bool(text))
+    ):
+        raise ProviderAPIError("invalid_provider_response", dispatched=True)
+    try:
+        if len(text.encode("utf-8")) > request.max_response_bytes:
+            raise ProviderAPIError("provider_output_limit", dispatched=True)
+        usage = ProviderUsage(prompt_tokens, output_tokens, prompt_tokens + output_tokens)
+    except (InvalidInputError, UnicodeError):
+        raise ProviderAPIError("invalid_provider_usage", dispatched=True) from None
+    return text, reason, usage
+
+
+def ollama_cpu_events(
+    client: httpx.Client,
+    request: ProviderRequest,
+    cancelled: Callable[[], bool],
+    *,
+    before_dispatch: Callable[[], None] | None = None,
+) -> Iterator[ProviderEvent]:
+    body = ollama_cpu_chat_body(request)
+    _prepare_model(client, request, cancelled)
     if cancelled():
         raise ProviderAPIError("cancelled", dispatched=False)
     if before_dispatch is not None:
@@ -243,29 +282,7 @@ def ollama_cpu_events(
         dispatched=True,
         data=body,
     )
-    message = result.get("message")
-    reason = result.get("done_reason")
-    prompt_tokens, output_tokens = result.get("prompt_eval_count"), result.get("eval_count")
-    if (
-        result.get("model") != request.selection.model
-        or result.get("done") is not True
-        or reason not in ("stop", "length")
-        or not isinstance(message, dict)
-        or message.get("role") != "assistant"
-        or not isinstance(text := message.get("content"), str)
-        or type(prompt_tokens) is not int
-        or type(output_tokens) is not int
-        or not 0 < prompt_tokens < CONTEXT_TOKENS
-        or not 0 <= output_tokens <= request.max_output_tokens
-        or (output_tokens == 0 and bool(text))
-    ):
-        raise ProviderAPIError("invalid_provider_response", dispatched=True)
-    try:
-        if len(text.encode("utf-8")) > request.max_response_bytes:
-            raise ProviderAPIError("provider_output_limit", dispatched=True)
-        usage = ProviderUsage(prompt_tokens, output_tokens, prompt_tokens + output_tokens)
-    except (InvalidInputError, UnicodeError):
-        raise ProviderAPIError("invalid_provider_usage", dispatched=True) from None
+    text, reason, usage = parse_ollama_cpu_completion(request, result)
     _selection(client, request, "/api/ps", deadline, cancelled, dispatched=True)
     if text:
         yield ProviderTextDelta(text)

@@ -41,6 +41,27 @@ def select(first, other, *, workload="new", available=lambda *_: True):
     )
 
 
+def test_signed_preference_applies_without_history_and_yields_to_a_fact_failure():
+    proof = {"study_sha256": "a" * 64, "audit_sha256": "b" * 64}
+
+    def compare(alt):
+        return choose_configuration(
+            ["primary", "alt"],
+            {"primary": [], "alt": alt},
+            {"role": "synthesizer"},
+            {},
+            "fresh",
+            lambda *_: pytest.fail("Selecting existing evidence should not open a trial"),
+            protected_study=("alt", proof),
+        )
+
+    choice, learning = compare([])
+    assert choice == "alt" and learning["reason"] == "signed_protected_study"
+    assert learning["protected_study"] == proof
+    choice, learning = compare([grade("fresh", passed=False)])
+    assert choice == "primary" and learning["reason"] == "declared_order"
+
+
 def test_only_two_current_failures_trigger_a_trial_and_two_current_passes_confirm_it():
     one, two = grade("x", False), grade("y", False)
     for first in ([], [one], [one, grade("y")]):

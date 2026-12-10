@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -21,6 +21,7 @@ from potbot.models.providers.contracts import (
     model_name,
     provider_name,
 )
+from potbot.models.qwen_workflow import compact_qwen_packet
 
 if TYPE_CHECKING:
     from potbot.models.reasoning_schema import ReasoningOutputSpec
@@ -237,6 +238,7 @@ class HostedPolicy:
         value: dict[str, Any],
         *,
         output_spec: ReasoningOutputSpec | None = None,
+        legacy_qwen_packet: bool = False,
     ) -> tuple[ProviderRequest, int, RateRule]:
         if (
             not isinstance(selection, dict)
@@ -273,6 +275,10 @@ class HostedPolicy:
             output_spec=output_spec,
             ollama_manifest_sha256=rule.ollama_manifest_sha256,
         )
+        if request.selection.provider == OLLAMA_CPU_PROVIDER and not legacy_qwen_packet:
+            prompt = compact_qwen_packet(request.selection.model, request.prompt)
+            if prompt != request.prompt:
+                request = replace(request, prompt=prompt)
         self.authorize(request)
         # Provider tokenizers and hidden template overhead are unavailable here.
         # This conservative byte-based admission estimate is labelled as such;

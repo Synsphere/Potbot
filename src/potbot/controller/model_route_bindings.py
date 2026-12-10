@@ -23,7 +23,9 @@ from potbot.domain.operation_workbench import canonical_uuid, operation_id, pars
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.prompt_compiler import (
     CHECKED_FACTS_ONLY,
+    CHECKED_FACTS_PREPARED,
     CHECKED_STEP_FEEDBACK,
+    EVIDENCE_FIRST_BRANCHES,
     compile_reasoning_prompt,
 )
 from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
@@ -79,11 +81,17 @@ def prompt_recipe(value: object) -> dict[str, Any]:
     required = {"schema", "model", "role", "variant", "output_contract"}
     if (
         not isinstance(value, dict)
-        or not required <= set(value) <= required | {"context_profile"}
+        or not required <= set(value) <= required | {"context_profile", "protected_study"}
         or (
             "context_profile" in value
             and value["context_profile"]
-            not in (CHECKED_STEP_FEEDBACK, RESEARCH_SUBJECTS, CHECKED_FACTS_ONLY)
+            not in (
+                CHECKED_STEP_FEEDBACK,
+                RESEARCH_SUBJECTS,
+                CHECKED_FACTS_ONLY,
+                CHECKED_FACTS_PREPARED,
+                EVIDENCE_FIRST_BRANCHES,
+            )
         )
         or value.get("schema") != "potbot-route-prompt-recipe/v1"
     ):
@@ -94,6 +102,32 @@ def prompt_recipe(value: object) -> dict[str, Any]:
         raise InvalidInputError("Route prompt recipe identities must be text")
     if value["output_contract"] not in (None, "json_object_v1"):
         raise InvalidInputError("Unsupported route prompt output contract")
+    if "protected_study" in value:
+        study = value["protected_study"]
+        identities = {"study_sha256", "audit_sha256", "baseline_manifest_sha256"}
+        role = value["role"]
+        profile = value.get("context_profile")
+        early = role in ("hypothesis_generator", "critic")
+        if early:
+            identities.add("step_scope_sha256")
+        valid_profile = (
+            profile in (None, EVIDENCE_FIRST_BRANCHES)
+            if early
+            else role == "synthesizer" and profile == CHECKED_FACTS_PREPARED
+        )
+        if (
+            not valid_profile
+            or value["variant"] != ROLE_SCHEMA_VARIANT
+            or not isinstance(study, dict)
+            or study.keys() != identities | {"max_output_tokens"}
+            or type(study["max_output_tokens"]) is not int
+            or study["max_output_tokens"] < 1
+        ):
+            raise InvalidInputError(
+                "A protected study preference needs an exact checked role scope"
+            )
+        for key in identities:
+            operation_id(study[key])
     # Validate via the same compiler, including role/output-contract compatibility.
     compile_reasoning_prompt(
         model=value["model"],

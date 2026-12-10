@@ -19,12 +19,25 @@ from typing import Any, Literal, TypedDict, cast
 
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.evaluation.agentic_ollama_measurements import (
+    OllamaDeploymentSample,
+    summarise_ollama_deployment,
+    validate_ollama_deployment_binding,
+)
+from potbot.evaluation.agentic_qwen import (
+    QWEN_ATOMIC_VARIANT,
+    QWEN_WORKFLOW_REVIEW_PREPARED,
+    compile_qwen_atomic,
+)
 from potbot.evaluation.checked_synthesis_bench import (
     FACT_GRADER,
+    QWEN_NATIVE_WORKFLOW_ARMS,
     SCHEMA_ARMS,
     BenchmarkVariant,
     case_facts,
     compile_checked,
+    compile_qwen_workflow,
+    prepared_review_choice,
 )
 from potbot.evaluation.research_context_bench import is_research_case
 from potbot.models.prompt_compiler import (
@@ -87,6 +100,11 @@ _MAP_ROLE: dict[str, ReasoningRole] = {
     "assumption": "investigator",
 }
 _BENCH_VERSION = "agentic-role-benchmark-v1"
+JUDGE_TASK_PREFIX = (
+    "Assess which candidate best satisfies the task. The two anonymous answers "
+    "must be judged by verifiable correctness, not rhetorical confidence. "
+    "Return JSON with exactly a 'choice' field equal to 'A' or 'B'.\nTask: "
+)
 _MAX_OUTPUT_CHARS = 65536
 _JSON_CODE_BLOCK = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n```", re.DOTALL)
 _JSON_PAYLOAD_GRADER = "json_subset_payload"
@@ -329,10 +347,13 @@ def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return fields
 
 
-def rubric_score(case: RoleCase, output: str) -> float:
+def rubric_score(case: RoleCase, output: str, *, variant: str | None = None) -> float:
     """Return 0 or 1 for an objectively checkable rubric, never an LLM opinion."""
     if not isinstance(output, str) or len(output) > _MAX_OUTPUT_CHARS:
         return 0.0
+    if variant == QWEN_WORKFLOW_REVIEW_PREPARED:
+        choice = prepared_review_choice(case, output)
+        return float(choice is not None and case.expected == {"choice": choice})
     if case.grader == FACT_GRADER:
         try:
             verify_fact_answer(case_facts(case), output)
@@ -357,6 +378,10 @@ def rubric_score(case: RoleCase, output: str) -> float:
 
 
 def prompt_for_case(model: str, case: RoleCase, variant: BenchmarkVariant) -> CompiledPrompt:
+    if variant in QWEN_NATIVE_WORKFLOW_ARMS:
+        return compile_qwen_workflow(model, case, variant)
+    if variant == QWEN_ATOMIC_VARIANT:
+        return compile_qwen_atomic(model, case)
     if case.grader == FACT_GRADER or variant in SCHEMA_ARMS or is_research_case(case):
         return compile_checked(model, case, variant)
     task = case.task
@@ -437,6 +462,7 @@ class Generation:
     billed_microunits: int | None = None
     returned_model: str | None = None
     origin: str = "measured"
+    ollama_deployment: OllamaDeploymentSample | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -467,9 +493,17 @@ class Observation:
     returned_model: str | None = None
     generation_origin: str = "unreported"
     model_identity: str = "unknown"
+    ollama_deployment: OllamaDeploymentSample | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {name: getattr(self, name) for name in self.__dataclass_fields__}
+        result = {
+            name: getattr(self, name)
+            for name in self.__dataclass_fields__
+            if name != "ollama_deployment"
+        }
+        if self.ollama_deployment is not None:
+            result["ollama_deployment"] = self.ollama_deployment.to_dict()
+        return result
 
 
 def returned_model_identity(model: str, returned: str | None) -> str:
@@ -510,7 +544,7 @@ def observe_case(
             r"[A-Za-z0-9_.:/-]{1,80}", generation.origin
         ):
             raise InvalidInputError("invalid generation origin")
-        return Observation(
+        row = Observation(
             model.id,
             model.model,
             model.revision,
@@ -522,7 +556,9 @@ def observe_case(
             case.input_digest,
             prompt.identity,
             _hash_text(generation.text),
-            rubric_score(case, generation.text) if identity != "mismatch" else None,
+            rubric_score(case, generation.text, variant=variant)
+            if identity != "mismatch"
+            else None,
             generation.elapsed_ms,
             generation.input_tokens,
             generation.output_tokens,
@@ -537,7 +573,10 @@ def observe_case(
             generation.returned_model,
             generation.origin,
             identity,
+            ollama_deployment=generation.ollama_deployment,
         )
+        validate_ollama_deployment_binding(row)
+        return row
     except Exception:
         # An attempted remote call may be billable. Never infer a failure means
         # zero cost or that it is safe to replay. Keep exception details private.
@@ -768,6 +807,7 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
                 "qualified": False,
             }
         )
+    ollama_deployment = summarise_ollama_deployment(rows)
     return {
         "schema_version": 1,
         "rows": results,
@@ -775,6 +815,7 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
         "input_comparisons": input_comparisons,
         "n_observations": len(rows),
         "production_qualified": False,
+        **({"ollama_deployment": ollama_deployment} if ollama_deployment is not None else {}),
     }
 
 
@@ -852,12 +893,7 @@ def judge_case(
     return RoleCase(
         id=case_id + ("-reverse" if reverse else "-forward"),
         role="judge",
-        task=(
-            "Assess which candidate best satisfies the task. The two anonymous answers "
-            "must be judged by verifiable correctness, not rhetorical confidence. "
-            "Return JSON with exactly a 'choice' field equal to 'A' or 'B'.\n"
-            f"Task: {task}\nCandidate A: {a}\nCandidate B: {b}"
-        ),
+        task=f"{JUDGE_TASK_PREFIX}{task}\nCandidate A: {a}\nCandidate B: {b}",
         grader="json_subset",
         expected={"choice": winner},
     )
