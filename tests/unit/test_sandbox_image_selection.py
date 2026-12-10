@@ -238,3 +238,38 @@ def test_qualification_retains_evidence_until_the_launcher_and_report_agree(
             log = capsys.readouterr().err
             assert '"scratch_retained":true' in log and scratch.name in log
     assert len(scratch_dirs) == 1
+
+
+def test_scoped_image_qualification_allows_monitor_to_flush_audit(tmp_path, monkeypatch):
+    import hashlib
+
+    from scripts.qualify_published_sandbox_image import _monitor_scope
+
+    installed_audit = tmp_path / "installed-audit"
+    qualification_audit = tmp_path / "qualification-audit"
+    cgroup = tmp_path / "cgroup"
+    for directory in (installed_audit, qualification_audit, cgroup):
+        directory.mkdir(mode=0o700)
+    (cgroup / "cgroup.controllers").touch()
+    tool = tmp_path / "pinned-tool"
+    payload = b"qualified fixture tool"
+    tool.write_bytes(payload)
+    tool.chmod(0o700)
+    digest = hashlib.sha256(payload).hexdigest()
+    environment = {
+        "POTBOT_OPERATOR_AUDIT_ROOT": str(installed_audit),
+        "POTBOT_OPERATOR_CGROUP_ROOT": str(cgroup),
+        "POTBOT_OPERATOR_STRACE": str(tool),
+        "POTBOT_OPERATOR_CGROUP_JOIN": str(tool),
+        "POTBOT_OPERATOR_STRACE_SHA256": digest,
+        "POTBOT_OPERATOR_CGROUP_JOIN_SHA256": digest,
+        "POTBOT_OPERATOR_SCOPED_LAUNCHER": "/run/potbot-scoped-worker.sock",
+    }
+    for key, value in environment.items():
+        monkeypatch.setenv(key, value)
+
+    with _monitor_scope(tmp_path, qualification_audit) as monitor:
+        assert monitor.monitor_shutdown_seconds == 15.0
+        assert monitor.audit_root == qualification_audit
+        assert monitor.cgroup_root == cgroup
+        assert monitor.strace_sha256 == digest

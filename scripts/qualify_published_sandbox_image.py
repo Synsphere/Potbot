@@ -64,6 +64,7 @@ def _monitor_scope(private: Path, audit: Path):
             max_trace_bytes=installed.max_trace_bytes,
             sample_seconds=installed.sample_seconds,
             scoped_launcher=installed.scoped_launcher,
+            monitor_shutdown_seconds=15.0,
         )
         return
     with monitored_cog_cgroup(private, audit) as monitor:
