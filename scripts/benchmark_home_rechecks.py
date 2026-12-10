@@ -227,8 +227,9 @@ def _check_matrix(
         != [{"provider": "ollama", "role": "reasoning", "model": model}]
         or target["runtime_identity_sha256"]
         != worker_admission_identity(target, {"policySha256": policy.fingerprint})
-        or limits.get("seed", DEFAULT_SEED) != DEFAULT_SEED
-        or limits.get("temperature", DEFAULT_TEMPERATURE) != DEFAULT_TEMPERATURE
+        or limits.get("seed") not in (None, DEFAULT_SEED)
+        or limits.get("temperature") not in (None, DEFAULT_TEMPERATURE)
+        or limits.get("top_p") is not None
         or model not in {row.model for row in targets}
     ):
         raise InvalidInputError("The comparison must include the admitted Home route")

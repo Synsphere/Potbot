@@ -381,8 +381,14 @@ def test_xpra_bwrap_admission_mounts_only_its_workspaces_socket(tmp_path, monkey
         shutil.rmtree(sockdir)
 
 
-@pytest.mark.parametrize("shell_exits", [True, False])
-def test_scoped_terminal_terminate_settles_only_after_graceful_exit(monkeypatch, shell_exits):
+@pytest.mark.parametrize(
+    ("shell_after", "outcome"),
+    [(0, "graceful"), (2, "graceful"), (0, "timeout"), (None, "timeout"), (None, "natural")],
+    ids=["ready", "delayed-shell", "slow-exit", "no-shell", "natural-exit"],
+)
+def test_scoped_terminal_terminate_settles_only_after_graceful_exit(
+    monkeypatch, shell_after, outcome
+):
     import signal
     import subprocess
     import threading
@@ -394,21 +400,32 @@ def test_scoped_terminal_terminate_settles_only_after_graceful_exit(monkeypatch,
     cgroup = Path("/sys/fs/cgroup/potbot-test")
     process = Mock(pid=123456)
     events = []
-    state = {"exit": None}
-    process.poll.side_effect = lambda: state["exit"]
+    exit_code = None
+    elapsed = 0.0
+    signalled = False
+    kill = Mock()
+    audit = Mock(scoped_cgroup=cgroup, healthy=True)
+    process.poll.side_effect = lambda: exit_code
 
     def wait(*, timeout):
-        if timeout == sessions._GRACEFUL_EXIT_SECONDS and not shell_exits:
-            raise subprocess.TimeoutExpired("test-terminal", timeout)
-        state["exit"] = 0
-        return 0
+        nonlocal elapsed, exit_code
+        if kill.called or signalled and outcome == "graceful" or outcome == "natural":
+            exit_code = 0
+            return 0
+        elapsed += timeout
+        raise subprocess.TimeoutExpired("test-terminal", timeout)
+
+    def signal_shell(_cgroup):
+        nonlocal signalled
+        signalled = shell_after is not None and hang_up.call_count > shell_after
+        return signalled
 
     process.wait.side_effect = wait
-    hang_up = Mock(return_value=True)
+    hang_up = Mock(side_effect=signal_shell)
     monkeypatch.setattr(sessions, "_hang_up_terminal_shell", hang_up)
-    kill = Mock()
+    monkeypatch.setattr(sessions.time, "monotonic", lambda: elapsed)
     monkeypatch.setattr(os, "killpg", kill, raising=False)
-    audit = Mock(scoped_cgroup=cgroup, healthy=True)
+    shell_exits = outcome != "timeout"
 
     def finish_audit(*, confirmed_stopped):
         events.append(("audit", confirmed_stopped))
@@ -433,13 +450,15 @@ def test_scoped_terminal_terminate_settles_only_after_graceful_exit(monkeypatch,
 
     response = service.terminate(app.id)
 
-    hang_up.assert_called_once_with(cgroup)
+    assert all(call.args == (cgroup,) for call in hang_up.call_args_list)
     assert events == [("audit", True), ("lease", not shell_exits)]
     if shell_exits:
+        assert hang_up.call_count == (1 if shell_after is None else shell_after + 1)
         kill.assert_not_called()
         assert response["state"] == "exited"
     else:
         kill.assert_called_once_with(process.pid, signal.SIGTERM)
+        assert elapsed == pytest.approx(sessions._GRACEFUL_EXIT_SECONDS)
         assert response["state"] == "indeterminate"
 
 

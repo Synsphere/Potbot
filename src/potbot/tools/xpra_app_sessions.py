@@ -42,6 +42,7 @@ if TYPE_CHECKING:
 _KIND = re.compile(r"[a-z][a-z0-9-]{1,31}\Z")
 _ID = re.compile(r"[0-9a-f]{32}\Z")
 _GRACEFUL_EXIT_SECONDS = 8
+_TERMINAL_PROBE_SECONDS = 0.1
 
 
 def _terminal_shell_pids(cgroup: Path) -> list[int]:
@@ -473,6 +474,7 @@ class XpraApplicationSupervisor:
     def _request_app_exit(self, app: _App, cgroup: Path) -> bool:
         if app.indeterminate or not app.audit.healthy:
             return False
+        deadline = time.monotonic() + _GRACEFUL_EXIT_SECONDS
         if app.browser_control is not None:
             # EOF lets the browser worker close Chromium and reap its children.
             app.browser_control.close()
@@ -481,12 +483,25 @@ class XpraApplicationSupervisor:
             and app.recipe.argv[0] == "/usr/bin/xterm"
             and app.recipe.argv[-2:] == ("-e", "/bin/bash")
         ):
-            # Hang up the PTY shell. Let xterm and Bubblewrap reap normally.
-            if not _hang_up_terminal_shell(cgroup):
-                return False
+            # A scoped proxy can be alive before the cgroup contains its
+            # terminal. Wait for the audited shell within the same exit budget.
+            while app.process.poll() is None:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not app.audit.healthy:
+                    return False
+                try:
+                    if _hang_up_terminal_shell(cgroup):
+                        break
+                except ProcessLookupError:
+                    pass  # The shell exited before its pidfd could be signalled.
+                try:
+                    app.process.wait(timeout=min(remaining, _TERMINAL_PROBE_SECONDS))
+                except subprocess.TimeoutExpired:
+                    continue
+                return True
         else:
             return False
-        app.process.wait(timeout=_GRACEFUL_EXIT_SECONDS)
+        app.process.wait(timeout=max(0, deadline - time.monotonic()))
         return True
 
     def _terminate(self, app: _App, *, graceful: bool = False) -> None:

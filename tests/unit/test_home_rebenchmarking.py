@@ -172,7 +172,14 @@ def test_auto_admission_matches_the_normal_cpu_policy_and_rejects_paid_plans(tmp
     rechecks._check_matrix(plan, registration, route, provider)
     with pytest.raises(InvalidInputError, match="bounded local"):
         rechecks._check_matrix(plan | {"allow_paid": True}, registration, route, provider)
-    route["plan"]["stages"][2]["request"]["input"]["max_output_tokens"] = 384
+    limits = route["plan"]["stages"][2]["request"]["input"]
+    limits.update(seed=None, temperature=None, top_p=None)
+    rechecks._check_matrix(plan, registration, route, provider)
+    limits["top_p"] = 0.5
+    with pytest.raises(InvalidInputError, match="admitted Home route"):
+        rechecks._check_matrix(plan, registration, route, provider)
+    limits["top_p"] = None
+    limits["max_output_tokens"] = 384
     with pytest.raises(InvalidInputError, match="local model policy"):
         rechecks._check_matrix(plan, registration, route, provider)
 
