@@ -24,7 +24,8 @@ if TYPE_CHECKING:
 CONTEXT_TOKENS = 8192
 REGISTRY_SECONDS = 40
 REGISTRY_ATTEMPT_SECONDS = 18
-MODEL_LOAD_SECONDS = 360
+# Ollama reads model metadata before its runner's stall timer starts.
+MODEL_LOAD_SECONDS = 780
 CPU_OPTIONS = {"num_ctx": CONTEXT_TOKENS, "num_gpu": 0, "num_thread": 1}
 GENERATION_SETTINGS = {"stream": False, "think": False, "keep_alive": "1m"}
 DEFAULT_TEMPERATURE = 0.0
