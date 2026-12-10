@@ -524,6 +524,7 @@ def _execute(
     *,
     run_id: str | None = None,
     on_event: Callable[[dict[str, Any]], None] | None = None,
+    attempt_allowed: Callable[[], bool] | None = None,
 ) -> dict[str, Any]:
     if not 1 <= args.repeat <= 5:
         raise InvalidInputError("repeats must be between one and five")
@@ -598,11 +599,7 @@ def _execute(
         policy=policy,
         credentials=ServiceCredentials() if policy else None,
         local_key=os.environ.get("POTBOT_BENCH_LOCAL_KEY", "local-only"),
-        **(
-            {"measure_process_memory": True}
-            if experiment and PROCESS_PROFILE_KEY in experiment
-            else {}
-        ),
+        measure_process_memory=experiment is not None and PROCESS_PROFILE_KEY in experiment,
     )
 
     def run_one(model: ModelTarget, packet: Any) -> Any:
@@ -645,7 +642,11 @@ def _execute(
     observations: list[Observation] = []
     identity_mismatch = False
     transport_blocked = False
+    paused = False
     for index, (case, model, variant, trial) in enumerate(grid, start=1):
+        if attempt_allowed is not None and not attempt_allowed():
+            paused = True
+            break
         key = {"case_id": case.id, "model_id": model.id, "variant": variant, "trial": trial}
         if on_event:
             # Persist before dispatch: a process crash cannot later be mistaken
@@ -674,7 +675,7 @@ def _execute(
             identity_mismatch = True
             break
     judge_rows: list[Observation] = []
-    if args.judge_derived and not identity_mismatch and not transport_blocked:
+    if args.judge_derived and not identity_mismatch and not transport_blocked and not paused:
         from potbot.evaluation.agentic_reviewers import model_revision_identity
 
         # Only derive a pair when independently graded outputs have different
@@ -760,6 +761,8 @@ def _execute(
             if identity_mismatch
             else "stopped_transport_failure"
             if transport_blocked
+            else "paused_by_service"
+            if paused
             else "completed",
             "scheduled_primary_attempts": len(grid),
             "unattempted_primary_attempts": len(grid) - len(observations),
@@ -850,7 +853,11 @@ def _audit_retained_experiment(
 
 
 def main(
-    argv: list[str] | None = None, *, planned_run_id: UUID | None = None, emit_summary: bool = True
+    argv: list[str] | None = None,
+    *,
+    planned_run_id: UUID | None = None,
+    emit_summary: bool = True,
+    attempt_allowed: Callable[[], bool] | None = None,
 ) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_subparsers(dest="command", required=True)
@@ -994,6 +1001,8 @@ def main(
         args = parser.parse_args(argv)
         if planned_run_id is not None and not isinstance(planned_run_id, UUID):
             raise InvalidInputError("A scheduled benchmark needs a UUID run identity")
+        if attempt_allowed is not None and (args.command != "run" or args.judge_derived):
+            raise InvalidInputError("A supervised benchmark must use its frozen primary matrix")
         if hasattr(args, "holdout_release"):
             _check_holdout_paths(args)
         if args.command == "prepare-holdout-protocol":
@@ -1115,10 +1124,10 @@ def main(
 
             package = _strict_read(args.candidate_package)
             trust = _strict_read(args.gold_trust, limit=64 * 1024)
-            assignment, opening = prepare_gold_assignment(package, trust)
+            assignment_record, opening = prepare_gold_assignment(package, trust)
             args.output_dir.mkdir(mode=0o700, parents=True, exist_ok=False)
             _private_write(
-                args.output_dir / "gold-assignment.json", canonical_json(assignment) + "\n"
+                args.output_dir / "gold-assignment.json", canonical_json(assignment_record) + "\n"
             )
             _private_write(
                 args.output_dir / "private-opening.json",
@@ -1129,9 +1138,10 @@ def main(
                 canonical_json(gold_review_request(package)) + "\n",
             )
             _private_write(
-                args.output_dir / "author-message.txt", author_signing_message(assignment, trust)
+                args.output_dir / "author-message.txt",
+                author_signing_message(assignment_record, trust),
             )
-            print(json.dumps({"assignment_sha256": content_hash(assignment)}))
+            print(json.dumps({"assignment_sha256": content_hash(assignment_record)}))
             return 0
         if args.command == "prepare-atomic-gold-response":
             from potbot.evaluation.agentic_gold_authentication import reviewer_signing_message
@@ -1401,7 +1411,14 @@ def main(
                 os.fsync(handle.fileno())
 
             report = _execute(
-                args, suite, models, variants, policy, run_id=run_id, on_event=on_event
+                args,
+                suite,
+                models,
+                variants,
+                policy,
+                run_id=run_id,
+                on_event=on_event,
+                attempt_allowed=attempt_allowed,
             )
         _private_write(destination / "report.json", canonical_json(report) + "\n")
         _private_write(destination / "comparison.html", _report_html(report))

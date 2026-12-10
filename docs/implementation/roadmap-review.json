@@ -54,7 +54,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
+          "sha256": "19e3e3ac1d8ee4b15d35383496b1ed9898122b2ac9b33a354487d356b12d8b67",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         }
       ],
@@ -131,7 +131,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
+          "sha256": "19e3e3ac1d8ee4b15d35383496b1ed9898122b2ac9b33a354487d356b12d8b67",
           "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
@@ -2939,7 +2939,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
+          "sha256": "19e3e3ac1d8ee4b15d35383496b1ed9898122b2ac9b33a354487d356b12d8b67",
           "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         }
       ],
@@ -3687,7 +3687,7 @@
         {
           "path": "src/potbot/controller/reasoning_step_selection.py",
           "symbol": "choose_configuration",
-          "sha256": "e7ed9a3625c2a4e94ce3d0247cc3eb95a6dd4ed478af3065b0dce5a28f062ddb",
+          "sha256": "fb88ff4a9dd0286f7acee8b40cf191f682ff285099e60ced79f52743c3b6e60f",
           "basis": "Evidence-scoped selection among independently admitted ordinary stage routes."
         }
       ],
@@ -4419,7 +4419,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
+          "sha256": "19e3e3ac1d8ee4b15d35383496b1ed9898122b2ac9b33a354487d356b12d8b67",
           "basis": "Additive migration40 extends the existing skill authority and preserves previous checksums and genuine authored sessions U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
@@ -5168,7 +5168,7 @@
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "ea28e5838d595b8bb1c0ced102a4f022c19b846feece305460458fc99022faff",
+          "sha256": "d373c8ca6e58ded77ada416fd506a41d7f269075ef4add8e62a02cf120784a26",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
@@ -5252,13 +5252,13 @@
         {
           "path": "scripts/benchmark_agentic_repeats.py",
           "symbol": "prepare",
-          "sha256": "b5a17b856a22cc95e1b19b51386c4204f2d1a8cf65ef8fbdea79f2436ad449d5",
+          "sha256": "c7d09fa8febb81c9a5df773f645d94b22058f34635e376a7ac1892d200b9a1cc",
           "basis": "Bounded schedule with pinned benchmark inputs and full-window call and cost caps."
         },
         {
           "path": "scripts/benchmark_agentic_repeats.py",
           "symbol": "tick",
-          "sha256": "b5a17b856a22cc95e1b19b51386c4204f2d1a8cf65ef8fbdea79f2436ad449d5",
+          "sha256": "c7d09fa8febb81c9a5df773f645d94b22058f34635e376a7ac1892d200b9a1cc",
           "basis": "Exclusive claim before the normal benchmark and earliest safe recovery without replay."
         },
         {
@@ -5344,6 +5344,12 @@
           "symbol": "_compile_qwen_workflow_review",
           "basis": "Projects a blind checked comparison into a native CPU request with an A or B schema.",
           "sha256": "33d7684be7572b2472afbd7f186d43a567750719df80585e6cedd35dd58bd24a"
+        },
+        {
+          "path": "scripts/benchmark_home_rechecks.py",
+          "symbol": "run_once",
+          "sha256": "f5a0f569e3f6889de90db8751c4839d8c4f1ec5fad9fd078a184ae12fc44855a",
+          "basis": "Current owned prepared-facts grades can trigger a frozen local repeat with an outbox receipt."
         }
       ],
       "tests": [
@@ -5689,10 +5695,16 @@
           "symbol": "test_checked_reviewer_uses_native_cpu_settings_with_only_a_b_choices",
           "basis": "Verifies the actual native Ollama payload uses the production settings and exact reviewer schema.",
           "sha256": "ed48769cd1768a8aa8195886ae8b2f93c699c564b526dd1e73f001ae96aaf4f0"
+        },
+        {
+          "path": "tests/integration/test_home_rebenchmarking.py",
+          "symbol": "test_normal_outcome_triggers_one_comparison_without_replaying_the_task",
+          "sha256": "9c4227b270ca08dab87a2112a3915beafe65576ec29cf8957a07975d0e5e70c8",
+          "basis": "The completed PostgreSQL fixture uses normal checked task outcomes, scoped receipts and fixture model replies."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",
-      "support_scope": "Current fixture, judge/calibration and ledger definitions, not completed B00-B10 external benchmark campaigns. U04-D follow-on: The deterministic forty-request discovery set checks class selection and hard exclusions, with adversarial name/popularity/keyword repetition and exact installed-owner preference. These retrieval fixtures are not general reasoning, tool execution or task-success benchmarks. U04-Q follow-on: Failed assertions, peer errors, malformed/changed outputs and missing stopped evidence cannot produce a successful task report. Server-provided success flags and hashes are not independent expected results. U04-S follow-on: Retrieval score, installation and provider-authored text are not general success measurements. Passing synthetic fixtures do not substitute for independent deployed model/task evidence. U04-T follow-on: Passing applies only to fixed assertions. It does not complete a whole task, independently qualify a deployed provider/host, or turn a truncated UI preview into outcome evidence. T05-A follow-on: Supported means verified cited-source agreement only. Different values remain unresolved; retrieval time does not replace publication time, and no need or task is automatically resolved.",
+      "support_scope": "Current fixture, judge/calibration and ledger definitions, not completed B00-B10 external benchmark campaigns. U04-D follow-on: The deterministic forty-request discovery set checks class selection and hard exclusions, with adversarial name/popularity/keyword repetition and exact installed-owner preference. These retrieval fixtures are not general reasoning, tool execution or task-success benchmarks. U04-Q follow-on: Failed assertions, peer errors, malformed/changed outputs and missing stopped evidence cannot produce a successful task report. Server-provided success flags and hashes are not independent expected results. U04-S follow-on: Retrieval score, installation and provider-authored text are not general success measurements. Passing synthetic fixtures do not substitute for independent deployed model/task evidence. U04-T follow-on: Passing applies only to fixed assertions. It does not complete a whole task, independently qualify a deployed provider/host, or turn a truncated UI preview into outcome evidence. T05-A follow-on: Supported means verified cited-source agreement only. Different values remain unresolved; retrieval time does not replace publication time, and no need or task is automatically resolved. Home can recheck an approved prepared-facts route using its own verified outcome history. The PostgreSQL fixture verifies exact trigger scope, foreground deferral and replay prevention. Comparisons remain advisory, with installed automatic activation left for qualification.",
       "remaining": [
         "Freeze chronological tasks, independent graders, exact returned patch and real cost/time/resource provenance",
         "Compare roles/prompts/routing with uncertainty, regression/security gates and reversible promotion"
@@ -5731,13 +5743,13 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "23c4a4837edf73fb47baaff638b3a94caa425441c60932251eecbb29dde295c5",
+          "sha256": "19e3e3ac1d8ee4b15d35383496b1ed9898122b2ac9b33a354487d356b12d8b67",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact."
         },
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "d052e92db0848d615e57c0fd74f9227d6aedd781871602922b50c691972bb00f",
+          "sha256": "b60f6dbb35bb5b7609c99fc995505e8a6f9f88e3347ab75fa755b25e43116b53",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
         },
         {
@@ -6734,7 +6746,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "d052e92db0848d615e57c0fd74f9227d6aedd781871602922b50c691972bb00f",
+          "sha256": "b60f6dbb35bb5b7609c99fc995505e8a6f9f88e3347ab75fa755b25e43116b53",
           "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
         }
       ],
@@ -83669,14 +83681,15 @@
     },
     {
       "path": "docs/implementation/r7-5-b-budgeted-benchmark-repeats.md",
-      "sha256": "cb2068bab77c7f25b2ebef6ae70bbbf2da881d8c036785982f60b55600fd516e",
+      "sha256": "f6678803cb2940873f26c56af8085e50880ba843ac61a166e4eacc5a8b44a7e7",
       "families": [
         "evaluation",
         "models",
-        "accounting"
+        "accounting",
+        "reasoning"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "The finite host-local plan pins benchmark inputs, cadence and total call and cost ceilings. An exclusive claim precedes the existing runner, and uncertain attempts hold later dispatch. Actual timer activation, provider billing and installed live deployment qualification retain separate evidence.",
+      "assessment": "The finite host-local plan pins benchmark inputs, cadence and total call and cost ceilings. An exclusive claim precedes the existing runner, and uncertain attempts hold later dispatch. Actual timer activation, provider billing and installed live deployment qualification retain separate evidence. An optional Home worker also consumes verified ordinary-use outcomes and retains an advisory recheck through the existing repeat and outbox owners.",
       "narrative": [
         {
           "locator": "line:1-20",
@@ -83699,13 +83712,25 @@
           ]
         },
         {
-          "locator": "line:52-67",
-          "sha256": "8df08fe14b1522f481ed027c4edd7727dd6afd8e413a54f2c605eff45de51da2",
+          "locator": "line:52-68",
+          "sha256": "c57345bfcb37a02e2f5fe7aa68971bc708454b8269917260878c7ffb08fea5f2",
           "excerpt": "## Fund hosted attempts explicitly\n\nHosted schedules also need the existing provider policy, explicit prompt\ndisclosure and paid opt-in. Supply `--calls-per-run",
           "families": [
             "evaluation",
             "models",
-            "accounting"
+            "accounting",
+            "reasoning"
+          ]
+        },
+        {
+          "locator": "line:69-132",
+          "sha256": "69dde380a780a3599217e5fe9c00bcc53f0a1cf5699981c7da4032c504981029",
+          "excerpt": "## Recheck prepared-facts research during normal Home use\n\nApply database migration 66 using the normal Potbot service upgrade before\nenabling the worker. The H",
+          "families": [
+            "evaluation",
+            "models",
+            "accounting",
+            "reasoning"
           ]
         }
       ]

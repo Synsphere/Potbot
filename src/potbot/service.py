@@ -734,6 +734,16 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             *common,
             "revalidate",
         ]
+    rebenchmark = home / "rebenchmark.json"
+    if rebenchmark.is_file():
+        commands["home-rebenchmark"] = _service_command()[:2] + [
+            "scripts.benchmark_home_rechecks",
+            *common,
+            "--profile",
+            str(rebenchmark),
+            "--provider-policy",
+            policy,
+        ]
     if config.debugger_forwarding is not None:
         commands["debugger"] = _service_command()[:2] + [
             "potbot.debugging.service",
@@ -1138,6 +1148,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 config = ServiceConfig.load(config_path())
                 result["api_base_url"] = f"http://{config.host}:{config.port}/v1"
                 result["workflow_revalidation_configured"] = config.workflow_revalidation
+                result["home_rebenchmark_configured"] = (
+                    service_home() / "rebenchmark.json"
+                ).is_file()
                 result["inventory_profile_configured"] = config.inventory_profile is not None
                 try:
                     from urllib.request import urlopen

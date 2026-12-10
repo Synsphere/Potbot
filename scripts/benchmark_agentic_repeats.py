@@ -8,7 +8,7 @@ import hashlib
 import json
 import os
 import platform
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from importlib import import_module
@@ -365,7 +365,14 @@ def _outcome(root: Path, plan: dict[str, Any], run: UUID, exit_code: int) -> tup
     return "completed" if complete else "held", _digest(raw)
 
 
-def tick(directory: Path, expected_pin: str, *, now: datetime | None = None) -> dict[str, Any]:
+def tick(
+    directory: Path,
+    expected_pin: str,
+    *,
+    now: datetime | None = None,
+    before_claim: Callable[[dict[str, Any]], bool] | None = None,
+    attempt_allowed: Callable[[], bool] | None = None,
+) -> dict[str, Any]:
     root = directory.absolute()
     operation_id(expected_pin)
     raw = _bytes(root / "repeat-plan.json", MAX_PLAN)
@@ -419,12 +426,20 @@ def tick(directory: Path, expected_pin: str, *, now: datetime | None = None) -> 
             raise InvalidInputError("Repeat report directory is unavailable")
         if now is None and (datetime.now(UTC) - start) // interval != slot:
             return _status(budget, count, status="missed", slot=slot)
+        if before_claim is not None:
+            if not before_claim(plan):
+                return _status(budget, count, status="deferred", slot=slot)
+            if now is None and (datetime.now(UTC) - start) // interval != slot:
+                return _status(budget, count, status="missed", slot=slot)
         run = _slot_run_id(expected_pin, slot)
         with (root / "ledger.jsonl").open("ab") as ledger:
             _append(ledger, {"slot": slot, "run_id": str(run)})
             try:
                 result = benchmark.main(
-                    _arguments(root, plan), planned_run_id=run, emit_summary=False
+                    _arguments(root, plan),
+                    planned_run_id=run,
+                    emit_summary=False,
+                    attempt_allowed=attempt_allowed,
                 )
             except SystemExit:
                 result = 2
