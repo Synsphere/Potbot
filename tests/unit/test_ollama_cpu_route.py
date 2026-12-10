@@ -122,7 +122,7 @@ def test_cold_load_precedes_dispatch_and_generation_deadline(monkeypatch, load_h
             assert "format" not in body
             requests.append("load")
             assert not dispatches
-            clock[0] += 130.0
+            clock[0] += 280.0
             resident = True
             return httpx.Response(
                 200,
@@ -135,7 +135,7 @@ def test_cold_load_precedes_dispatch_and_generation_deadline(monkeypatch, load_h
             )
 
         requests.append("prompt")
-        assert resident and dispatches == [230.0]
+        assert resident and dispatches == [380.0]
         assert body["messages"] == [{"role": "user", "content": "Reviewed research facts"}]
         clock[0] += 12.0
         return httpx.Response(
@@ -195,6 +195,38 @@ def test_local_registry_retries_transient_read_errors_without_loading(monkeypatc
         client = HostedProviderClient(lambda _: "", http_client=http, authorize=POLICY.authorize)
         client.check_local_model(request)
     assert calls == [("GET", "/api/tags")] * 3
+
+
+def test_local_registry_recovers_when_both_reads_exceed_nine_seconds(monkeypatch):
+    clock = [100.0]
+
+    def sleep(delay):
+        clock[0] += delay
+
+    monkeypatch.setattr(
+        ollama_cpu,
+        "time",
+        SimpleNamespace(monotonic=lambda: clock[0], sleep=sleep),
+    )
+    request, _, _ = POLICY.request(SELECTION, {"prompt": "Local research"})
+    calls = []
+
+    def adapter(incoming):
+        calls.append((incoming.method, incoming.url.path))
+        first = len(calls) == 1
+        duration = 13.9 if first else 10.6
+        allowed = incoming.extensions["timeout"]["read"]
+        clock[0] += min(duration, allowed)
+        if duration > allowed:
+            raise httpx.ReadTimeout("registry read expired", request=incoming)
+        if first:
+            return httpx.Response(500)
+        return httpx.Response(200, json={"models": [{"name": SELECTION["model"], "digest": PIN}]})
+
+    with httpx.Client(transport=httpx.MockTransport(adapter)) as http:
+        client = HostedProviderClient(lambda _: "", http_client=http, authorize=POLICY.authorize)
+        client.check_local_model(request)
+    assert calls == [("GET", "/api/tags")] * 2
 
 
 def test_local_rules_do_not_enable_hosted_disclosure_or_mutable_tags():
