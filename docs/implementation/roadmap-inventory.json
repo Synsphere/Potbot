@@ -1373,6 +1373,13 @@
       "interpretation": "asset_identity_only"
     },
     {
+      "path": "docs/implementation/media/r7-3-o-prepared-workflow-facts.png",
+      "sha256": "0f5345488ee51a144f5bef1b9d5b499be025f0891fbfd2f7134c4e5983a6df3d",
+      "bytes": 35916,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/implementation/media/remote-workspace-foundation.svg",
       "sha256": "73d2ccec3f744c49b449d39626bee026d54a2d5e09e6418c6e3203da01d19358",
       "bytes": 3626,
@@ -1739,12 +1746,22 @@
     },
     {
       "path": "docs/implementation/r7-3-n-protected-workflow-review.md",
-      "sha256": "405a709aa12f7ca66d9c086d0a3b77919e44ef0ac1fbdd65295f1184aef0eba2",
-      "bytes": 3750,
+      "sha256": "e85c19c13660a80d8e9a39e277e0f26d9ffd53afbdaa971d06475201b8aae775",
+      "bytes": 3902,
       "kind": "narrative_text",
-      "text_sha256": "405a709aa12f7ca66d9c086d0a3b77919e44ef0ac1fbdd65295f1184aef0eba2",
-      "characters": 3748,
-      "lines": 40,
+      "text_sha256": "e85c19c13660a80d8e9a39e277e0f26d9ffd53afbdaa971d06475201b8aae775",
+      "characters": 3900,
+      "lines": 42,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/implementation/r7-3-o-prepared-workflow-facts.md",
+      "sha256": "64794dcce4b545fec19a087c5bc228d82ad1dbd79cb18ab07db794543393c76b",
+      "bytes": 3686,
+      "kind": "narrative_text",
+      "text_sha256": "64794dcce4b545fec19a087c5bc228d82ad1dbd79cb18ab07db794543393c76b",
+      "characters": 3686,
+      "lines": 52,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37805,7 +37822,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7058c413878e9fac62aa4c98d67be2793242b1924cc7c3423c80a2efafcf0270",
+  "review_sha256": "7b7f1950c59d4af1cae2954ed77b20978241c671888c3369ea086e61d0ae3cc5",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118678,8 +118695,8 @@
     },
     {
       "source": "docs/implementation/r7-3-n-protected-workflow-review.md",
-      "locator": "line:1-17",
-      "sha256": "49c71f050092bb61fd5393384a9f3fb5db9c7f7ba2886158f2eb47853a8d0482",
+      "locator": "line:1-19",
+      "sha256": "9c103a3f554bc3d7f23b69e0082655a64a7c732109feafc262d90970dd74c53b",
       "excerpt": "# R7.3-N Protected evaluation of production workflow prompts\n\nA protected specialist study can freeze `qwen_workflow_v1`, the same compact packet and native CPU",
       "review_families": [
         "audit",
@@ -118688,7 +118705,7 @@
     },
     {
       "source": "docs/implementation/r7-3-n-protected-workflow-review.md",
-      "locator": "line:18-26",
+      "locator": "line:20-28",
       "sha256": "2a3b59416f31575f6441780497d34736a20c81233b00633fbc18014a4532773f",
       "excerpt": "## Prepare the signed study\n\nUse the existing [protected deployment assessment](r7-3-l-protected-deployment-assessment.md), with a development-only suite and ex",
       "review_families": [
@@ -118698,12 +118715,45 @@
     },
     {
       "source": "docs/implementation/r7-3-n-protected-workflow-review.md",
-      "locator": "line:27-40",
+      "locator": "line:29-42",
       "sha256": "89bef5a44a3d4083d49876bf372873ccbb8e65e960ef3b816a8bb8373f94b5c9",
       "excerpt": "## Verified results\n\n| Check | Result |\n| --- | --- |\n| Signed fixture under the non-root evaluator | 12 paired specialist cases and 24 reviewer verdicts passed",
       "review_families": [
         "audit",
         "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-o-prepared-workflow-facts.md",
+      "locator": "line:1-15",
+      "sha256": "40575cbc04bfd5a65b00520dcd5019ca88fd9b17e81aa201ff0023f50c38678b",
+      "excerpt": "# R7.3-O Prepared facts for checked workflows\n\nPotbot's checked synthesis can prepare an answer from typed evidence before asking a model to format the response",
+      "review_families": [
+        "audit",
+        "evaluation",
+        "prompt"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-o-prepared-workflow-facts.md",
+      "locator": "line:16-30",
+      "sha256": "c4b61378a13984769b7faff0ec868d478f3b8920385b75947fd159ef2a2eac39",
+      "excerpt": "## Use the prepared profile\n\nA reviewed route can select the following recipe for structured synthesis. The run plan supplies its ordinary `answer_check` and th",
+      "review_families": [
+        "audit",
+        "evaluation",
+        "prompt"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-3-o-prepared-workflow-facts.md",
+      "locator": "line:31-52",
+      "sha256": "92bdd0d877c137fef651cb25eafaf1b67fdd7b5b916c387e34474c42824dcb52",
+      "excerpt": "## Freeze a matching comparison\n\nFreeze `qwen_workflow_v1,qwen_workflow_prepared_v1` on the same `checked_facts_v1` inputs and exact local model manifests. Potb",
+      "review_families": [
+        "audit",
+        "evaluation",
+        "prompt"
       ]
     },
     {
@@ -128955,7 +129005,7 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "persist_compilation",
-          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
+          "sha256": "6b6d6224ebb2e922b330fc643b5e3b95676e9acd2600ce8b82992dc361c9fffa",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -128985,7 +129035,7 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "checked_output_spec",
-          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
+          "sha256": "6b6d6224ebb2e922b330fc643b5e3b95676e9acd2600ce8b82992dc361c9fffa",
           "basis": "Opt-in immutable role schema binding through the existing hosted queue with independent role validation. Exact backend wire checked offline and through the local Ollama adapter. Four completed local cases with three correct answers. Live OpenAI and managed native Syn remain separate gates."
         },
         {
@@ -132010,13 +132060,13 @@
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "checked_route_binding",
-          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
+          "sha256": "6b6d6224ebb2e922b330fc643b5e3b95676e9acd2600ce8b82992dc361c9fffa",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "worker_admission_identity",
-          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
+          "sha256": "6b6d6224ebb2e922b330fc643b5e3b95676e9acd2600ce8b82992dc361c9fffa",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -132046,13 +132096,13 @@
         {
           "path": "src/potbot/models/reasoning_schema.py",
           "symbol": "ReasoningOutputSpec",
-          "sha256": "fbd3c823caf879a3a89aa24cf08a1b895e6b244fc519beb21b528a63d3c43396",
+          "sha256": "48bc9d793c2572d7a49b8aad2719f33709d36fb96cbe322a99b3fa43a2388171",
           "basis": "Opt-in immutable role schema binding through the existing hosted queue with independent role validation. Exact backend wire checked offline and through the local Ollama adapter. Four completed local cases with three correct answers. Live OpenAI and managed native Syn remain separate gates."
         },
         {
           "path": "src/potbot/models/reasoning_fact_check.py",
           "symbol": "verify_fact_answer",
-          "sha256": "8d1fc31544cb2d585d613304b5d58adb4d81fbf1b0a83987603737bc73ea136d",
+          "sha256": "7309628271d695b4d969bc93dce8c342cc591c0ad2a9075a5014b6798438258c",
           "basis": "Independent frozen numeric and count verification of retained replies, including a database completion guard and durable settlement. Two local Qwen workflows passed through a test adapter. Signed native Syn qualification and protected rollout remain open."
         },
         {
@@ -132255,7 +132305,7 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "PromptProfile",
-          "sha256": "9b37bc3b12784b988ee3aafdb9a6705a2a0e2de0334940132bd280dd57277ec4",
+          "sha256": "6f3292b88bab15b5038a1c3352f0eef714f5ddf243bfca2a34b03ae40d7833ff",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -132268,13 +132318,13 @@
         {
           "path": "src/potbot/models/prompt_compiler.py",
           "symbol": "compile_reasoning_prompt",
-          "sha256": "9b37bc3b12784b988ee3aafdb9a6705a2a0e2de0334940132bd280dd57277ec4",
+          "sha256": "6f3292b88bab15b5038a1c3352f0eef714f5ddf243bfca2a34b03ae40d7833ff",
           "basis": "Reviewed persistent baseline-only shadow decisions, authenticated separate reviewer, exact signed job binding, database-clock and revocation fencing, no replay, and explicitly opt-in syntax-only prompt evaluation. No model promotion or installed-runtime qualification."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
           "symbol": "compile_route_request",
-          "sha256": "ca0dd6bc650cc337db340d118d91c12660b890b9149295128c0535d734a0c7e9",
+          "sha256": "6b6d6224ebb2e922b330fc643b5e3b95676e9acd2600ce8b82992dc361c9fffa",
           "basis": "Reviewed frozen recipe/private facts, literal recompilation, actual worker admission-configuration identity, SQL refusal of incomplete proof and unchanged queue/budget/no-replay owners. No weight/server attestation, candidate permission or live deployment qualification."
         },
         {
@@ -132345,7 +132395,7 @@
         {
           "path": "tests/unit/test_ongoing_step_selection.py",
           "symbol": "test_saved_research_sources_keep_their_text_and_match_only_named_subjects",
-          "sha256": "711069b9857536dc5d0fdeecb8b98633875703a0afb346aef3637833d14003ec",
+          "sha256": "ed848a5101617dcef5091960e1413383fae8b1919ce4df3cc72a2f7ef6ab4db7",
           "basis": "Replays the four frozen development packets and checks provenance."
         },
         {
@@ -132457,7 +132507,7 @@
         {
           "path": "src/potbot/controller/reasoning_step_selection.py",
           "symbol": "choose_configuration",
-          "sha256": "ded087c0f95404091acd0c0c8909861dfb6fd74c7185376f81ac3307728f8b42",
+          "sha256": "e7ed9a3625c2a4e94ce3d0247cc3eb95a6dd4ed478af3065b0dce5a28f062ddb",
           "basis": "Evidence-scoped selection among independently admitted ordinary stage routes."
         }
       ],
@@ -133804,7 +133854,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "ModelTarget",
-          "sha256": "71ef85f796bac2c7fef2da75a0827f00cefeae46470bb5e20f602ae04366e8e6",
+          "sha256": "62c6ff37623fe0ef52e869570b6822629f284d731c53baee4587c936d3797c97",
           "basis": "inspected integration owner; not whole-requirement implementation proof"
         },
         {
@@ -133884,19 +133934,19 @@
         {
           "path": "src/potbot/evaluation/agentic_atomic_bench.py",
           "symbol": "validated_atomic_observations",
-          "sha256": "a1ee8b9a0ac06af65b42e8a2e6029f589618a3822e78d6f0dcae4b0d62888f30",
+          "sha256": "96c6c9833039849ba3fc4d73ee34969b5d2d28709ee9b42fbe82f0d8cc61b8e1",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
           "path": "src/potbot/evaluation/agentic_reviewers.py",
           "symbol": "build_reviewer_bundle",
-          "sha256": "d1ab3cc0de6565cae5208f4a284e8f3ba9de1451991c6c4abbddca98d3b8f975",
+          "sha256": "872d0d03170087c4eca7a422916383660c74f803c538e55660531cfee6911fcd",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
           "path": "src/potbot/evaluation/agentic_reviewers.py",
           "symbol": "calibrate_reviewers",
-          "sha256": "d1ab3cc0de6565cae5208f4a284e8f3ba9de1451991c6c4abbddca98d3b8f975",
+          "sha256": "872d0d03170087c4eca7a422916383660c74f803c538e55660531cfee6911fcd",
           "basis": "R7.3-C frozen reviewer protocol and synthetic observation/CLI acceptance. No live reviewer, gold-authority, host or routing qualification."
         },
         {
@@ -133908,7 +133958,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "returned_model_identity",
-          "sha256": "71ef85f796bac2c7fef2da75a0827f00cefeae46470bb5e20f602ae04366e8e6",
+          "sha256": "62c6ff37623fe0ef52e869570b6822629f284d731c53baee4587c936d3797c97",
           "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing."
         },
         {
@@ -133926,19 +133976,19 @@
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "freeze_atomic_experiment",
-          "sha256": "4327240cb0bac6dcce1d5ac0ec453689cc832a8c287c5daa2ec1d025f9d459fb",
+          "sha256": "2083ee358cf1061470e98850169d1cb69c72064ed74b6e72c2514ffa5ee60721",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "src/potbot/evaluation/agentic_experiments.py",
           "symbol": "audit_atomic_experiment",
-          "sha256": "4327240cb0bac6dcce1d5ac0ec453689cc832a8c287c5daa2ec1d025f9d459fb",
+          "sha256": "2083ee358cf1061470e98850169d1cb69c72064ed74b6e72c2514ffa5ee60721",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "1624dfd94e8d46f601a2b91896e3a0fc023e21420382c1de55e866f00e7c8921",
+          "sha256": "ea28e5838d595b8bb1c0ced102a4f022c19b846feece305460458fc99022faff",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
         },
         {
@@ -133956,13 +134006,13 @@
         {
           "path": "src/potbot/evaluation/agentic_ollama_transport.py",
           "symbol": "generate_ollama",
-          "sha256": "1d30853f1775ff3aee6f828ea913de1cdae255de8cae794198e924386763c2f5",
+          "sha256": "ac91c7eddeea7276e8907ff9e8b5fce9bd3c9ad6241c22e7432a0abe96362b45",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
           "path": "src/potbot/evaluation/agentic_ollama_transport.py",
           "symbol": "transport_profile",
-          "sha256": "1d30853f1775ff3aee6f828ea913de1cdae255de8cae794198e924386763c2f5",
+          "sha256": "ac91c7eddeea7276e8907ff9e8b5fce9bd3c9ad6241c22e7432a0abe96362b45",
           "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
         },
         {
@@ -134034,7 +134084,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "rubric_score",
-          "sha256": "71ef85f796bac2c7fef2da75a0827f00cefeae46470bb5e20f602ae04366e8e6",
+          "sha256": "62c6ff37623fe0ef52e869570b6822629f284d731c53baee4587c936d3797c97",
           "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules."
         },
         {
@@ -134071,13 +134121,13 @@
           "path": "src/potbot/evaluation/agentic_deployment_qualification.py",
           "symbol": "audit_deployment_qualification",
           "basis": "Checks the exact protected specialist and reviewer runs alongside independently signed device observations.",
-          "sha256": "0f0e415c7322226ac1de5eb25258cc6d58b85099ea9bcc36b8eb5893113342a3"
+          "sha256": "65998e8e979765eb22611250bfa0df1665ab82a4b5d033fa9611524de952fc1f"
         },
         {
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
           "symbol": "release_qualification_policy",
           "basis": "Binds the comparison design and the independent observer pin to the signed holdout protocol.",
-          "sha256": "ff740d976533787a4e9bb4116d6961cdf33d5fa2323d77f99602031a2dc2b539"
+          "sha256": "de0ff2de73c3b8c0222658c887281069dc62f5425997db25121e08b2bd47ddd8"
         },
         {
           "path": "src/potbot/models/qwen_workflow.py",
@@ -134089,13 +134139,13 @@
           "path": "src/potbot/evaluation/agentic_qwen.py",
           "symbol": "compile_qwen_atomic",
           "basis": "Projects explicitly supported atomic evidence and anonymous review cases with fixed recipes.",
-          "sha256": "fbbf53670649d499f733ee17fb80c4ea0e00681260398123ed45ec3b761e2491"
+          "sha256": "456206f938ac746b7c84724641e47ccb3f694c6039c4c0dfd75bf430a308b71a"
         },
         {
           "path": "src/potbot/evaluation/checked_synthesis_bench.py",
           "symbol": "compile_qwen_workflow",
           "basis": "Compiles the production-style checked synthesis packet with the same role schema.",
-          "sha256": "8e4322f4f9a1b5c7f3e380f6b8a2db3f269e2fe2db2df06b78adf9623f0dc73c"
+          "sha256": "33d7684be7572b2472afbd7f186d43a567750719df80585e6cedd35dd58bd24a"
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
@@ -134107,13 +134157,13 @@
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
           "symbol": "qualification_policy",
           "basis": "Pins the production specialist and blind reviewer variants together in a signed design.",
-          "sha256": "ff740d976533787a4e9bb4116d6961cdf33d5fa2323d77f99602031a2dc2b539"
+          "sha256": "de0ff2de73c3b8c0222658c887281069dc62f5425997db25121e08b2bd47ddd8"
         },
         {
           "path": "src/potbot/evaluation/checked_synthesis_bench.py",
           "symbol": "_compile_qwen_workflow_review",
           "basis": "Projects a blind checked comparison into a native CPU request with an A or B schema.",
-          "sha256": "8e4322f4f9a1b5c7f3e380f6b8a2db3f269e2fe2db2df06b78adf9623f0dc73c"
+          "sha256": "33d7684be7572b2472afbd7f186d43a567750719df80585e6cedd35dd58bd24a"
         }
       ],
       "tests": [
@@ -134446,7 +134496,7 @@
           "path": "tests/unit/test_qwen_workflow.py",
           "symbol": "test_normal_workflow_and_its_benchmark_send_the_same_prompt_and_api_settings",
           "basis": "Checks matching production and benchmark chat requests across all three tags.",
-          "sha256": "9b4df24d84c1b4cbcea09c67ab68723cf4fd1f6844471033f449625e31051616"
+          "sha256": "ef85bd8f1dc280383e040d8fcbc138ccabd173d646fefaa0f6111d8e3891e8ef"
         },
         {
           "path": "tests/unit/test_agentic_deployment_qualification.py",

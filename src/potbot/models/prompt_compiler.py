@@ -251,7 +251,9 @@ def compile_reasoning_prompt(
             raise InvalidInputError("Subject evidence requires a model-aware synthesis recipe")
     elif context_profile == EVIDENCE_FIRST_BRANCHES:
         if role not in _EVIDENCE_FIRST_INSTRUCTIONS or variant != ROLE_SCHEMA_VARIANT:
-            raise InvalidInputError("Evidence-first branches require a structured early research role")
+            raise InvalidInputError(
+                "Evidence-first branches require a structured early research role"
+            )
     elif context_profile is not None and (
         context_profile not in (CHECKED_STEP_FEEDBACK, CHECKED_FACTS_ONLY, CHECKED_FACTS_PREPARED)
         or role != "synthesizer"
@@ -334,9 +336,7 @@ def compile_reasoning_prompt(
                 profile.family, "Follow the native installed protocol."
             )
         if variant in {"model_role", ROLE_SCHEMA_VARIANT}:
-            system += (
-                " For this role, prioritize evidence quality over verbosity and avoid duplicate work. "
-            )
+            system += " For this role, prioritize evidence quality over verbosity and avoid duplicate work. "
     version = _PROMPT_VERSION
     if output_contract == "json_object_v1" and context_profile != EVIDENCE_FIRST_BRANCHES:
         version = "model-aware-reasoning-json-object-v1"

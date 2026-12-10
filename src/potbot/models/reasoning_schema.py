@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Final
 
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.reasoning_fact_check import fact_answer_schema, fact_check
 
-ROLE_SCHEMA_VARIANT = "model_role_schema_v1"
+ROLE_SCHEMA_VARIANT: Final = "model_role_schema_v1"
 ROLE_SCHEMA_PROMPT_VERSION = "model-aware-reasoning-role-schema-v1"
 PAIRWISE_REVIEWER_ROLE = "pairwise_reviewer"
 PAIRWISE_FACT_REVIEWER_ROLE = "pairwise_fact_reviewer"

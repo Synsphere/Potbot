@@ -104,6 +104,7 @@ def _fact_pair(case: RoleCase, control: dict[str, Any]) -> tuple[str, str]:
         wrong = strict_json(negative, max_output_bytes=65536)
     else:
         raise InvalidInputError("The first signed negative control must fail the fact check")
+    assert isinstance(wrong, dict)
     if check["kind"] == "counts":
         _require(
             all(value <= len(check["values"]) for value in wrong["counts"].values()),
@@ -537,8 +538,9 @@ def calibrate_reviewers(
         document, suite, models, variants=variants, repeat=repeat
     )
     source_layers = set(bundle.get("subject_model_layers", {}).values())
-    for row in indexed.values():
-        process = row.ollama_deployment.process_memory if row.ollama_deployment else None
+    for observation in indexed.values():
+        deployment = observation.ollama_deployment
+        process = deployment.process_memory if deployment else None
         _require(
             process is None or process.model_layer_sha256 not in source_layers,
             "The reviewer used an observed source model layer",

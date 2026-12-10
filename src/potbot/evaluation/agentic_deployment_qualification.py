@@ -313,6 +313,7 @@ def audit_deployment_qualification(
         and PROCESS_PROFILE_KEY in plan,
         "Qualification needs a signed protected holdout with a frozen process profile",
     )
+    assert isinstance(holdout, dict)
     blockers: list[str] = []
     specialist = _specialist_checks(policy, plan, report, audit, suite, models, blockers)
     specialist["runner_coverage"] = _runner_coverage(

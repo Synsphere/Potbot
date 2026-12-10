@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Literal, cast
+from typing import TYPE_CHECKING, Any, Literal
 
 from potbot.domain.errors import DomainError, InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
@@ -201,7 +201,7 @@ def compile_checked(model: str, case: RoleCase, arm: str) -> CheckedPrompt:
             role="synthesizer",
             task=case.task,
             context=context,
-            variant=cast(PromptVariant, ROLE_SCHEMA_VARIANT),
+            variant=ROLE_SCHEMA_VARIANT,
             output_contract="json_object_v1",
             context_profile=CHECKED_STEP_FEEDBACK,
         )

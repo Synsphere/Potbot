@@ -123,7 +123,9 @@ def prompt_recipe(value: object) -> dict[str, Any]:
             or type(study["max_output_tokens"]) is not int
             or study["max_output_tokens"] < 1
         ):
-            raise InvalidInputError("A protected study preference needs an exact checked role scope")
+            raise InvalidInputError(
+                "A protected study preference needs an exact checked role scope"
+            )
         for key in identities:
             operation_id(study[key])
     # Validate via the same compiler, including role/output-contract compatibility.

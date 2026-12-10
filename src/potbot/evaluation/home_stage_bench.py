@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import random
 import re
-from typing import Any
+from typing import Any, Literal
 
 from potbot.controller.reasoning_result_contracts import validate_reasoning_output
 from potbot.domain.errors import DomainError, InvalidInputError
@@ -14,7 +14,8 @@ from potbot.models.qwen_workflow import compact_qwen_packet
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT, ReasoningOutputSpec
 from potbot.models.research_step import RESEARCH_FACTS
 
-ROLES = ("hypothesis_generator", "critic")
+HomeStageRole = Literal["hypothesis_generator", "critic"]
+ROLES: tuple[HomeStageRole, ...] = ("hypothesis_generator", "critic")
 PROFILE = "grounded_checked_research_v1"
 _REF = re.compile(r"\bR[A-Z][0-9]{2}\b")
 
@@ -137,7 +138,7 @@ def stage_cases(*, seed: int, count: int, prepared: bool = False) -> list[dict[s
 
 def benchmark_input(
     model: str,
-    role: str,
+    role: HomeStageRole,
     case: dict[str, Any],
     *,
     ollama_layout: bool,
