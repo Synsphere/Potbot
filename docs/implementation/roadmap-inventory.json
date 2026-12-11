@@ -1516,12 +1516,12 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "a16a706cc8f66443ffd95b3d98db33c46c705899b2790c8049990f5fec07f918",
-      "bytes": 2872,
+      "sha256": "7c4c84b1b184327f00b237436bff0434a34404a657b3291e3b2b71ddc8ce2d50",
+      "bytes": 4456,
       "kind": "narrative_text",
-      "text_sha256": "a16a706cc8f66443ffd95b3d98db33c46c705899b2790c8049990f5fec07f918",
-      "characters": 2867,
-      "lines": 54,
+      "text_sha256": "7c4c84b1b184327f00b237436bff0434a34404a657b3291e3b2b71ddc8ce2d50",
+      "characters": 4451,
+      "lines": 81,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2356,11 +2356,11 @@
     },
     {
       "path": "docs/implementation/unified-development-roadmap.md",
-      "sha256": "3ecd61ea09c1f04c4ab6f46256355ff5f2326969ecb4eaddfff7d89d5a1b8d2b",
-      "bytes": 46207,
+      "sha256": "a22bee697990059afa7a1b25d9a9d3c961e65c4fd045acac2b25013bc6352744",
+      "bytes": 46288,
       "kind": "narrative_text",
-      "text_sha256": "3ecd61ea09c1f04c4ab6f46256355ff5f2326969ecb4eaddfff7d89d5a1b8d2b",
-      "characters": 46047,
+      "text_sha256": "a22bee697990059afa7a1b25d9a9d3c961e65c4fd045acac2b25013bc6352744",
+      "characters": 46128,
       "lines": 425,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -35559,10 +35559,10 @@
       "legacy_id": "U13",
       "source": "docs/implementation/unified-development-roadmap.md",
       "id": "U13",
-      "title": "Next.js operator frontend",
+      "title": "Operator frontend",
       "locator": "line:268",
       "source_claim": "requirements_only",
-      "requirement_sha256": "61130383fd5028063cb79292776e3db7c15abb9d82b934f4fc4ccaff5e813962",
+      "requirement_sha256": "61f7d35797e9f538ecf315788db06b9431eb802953aa6cc0f572496a46702762",
       "unified_owners": [
         "U13"
       ],
@@ -35596,7 +35596,7 @@
         "Require real selected installed-host/runtime and independently reviewed vendor/task outcomes; controlled peers and source inspection do not satisfy those gates.",
         "Run the implemented qualification and receipt-only recovery commands on each selected installed native host and exact MCP vendor/task profile; retain independently reviewed passing task reports plus failure, interruption, revocation and changed-identity evidence. Keep broader semantic retrieval and ecosystem interoperability open."
       ],
-      "next_action": "Continue R7.2 admitted atomic task scheduling through existing operation discovery, selected execution, graph and budget owners, then R7.3-R7.6 agentic evaluation and routing. New Syn integration, custody/enrollment rollout, transport cutovers and independent Agent installations are deferred at the user's request until Syn is ready for a release; resume by pinning and qualifying the released package. Existing authority checks remain enforced. Live research/provider/account quality, aggregate rate coordination, installed PDF/native host qualification and broader G07 formats retain separate gates. The historical U00 next milestone remains U01-A.",
+      "next_action": "Continue R7.2 admitted atomic task scheduling through existing operation discovery, selected execution, graph and budget owners, then R7.3-R7.6 agentic evaluation and routing. New Syn integration, custody/enrollment rollout, transport cutovers and independent Agent installations are deferred at the user's request until Syn is ready for a release; resume by pinning and qualifying the released package. Existing authority checks remain enforced. Live research/provider/account quality, aggregate rate coordination, installed PDF/native host qualification and broader G07 formats retain separate gates. The historical U00 next milestone remains U01-A. Qualify the same durable research run across Qt and the web workbench.",
       "review_families": [
         "catalogue",
         "durable",
@@ -35625,7 +35625,7 @@
         "U14",
         "U16"
       ],
-      "assessment": "Requirement: Next.js operator frontend. Existing workspace/panel/chat/transfer foundations now include the full U04-E check/launch/owned monitoring/cancel/result workflow with stable mutation recovery. Durable chat inference, PTY reconnect, graph push and every-agent load remain incomplete. U04-A adds the complete portable skill workshop, bounded resource review/download and durable scoped mutation recovery; rendered host, inference/PTY/graph and every-agent UI gates remain separate. U04-X follow-on: completes the executable maintenance workbench with exact source/build/promotion decisions, retained uncertain requests and verified host progress; rendered-browser and other UI programme gates remain independent. U04-D follow-on: adds the complete /discover operator workflow, exact scoped uncertainty recovery and existing-owner selection links; rendered-browser and wider UI programme gates remain independent. U04-M follow-on: adds the /discover/mcp current binding/catalogue/reference/control/recovery workbench with strict actual HTTP projections; rendered installed-host acceptance remains separate. U04-Q follow-on: adds the scoped suite, attempt, safe case and retained report workbench with exact requests and GET-only monitoring; rendered installed-host acceptance remains separate. U04-S follow-on: adds the scoped task-context/search/result/selection workbench, strict actual HTTP DTOs, exact recovery and bounded GET monitoring; installed-host visual acceptance remains separate. U04-T follow-on: adds exact selected-task check/launch review, job resume/events, distinct assertion outcomes, bounded artifacts and strict original-command recovery; rendered installed-host acceptance remains separate. T05-A follow-on: adds the complete operator research workbench, exact workspace-scoped history, reviewed disclosure and durable original-command recovery; rendered installed-host acceptance remains separate. T05-B/R7.1 follow-on: Research UI presents original specialist observations and strict native reservation parity; passive graph projection handles interrupted runs without exposing raw temporal context."
+      "assessment": "Requirement: Next.js operator frontend. Existing workspace/panel/chat/transfer foundations now include the full U04-E check/launch/owned monitoring/cancel/result workflow with stable mutation recovery. Durable chat inference, PTY reconnect, graph push and every-agent load remain incomplete. U04-A adds the complete portable skill workshop, bounded resource review/download and durable scoped mutation recovery; rendered host, inference/PTY/graph and every-agent UI gates remain separate. U04-X follow-on: completes the executable maintenance workbench with exact source/build/promotion decisions, retained uncertain requests and verified host progress; rendered-browser and other UI programme gates remain independent. U04-D follow-on: adds the complete /discover operator workflow, exact scoped uncertainty recovery and existing-owner selection links; rendered-browser and wider UI programme gates remain independent. U04-M follow-on: adds the /discover/mcp current binding/catalogue/reference/control/recovery workbench with strict actual HTTP projections; rendered installed-host acceptance remains separate. U04-Q follow-on: adds the scoped suite, attempt, safe case and retained report workbench with exact requests and GET-only monitoring; rendered installed-host acceptance remains separate. U04-S follow-on: adds the scoped task-context/search/result/selection workbench, strict actual HTTP DTOs, exact recovery and bounded GET monitoring; installed-host visual acceptance remains separate. U04-T follow-on: adds exact selected-task check/launch review, job resume/events, distinct assertion outcomes, bounded artifacts and strict original-command recovery; rendered installed-host acceptance remains separate. T05-A follow-on: adds the complete operator research workbench, exact workspace-scoped history, reviewed disclosure and durable original-command recovery; rendered installed-host acceptance remains separate. T05-B/R7.1 follow-on: Research UI presents original specialist observations and strict native reservation parity; passive graph projection handles interrupted runs without exposing raw temporal context. U13 now includes explicit Python Qt parity for checked research and controlled operations."
     },
     {
       "key": "unified:U14",
@@ -37822,7 +37822,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "39f1d4a0665d4beaae57147a34df78c3dbea7678329c2ec516b90a3e0e34983a",
+  "review_sha256": "a327fe76a63b54b766d9780c12d264fc89cb26ed454c343ad89bef0c5b84b6db",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -117619,12 +117619,24 @@
     },
     {
       "source": "docs/implementation/native-desktop-m1.md",
-      "locator": "line:47-54",
-      "sha256": "546b7cc9c088ee88724ee65ad8b966f1ed5a8b0de26b468a8ecb37d2bc03fa8f",
+      "locator": "line:47-55",
+      "sha256": "1033bae8e8a146056285b15a78f52ae68d377550b421be3ffda98a121cd96193",
       "excerpt": "## Next milestones\n\n1. Move native chat/session history and reasoning graph views into Qt.\n2. Add native application inventory and launch controls.\n3. Reuse the",
       "review_families": [
         "frontend",
         "recovery"
+      ]
+    },
+    {
+      "source": "docs/implementation/native-desktop-m1.md",
+      "locator": "line:56-81",
+      "sha256": "e0e6c622c01103eb59a5deaec6c6229113a4954387a90ef155a91e81b1cca3a7",
+      "excerpt": "## Python desktop workbench parity\n\n**Planned under U13.** Bring the Python Qt client up to the web workbench's\nsupported operator workflows using the same Home",
+      "review_families": [
+        "frontend",
+        "reasoning",
+        "research",
+        "evaluation"
       ]
     },
     {
@@ -123502,7 +123514,7 @@
     {
       "source": "docs/implementation/unified-development-roadmap.md",
       "locator": "line:251-272",
-      "sha256": "3a83e4a3a3332d3ef4289fcfc3504ed4ab122ebf1cf45fdf94886f89bda19cce",
+      "sha256": "560825ea849163938db0666137a7fc6d5db53b76a2a0e0c85b47ceed0017ae90",
       "excerpt": "## Unified work packages\n\n| ID | Workstream | Remaining / qualification scope | Modernization | Dependencies |\n|---|---|---|---|---|\n| U00 | Repository audit an",
       "review_families": [
         "audit",

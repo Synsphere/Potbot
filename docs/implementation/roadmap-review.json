@@ -73150,13 +73150,13 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "a16a706cc8f66443ffd95b3d98db33c46c705899b2790c8049990f5fec07f918",
+      "sha256": "7c4c84b1b184327f00b237436bff0434a34404a657b3291e3b2b71ddc8ce2d50",
       "families": [
         "frontend",
         "recovery"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate.",
+      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work.",
       "narrative": [
         {
           "locator": "line:1-26",
@@ -73186,12 +73186,23 @@
           ]
         },
         {
-          "locator": "line:47-54",
-          "sha256": "546b7cc9c088ee88724ee65ad8b966f1ed5a8b0de26b468a8ecb37d2bc03fa8f",
+          "locator": "line:47-55",
+          "sha256": "1033bae8e8a146056285b15a78f52ae68d377550b421be3ffda98a121cd96193",
           "excerpt": "## Next milestones\n\n1. Move native chat/session history and reasoning graph views into Qt.\n2. Add native application inventory and launch controls.\n3. Reuse the",
           "families": [
             "frontend",
             "recovery"
+          ]
+        },
+        {
+          "locator": "line:56-81",
+          "sha256": "e0e6c622c01103eb59a5deaec6c6229113a4954387a90ef155a91e81b1cca3a7",
+          "excerpt": "## Python desktop workbench parity\n\n**Planned under U13.** Bring the Python Qt client up to the web workbench's\nsupported operator workflows using the same Home",
+          "families": [
+            "frontend",
+            "reasoning",
+            "research",
+            "evaluation"
           ]
         }
       ]
@@ -77354,7 +77365,7 @@
     },
     {
       "path": "docs/implementation/unified-development-roadmap.md",
-      "sha256": "3ecd61ea09c1f04c4ab6f46256355ff5f2326969ecb4eaddfff7d89d5a1b8d2b",
+      "sha256": "a22bee697990059afa7a1b25d9a9d3c961e65c4fd045acac2b25013bc6352744",
       "families": [
         "audit",
         "durable",
@@ -77366,7 +77377,7 @@
         "syn-release"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate.",
+      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work.",
       "narrative": [
         {
           "locator": "line:1-44",
@@ -77430,7 +77441,7 @@
         },
         {
           "locator": "line:251-272",
-          "sha256": "3a83e4a3a3332d3ef4289fcfc3504ed4ab122ebf1cf45fdf94886f89bda19cce",
+          "sha256": "560825ea849163938db0666137a7fc6d5db53b76a2a0e0c85b47ceed0017ae90",
           "excerpt": "## Unified work packages\n\n| ID | Workstream | Remaining / qualification scope | Modernization | Dependencies |\n|---|---|---|---|---|\n| U00 | Repository audit an",
           "families": [
             "audit",
@@ -92986,7 +92997,7 @@
     },
     {
       "key": "unified:U13",
-      "requirement_sha256": "61130383fd5028063cb79292776e3db7c15abb9d82b934f4fc4ccaff5e813962",
+      "requirement_sha256": "61f7d35797e9f538ecf315788db06b9431eb802953aa6cc0f572496a46702762",
       "families": [
         "catalogue",
         "durable",
@@ -92999,8 +93010,8 @@
         "tool-upgrade"
       ],
       "status": "partial",
-      "assessment": "Requirement: Next.js operator frontend. Existing workspace/panel/chat/transfer foundations now include the full U04-E check/launch/owned monitoring/cancel/result workflow with stable mutation recovery. Durable chat inference, PTY reconnect, graph push and every-agent load remain incomplete. U04-A adds the complete portable skill workshop, bounded resource review/download and durable scoped mutation recovery; rendered host, inference/PTY/graph and every-agent UI gates remain separate. U04-X follow-on: completes the executable maintenance workbench with exact source/build/promotion decisions, retained uncertain requests and verified host progress; rendered-browser and other UI programme gates remain independent. U04-D follow-on: adds the complete /discover operator workflow, exact scoped uncertainty recovery and existing-owner selection links; rendered-browser and wider UI programme gates remain independent. U04-M follow-on: adds the /discover/mcp current binding/catalogue/reference/control/recovery workbench with strict actual HTTP projections; rendered installed-host acceptance remains separate. U04-Q follow-on: adds the scoped suite, attempt, safe case and retained report workbench with exact requests and GET-only monitoring; rendered installed-host acceptance remains separate. U04-S follow-on: adds the scoped task-context/search/result/selection workbench, strict actual HTTP DTOs, exact recovery and bounded GET monitoring; installed-host visual acceptance remains separate. U04-T follow-on: adds exact selected-task check/launch review, job resume/events, distinct assertion outcomes, bounded artifacts and strict original-command recovery; rendered installed-host acceptance remains separate. T05-A follow-on: adds the complete operator research workbench, exact workspace-scoped history, reviewed disclosure and durable original-command recovery; rendered installed-host acceptance remains separate. T05-B/R7.1 follow-on: Research UI presents original specialist observations and strict native reservation parity; passive graph projection handles interrupted runs without exposing raw temporal context.",
-      "next_action": "Continue R7.2 admitted atomic task scheduling through existing operation discovery, selected execution, graph and budget owners, then R7.3-R7.6 agentic evaluation and routing. New Syn integration, custody/enrollment rollout, transport cutovers and independent Agent installations are deferred at the user's request until Syn is ready for a release; resume by pinning and qualifying the released package. Existing authority checks remain enforced. Live research/provider/account quality, aggregate rate coordination, installed PDF/native host qualification and broader G07 formats retain separate gates. The historical U00 next milestone remains U01-A."
+      "assessment": "Requirement: Next.js operator frontend. Existing workspace/panel/chat/transfer foundations now include the full U04-E check/launch/owned monitoring/cancel/result workflow with stable mutation recovery. Durable chat inference, PTY reconnect, graph push and every-agent load remain incomplete. U04-A adds the complete portable skill workshop, bounded resource review/download and durable scoped mutation recovery; rendered host, inference/PTY/graph and every-agent UI gates remain separate. U04-X follow-on: completes the executable maintenance workbench with exact source/build/promotion decisions, retained uncertain requests and verified host progress; rendered-browser and other UI programme gates remain independent. U04-D follow-on: adds the complete /discover operator workflow, exact scoped uncertainty recovery and existing-owner selection links; rendered-browser and wider UI programme gates remain independent. U04-M follow-on: adds the /discover/mcp current binding/catalogue/reference/control/recovery workbench with strict actual HTTP projections; rendered installed-host acceptance remains separate. U04-Q follow-on: adds the scoped suite, attempt, safe case and retained report workbench with exact requests and GET-only monitoring; rendered installed-host acceptance remains separate. U04-S follow-on: adds the scoped task-context/search/result/selection workbench, strict actual HTTP DTOs, exact recovery and bounded GET monitoring; installed-host visual acceptance remains separate. U04-T follow-on: adds exact selected-task check/launch review, job resume/events, distinct assertion outcomes, bounded artifacts and strict original-command recovery; rendered installed-host acceptance remains separate. T05-A follow-on: adds the complete operator research workbench, exact workspace-scoped history, reviewed disclosure and durable original-command recovery; rendered installed-host acceptance remains separate. T05-B/R7.1 follow-on: Research UI presents original specialist observations and strict native reservation parity; passive graph projection handles interrupted runs without exposing raw temporal context. U13 now includes explicit Python Qt parity for checked research and controlled operations.",
+      "next_action": "Continue R7.2 admitted atomic task scheduling through existing operation discovery, selected execution, graph and budget owners, then R7.3-R7.6 agentic evaluation and routing. New Syn integration, custody/enrollment rollout, transport cutovers and independent Agent installations are deferred at the user's request until Syn is ready for a release; resume by pinning and qualifying the released package. Existing authority checks remain enforced. Live research/provider/account quality, aggregate rate coordination, installed PDF/native host qualification and broader G07 formats retain separate gates. The historical U00 next milestone remains U01-A. Qualify the same durable research run across Qt and the web workbench."
     },
     {
       "key": "unified:U14",
