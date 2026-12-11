@@ -122,6 +122,7 @@ def checked_home(
     answer = {}
     cutoff = False
     foreground_calls = []
+    foreground_system_messages = []
 
     def response():
         packet = _fixture_packet(routed.requests[-1])
@@ -156,6 +157,9 @@ def checked_home(
         assert "prepared_answer" in json.loads(prompt.split("Input data (JSON)\n", 1)[1])["context"]
         assert set(body["format"]["properties"]) == {"counts"}
         foreground_calls.append(body["model"])
+        foreground_system_messages.append(
+            next(row["content"] for row in body["messages"] if row["role"] == "system")
+        )
         return httpx.Response(
             200,
             json={
@@ -215,7 +219,16 @@ def checked_home(
             _queue_current_stage(routed, run, role)
             _worker(routed, "failed" if cutoff and role == ROLES[-1] else "succeeded")
             final = _advance(routed, run)
-        assert final["state"] == ("completed" if correct else "blocked")
+        if length_limit:
+            assert final["state"] == "active" and final["token_limit"] == "retry_in_progress"
+            retry = _queue_current_stage(routed, run, ROLES[-1])
+            assert _worker(routed, "failed")["id"] == retry["job_id"]
+            final = _advance(routed, run)
+            assert final["state"] == "active" and final["token_limit"] == "retry_exhausted"
+            assert "shortest complete answer" not in foreground_system_messages[-2]
+            assert "shortest complete answer" in foreground_system_messages[-1]
+        else:
+            assert final["state"] == ("completed" if correct else "blocked")
         return final
 
     anchor, facts = begin(1)

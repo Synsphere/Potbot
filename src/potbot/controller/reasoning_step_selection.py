@@ -134,7 +134,8 @@ def recent_grades(
         FROM recent h JOIN model_route_decisions d ON d.workspace_id=%s AND d.principal_id=%s
             AND d.episode_id=h.episode_id AND d.contract_revision_id=h.contract_revision_id
             AND d.policy_id=(h.plan->'stages'->%s->>'policy_id')::uuid
-            AND d.allocation_key='rrun-v1:'||h.id::text||':'||%s::text
+            AND d.allocation_key=routed_reasoning_effective_key(
+                d.workspace_id,d.principal_id,h.id,%s::int,d.policy_id::text)
         JOIN model_route_policies p ON p.workspace_id=d.workspace_id AND p.id=d.policy_id
             AND d.epoch=p.epoch AND d.review_id=model_route_current(p.workspace_id,p.id)
         LEFT JOIN model_route_outcome_reviews v ON v.workspace_id=d.workspace_id AND v.decision_id=d.id AND v.policy_id=d.policy_id
@@ -147,6 +148,7 @@ def recent_grades(
             AND i.result->>'finish_reason'='stop' AND i.result->>'model'=j.selected_models->0->>'model'
             AND i.result->>'provider'=j.selected_models->0->>'provider' AND i.result->>'role'=j.selected_models->0->>'role'
         LEFT JOIN budget_usage u ON (u.workspace_id,u.episode_id,u.reservation_id)=(i.workspace_id,d.episode_id,i.reservation_id)
+            AND right(d.allocation_key,6)<>':retry'
         WHERE c.facts IS NOT NULL AND NOT (c.facts->'context' ? 'operator_constraints')
         ORDER BY COALESCE(v.created_at,h.updated_at) DESC,d.id DESC""",
         (

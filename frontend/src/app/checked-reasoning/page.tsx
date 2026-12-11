@@ -15,6 +15,11 @@ type Plan = { name: string; text: string; data: Record<string, unknown> };
 const endpoint = "/api/ui/checked-reasoning";
 const sameOrigin = { cache: "no-store", credentials: "same-origin" } as const;
 const workspaceHeader = (id: string) => ({ "X-Potbot-Workspace": id });
+const tokenLimitMessage = {
+  retry_available: "The stage reached its output token limit. A shorter retry is available.",
+  retry_in_progress: "This stage is using a shorter prompt under the same limits.",
+  retry_exhausted: "The shorter retry also reached its output limit. You can interrupt this run or start a shorter investigation.",
+};
 
 function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: string; initialRun: string }) {
   const [runId, setRunId] = useState(initialRun);
@@ -80,13 +85,14 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
   const canGuide = status?.state === "active" && (status.stage_index === 1 || status.stage_index === 2) &&
     status.decision_id === null && status.check_job_id === null && status.job_id === null && !status.operator_constraints;
   const unsavedGuidance = canGuide && guidanceDraft.length > 0;
+  const canAdvance = status?.state === "active" && status.token_limit !== "retry_exhausted" && !unsavedGuidance;
   const constraints = guidanceConstraints(guidanceDraft.split("\n"));
 
   async function request(action: Action | "status" | "result") {
     if (pending.current || !UUID.test(runId) || !principal) return;
     const mutation = action !== "status" && action !== "result";
     const body = action === "start" && plan && !status ? { confirm: true, plan: plan.data } :
-      action === "advance" && status?.state === "active" && !unsavedGuidance ? { confirm: true, expected_stage: status.stage_index } :
+      action === "advance" && canAdvance ? { confirm: true, expected_stage: status.stage_index } :
       action === "guide" && canGuide && constraints ? { confirm: true, expected_stage: status.stage_index, constraints } :
       action === "interrupt" && status?.state === "active" ? { confirm: true } : null;
     if (mutation) {
@@ -171,6 +177,7 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
       <div className={styles.body}>
         {status ? <>
           <p><strong>{status.state}</strong>{status.error_code && <> · {status.error_code.replaceAll("_", " ")}</>}</p>
+          {status.token_limit && <p role="status">{tokenLimitMessage[status.token_limit]}</p>}
           <ol>{REASONING_ROLE_LABELS.map((label, index) => <li key={label}
             aria-current={index === status.stage_index ? "step" : undefined}>
             {label} · {status.completed[index] ? "Completed" : index === status.stage_index ? status.state : "Pending"}
@@ -205,8 +212,10 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
           </fieldset>}
           <div className={styles.actions}>
             {status.state === "active" && <>
-              <button type="button" className={styles.primary} disabled={!mayMutate || unsavedGuidance}
-                onClick={() => void request("advance")}>Advance checked stage</button>
+              <button type="button" className={styles.primary} disabled={!mayMutate || !canAdvance}
+                onClick={() => void request("advance")}>
+                {status.token_limit === "retry_available" ? "Retry with shorter prompt" : "Advance checked stage"}
+              </button>
               <button type="button" className={styles.danger} disabled={!mayMutate}
                 onClick={() => void request("interrupt")}>Interrupt run</button>
             </>}

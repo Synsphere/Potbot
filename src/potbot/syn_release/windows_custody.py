@@ -55,6 +55,8 @@ CUSTODY_ENVIRONMENT = (
 )
 REQUIRED_MARKER = "POTBOT_WINDOWS_HOST_CUSTODY_REQUIRED"
 
+_WSL_CUSTODY_STARTUP_SECONDS = 90
+
 _QUIESCE_WINDOWS_LIFETIME = r"""& {
 $ErrorActionPreference = 'Stop'
 $InstallationId = 'POTBOT_INSTALLATION_ID'
@@ -131,16 +133,27 @@ def _quiesce_windows_lifetime(manager: WslOperatorHost) -> None:
     # Retire that exact managed unit before the live parent authority owns the vault.
     environment = windows_environment()
     unit = "potbot-syn-operator.service"
-    active = subprocess.run(
-        manager.command("/usr/bin/systemctl", ["--user", "is-active", "--quiet", unit]),
-        env=environment,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        timeout=10,
-        check=False,
-    )
-    if active.returncode == 0:
+    command = manager.command("/usr/bin/systemctl", ["--user", "is-active", "--quiet", unit])
+    deadline = time.monotonic() + _WSL_CUSTODY_STARTUP_SECONDS
+    state = 1
+    # A cold guest can accept commands before systemd has started the user bus.
+    for attempt in range(3):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            break
+        state = subprocess.run(
+            command,
+            env=environment,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=remaining,
+            check=False,
+        ).returncode
+        if state != 1 or attempt == 2:
+            break
+        time.sleep(min(1, max(0, deadline - time.monotonic())))
+    if state == 0:
         stopped = subprocess.run(
             manager.command("/usr/bin/systemctl", ["--user", "stop", unit]),
             env=environment,
@@ -152,7 +165,7 @@ def _quiesce_windows_lifetime(manager: WslOperatorHost) -> None:
         )
         if stopped.returncode:
             raise CapabilityUnavailableError("Retired managed WSL operator service did not stop")
-    elif active.returncode not in {3, 4}:
+    elif state not in {3, 4}:
         raise CapabilityUnavailableError(
             "Retired managed WSL operator service state is unavailable"
         )
@@ -664,7 +677,7 @@ def _wsl_network_identity(manager: WslOperatorHost) -> tuple[str, str]:
 
     raw = run_host(
         manager.command("/usr/bin/python3.12", ["-I", "-B", "-c", _WSL_NETWORK_IDENTITY]),
-        timeout=20,
+        timeout=_WSL_CUSTODY_STARTUP_SECONDS,
     )
     try:
         value = json.loads(raw)
@@ -699,6 +712,8 @@ def _install_parent_client(manager: WslOperatorHost) -> str:
             DISTRO,
             "--user",
             "root",
+            "--cd",
+            "/",
             "--exec",
             "/usr/bin/python3.12",
             "-I",
@@ -710,7 +725,7 @@ def _install_parent_client(manager: WslOperatorHost) -> str:
         ],
         input=payload,
         capture_output=True,
-        timeout=30,
+        timeout=_WSL_CUSTODY_STARTUP_SECONDS,
         check=False,
         env=windows_environment(),
     )

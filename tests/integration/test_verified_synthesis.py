@@ -85,17 +85,26 @@ def _plan_for(r, answer_check, *, context_profile=None):
 
 
 @pytest.mark.parametrize(
-    "answer_check, model_output, correct",
+    "answer_check, model_output, correct, capped",
     [
-        (USB, {"record_id": "blue", "capacity": 32, "cost": 5}, False),
-        (USB, {"record_id": "green", "capacity": 32, "cost": 7}, True),
-        (COUNTS, {"counts": {"ready": 3, "held": 1, "blocked": 1}}, True),
-        (COUNTS, {"counts": {"ready": 2, "held": 2, "blocked": 1}}, False),
+        (USB, {"record_id": "blue", "capacity": 32, "cost": 5}, False, False),
+        (USB, {"record_id": "green", "capacity": 32, "cost": 7}, True, False),
+        (COUNTS, {"counts": {"ready": 3, "held": 1, "blocked": 1}}, True, False),
+        (COUNTS, {"counts": {"ready": 2, "held": 2, "blocked": 1}}, False, False),
+        (COUNTS, {"counts": {"ready": 3, "held": 1, "blocked": 1}}, True, True),
+        (COUNTS, {"counts": {"ready": 2, "held": 2, "blocked": 1}}, False, True),
     ],
-    ids=["invented-capacity", "eligible-cheapest", "exact-counts", "wrong-distribution"],
+    ids=[
+        "invented-capacity",
+        "eligible-cheapest",
+        "exact-counts",
+        "wrong-distribution",
+        "correct-after-token-limit",
+        "wrong-after-token-limit",
+    ],
 )
 def test_verified_synthesis_uses_frozen_facts_and_preserves_settlement(
-    routed, monkeypatch, answer_check, model_output, correct
+    routed, monkeypatch, answer_check, model_output, correct, capped
 ):
     service = RoutedReasoning(routed.env.db)
     run_id = uuid4()
@@ -125,6 +134,10 @@ def test_verified_synthesis_uses_frozen_facts_and_preserves_settlement(
             assert sent == {"strict": True, "name": fixed.name, "schema": fixed.schema()}
             assert Draft202012Validator(sent["schema"]).is_valid(model_output)
             observed.append(fixed.fingerprint)
+            if capped and len(routed.requests) == 3:
+                return wire(('{"counts":',)).replace(
+                    b'"finish_reason": "stop"', b'"finish_reason": "length"'
+                )
             output = text
         return wire((output,))
 
@@ -135,6 +148,13 @@ def test_verified_synthesis_uses_frozen_facts_and_preserves_settlement(
         assert _advance(routed, run_id)["state"] == "active"
 
     final = _queue_current_stage(routed, run_id, ROLES[2])
+    if capped:
+        assert _worker(routed, "failed")["id"] == final["job_id"]
+        assert service.inspect(routed.actor, run_id)["token_limit"] == "retry_available"
+        retry = _queue_current_stage(routed, run_id, ROLES[2])
+        assert retry["decision_id"] != final["decision_id"]
+        assert retry["run_id"] == final["run_id"] and retry["completed"] == final["completed"]
+        final = retry
     final_check = routed.jobs.inspect(routed.actor, UUID(final["check_job_id"]))
     assert _worker(routed, "succeeded")["id"] == final["job_id"]
     assert (
@@ -173,8 +193,8 @@ def test_verified_synthesis_uses_frozen_facts_and_preserves_settlement(
     assert _advance(routed, run_id) == after
     assert routed.runner.run_once(routed.actor, "no-factual-answer-replay") is None
     ledger = BudgetLedger(routed.env.db).inspect(routed.actor, routed.task_id)
-    assert len(routed.requests) == ledger["used"]["calls"] == 3
-    assert ledger["used"]["tokens"] == 45 and ledger["held"] == {}
+    assert len(routed.requests) == ledger["used"]["calls"] == 3 + capped
+    assert ledger["used"]["tokens"] == 15 * (3 + capped) and ledger["held"] == {}
 
 
 def test_answer_check_and_structured_synthesis_must_be_selected_together(routed):
