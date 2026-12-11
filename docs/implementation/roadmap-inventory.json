@@ -1906,12 +1906,12 @@
     },
     {
       "path": "docs/implementation/r7-5-b-budgeted-benchmark-repeats.md",
-      "sha256": "f6678803cb2940873f26c56af8085e50880ba843ac61a166e4eacc5a8b44a7e7",
-      "bytes": 6207,
+      "sha256": "23ed26c3f34759d0aa817def38f7446e1117dbc391b10fadbdaa21467643af14",
+      "bytes": 6976,
       "kind": "narrative_text",
-      "text_sha256": "f6678803cb2940873f26c56af8085e50880ba843ac61a166e4eacc5a8b44a7e7",
-      "characters": 6201,
-      "lines": 132,
+      "text_sha256": "23ed26c3f34759d0aa817def38f7446e1117dbc391b10fadbdaa21467643af14",
+      "characters": 6970,
+      "lines": 148,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37822,7 +37822,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "bfec05bb73d04ad340f7db9a3c9bf62080b1de83dfddc5376598c89a89a64091",
+  "review_sha256": "679b87d2008d541214c53dfb9c38067352454b18a6aac5d1d54458a53f5c9572",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -119515,8 +119515,8 @@
     },
     {
       "source": "docs/implementation/r7-5-b-budgeted-benchmark-repeats.md",
-      "locator": "line:69-132",
-      "sha256": "69dde380a780a3599217e5fe9c00bcc53f0a1cf5699981c7da4032c504981029",
+      "locator": "line:69-148",
+      "sha256": "d9a860d01f95de2816e6ba103049e27e2b4e223b0215a7535c6f31172f3faa35",
       "excerpt": "## Recheck prepared-facts research during normal Home use\n\nApply database migration 66 using the normal Potbot service upgrade before\nenabling the worker. The H",
       "review_families": [
         "evaluation",
@@ -128881,8 +128881,8 @@
         {
           "path": "src/potbot/persistence/database.py",
           "symbol": "Database",
-          "sha256": "0fbf8fb4681c3d92dc498ec24443f04cfc4032948866a8c5d0ffa6183621390f",
-          "basis": "inspected integration owner; not whole-requirement implementation proof"
+          "sha256": "28bd02c4375752274d09d4412d5beecf8e87408e30f6ad480873e6cd9e45a463",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Source identity renewed at the local storage and startup resilience baseline."
         },
         {
           "path": "src/potbot/persistence/schema.py",
@@ -132132,9 +132132,9 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "2344f0638ee6dc0e77e66858ff3bb91d4fc375faca6ce24f02e923ab5fc748ec",
+          "sha256": "501882594cdc9ab028c76a1e6840ecb292a39e88041f49df0d1dd493c8ad04ee",
           "symbol": "ollama_cpu_events",
-          "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage."
+          "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline."
         }
       ],
       "tests": [
@@ -132242,9 +132242,9 @@
         },
         {
           "path": "tests/unit/test_ollama_cpu_route.py",
-          "sha256": "f6b8ed6a5310e7c07a089072374eed2209bc4cc7db3149c4452b1222d16f11b3",
+          "sha256": "755cfdbe8aba21f13c07d6c1256907f16e81c1540fe1f97713f5f6e732935498",
           "symbol": "test_local_generation_checks_pin_context_and_cpu_residency",
-          "basis": "Fixture verifies manifest and context fencing before dispatch and rejects a non-CPU result."
+          "basis": "Fixture verifies manifest and context fencing before dispatch and rejects a non-CPU result. Source identity renewed at the local storage and startup resilience baseline."
         }
       ],
       "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts.",
@@ -132413,9 +132413,9 @@
         },
         {
           "path": "tests/unit/test_ollama_cpu_route.py",
-          "sha256": "f6b8ed6a5310e7c07a089072374eed2209bc4cc7db3149c4452b1222d16f11b3",
+          "sha256": "755cfdbe8aba21f13c07d6c1256907f16e81c1540fe1f97713f5f6e732935498",
           "symbol": "test_short_context_retains_frozen_answer_sources_and_operator_constraints",
-          "basis": "The structured synthesis context keeps the frozen evidence, answer check and operator constraints."
+          "basis": "The structured synthesis context keeps the frozen evidence, answer check and operator constraints. Source identity renewed at the local storage and startup resilience baseline."
         }
       ],
       "assessment": "Recipient rendering/token budgeting, typed envelopes and model-aware prompt compilation exist. A universal deterministic PromptCompiler/ContextEngine with full semantic final eligibility remains incomplete. T05-B/R7.1 follow-on: Carries source-linked user context into subsequent model packets and checks context epochs before admitting an external effect. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. A reviewed synthesis context profile preserves all source quotes and links literal subject IDs to current controller-prepared facts. A reviewed compact synthesis context can omit intermediary reasoning while retaining the factual answer check and operator constraints.",
@@ -133445,8 +133445,8 @@
         {
           "path": "src/potbot/windows_core_runtime.py",
           "symbol": "_probe_wsl_database",
-          "sha256": "29defacf757f568a574e4cf32a24b392b0528f19e94779cc92e144fb0fb5237f",
-          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal."
+          "sha256": "73bac1236bbd8b1b19f6d1a6342939c2daa050b5848414cdc93bbf4999a6ac40",
+          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline."
         }
       ],
       "tests": [
@@ -134163,8 +134163,8 @@
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
           "symbol": "ollama_cpu_chat_body",
-          "basis": "Owns the request payload used by both checked live generation and the workflow benchmark.",
-          "sha256": "2344f0638ee6dc0e77e66858ff3bb91d4fc375faca6ce24f02e923ab5fc748ec"
+          "basis": "Owns the request payload used by both checked live generation and the workflow benchmark. Source identity renewed at the local storage and startup resilience baseline.",
+          "sha256": "501882594cdc9ab028c76a1e6840ecb292a39e88041f49df0d1dd493c8ad04ee"
         },
         {
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
@@ -134181,8 +134181,8 @@
         {
           "path": "scripts/benchmark_home_rechecks.py",
           "symbol": "run_once",
-          "sha256": "36c74dbfc44d03756f925075fa919e7af55ffc54fa0d4d51ad2977095deb3f88",
-          "basis": "Current owned prepared-facts grades can trigger a frozen local repeat with an outbox receipt."
+          "sha256": "f9b80154e80d10aa26fba89e0b5f85367f0422c53ee5dc22c2bad99aa87c6ce9",
+          "basis": "Current owned prepared-facts grades can trigger a frozen local repeat with an outbox receipt. An independently reviewed held route uses the same advisory runner when explicitly registered."
         }
       ],
       "tests": [
@@ -134532,8 +134532,14 @@
         {
           "path": "tests/integration/test_home_rebenchmarking.py",
           "symbol": "test_normal_outcome_triggers_one_comparison_without_replaying_the_task",
-          "sha256": "176fbdd190b9db351744ec767fd727f42573a5a40bcf33802cb0f5b51099b204",
+          "sha256": "1f07c5e9eff767c3d79d3cb2f5d8c96093229c5e1953e44ccc0616385abfe759",
           "basis": "The PostgreSQL fixture applies real CPU route admission to ordinary checked outcomes and scoped receipts using fixture model replies."
+        },
+        {
+          "path": "tests/integration/test_home_rebenchmarking.py",
+          "symbol": "test_independent_regression_can_trigger_one_advisory_comparison",
+          "sha256": "1f07c5e9eff767c3d79d3cb2f5d8c96093229c5e1953e44ccc0616385abfe759",
+          "basis": "Disposable PostgreSQL exercises a 128-token cutoff and regression hold, advisory receipt, operator stop, workflow scope and admitted fallback with fixture model replies."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",
@@ -135427,8 +135433,8 @@
         {
           "path": "tests/unit/test_syn_operator_deployment.py",
           "symbol": "test_wsl_controller_transfer_keeps_pip_filename_and_content_pin",
-          "sha256": "cfbff547cf2b26310457e19388cb233bfed51a04e9d47df83c1adf72e6ce4644",
-          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required. The Windows transfer regression explicitly uses the existing managed-host fixture, supplying its Windows environment on Linux without changing the production allowlist or receiver."
+          "sha256": "a38430934de390b6806feada825a896457ef298a75f14f74a4d8816ddf9fe534",
+          "basis": "The standard wheel parser accepts the staged distribution/version while the test binds its digest directory and unchanged stdin payload. This regression failed before the one-line correction. Actual disposable pip dry-runs independently reproduce refusal and acceptance without package installation.89 combined local provisioning/controller cases pass; nine POSIX cases are skipped on Windows. Managed WSL dispatch is mocked here; installed acceptance remains required. The Windows transfer regression explicitly uses the existing managed-host fixture, supplying its Windows environment on Linux without changing the production allowlist or receiver. Source identity renewed at the local storage and startup resilience baseline."
         }
       ]
     },

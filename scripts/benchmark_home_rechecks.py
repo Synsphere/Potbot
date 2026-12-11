@@ -1,4 +1,4 @@
-"""Recheck admitted Home prepared-facts routes using their ordinary outcome history."""
+"""Recheck Home prepared-facts routes using retained outcome history."""
 
 from __future__ import annotations
 
@@ -52,6 +52,7 @@ class Registration:
     directory: Path
     schedule_sha256: str
     minimum_available_ram_mib: int
+    allow_held_route_recheck: bool = False
 
 
 def read_registrations(path: Path) -> tuple[Registration, ...]:
@@ -66,11 +67,14 @@ def read_registrations(path: Path) -> tuple[Registration, ...]:
         or not 1 <= len(value["checks"]) <= 4
     ):
         raise InvalidInputError("Home re-benchmarking requires one to four approved checks")
+    optional = {"allow_held_route_recheck"}
+    required = set(Registration.__dataclass_fields__) - optional
     result: list[Registration] = []
     for row in value["checks"]:
         if (
             not isinstance(row, dict)
-            or set(row) != set(Registration.__dataclass_fields__)
+            or set(row) - optional != required
+            or type(row.get("allow_held_route_recheck", False)) is not bool
             or not isinstance(row["directory"], str)
             or not Path(row["directory"]).is_absolute()
             or type(row["policy_epoch"]) is not int
@@ -87,6 +91,7 @@ def read_registrations(path: Path) -> tuple[Registration, ...]:
                 Path(row["directory"]),
                 operation_id(row["schedule_sha256"]),
                 row["minimum_available_ram_mib"],
+                row.get("allow_held_route_recheck", False),
             )
         )
     if len({item.directory for item in result}) != len(result):
@@ -177,15 +182,32 @@ def _latest_failures(grades: Sequence[TaskGrade]) -> tuple[TaskGrade, ...]:
 def _route(conn: Any, actor: WorkspaceContext, check: Registration) -> dict[str, Any] | None:
     route: dict[str, Any] | None = conn.execute(
         """SELECT r.episode_id,r.plan,r.route_choices->'workflow_step' AS workflow_step,
-                  p.id AS policy_id,p.manifest,pr.recipe
+                  p.id AS policy_id,p.manifest,pr.recipe,live.id IS NULL AS held
            FROM routed_reasoning_runs r JOIN model_route_policies p
              ON (p.workspace_id,p.principal_id)=(r.workspace_id,r.principal_id)
              AND p.id::text=r.plan->'stages'->2->>'policy_id'
            JOIN model_route_prompt_recipes pr ON (pr.workspace_id,pr.policy_id)=(p.workspace_id,p.id)
+           CROSS JOIN LATERAL (
+             SELECT id,accepted,valid_until FROM model_route_reviews
+             WHERE (workspace_id,policy_id)=(p.workspace_id,p.id)
+             ORDER BY revision DESC LIMIT 1
+           ) reviewed
+           CROSS JOIN LATERAL (SELECT model_route_current(p.workspace_id,p.id) AS id) live
            WHERE r.workspace_id=%s AND r.principal_id=%s AND r.id=%s AND r.state='completed'
              AND r.fact_verdict IS TRUE AND r.route_choices ? 'workflow_step'
              AND pr.recipe->>'role'='synthesizer' AND pr.recipe->>'context_profile'=%s
-             AND p.stage='shadow' AND p.epoch=%s AND model_route_current(p.workspace_id,p.id)=%s""",
+             AND p.stage='shadow' AND p.epoch=%s AND reviewed.id=%s
+             AND (live.id=reviewed.id OR (
+               %s AND live.id IS NULL AND reviewed.accepted AND reviewed.valid_until>clock_timestamp()
+               AND EXISTS (SELECT 1 FROM model_route_outcome_reviews v
+                   WHERE (v.workspace_id,v.policy_id)=(p.workspace_id,p.id)
+                   AND v.verdict='regression')
+               AND EXISTS (SELECT 1 FROM model_route_decisions d
+                   WHERE (d.workspace_id,d.principal_id,d.episode_id,d.contract_revision_id)
+                       =(r.workspace_id,r.principal_id,r.episode_id,r.contract_revision_id)
+                   AND d.allocation_key='rrun-v1:'||r.id::text||':2' AND d.policy_id=p.id
+                   AND d.epoch=p.epoch AND d.review_id=reviewed.id)
+             ))""",
         (
             actor.workspace_id,
             actor.principal_id,
@@ -193,9 +215,60 @@ def _route(conn: Any, actor: WorkspaceContext, check: Registration) -> dict[str,
             CHECKED_FACTS_PREPARED,
             check.policy_epoch,
             check.policy_review_id,
+            check.allow_held_route_recheck,
         ),
     ).fetchone()
     return route
+
+
+def _held_regression(
+    conn: Any,
+    actor: WorkspaceContext,
+    check: Registration,
+    route: dict[str, Any],
+    scope: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Find an independently reviewed synthesis outcome comparable to the passing anchor."""
+    rows = conn.execute(
+        """SELECT h.plan,h.route_choices->'workflow_step' AS workflow_step,
+                  v.id AS outcome_review_id,d.id AS decision_id
+           FROM model_route_outcome_reviews v JOIN model_route_decisions d
+             ON (d.workspace_id,d.id,d.policy_id)=(v.workspace_id,v.decision_id,v.policy_id)
+           JOIN routed_reasoning_runs h
+             ON (h.workspace_id,h.principal_id,h.episode_id,h.contract_revision_id)
+                =(d.workspace_id,d.principal_id,d.episode_id,d.contract_revision_id)
+             AND d.allocation_key='rrun-v1:'||h.id::text||':2'
+             AND h.plan->'stages'->2->>'policy_id'=d.policy_id::text
+           JOIN episodes e ON (e.workspace_id,e.id)=(h.workspace_id,h.episode_id)
+           JOIN episodes anchor ON (anchor.workspace_id,anchor.repository_id)
+                                  =(e.workspace_id,e.repository_id) AND anchor.id=%s
+           JOIN model_route_compiled_prompts c
+             ON (c.workspace_id,c.principal_id,c.decision_id)=(d.workspace_id,d.principal_id,d.id)
+           WHERE v.workspace_id=%s AND v.policy_id=%s AND v.verdict='regression'
+             AND d.principal_id=%s AND d.epoch=%s AND d.review_id=%s
+             AND h.state IN ('completed','blocked','interrupted')
+             AND h.route_choices ? 'workflow_step'
+             AND NOT (c.facts->'context' ? 'operator_constraints')
+           ORDER BY v.created_at DESC,v.id DESC LIMIT 32""",
+        (
+            route["episode_id"],
+            actor.workspace_id,
+            route["policy_id"],
+            actor.principal_id,
+            check.policy_epoch,
+            check.policy_review_id,
+        ),
+    ).fetchall()
+    for row in rows:
+        try:
+            old_scope = step_scope(
+                row["plan"] | {"workflow_step": row["workflow_step"]}, _SYNTHESIS
+            )
+        except InvalidInputError:
+            continue
+        if old_scope == scope:
+            return row
+    return None
 
 
 def _check_matrix(
@@ -258,6 +331,7 @@ def run_once(
     lease: JobLease | None = None
     reason = "insufficient_evidence"
     provider_pin: str | None = None
+    held_route = False
 
     def capacity() -> bool:
         return (
@@ -266,7 +340,7 @@ def run_once(
         )
 
     def before_claim(plan: dict[str, Any]) -> bool:
-        nonlocal lease, reason, provider_pin
+        nonlocal lease, reason, provider_pin, held_route
         if not still_configured():
             reason = "disabled"
             return False
@@ -288,18 +362,27 @@ def run_once(
                 route["plan"] | {"workflow_step": route["workflow_step"]}, _SYNTHESIS
             )
             policy_id = str(route["policy_id"])
-            grades = recent_grades(
-                conn,
-                actor,
-                route["episode_id"],
-                _SYNTHESIS,
-                scope,
-                [policy_id],
-                include_current_episode=True,
-            )
-        failures = _latest_failures(grades[policy_id])
-        if not failures:
-            return False
+            held_route = route["held"]
+            regression = None
+            if held_route:
+                regression = _held_regression(conn, actor, check, route, scope)
+                if regression is None:
+                    return False
+                decision_ids = [str(regression["decision_id"])]
+            else:
+                grades = recent_grades(
+                    conn,
+                    actor,
+                    route["episode_id"],
+                    _SYNTHESIS,
+                    scope,
+                    [policy_id],
+                    include_current_episode=True,
+                )
+                failures = _latest_failures(grades[policy_id])
+                if not failures:
+                    return False
+                decision_ids = sorted(str(row.decision_id) for row in failures)
         policy = HostedPolicy.read(provider_policy)
         _check_matrix(plan, check, route, policy)
         provider_pin = policy.fingerprint
@@ -309,9 +392,14 @@ def run_once(
             "policy_epoch": check.policy_epoch,
             "review_id": str(check.policy_review_id),
             "step_scope_sha256": content_hash(scope),
-            "decision_ids": sorted(str(row.decision_id) for row in failures),
+            "decision_ids": decision_ids,
             "schedule_sha256": check.schedule_sha256,
         }
+        if regression is not None:
+            details.update(
+                trigger="independent_regression",
+                outcome_review_id=str(regression["outcome_review_id"]),
+            )
         key = "home-rebenchmark:" + content_hash([str(actor.principal_id), details])
         request_id = _request(db, actor, key, details)
         lease = outbox.claim(actor, "home-rebenchmark", lease_seconds=3600, job_type=key)
@@ -326,7 +414,8 @@ def run_once(
         ):
             return False
         with db.transaction(actor) as conn:
-            return _route(conn, actor, check) is not None and _idle(conn, actor)
+            route = _route(conn, actor, check)
+            return route is not None and route["held"] == held_route and _idle(conn, actor)
 
     receipt = repeats.tick(
         check.directory,

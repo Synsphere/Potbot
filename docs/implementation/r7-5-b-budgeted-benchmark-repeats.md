@@ -79,7 +79,9 @@ pin the approval used for that comparison.
 ```mermaid
 flowchart LR
     A[Ordinary checked Home runs] --> B[Two distinct comparable failures]
+    A --> H[Independent regression and operator opt-in]
     B --> C[Approved repeat slot and idle capacity]
+    H --> C
     C --> D[Existing outbox and local benchmark runner]
     D --> E[Attempt journal and advisory report]
     E --> F[Independent review and existing route admission]
@@ -107,23 +109,37 @@ in the comparison.
   "checks": [
     {
       "anchor_run_id": "<completed Home run UUID>",
-      "policy_review_id": "<current route review UUID>",
+      "policy_review_id": "<pinned route review UUID>",
       "policy_epoch": 2,
       "directory": "<absolute private repeat directory>",
       "schedule_sha256": "<hash returned by prepare>",
-      "minimum_available_ram_mib": 4096
+      "minimum_available_ram_mib": 4096,
+      "allow_held_route_recheck": false
     }
   ]
 }
 ```
 
-On each tick, the worker considers the two latest grades from distinct inputs
-under the same route and workflow revision. Both must be conclusive failures.
-The failed decision IDs and schedule pin identify one outbox request. Foreground
-work and RAM and disk reserves are checked before the claim and before every
-generation. A new foreground job can start during the current call. The
-comparison stops before another call and retains the partial report for review.
-Removing the registration also stops new generations at that boundary.
+On each tick for an admitted route, the worker considers the two latest grades
+from distinct inputs under the same route and workflow revision. Both must be
+conclusive failures. The failed decision IDs and schedule pin identify one
+outbox request.
+
+Set the optional `allow_held_route_recheck` field to `true` to let an independent
+regression verdict trigger a comparison when the route is held. The passing
+anchor and the reviewed outcome must match the pinned approval and policy epoch,
+repository, workflow and skill revisions, facts check and request limits.
+The approval must still be the latest accepted review and within its validity
+period. The request links the independent outcome review and the triggering
+decision. Each exact trigger can spend one slot. Home uses its admitted
+fallback while the route is held.
+
+Foreground work, RAM and disk reserves, and the pinned route and provider
+policy are checked before the claim and before every generation. A new
+foreground job can start during the current call. The comparison stops before
+another call and retains the partial report for review. Removing the
+registration or changing the approval also stops new generations at that
+boundary.
 
 The service status reports whether the registration file is present. The
 supervisor log records the worker’s current state. The outbox completion event

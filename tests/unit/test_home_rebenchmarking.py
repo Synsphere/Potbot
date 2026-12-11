@@ -184,6 +184,32 @@ def test_auto_admission_matches_the_normal_cpu_policy_and_rejects_paid_plans(tmp
         rechecks._check_matrix(plan, registration, route, provider)
 
 
+def test_held_route_comparison_requires_an_explicit_boolean_registration(tmp_path):
+    profile = tmp_path / "rebenchmark.json"
+    item = {
+        "anchor_run_id": str(uuid4()),
+        "policy_review_id": str(uuid4()),
+        "policy_epoch": 2,
+        "directory": str(tmp_path),
+        "schedule_sha256": "d" * 64,
+        "minimum_available_ram_mib": 512,
+    }
+
+    def read():
+        profile.write_text(
+            canonical_json({"schema_version": 1, "checks": [item]}), encoding="utf-8"
+        )
+        return rechecks.read_registrations(profile)[0]
+
+    assert not read().allow_held_route_recheck
+    item["allow_held_route_recheck"] = True
+    assert read().allow_held_route_recheck
+    for bad in ("true", 1, None):
+        item["allow_held_route_recheck"] = bad
+        with pytest.raises(InvalidInputError, match="Invalid Home re-benchmark registration"):
+            read()
+
+
 def test_normal_supervisor_starts_the_scoped_worker_for_an_operator_registration(
     tmp_path, monkeypatch
 ):
