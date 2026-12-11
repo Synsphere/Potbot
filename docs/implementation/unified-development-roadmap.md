@@ -1,5 +1,7 @@
 # Potbot unified development roadmap
 
+**Embedded improvement across ordinary work.** The [normal-use improvement plan](u14-embedded-workflow-improvement.md) connects SI00–SI07 with the existing reasoning, memory, prompt and workflow owners. The [research workflow benchmarks](../benchmarks/running-research-workflows.md) exercise these contracts with frozen development cases. Model comparisons and promotion use the existing quality, cost and operator review gates.
+
 **24 November 2026, R7.3-A through F and R7.4-A in the review stack:** R7.2-A/B/C are
 source-implemented; installed atomic-scheduler qualification remains separate.
 [Paired analysis](r7-3-a-paired-atomic-benchmarks.md),
@@ -387,7 +389,7 @@ These suffixes identify work within existing U packages. They do not renumber th
 | U10-G | U01/U04/U06/U09/U10/U14/U16 | Preserve MG01.1–MG08.4, exact inventory, seven retrieval profiles, embedding addendum, applicability and deletion-safe recovery; RD30–RD35. |
 | U12-C | U04/U12/U13/U16 | Same-session browser control, explicitly admitted network capabilities, tab/window selection and source-map provenance; RD20–RD22. |
 | U13-D | U01/U07/U13/U16 | Exact UI contract, job-backed inference, principal-aware discovery/history, resumable PTY, graph replay and integrated host readiness; RD23–RD25. |
-| U14-L | U08/U09/U10/U14 | Correctable feedback, two-task learning, failed/unknown/flaky lessons and R/B/P benchmark linkage; optional training remains post-baseline; RD34/RD36/RD37. |
+| U14-L | U08/U09/U10/U14 | [Embedded normal-use improvement](u14-embedded-workflow-improvement.md), SI00–SI07, correctable feedback, two-task learning, normalized workflows and evidence-based model choices; optional training remains post-baseline; RD34/RD36/RD37. |
 | U16-R | U01/U04/U06/U11/U12/U16 | All-producer events, durable operator state, ecosystem behavior and original operational/backup/restore/release gates; RD10/RD17/RD38/RD39. |
 
 See [RD01–RD39 and the legacy-stage crosswalks](recent-potbot-development-reconciliation.md) for exact sources, current boundaries and evidence limitations. These work items preserve existing programmes and do not assert implementation completion.

@@ -192,7 +192,8 @@ def create_repository_fixture(
     fixture = RepositoryFixture(path, secrets.token_hex(32), fixture_id, variant, None, None, None)
     _write_marker(fixture)
     try:
-        _git(path, "init", "--template=", "--initial-branch=main", ".")
+        _git(path, "init", "--template=", ".")
+        _git(path, "symbolic-ref", "HEAD", "refs/heads/main")
         _git(path, "config", "user.name", "potbot Fixture")
         _git(path, "config", "user.email", "fixture@example.invalid")
         _git(path, "config", "commit.gpgSign", "false")

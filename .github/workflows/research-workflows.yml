@@ -1,0 +1,65 @@
+name: Research workflow runner contracts
+
+on:
+  push:
+    paths:
+      - 'src/potbot/evaluation/research_*'
+      - 'src/potbot/evaluation/native_research_*.py'
+      - 'src/potbot/evaluation/small_model_research.py'
+      - 'src/potbot/evaluation/evidence_research.py'
+      - 'src/potbot/evaluation/sandbox_vllm_runtime.py'
+      - 'src/potbot/evaluation/workflow_replay.py'
+      - 'src/potbot/evaluation/full_benchmark.py'
+      - 'src/potbot/evaluation/benchmark_session.py'
+      - 'scripts/benchmark_research_workflows.py'
+      - 'examples/research-benchmark/**'
+      - 'tests/unit/test_research_workflow_runner.py'
+      - 'tests/unit/test_native_research_workflows.py'
+      - 'tests/unit/test_native_research_inputs.py'
+      - 'tests/unit/test_small_model_research.py'
+      - 'tests/unit/test_research_evidence.py'
+      - 'tests/unit/test_research_evidence_profile.py'
+      - 'tests/unit/test_evidence_research.py'
+      - 'tests/fixtures/research-evidence/**'
+      - 'tests/unit/test_small_model_research_v2.py'
+      - 'tests/unit/test_vllm_structured_output_backend.py'
+      - '.github/workflows/research-workflows.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: '0.12.23'
+      - name: Install locked test dependencies
+        run: uv sync --locked --extra providers --dev
+      - name: Check research controller and evidence contracts without inference
+        run: |
+          uv run --locked python -m pytest -q \
+            tests/unit/test_research_workflow_runner.py \
+            tests/unit/test_native_research_workflows.py \
+            tests/unit/test_native_research_inputs.py \
+            tests/unit/test_small_model_research.py \
+            tests/unit/test_research_evidence.py \
+            tests/unit/test_research_evidence_profile.py \
+            tests/unit/test_evidence_research.py \
+            tests/unit/test_small_model_research_v2.py \
+            tests/unit/test_vllm_structured_output_backend.py \
+            tests/unit/test_workflow_corroboration.py \
+            tests/unit/test_research_bench.py
+          uv run --locked python scripts/benchmark_research_workflows.py preflight \
+            --model fixture-only --revision no-model-run \
+            --base-url http://127.0.0.1:18080/v1
+      - name: Record this run's blogworthiness
+        if: always()
+        shell: bash
+        run: |
+          echo "Blogworthiness: FAIL - routine authored-controller and regression checks. Evidence: this run's test output at $GITHUB_SHA. No new model research comparison was run." >> "$GITHUB_STEP_SUMMARY"

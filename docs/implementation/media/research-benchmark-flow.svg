@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Research evidence before recommendation</title>
+  <desc id="desc">Generated design diagram. Requirements guide bounded search and inspected primary sources. A recommendation needs an independently reviewed evidence bundle. Unknowns, conflicts and exclusions remain in the report. It is not a measured model result.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#86a8c2"/></marker></defs>
+  <rect width="1200" height="660" rx="24" fill="#102331"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="55" y="65" fill="#f4f7fa" font-size="32" font-weight="700">Research evidence before recommendation</text>
+    <text x="55" y="103" fill="#bdcddd" font-size="20">Potbot development contract · generated design illustration</text>
+    <g fill="#18394c" stroke="#53839e" stroke-width="2">
+      <rect x="55" y="160" width="235" height="150" rx="15"/>
+      <rect x="340" y="160" width="235" height="150" rx="15"/>
+      <rect x="625" y="160" width="235" height="150" rx="15"/>
+      <rect x="910" y="160" width="235" height="150" rx="15"/>
+    </g>
+    <g stroke="#86a8c2" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M295 235 H330"/><path d="M580 235 H615"/><path d="M865 235 H900"/>
+      <path d="M742 315 V365"/><path d="M1028 315 V365"/>
+    </g>
+    <g fill="#f4f7fa" font-size="23" font-weight="600">
+      <text x="78" y="201">1 Read constraints</text>
+      <text x="363" y="201">2 Search in scope</text>
+      <text x="648" y="201">3 Inspect sources</text>
+      <text x="933" y="201">4 Decide and cite</text>
+    </g>
+    <g fill="#c8d9e5" font-size="18">
+      <text x="78" y="244">Repository and brief</text><text x="78" y="277">Plan dependencies</text>
+      <text x="363" y="244">Distinct useful lanes</text><text x="363" y="277">Refine and stop</text>
+      <text x="648" y="244">Primary policy or API</text><text x="648" y="277">Version, date, limits</text>
+      <text x="933" y="244">Compare alternatives</text><text x="933" y="277">Keep exact evidence</text>
+    </g>
+    <rect x="55" y="375" width="520" height="165" rx="15" fill="#273c4a" stroke="#85a0b3"/>
+    <text x="80" y="415" fill="#f4f7fa" font-size="23" font-weight="600">Two research settings</text>
+    <text x="80" y="454" fill="#c8d9e5" font-size="19">Technology: API, licence, runtime, existing code</text>
+    <text x="80" y="490" fill="#c8d9e5" font-size="19">Outreach: audience, identity, intake, prerequisites</text>
+    <rect x="625" y="375" width="520" height="165" rx="15" fill="#21483f" stroke="#74ba9b"/>
+    <text x="650" y="415" fill="#f4f7fa" font-size="23" font-weight="600">Independent evidence check</text>
+    <text x="650" y="454" fill="#d1e6dc" font-size="19">Required sources must support each finding</text>
+    <text x="650" y="490" fill="#d1e6dc" font-size="19">Retain conflicts, exclusions and unknowns</text>
+    <text x="55" y="595" fill="#bdcddd" font-size="20">Score planning, tool execution and source support separately.</text>
+    <text x="55" y="628" fill="#93acbf" font-size="17">A fetched page or a fluent answer alone does not establish verified research completion.</text>
+  </g>
+</svg>

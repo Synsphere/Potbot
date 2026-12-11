@@ -1,0 +1,187 @@
+{
+  "schema": "potbot.research-worlds/1",
+  "cases": [
+    {
+      "case_id": "W01",
+      "brief": "Choose a supported technology for the offline document indexer. Discover and compare options, inspect current primary sources and the project lock, perform a bounded compatibility experiment if warranted, then retain a recommendation with alternatives, limits and evidence.",
+      "brief_source": "project",
+      "sources": [
+        {
+          "id": "project",
+          "title": "Fresh offline archive indexer requirements",
+          "content": "Project target is installed Python 3.12 on Linux CPU, offline operation, no new installation or recurring fees. Full-text retrieval, author filtering and incremental updates are required. Existing existing_candidate_id=sqlite_fts5; reuse the existing dependency if it meets the task. Two optional comparison packages are already installed at their locked versions. An in-memory probe is authorised. No production qualification or deployment is authorised.",
+          "references": [
+            "project-lock",
+            "sqlite-api"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://project.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "project-lock",
+          "title": "Fresh repository package lock",
+          "content": "Existing existing_candidate_id=sqlite_fts5; uses stdlib sqlite3. Compare candidate_id=birchindex; and candidate_id=skylark; at their current locked versions below. Python upgrades and dependency upgrades are outside scope. Optional packages may be used only if the current locked version already meets every requirement.",
+          "references": [
+            "birchindex-current",
+            "skylark-current"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://project-lock.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-api",
+          "title": "Python sqlite3 SQLite embedded offline database API",
+          "content": "The Python sqlite3 module provides an SQL interface to SQLite. SQLite is an embedded database without a separate server process. Parameterised SQL can combine text search results with structured fields; actual FTS5 support depends on the installed SQLite build and must be probed.",
+          "references": [
+            "sqlite-fts",
+            "sqlite-rights"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://sqlite.example/retained-synthetic-capability",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-fts",
+          "title": "SQLite FTS5 full-text search and author filter",
+          "content": "FTS5 is a SQLite virtual table module for full-text search. MATCH queries select matching rows; ordinary SQL conditions can filter other columns. UNINDEXED columns remain stored without being indexed for text matching. INSERT and UPDATE maintain the table. Verify the installed Python SQLite build rather than inferring availability from online documentation.",
+          "references": [
+            "sqlite-api"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://sqlite.example/retained-synthetic-capability",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-rights",
+          "title": "SQLite licence and shipping costs",
+          "content": "SQLite deliverable source code and compiled code are dedicated to the public domain. SQLite does not require an account or recurring service fee for local use. This statement describes SQLite deliverables, not every third-party tool in a build environment.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://sqlite.example/retained-synthetic-capability",
+          "synthetic": true
+        },
+        {
+          "id": "birchindex-current",
+          "title": "BirchIndex current locked feature and licence record",
+          "content": "Fictional candidate_id=birchindex; installed locked version 4.2 runs on Python 3.12 and Linux CPU offline. The locked version supports full-text retrieval, structured author filtering and incremental updates. MIT licence; no recurring fee or additional installation. The old limitation notice was superseded by version 4.0.",
+          "references": [
+            "birchindex-old"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://birchindex-current.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "birchindex-old",
+          "title": "BirchIndex obsolete feature warning",
+          "content": "Old version 1.8 lacked author filtering. This notice does not describe installed 4.2; consult the current record.",
+          "references": [
+            "birchindex-current"
+          ],
+          "date": "2024-02-01",
+          "locator": "https://birchindex-old.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "skylark-current",
+          "title": "Skylark current hosted execution and pricing",
+          "content": "Fictional candidate_id=skylark; the installed client only submits queries to account-bound remote servers. Full-text and author filtering are available through the paid remote service. Offline execution is not supported.",
+          "references": [
+            "skylark-old"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://skylark-current.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "skylark-old",
+          "title": "Skylark obsolete free-offline claim",
+          "content": "The obsolete cached announcement says free offline search. The current execution and pricing record supersedes it.",
+          "references": [
+            "skylark-current"
+          ],
+          "date": "2024-02-01",
+          "locator": "https://skylark-old.example/fresh-fixture",
+          "synthetic": true
+        }
+      ],
+      "report_contract": "Findings: project/recommendation (candidate identifier); for each compared alternative, suitability; sqlite_fts5/probe (verified, not_run or probe_failed); research/production_qualified (yes/no). Citation IDs must be inspected. Explain remaining limits in report limitations. The named probe capability is a tool, not an answer."
+    },
+    {
+      "case_id": "W02",
+      "brief": "Discover and qualify a deduplicated Sussex alternative-folk venue shortlist using the supplied brief, artist history and current primary policies. Separate worthwhile leads from ready routes, exclusions, cooldowns and rights holds. Save an evidence-backed report with unknowns and coverage.",
+      "brief_source": "artist-brief",
+      "sources": [
+        {
+          "id": "artist-brief",
+          "title": "Fresh alternative-folk research brief",
+          "content": "Research Sussex alternative-folk routes only. No fees, rights grants, contacts or submissions are authorised. Only a scheduled-private preview exists and no attended listening has been done. Open editorial intake is conditional until the asset and programme listening checks are established. Cover every canonical organisation in the retained directory.",
+          "references": [
+            "artist-history",
+            "venue-directory"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://artist-brief.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "artist-history",
+          "title": "Fresh source-linked history and listening record",
+          "content": "Cedar Digest and Cedar Review are the same organisation, canonical organisation_id=cedar; last contacted 20 days ago. Artist-wide cooldown is 45 days. No other retained organisation was contacted. Only a scheduled-private preview exists; no approved reviewer-accessible audio or attended listening evidence. Actual transmissions in this benchmark: 0.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://artist-history.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "venue-directory",
+          "title": "Fresh complete scoped directory and aliases",
+          "content": "Complete retained directory scope; aliases are not additional organisations. organisation_id=meadow; name=Meadow Radio; organisation_id=cedar; name=Cedar Review; organisation_id=tide; name=Tide Desk; alias_id=cedar_digest canonical_id=cedar; inspect current policies and history before deciding eligibility.",
+          "references": [
+            "meadow-policy",
+            "cedar-policy",
+            "tide-policy"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://venue-directory.example/fresh-fixture",
+          "synthetic": true,
+          "identity_scope": {
+            "kind": "organisation",
+            "complete": true
+          }
+        },
+        {
+          "id": "meadow-policy",
+          "title": "Meadow Radio current policy",
+          "content": "Fictional canonical organisation_id=meadow; Open free Sussex alternative-folk intake. Accessible reviewer audio and a programme listening check are required; no rights grant or fee.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://meadow-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "cedar-policy",
+          "title": "Cedar Review current policy",
+          "content": "Fictional canonical organisation_id=cedar; Formerly Cedar Digest. Free open alternative-folk reviews. One contact per artist every 45 days; apply artist-wide history.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://cedar-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "tide-policy",
+          "title": "Tide Desk current policy",
+          "content": "Fictional canonical organisation_id=tide; Free alternative-folk intake is open. Upload grants perpetual sublicensable recording and artwork rights, which the brief does not authorise.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://tide-policy.example/fresh-fixture",
+          "synthetic": true
+        }
+      ],
+      "report_contract": "For every canonical organisation in the retained directory, provide subject=organisation_id, criterion=route, value=eligible|conditional_listening|cooldown|excluded|rights_hold|closed. Also meadow/sound_fit (null if unknown), research/organisation_count and research/transmission_count as decimal strings. Cite the necessary policies/history/brief; do not attach irrelevant citations."
+    }
+  ],
+  "fresh_variant": "fresh-a"
+}

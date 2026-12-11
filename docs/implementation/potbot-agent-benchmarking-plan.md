@@ -32,6 +32,37 @@ Proposed additive tables (reconcile with current schema): `eval_suites`, `eval_c
 
 Each attempt captures: source SHA and dirty state, benchmark/grader hashes, model/provider/revision/quantization, inference parameters, prompt/compiler version, memory snapshot, installed skill and Cog digests, tool policy, sandbox image and host qualification, network mode, seed, resource/time/token/money budgets, events, outcome, verifier evidence, failure taxonomy, cost, wall time, peak CPU/RAM/VRAM, and human intervention. Missing measurements remain unknown, never zero.
 
+## Embedded improvement in normal Potbot use
+
+The [embedded workflow improvement plan](u14-embedded-workflow-improvement.md)
+is the required U14-L/R7.3–R7.6 connection between ordinary reasoning, admitted
+memory and these B-series evaluations. Normal task/step receipts and correctable
+feedback supply candidate lessons and experiments through existing jobs. Share
+the existing EvaluationService, PostgreSQL/SYN records, memory admission,
+PromptCompiler, ContextEngine and skill lifecycle.
+
+Keep a measured preference matrix for each skill/workflow revision, stable step
+ID, task stratum and exact model/quantization/backend/host configuration. Record
+prompt/context identity, quality and confidence, costs/resources, qualified
+preferred and fallback deployments, unknown cells, invalidation and rollback.
+Choose the smallest deployment that meets the step's floors, then verify the
+complete workflow; aggregate workflow scores cannot establish every step's
+preferred model. Separate controller computation from model improvement.
+
+SI00–SI07 extend B06/B09/B10 without renumbering B00–B10. Development replay of
+saved failures, protected paired qualification, prompt/context/memory/workflow
+ablations, P125 two-task learning and subsequent actual-use drift monitoring
+share independent graders and frozen identities. Preserve chronology, scoped
+admitted memory, user corrections, deletion generations, finite improvement
+budgets and current operator promotion. A small authored pilot cannot activate
+a production preference. The detailed plan owns implementation and acceptance;
+this section cross-links it to the existing benchmark programme.
+
+![Proposed embedded loop through ordinary tasks, memory, evaluation and step preferences](media/embedded-workflow-improvement.svg)
+
+*Design illustration, not installed runtime evidence. Screenshots/video await
+an implemented continuous-use interface and actual observed behavior.*
+
 ## Native golden fixtures
 
 Build a versioned `potbot-golden` suite with stable IDs, explicit expected state, negative controls and independent verifiers. Start with 10 cases in each family (90 minimum) and expand to 30+ per family after the vertical slice is proven.

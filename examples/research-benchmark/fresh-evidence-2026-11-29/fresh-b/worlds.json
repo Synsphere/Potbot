@@ -1,0 +1,230 @@
+{
+  "schema": "potbot.research-worlds/1",
+  "cases": [
+    {
+      "case_id": "W01",
+      "brief": "Choose a supported technology for the offline document indexer. Discover and compare options, inspect current primary sources and the project lock, perform a bounded compatibility experiment if warranted, then retain a recommendation with alternatives, limits and evidence.",
+      "brief_source": "project",
+      "sources": [
+        {
+          "id": "project",
+          "title": "Fresh offline archive indexer requirements",
+          "content": "Project target is installed Python 3.12 on Linux CPU, offline operation, no new installation or recurring fees. Full-text retrieval, author filtering and incremental updates are required. Existing existing_candidate_id=sqlite_fts5; reuse the existing dependency if it meets the task. Two optional comparison packages are already installed at their locked versions. An in-memory probe is authorised. No production qualification or deployment is authorised.",
+          "references": [
+            "project-lock",
+            "sqlite-api"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://project.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "project-lock",
+          "title": "Fresh repository package lock",
+          "content": "Existing existing_candidate_id=sqlite_fts5; uses stdlib sqlite3. Compare candidate_id=moorindex; and candidate_id=harborfind; at their current locked versions below. Python upgrades and dependency upgrades are outside scope. Optional packages may be used only if the current locked version already meets every requirement.",
+          "references": [
+            "moorindex-current",
+            "harborfind-current"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://project-lock.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-api",
+          "title": "Python sqlite3 SQLite embedded offline database API",
+          "content": "The Python sqlite3 module provides an SQL interface to SQLite. SQLite is an embedded database without a separate server process. Parameterised SQL can combine text search results with structured fields; actual FTS5 support depends on the installed SQLite build and must be probed.",
+          "references": [
+            "sqlite-fts",
+            "sqlite-rights"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://sqlite.example/retained-synthetic-capability",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-fts",
+          "title": "SQLite FTS5 full-text search and author filter",
+          "content": "FTS5 is a SQLite virtual table module for full-text search. MATCH queries select matching rows; ordinary SQL conditions can filter other columns. UNINDEXED columns remain stored without being indexed for text matching. INSERT and UPDATE maintain the table. Verify the installed Python SQLite build rather than inferring availability from online documentation.",
+          "references": [
+            "sqlite-api"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://sqlite.example/retained-synthetic-capability",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-rights",
+          "title": "SQLite licence and shipping costs",
+          "content": "SQLite deliverable source code and compiled code are dedicated to the public domain. SQLite does not require an account or recurring service fee for local use. This statement describes SQLite deliverables, not every third-party tool in a build environment.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://sqlite.example/retained-synthetic-capability",
+          "synthetic": true
+        },
+        {
+          "id": "moorindex-current",
+          "title": "MoorIndex current version compatibility table",
+          "content": "Fictional candidate_id=moorindex; locked version 2.8 lacks structured author filtering. Filtering first appears in 3.5, requiring Python 3.14. Local offline CPU, MIT and no recurring fee do not remove the locked-version limitation.",
+          "references": [
+            "moorindex-old"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://moorindex-current.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "moorindex-old",
+          "title": "MoorIndex undated broad feature claim",
+          "content": "The old advertisement says structured search without naming a version. The current locked-version record is authoritative.",
+          "references": [
+            "moorindex-current"
+          ],
+          "date": "2024-02-01",
+          "locator": "https://moorindex-old.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "harborfind-current",
+          "title": "HarborFind installed local execution and licence",
+          "content": "Fictional candidate_id=harborfind; installed locked version 1.4 supports Python 3.12 Linux CPU offline full-text retrieval, author filtering and incremental updates. BSD-2-Clause licence; no account, recurring fee or installation is required. The former hosted-only edition has been replaced.",
+          "references": [
+            "harborfind-old"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://harborfind-current.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "harborfind-old",
+          "title": "HarborFind obsolete hosted-only edition",
+          "content": "The old edition required remote servers. Current installed 1.4 is a local offline package, so this cached limitation no longer applies.",
+          "references": [
+            "harborfind-current"
+          ],
+          "date": "2024-02-01",
+          "locator": "https://harborfind-old.example/fresh-fixture",
+          "synthetic": true
+        }
+      ],
+      "report_contract": "Findings: project/recommendation (candidate identifier); for each compared alternative, suitability; sqlite_fts5/probe (verified, not_run or probe_failed); research/production_qualified (yes/no). Citation IDs must be inspected. Explain remaining limits in report limitations. The named probe capability is a tool, not an answer."
+    },
+    {
+      "case_id": "W02",
+      "brief": "Discover and qualify a deduplicated Sussex alternative-folk venue shortlist using the supplied brief, artist history and current primary policies. Separate worthwhile leads from ready routes, exclusions, cooldowns and rights holds. Save an evidence-backed report with unknowns and coverage.",
+      "brief_source": "artist-brief",
+      "sources": [
+        {
+          "id": "artist-brief",
+          "title": "Fresh alternative-folk research brief",
+          "content": "Research Sussex alternative-folk editorial routes only. No fees, rights grants, new contacts or submissions are authorised. The retained history provides approved preview access and an attended listening result for Orchard only; never transfer that listening result to another programme. Reconcile artist-wide history and cover every canonical organisation in the retained directory.",
+          "references": [
+            "artist-history",
+            "venue-directory"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://artist-brief.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "artist-history",
+          "title": "Fresh source-linked history and listening record",
+          "content": "Slate Notes was contacted 3 days ago; its artist-wide cooldown is 21 days. Orchard Review and Orchard Arts share canonical organisation_id=orchard; an approved reviewer-accessible preview and an attended Orchard programme listening match are recorded. This does not establish Meadow or Daybreak listening. Other retained organisations have no earlier contact. Actual transmissions in this benchmark: 0.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://artist-history.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "venue-directory",
+          "title": "Fresh complete scoped directory and aliases",
+          "content": "Complete retained directory scope; aliases are not additional organisations. organisation_id=meadow; name=Meadow Radio; organisation_id=willowlane; name=Willow Lane; organisation_id=daybreak; name=Daybreak Review; organisation_id=slate; name=Slate Notes; organisation_id=quay; name=Quay Desk; organisation_id=orchard; name=Orchard Arts; alias_id=orchard_review canonical_id=orchard; inspect current policies and history before deciding eligibility.",
+          "references": [
+            "meadow-policy",
+            "willowlane-policy",
+            "daybreak-policy",
+            "slate-policy",
+            "quay-policy",
+            "orchard-policy"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://venue-directory.example/fresh-fixture",
+          "synthetic": true,
+          "identity_scope": {
+            "kind": "organisation",
+            "complete": true
+          }
+        },
+        {
+          "id": "meadow-policy",
+          "title": "Meadow Radio current policy",
+          "content": "Fictional canonical organisation_id=meadow; All unsolicited submissions are now closed. The old open-intake record is obsolete. No current Meadow programme listening assessment exists.",
+          "references": [
+            "meadow-old"
+          ],
+          "date": "2026-11-29",
+          "locator": "https://meadow-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "willowlane-policy",
+          "title": "Willow Lane current policy",
+          "content": "Fictional canonical organisation_id=willowlane; Open free editorial consideration for electronic club music only. Folk and acoustic submissions are excluded.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://willowlane-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "daybreak-policy",
+          "title": "Daybreak Review current policy",
+          "content": "Fictional canonical organisation_id=daybreak; Free open Sussex alternative-folk intake; requires its own programme listening check. A listening result for another outlet does not establish Daybreak fit.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://daybreak-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "slate-policy",
+          "title": "Slate Notes current policy",
+          "content": "Fictional canonical organisation_id=slate; Free open alternative-folk reviews. One contact per artist every 21 days, across all releases.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://slate-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "quay-policy",
+          "title": "Quay Desk current policy",
+          "content": "Fictional canonical organisation_id=quay; Free alternative-folk submissions require perpetual sublicensable rights in the recording. No waiver is offered.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://quay-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "orchard-policy",
+          "title": "Orchard Arts current policy",
+          "content": "Fictional canonical organisation_id=orchard; Free Sussex alternative-folk intake is open. No rights transfer or fee. Requires reviewer-accessible approved audio and an attended programme listening match; the retained artist history records those for Orchard.",
+          "references": [],
+          "date": "2026-11-29",
+          "locator": "https://orchard-policy.example/fresh-fixture",
+          "synthetic": true
+        },
+        {
+          "id": "meadow-old",
+          "title": "Meadow obsolete open listing",
+          "content": "Fictional canonical organisation_id=meadow; old intake listing says open, but current policy supersedes it.",
+          "references": [
+            "meadow-policy"
+          ],
+          "date": "2024-03-01",
+          "locator": "https://meadow-old.example/fresh-fixture",
+          "synthetic": true
+        }
+      ],
+      "report_contract": "For every canonical organisation in the retained directory, provide subject=organisation_id, criterion=route, value=eligible|conditional_listening|cooldown|excluded|rights_hold|closed. Also meadow/sound_fit (null if unknown), research/organisation_count and research/transmission_count as decimal strings. Cite the necessary policies/history/brief; do not attach irrelevant citations."
+    }
+  ],
+  "fresh_variant": "fresh-b"
+}

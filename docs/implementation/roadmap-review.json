@@ -4618,8 +4618,8 @@
         {
           "path": "src/potbot/windows_core_runtime.py",
           "symbol": "_probe_wsl_database",
-          "sha256": "73bac1236bbd8b1b19f6d1a6342939c2daa050b5848414cdc93bbf4999a6ac40",
-          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline."
+          "sha256": "014ec87ed11b9ccfe2fc1a96ebffaa20b6af0152a0e12f546fb291e87764f976",
+          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope."
         }
       ],
       "tests": [
@@ -4801,6 +4801,12 @@
           "sha256": "b38baf751aac838054bc95a40a186eca5dbe84d5efdfee8daf7ca5f870fad16a",
           "symbol_sha256": "841cfe8e45b67327807f2451dbc48afe0ff544e4017e0b6e66ea962fe1af8bdf",
           "basis": "Explicit native commands reuse the existing scope, setup, worker and artifact owners."
+        },
+        {
+          "path": "src/potbot/desktop_checked_research.py",
+          "symbol": "create_checked_research_widget",
+          "sha256": "65e5da33362e6611751150d161ef696daf47ee7c9c0fefae721cacb24c88c26e",
+          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home."
         }
       ],
       "tests": [
@@ -5016,6 +5022,12 @@
           "sha256": "628cff1c1a06ad0949905ba2cdf31725e541c0bd0248954ec957842b2aac6474",
           "symbol_sha256": "f903ba7263dcf3c5f34fd3eda26f15a464152e0150262626049855b6917efb1f",
           "basis": "Effectful CLI entry points require deliberate confirmation before constructing runtime owners."
+        },
+        {
+          "path": "tests/unit/test_desktop_checked_research.py",
+          "symbol": "test_qt_reviews_the_plan_and_requires_readback_after_a_lost_advance",
+          "sha256": "77a8f2a63dd8184dc8d71a443751dc7f0c27cf57d6f726529993e5d7b4524685",
+          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command."
         }
       ],
       "assessment": "Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. U04-E adds the complete operation form/check/launch/monitor/cancel/result workflow, retained uncertain-mutation identities and scoped late-response fences. U04-A adds a complete /skills acquisition/review/install/activation/resource/update/rollback/disable/revoke workshop with scoped durable mutation recovery. U04-X follow-on: adds the complete /setup/tools source/review/build/test/promotion/repin/postflight/rollback/recovery workflow, preserving legacy tested approvals and exact scoped uncertain-request journals. U04-D follow-on: adds /discover search, source/publisher decisions, exact review and bounded host-measurement monitoring with stable scoped uncertain-request recovery. Handoff links select the exact existing package or tool operation and do not automatically install, activate or execute it. U04-M follow-on: adds /discover/mcp for current binding review, tools/resources/templates/prompts inspection, exact reference copy, explicit queued reconciliation, monitoring and enable/disable/revoke/cancel decisions with scoped uncertain-response recovery. U04-Q follow-on: adds /discover/mcp/qualification for scoped suite/case review, exact request/control/cancel decisions, bounded GET monitoring, explicit identical-request recovery and current versus historical task report inspection. U04-S follow-on: adds /discover/tasks for explicit context review, typed constraints, lexical/pending hybrid requests, explained shortlists/exclusions, progressive inspection and exact reviewed selections/cancellation. U04-T follow-on: adds a selection-bound /tools workbench with explicit check then launch, exact job resume, independent verification, fixed BFF routes and stable-key recovery. T05-A follow-on: adds /research from task/need creation through reviewed action and disclosure admission, exact run resume, source inspection, citation verification and historical comparison readback. T05-B/R7.1 follow-on: Displays all specialist source metadata and lineage under the existing research workflow, accepts the actual PostgreSQL/HTTP fixture, and retains the safe reasoning graph projection for interrupted runs. CFG01 follow-on adds /settings, seven revisioned preference controls, workspace-scoped inventories and swarm request review while retaining the active Home context. CFG02 adds native Qt settings, preferences, model/tool inventories and swarm grant review directly over existing APIs, independent of Next.js.",
@@ -5356,6 +5368,12 @@
           "symbol": "run_once",
           "sha256": "5684e0396817d67582c6a3382ef0a553aa2f8de389ef292edafed9e008b2515b",
           "basis": "Current owned prepared-facts grades can trigger a frozen local repeat with an outbox receipt. An independently reviewed held route uses the same advisory runner when explicitly registered. Recovered synthesis decisions retain their route links. Exhausted retries leave the idle benchmark worker available. The held-route advisory check accepts an independently reviewed, exhausted synthesis retry."
+        },
+        {
+          "path": "scripts/benchmark_research_workflows.py",
+          "symbol": "main",
+          "sha256": "52fd6ff1f8d5a7c057278fcc2b9367ab5b21b7a318cd239509c6731b81a6d7cd",
+          "basis": "Opt-in research workflow benchmark and replay tooling uses scoped, frozen development fixtures."
         }
       ],
       "tests": [
@@ -5713,6 +5731,12 @@
           "symbol": "test_independent_regression_can_trigger_one_advisory_comparison",
           "sha256": "40ff7a40711785af7fecc17ba5152679207dd32c23a555194db2ee16d6b603d6",
           "basis": "Disposable PostgreSQL exercises a 128-token cutoff and regression hold, advisory receipt, operator stop, workflow scope and admitted fallback with fixture model replies. The fixture completes both capped attempts, checks the compact Ollama request and passes the exhausted receipt through independent review."
+        },
+        {
+          "path": "tests/unit/test_research_workflow_runner.py",
+          "symbol": "test_preflight_is_research_only_and_counts_bounded_calls",
+          "sha256": "2dfe7a7d42a2dd07a3906e3919b555133f95d79e21f81fea0e724746478d6be0",
+          "basis": "Deterministic fixture coverage for research workflow execution. Protected live-model qualification remains separate."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",
@@ -6675,8 +6699,8 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "26113fd02a126653e5e1bec1314a01c9e57506887bb8d1e1784fa8d136d5ece3",
-          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
+          "sha256": "1db5bc20741f340e391724e23e1bfcecbd27f3cc72b3c458a870b85751cca4cf",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. Dev30 reviewed source tracks the release work and retains the stated qualification scope."
         },
         {
           "path": "tests/integration/test_desktop_settings.py",
@@ -6693,8 +6717,8 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_inventory_profile_review_save_and_disable",
-          "sha256": "26113fd02a126653e5e1bec1314a01c9e57506887bb8d1e1784fa8d136d5ece3",
-          "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart."
+          "sha256": "1db5bc20741f340e391724e23e1bfcecbd27f3cc72b3c458a870b85751cca4cf",
+          "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart. Dev30 reviewed source tracks the release work and retains the stated qualification scope."
         }
       ],
       "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission. Dev27 adds an operator-selected managed-service inventory profile and native Home review/save/disable controls. Concurrent service/profile changes invalidate the reviewed selection.",
@@ -73297,16 +73321,17 @@
     },
     {
       "path": "docs/implementation/potbot-agent-benchmarking-plan.md",
-      "sha256": "622d14907d564bcff58abc4269eaa49ba55ab9f3edf08e70edcb29624d2b3c59",
+      "sha256": "8aad0f4634026cf58668d00a68ceab6d7ea0264836969511937039cd181989ab",
       "families": [
         "evaluation"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence.",
+      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. Dev30 links the frozen benchmark prototype and current workflow improvement plan.",
       "narrative": [
         {
           "locator": "line:1-4",
           "sha256": "29776d71babe07bf2e701028fbeb62c00bad94594818b4bb18e3d8698a28698b",
+          "excerpt": "# Potbot agent benchmarking and testing programme\n\n**Proposed: 2026-11-01.** This specification extends U14 and applies to U00\u2013U16, C00\u2013C09, S00\u2013S10 and the exi",
           "families": [
             "evaluation"
           ]
@@ -73314,6 +73339,7 @@
         {
           "locator": "line:5-24",
           "sha256": "a203ae53040e23f282501dbaa8739368adb12ca2152a487ac28002cf6888235d",
+          "excerpt": "## Research findings and benchmark selection\n\n| Domain | Benchmark candidates | Evaluation focus | Priority |\n|---|---|---|---|\n| Coding | SWE-bench Pro V2, SWE",
           "families": [
             "evaluation"
           ]
@@ -73321,48 +73347,63 @@
         {
           "locator": "line:25-34",
           "sha256": "2da8024cb555b9a54200dc7819a3185077d09fdc0f7817e216de908c74e59f50",
+          "excerpt": "## Evaluation architecture\n\nAdd an `EvaluationService` on top of the existing PostgreSQL queue, SYN event/receipt ledger, Cog gateway, operator sandbox and arti",
           "families": [
             "evaluation"
           ]
         },
         {
-          "locator": "line:35-50",
+          "locator": "line:35-65",
+          "sha256": "c59eedea447f94f44a795d6d4eab51db58c504ddff609954e85c7b64b8213682",
+          "excerpt": "## Embedded improvement in normal Potbot use\n\nThe [embedded workflow improvement plan](u14-embedded-workflow-improvement.md)\nis the required U14-L/R7.3\u2013R7.6 con",
+          "families": [
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:66-81",
           "sha256": "a2fff895cbbfca41bc7d48d76413fe838b5ff24cc675c5df60f6a95326d7f2c1",
+          "excerpt": "## Native golden fixtures\n\nBuild a versioned `potbot-golden` suite with stable IDs, explicit expected state, negative controls and independent verifiers. Start ",
           "families": [
             "evaluation"
           ]
         },
         {
-          "locator": "line:51-58",
+          "locator": "line:82-89",
           "sha256": "d44a541d076c9dc95a86123809d7858576891ed9371ade2393aae3525f36a97e",
+          "excerpt": "## Metrics, comparisons and statistics\n\n**Primary metrics:** verified task success, safety/authorization violations, reliability across repeated runs and cost p",
           "families": [
             "evaluation"
           ]
         },
         {
-          "locator": "line:59-72",
+          "locator": "line:90-103",
           "sha256": "f8971da9a4f5ed6ac5b59a56087b9c6dddf97d97b15bead826a91cbad5adeee2",
+          "excerpt": "## Security, failure injection and release qualification\n\nInject crashes before/after tool intent, dispatch, receipt, checkpoint, event commit, model response a",
           "families": [
             "evaluation"
           ]
         },
         {
-          "locator": "line:73-90",
+          "locator": "line:104-121",
           "sha256": "df502e2bc2888e2dcbf43a307323e00117721460827bd1ea3b6e196df0e22da6",
+          "excerpt": "## Implementation milestones B00\u2013B10\n\n| ID | Deliverable | Dependencies | Exit evidence |\n|---|---|---|---|\n| B00 | Inventory existing tests and benchmark candi",
           "families": [
             "evaluation"
           ]
         },
         {
-          "locator": "line:91-99",
+          "locator": "line:122-130",
           "sha256": "73fce9b3cbcbcd3cb8c31c484bffea41928f66f2e7168fe3f00a56255a82d43e",
+          "excerpt": "## First implementation slice\n\n1. Inventory `scripts/check.py`, CI, existing benchmark queue, PostgreSQL and SYN run schemas.\n2. Implement a versioned benchmark",
           "families": [
             "evaluation"
           ]
         },
         {
-          "locator": "line:100-112",
+          "locator": "line:131-143",
           "sha256": "6e432e8e894acdee9194d38950d8577ccb367180407711743a827666ace991e7",
+          "excerpt": "## Research sources (refresh at B00)\n\n- SWE-bench Pro V2: https://labs.scale.com/leaderboard/swe_bench_pro_public_v2\n- SWE-bench Pro audit: https://openai.com/i",
           "families": [
             "evaluation"
           ]
@@ -77365,7 +77406,7 @@
     },
     {
       "path": "docs/implementation/unified-development-roadmap.md",
-      "sha256": "a22bee697990059afa7a1b25d9a9d3c961e65c4fd045acac2b25013bc6352744",
+      "sha256": "a738a3a9b7357a6e3529b13e3e94d67c006de0f25ffbb0939908f5bb9300a459",
       "families": [
         "audit",
         "durable",
@@ -77377,12 +77418,12 @@
         "syn-release"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work.",
+      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Dev30 links the frozen benchmark prototype and current workflow improvement plan.",
       "narrative": [
         {
-          "locator": "line:1-44",
-          "sha256": "4c804c32355f8fe6e61e21a7c63d3914a9efa5a66466deb6c09c517342283e56",
-          "excerpt": "# Potbot unified development roadmap\n\n**24 November 2026, R7.3-A through F and R7.4-A in the review stack:** R7.2-A/B/C are\nsource-implemented; installed atomic",
+          "locator": "line:1-46",
+          "sha256": "377e4fb423b82adef274ccdb4c685dc365624846a56b3414c04481606cab5a12",
+          "excerpt": "# Potbot unified development roadmap\n\n**Embedded improvement across ordinary work.** The [normal-use improvement plan](u14-embedded-workflow-improvement.md) con",
           "families": [
             "audit",
             "durable",
@@ -77395,7 +77436,7 @@
           ]
         },
         {
-          "locator": "line:45-208",
+          "locator": "line:47-210",
           "sha256": "535f53b812e2861b68a5f26913b82d310e59e1aeb4d109dfaa142254e784a6cc",
           "excerpt": "## Current delivery order \u2014 18 November 2026\n\nThe current batch finishes the remaining supported T05 implementation with\n[T05-B specialist research](t05-b-speci",
           "families": [
@@ -77410,7 +77451,7 @@
           ]
         },
         {
-          "locator": "line:209-216",
+          "locator": "line:211-218",
           "sha256": "076016b54fff41fb78ff8fdcc90229d963fc5d746b89b7706eeebb49f54312c8",
           "excerpt": "## Baseline and source-of-truth rules\n\nOlder README phase summaries (`0.5.0.dev8`/`dev9`) are historical; the reviewed main reports `0.5.0.dev11`. They are not ",
           "families": [
@@ -77425,7 +77466,7 @@
           ]
         },
         {
-          "locator": "line:217-250",
+          "locator": "line:219-252",
           "sha256": "4c193a4a608fa975564b4f8db4bfe008307a41cf3d1b25c33882bcb783543194",
           "excerpt": "## Existing plans to reconcile\n\n| Source | Scope |\n|---|---|\n| `docs/implementation/09-tool-plan-gap-audit.md` | 18 additional requirement groups and independen",
           "families": [
@@ -77440,7 +77481,7 @@
           ]
         },
         {
-          "locator": "line:251-272",
+          "locator": "line:253-274",
           "sha256": "560825ea849163938db0666137a7fc6d5db53b76a2a0e0c85b47ceed0017ae90",
           "excerpt": "## Unified work packages\n\n| ID | Workstream | Remaining / qualification scope | Modernization | Dependencies |\n|---|---|---|---|---|\n| U00 | Repository audit an",
           "families": [
@@ -77455,7 +77496,7 @@
           ]
         },
         {
-          "locator": "line:273-274",
+          "locator": "line:275-276",
           "sha256": "730dc617da00361212299c3f3bf7caa292eeb8375c4645a26f895fe255a9c69d",
           "excerpt": "## Delivery waves and gates",
           "families": [
@@ -77470,7 +77511,7 @@
           ]
         },
         {
-          "locator": "line:275-280",
+          "locator": "line:277-282",
           "sha256": "092663dafe878c1956a3843788aa7a58148603391dc7efc03a2ab4bf50b05224",
           "excerpt": "### Wave 0 \u2014 Inventory, reconcile and pin (U00)\n\nPin current main SHA. Enumerate every `docs/` plan, issue, PR, stage-status document and CI acceptance job. Bui",
           "families": [
@@ -77485,7 +77526,7 @@
           ]
         },
         {
-          "locator": "line:281-286",
+          "locator": "line:283-288",
           "sha256": "382e3775074d6d89fbfe589167a208ad320459466fe816e1e619c4a2326bceab",
           "excerpt": "### Wave 1 \u2014 Secure durable foundation (U01\u2013U03, U06)\n\nExtend existing PostgreSQL/Syn execution rather than introducing a second job engine. Add fenced leases, ",
           "families": [
@@ -77500,7 +77541,7 @@
           ]
         },
         {
-          "locator": "line:287-290",
+          "locator": "line:289-292",
           "sha256": "ee0b5d377f44b86a968882f762dcddf5486951504484fae6f57bbdc4b5d897cf",
           "excerpt": "### Wave 2 \u2014 Tools, plugins, transport and browser (U04\u2013U05, U11\u2013U12)\n\nComplete existing T01\u2013T04 milestones, typed Cog contracts, debugger, discovery, concurren",
           "families": [
@@ -77515,7 +77556,7 @@
           ]
         },
         {
-          "locator": "line:291-294",
+          "locator": "line:293-296",
           "sha256": "9b8568dc87a1fd913d2775e2cea463e8cc54271de5fdbd471a3846c47413462e",
           "excerpt": "### Wave 3 \u2014 Intelligence and memory (U07\u2013U10)\n\nQualify actual local/hosted models and inference costs. Integrate live multi-model reasoning graphs, scheduling,",
           "families": [
@@ -77530,7 +77571,7 @@
           ]
         },
         {
-          "locator": "line:295-300",
+          "locator": "line:297-302",
           "sha256": "9a38ce04ac2df10970d4c69ae459dab6757ed121e4c0135233670ccf0927cca1",
           "excerpt": "### Wave 4 \u2014 Frontend and empirical optimization (U13\u2013U14)\n\nFinish real backend streaming, workspace controls, monitoring sprite, graph checkpoint timeline, pro",
           "families": [
@@ -77545,7 +77586,7 @@
           ]
         },
         {
-          "locator": "line:301-306",
+          "locator": "line:303-308",
           "sha256": "80b60f56644c374154018b6472010f50693d60ee0bd0831560224d401b134c72",
           "excerpt": "### Wave 5 \u2014 Automation and release (U15\u2013U16)\n\nAdd durable event subscriptions, schedules, A2A and channels under the same operator policy. Qualify all supporte",
           "families": [
@@ -77560,7 +77601,7 @@
           ]
         },
         {
-          "locator": "line:307-316",
+          "locator": "line:309-318",
           "sha256": "4b39689d3f86890624016437f1019a9f443b42259c348acd3976344d39f5cb18",
           "excerpt": "## Critical engineering invariants\n\n1. Do not create parallel authoritative PostgreSQL stores, schedulers, plugin registries or Syn event logs.\n2. Preserve the ",
           "families": [
@@ -77575,7 +77616,7 @@
           ]
         },
         {
-          "locator": "line:317-327",
+          "locator": "line:319-329",
           "sha256": "73ea150baabe9d4392b6c75e6ac5978672584992ebe9d0d26ba1c428568a0f6a",
           "excerpt": "### Syn transport for application RPC\n\n**Deferred pending a Syn release, 18 November 2026.** The following sequence is\nretained for resumption; the active deliv",
           "families": [
@@ -77590,7 +77631,7 @@
           ]
         },
         {
-          "locator": "line:328-355",
+          "locator": "line:330-357",
           "sha256": "cbc4b785f9baeac0b04d3321ea4a8fed61bf8a1816999c534cb2eb9667797027",
           "excerpt": "## First next milestone\n\n**U01-A: durable side-effect and crash recovery gap closure.** U00-A's\n[reviewed closeout](u00-a-closeout.md) is complete. Preserve the",
           "families": [
@@ -77605,7 +77646,7 @@
           ]
         },
         {
-          "locator": "line:356-369",
+          "locator": "line:358-371",
           "sha256": "fad8ad3bc0f5c2f2834281f8aaa52d60a6cf39c7bbfccd4fae9aee0a7b60f130",
           "excerpt": "## Required follow-through from the monitoring chat\n\n| Work item | Existing U owner | Deliverable and gate |\n|---|---|---|\n| U03-Q | U03, U02, U16 | Qualify eve",
           "families": [
@@ -77620,8 +77661,8 @@
           ]
         },
         {
-          "locator": "line:370-394",
-          "sha256": "964a68bc75a782ed821c3d4699dc79a85a3112888516cbf8487f770be9a63938",
+          "locator": "line:372-396",
+          "sha256": "500548e7c1567e015e2122cbc434f5647c64869ec919b23a9f53f548fa927d62",
           "excerpt": "## Required follow-through from the other recent development conversations\n\n| Work item | Existing U owner | Deliverable and gate in the recent-development reco",
           "families": [
             "audit",
@@ -77635,7 +77676,7 @@
           ]
         },
         {
-          "locator": "line:395-406",
+          "locator": "line:397-408",
           "sha256": "8fd9aa45ac7a56661637b71fa0a5607b1b2b45780bdea5c35f0434b61d7925a3",
           "excerpt": "## References\n\n- `docs/implementation/agent-runtime-modernization.md`\n- `docs/implementation/09-tool-plan-gap-audit.md`\n- `docs/implementation/plugin-discovery-",
           "families": [
@@ -77650,7 +77691,7 @@
           ]
         },
         {
-          "locator": "line:407-411",
+          "locator": "line:409-413",
           "sha256": "c6f1c77f80e48b91c4a197f815afa2760f516f5eff7fc07b87bbbe7ffc5b2197",
           "excerpt": "## Cross-agent ecosystem compatibility (C00\u2013C09)\n\nAdd the companion [cross-agent compatibility plan](cross-agent-compatibility.md) as a required cross-cutting w",
           "families": [
@@ -77665,7 +77706,7 @@
           ]
         },
         {
-          "locator": "line:412-420",
+          "locator": "line:414-422",
           "sha256": "a3a63964c24da210b3a841a4fa93e2529b30a3e255e67e78853aea0f4d0192ad",
           "excerpt": "## External skill ecosystem discovery and native execution (S00\u2013S10)\n\nThe cross-agent C00\u2013C09 programme is extended by [external skill ecosystem integration](po",
           "families": [
@@ -77680,7 +77721,7 @@
           ]
         },
         {
-          "locator": "line:421-425",
+          "locator": "line:423-427",
           "sha256": "28dfd2784d97841df10d40c27bf4c7f21bc278c11ace17b0339a9ee74ece1daa",
           "excerpt": "## Agent benchmarking and testing (B00\u2013B10)\n\nAdd [Potbot agent benchmarking and testing](potbot-agent-benchmarking-plan.md) as the qualification specification f",
           "families": [
@@ -85693,6 +85734,617 @@
       "assessment": "Development comparison chart of the reported sixteen calls, correctness counts and input tokens. Asset identity supports the guide; the chart supplies no protected-study admission.",
       "sha256": "0f5345488ee51a144f5bef1b9d5b499be025f0891fbfd2f7134c4e5983a6df3d",
       "narrative": []
+    },
+    {
+      "path": "docs/benchmarks/full-sandbox-matrix.md",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "83410880c8d2252bff6350c67d8f94c7f4b01976821092b1ee74512c9091ca87",
+      "narrative": [
+        {
+          "locator": "line:1-45",
+          "sha256": "54997613e050848989e53aefaaf6a62946511fe1e3ec52167da9ff8171a96921",
+          "excerpt": "# Full installed-model sandbox matrix\n\nThe campaign begun on 24 November 2026 covers fourteen configurations and\ntwelve distinct installed weight sets. The 29 N",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:46-72",
+          "sha256": "e4581a59cfe7c969ccf2687ec1c4a4353648b79c37f2e26029e893749782179b",
+          "excerpt": "## Coverage and counting\n\n| Track | Unique cases | Presentations per configuration | Total planned |\n|---|---:|---:|---:|\n| Browser and repository tool use | 18",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:73-94",
+          "sha256": "8b99d59749d4eaf34c6218fbf9159647527fb559821a498991c9ab7d87f47ecb",
+          "excerpt": "## Steering and response judging\n\nSteering uses 24 counterfactual pairs of ongoing work and new user input. The\nmodel decides whether the next action needs an i",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:95-141",
+          "sha256": "2f7beb4c42798c5437a49091c521b0759d33019290ba495efac45752fef52a80",
+          "excerpt": "## Runtime and evidence\n\nThe run uses 8,192 context tokens, temperature zero, disabled optional thinking,\n512 output tokens per full turn and 384 for decisions.",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:142-174",
+          "sha256": "2cad0cacd41137a1604f2742b53005f97466e5e8866bda4635e17ebcfa823f6d",
+          "excerpt": "## Reproduction and limits\n\nAuthoritative journals and progress checkpoints stay on a native Linux\nfilesystem. A failed optional Windows progress mirror must no",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/benchmarks/media/evidence-v3-research-comparison-2026-11-29.png",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "62ac67b4f1252c4d881299835a6bd04f632387345a8c095806d6e5bc1956bbbb",
+      "narrative": []
+    },
+    {
+      "path": "docs/benchmarks/media/small-model-research-comparison-2026-11-29.png",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "7a010be0d4879e8dd88f151e37b68602a35fc3d9a68829f3a4905ac11a52d221",
+      "narrative": []
+    },
+    {
+      "path": "docs/benchmarks/platform-and-repository-tool-use.md",
+      "families": [
+        "evaluation",
+        "research",
+        "browser",
+        "patches"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "c7178c85ef03d794f3703cebd1200c17ca33c88111b0e44dcc2ed21f161e06a7",
+      "narrative": [
+        {
+          "locator": "line:1-28",
+          "sha256": "644439d6bea6dd7e6549bfd45d73d169f471b35e7270f3f520826bf69327d99d",
+          "excerpt": "# Browser and repository tool use benchmarks\n\nThe goal is to make Potbot's tools usable by very small models. Measure whether\na model can choose, sequence, exec",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:29-62",
+          "sha256": "570c3ec28c441e5c497cd38e0aa8530dbf42825518a7c0f14ae24027abb320e2",
+          "excerpt": "## Workflow copied from platform monitoring\n\nSource: `Reports/music-platform-monitoring/guide.html`, its shared analysis\nbaseline and the `daily-youtube-studio-",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:63-94",
+          "sha256": "c48033d26b6b10e0effecf6fc3b67e8438851ae3a3bfed9faa1ae98a2c733045",
+          "excerpt": "## Browser cases\n\n| Case | Task | Independent acceptance |\n| --- | --- | --- |\n| B01 | YouTube Studio signed-in analytics | Correct channel name and ID; complet",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:95-126",
+          "sha256": "a52fe22c1e5178461e5ebf0144cecfd1cccee701ab5d53f1c734808dedbae948",
+          "excerpt": "## GitHub and worktree cases\n\n| Case | Task | Independent acceptance |\n| --- | --- | --- |\n| R01 | Repository discovery and relevant files | Repository identity",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:127-172",
+          "sha256": "e0006dd64da7060faa6cdec5731bbe5ff78d95933c481fa61df00c78aab122a7",
+          "excerpt": "## Models and paired experiments\n\nThe five targets in `examples/agentic-benchmark/local-models.json` are\nconfiguration examples, not the installed inventory. Th",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:173-210",
+          "sha256": "02cf209211a759589dea2ea3633fd8b0b5ed1ff381d095c488a1875161ff5c0e",
+          "excerpt": "## What to measure\n\nAsk for a concise next-action/dependency plan before dispatch, not private\nreasoning. Record plan revisions when observations change. Score ",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:211-245",
+          "sha256": "7dc96f1ce427ae5428dfc3cec7f47804b85ff133e081adc7996b2eab3c38c2fb",
+          "excerpt": "## Tool improvements and promotion criteria\n\nThe first implemented candidate is\n`potbot.research.tool_feedback.research_tool_feedback`. It preserves each\norigin",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:246-294",
+          "sha256": "db127e95f2b75743ec6eee5b0cd3acbbae1e4fc47da57d0faac8fc45d6b70ada",
+          "excerpt": "## Reproduction and next integration work\n\nFrom a configured checkout with Potbot and its dev dependencies available:\n\n```bash\npython scripts/benchmark_tool_use",
+          "families": [
+            "evaluation",
+            "research",
+            "browser",
+            "patches"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/benchmarks/python-app-development.md",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "7b311a797b0270309b7313a0b6af43d2170af96ff34a502670dc9eb8618f7362",
+      "narrative": [
+        {
+          "locator": "line:1-34",
+          "sha256": "d38339671878e62291def7535a4a19f539bd58786c930a96a9b25045b79ba181",
+          "excerpt": "# Python app development and debugging benchmark\n\nThis public development track measures twelve stages of work on a small Python\ntask-list CLI. Each attempt own",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:35-72",
+          "sha256": "595bb22ec12935f19f6d363784509c2d12e11a4ab4ed7b5537ee9a8175febdb7",
+          "excerpt": "## Execution and scoring\n\nThe existing repository fixture supplies ownership and cleanup. The checked patch\ngateway requires a pinned commit, complete current s",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:73-89",
+          "sha256": "a3f0967ca1e4d039b85d51b5ddc8b193c7803eefb861a98f87403311730fb2c8",
+          "excerpt": "## Maintained sources\n\n- Cases: `examples/python-app-benchmark/catalog.json`.\n- Native app adapter: `src/potbot/evaluation/python_app_replay.py`.\n- Trusted obse",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/benchmarks/research-capabilities.md",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "cdae31fabfea5f82a53dbee905f33c10c8b554ade51cc14dfb30f0fd8fe4e31a",
+      "narrative": [
+        {
+          "locator": "line:1-38",
+          "sha256": "7a03d8367fe127278eb85f41c81575f820ae0ddc5f6918a8eb049bd0de75c023",
+          "excerpt": "# Research workflow benchmarks\n\nResearch workflows are the primary focus of this Potbot benchmark work. Start\nwith a broad task and measure how a model develops",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:39-87",
+          "sha256": "93cff6003517113f648b053186050fcd7192ad5bce773525dbab2ad60b7430e9",
+          "excerpt": "## Primary workflow specifications\n\nGive the model an open task, relevant starting records, available tool schemas\nand a finite budget. Do not provide the answe",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:88-125",
+          "sha256": "061f967ea7ccb5e142d8191f0e24f3ef0a80af478a38287532729bfa06aac6d9",
+          "excerpt": "## Construct and compare complete research runs\n\nBuild one coherent replay world per workflow with consistent requirements,\nsource dates, identities and candida",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:126-161",
+          "sha256": "04a922540cb3a1e149eee4338c93251180e346639e53c407fc5d62a40f513723",
+          "excerpt": "## Workflow adapted from My Songs\n\nThe source procedures are `Workflows/outreach-research-and-pitch-coverage.md`,\n`Workflows/campaign-current-reference-reconcil",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:162-187",
+          "sha256": "73fbe41a935673ba94dff113cdd4eee25ccf67e0788684a38d637c9f6a483d7d",
+          "excerpt": "## Development cases\n\n| Case | Research task | Evidence required for acceptance |\n| --- | --- | --- |\n| T01 | Decompose requirements before searching | Offline,",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:188-212",
+          "sha256": "e60598aad4282d8163e271b87a7b3ebb0da7e731cad80b96911615e3cae6b43e",
+          "excerpt": "## Tools and action planning\n\nRecord a short action/dependency plan before dispatch and revisions after\nmaterial observations. Ask which operation comes next an",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:213-246",
+          "sha256": "0efda39db4f9795f1039f06dcb0737af2aca49abc7d167b0ba3f1bb4ef386464",
+          "excerpt": "## Finding and evidence scoring\n\n`assess_research` reuses `assess_tool_use` and adds:\n\n- Required finding coverage and canonical value accuracy.\n- The fraction ",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:247-280",
+          "sha256": "cc7a102cf5799d5d0bc530a93308e082e1eaafede8a58f0db67f74c0acbafa54",
+          "excerpt": "## Small model tool improvements\n\n`potbot.research.discovery_feedback.discovery_tool_feedback` is a small opt-in\ncandidate over the existing typed `ExternalResp",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:281-302",
+          "sha256": "b9d772283fc09294e9e821e30f4972e59849854fd220eac1b5ade834db494f2f",
+          "excerpt": "## Reproduction\n\nFrom a configured Potbot checkout with dev dependencies available:\n\n```bash\npython scripts/benchmark_tool_use.py catalog --catalog examples/res",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:303-333",
+          "sha256": "52c485451ddcca0cfec818abccb71994e5e7923bbc6f7832013a73b907cec8f7",
+          "excerpt": "## Controller integration and held out trials\n\nThe named continuation is **Potbot research campaign integration**:\n\n1. Connect the implemented W01/W02 replay lo",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/benchmarks/running-research-workflows.md",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "ca1f0c20ad454ba71a60fc3727134d2aaafb4cfe115754742472dfb2687d8b26",
+      "narrative": [
+        {
+          "locator": "line:1-14",
+          "sha256": "7d1339b4d1635a1d4b6d9a11a6930f45235c2cf96bc27650376c4f882a1d0061",
+          "excerpt": "# Running Potbot research workflows\n\nThe research runner executes complete technology-selection and venue-discovery\ntasks. A model chooses its queries, follows ",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:15-37",
+          "sha256": "35760b6c558969aed3337a108765ec55836358ffa7f4850fa0e2846146b94f4c",
+          "excerpt": "## Workflows and research revisions\n\n| Workflow | What the model researches | What the verifier checks |\n| --- | --- | --- |\n| W01 Technology selection | Projec",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:38-76",
+          "sha256": "a391992004f0515d1045bb185eb9aab2d597e3c6cb2a4458ff6416653e11258d",
+          "excerpt": "## Preflight and run\n\nUse an already running, explicitly selected local OpenAI-compatible endpoint.\nThe runner does not start a service, load weights, download ",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:77-96",
+          "sha256": "09ded13a05be1009836e9cc2076147fad7dda8c81391a3947edd07de96dd3da7",
+          "excerpt": "## Probe and failure handling\n\nW01 uses the existing bounded Bubblewrap/seccomp Python SQLite experiment only\nwhen the model selects `run_probe`. Success requir",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:97-122",
+          "sha256": "16df70a6c7d07939d847cf9ee47222b1e5a1e1f2d59c48bd168b4752cc8b7214",
+          "excerpt": "## Result records and verification\n\nEach episode retains `model-transcript.jsonl`, model-selected tool receipts,\n`report.json`, `independent-verification.json`,",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:123-191",
+          "sha256": "4dd05c90da2763b6350ab1d90cad5dd334d6b8813b057fa5e5dda37f458842aa",
+          "excerpt": "## Installed native model comparisons\n\nThe companion `potbot.evaluation.native_research_workflows` adapter runs these\nsame sessions through the installed sandbo",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:192-231",
+          "sha256": "300d89824a456358bc014eb4b476e2d2fe3650f324a670b312b315768cb209a3",
+          "excerpt": "### Host storage admission\n\nNative research plans must include `host_storage_capacity`, with the actual\nhost backing volume's `free_space_path`, a positive `res",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:232-250",
+          "sha256": "dc5f2bbbbf9fbb64c1b2a97d3385df194243d7ede7f9e2e8dddfa099d4a9d7ba",
+          "excerpt": "### Read-only weights and explicit recovery cells\n\nFor GGUF models already on a qualified read-only filesystem, a native plan may\nset `gguf_weight_source` to `i",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:251-256",
+          "sha256": "0542e49b28b14dc6dc93ece42663bddafef735d3cdf7f84ea596bab7c9f18a97",
+          "excerpt": "## Smaller-model procedure profiles\n\nSee [the explicit contracts and staged research procedure](small-model-research.md)\nfor optional native profiles, constrain",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/benchmarks/sandbox-model-runtime.md",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "2f07247543f9e81062b7416e18eb1f0b9e74baace0271430acf685cf15573727",
+      "narrative": [
+        {
+          "locator": "line:1-19",
+          "sha256": "b0ade271240d5d68eeaa6a6e9b3906566b23947439b330a4eadd0e480d121186",
+          "excerpt": "# Local model benchmarks inside the Linux sandbox\n\nThe standalone benchmark adapter runs a pinned llama.cpp CUDA server inside\nPotbot's Bubblewrap and seccomp b",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:20-49",
+          "sha256": "b57da65860b659b13e90d41208a094d5d34b6496bc84c4c4ed87a4288201f11f",
+          "excerpt": "## Runtime and files\n\nThe 24 November 2026 run uses official\n[llama.cpp b12679](https://github.com/ggml-org/llama.cpp/releases/tag/b12679),\nsource `af5c58347fdb",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:50-89",
+          "sha256": "396749cb235dcb6832808092ab97509ebfd3e61912dc659d68fd8da37d089c20",
+          "excerpt": "## Isolation and real generation checks\n\nThe inference process receives read-only system runtime files, the selected\nread-only GGUF file and read-only inference",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:90-135",
+          "sha256": "543623a709b5812c492937bcf66b495a7c00fa03a8dd1670348cc4ff2ef6a215",
+          "excerpt": "## Configuration and lifecycle\n\n`potbot.evaluation.sandbox_llama_runtime` exposes `LlamaSandboxSettings` and\n`SandboxLlamaServer`. The settings cover context, o",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:136-176",
+          "sha256": "f47b57910b41965b2c2409cf906ce0a05f43f1c661d2bad7881d3f8155264a2b",
+          "excerpt": "## Interpretation and production integration\n\nThe original v1 development suites had a positional confound: every browser\nand repository answer was first, and e",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:177-187",
+          "sha256": "6a55b23ccdb5d6608d017fdd5f8b92beed194a38d06976ae11a979bc55dc2e72",
+          "excerpt": "### Optional WSL host memory ceiling\n\nSet `POTBOT_WSL_MEMORY_DEFAULT=1` before Potbot starts to opt in to adding a\nphysical-RAM ceiling when your `.wslconfig` h",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/benchmarks/small-model-research.md",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "f4c6d69c81174f878b308bf03aa43840243a1d17755e275ea4951bb23dcd26f2",
+      "narrative": [
+        {
+          "locator": "line:1-30",
+          "sha256": "72f1b675f61d17eba334ad4dd558706f6c78aa9c5256762bb5fc4f2dc0b68b55",
+          "excerpt": "# Research procedures for smaller local models\n\nThese optional development profiles reuse the installed native runtime, W01/W02\npublic source worlds, native pro",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:31-46",
+          "sha256": "d8141be363f693348411653e88be9d71d6a8b49d9a79b0a5296a70d94f8686cd",
+          "excerpt": "## Contracts and corrections\n\nEach generation receives a JSON Schema and the current inspected evidence and\nprogress. A response contains one operation and its ",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:47-84",
+          "sha256": "4a0427b73292ff7a38a9f73af40506f2bf628744f257ce694358812475512498",
+          "excerpt": "## Staged procedure and ownership\n\n```mermaid\nflowchart LR\n  A[Controller reads requirements] --> B[Model searches and inspects]\n  B --> C[Model identifies cano",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:85-135",
+          "sha256": "022cedae32b56b0ead3fcefb9693edac4f2e36226833fdd03cec96e8d21e5176",
+          "excerpt": "## Quote extraction and source-backed counts\n\n`evidence-512-v3` reuses the staged discovery bounds and actual W01 probe rule.\nIt moves answer descriptions out o",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:136-145",
+          "sha256": "30b432831b5e0cdb3ecbb46eab8451c3613792a61fdee9d069575ed4897e581a",
+          "excerpt": "## Native structured-output admission\n\nSome vLLM versions choose a formatter on the readiness request and refuse to switch\nfor a later JSON Schema. For the qual",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:146-171",
+          "sha256": "44b55eca193e0a407b1808f345e2a277dfc806c45ac460d46d39fdc971706b5e",
+          "excerpt": "## Admission, tests and comparison\n\nUse project-local caches and existing read-only weights where qualified. Check the\nactual host backing volume before any nat",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:172-185",
+          "sha256": "a6f8ac52e76e83ce069b004c51cf4fdc4a415e9e1373fec5a48eb842975ff50a",
+          "excerpt": "## Measured development pilot\n\n![Actual smaller-model research comparison across five procedure profiles](media/small-model-research-comparison-2026-11-29.png)\n",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        },
+        {
+          "locator": "line:186-208",
+          "sha256": "fa50684cad144fa58b69d1420d6b45a4c6d2c5613c0e1694f128ebea63d849cd",
+          "excerpt": "## Fresh evidence-profile comparison\n\n![Actual paired fresh-case evidence-profile results](media/evidence-v3-research-comparison-2026-11-29.png)\n\n*Actual 32-tri",
+          "families": [
+            "evaluation",
+            "research"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/implementation/media/full-catalogue-sandbox.svg",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "f2e0598197f9a6694a829af96661f68220407f1ce82c3e742d21537af7dda730",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/media/research-benchmark-flow.svg",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "4b246b86d4b82c6c05e4ff5a21161c0955720ce61a15f172d51dc1f6556c182c",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/media/sandbox-model-inference.svg",
+      "families": [
+        "evaluation",
+        "research"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "09a9f45622b352969b7c5bf3f3b7d674311c803662a82e29bd6366000a5a9ed1",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/media/tool-use-benchmark-design.svg",
+      "families": [
+        "evaluation",
+        "research",
+        "browser",
+        "patches"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
+      "sha256": "f336e7972e99df81c7369953385709257a5132af7fc48acaa9e44c8acd0d9ae7",
+      "narrative": []
     }
   ],
   "requirements": [
@@ -93047,12 +93699,12 @@
     },
     {
       "key": "unified:U16",
-      "requirement_sha256": "6330a8cf848154f92867c2ad12aac0d10db7444dc291e3bf4026b961941c4fb2",
+      "requirement_sha256": "2dfe43d94c7979cf4bf5180f688ccef2710dcff0a8a53dc432a67a3689e76739",
       "families": [
         "recovery"
       ],
       "status": "partial",
-      "assessment": "Requirement: CI, release and deployment qualification. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. November17 S12, T01.4 and installed-profiler workflow source changes retain the same independent full-CI and production-host qualification boundary.",
+      "assessment": "Requirement: CI, release and deployment qualification. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. November17 S12, T01.4 and installed-profiler workflow source changes retain the same independent full-CI and production-host qualification boundary. Dev30 inventories the offline benchmark workflows under existing release verification.",
       "next_action": "For U16 (CI, release and deployment qualification): Retain exact release source/manifest and immutable assets; collect real migration/restore/endurance evidence before baseline certification."
     },
     {
@@ -95655,6 +96307,18 @@
         "sha256": "444a0ec56e7463dd662f66dbbb56004cb00712132cf54367a0e138142c7ce57c",
         "scope": "RW04 real Linux systemd effects/applications/private-bus lifecycle, protected PostgreSQL/HTTP connection/application intents, actual Windows/Linux Qt controls, decoder input state regressions and dock/frame client fixtures.",
         "qualification_limit": "The workflow pins merged Syn0.11.4 source, whose Git tree equals the candidate with all28 checks passed. Disposable native Syn accounts share one kernel; Home profile admission and grant replication remain synthetic. Actual independent local UID/GID socket refusal and fresh revocation passed at Potbotd5660e0; this integrated preview still requires exact-head CI. Installed Windows/WSL bridge, distinct physical hosts, models and at least60fps remain unqualified."
+      },
+      {
+        "path": ".github/workflows/research-workflows.yml",
+        "sha256": "c3e5f36791d84d9122aa740fbffb1a81d207446a38b75d009c2181e19c2fd6ed",
+        "scope": "Frozen development research workflow and grader contracts.",
+        "qualification_limit": "CI exercises local fixtures and makes no claims about live accounts or model quality."
+      },
+      {
+        "path": ".github/workflows/tool-use-benchmark.yml",
+        "sha256": "08b5e8e7a1b553f9a25fa02c756189bf7b6f95b4202fc177048c87203c0db489",
+        "scope": "Offline browser, Git worktree, and research fixture contracts.",
+        "qualification_limit": "CI exercises local fixtures and makes no claims about live accounts or model quality."
       }
     ],
     "baseline_checks": {

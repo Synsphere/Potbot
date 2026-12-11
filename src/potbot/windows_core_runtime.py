@@ -1035,6 +1035,21 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
         raise AssertionError("source digest is not canonical")
     image_source = _sandbox_image_source(root)
     manager = WslOperatorHost()
+    if os.environ.get("POTBOT_WSL_MEMORY_DEFAULT") == "1":
+        from potbot.syn_release.wsl_memory import prepare_windows_wsl_memory
+
+        memory = prepare_windows_wsl_memory(
+            manager, receipt=root / ".potbot/service/wsl-memory.json"
+        )
+        if memory["configured_ceiling_bytes"] is not None:
+            print(
+                f"[Potbot startup] WSL memory ceiling: "
+                f"{memory['configured_ceiling_bytes'] / 1024**3:.1f} GiB "
+                f"({memory['activation']})",
+                flush=True,
+            )
+        else:
+            print("[Potbot startup] WSL memory default awaits kernel maintenance", flush=True)
     manager.setup()
     _ensure_required_wsl_kernel(manager)
 

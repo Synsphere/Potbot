@@ -25,10 +25,11 @@ _DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 _IDENTIFIER = re.compile(r"[^\s\x00-\x1f]{1,160}\Z")
 
 
-def _string(value: object, name: str, *, maximum: int = 1024) -> str:
+def _string(value: object, name: str, *, maximum: int = 1024, allow_crlf: bool = False) -> str:
     if not isinstance(value, str) or not value.strip() or len(value.encode("utf-8")) > maximum:
         raise InvalidInputError(f"{name} requires bounded nonempty UTF-8 text")
-    if "\x00" in value or any(ord(ch) < 32 and ch not in "\t\n" for ch in value):
+    controls = value.replace("\r\n", "\n") if allow_crlf else value
+    if "\x00" in value or any(ord(ch) < 32 and ch not in "\t\n" for ch in controls):
         raise InvalidInputError(f"{name} contains unsupported control characters")
     return value
 
@@ -416,7 +417,7 @@ class ResearchObservation:
         if self.content_digest is not None:
             _digest(self.content_digest, "content_digest")
         if self.excerpt is not None:
-            _string(self.excerpt, "excerpt", maximum=262144)
+            _string(self.excerpt, "excerpt", maximum=262144, allow_crlf=True)
             if self.content_digest is None:
                 raise InvalidInputError("an inspected excerpt must have a content digest")
         if self.status == ObservationStatus.INSPECTED and (

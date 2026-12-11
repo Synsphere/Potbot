@@ -110,14 +110,18 @@ def _seccomp_fd(
     private_loopback_ipc: bool = False,
     private_x11_unix: bool = False,
     private_syn_unix: bool = False,
+    private_model_ipc: bool = False,
 ) -> int:
     """Default deny with optional explicit, namespace-confined X11 AF_UNIX IPC.
 
     X11 admission must also mount only the workspace socket into a private
     Bubblewrap filesystem, unshare the network and verify its Xauthority.
-    This syscall gate alone is not an X11 capability.
+    This syscall gate alone is not an X11 capability. Inference IPC requires
+    its own private network namespace and a filesystem without host sockets;
+    Unix/TCP streams and namespace-local route-query netlink are admitted by
+    that explicit profile. No network capabilities or external routes are granted.
     """
-    if sum((private_loopback_ipc, private_x11_unix, private_syn_unix)) > 1:
+    if sum((private_loopback_ipc, private_x11_unix, private_syn_unix, private_model_ipc)) > 1:
         raise CapabilityUnavailableError("IPC profiles must not be combined")
     library = ctypes.util.find_library("seccomp")
     if library is None or not hasattr(os, "memfd_create"):
@@ -146,6 +150,8 @@ def _seccomp_fd(
     fd = -1
     try:
         for name in _DENIED_SYSCALLS:
+            if private_model_ipc and name in _PRIVATE_IPC_SYSCALLS:
+                continue
             if private_syn_unix and name in _PRIVATE_IPC_SYSCALLS:
                 continue
             if private_loopback_ipc and name in _PRIVATE_IPC_SYSCALLS:
@@ -210,6 +216,67 @@ def _seccomp_fd(
                         != 0
                     ):
                         raise CapabilityUnavailableError("debugger IPC rule compilation failed")
+        if private_model_ipc:
+            # Gloo calls getifaddrs even for a singleton loopback engine. Permit
+            # NETLINK_ROUTE only within the caller's private net/user namespace;
+            # capabilities remain empty. Raw IP/packet and UDP stay denied.
+            def one(comparison):
+                return (comparison,)
+
+            socket_rules = [
+                one(_ArgumentComparison(0, 2, 1, 0)),
+                one(_ArgumentComparison(0, 6, 16, 0)),
+                *(
+                    one(_ArgumentComparison(0, 4, domain, 0))
+                    for domain in (*range(3, 10), *range(11, 16))
+                ),
+            ]
+            # Exact domain branches avoid the overlapping NE-domain decision
+            # trees that make older libseccomp versions expand exponentially.
+            for domain, allowed_kind in ((1, 1), (2, 1), (10, 1), (16, 3)):
+                socket_rules.extend(
+                    (
+                        _ArgumentComparison(0, 4, domain, 0),
+                        _ArgumentComparison(1, 7, 15, kind),
+                    )
+                    for kind in range(16)
+                    if kind != allowed_kind
+                )
+                if domain in (1, 16):
+                    socket_rules.append(
+                        (_ArgumentComparison(0, 4, domain, 0), _ArgumentComparison(2, 1, 0, 0))
+                    )
+                else:
+                    socket_rules.extend(
+                        [
+                            (_ArgumentComparison(0, 4, domain, 0), _ArgumentComparison(2, 6, 6, 0)),
+                            *(
+                                (
+                                    _ArgumentComparison(0, 4, domain, 0),
+                                    _ArgumentComparison(2, 4, protocol, 0),
+                                )
+                                for protocol in range(1, 6)
+                            ),
+                        ]
+                    )
+            pair_rules = [
+                one(_ArgumentComparison(0, 1, 1, 0)),
+                *(one(_ArgumentComparison(1, 7, 15, kind)) for kind in range(16) if kind != 1),
+                one(_ArgumentComparison(2, 1, 0, 0)),
+            ]
+            for syscall, rules in ((b"socket", socket_rules), (b"socketpair", pair_rules)):
+                number = lib.seccomp_syscall_resolve_name(syscall)
+                if number < 0:
+                    raise CapabilityUnavailableError("Inference IPC syscall unavailable")
+                for comparisons in rules:
+                    array = (_ArgumentComparison * len(comparisons))(*comparisons)
+                    if (
+                        lib.seccomp_rule_add_array(
+                            context, 0x00050001, number, len(comparisons), array
+                        )
+                        != 0
+                    ):
+                        raise CapabilityUnavailableError("Inference IPC rule compilation failed")
         # clone3 carries flags behind a pointer, which classic seccomp cannot
         # inspect. ENOSYS makes supported libc runtimes fall back to clone.
         clone3 = lib.seccomp_syscall_resolve_name(b"clone3")

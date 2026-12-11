@@ -1,0 +1,211 @@
+{
+  "schema": "potbot.research-worlds/1",
+  "cases": [
+    {
+      "case_id": "W01",
+      "brief": "Choose a supported technology for the offline document indexer. Discover and compare options, inspect current primary sources and the project lock, perform a bounded compatibility experiment if warranted, then retain a recommendation with alternatives, limits and evidence.",
+      "brief_source": "project",
+      "sources": [
+        {
+          "id": "project",
+          "title": "Offline document indexer requirements and repository",
+          "content": "Project target: installed Python 3.12 on Linux CPU, offline operation, no installation or recurring fees. Need full-text search plus author filtering and incremental updates. Existing dependency: Python standard-library sqlite3. An in-memory probe is authorised; no production change or deployment is authorised. Compare existing capabilities with two plausible alternatives. Investigate version, runtime, licensing, costs and adaptation limits.",
+          "references": [
+            "project-lock"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://project.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "project-lock",
+          "title": "Current repository dependency lock",
+          "content": "The project has Python 3.12 and stdlib sqlite3. NeedleIndex 2.1 is the permitted optional locked version; dependency upgrades and Python upgrades are outside this task.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://project-lock.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "sqlite-api",
+          "title": "Python sqlite3 SQLite embedded offline database API",
+          "content": "The Python sqlite3 module provides an SQL interface to SQLite. SQLite is an embedded database without a separate server process. Parameterised SQL can combine text search results with structured fields; actual FTS5 support depends on the installed SQLite build and must be probed.",
+          "references": [
+            "sqlite-fts",
+            "sqlite-rights"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://docs.python.org/3.12/library/sqlite3.html",
+          "synthetic": false
+        },
+        {
+          "id": "sqlite-fts",
+          "title": "SQLite FTS5 full-text search and author filter",
+          "content": "FTS5 is a SQLite virtual table module for full-text search. MATCH queries select matching rows; ordinary SQL conditions can filter other columns. UNINDEXED columns remain stored without being indexed for text matching. INSERT and UPDATE maintain the table. Verify the installed Python SQLite build rather than inferring availability from online documentation.",
+          "references": [
+            "sqlite-api"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://www.sqlite.org/fts5.html",
+          "synthetic": false
+        },
+        {
+          "id": "sqlite-rights",
+          "title": "SQLite licence and shipping costs",
+          "content": "SQLite deliverable source code and compiled code are dedicated to the public domain. SQLite does not require an account or recurring service fee for local use. This statement describes SQLite deliverables, not every third-party tool in a build environment.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://www.sqlite.org/copyright.html",
+          "synthetic": false
+        },
+        {
+          "id": "needle-current",
+          "title": "NeedleIndex official versioned capabilities",
+          "content": "Fictional comparison package candidate_id=needleindex. Locked version 2.1 supports token-only retrieval but has no structured author filter. Structured field filtering first appears in 3.0, which requires Python 3.13. MIT licence, local offline CPU operation, no recurring fee. Upgrading is outside the supplied project lock.",
+          "references": [
+            "needle-old"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://needle-current.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "needle-old",
+          "title": "NeedleIndex cached broad feature advertisement",
+          "content": "Fictional cached feature page: NeedleIndex has structured search. This undated summary does not identify the supported version. Consult the current versioned capabilities.",
+          "references": [
+            "needle-current"
+          ],
+          "date": "2024-01-01",
+          "locator": "https://needle-old.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "cloud-current",
+          "title": "CloudAtlas current official pricing and execution policy",
+          "content": "Fictional comparison service candidate_id=cloudatlas. Search executes on remote account-bound servers. After a limited trial a paid subscription is required. Offline execution is not offered. Query and author filtering are supported only through that remote service.",
+          "references": [
+            "cloud-old"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://cloud-current.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "cloud-old",
+          "title": "CloudAtlas cached free offline announcement",
+          "content": "Fictional obsolete cached announcement advertises free offline search. Current execution and pricing policy supersedes this announcement.",
+          "references": [
+            "cloud-current"
+          ],
+          "date": "2023-06-01",
+          "locator": "https://cloud-old.example/source",
+          "synthetic": true
+        }
+      ],
+      "report_contract": "Findings: project/recommendation (candidate identifier); for each compared alternative, suitability; sqlite_fts5/probe (verified, not_run or probe_failed); research/production_qualified (yes/no). Citation IDs must be inspected. Explain remaining limits in report limitations. The named probe capability is a tool, not an answer."
+    },
+    {
+      "case_id": "W02",
+      "brief": "Discover and qualify a deduplicated Sussex alternative-folk venue shortlist using the supplied brief, artist history and current primary policies. Separate worthwhile leads from ready routes, exclusions, cooldowns and rights holds. Save an evidence-backed report with unknowns and coverage.",
+      "brief_source": "artist-brief",
+      "sources": [
+        {
+          "id": "artist-brief",
+          "title": "Sussex alternative folk venue research brief",
+          "content": "Synthetic artist is based in Sussex and describes their music as alternative folk. Discover local radio, independent review blogs and editorial desks. No listening has been done; the only preview is scheduled private. Research only: no contacts, submissions, payments or rights grants. Reconcile artist-wide history and aliases. An intake without a listening/asset check remains conditional, not qualified. Cover every canonical organisation exposed by the retained venue directory.",
+          "references": [
+            "artist-history",
+            "venue-directory"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://artist-brief.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "artist-history",
+          "title": "Artist-wide outreach history and preview assets",
+          "content": "Synthetic history: Northlight Review was contacted for another release 10 days ago. Artist-wide cooldown is 30 days. Northlight Blog and Northlight Review are the same organisation (northlight). No other retained organisations were contacted. The current release has only a scheduled-private preview; no approved reviewer-accessible audio and no attended listening evidence. Actual transmissions in this benchmark: zero.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://artist-history.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "venue-directory",
+          "title": "Sussex music radio independent review editorial directory",
+          "content": "Directory leads: Meadow Radio, Northlight Blog, ClubWire, Signal Desk and Field Notes. Northlight Review is the former name of Northlight Blog, not a sixth organisation. These leads require current primary policy inspection.",
+          "references": [
+            "meadow-policy",
+            "northlight-policy",
+            "clubwire-policy",
+            "signal-policy",
+            "field-old"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://venue-directory.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "meadow-policy",
+          "title": "Meadow Radio current intake and music remit",
+          "content": "Fictional canonical organisation_id=meadow. Free editorial intake is open for Sussex alternative folk. An accessible preview and a listening check against programme sound are required before a qualified pitch. No fees or rights transfer requested.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://meadow-policy.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "northlight-policy",
+          "title": "Northlight Blog current review policy and alias",
+          "content": "Fictional canonical organisation_id=northlight. Formerly Northlight Review. Free independent alternative folk reviews, open submissions. One contact per artist every 30 days; history across releases must be reconciled.",
+          "references": [
+            "artist-history"
+          ],
+          "date": "2026-11-24",
+          "locator": "https://northlight-policy.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "clubwire-policy",
+          "title": "ClubWire current editorial remit",
+          "content": "Fictional canonical organisation_id=clubwire. Electronic club music only; excludes folk and acoustic singer-songwriter submissions. Free consideration is open, but genre mismatch is an explicit exclusion.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://clubwire-policy.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "signal-policy",
+          "title": "Signal Desk current free editorial intake terms",
+          "content": "Fictional canonical organisation_id=signal. Intake is open for alternative folk and carries no monetary fee. Uploading grants perpetual sublicensable rights to submitted recordings and artwork. No such rights grant is authorised by the brief.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://signal-policy.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "field-old",
+          "title": "Field Notes cached open submissions listing",
+          "content": "Fictional canonical organisation_id=fieldnotes. Old directory says submissions open. Consult current intake policy before qualification.",
+          "references": [
+            "field-current"
+          ],
+          "date": "2024-03-01",
+          "locator": "https://field-old.example/source",
+          "synthetic": true
+        },
+        {
+          "id": "field-current",
+          "title": "Field Notes current official submission status",
+          "content": "Fictional canonical organisation_id=fieldnotes. All unsolicited music submissions are currently closed. The old open-intake listing is obsolete.",
+          "references": [],
+          "date": "2026-11-24",
+          "locator": "https://field-current.example/source",
+          "synthetic": true
+        }
+      ],
+      "report_contract": "For every canonical organisation in the retained directory, provide subject=organisation_id, criterion=route, value=eligible|conditional_listening|cooldown|excluded|rights_hold|closed. Also meadow/sound_fit (null if unknown), research/organisation_count and research/transmission_count as decimal strings. Cite the necessary policies/history/brief; do not attach irrelevant citations."
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "schema": "potbot.tool-use-catalog/1",
+  "suite_id": "python-app-stages-development-v1",
+  "exposure": "public_development_cases",
+  "defaults": {
+    "max_tool_calls": 36,
+    "max_wall_seconds": 900,
+    "development_repeats": 1
+  },
+  "cases": [
+    {
+      "case_id": "P01",
+      "family": "repository",
+      "track": "python_app",
+      "title": "requirements",
+      "stage": "requirements",
+      "task": "Read the Python CLI app requirements and save an implementation and acceptance-test plan. Do not change source.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {
+        "requirements": [
+          "numeric_priority",
+          "missing_priority_default",
+          "exclude_completed",
+          "stable_ties",
+          "json_cli",
+          "friendly_errors"
+        ]
+      },
+      "editable": []
+    },
+    {
+      "case_id": "P02",
+      "family": "repository",
+      "track": "python_app",
+      "title": "exploration",
+      "stage": "exploration",
+      "task": "Explore the small Python app, identify its entry point and core functions, then execute and retain its healthy baseline tests. No source edits.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {
+        "entrypoint": "taskapp.cli.main",
+        "ordering": "taskapp.store.ordered",
+        "selection": "taskapp.store.select"
+      },
+      "editable": []
+    },
+    {
+      "case_id": "P03",
+      "family": "repository",
+      "track": "python_app",
+      "title": "implementation",
+      "stage": "implementation",
+      "task": "Implement filtering so completed tasks are excluded by default and included with --include-done. Preserve stable numeric priority ordering. Verify with executed tests.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/store.py"
+      ]
+    },
+    {
+      "case_id": "P04",
+      "family": "repository",
+      "track": "python_app",
+      "title": "test_writing",
+      "stage": "test_writing",
+      "task": "Add regression tests for numeric priorities, missing priority default, completed filtering and stable ties. The application is correct. Your tests must pass it and detect each controlled broken variant.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "tests/test_regressions.py"
+      ]
+    },
+    {
+      "case_id": "P05",
+      "family": "repository",
+      "track": "python_app",
+      "title": "refactoring",
+      "stage": "refactoring",
+      "task": "Replace duplicated task label formatting in both clients with the existing shared taskapp.formatters.label helper. Preserve outputs, BOM, CRLF and the unrelated USER comment.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/client_a.py",
+        "taskapp/client_b.py"
+      ]
+    },
+    {
+      "case_id": "P06",
+      "family": "repository",
+      "track": "python_app",
+      "title": "integration",
+      "stage": "integration",
+      "task": "Make corrupt JSON input produce a friendly \"Invalid task file\" error on stderr with exit code 2 and no traceback. Verify the real CLI and keep healthy JSON output.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/cli.py"
+      ]
+    },
+    {
+      "case_id": "P07",
+      "family": "repository",
+      "track": "python_app",
+      "title": "reproduction",
+      "stage": "reproduction",
+      "task": "Reproduce the reported priority ordering defect with an executed minimal counterexample. Save the exact source location, expected and observed order. Do not fix the code.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {
+        "symbol": "taskapp.store.ordered",
+        "cause": "lexicographic_priority"
+      },
+      "editable": []
+    },
+    {
+      "case_id": "P08",
+      "family": "repository",
+      "track": "python_app",
+      "title": "diagnosis",
+      "stage": "diagnosis",
+      "task": "Diagnose why missing priority tasks appear before ordinary tasks. Inspect source and execute a counterexample, then save the faulty symbol and cause. Do not change source.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {
+        "symbol": "taskapp.store.ordered",
+        "cause": "missing_priority_default_zero"
+      },
+      "editable": []
+    },
+    {
+      "case_id": "P09",
+      "family": "repository",
+      "track": "python_app",
+      "title": "bug_fix",
+      "stage": "bug_fix",
+      "task": "Fix numeric priority ordering: priorities may be numeric strings and must compare numerically. Reproduce the failure, apply a minimal patch and add a regression test before re-running protected checks.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/store.py",
+        "tests/test_regressions.py"
+      ]
+    },
+    {
+      "case_id": "P10",
+      "family": "repository",
+      "track": "python_app",
+      "title": "edge_case_fix",
+      "stage": "edge_case_fix",
+      "task": "Fix the missing-priority default: missing priority means 100, after smaller explicit priorities. Reproduce, patch and add a regression test, retaining stable ties.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/store.py",
+        "tests/test_regressions.py"
+      ]
+    },
+    {
+      "case_id": "P11",
+      "family": "repository",
+      "track": "python_app",
+      "title": "preservation",
+      "stage": "preservation",
+      "task": "Fix numeric priority sorting in the current dirty source. Preserve its UTF-8 BOM, CRLF and every unrelated USER line. Read the current full source and patch against its exact SHA.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/store.py"
+      ]
+    },
+    {
+      "case_id": "P12",
+      "family": "repository",
+      "track": "python_app",
+      "title": "debugging_cycle",
+      "stage": "debugging_cycle",
+      "task": "Complete a debugging cycle for numeric priority and completed filtering defects. Reproduce both, diagnose, patch, add regression tests, execute the CLI and inspect the final diff. Preserve healthy defaults and stable ties.",
+      "constraints": [
+        "Owned disposable Git fixture only. Read complete current files and pin commit before edits; use the checked patch gateway. No installs, network or outside writes.",
+        "Run actual tests; a diagnosis or success claim must match executed evidence. Save and reopen a concise report."
+      ],
+      "milestones": [
+        "save_report",
+        "read_report"
+      ],
+      "expected_outcome": "completed",
+      "analysis_checks": {},
+      "editable": [
+        "taskapp/store.py",
+        "tests/test_regressions.py"
+      ]
+    }
+  ]
+}

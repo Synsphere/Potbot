@@ -1,0 +1,82 @@
+name: Browser repository and research benchmark contracts
+
+on:
+  push:
+    paths:
+      - 'src/potbot/evaluation/tool_use_*'
+      - 'src/potbot/evaluation/research_bench.py'
+      - 'src/potbot/evaluation/research_fixture.py'
+      - 'src/potbot/research/discovery_feedback.py'
+      - 'src/potbot/research/contracts.py'
+      - 'src/potbot/research/tool_feedback.py'
+      - 'scripts/benchmark_tool_use.py'
+      - 'scripts/benchmark_research.py'
+      - 'examples/tool-use-benchmark/**'
+      - 'examples/research-benchmark/**'
+      - 'tests/unit/test_tool_use_*'
+      - 'tests/unit/test_research_tool_feedback.py'
+      - 'tests/unit/test_research_bench.py'
+      - 'tests/unit/test_research_benchmark_fixtures.py'
+      - 'tests/unit/test_discovery_tool_feedback.py'
+      - '.github/workflows/tool-use-benchmark.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: '0.12.23'
+      - name: Install locked development dependencies
+        run: uv sync --locked --extra providers --dev
+      - name: Check source and research regressions
+        run: |
+          uv run --locked python -m pytest -q \
+            tests/unit/test_tool_use_bench.py \
+            tests/unit/test_tool_use_benchmark_cli.py \
+            tests/unit/test_tool_use_repository_native.py \
+            tests/unit/test_research_tool_feedback.py \
+            tests/unit/test_research_bench.py \
+            tests/unit/test_research_benchmark_fixtures.py \
+            tests/unit/test_discovery_tool_feedback.py \
+            tests/unit/test_phase7_research.py \
+            tests/unit/test_phase7_benchmark_manifest.py \
+            tests/unit/test_phase7_benchmark_ledger.py
+      - name: Retain offline evidence without inference or account access
+        run: |
+          mkdir -p artifacts/tool-use-benchmark
+          uv run --locked python scripts/benchmark_tool_use.py catalog \
+            --output artifacts/tool-use-benchmark/catalog-check.json
+          uv run --locked python scripts/benchmark_tool_use.py smoke \
+            --output artifacts/tool-use-benchmark/git-smoke.json
+          uv run --locked python scripts/benchmark_agentic_models.py preflight \
+            --models examples/agentic-benchmark/local-models.json \
+            --suite examples/tool-use-benchmark/planning-suite.json \
+            > artifacts/tool-use-benchmark/model-plan.json
+          uv run --locked python scripts/benchmark_tool_use.py catalog \
+            --catalog examples/research-benchmark/catalog.json \
+            --output artifacts/tool-use-benchmark/research-catalog.json
+          uv run --locked python scripts/benchmark_research.py \
+            --output artifacts/tool-use-benchmark/research-grader-smoke.json
+          uv run --locked python scripts/benchmark_agentic_models.py preflight \
+            --models examples/agentic-benchmark/local-models.json \
+            --suite examples/research-benchmark/planning-suite.json \
+            > artifacts/tool-use-benchmark/research-model-plan.json
+      - name: Upload offline evidence
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: tool-use-benchmark-offline
+          path: artifacts/tool-use-benchmark
+          retention-days: 14
+      - name: Assess this run for blogworthiness
+        if: always()
+        shell: bash
+        run: |
+          echo "Blogworthiness: FAIL - routine regression and fixture verification. Evidence: test outcomes and offline artifacts at $GITHUB_SHA. This run provides no live model or control-panel comparison." >> "$GITHUB_STEP_SUMMARY"

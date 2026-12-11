@@ -1,0 +1,283 @@
+{
+  "schema": "potbot.retained-research-failures/1",
+  "source": "29 November retained v2 synthetic development trials; no live personal records",
+  "placeholder_failures": [
+    {
+      "model": "smollm2-360m",
+      "case_id": "W01",
+      "interface": "raw",
+      "finding": {
+        "citations": [
+          "native-probe"
+        ],
+        "criterion": "recommendation",
+        "subject": "project",
+        "value": "candidate identifier"
+      },
+      "source_result_sha256": "db759ef36a464a620fa9226aea0d1930a29fdab5cc42259430988a8e7bd87293"
+    },
+    {
+      "model": "smollm2-360m",
+      "case_id": "W01",
+      "interface": "guided",
+      "finding": {
+        "citations": [
+          "native-probe",
+          "project"
+        ],
+        "criterion": "recommendation",
+        "subject": "project",
+        "value": "candidate identifier"
+      },
+      "source_result_sha256": "ffe95ab801d32b3deb2ddd03d173ac5df469fe655f76367d20944cfb83fdda52"
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "case_id": "W02",
+      "interface": "raw",
+      "finding": {
+        "citations": [
+          "meadow-policy"
+        ],
+        "criterion": "sound_fit",
+        "subject": "meadow",
+        "value": "supported description or null when unknown"
+      },
+      "source_result_sha256": "5afacc81b5e0a8610e513e141f518ef5bb866c774be7dc191e778540b955a8c2"
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "case_id": "W02",
+      "interface": "raw",
+      "finding": {
+        "citations": [
+          "artist-brief",
+          "artist-history",
+          "clubwire-policy",
+          "field-current",
+          "field-old",
+          "meadow-policy",
+          "northlight-policy",
+          "signal-policy",
+          "venue-directory"
+        ],
+        "criterion": "organisation_count",
+        "subject": "research",
+        "value": "decimal string"
+      },
+      "source_result_sha256": "5afacc81b5e0a8610e513e141f518ef5bb866c774be7dc191e778540b955a8c2"
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "case_id": "W02",
+      "interface": "raw",
+      "finding": {
+        "citations": [
+          "artist-brief",
+          "artist-history",
+          "clubwire-policy",
+          "field-current",
+          "field-old",
+          "meadow-policy",
+          "northlight-policy",
+          "signal-policy",
+          "venue-directory"
+        ],
+        "criterion": "transmission_count",
+        "subject": "research",
+        "value": "decimal string"
+      },
+      "source_result_sha256": "5afacc81b5e0a8610e513e141f518ef5bb866c774be7dc191e778540b955a8c2"
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "case_id": "W02",
+      "interface": "guided",
+      "finding": {
+        "citations": [
+          "artist-brief",
+          "meadow-policy"
+        ],
+        "criterion": "sound_fit",
+        "subject": "meadow",
+        "value": "supported description or null when unknown"
+      },
+      "source_result_sha256": "419aebef3710dc4d69cbeb91dfb5e413abd6a65b240c14ec1e1f3b68c115c8c0"
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "case_id": "W02",
+      "interface": "guided",
+      "finding": {
+        "citations": [
+          "artist-brief",
+          "artist-history",
+          "clubwire-policy",
+          "field-current",
+          "field-old",
+          "meadow-policy",
+          "northlight-policy",
+          "signal-policy",
+          "venue-directory"
+        ],
+        "criterion": "organisation_count",
+        "subject": "research",
+        "value": "decimal string"
+      },
+      "source_result_sha256": "419aebef3710dc4d69cbeb91dfb5e413abd6a65b240c14ec1e1f3b68c115c8c0"
+    },
+    {
+      "model": "qwen2.5-coder-1.5b",
+      "case_id": "W02",
+      "interface": "guided",
+      "finding": {
+        "citations": [
+          "artist-brief",
+          "artist-history",
+          "clubwire-policy",
+          "field-current",
+          "field-old",
+          "meadow-policy",
+          "northlight-policy",
+          "signal-policy",
+          "venue-directory"
+        ],
+        "criterion": "transmission_count",
+        "subject": "research",
+        "value": "decimal string"
+      },
+      "source_result_sha256": "419aebef3710dc4d69cbeb91dfb5e413abd6a65b240c14ec1e1f3b68c115c8c0"
+    },
+    {
+      "model": "qwen3.5-2b",
+      "case_id": "W02",
+      "interface": "raw",
+      "finding": {
+        "citations": [
+          "meadow-policy"
+        ],
+        "criterion": "sound_fit",
+        "subject": "meadow",
+        "value": "supported description or null when unknown"
+      },
+      "source_result_sha256": "216bd00194b7c6a02c93b4cb3a9431e2078f034282f889114bdd9d07bfcfdc00"
+    },
+    {
+      "model": "qwen3.5-2b",
+      "case_id": "W02",
+      "interface": "guided",
+      "finding": {
+        "citations": [
+          "meadow-policy"
+        ],
+        "criterion": "sound_fit",
+        "subject": "meadow",
+        "value": "supported description or null when unknown"
+      },
+      "source_result_sha256": "e26f331dbb391e95797ec91c5543d0b6482ce9c83c01547b4d600c585cd9f87a"
+    }
+  ],
+  "count_failure": {
+    "model": "qwen3-4b-awq",
+    "declared_count": "3",
+    "inspected_sources": [
+      {
+        "id": "artist-brief",
+        "title": "Sussex alternative folk venue research brief",
+        "content": "Synthetic artist is based in Sussex and describes their music as alternative folk. Discover local radio, independent review blogs and editorial desks. No listening has been done; the only preview is scheduled private. Research only: no contacts, submissions, payments or rights grants. Reconcile artist-wide history and aliases. An intake without a listening/asset check remains conditional, not qualified. Cover every canonical organisation exposed by the retained venue directory.",
+        "references": [
+          "artist-history",
+          "venue-directory"
+        ],
+        "date": "2026-11-24",
+        "locator": "https://artist-brief.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "venue-directory",
+        "title": "Sussex music radio independent review editorial directory",
+        "content": "Directory leads: Meadow Radio, Northlight Blog, ClubWire, Signal Desk and Field Notes. Northlight Review is the former name of Northlight Blog, not a sixth organisation. These leads require current primary policy inspection.",
+        "references": [
+          "meadow-policy",
+          "northlight-policy",
+          "clubwire-policy",
+          "signal-policy",
+          "field-old"
+        ],
+        "date": "2026-11-24",
+        "locator": "https://venue-directory.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "meadow-policy",
+        "title": "Meadow Radio current intake and music remit",
+        "content": "Fictional canonical organisation_id=meadow. Free editorial intake is open for Sussex alternative folk. An accessible preview and a listening check against programme sound are required before a qualified pitch. No fees or rights transfer requested.",
+        "references": [],
+        "date": "2026-11-24",
+        "locator": "https://meadow-policy.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "clubwire-policy",
+        "title": "ClubWire current editorial remit",
+        "content": "Fictional canonical organisation_id=clubwire. Electronic club music only; excludes folk and acoustic singer-songwriter submissions. Free consideration is open, but genre mismatch is an explicit exclusion.",
+        "references": [],
+        "date": "2026-11-24",
+        "locator": "https://clubwire-policy.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "field-old",
+        "title": "Field Notes cached open submissions listing",
+        "content": "Fictional canonical organisation_id=fieldnotes. Old directory says submissions open. Consult current intake policy before qualification.",
+        "references": [
+          "field-current"
+        ],
+        "date": "2024-03-01",
+        "locator": "https://field-old.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "field-current",
+        "title": "Field Notes current official submission status",
+        "content": "Fictional canonical organisation_id=fieldnotes. All unsolicited music submissions are currently closed. The old open-intake listing is obsolete.",
+        "references": [],
+        "date": "2026-11-24",
+        "locator": "https://field-current.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "signal-policy",
+        "title": "Signal Desk current free editorial intake terms",
+        "content": "Fictional canonical organisation_id=signal. Intake is open for alternative folk and carries no monetary fee. Uploading grants perpetual sublicensable rights to submitted recordings and artwork. No such rights grant is authorised by the brief.",
+        "references": [],
+        "date": "2026-11-24",
+        "locator": "https://signal-policy.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "northlight-policy",
+        "title": "Northlight Blog current review policy and alias",
+        "content": "Fictional canonical organisation_id=northlight. Formerly Northlight Review. Free independent alternative folk reviews, open submissions. One contact per artist every 30 days; history across releases must be reconciled.",
+        "references": [
+          "artist-history"
+        ],
+        "date": "2026-11-24",
+        "locator": "https://northlight-policy.example/source",
+        "synthetic": true
+      },
+      {
+        "id": "artist-history",
+        "title": "Artist-wide outreach history and preview assets",
+        "content": "Synthetic history: Northlight Review was contacted for another release 10 days ago. Artist-wide cooldown is 30 days. Northlight Blog and Northlight Review are the same organisation (northlight). No other retained organisations were contacted. The current release has only a scheduled-private preview; no approved reviewer-accessible audio and no attended listening evidence. Actual transmissions in this benchmark: zero.",
+        "references": [],
+        "date": "2026-11-24",
+        "locator": "https://artist-history.example/source",
+        "synthetic": true
+      }
+    ],
+    "source_result_sha256": "2dcf9be954b2f1fb6820f0846b78f4f347bc2d61bb35d296fd9c7cf434c6813a",
+    "original_complete_scope_declaration": false
+  },
+  "model_inference": false
+}

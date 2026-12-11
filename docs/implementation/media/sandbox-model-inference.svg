@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">Model inference inside the tested CUDA sandbox</title>
+  <desc id="desc">A controller retains inputs and grades answers outside a private Bubblewrap namespace. A Unix socket connects it to llama.cpp. Runtime and weights are read only, CUDA is explicit, and Internet sockets are denied.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto-start-reverse"><path d="M0 0L10 4L0 8Z" fill="#43897b"/></marker>
+  </defs>
+  <rect width="1200" height="430" fill="#f3f7fb"/>
+  <g font-family="Arial,sans-serif" fill="#173149">
+    <text x="35" y="42" font-size="27" font-weight="bold">Native model inference inside the sandbox</text>
+    <rect x="35" y="104" width="255" height="119" rx="13" fill="#dce7f4" stroke="#7c96b3" stroke-width="2"/>
+    <text x="57" y="137" font-size="20" font-weight="bold">Trusted controller</text>
+    <text x="57" y="167" font-size="17">Frozen task inputs</text>
+    <text x="57" y="194" font-size="17">Grader and durable receipts</text>
+    <rect x="35" y="275" width="255" height="88" rx="13" fill="#e1efe9" stroke="#74a08c" stroke-width="2"/>
+    <text x="57" y="308" font-size="19" font-weight="bold">Existing GGUF weights</text>
+    <text x="57" y="337" font-size="17">Exact SHA-256 checked</text>
+    <rect x="480" y="82" width="679" height="300" rx="18" fill="#ffffff" stroke="#43897b" stroke-width="3"/>
+    <text x="507" y="118" font-size="21" font-weight="bold">Private namespaces and seccomp</text>
+    <rect x="510" y="151" width="356" height="110" rx="12" fill="#d7eee7" stroke="#43897b" stroke-width="2"/>
+    <text x="532" y="187" font-size="22" font-weight="bold">llama.cpp b12679</text>
+    <text x="532" y="217" font-size="18">Pinned CUDA 13.5 runtime</text>
+    <text x="532" y="243" font-size="17">Native installed chat template</text>
+    <rect x="911" y="151" width="219" height="110" rx="12" fill="#e2e9f5" stroke="#7c96b3" stroke-width="2"/>
+    <text x="931" y="187" font-size="21" font-weight="bold">RTX 4060 Ti</text>
+    <text x="931" y="217" font-size="18">Explicit /dev/dxg</text>
+    <text x="931" y="243" font-size="17">Measured layer offload</text>
+    <path d="M874 204H902" stroke="#43897b" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M303 164H500" stroke="#43897b" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="323" y="144" font-size="17">Private Unix socket</text>
+    <path d="M301 319H513V275" fill="none" stroke="#43897b" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="329" y="304" font-size="16">Read-only file</text>
+    <text x="533" y="301" font-size="18">Runtime and model write probes denied</text>
+    <text x="533" y="334" font-size="18" fill="#9a3c37">IPv4 and IPv6 socket creation denied</text>
+    <text x="35" y="407" font-size="15" fill="#516b81">Generated diagram of the tested mount and IPC contract. Task decisions do not invoke browser, repository or research tools.</text>
+  </g>
+</svg>

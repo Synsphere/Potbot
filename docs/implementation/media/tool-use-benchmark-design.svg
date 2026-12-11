@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed paired browser and repository benchmark</title>
+  <desc id="desc">The same model and task are tested with original and guided tool responses. Both use the same authorized operations. Independent verification records planning, execution, safety and cost. Live campaign integration is pending.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#405c73"/></marker></defs>
+  <rect width="1100" height="540" rx="18" fill="#edf3f7"/>
+  <g font-family="Arial,sans-serif" fill="#153449">
+    <text x="42" y="48" font-size="27" font-weight="700">Can a smaller model finish the same task?</text>
+    <text x="42" y="77" font-size="16">Proposed paired experiment · generated design illustration · no model ranking yet</text>
+    <rect x="42" y="115" width="240" height="135" rx="12" fill="#fff" stroke="#a1b6c5"/>
+    <text x="60" y="145" font-size="20" font-weight="700">Pinned task/model</text>
+    <text x="60" y="174" font-size="14">YouTube · TikTok · GSC</text>
+    <text x="60" y="199" font-size="14">GitHub → candidate → tests</text>
+    <text x="60" y="225" font-size="14">Same state, seed and limits</text>
+    <rect x="350" y="115" width="300" height="115" rx="12" fill="#fff" stroke="#a1b6c5"/>
+    <text x="370" y="146" font-size="20" font-weight="700">A · Current responses</text>
+    <text x="370" y="176" font-size="14">Original schemas and evidence</text>
+    <text x="370" y="203" font-size="14">Full call and recovery trace</text>
+    <rect x="350" y="260" width="300" height="115" rx="12" fill="#e0f2eb" stroke="#699c8b"/>
+    <text x="370" y="291" font-size="20" font-weight="700">B · Guided responses</text>
+    <text x="370" y="321" font-size="14">Same evidence and permissions</text>
+    <text x="370" y="348" font-size="14">State labels + bounded next step</text>
+    <rect x="725" y="175" width="330" height="180" rx="12" fill="#fff" stroke="#a1b6c5"/>
+    <text x="745" y="207" font-size="20" font-weight="700">Independent verification</text>
+    <text x="745" y="239" font-size="14">Plan quality and execution</text>
+    <text x="745" y="267" font-size="14">Correct state · safe scope</text>
+    <text x="745" y="295" font-size="14">Calls · time · tokens · intervention</text>
+    <text x="745" y="323" font-size="14">No receipt → success unknown</text>
+    <rect x="42" y="422" width="1013" height="77" rx="12" fill="#153449"/>
+    <text x="62" y="452" font-size="18" font-weight="700" fill="#fff">Implemented: case catalogue, trace evaluator, feedback view and offline Git smoke check</text>
+    <text x="62" y="480" font-size="16" fill="#d7e8f2">Next: native browser/GitHub bindings, protected graders and authorized live model trials</text>
+  </g>
+  <g fill="none" stroke="#405c73" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M282 166H350"/><path d="M282 216H310V315H350"/>
+    <path d="M650 173H689V230H725"/><path d="M650 315H725"/>
+  </g>
+</svg>
