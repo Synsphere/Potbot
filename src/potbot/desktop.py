@@ -98,6 +98,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
+    from potbot.desktop_checked_research import create_checked_research_widget
     from potbot.desktop_settings import create_settings_widget, native_stylesheet
     from potbot.oneclick import start_services
 
@@ -137,6 +138,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                     "Workspace swarm",
                     "Settings",
                     "Preferences",
+                    "Checked research",
                 ]
             )
             navigation.setCurrentRow(0)
@@ -169,13 +171,18 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             canvas.addWidget(explanation)
             canvas.addWidget(empty_chat, 1)
             self.settings_panel = create_settings_widget(self)
+            self.research_panel = create_checked_research_widget(self)
             self.settings_panel.preferencesChanged.connect(self._apply_preferences)
             self.settings_panel.mutationBusy.connect(navigation.setDisabled)
             pages = QStackedWidget()
             pages.addWidget(content)
             pages.addWidget(self.settings_panel)
+            pages.addWidget(self.research_panel)
 
             def select_panel(index: int) -> None:
+                if index == 8:
+                    pages.setCurrentWidget(self.research_panel)
+                    return
                 section = {3: "models", 4: "tools", 5: "swarm", 6: "overview", 7: "appearance"}.get(
                     index
                 )
@@ -248,6 +255,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 self.banner.setText("Cancelling Potbot startup…")
                 event.ignore()
                 return
+            self.research_panel.close()
             self.settings_panel.close()
             super().closeEvent(event)
 
