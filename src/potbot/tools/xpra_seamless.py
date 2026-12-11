@@ -21,6 +21,8 @@ from pathlib import Path
 from typing import Any, BinaryIO
 from uuid import UUID, uuid4
 
+XPRA_STARTUP_TIMEOUT = 45.0
+
 
 class XpraSessionError(RuntimeError):
     """Fail-closed Xpra lifecycle error. No display secrets in exception text."""
@@ -34,7 +36,7 @@ class XpraSeamlessSession:
         authority: Path,
         *,
         binary: str = "xpra",
-        startup_timeout: float = 20.0,
+        startup_timeout: float = XPRA_STARTUP_TIMEOUT,
         readonly_mode: bool = False,
         gui_audit_factory: Callable[[str, UUID], Any] | None = None,
     ) -> None:
@@ -119,6 +121,7 @@ class XpraSeamlessSession:
             "--webcam=no",
             "--html=on",
             f"--socket-dir={self.socket_dir}",
+            f"--bind={self.socket_dir / 'protocol.sock'}",
         )
 
     def _environment(self) -> dict[str, str]:
