@@ -86158,7 +86158,7 @@
       ],
       "disposition": "development_benchmark_evidence",
       "assessment": "Source-controlled benchmark reference or figure for frozen development cases and offline contract checks. Production routing and protected cohorts have their existing admission and qualification gates.",
-      "sha256": "2f07247543f9e81062b7416e18eb1f0b9e74baace0271430acf685cf15573727",
+      "sha256": "e535652b92357a850cd899fb6293819d8fcf249a8dec4f8f02731f8dbe04c644",
       "narrative": [
         {
           "locator": "line:1-19",
@@ -86189,7 +86189,7 @@
         },
         {
           "locator": "line:90-135",
-          "sha256": "543623a709b5812c492937bcf66b495a7c00fa03a8dd1670348cc4ff2ef6a215",
+          "sha256": "94246d7614a1e9833823a80719e8aebe594082993033fd8393f8a7d52e9b309c",
           "excerpt": "## Configuration and lifecycle\n\n`potbot.evaluation.sandbox_llama_runtime` exposes `LlamaSandboxSettings` and\n`SandboxLlamaServer`. The settings cover context, o",
           "families": [
             "evaluation",

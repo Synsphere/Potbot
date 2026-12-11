@@ -223,11 +223,11 @@
     },
     {
       "path": "docs/benchmarks/sandbox-model-runtime.md",
-      "sha256": "2f07247543f9e81062b7416e18eb1f0b9e74baace0271430acf685cf15573727",
-      "bytes": 10010,
+      "sha256": "e535652b92357a850cd899fb6293819d8fcf249a8dec4f8f02731f8dbe04c644",
+      "bytes": 9956,
       "kind": "narrative_text",
-      "text_sha256": "2f07247543f9e81062b7416e18eb1f0b9e74baace0271430acf685cf15573727",
-      "characters": 10010,
+      "text_sha256": "e535652b92357a850cd899fb6293819d8fcf249a8dec4f8f02731f8dbe04c644",
+      "characters": 9956,
       "lines": 187,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37954,7 +37954,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "56ae817a10d3cc48209fa793203403818ec17075395614b4ed99766a9d92937b",
+  "review_sha256": "66952f9c8aafbe406d3b5cb6c5fff2ae1ea65c6bf4aa3d46b7e7d6b003bd3877",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112134,7 +112134,7 @@
     {
       "source": "docs/benchmarks/sandbox-model-runtime.md",
       "locator": "line:90-135",
-      "sha256": "543623a709b5812c492937bcf66b495a7c00fa03a8dd1670348cc4ff2ef6a215",
+      "sha256": "94246d7614a1e9833823a80719e8aebe594082993033fd8393f8a7d52e9b309c",
       "excerpt": "## Configuration and lifecycle\n\n`potbot.evaluation.sandbox_llama_runtime` exposes `LlamaSandboxSettings` and\n`SandboxLlamaServer`. The settings cover context, o",
       "review_families": [
         "evaluation",

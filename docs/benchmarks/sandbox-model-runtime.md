@@ -114,9 +114,9 @@ server = SandboxLlamaServer(
     ipc=private_ipc_directory,
     log=owned_log_path,
     alias="qwen3.5:2b",
-    settings=LlamaSandboxSettings(gpu_layers="auto", threads=8,
-                                  context_tokens=8192, output_tokens=512,
-                                  cuda_graphs=False),
+    settings=LlamaSandboxSettings(
+        gpu_layers="auto", threads=8, context_tokens=8192, output_tokens=512, cuda_graphs=False
+    ),
 )
 try:
     boundary_receipt = server.qualify()
