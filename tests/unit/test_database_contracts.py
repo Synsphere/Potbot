@@ -11,6 +11,7 @@ from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import (
     IndeterminateExecutionError,
     InvalidInputError,
+    ScopeDeniedError,
     SourceUnavailableError,
 )
 from potbot.domain.serialization import canonical_json, content_hash
@@ -119,3 +120,32 @@ def test_application_connection_refuses_to_retry_auth_or_transaction_work(monkey
         raise psycopg.OperationalError("connection lost after transaction work started")
     assert connections == [5]
     assert pauses == []
+
+
+def test_application_connection_closes_when_commit_is_rejected(monkeypatch):
+    psycopg = pytest.importorskip("psycopg")
+    events = []
+
+    class RejectedCommit:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, error_type, _value, _traceback):
+            assert error_type is None
+            events.append("commit")
+            raise psycopg.errors.InsufficientPrivilege("deferred constraint rejected commit")
+
+        def execute(self, _statement, _parameters=None):
+            return SimpleNamespace(fetchone=lambda: {"role": "fixture_role"})
+
+        def close(self):
+            events.append("close")
+
+    connection = RejectedCommit()
+    monkeypatch.setattr(psycopg, "connect", lambda *_args, **_kwargs: connection)
+    monkeypatch.setattr(database_module, "_restricted_login", lambda *_args: None)
+    actor = WorkspaceContext(uuid4(), uuid4())
+    with pytest.raises(ScopeDeniedError), Database("fixture").transaction(actor) as transaction:
+        assert transaction is connection
+        events.append("work")
+    assert events == ["work", "commit", "close"]

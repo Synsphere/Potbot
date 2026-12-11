@@ -48,8 +48,8 @@
         {
           "path": "src/potbot/persistence/database.py",
           "symbol": "Database",
-          "sha256": "28bd02c4375752274d09d4412d5beecf8e87408e30f6ad480873e6cd9e45a463",
-          "basis": "inspected integration owner; not whole-requirement implementation proof Source identity renewed at the local storage and startup resilience baseline."
+          "sha256": "74eb94a5b2f07cabefbbf39f6fa9b247b0cd36f82eeb230fd1b11aa947ba1b6c",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Source identity renewed at the local storage and startup resilience baseline. The scoped transaction closes its connection when a deferred database check rejects commit."
         },
         {
           "path": "src/potbot/persistence/schema.py",
@@ -64,6 +64,12 @@
           "symbol": "test_artifact_identity_scope_and_immutable_metadata",
           "sha256": "94341e80d4db5a506352c84f839b15f063e5916395b6af08eef3e86cb65ed77f",
           "basis": "source inspection; test definition is not an individual executed result"
+        },
+        {
+          "path": "tests/unit/test_database_contracts.py",
+          "symbol": "test_application_connection_closes_when_commit_is_rejected",
+          "basis": "Exercise cleanup after a PostgreSQL-style error during commit while preserving the scoped error.",
+          "sha256": "4a63876530a1b3eb92c0187181f6dc3658b4a80e772836abf613c5e4d85fabef"
         }
       ],
       "assessment": "The installable application, repository fixtures and restricted PostgreSQL transaction/migration owners exist. Current main core CI is green; installation on every supported operator host is a separate claim.",

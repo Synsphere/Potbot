@@ -12,7 +12,7 @@ import json
 import re
 import time
 from collections.abc import Callable, Iterator, Sequence
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, closing, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -122,12 +122,18 @@ class Database:
         from psycopg import sql
         from psycopg.rows import dict_row
 
-        with psycopg.connect(
-            self.dsn,
-            row_factory=dict_row,
-            connect_timeout=connect_timeout,
-            options="-c search_path=pg_catalog -c statement_timeout=30000 -c lock_timeout=10000",
-        ) as connection:
+        # The driver can raise at commit before reaching its connection close.
+        with (
+            closing(
+                psycopg.connect(
+                    self.dsn,
+                    row_factory=dict_row,
+                    connect_timeout=connect_timeout,
+                    options="-c search_path=pg_catalog -c statement_timeout=30000 -c lock_timeout=10000",
+                )
+            ) as connection,
+            connection,
+        ):
             connection.execute(
                 sql.SQL("SET LOCAL search_path TO {}, pg_catalog").format(
                     sql.Identifier(self.schema)
