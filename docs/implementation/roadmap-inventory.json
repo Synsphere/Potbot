@@ -37695,12 +37695,12 @@
     },
     {
       "path": ".github/workflows/research-workflows.yml",
-      "sha256": "c3e5f36791d84d9122aa740fbffb1a81d207446a38b75d009c2181e19c2fd6ed",
-      "bytes": 2857,
+      "sha256": "4227eb4a8b31ad0d21db3e5611bb840ecfe4bd7fce37b8dc2b8dfdf2e0ebc69b",
+      "bytes": 3816,
       "kind": "narrative_text",
-      "text_sha256": "c3e5f36791d84d9122aa740fbffb1a81d207446a38b75d009c2181e19c2fd6ed",
-      "characters": 2857,
-      "lines": 65,
+      "text_sha256": "4227eb4a8b31ad0d21db3e5611bb840ecfe4bd7fce37b8dc2b8dfdf2e0ebc69b",
+      "characters": 3816,
+      "lines": 82,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37954,7 +37954,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "66952f9c8aafbe406d3b5cb6c5fff2ae1ea65c6bf4aa3d46b7e7d6b003bd3877",
+  "review_sha256": "47462d7fa91c08df3d4adb583a4fe15b99e4c01a6e7d7d128923d9afc0777177",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {

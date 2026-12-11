@@ -96310,8 +96310,8 @@
       },
       {
         "path": ".github/workflows/research-workflows.yml",
-        "sha256": "c3e5f36791d84d9122aa740fbffb1a81d207446a38b75d009c2181e19c2fd6ed",
-        "scope": "Frozen development research workflow and grader contracts.",
+        "sha256": "4227eb4a8b31ad0d21db3e5611bb840ecfe4bd7fce37b8dc2b8dfdf2e0ebc69b",
+        "scope": "Frozen development research workflow graders and native Python, Git and SQLite sandbox fixtures.",
         "qualification_limit": "CI exercises local fixtures and makes no claims about live accounts or model quality."
       },
       {

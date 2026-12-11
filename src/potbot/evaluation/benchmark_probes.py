@@ -14,6 +14,16 @@ from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.tools.isolation import _seccomp_fd
 
 
+def native_probe_interpreter() -> str:
+    """Select the system CPython visible through the existing /usr mount."""
+    for candidate in (Path("/usr/local/bin/python3.12"), Path("/usr/bin/python3.12")):
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            executable = candidate.resolve(strict=True)
+            if executable.is_relative_to("/usr"):
+                return str(executable)
+    raise CapabilityUnavailableError("Native benchmark probes need system Python 3.12")
+
+
 def python_probe(
     source: str, *, directory: Path, mounts: dict[str, Path] | None = None, timeout: float = 15
 ) -> dict[str, Any]:
@@ -26,6 +36,7 @@ def python_probe(
         raise CapabilityUnavailableError("Native Python probes require Linux and Bubblewrap")
     if not isinstance(source, str) or len(source.encode()) > 32768 or not 1 <= timeout <= 30:
         raise InvalidInputError("Probe source or timeout exceeds its bound")
+    interpreter = native_probe_interpreter()
     directory.mkdir(parents=True, exist_ok=True)
     identity = uuid4().hex
     stdout_path, stderr_path = (
@@ -83,7 +94,7 @@ def python_probe(
             raise InvalidInputError("Probe mounts need explicit canonical paths")
         args.extend(("--ro-bind", str(path), "/" + name))
     guard = "import resource\nresource.setrlimit(resource.RLIMIT_CPU,(10,10))\nresource.setrlimit(resource.RLIMIT_AS,(268435456,268435456))\nresource.setrlimit(resource.RLIMIT_FSIZE,(1048576,1048576))\n"
-    args.extend(("--", "/usr/local/bin/python3.12", "-I", "-B", "-c", guard + source))
+    args.extend(("--", interpreter, "-I", "-B", "-c", guard + source))
     started = time.monotonic()
     timed_out = False
     with stdout_path.open("xb") as stdout, stderr_path.open("xb") as stderr:

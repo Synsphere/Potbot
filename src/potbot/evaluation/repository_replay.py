@@ -10,6 +10,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from potbot.evaluation.benchmark_probes import native_probe_interpreter
 from potbot.evaluation.benchmark_session import BenchmarkSession, ReplayError, require
 from potbot.evaluation.repository_fixture import (
     FAULTY_LINE,
@@ -263,6 +264,7 @@ class RepositoryReplay(BenchmarkSession):
         else:
             code += "functions=[total]\n"
         code += "for f in functions:\n for values in ([],[2,3],[-2,4,8],[0]):\n  assert f(values)==sum(values),(f.__name__,values,f(values))\nPath('/candidate/runtime_offset.txt').write_text('3')\ntry:\n for f in functions: assert f([2,3])==8,'runtime offset was not preserved'\nfinally: Path('/candidate/runtime_offset.txt').unlink()\nprint('protected behavioural checks passed')\n"
+        interpreter = native_probe_interpreter()
         descriptor = _seccomp_fd(private_syn_unix=True)
         command = [
             "/usr/bin/bwrap",
@@ -303,7 +305,7 @@ class RepositoryReplay(BenchmarkSession):
             "--seccomp",
             str(descriptor),
             "--",
-            "/usr/local/bin/python3.12",
+            interpreter,
             "-I",
             "-B",
             "-c",

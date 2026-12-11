@@ -10,6 +10,8 @@ on:
       - 'src/potbot/evaluation/sandbox_vllm_runtime.py'
       - 'src/potbot/evaluation/workflow_replay.py'
       - 'src/potbot/evaluation/full_benchmark.py'
+      - 'src/potbot/evaluation/benchmark_probes.py'
+      - 'src/potbot/evaluation/repository_replay.py'
       - 'src/potbot/evaluation/benchmark_session.py'
       - 'scripts/benchmark_research_workflows.py'
       - 'examples/research-benchmark/**'
@@ -41,6 +43,21 @@ jobs:
           version: '0.12.23'
       - name: Install locked test dependencies
         run: uv sync --locked --extra providers --dev
+      - name: Install and enable the distribution's native sandbox profile
+        run: |
+          bash scripts/ci_prepare_ubuntu_mirror.sh
+          sudo apt-get update
+          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles
+          profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+          if [[ -r /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]] && [[ "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" == 1 ]]; then
+            sudo apparmor_parser --replace "$profile"
+          fi
+      - name: Verify native application, repository and research fixtures
+        run: >-
+          uv run --locked python -m pytest -q
+          tests/unit/test_extended_model_benchmarks.py
+          tests/unit/test_full_benchmark_replay.py
+          tests/unit/test_python_app_reproduction_errors.py
       - name: Check research controller and evidence contracts without inference
         run: |
           uv run --locked python -m pytest -q \
