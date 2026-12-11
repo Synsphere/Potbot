@@ -83,6 +83,20 @@ test("checked reasoning forwards exactly the admitted action and leaves retries 
     text: "Compared both options.", semantic_correctness: "not_evaluated",
   });
 
+  await t.test("the workbench preserves the token-limit recovery state", async () => {
+    for (const token_limit of ["retry_available", "retry_in_progress", "retry_exhausted"]) {
+      const observed = { ...status, decision_id: principal,
+        job_id: token_limit === "retry_in_progress" ? null : workspace, token_limit };
+      fixture = { ...observed, private_prompt: "discarded" };
+      const response = await request([run]);
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), observed);
+    }
+    fixture = { ...status, decision_id: principal, job_id: workspace,
+      state: "interrupted", token_limit: "retry_available" };
+    assert.equal((await request([run])).status, 502);
+  });
+
   await t.test("a completed facts-only choice survives the Home workbench projection", async () => {
     const baseline = { model: "first", policy_id: workspace, status: "available" };
     const compact = { model: "compact", policy_id: principal, status: "available", context_profile: "checked_facts_only_v1" };

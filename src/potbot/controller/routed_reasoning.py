@@ -45,8 +45,8 @@ _BLOCKED = {
 }
 
 
-def _key(run_id: UUID, stage: int) -> str:
-    return f"rrun-v1:{run_id}:{stage}"
+def _key(run_id: UUID, stage: int, *, retry: bool = False) -> str:
+    return f"rrun-v1:{run_id}:{stage}" + (":retry" if retry else "")
 
 
 def _plan(value: object) -> tuple[dict[str, Any], UUID, dict[str, Any] | None]:
@@ -111,6 +111,8 @@ class RoutedReasoning:
             raise InvalidInputError("Routed reasoning requires a run UUID")
         row = conn.execute(
             "SELECT r.*, d.id AS decision_id,d.check_job_id,d.job_id,"
+            "(d.allocation_key LIKE '%%:retry') IS TRUE AS is_retry,"
+            "routed_reasoning_output_limited(d) AS output_limited,"
             "g.constraints AS operator_constraints,"
             "(e.status='running' AND e.active_contract_id=r.contract_revision_id) AS current_contract "
             "FROM routed_reasoning_runs r JOIN episodes e "
@@ -118,7 +120,9 @@ class RoutedReasoning:
             "LEFT JOIN model_route_decisions d ON d.workspace_id=r.workspace_id "
             "AND d.principal_id=r.principal_id "
             "AND d.policy_id::text=(r.plan->'stages'->r.stage_index->>'policy_id') "
-            "AND d.allocation_key='rrun-v1:'||r.id::text||':'||r.stage_index::text "
+            "AND d.allocation_key=routed_reasoning_effective_key("
+            "r.workspace_id,r.principal_id,r.id,r.stage_index,"
+            "r.plan->'stages'->r.stage_index->>'policy_id') "
             "LEFT JOIN routed_reasoning_guidance g ON g.workspace_id=r.workspace_id "
             "AND g.principal_id=r.principal_id AND g.run_id=r.id AND g.stage_index=r.stage_index "
             "WHERE r.workspace_id=%s AND r.principal_id=%s AND r.id=%s"
@@ -136,6 +140,12 @@ class RoutedReasoning:
     @staticmethod
     def _view(row: dict[str, Any]) -> dict[str, Any]:
         index = row["stage_index"]
+        token_limit = None
+        if row["state"] == "active":
+            if row["output_limited"]:
+                token_limit = "retry_exhausted" if row["is_retry"] else "retry_available"
+            elif row["is_retry"]:
+                token_limit = "retry_in_progress"
         return {
             "run_id": str(row["id"]),
             "state": row["state"],
@@ -146,6 +156,7 @@ class RoutedReasoning:
             "job_id": str(row["job_id"]) if row["job_id"] else None,
             "error_code": row["error_code"],
             "completed": row["results"],
+            **({"token_limit": token_limit} if token_limit is not None else {}),
             **(
                 {
                     "benchmark_case": {
@@ -340,7 +351,9 @@ class RoutedReasoning:
             raise StateMismatchError("The original reasoning result differs from its receipt")
         return result
 
-    def _next_facts(self, actor: WorkspaceContext, row: dict[str, Any]) -> dict[str, Any]:
+    def _next_facts(
+        self, actor: WorkspaceContext, row: dict[str, Any], *, retry: bool = False
+    ) -> dict[str, Any]:
         receipts = row["results"]
         context: dict[str, Any] = {}
         if receipts:
@@ -359,7 +372,29 @@ class RoutedReasoning:
                     context["checked_step_focus"] = focus
         if row["operator_constraints"] is not None:
             context["operator_constraints"] = row["operator_constraints"]
+        if retry or row["is_retry"]:
+            context["output_limit_retry"] = True
         return _facts(row["plan"], context)
+
+    def _begin(
+        self,
+        actor: WorkspaceContext,
+        row: dict[str, Any],
+        setup_token: str,
+        *,
+        retry: bool,
+    ) -> None:
+        stage_index = row["stage_index"]
+        stage = row["plan"]["stages"][stage_index]
+        self.checked.begin(
+            actor,
+            UUID(stage["policy_id"]),
+            _key(row["id"], stage_index, retry=retry),
+            role=stage["role"],
+            request=stage["request"],
+            facts=self._next_facts(actor, row, retry=retry),
+            setup_token=setup_token,
+        )
 
     def _check_facts(self, actor: WorkspaceContext, row: dict[str, Any], decision_id: UUID) -> None:
         facts = self._next_facts(actor, row)
@@ -377,8 +412,17 @@ class RoutedReasoning:
             conn.execute(
                 "UPDATE routed_reasoning_runs SET state='blocked',error_code=%s "
                 "WHERE workspace_id=%s AND principal_id=%s AND id=%s "
-                "AND state='active' AND stage_index=%s",
-                (error, actor.workspace_id, actor.principal_id, row["id"], row["stage_index"]),
+                "AND state='active' AND stage_index=%s "
+                "AND routed_reasoning_effective_key(workspace_id,principal_id,id,stage_index,"
+                "plan->'stages'->stage_index->>'policy_id')=%s",
+                (
+                    error,
+                    actor.workspace_id,
+                    actor.principal_id,
+                    row["id"],
+                    row["stage_index"],
+                    _key(row["id"], row["stage_index"], retry=row["is_retry"]),
+                ),
             )
             return self._view(self._read(conn, actor, row["id"]))
 
@@ -427,20 +471,11 @@ class RoutedReasoning:
             raise StateMismatchError("The reasoning stage changed; inspect before advancing")
         if not row["current_contract"]:
             return self._close(actor, row, "contract_changed")
-        stage = row["plan"]["stages"][stage_index]
         try:
             decision_id = row["decision_id"]
             status = self.checked.status(actor, decision_id) if decision_id else None
             if status is None or status["state"] == "allocated":
-                self.checked.begin(
-                    actor,
-                    UUID(stage["policy_id"]),
-                    _key(run_id, stage_index),
-                    role=stage["role"],
-                    request=stage["request"],
-                    facts=self._next_facts(actor, row),
-                    setup_token=setup_token,
-                )
+                self._begin(actor, row, setup_token, retry=row["is_retry"])
             elif status["state"] == "checked" and decision_id is not None:
                 self._check_facts(actor, row, decision_id)
                 self.checked.launch(actor, decision_id, setup_token=setup_token)
@@ -454,14 +489,33 @@ class RoutedReasoning:
                     return self._close(actor, row, "invalid_result")
                 return self._adopt(actor, row, answer)
             elif status["state"] in _BLOCKED:
+                if status["state"] == "failed":
+                    current = self._read_owned(actor, run_id)
+                    if (
+                        current["state"] != "active"
+                        or current["stage_index"] != stage_index
+                        or current["decision_id"] != decision_id
+                    ):
+                        return self._view(current)
+                    if current["output_limited"]:
+                        if current["is_retry"]:
+                            return self._view(current)
+                        self._begin(actor, current, setup_token, retry=True)
+                        return self.inspect(actor, run_id)
                 return self._close(actor, row, _BLOCKED[status["state"]])
         except (InvalidInputError, RevisionConflictError, ScopeDeniedError, StateMismatchError):
             # Reconcile a concurrent advance or interrupt against durable state.
-            # Never try a second key or authorize a different route here.
+            # Reuse the settled result of a concurrent advance at this checkpoint.
             current = self._read_owned(actor, run_id)
             if current["state"] != "active" or any(
                 current[field] != row[field]
-                for field in ("stage_index", "check_job_id", "job_id", "operator_constraints")
+                for field in (
+                    "stage_index",
+                    "decision_id",
+                    "check_job_id",
+                    "job_id",
+                    "operator_constraints",
+                )
             ):
                 return self._view(current)
             return self._close(

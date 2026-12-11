@@ -6,6 +6,7 @@ export const REASONING_ROLE_LABELS = ["Generate hypotheses", "Critique hypothese
 
 type Role = typeof REASONING_ROLES[number];
 type State = "active" | "completed" | "blocked" | "interrupted";
+const tokenLimitStates = ["retry_available", "retry_in_progress", "retry_exhausted"] as const;
 type Receipt = { decision_id: string; output_sha256: string };
 type PerformanceCounts = {
   attempts: number; tasks: number; adopted: number;
@@ -44,6 +45,7 @@ export type ReasoningStatus = {
   job_id: string | null;
   error_code: string | null;
   completed: Receipt[];
+  token_limit?: typeof tokenLimitStates[number];
   operator_constraints?: string[];
   step_history?: StepHistory[];
   model_choices?: ModelChoices;
@@ -264,12 +266,17 @@ export function reasoningStatus(value: unknown, runId: string, source: StatusSou
   }
   const history = stageHistory(row.step_history), choices = modelChoices(row.model_choices, source);
   if ((Object.hasOwn(row, "step_history") && !history) || (Object.hasOwn(row, "model_choices") && !choices)) return null;
+  const tokenLimit = tokenLimitStates.find(option => option === row.token_limit);
+  if (Object.hasOwn(row, "token_limit") &&
+      (!tokenLimit || state !== "active" || row.decision_id === null ||
+       (tokenLimit !== "retry_in_progress" && row.job_id === null))) return null;
   const constraints = guidanceConstraints(row.operator_constraints);
   if (Object.hasOwn(row, "operator_constraints") && (!constraints || (index !== 1 && index !== 2))) return null;
   return {
     run_id: row.run_id, state, stage_index: index, phase: REASONING_ROLES[index] ?? null,
     decision_id: row.decision_id, check_job_id: row.check_job_id, job_id: row.job_id,
     error_code: row.error_code, completed,
+    ...(tokenLimit ? { token_limit: tokenLimit } : {}),
     ...(history ? { step_history: history } : {}), ...(choices ? { model_choices: choices } : {}),
     ...(constraints ? { operator_constraints: constraints } : {}),
   };

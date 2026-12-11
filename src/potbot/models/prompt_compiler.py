@@ -260,6 +260,9 @@ def compile_reasoning_prompt(
         or variant != ROLE_SCHEMA_VARIANT
     ):
         raise InvalidInputError("Checked context profiles require structured synthesis")
+    output_limit_retry = context is not None and context.get("output_limit_retry") is True
+    if output_limit_retry and context is not None:
+        context = {key: value for key, value in context.items() if key != "output_limit_retry"}
     # Route selection compiles an empty-context template before any stage runs.
     if context_profile in (CHECKED_FACTS_ONLY, CHECKED_FACTS_PREPARED) and context:
         from potbot.models.reasoning_fact_check import fact_check, prepare_fact_answer
@@ -376,6 +379,14 @@ def compile_reasoning_prompt(
         version = CHECKED_FACTS_PREPARED
     elif context_profile == EVIDENCE_FIRST_BRANCHES:
         version = EVIDENCE_FIRST_BRANCHES
+    if output_limit_retry:
+        system += (
+            " The previous reply reached the output token limit. Use the shortest complete "
+            "answer allowed by the output contract. Include every required field. "
+            "Keep each text field brief and omit optional explanation."
+        )
+        if role == "hypothesis_generator":
+            system += " Give one hypothesis in one short sentence."
     # No raw model tokenizer delimiters, tool call syntax or private thinking tags.
     user = REASONING_PACKET_PREFIX + encoded
     identity_body = {

@@ -131,7 +131,12 @@ def _idle(conn: Any, actor: WorkspaceContext) -> bool:
             AND NOT EXISTS (SELECT 1 FROM routed_reasoning_runs r
                 JOIN episodes e ON (e.workspace_id,e.id)=(r.workspace_id,r.episode_id)
                 WHERE r.workspace_id=%s AND r.state='active' AND e.status='running'
-                AND e.active_contract_id=r.contract_revision_id) AS idle""",
+                AND e.active_contract_id=r.contract_revision_id
+                AND NOT EXISTS (SELECT 1 FROM model_route_decisions retry
+                    WHERE (retry.workspace_id,retry.principal_id)=(r.workspace_id,r.principal_id)
+                    AND retry.policy_id::text=r.plan->'stages'->r.stage_index->>'policy_id'
+                    AND retry.allocation_key=routed_reasoning_attempt_key(r.id,r.stage_index,true)
+                    AND routed_reasoning_output_limited(retry))) AS idle""",
         (actor.workspace_id, actor.workspace_id),
     ).fetchone()
     return bool(row["idle"])
@@ -141,7 +146,9 @@ def _has_schema(conn: Any) -> bool:
     row = conn.execute(
         "SELECT EXISTS(SELECT 1 FROM pg_catalog.pg_policy "
         "WHERE polrelid=pg_catalog.to_regclass('outbox_jobs') "
-        "AND polname='home_rebenchmark_job_owner') AS ready"
+        "AND polname='home_rebenchmark_job_owner') "
+        "AND pg_catalog.to_regprocedure('routed_reasoning_attempt_key(uuid,integer,boolean)') "
+        "IS NOT NULL AS ready"
     ).fetchone()
     return bool(row["ready"])
 
@@ -205,7 +212,7 @@ def _route(conn: Any, actor: WorkspaceContext, check: Registration) -> dict[str,
                AND EXISTS (SELECT 1 FROM model_route_decisions d
                    WHERE (d.workspace_id,d.principal_id,d.episode_id,d.contract_revision_id)
                        =(r.workspace_id,r.principal_id,r.episode_id,r.contract_revision_id)
-                   AND d.allocation_key='rrun-v1:'||r.id::text||':2' AND d.policy_id=p.id
+                   AND d.id::text=r.results->2->>'decision_id' AND d.policy_id=p.id
                    AND d.epoch=p.epoch AND d.review_id=reviewed.id)
              ))""",
         (
@@ -237,7 +244,8 @@ def _held_regression(
            JOIN routed_reasoning_runs h
              ON (h.workspace_id,h.principal_id,h.episode_id,h.contract_revision_id)
                 =(d.workspace_id,d.principal_id,d.episode_id,d.contract_revision_id)
-             AND d.allocation_key='rrun-v1:'||h.id::text||':2'
+             AND d.allocation_key IN (routed_reasoning_attempt_key(h.id,2,false),
+                                      routed_reasoning_attempt_key(h.id,2,true))
              AND h.plan->'stages'->2->>'policy_id'=d.policy_id::text
            JOIN episodes e ON (e.workspace_id,e.id)=(h.workspace_id,h.episode_id)
            JOIN episodes anchor ON (anchor.workspace_id,anchor.repository_id)
@@ -246,7 +254,11 @@ def _held_regression(
              ON (c.workspace_id,c.principal_id,c.decision_id)=(d.workspace_id,d.principal_id,d.id)
            WHERE v.workspace_id=%s AND v.policy_id=%s AND v.verdict='regression'
              AND d.principal_id=%s AND d.epoch=%s AND d.review_id=%s
-             AND h.state IN ('completed','blocked','interrupted')
+             AND (h.state IN ('completed','blocked','interrupted') OR (
+                 h.state='active' AND h.stage_index=2
+                 AND d.allocation_key=routed_reasoning_attempt_key(h.id,2,true)
+                 AND routed_reasoning_output_limited(d)
+             ))
              AND h.route_choices ? 'workflow_step'
              AND NOT (c.facts->'context' ? 'operator_constraints')
            ORDER BY v.created_at DESC,v.id DESC LIMIT 32""",

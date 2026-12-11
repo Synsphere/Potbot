@@ -20,6 +20,7 @@ from potbot.controller.operation_workbench import OperationWorkbench
 from potbot.controller.routed_reasoning import RoutedReasoning
 from potbot.domain.errors import RevisionConflictError, ScopeDeniedError, StateMismatchError
 from potbot.domain.serialization import content_hash
+from scripts import benchmark_home_rechecks
 from tests.integration import test_hosted_gateway as mock
 from tests.integration.test_model_route_bindings import accept
 from tests.integration.test_operation_checks import TOKEN, effects, hosted
@@ -250,6 +251,79 @@ def test_routed_reasoning_resumes_three_stages_and_charges_each_once(routed, mon
     assert ledger["used"]["tokens"] == 45 and ledger["used"]["calls"] == 3
     assert ledger["held"] == {}
     assert len(routed.requests) == 3
+
+
+@pytest.mark.parametrize("exhausted", [False, True], ids=["recovered", "second-limit"])
+def test_token_limit_retries_once_with_the_same_checked_run(routed, monkeypatch, exhausted):
+    wire = mock.wire
+    run_id = uuid4()
+    controller = RoutedReasoning(routed.env.db)
+    controller.start(routed.actor, run_id, routed.plan)
+    initial = routed.plan["stages"][0]
+    with pytest.raises(RevisionConflictError):
+        routed.routing.allocate_prompted(
+            routed.actor,
+            UUID(initial["policy_id"]),
+            f"rrun-v1:{run_id}:0:retry",
+            initial["request"],
+            {
+                **{name: routed.plan[name] for name in ("task", "constraints", "evidence")},
+                "context": {"output_limit_retry": True},
+            },
+        )
+
+    def response():
+        count = len(routed.requests)
+        if count == 1 or (count == 2 and exhausted):
+            return wire(('{"hypotheses":[{"hypothesis":"cut off',)).replace(
+                b'"finish_reason": "stop"', b'"finish_reason": "length"'
+            )
+        if count == 2:
+            return wire((json.dumps(PROPOSALS),))
+        if count == 3:
+            return wire((json.dumps(_critique(_fixture_packet(routed.requests[-1]))),))
+        assert count == 4
+        return wire((SYNTHESIS,))
+
+    monkeypatch.setattr(mock, "wire", response)
+    first = _queue_current_stage(routed, run_id, ROLES[0])
+    assert _worker(routed, "failed")["id"] == first["job_id"]
+    capped = controller.inspect(routed.actor, run_id)
+    assert capped["state"] == "active" and capped["token_limit"] == "retry_available"
+    with routed.env.db.transaction(routed.actor) as conn:
+        assert not benchmark_home_rechecks._idle(conn, routed.actor)
+    retry = _queue_current_stage(routed, run_id, ROLES[0])
+    assert retry["run_id"] == first["run_id"] and retry["decision_id"] != first["decision_id"]
+    assert retry["token_limit"] == "retry_in_progress"
+    assert _worker(routed, "failed" if exhausted else "succeeded")["id"] == retry["job_id"]
+    before, shortened = [json.loads(item.content) for item in routed.requests]
+    assert {k: v for k, v in before.items() if k != "messages"} == {
+        k: v for k, v in shortened.items() if k != "messages"
+    }
+    assert _fixture_packet(routed.requests[0]) == _fixture_packet(routed.requests[1])
+    assert "shortest complete answer" in next(
+        item["content"] for item in shortened["messages"] if item["role"] == "system"
+    )
+    next_state = _advance(routed, run_id)
+    if exhausted:
+        assert next_state["state"] == "active" and next_state["stage_index"] == 0
+        assert next_state["token_limit"] == "retry_exhausted" and not next_state["completed"]
+        assert _advance(routed, run_id) == next_state == controller.inspect(routed.actor, run_id)
+        with routed.env.db.transaction(routed.actor) as conn:
+            assert benchmark_home_rechecks._idle(conn, routed.actor)
+    else:
+        assert next_state["stage_index"] == 1 and "token_limit" not in next_state
+        assert next_state["completed"][0]["decision_id"] == retry["decision_id"]
+        for role in ROLES[1:]:
+            _queue_current_stage(routed, run_id, role)
+            _worker(routed, "succeeded")
+            next_state = _advance(routed, run_id)
+        assert next_state["state"] == "completed"
+        assert controller.result(routed.actor, run_id)["text"] == SYNTHESIS
+    assert routed.runner.run_once(routed.actor, "no-extra-retry") is None
+    ledger = BudgetLedger(routed.env.db).inspect(routed.actor, routed.task_id)
+    assert ledger["used"]["calls"] == len(routed.requests) == (2 if exhausted else 4)
+    assert ledger["held"] == {}
 
 
 @pytest.mark.parametrize("lost", [False, True], ids=["invalid-role", "lost-reply"])

@@ -14,10 +14,24 @@ Use **Research → Checked reasoning** with the normal authenticated operator se
 | --- | --- |
 | Inspect | Read the retained stage, job identities and outcome digests. |
 | Advance | Take one queue or checkpoint step for the displayed stage. The existing operator setup credential authorizes the step on the controller. |
+| Retry with shorter prompt | Check and queue one compact retry for the same stage after a confirmed output token limit. |
 | Interrupt | Commit the run fence and request cancellation for any linked check or job. A previously authorized effect retains its ordinary outcome and accounting. |
 | Read final answer | Retrieve the original synthesis after the run has completed. Typed [verified synthesis](r7-4-j-verified-synthesis.md) carries its own correctness marker. |
 
 A late retry naming an earlier stage cannot start its successor. After an uncertain command reply, inspect the original UUID before taking another action. A provider reply lost after dispatch preserves the original indeterminate job and reservation. The three stages still run through the existing sandbox or hosted worker. The operator console is local to the controller. The installed worker continues to use directed Syn where required.
+
+## Recover from an output token limit
+
+A confirmed token-limit finish keeps the current stage active. Select
+**Retry with shorter prompt**, then advance the checked retry as usual. The
+retry uses the same run, model, frozen evidence, output contract and reviewed
+limits. Potbot retains the first attempt's receipt and accounts for both calls
+through the existing budget ledger. The shorter reply must pass the same role
+and factual checks before the next stage can run.
+
+If the shorter retry reaches its limit too, the workbench retains the stage and
+shows the available actions. Interrupt the run or start a shorter investigation.
+The recovery path requires application migration 67.
 
 ## Include a settled research citation
 
