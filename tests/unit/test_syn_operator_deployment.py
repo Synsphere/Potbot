@@ -103,6 +103,7 @@ def test_windows_setup_installs_owned_wsl_and_native_service_without_claiming_ke
     assert install[install.index("--version") + 1] == "2"
     assert "--no-launch" in install and "--web-download" in install
     (provision,) = [argv for argv, _ in calls if "--exec" in argv and "/bin/sh" in argv]
+    assert provision[provision.index("--cd") + 1] == "/"
     assert provision[-1] == host.PROVISION_UBUNTU
     assert "dbus-user-session gnome-keyring build-essential libgmp-dev" in provision[-1]
     assert "command -v gnome-keyring-daemon >/dev/null" in provision[-1]
@@ -309,7 +310,24 @@ def test_wsl_dispatch_preserves_arguments_without_a_shell(managed_host):
     command = manager.command("/usr/bin/python3", ["-m", "potbot", argument])
     assert command[-4:] == ["/usr/bin/python3", "-m", "potbot", argument]
     assert command[command.index("--user") + 1] == host.OPERATOR_USER
+    assert command[command.index("--cd") + 1] == "/"
     assert "/bin/sh" not in command
+
+
+def test_kernel_probe_allows_the_owned_guest_to_boot(managed_host, monkeypatch):
+    from potbot.windows_core_runtime import WSL_KERNEL_RELEASE, _ensure_required_wsl_kernel
+
+    manager, _, calls = managed_host
+    manager.setup()
+    calls.clear()
+
+    def run(argv, *, timeout):
+        calls.append((argv, timeout))
+        return WSL_KERNEL_RELEASE + "\n"
+
+    monkeypatch.setattr(host, "run_host", run)
+    _ensure_required_wsl_kernel(manager)
+    assert calls == [(manager.command("/usr/bin/uname", ["-r"]), 120)]
 
 
 def test_wsl_utf16_console_output_is_decoded_without_nulls():

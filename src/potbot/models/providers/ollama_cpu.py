@@ -22,8 +22,10 @@ if TYPE_CHECKING:
     import httpx
 
 CONTEXT_TOKENS = 8192
-REGISTRY_SECONDS = 18
-MODEL_LOAD_SECONDS = 240
+REGISTRY_SECONDS = 40
+REGISTRY_ATTEMPT_SECONDS = 18
+# Ollama reads model metadata before its runner's stall timer starts.
+MODEL_LOAD_SECONDS = 780
 CPU_OPTIONS = {"num_ctx": CONTEXT_TOKENS, "num_gpu": 0, "num_thread": 1}
 GENERATION_SETTINGS = {"stream": False, "think": False, "keep_alive": "1m"}
 DEFAULT_TEMPERATURE = 0.0
@@ -101,7 +103,7 @@ def _selection(
                 client,
                 "GET",
                 path,
-                min(deadline, time.monotonic() + 9),
+                min(deadline, time.monotonic() + REGISTRY_ATTEMPT_SECONDS),
                 cancelled,
                 maximum=256 * 1024,
                 dispatched=dispatched,

@@ -105,15 +105,18 @@ def recent_grades(
     phase: int,
     scope: dict[str, Any],
     policies: Sequence[str],
+    *,
+    include_current_episode: bool = False,
 ) -> dict[str, list[TaskGrade]]:
-    """Take at most 32 recent allocated runs per stage and retain one grade per other task."""
+    """Take at most 32 recent allocated runs per stage and retain one grade per task."""
     grades: dict[str, list[TaskGrade]] = {p: [] for p in policies}
     rows = conn.execute(
         """WITH recent AS MATERIALIZED (
             SELECT h.id,h.plan,h.route_choices->'workflow_step' AS workflow_step,h.episode_id,h.contract_revision_id,h.results,h.fact_verdict,h.state,h.updated_at
             FROM routed_reasoning_runs h JOIN episodes e ON e.workspace_id=h.workspace_id AND e.id=h.episode_id
             JOIN episodes task ON task.workspace_id=e.workspace_id AND task.repository_id=e.repository_id AND task.id=%s
-            WHERE h.workspace_id=%s AND h.principal_id=%s AND h.episode_id<>task.id
+            WHERE h.workspace_id=%s AND h.principal_id=%s
+            AND (h.episode_id<>task.id OR %s)
             AND h.state IN ('completed','blocked','interrupted')
             AND h.plan->'stages'->%s->>'policy_id'=ANY(%s::text[])
             ORDER BY h.updated_at DESC,h.id DESC LIMIT 32
@@ -150,6 +153,7 @@ def recent_grades(
             episode_id,
             actor.workspace_id,
             actor.principal_id,
+            include_current_episode,
             phase,
             list(policies),
             phase,

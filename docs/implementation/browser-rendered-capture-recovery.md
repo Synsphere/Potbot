@@ -1,5 +1,15 @@
 # Browser rendered capture recovery
 
+## First-frame deadline adjustment, 11 December 2026
+
+The [Patchright rendered acceptance run](https://github.com/Synsphere/Potbot/actions/runs/48694816392)
+reached a mapped, visible window and hit the six-second limit on its first
+compositor screenshot in three attempts. Capture now has one shared nine-second
+deadline inside the 12-second worker command deadline. Timeout and cancellation
+fence the session, and only the specific completed capture-unavailable error
+permits the alternate private capture path. The rendered gate still requires
+real before-and-after pixels and three independently started windows.
+
 ## Current capture preference - 29 November 2026
 
 At storage-support commit `b46d83b640cca6f9537523d2876a73601836800e`,

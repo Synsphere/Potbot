@@ -65,3 +65,84 @@ operator review. Retain the original ledger and runner receipts when checking
 what happened. A separately approved plan is required to resume. Benchmark
 reports and estimates remain distinct from provider billing and model
 qualification.
+
+## Recheck prepared-facts research during normal Home use
+
+Apply database migration 66 using the normal Potbot service upgrade before
+enabling the worker. The Home supervisor starts the re-benchmark worker when the operator places
+`rebenchmark.json` in `.potbot/service/`. Register up to four comparisons. Each
+one names an owned, completed checked research run with a normalized workflow
+step and a passing prepared-facts synthesis. Potbot uses that run to identify
+the comparable step, repository and current model route. Review and epoch IDs
+pin the approval used for that comparison.
+
+```mermaid
+flowchart LR
+    A[Ordinary checked Home runs] --> B[Two distinct comparable failures]
+    A --> H[Independent regression and operator opt-in]
+    B --> C[Approved repeat slot and idle capacity]
+    H --> C
+    C --> D[Existing outbox and local benchmark runner]
+    D --> E[Attempt journal and advisory report]
+    E --> F[Independent review and existing route admission]
+```
+
+The retained Home history provides the signal. The benchmark runs on the
+separately prepared development cases. See the
+[checked-step history capture](../media/checked-step-history.png) for the
+ordinary Home evidence used for comparison. Each repeat writes its own
+`comparison.html` and `report.json` under the repeat directory’s `runs/` folder.
+
+Use the existing `prepare-experiment` and `prepare` commands with a small,
+operator-approved development suite for the same facts check. Include
+`qwen_workflow_prepared_v1` and the model already used by Home. Pin each model
+manifest and use the same local CPU Ollama listener and output-token limit as
+the admitted route. Use `--experiment-plan`, `--confirm-prompt-disclosure` and
+`--store-text` for the frozen development comparison. Keep the run directory
+private. The matrix permits up to 24 attempts per slot, with zero hosted calls
+and zero paid budget. Use finite slots and a RAM reserve that fits the models
+in the comparison.
+
+```json
+{
+  "schema_version": 1,
+  "checks": [
+    {
+      "anchor_run_id": "<completed Home run UUID>",
+      "policy_review_id": "<pinned route review UUID>",
+      "policy_epoch": 2,
+      "directory": "<absolute private repeat directory>",
+      "schedule_sha256": "<hash returned by prepare>",
+      "minimum_available_ram_mib": 4096,
+      "allow_held_route_recheck": false
+    }
+  ]
+}
+```
+
+On each tick for an admitted route, the worker considers the two latest grades
+from distinct inputs under the same route and workflow revision. Both must be
+conclusive failures. The failed decision IDs and schedule pin identify one
+outbox request.
+
+Set the optional `allow_held_route_recheck` field to `true` to let an independent
+regression verdict trigger a comparison when the route is held. The passing
+anchor and the reviewed outcome must match the pinned approval and policy epoch,
+repository, workflow and skill revisions, facts check and request limits.
+The approval must still be the latest accepted review and within its validity
+period. The request links the independent outcome review and the triggering
+decision. Each exact trigger can spend one slot. Home uses its admitted
+fallback while the route is held.
+
+Foreground work, RAM and disk reserves, and the pinned route and provider
+policy are checked before the claim and before every generation. A new
+foreground job can start during the current call. The comparison stops before
+another call and retains the partial report for review. Removing the
+registration or changing the approval also stops new generations at that
+boundary.
+
+The service status reports whether the registration file is present. The
+supervisor log records the worker’s current state. The outbox completion event
+links to the original report hash and the repeat slot ledger. A successful
+comparison is advisory. Use the existing independent review and route admission
+to change Home’s model preference.

@@ -415,6 +415,8 @@ def _copy_private_file_to_wsl(
             DISTRO,
             "--user",
             "root",
+            "--cd",
+            "/",
             "--exec",
             "/usr/bin/python3.12",
             "-I",
@@ -620,7 +622,7 @@ def _ensure_required_wsl_kernel(manager: WslOperatorHost) -> None:
     from potbot.wsl_kernel import download_bundle, verify_bundle
     from potbot.wsl_kernel_activation import WslKernelActivation
 
-    current = run_host(manager.command("/usr/bin/uname", ["-r"])).strip()
+    current = run_host(manager.command("/usr/bin/uname", ["-r"]), timeout=120).strip()
     if not current or "\n" in current or "\r" in current:
         raise CapabilityUnavailableError("Managed WSL kernel identity is invalid")
     if current == WSL_KERNEL_RELEASE:
@@ -1053,6 +1055,8 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
         DISTRO,
         "--user",
         "root",
+        "--cd",
+        "/",
         "--exec",
         "/bin/sh",
         "-c",
@@ -1097,6 +1101,8 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
             DISTRO,
             "--user",
             "root",
+            "--cd",
+            "/",
             "--exec",
             python,
             "-I",

@@ -338,7 +338,7 @@ def test_real_timeout_is_one_shared_budget_and_cancels_pending_capture(
     monkeypatch.setattr(module.asyncio, "timeout", short_timeout)
     with pytest.raises(TimeoutError):
         sample(worker)
-    assert budgets == [6.0]
+    assert budgets == [9.0]
     assert cancelled == [preferred != fallback]
     assert worker.cdp.send.await_count == 1 + int(fallback)
     with pytest.raises(RuntimeError, match="capture is unresolved"):

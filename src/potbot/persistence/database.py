@@ -10,8 +10,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 from collections.abc import Callable, Iterator, Sequence
-from contextlib import contextmanager
+from contextlib import ExitStack, closing, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -35,6 +36,11 @@ from potbot.persistence.schema import (
 
 _IDENTIFIER = re.compile(r"[a-z][a-z0-9_]{0,62}\Z")
 _UNAVAILABLE = "The requested resource is not accessible."
+DATABASE_INTERRUPTION_ERRORS = (
+    SourceUnavailableError,
+    OperationTimeoutError,
+    IndeterminateExecutionError,
+)
 
 
 def _identifier(value: str) -> str:
@@ -111,43 +117,71 @@ class Database:
             raise InvalidInputError("An explicit application database DSN is required.")
 
     @contextmanager
-    def transaction(self, context: WorkspaceContext) -> Iterator[Any]:
+    def _scoped_connection(self, context: WorkspaceContext, connect_timeout: int) -> Iterator[Any]:
         import psycopg
         from psycopg import sql
         from psycopg.rows import dict_row
+
+        # The driver can raise at commit before reaching its connection close.
+        with (
+            closing(
+                psycopg.connect(
+                    self.dsn,
+                    row_factory=dict_row,
+                    connect_timeout=connect_timeout,
+                    options="-c search_path=pg_catalog -c statement_timeout=30000 -c lock_timeout=10000",
+                )
+            ) as connection,
+            connection,
+        ):
+            connection.execute(
+                sql.SQL("SET LOCAL search_path TO {}, pg_catalog").format(
+                    sql.Identifier(self.schema)
+                )
+            )
+            login = connection.execute("SELECT session_user AS role").fetchone()
+            assert login is not None
+            _restricted_login(connection, self.schema, login["role"])
+            member = connection.execute(
+                "SELECT 1 FROM principals p JOIN workspace_memberships m "
+                "ON m.principal_id=p.id WHERE p.id=%s AND m.workspace_id=%s "
+                "AND p.database_role=session_user",
+                (context.principal_id, context.workspace_id),
+            ).fetchone()
+            if member is None:
+                raise ScopeDeniedError(_UNAVAILABLE)
+            connection.execute(
+                "SELECT pg_catalog.set_config('potbot.workspace_id',%s,true), "
+                "pg_catalog.set_config('potbot.principal_id',%s,true)",
+                (str(context.workspace_id), str(context.principal_id)),
+            )
+            yield connection
+
+    @contextmanager
+    def transaction(self, context: WorkspaceContext) -> Iterator[Any]:
+        import psycopg
 
         if not isinstance(context, WorkspaceContext):
             raise ScopeDeniedError(_UNAVAILABLE)
         work_started = False
         try:
-            with psycopg.connect(
-                self.dsn,
-                row_factory=dict_row,
-                connect_timeout=5,
-                options="-c search_path=pg_catalog -c statement_timeout=30000 -c lock_timeout=10000",
-            ) as connection:
-                connection.execute(
-                    sql.SQL("SET LOCAL search_path TO {}, pg_catalog").format(
-                        sql.Identifier(self.schema)
-                    )
-                )
-                login = connection.execute("SELECT session_user AS role").fetchone()
-                assert login is not None
-                role = login["role"]
-                _restricted_login(connection, self.schema, role)
-                member = connection.execute(
-                    "SELECT 1 FROM principals p JOIN workspace_memberships m "
-                    "ON m.principal_id=p.id WHERE p.id=%s AND m.workspace_id=%s "
-                    "AND p.database_role=session_user",
-                    (context.principal_id, context.workspace_id),
-                ).fetchone()
-                if member is None:
-                    raise ScopeDeniedError(_UNAVAILABLE)
-                connection.execute(
-                    "SELECT pg_catalog.set_config('potbot.workspace_id',%s,true), "
-                    "pg_catalog.set_config('potbot.principal_id',%s,true)",
-                    (str(context.workspace_id), str(context.principal_id)),
-                )
+            with ExitStack() as scope:
+                # Only connection and transaction-local authorization have run here.
+                # A disconnect after yielding must never replay the caller's work.
+                for connect_timeout, backoff in ((5, 1), (10, 2), (15, None)):
+                    try:
+                        connection = scope.enter_context(
+                            self._scoped_connection(context, connect_timeout)
+                        )
+                    except (psycopg.OperationalError, psycopg.InterfaceError) as error:
+                        code = error.sqlstate
+                        if backoff is None or (
+                            code is not None and not code.startswith("08") and code != "57P03"
+                        ):
+                            raise
+                        time.sleep(backoff)
+                    else:
+                        break
                 work_started = True
                 yield connection
         except psycopg.Error as error:

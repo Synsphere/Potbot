@@ -510,10 +510,16 @@ def _verify_image(
     ).hexdigest()
     qroot = Path("/var/lib/potbot/core-qualification") / key
     report = qroot / "summary.json"
-    if not report.is_file():
-        if qroot.exists():
-            raise CapabilityUnavailableError("Incomplete core qualification needs reconciliation")
+    in_progress = qroot / ".qualification-in-progress"
+    needs_run = not report.is_file()
+    if in_progress.exists() or in_progress.is_symlink() or (needs_run and qroot.exists()):
+        raise CapabilityUnavailableError(
+            f"Incomplete core qualification needs reconciliation. Evidence retained under {key}."
+        )
+    if needs_run:
         qroot.mkdir(mode=0o700, parents=True)
+        # An interrupted launcher may still have tracees or a partial report.
+        in_progress.touch(mode=0o600, exist_ok=False)
         os.chown(qroot, service.pw_uid, service.pw_gid)
         os.chmod(qroot, 0o700)
         for name, gid, mode in (
@@ -570,9 +576,8 @@ def _verify_image(
                 check=False,
             )
         except subprocess.TimeoutExpired:
-            shutil.rmtree(qroot, ignore_errors=True)
             raise CapabilityUnavailableError(
-                "Published sandbox image qualification timed out"
+                f"Published sandbox image qualification timed out. Evidence retained under {key}."
             ) from None
         if execution.returncode:
             summary: dict[str, object] = {"stage": "unreported"}
@@ -586,14 +591,18 @@ def _verify_image(
                     pass
             print(
                 "POTBOT_SANDBOX_FAILURE="
-                + json.dumps(summary, sort_keys=True, separators=(",", ":")),
+                + json.dumps(
+                    {**summary, "qualification_key": key, "scratch_retained": True},
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ),
                 file=sys.stderr,
                 flush=True,
             )
             stage = str(summary.get("stage", "unreported"))
-            shutil.rmtree(qroot, ignore_errors=True)
             raise CapabilityUnavailableError(
-                f"Published sandbox image qualification failed during {stage}"
+                f"Published sandbox image qualification failed during {stage}. "
+                f"Evidence retained under {key}."
             )
 
     document = json.loads(report.read_text(encoding="utf-8"))
@@ -615,6 +624,8 @@ def _verify_image(
         or calculated != qualification
     ):
         raise CapabilityUnavailableError("Published sandbox image did not qualify this WSL host")
+    if needs_run:
+        in_progress.unlink()
     return rootfs, {
         "digest": image_digest,
         "source": image_source,
