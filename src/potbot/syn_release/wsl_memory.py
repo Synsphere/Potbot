@@ -6,8 +6,8 @@ import codecs
 import ctypes
 import hashlib
 import json
-import os
 import re
+import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -73,7 +73,7 @@ def configured_memory(raw: bytes | None, physical_bytes: int) -> tuple[bytes, in
 
 
 def physical_memory_bytes() -> int:
-    if os.name != "nt":
+    if sys.platform != "win32":
         raise CapabilityUnavailableError("WSL host-memory discovery requires Windows")
 
     class MemoryStatus(ctypes.Structure):

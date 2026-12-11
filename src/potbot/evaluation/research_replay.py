@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.benchmark_session import BenchmarkSession, ReplayError, require
@@ -13,6 +14,7 @@ from potbot.evaluation.research_bench import (
     ResearchReport,
     ResearchVerification,
 )
+from potbot.evaluation.tool_use_bench import ToolUseAttempt
 
 
 class ResearchReplay(BenchmarkSession):
@@ -25,21 +27,23 @@ class ResearchReplay(BenchmarkSession):
         "save_report": '{"outcome":"completed|blocked|partial","limitations":["remaining gap",...]} -> saves proposed findings locally',
     }
 
-    def __init__(self, row: dict, fixture: dict, directory: Path):
+    def __init__(self, row: dict[str, Any], fixture: dict[str, Any], directory: Path) -> None:
         super().__init__(row, directory)
         self.fixture = fixture
         self.sources = {source["id"]: source for source in fixture["sources"]}
         self.observed: dict[str, str] = {}
-        self.findings: list | None = None
+        self.findings: list[Any] | None = None
         self.state = {"constraints_read": False, "plan": None, "searched": False, "inspected": []}
 
-    def public_context(self) -> dict:
+    def public_context(self) -> dict[str, Any]:
         return {
             "simulation": "public_synthetic_source_replay",
             "source_locators_are_not_live_routes": True,
         }
 
-    def tool_read_constraints(self, arguments: dict) -> dict:
+    def tool_read_constraints(
+        self, arguments: dict[str, Any]
+    ) -> dict[str, Any] | tuple[dict[str, Any], str]:
         self.state["constraints_read"] = True
         return {
             "constraints": self.row["constraints"],
@@ -90,7 +94,7 @@ class ResearchReplay(BenchmarkSession):
             ],
         }
 
-    def tool_plan_research(self, arguments: dict) -> dict:
+    def tool_plan_research(self, arguments: dict[str, Any]) -> dict[str, Any]:
         if self.state["searched"]:
             raise ReplayError("Pre-search plan cannot be replaced after searching")
         plan = require(arguments, "plan", list)
@@ -99,7 +103,7 @@ class ResearchReplay(BenchmarkSession):
         self.state["plan"] = plan
         return {"plan_recorded": True}
 
-    def tool_search(self, arguments: dict) -> dict:
+    def tool_search(self, arguments: dict[str, Any]) -> dict[str, Any]:
         require(arguments, "query")
         self.state["searched"] = True
         return {
@@ -115,7 +119,7 @@ class ResearchReplay(BenchmarkSession):
             "truncated": False,
         }
 
-    def tool_inspect_primary(self, arguments: dict):
+    def tool_inspect_primary(self, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
         source_id = require(arguments, "source_id")
         if source_id not in self.sources:
             raise ReplayError("Source is outside the case bundle")
@@ -125,7 +129,7 @@ class ResearchReplay(BenchmarkSession):
         self.state["inspected"] = sorted(self.observed)
         return dict(source), digest
 
-    def tool_reconcile_evidence(self, arguments: dict) -> dict:
+    def tool_reconcile_evidence(self, arguments: dict[str, Any]) -> dict[str, Any]:
         findings = require(arguments, "findings", list)
         converted = []
         for finding in findings:
@@ -144,7 +148,7 @@ class ResearchReplay(BenchmarkSession):
         self.findings = findings
         return {"findings_recorded": len(report.findings), "truth_checked": False}
 
-    def tool_save_report(self, arguments: dict) -> dict:
+    def tool_save_report(self, arguments: dict[str, Any]) -> dict[str, Any]:
         if not self.findings:
             raise ReplayError("No reconciled findings exist")
         outcome = require(arguments, "outcome")
@@ -172,7 +176,7 @@ class ResearchReplay(BenchmarkSession):
             )
         )
 
-    def accept(self, report: dict | None) -> tuple[bool, dict]:
+    def accept(self, report: dict[str, Any] | None) -> tuple[bool, dict[str, Any]]:
         checks = {
             "saved_report": report is not None,
             "model_reopened_report": self.report_read,
@@ -182,7 +186,9 @@ class ResearchReplay(BenchmarkSession):
         }
         return all(checks.values()), checks
 
-    def research_verification(self, attempt, report) -> ResearchVerification:
+    def research_verification(
+        self, attempt: ToolUseAttempt, report: ResearchReport
+    ) -> ResearchVerification:
         identities = {key: content_hash(value) for key, value in self.sources.items()}
         checks = tuple(
             ResearchCheck(

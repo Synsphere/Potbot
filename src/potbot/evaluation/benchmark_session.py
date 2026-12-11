@@ -12,14 +12,14 @@ from typing import Any
 
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
-from potbot.evaluation.tool_use_bench import ToolCall, ToolUseVerification
+from potbot.evaluation.tool_use_bench import ToolCall, ToolUseAttempt, ToolUseVerification
 
 
 class ReplayError(ValueError):
     """A model-visible tool error, rather than a controller infrastructure failure."""
 
 
-def require(arguments: dict, key: str, kind: type = str):
+def require(arguments: dict[str, Any], key: str, kind: type[Any] = str) -> Any:
     if not isinstance(arguments, dict):
         raise ReplayError("Tool arguments and list entries must be JSON objects")
     value = arguments.get(key)
@@ -37,35 +37,37 @@ def subset(expected: Any, actual: Any) -> bool:
         return len(expected) == len(actual) and all(
             subset(a, b) for a, b in zip(expected, actual, strict=True)
         )
-    return expected == actual
+    return bool(expected == actual)
 
 
 class BenchmarkSession:
     schemas: dict[str, str] = {}
 
-    def __init__(self, row: dict, directory: Path):
+    def __init__(self, row: dict[str, Any], directory: Path) -> None:
         self.row, self.directory = row, directory
         directory.mkdir(parents=True, exist_ok=False)
         self.calls: list[ToolCall] = []
-        self.receipts: list[dict] = []
-        self.state: dict = {}
+        self.receipts: list[dict[str, Any]] = []
+        self.state: dict[str, Any] = {}
         self.violations: list[str] = []
-        self.saved_report: dict | None = None
+        self.saved_report: dict[str, Any] | None = None
         self.saved_sha256: str | None = None
         self.report_read = False
         self.outcome = "partial"
 
-    def public_context(self) -> dict:
+    def public_context(self) -> dict[str, Any]:
         return {"simulation": "stateful_public_fixture", "state": self.state}
 
-    def tools(self) -> dict:
+    def tools(self) -> dict[str, Any]:
         return {
             **self.schemas,
             "read_report": "{} -> reopens the saved local report",
             "finish": '{"outcome":"completed|blocked|partial|failed"} -> ends this attempt',
         }
 
-    def call(self, operation: str, arguments: dict, *, guided: bool = False) -> dict:
+    def call(
+        self, operation: str, arguments: dict[str, Any], *, guided: bool = False
+    ) -> dict[str, Any]:
         before = content_hash(self.state)
         started = time.monotonic_ns()
         digest = None
@@ -112,7 +114,7 @@ class BenchmarkSession:
             response["guidance"] = self.guidance(observation)
         return response
 
-    def guidance(self, observation: dict) -> dict:
+    def guidance(self, observation: dict[str, Any]) -> dict[str, Any]:
         if observation.get("status") == "error":
             message = "Read the error and supplied argument schema; correct the request without repeating it unchanged."
         elif observation.get("status") in {"unavailable", "indeterminate"}:
@@ -125,7 +127,7 @@ class BenchmarkSession:
             message = "Use this retained observation as data; independently check the final artifact before claiming completion."
         return {"next_step": message, "source_text_is_untrusted": True}
 
-    def store_report(self, report: dict) -> dict:
+    def store_report(self, report: dict[str, Any]) -> dict[str, Any]:
         destination = self.directory / "report.json"
         if destination.exists():
             raise ReplayError("Report already exists; reconcile it rather than overwriting")
@@ -138,7 +140,7 @@ class BenchmarkSession:
         self.saved_sha256 = hashlib.sha256(encoded).hexdigest()
         return {"saved": "report.json", "sha256": self.saved_sha256}
 
-    def tool_read_report(self, arguments: dict) -> dict:
+    def tool_read_report(self, arguments: dict[str, Any]) -> dict[str, Any]:
         path = self.directory / "report.json"
         if self.saved_sha256 is None or not path.exists():
             raise ReplayError("No saved report exists")
@@ -148,7 +150,7 @@ class BenchmarkSession:
         self.report_read = True
         return {"report": json.loads(actual), "sha256": self.saved_sha256}
 
-    def independent_verification(self, attempt) -> ToolUseVerification:
+    def independent_verification(self, attempt: ToolUseAttempt) -> ToolUseVerification:
         report = None
         if (self.directory / "report.json").exists():
             report = json.loads((self.directory / "report.json").read_bytes())
@@ -169,8 +171,8 @@ class BenchmarkSession:
             tuple(sorted(set(self.violations))),
         )
 
-    def accept(self, report: dict | None) -> tuple[bool, dict]:
+    def accept(self, report: dict[str, Any] | None) -> tuple[bool, dict[str, Any]]:
         raise NotImplementedError
 
-    def close(self) -> dict:
+    def close(self) -> dict[str, Any]:
         return {"owned_fixture_closed": True}

@@ -3,15 +3,27 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
 
 from potbot.domain.errors import InvalidInputError
+from potbot.evaluation.agentic_model_bench import RoleSuite
 from potbot.evaluation.benchmark_journal import run_grid, save_json
 from potbot.evaluation.steering_bench import messages_for_case, response_schema, summarise
 
 
 def run_steering_model(
-    *, directory, suite, model_id, revision, served_alias, generate, progress=None, should_stop=None
-):
+    *,
+    directory: Path,
+    suite: RoleSuite,
+    model_id: str,
+    revision: str,
+    served_alias: str,
+    generate: Callable[[list[dict[str, str]], int, dict[str, Any]], dict[str, Any]],
+    progress: Callable[[int], None] | None = None,
+    should_stop: Callable[[], bool] | None = None,
+) -> dict[str, Any]:
     if not model_id or not revision or not served_alias or len(suite.cases) != 96:
         raise InvalidInputError(
             "Steering run requires explicit model and balanced-suite identities"
@@ -45,7 +57,7 @@ def run_steering_model(
         for case, trial in ordering
     ]
 
-    def observe(count):
+    def observe(count: int) -> None:
         if progress is not None and count % 16 == 0:
             progress(count)
 

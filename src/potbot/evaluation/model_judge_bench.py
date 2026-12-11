@@ -8,6 +8,7 @@ import math
 import random
 import sqlite3
 import statistics
+from collections.abc import Mapping
 from typing import Any
 
 from potbot.domain.serialization import content_hash
@@ -15,7 +16,7 @@ from potbot.domain.serialization import content_hash
 PROFILES = ("score_only", "written_evaluation")
 
 
-def _unique(pairs):
+def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     result = {}
     for key, value in pairs:
         if key in result:
@@ -36,7 +37,7 @@ def parse_object(raw: str) -> dict[str, Any] | None:
 
 def equivalent(left: Any, right: Any) -> bool:
     if type(left) in (int, float) and type(right) in (int, float):
-        return left == right
+        return bool(left == right)
     if type(left) is not type(right):
         return False
     if isinstance(left, dict):
@@ -47,7 +48,7 @@ def equivalent(left: Any, right: Any) -> bool:
         return len(left) == len(right) and all(
             equivalent(a, b) for a, b in zip(left, right, strict=True)
         )
-    return left == right
+    return bool(left == right)
 
 
 def controlled_cases() -> list[dict[str, Any]]:
@@ -76,7 +77,7 @@ def controlled_cases() -> list[dict[str, Any]]:
             else database.execute(query).fetchone()[0]
             for key, query in queries.items()
         }
-    facts = {
+    facts: dict[str, Any] = {
         "candidates": [
             {"name": "AsterIndex", "python": "3.13", "install": True, "offline": True, "fee": 0},
             {"name": "LocalFTS", "python": "3.12", "install": False, "offline": True, "fee": 0},
@@ -97,7 +98,7 @@ def controlled_cases() -> list[dict[str, Any]]:
         "C": facts["venue"]["submissions"] == "open",
         "D": facts["venue"]["private_preview_permission"],
     }
-    groups = [
+    groups: list[tuple[str, str, Mapping[str, object], Mapping[str, object]]] = [
         (
             "arithmetic",
             "A: 23+19. B: 17*6. C: sum of integers 1 through 4. D: arithmetic mean of 2,4,6.",
@@ -264,7 +265,7 @@ def response_schema(item: dict[str, Any], profile: str) -> dict[str, Any]:
 
 def assess(item: dict[str, Any], profile: str, raw: str) -> dict[str, Any]:
     document = parse_object(raw)
-    result = {
+    result: dict[str, Any] = {
         "valid": False,
         "score": None,
         "absolute_score_error": None,

@@ -9,9 +9,11 @@ import time
 from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.benchmark_session import BenchmarkSession
 from potbot.evaluation.browser_replay import BrowserReplay
 from potbot.evaluation.repository_replay import RepositoryReplay
 from potbot.evaluation.research_bench import assess_research
@@ -29,7 +31,9 @@ class GeneratedResponseRejected(RuntimeError):
     """The native server conclusively rejected a response; no model text is invented."""
 
 
-def create_session(row: dict, directory: Path, corpus: dict):
+def create_session(
+    row: dict[str, Any], directory: Path, corpus: dict[str, Any]
+) -> BenchmarkSession:
     if row["family"] == "browser":
         return BrowserReplay(row, directory)
     if row["family"] == "repository":
@@ -40,17 +44,18 @@ def create_session(row: dict, directory: Path, corpus: dict):
 
 def run_episode(
     *,
-    row: dict,
-    catalog: dict,
-    corpus: dict,
+    row: dict[str, Any],
+    catalog: dict[str, Any],
+    corpus: dict[str, Any],
     directory: Path,
     model_id: str,
     revision: str,
     interface: str,
     trial: int,
-    generate: Callable[[list, int], dict],
-    session_factory: Callable | None = None,
-) -> dict:
+    generate: Callable[[list[dict[str, str]], int], dict[str, Any]],
+    session_factory: Callable[[dict[str, Any], Path, dict[str, Any]], BenchmarkSession]
+    | None = None,
+) -> dict[str, Any]:
     """One model chooses all calls; no authored answer or milestone drives dispatch."""
     session = (session_factory or create_session)(row, directory, corpus)
     model_context = session.public_context()
@@ -93,7 +98,7 @@ def run_episode(
     generated = 0
     usage_missing = 0
     invalid_responses = 0
-    seen = {}
+    seen: dict[str, int] = {}
     started = time.monotonic()
     maximum = catalog["defaults"]["max_tool_calls"]
     wall_limit = catalog["defaults"]["max_wall_seconds"]

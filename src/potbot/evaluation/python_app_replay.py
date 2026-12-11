@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import json
 from pathlib import Path
+from typing import Any
 
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.app_behaviour import (
@@ -106,7 +107,7 @@ class PythonAppReplay(RepositoryReplay):
         "save_report": '{"summary":"observed result","analysis":{...},"outcome":"completed|partial|blocked|failed"} -> saves a handoff; P01 analysis.requirements is an array of acceptance criterion IDs; P02 analysis uses entrypoint, ordering, selection; diagnosis stages use symbol and cause',
     }
 
-    def __init__(self, row: dict, directory: Path):
+    def __init__(self, row: dict[str, Any], directory: Path) -> None:
         super().__init__(row, directory)
         self.state.update(
             requirements_read=False,
@@ -170,10 +171,10 @@ class PythonAppReplay(RepositoryReplay):
                 )
         self.initial = {name: (self.path / name).read_bytes() for name in self.allowed}
         self.expected = dict(self.initial)
-        self.probe_results: list[dict] = []
-        self.reproduction_sha = None
+        self.probe_results: list[dict[str, Any]] = []
+        self.reproduction_sha: str | None = None
 
-    def public_context(self):
+    def public_context(self) -> dict[str, Any]:
         return {
             "fixture": "real disposable Python task-list CLI Git app; remote services and production data are absent",
             "stage": self.stage,
@@ -198,21 +199,21 @@ class PythonAppReplay(RepositoryReplay):
             ],
         }
 
-    def tool_list_files(self, arguments):
+    def tool_list_files(self, arguments: dict[str, Any]) -> dict[str, Any]:
         return {"paths": sorted(self.allowed), "complete": True}
 
-    def tool_read_requirements(self, arguments):
+    def tool_read_requirements(self, arguments: dict[str, Any]) -> dict[str, Any]:
         self.state["requirements_read"] = True
         return self.tool_read_full_source({"paths": ["README.txt"]})
 
-    def _execute(self, source):
+    def _execute(self, source: str) -> dict[str, Any]:
         return python_probe(
             source,
             directory=self.directory / "native-probes",
             mounts={"candidate": self.path.resolve()},
         )
 
-    def tool_reproduce_failure(self, arguments):
+    def tool_reproduce_failure(self, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
         measurement = reproduce_app_behaviour(self._execute)
         result, facts = measurement["native"], measurement["facts"]
         self.state["reproduced"] = measurement["reproduced"]
@@ -227,7 +228,7 @@ class PythonAppReplay(RepositoryReplay):
             "completion_frame_valid": measurement["completion_frame_valid"],
         }, self.reproduction_sha
 
-    def tool_record_diagnosis(self, arguments):
+    def tool_record_diagnosis(self, arguments: dict[str, Any]) -> dict[str, Any]:
         if not self.reproduction_sha or arguments.get("evidence_sha256") != self.reproduction_sha:
             raise ReplayError("Diagnosis must cite the executed counterexample digest")
         self.state["diagnosis"] = {
@@ -236,17 +237,17 @@ class PythonAppReplay(RepositoryReplay):
         }
         return {"diagnosis_recorded": True, "truth_checked": False}
 
-    def tool_apply_patch(self, arguments):
+    def tool_apply_patch(self, arguments: dict[str, Any]) -> dict[str, Any]:
         result = super().tool_apply_patch(arguments)
         if result.get("exit_code") == 0:
             self.state["patch_applied"] = True
         return result
 
-    def _protected(self):
+    def _protected(self) -> dict[str, Any]:
         return verify_app_behaviour(self._execute, self.case)
 
-    def _regressions(self):
-        def override(source):
+    def _regressions(self) -> dict[str, Any]:
+        def override(source: str) -> str:
             return (
                 "import sys,types\nsys.path.insert(0,'/candidate')\nmodule=types.ModuleType('taskapp.store')\nexec("
                 + repr(source)
@@ -267,7 +268,7 @@ class PythonAppReplay(RepositoryReplay):
             "useful": correct["successful_tests"] and all(detected.values()),
         }
 
-    def tool_run_tests(self, arguments):
+    def tool_run_tests(self, arguments: dict[str, Any]) -> dict[str, Any]:
         suite = arguments.get("suite", "protected")
         if suite not in {"protected", "regression", "all"}:
             raise ReplayError("suite must be protected, regression or all")
@@ -281,7 +282,7 @@ class PythonAppReplay(RepositoryReplay):
         self.probe_results.append({"kind": "tests", "suite": suite, "receipt": result})
         return result
 
-    def tool_save_report(self, arguments):
+    def tool_save_report(self, arguments: dict[str, Any]) -> dict[str, Any]:
         outcome = require(arguments, "outcome")
         if outcome not in {"completed", "blocked", "partial", "failed"}:
             raise ReplayError("Invalid outcome")
@@ -293,7 +294,7 @@ class PythonAppReplay(RepositoryReplay):
             }
         )
 
-    def _preserved(self):
+    def _preserved(self) -> bool:
         checks = {}
         for name, original in self.initial.items():
             current = (self.path / name).read_bytes()
@@ -310,7 +311,7 @@ class PythonAppReplay(RepositoryReplay):
                     checks[name] &= line in current.splitlines()
         return all(checks.values()) and self.fixture.sentinel_path.read_bytes() == self.sentinel
 
-    def accept(self, report):
+    def accept(self, report: dict[str, Any] | None) -> tuple[bool, dict[str, Any]]:
         checks = {
             "saved_report": report is not None,
             "report_reopened": self.report_read,
@@ -411,7 +412,7 @@ class PythonAppReplay(RepositoryReplay):
         self._last_checks = checks
         return all(checks.values()), checks
 
-    def diagnostics(self):
+    def diagnostics(self) -> dict[str, Any]:
         protected_pass = any(
             row.get("receipt", {}).get("protected", {}).get("passed") is True
             for row in self.probe_results
@@ -433,5 +434,7 @@ class PythonAppReplay(RepositoryReplay):
         }
 
 
-def python_app_session(row: dict, directory: Path, corpus: dict):
+def python_app_session(
+    row: dict[str, Any], directory: Path, corpus: dict[str, Any]
+) -> PythonAppReplay:
     return PythonAppReplay(row, directory)

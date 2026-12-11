@@ -5,12 +5,14 @@ from __future__ import annotations
 import json
 import math
 import os
-import tempfile
 import time
+from collections.abc import Callable, Iterable
 from pathlib import Path
+from typing import Any
 
 from potbot.domain.errors import StateMismatchError
 from potbot.domain.serialization import content_hash
+from potbot.tools.temporary import allocate_file
 
 
 class CheckpointRequested(Exception):
@@ -19,8 +21,7 @@ class CheckpointRequested(Exception):
 
 def save_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    descriptor, temporary = tempfile.mkstemp(prefix=".benchmark-", dir=path.parent)
-    staged = Path(temporary)
+    descriptor, staged = allocate_file(path.parent, prefix=".benchmark-")
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
             json.dump(value, stream, indent=2, ensure_ascii=False, allow_nan=False)
@@ -33,8 +34,15 @@ def save_json(path: Path, value: object) -> None:
 
 
 def run_grid(
-    *, directory, manifest, cells, served_alias, generate, should_stop=None, progress=None
-):
+    *,
+    directory: Path,
+    manifest: dict[str, Any],
+    cells: Iterable[dict[str, Any]],
+    served_alias: str,
+    generate: Callable[[dict[str, Any]], dict[str, Any]],
+    should_stop: Callable[[], bool] | None = None,
+    progress: Callable[[int], None] | None = None,
+) -> dict[str, Any]:
     """Retain a request before dispatch; skip committed and unresolved cells.
 
     An unresolved prior request is never regenerated. Other unstarted cells can
@@ -115,7 +123,7 @@ def run_grid(
     held.update(requested.keys() - completed.keys())
     with path.open("a", encoding="utf-8") as stream:
 
-        def retain(value):
+        def retain(value: dict[str, Any]) -> None:
             stream.write(json.dumps(value, ensure_ascii=False, allow_nan=False) + "\n")
             stream.flush()
             os.fsync(stream.fileno())

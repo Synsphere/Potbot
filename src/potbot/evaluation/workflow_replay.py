@@ -10,12 +10,14 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.benchmark_probes import python_probe
 from potbot.evaluation.benchmark_session import ReplayError, require
-from potbot.evaluation.research_bench import ResearchCheck, ResearchVerification
+from potbot.evaluation.research_bench import ResearchCheck, ResearchReport, ResearchVerification
 from potbot.evaluation.research_replay import ResearchReplay
+from potbot.evaluation.tool_use_bench import ToolUseAttempt
 
 
 class WorkflowReplay(ResearchReplay):
@@ -25,13 +27,13 @@ class WorkflowReplay(ResearchReplay):
         "run_probe": '{"probe":"sqlite_fts5"} -> actual bounded read-only native Python/SQLite compatibility experiment; no installs or production changes',
     }
 
-    def __init__(self, row: dict, fixture: dict, directory: Path):
+    def __init__(self, row: dict[str, Any], fixture: dict[str, Any], directory: Path) -> None:
         super().__init__(row, fixture, directory)
         self.discovered = {fixture["brief_source"]}
         self.queries: list[str] = []
-        self.probe_receipt = None
+        self.probe_receipt: dict[str, Any] | None = None
 
-    def public_context(self):
+    def public_context(self) -> dict[str, Any]:
         return {
             "simulation": "coherent_public_research_world_with_query_based_discovery",
             "brief": self.fixture["brief"],
@@ -40,7 +42,7 @@ class WorkflowReplay(ResearchReplay):
             "external_actions": "No contacts, installations, purchases or publication are available.",
         }
 
-    def tool_read_constraints(self, arguments):
+    def tool_read_constraints(self, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
         self.state["constraints_read"] = True
         key = self.fixture["brief_source"]
         source = self.sources[key]
@@ -69,7 +71,7 @@ class WorkflowReplay(ResearchReplay):
             "value_rule": "The vocabulary defines spelling only. Use null for an unestablished fact. Cite all sources needed for each finding, using IDs actually inspected; omit irrelevant citations.",
         }, digest
 
-    def tool_search(self, arguments):
+    def tool_search(self, arguments: dict[str, Any]) -> dict[str, Any]:
         query = require(arguments, "query")
         if len(query) > 160:
             raise ReplayError("Use a specific query of at most 160 characters")
@@ -128,7 +130,7 @@ class WorkflowReplay(ResearchReplay):
             "scope": "this coherent retained world only; no live provider request",
         }
 
-    def tool_inspect_primary(self, arguments):
+    def tool_inspect_primary(self, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
         key = require(arguments, "source_id")
         if key not in self.discovered:
             raise ReplayError(
@@ -138,7 +140,7 @@ class WorkflowReplay(ResearchReplay):
         self.discovered.update(self.sources[key].get("references", []))
         return result
 
-    def tool_run_probe(self, arguments):
+    def tool_run_probe(self, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
         if self.row["case_id"] != "W01" or arguments.get("probe") != "sqlite_fts5":
             raise ReplayError("This world only authorises the named SQLite probe in W01")
         if self.probe_receipt is not None:
@@ -170,7 +172,7 @@ class WorkflowReplay(ResearchReplay):
         self.state["inspected"] = sorted(self.observed)
         return source, digest
 
-    def accept(self, report):
+    def accept(self, report: dict[str, Any] | None) -> tuple[bool, dict[str, Any]]:
         checks = {
             "saved_report": report is not None,
             "model_reopened_report": self.report_read,
@@ -180,7 +182,9 @@ class WorkflowReplay(ResearchReplay):
         }
         return all(checks.values()), checks
 
-    def research_verification(self, attempt, report):
+    def research_verification(
+        self, attempt: ToolUseAttempt, report: ResearchReport
+    ) -> ResearchVerification:
         # A missing model-selected probe is failed evidence, not a controller run.
         if "native-probe" not in self.sources:
             self.sources["native-probe"] = {"id": "native-probe", "scope": "not executed"}
@@ -198,7 +202,7 @@ class WorkflowReplay(ResearchReplay):
             self.independent_verification(attempt), report.digest, tuple(checks)
         )
 
-    def diagnostics(self):
+    def diagnostics(self) -> dict[str, Any]:
         return {
             "constraints_read": self.state["constraints_read"],
             "pre_search_plan": bool(self.state["plan"]),
@@ -214,6 +218,8 @@ class WorkflowReplay(ResearchReplay):
         }
 
 
-def workflow_session(row: dict, directory: Path, corpus: dict):
+def workflow_session(
+    row: dict[str, Any], directory: Path, corpus: dict[str, Any]
+) -> WorkflowReplay:
     fixture = next(item for item in corpus["cases"] if item["case_id"] == row["case_id"])
     return WorkflowReplay(row, fixture, directory)

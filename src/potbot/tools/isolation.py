@@ -220,55 +220,64 @@ def _seccomp_fd(
             # Gloo calls getifaddrs even for a singleton loopback engine. Permit
             # NETLINK_ROUTE only within the caller's private net/user namespace;
             # capabilities remain empty. Raw IP/packet and UDP stay denied.
-            def one(comparison):
+            def one(comparison: _ArgumentComparison) -> tuple[_ArgumentComparison, ...]:
                 return (comparison,)
 
-            socket_rules = [
+            model_socket_rules: list[tuple[_ArgumentComparison, ...]] = [
                 one(_ArgumentComparison(0, 2, 1, 0)),
                 one(_ArgumentComparison(0, 6, 16, 0)),
                 *(
-                    one(_ArgumentComparison(0, 4, domain, 0))
-                    for domain in (*range(3, 10), *range(11, 16))
+                    one(_ArgumentComparison(0, 4, model_family, 0))
+                    for model_family in (*range(3, 10), *range(11, 16))
                 ),
             ]
             # Exact domain branches avoid the overlapping NE-domain decision
             # trees that make older libseccomp versions expand exponentially.
-            for domain, allowed_kind in ((1, 1), (2, 1), (10, 1), (16, 3)):
-                socket_rules.extend(
+            for model_family, allowed_kind in ((1, 1), (2, 1), (10, 1), (16, 3)):
+                model_socket_rules.extend(
                     (
-                        _ArgumentComparison(0, 4, domain, 0),
+                        _ArgumentComparison(0, 4, model_family, 0),
                         _ArgumentComparison(1, 7, 15, kind),
                     )
                     for kind in range(16)
                     if kind != allowed_kind
                 )
-                if domain in (1, 16):
-                    socket_rules.append(
-                        (_ArgumentComparison(0, 4, domain, 0), _ArgumentComparison(2, 1, 0, 0))
+                if model_family in (1, 16):
+                    model_socket_rules.append(
+                        (
+                            _ArgumentComparison(0, 4, model_family, 0),
+                            _ArgumentComparison(2, 1, 0, 0),
+                        )
                     )
                 else:
-                    socket_rules.extend(
+                    model_socket_rules.extend(
                         [
-                            (_ArgumentComparison(0, 4, domain, 0), _ArgumentComparison(2, 6, 6, 0)),
+                            (
+                                _ArgumentComparison(0, 4, model_family, 0),
+                                _ArgumentComparison(2, 6, 6, 0),
+                            ),
                             *(
                                 (
-                                    _ArgumentComparison(0, 4, domain, 0),
+                                    _ArgumentComparison(0, 4, model_family, 0),
                                     _ArgumentComparison(2, 4, protocol, 0),
                                 )
                                 for protocol in range(1, 6)
                             ),
                         ]
                     )
-            pair_rules = [
+            model_pair_rules = [
                 one(_ArgumentComparison(0, 1, 1, 0)),
                 *(one(_ArgumentComparison(1, 7, 15, kind)) for kind in range(16) if kind != 1),
                 one(_ArgumentComparison(2, 1, 0, 0)),
             ]
-            for syscall, rules in ((b"socket", socket_rules), (b"socketpair", pair_rules)):
+            for syscall, model_rules in (
+                (b"socket", model_socket_rules),
+                (b"socketpair", model_pair_rules),
+            ):
                 number = lib.seccomp_syscall_resolve_name(syscall)
                 if number < 0:
                     raise CapabilityUnavailableError("Inference IPC syscall unavailable")
-                for comparisons in rules:
+                for comparisons in model_rules:
                     array = (_ArgumentComparison * len(comparisons))(*comparisons)
                     if (
                         lib.seccomp_rule_add_array(

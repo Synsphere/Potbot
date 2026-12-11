@@ -8,6 +8,7 @@ import signal
 import subprocess
 import time
 from pathlib import Path
+from typing import Any, BinaryIO
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.evaluation.sandbox_llama_runtime import _UnixConnection
@@ -35,7 +36,7 @@ class SandboxVllmServer:
         context_tokens: int = 8192,
         gpu_fraction: float = 0.78,
         structured_output_backend: str | None = None,
-    ):
+    ) -> None:
         for path in (runtime, bulk_packages, checkpoint, ipc, cache, log.parent):
             if not path.is_absolute() or path.is_symlink() or path.resolve() != path:
                 raise InvalidInputError("vLLM benchmark paths must be canonical")
@@ -52,14 +53,14 @@ class SandboxVllmServer:
         self.ipc, self.cache, self.log, self.alias = ipc, cache, log, alias
         self.context_tokens, self.gpu_fraction = context_tokens, gpu_fraction
         self.socket_path = ipc / "vllm.sock"
-        self.process = None
-        self.log_stream = None
+        self.process: subprocess.Popen[bytes] | None = None
+        self.log_stream: BinaryIO | None = None
         ipc.mkdir(mode=0o700, parents=True, exist_ok=True)
         cache.mkdir(mode=0o700, parents=True, exist_ok=True)
         if self.socket_path.exists():
             raise InvalidInputError("Existing vLLM socket has unresolved ownership")
 
-    def _launch(self, command):
+    def _launch(self, command: list[str]) -> tuple[list[str], int]:
         descriptor = _seccomp_fd(private_model_ipc=True)
         args = [
             "/usr/bin/bwrap",
@@ -143,7 +144,7 @@ class SandboxVllmServer:
             args.extend(("--setenv", key, value))
         return [*args, "--", *command], descriptor
 
-    def qualify(self):
+    def qualify(self) -> dict[str, Any]:
         code = r"""
 import ctypes,errno,json,os,socket
 from pathlib import Path
@@ -185,7 +186,7 @@ print(json.dumps(r))
                 "vLLM native boundary probe failed: "
                 + result.stderr.decode(errors="replace")[-2000:]
             )
-        record = json.loads(result.stdout)
+        record: dict[str, Any] = json.loads(result.stdout)
         record["host_net_namespace"] = os.readlink("/proc/self/ns/net")
         record["host_mount_namespace"] = os.readlink("/proc/self/ns/mnt")
         record["passed"] = (
@@ -217,7 +218,7 @@ print(json.dumps(r))
             raise CapabilityUnavailableError("vLLM boundary did not qualify: " + json.dumps(record))
         return record
 
-    def start(self, *, timeout=600):
+    def start(self, *, timeout: float = 600) -> dict[str, Any]:
         args, descriptor = self._launch(
             [
                 "/usr/local/bin/python3.12",
@@ -255,7 +256,7 @@ print(json.dumps(r))
         self.log_stream = self.log.open("xb")
         started = time.monotonic()
         try:
-            self.process = subprocess.Popen(
+            process = subprocess.Popen(
                 args,
                 pass_fds=(descriptor,),
                 stdin=subprocess.DEVNULL,
@@ -266,16 +267,17 @@ print(json.dumps(r))
             )
         finally:
             os.close(descriptor)
+        self.process = process
         while time.monotonic() - started < timeout:
-            if self.process.poll() is not None:
+            if process.poll() is not None:
                 raise CapabilityUnavailableError(
-                    f"Sandbox vLLM exited {self.process.returncode}; see retained log"
+                    f"Sandbox vLLM exited {process.returncode}; see retained log"
                 )
             try:
                 result = self.request("GET", "/v1/models", timeout=2)
                 if self.alias in [row["id"] for row in result.get("data", [])]:
                     return {
-                        "pid": self.process.pid,
+                        "pid": process.pid,
                         "ready_seconds": round(time.monotonic() - started, 3),
                         "argv": args,
                         "models": result,
@@ -288,7 +290,9 @@ print(json.dumps(r))
             time.sleep(0.5)
         raise CapabilityUnavailableError("Sandbox vLLM exceeded its startup deadline")
 
-    def request(self, method, path, payload=None, *, timeout=90):
+    def request(
+        self, method: str, path: str, payload: dict[str, Any] | None = None, *, timeout: float = 90
+    ) -> dict[str, Any]:
         connection = _UnixConnection(self.socket_path, timeout)
         try:
             connection.request(
@@ -310,7 +314,7 @@ print(json.dumps(r))
         finally:
             connection.close()
 
-    def close(self):
+    def close(self) -> dict[str, Any]:
         if self.process is None:
             return {"started": False, "exit_verified": True}
         if self.process.poll() is None:

@@ -51,6 +51,7 @@ ROOT_OWNERS = {
     "wsl_kernel_activation.py": "entrypoints",
     "core_runtime.py": "entrypoints",
     "desktop.py": "entrypoints",
+    "desktop_checked_research.py": "entrypoints",
     "desktop_state.py": "entrypoints",
     "desktop_inventory.py": "entrypoints",
     "desktop_inventory_configuration.py": "entrypoints",

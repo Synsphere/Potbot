@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
 
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.benchmark_journal import run_grid, save_json
@@ -16,15 +19,15 @@ from potbot.evaluation.model_judge_bench import (
 
 def run_model_judge(
     *,
-    directory,
-    catalog,
-    model_id,
-    revision,
-    served_alias,
-    generate,
-    should_stop=None,
-    progress=None,
-):
+    directory: Path,
+    catalog: dict[str, Any],
+    model_id: str,
+    revision: str,
+    served_alias: str,
+    generate: Callable[[dict[str, Any]], dict[str, Any]],
+    should_stop: Callable[[], bool] | None = None,
+    progress: Callable[[int], None] | None = None,
+) -> dict[str, Any]:
     manifest = {
         "schema": "potbot.single-response-judge-run/1",
         "model_id": model_id,

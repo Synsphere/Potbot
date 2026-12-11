@@ -6,15 +6,16 @@ import hashlib
 import json
 import secrets
 from collections.abc import Callable
+from typing import Any
 
 
-def verify_app_behaviour(execute: Callable[[str], dict], case_id: str) -> dict:
+def verify_app_behaviour(execute: Callable[[str], dict[str, Any]], case_id: str) -> dict[str, Any]:
     # Semantic test inputs match across paired interfaces. A fresh completion
     # marker detects premature exit; it is not an authentication mechanism.
     stem = hashlib.sha256(("app-inputs:" + case_id).encode()).hexdigest()[:8]
     nonce = secrets.token_hex(12)
 
-    def item_id(name):
+    def item_id(name: str) -> str:
         return stem + "-" + name
 
     numeric = [{"id": item_id("ten"), "priority": "10"}, {"id": item_id("two"), "priority": "2"}]
@@ -133,7 +134,7 @@ print(json.dumps({'nonce':nonce,'observed':observed},sort_keys=True))
     }
 
 
-def run_regression_tests(execute: Callable[[str], dict], prefix: str) -> dict:
+def run_regression_tests(execute: Callable[[str], dict[str, Any]], prefix: str) -> dict[str, Any]:
     nonce = secrets.token_hex(12)
     program = prefix + "\nimport json,sys,unittest\nsys.path.insert(0,'/candidate')\n"
     program += "suite=unittest.defaultTestLoader.discover('/candidate/tests',pattern='test_regressions.py')\n"
@@ -161,16 +162,17 @@ def run_regression_tests(execute: Callable[[str], dict], prefix: str) -> dict:
     executed = bool(
         summary and summary["ran"] > 0 and not native["timed_out"] and native["exit_verified"]
     )
+    successful = bool(summary and summary["successful"])
     return {
         **native,
         "test_summary": summary,
         "tests_executed": executed,
-        "successful_tests": bool(executed and native["exit_code"] == 0 and summary["successful"]),
-        "failed_tests": bool(executed and native["exit_code"] == 1 and not summary["successful"]),
+        "successful_tests": bool(executed and native["exit_code"] == 0 and successful),
+        "failed_tests": bool(executed and native["exit_code"] == 1 and not successful),
     }
 
 
-def reproduce_app_behaviour(execute: Callable[[str], dict]) -> dict:
+def reproduce_app_behaviour(execute: Callable[[str], dict[str, Any]]) -> dict[str, Any]:
     nonce = secrets.token_hex(12)
     inputs = {
         "numeric": [{"id": "ten", "priority": "10"}, {"id": "two", "priority": "2"}],

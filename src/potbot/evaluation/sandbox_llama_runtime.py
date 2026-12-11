@@ -215,7 +215,7 @@ print(json.dumps(result))
                 "Native CUDA isolation probe failed: "
                 + completed.stderr.decode(errors="replace")[-2000:]
             )
-        result = json.loads(completed.stdout)
+        result: dict[str, Any] = json.loads(completed.stdout)
         result["host_net_namespace"] = os.readlink("/proc/self/ns/net")
         result["host_mount_namespace"] = os.readlink("/proc/self/ns/mnt")
         result["passed"] = (

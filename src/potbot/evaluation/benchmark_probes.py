@@ -7,6 +7,7 @@ import signal
 import subprocess
 import time
 from pathlib import Path
+from typing import Any
 from uuid import uuid4
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
@@ -15,7 +16,7 @@ from potbot.tools.isolation import _seccomp_fd
 
 def python_probe(
     source: str, *, directory: Path, mounts: dict[str, Path] | None = None, timeout: float = 15
-) -> dict:
+) -> dict[str, Any]:
     """Source and mount choices come from the trusted controller, never model text.
 
     Candidate modules may be untrusted. Mount them read-only and retain bounded

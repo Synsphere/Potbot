@@ -112,7 +112,7 @@ def response_schema(case: RoleCase) -> dict[str, Any]:
 
 
 def parse_prediction(raw: str) -> str | None:
-    def unique(pairs):
+    def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
         result = {}
         for key, value in pairs:
             if key in result:
@@ -143,13 +143,13 @@ def _latencies(values: list[float]) -> dict[str, float | None]:
 
 def summarise(suite: RoleSuite, observations: list[dict[str, Any]]) -> dict[str, Any]:
     cases = {case.id: case for case in suite.cases}
-    confusion = Counter()
-    invalid = Counter()
+    confusion: Counter[tuple[str, str]] = Counter()
+    invalid: Counter[str] = Counter()
     latency = defaultdict(list)
     groups = defaultdict(list)
     pairs = defaultdict(list)
     seen = set()
-    deadlines = Counter()
+    deadlines: Counter[int] = Counter()
     for row in observations:
         case = cases[row["case_id"]]
         cell = (case.id, row["trial"])
@@ -170,8 +170,11 @@ def summarise(suite: RoleSuite, observations: list[dict[str, Any]]) -> dict[str,
             confusion[(gold, prediction)] += 1
         latency[gold].append(elapsed)
         latency["all"].append(elapsed)
-        groups[case.context["task_group"]].append(correct)
-        pairs[case.context["pair_id"]].append(correct)
+        context = case.context
+        if context is None:
+            raise InvalidInputError("Steering cases require their paired context")
+        groups[context["task_group"]].append(correct)
+        pairs[context["pair_id"]].append(correct)
         for bound in (1000, 2000, 5000):
             deadlines[bound] += int(gold == "intervene" and correct and elapsed <= bound)
     urgent = len(latency["intervene"])
