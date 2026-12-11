@@ -148,6 +148,7 @@ def test_live_parent_keystore_quiesces_the_exact_legacy_task_before_vault_open()
 def test_legacy_operator_probe_waits_for_the_cold_wsl_user_bus(
     monkeypatch, unit_state, available
 ) -> None:
+    monkeypatch.setenv("SystemRoot", r"C:\Windows")
     manager = SimpleNamespace(
         _read_receipt=lambda: {"installation_id": "a" * 32},
         wsl="wsl.exe",
