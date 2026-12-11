@@ -318,17 +318,22 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
                 if isinstance(widget, QMainWindow) and widget.windowTitle() == "Potbot"
             )
             nav = owned.findChild(QListWidget, "workspaceNav")
-            assert [nav.item(index).text() for index in range(nav.count())][-5:] == [
+            assert [nav.item(index).text() for index in range(nav.count())][-6:] == [
                 "Models",
                 "Tools",
                 "Workspace swarm",
                 "Settings",
                 "Preferences",
+                "Checked research",
             ]
             nav.setCurrentRow(4)
             assert owned.settings_panel.isVisible()
             assert owned.settings_panel._section == "tools"
             capture(owned, "native-desktop-settings-shell")
+            nav.setCurrentRow(nav.count() - 1)
+            assert owned.research_panel.isVisible() and not owned.settings_panel.isVisible()
+            assert owned.research_panel.start_button.isVisible()
+            assert owned.research_panel.advance_button.isVisible()
         except Exception as error:
             errors.append(error)
         finally:

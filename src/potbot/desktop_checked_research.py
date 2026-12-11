@@ -1,15 +1,19 @@
-"""Native inspection of the same checked research runs shown in Home."""
+"""Native controls for the same checked research runs shown in Home."""
 
 from __future__ import annotations
 
+import json
 import re
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from queue import Empty, SimpleQueue
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlencode
+from uuid import uuid4
 
+from potbot.controller.reasoning_step_selection import workflow_identity
 from potbot.desktop_settings_client import (
     NativeConnection,
     NativeSettingsError,
@@ -19,6 +23,7 @@ from potbot.desktop_settings_client import (
     _json,
     _object,
     _text,
+    _token,
     _uuid,
     http_transport,
     load_native_clients,
@@ -27,6 +32,8 @@ from potbot.desktop_state import WEB_UI_URL
 from potbot.domain.serialization import content_hash
 
 ROLES = ("hypothesis_generator", "critic", "synthesizer")
+STAGE_LABELS = ("Generate hypotheses", "Critique hypotheses", "Synthesize answer")
+MAX_REASONING_PLAN = 32_768
 STATES = ("active", "completed", "blocked", "interrupted")
 TOKEN_LIMIT = {
     "retry_available": "The stage reached its output token limit. A shorter retry is available.",
@@ -68,6 +75,11 @@ class ResearchRun:
     error_code: str | None
     answer: str | None
     assessment: str | None
+    principal_id: str
+
+    @property
+    def can_advance(self) -> bool:
+        return self.state == "active" and self.token_limit != "retry_exhausted"
 
     @property
     def workbench_url(self) -> str:
@@ -116,8 +128,58 @@ def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None
     return ResearchStage(model, reason, tuple(candidates), receipt)
 
 
+@dataclass(frozen=True)
+class ReviewedResearchPlan:
+    name: str
+    raw: bytes
+
+
+def _validate_plan(raw: bytes) -> None:
+    if not 2 <= len(raw) <= MAX_REASONING_PLAN:
+        raise ValueError
+    plan = _object(_json(raw))
+    required = {"task", "constraints", "evidence", "stages"}
+    if (
+        not required
+        <= plan.keys()
+        <= required | {"answer_check", "evidence_citations", "workflow_step"}
+    ):
+        raise ValueError
+    if "workflow_step" in plan:
+        workflow_identity(plan["workflow_step"])
+    stages = plan["stages"]
+    if not isinstance(stages, list) or len(stages) != len(ROLES):
+        raise ValueError
+    for role, value in zip(ROLES, stages, strict=True):
+        stage = _object(value)
+        if stage["role"] != role or stage.keys() - {"role", "policy_id", "request", "fallbacks"}:
+            raise ValueError
+        _uuid(stage["policy_id"])
+        _object(stage["request"])
+        if "fallbacks" in stage:
+            fallbacks = stage["fallbacks"]
+            if not isinstance(fallbacks, list) or not 1 <= len(fallbacks) <= 2:
+                raise ValueError
+            for value in fallbacks:
+                option = _object(value)
+                if option.keys() != {"policy_id", "request"}:
+                    raise ValueError
+                _uuid(option["policy_id"])
+                _object(option["request"])
+
+
+def load_research_plan(path: Path) -> ReviewedResearchPlan:
+    try:
+        with path.open("rb") as source:
+            raw = source.read(MAX_REASONING_PLAN + 1)
+        _validate_plan(raw)
+        return ReviewedResearchPlan(path.name, raw)
+    except (OSError, KeyError, TypeError, ValueError, RecursionError):
+        raise NativeSettingsError("plan") from None
+
+
 class CheckedResearchClient:
-    """Use the installed workspace identity and owner-scoped, read-only Home routes."""
+    """Use the installed workspace identity and owner-scoped Home routes."""
 
     def __init__(self, connection: NativeConnection, transport: Transport = http_transport) -> None:
         if connection.principal_id is None:
@@ -126,30 +188,65 @@ class CheckedResearchClient:
         self.principal = connection.principal_id
         self.transport = transport
 
-    def _get(self, path: str) -> dict[str, Any]:
+    def _request(
+        self, path: str, body: bytes | None = None, *, setup: bool = False
+    ) -> dict[str, Any]:
+        headers = {
+            "Authorization": "Bearer " + self.connection.token,
+            "Accept": "application/json",
+            "X-Potbot-Workspace": self.connection.workspace_id,
+            "X-Potbot-Expected-Principal": self.principal,
+        }
+        if body is not None:
+            headers.update({"Origin": self.connection.origin, "Content-Type": "application/json"})
+        if setup:
+            try:
+                headers["X-Potbot-Setup-Token"] = _token(self.connection.setup())
+            except Exception:
+                raise NativeSettingsError("setup") from None
         status, raw = self.transport(
-            "GET",
-            self.connection.base + path,
-            {
-                "Authorization": "Bearer " + self.connection.token,
-                "Accept": "application/json",
-                "X-Potbot-Workspace": self.connection.workspace_id,
-                "X-Potbot-Expected-Principal": self.principal,
-            },
-            None,
+            "GET" if body is None else "POST", self.connection.base + path, headers, body
         )
         if status != 200:
+            if status == 400 and body is not None:
+                raise NativeSettingsError("rejected")
+            if status == 409:
+                raise NativeSettingsError("conflict")
             raise NativeSettingsError("scope" if status in {401, 403, 404} else "unavailable")
         return _object(_json(raw))
 
     def read(self, run_id: str) -> ResearchRun:
+        return self._checkpoint(run_id)
+
+    def start(self, run_id: str, plan: ReviewedResearchPlan) -> ResearchRun:
+        try:
+            _validate_plan(plan.raw)
+        except (KeyError, TypeError, ValueError, RecursionError):
+            raise NativeSettingsError("plan") from None
+        return self._checkpoint(run_id, "start", b'{"confirm":true,"plan":' + plan.raw + b"}")
+
+    def advance(self, run: ResearchRun) -> ResearchRun:
+        if run.workspace_id != self.connection.workspace_id or run.principal_id != self.principal:
+            raise NativeSettingsError("scope")
+        if not run.can_advance:
+            raise NativeSettingsError("conflict")
+        body = json.dumps({"confirm": True, "expected_stage": run.stage_index}).encode()
+        return self._checkpoint(run.run_id, "advance", body)
+
+    def _checkpoint(
+        self,
+        run_id: str,
+        action: Literal["start", "advance"] | None = None,
+        body: bytes | None = None,
+    ) -> ResearchRun:
         try:
             identity = _uuid(run_id)
         except ValueError:
             raise NativeSettingsError("run_id") from None
         path = f"/v1/ui/checked-reasoning/{identity}"
         try:
-            status = self._get(path)
+            command = path if action is None else f"{path}/{action}"
+            status = self._request(command, body, setup=action == "advance")
             state = _choice(status["state"], STATES)
             index = status["stage_index"]
             phases = (*ROLES, None)
@@ -185,7 +282,7 @@ class CheckedResearchClient:
             )
             answer = assessment = None
             if state == "completed":
-                result = self._get(path + "/result")
+                result = self._request(path + "/result")
                 answer = result["text"]
                 if (
                     result["schema"] != "potbot.checked-reasoning-result/1"
@@ -208,41 +305,61 @@ class CheckedResearchClient:
                 error,
                 answer,
                 assessment,
+                self.principal,
             )
         except (KeyError, TypeError, ValueError, RecursionError):
             raise NativeSettingsError("invalid_response") from None
 
 
-def read_local_research(run_id: str) -> ResearchRun:
+def load_local_research_client() -> CheckedResearchClient:
     for client in load_native_clients():
         if client.connection.principal_id is not None:
-            return CheckedResearchClient(client.connection, client.transport).read(run_id)
+            return CheckedResearchClient(client.connection, client.transport)
     raise NativeSettingsError("configuration")
 
 
 def create_checked_research_widget(
-    parent: Any = None, *, read: Callable[[str], ResearchRun] = read_local_research
+    parent: Any = None,
+    *,
+    read: Callable[[str], ResearchRun] | None = None,
+    client_loader: Callable[[], CheckedResearchClient] = load_local_research_client,
 ) -> Any:
-    """Open an owned research run without tying up the Qt event loop."""
+    """Read and advance an owned investigation without blocking the Qt event loop."""
     from PySide6.QtCore import Qt, QTimer, QUrl
     from PySide6.QtGui import QDesktopServices
     from PySide6.QtWidgets import (
+        QDialog,
+        QDialogButtonBox,
+        QFileDialog,
         QHBoxLayout,
         QLabel,
         QLineEdit,
+        QMessageBox,
         QPlainTextEdit,
         QPushButton,
+        QSizePolicy,
         QTreeWidget,
         QTreeWidgetItem,
         QVBoxLayout,
         QWidget,
     )
 
-    results: SimpleQueue[tuple[ResearchRun | None, str]] = SimpleQueue()
+    results: SimpleQueue[tuple[str, str, ResearchRun | ReviewedResearchPlan | None, str]] = (
+        SimpleQueue()
+    )
+    pending_messages = {
+        "load": "Reading the selected research plan…",
+        "inspect": "Reading Home research…",
+        "start": "Starting the reviewed run…",
+        "advance": "Advancing the checked stage…",
+    }
     errors = {
         "run_id": "Enter a valid run ID.",
         "scope": "This run is unavailable in the local workspace.",
         "configuration": "The local Home workspace is not configured.",
+        "plan": "Choose an unambiguous UTF-8 JSON plan of up to 32 KiB with three ordered stages.",
+        "setup": "Local operator approval to advance research is unavailable.",
+        "rejected": "Home rejected the research command. Review the selected plan or inspect the run.",
         "invalid_response": "Home returned inconsistent run evidence. Refresh to inspect again.",
     }
 
@@ -251,6 +368,8 @@ def create_checked_research_widget(
             super().__init__(parent)
             self.setObjectName("nativeCheckedResearch")
             self.run: ResearchRun | None = None
+            self.plan: ReviewedResearchPlan | None = None
+            self.unconfirmed: set[str] = set()
             layout = QVBoxLayout(self)
             heading = QLabel("Checked research")
             heading.setObjectName("workspaceTitle")
@@ -262,15 +381,34 @@ def create_checked_research_widget(
             self.run_id.setObjectName("checkedResearchRunId")
             self.run_id.setMaxLength(36)
             run_label.setBuddy(self.run_id)
+            self.new_id = QPushButton("New ID")
+            self.new_id.setAccessibleName("Generate new run ID")
             self.inspect = QPushButton("Inspect run")
             self.inspect.setObjectName("inspectCheckedResearch")
             self.open_web = QPushButton("Open in web workbench")
             self.open_web.setEnabled(False)
             toolbar.addWidget(run_label)
             toolbar.addWidget(self.run_id, 1)
+            toolbar.addWidget(self.new_id)
             toolbar.addWidget(self.inspect)
             toolbar.addWidget(self.open_web)
             layout.addLayout(toolbar)
+
+            actions = QHBoxLayout()
+            self.load_plan = QPushButton("Load plan…")
+            self.load_plan.setObjectName("loadCheckedResearchPlan")
+            self.plan_name = QLabel()
+            self.plan_name.setTextFormat(Qt.TextFormat.PlainText)
+            self.plan_name.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+            self.start_button = QPushButton("Start run")
+            self.start_button.setObjectName("startCheckedResearch")
+            self.advance_button = QPushButton("Advance stage")
+            self.advance_button.setObjectName("advanceCheckedResearch")
+            actions.addWidget(self.load_plan)
+            actions.addWidget(self.plan_name, 1)
+            actions.addWidget(self.start_button)
+            actions.addWidget(self.advance_button)
+            layout.addLayout(actions)
 
             self.notice = QLabel()
             self.notice.setObjectName("checkedResearchStatus")
@@ -296,6 +434,10 @@ def create_checked_research_widget(
             self.timer = QTimer(self)
             self.timer.setInterval(50)
             self.timer.timeout.connect(self._finish)
+            self.new_id.clicked.connect(lambda: self.run_id.setText(str(uuid4())))
+            self.load_plan.clicked.connect(self._load_plan)
+            self.start_button.clicked.connect(self._start_run)
+            self.advance_button.clicked.connect(self._advance)
             self.inspect.clicked.connect(self._inspect)
             self.run_id.returnPressed.connect(self._inspect)
             self.run_id.textChanged.connect(self._clear)
@@ -308,54 +450,166 @@ def create_checked_research_widget(
             self.answer.clear()
             self.answer.hide()
             self.answer_label.hide()
-            self.open_web.setEnabled(False)
-            self.inspect.setEnabled(bool(self.run_id.text().strip()))
-            self.notice.setText("Enter a run ID from the Home workbench.")
+            self.notice.setText("Enter a run ID or generate one for a new plan.")
+            self._controls()
+
+        def _controls(self) -> None:
+            busy = self.timer.isActive()
+            identity = self.run_id.text().strip()
+            try:
+                valid = bool(_uuid(identity))
+            except ValueError:
+                valid = False
+            ready = valid and not busy
+            may_mutate = ready and identity not in self.unconfirmed
+            self.run_id.setEnabled(not busy)
+            self.new_id.setEnabled(not busy)
+            self.load_plan.setEnabled(not busy)
+            self.inspect.setEnabled(ready)
+            self.open_web.setEnabled(self.run is not None and not busy)
+            self.start_button.setEnabled(may_mutate and self.plan is not None and self.run is None)
+            self.advance_button.setEnabled(
+                may_mutate and self.run is not None and self.run.can_advance
+            )
+            retry = self.run is not None and self.run.token_limit == "retry_available"
+            self.advance_button.setText("Retry with shorter prompt" if retry else "Advance stage")
+
+        def _load_plan(self) -> None:
+            path, _ = QFileDialog.getOpenFileName(
+                self, "Choose a research plan", "", "JSON plans (*.json)"
+            )
+            if path:
+                self.plan = None
+                self.plan_name.clear()
+                self.plan_name.setToolTip("")
+                self._dispatch("load", lambda: load_research_plan(Path(path)))
 
         def _inspect(self) -> None:
-            if self.timer.isActive() or not self.inspect.isEnabled():
+            if self.inspect.isEnabled():
+                identity = self.run_id.text().strip()
+                reader = read
+                self._dispatch(
+                    "inspect",
+                    lambda: (
+                        reader(identity) if reader is not None else client_loader().read(identity)
+                    ),
+                )
+
+        def _start_run(self) -> None:
+            draft = self.plan
+            if not self.start_button.isEnabled() or draft is None:
                 return
-            run_id = self.run_id.text().strip()
-            self._clear()
-            self.notice.setText("Reading Home research…")
-            self.run_id.setEnabled(False)
-            self.inspect.setEnabled(False)
+            identity = self.run_id.text().strip()
+            dialog = QDialog(self)
+            dialog.setWindowTitle("Review and start research")
+            layout = QVBoxLayout(dialog)
+            explanation = QLabel(f"Start run {identity} with {draft.name}?")
+            explanation.setTextFormat(Qt.TextFormat.PlainText)
+            explanation.setWordWrap(True)
+            layout.addWidget(explanation)
+            text = QPlainTextEdit()
+            text.setReadOnly(True)
+            text.setPlainText(draft.raw.decode("utf-8"))
+            layout.addWidget(text, 1)
+            buttons = QDialogButtonBox(
+                QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+            )
+            buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Start run")
+            buttons.button(QDialogButtonBox.StandardButton.Cancel).setDefault(True)
+            buttons.accepted.connect(dialog.accept)
+            buttons.rejected.connect(dialog.reject)
+            layout.addWidget(buttons)
+            dialog.resize(660, 440)
+            accepted = dialog.exec() == QDialog.DialogCode.Accepted
+            dialog.deleteLater()
+            if accepted:
+                self._dispatch("start", lambda: client_loader().start(identity, draft))
+
+        def _advance(self) -> None:
+            run = self.run
+            if not self.advance_button.isEnabled() or run is None:
+                return
+            question = (
+                f"Advance the current stage, {STAGE_LABELS[run.stage_index]}, for run {run.run_id}?\n\n"
+                "An eligible job may use the configured model and budget."
+            )
+            if (
+                QMessageBox.question(
+                    self,
+                    self.advance_button.text(),
+                    question,
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No,
+                )
+                == QMessageBox.StandardButton.Yes
+            ):
+                self._dispatch("advance", lambda: client_loader().advance(run))
+
+        def _dispatch(
+            self, action: str, call: Callable[[], ResearchRun | ReviewedResearchPlan]
+        ) -> None:
+            if self.timer.isActive():
+                return
+            identity = self.run_id.text().strip()
+            self.notice.setText(pending_messages[action])
+            self.timer.start()
+            self._controls()
 
             def worker() -> None:
                 try:
-                    results.put((read(run_id), ""))
+                    results.put((action, identity, call(), ""))
                 except NativeSettingsError as error:
-                    results.put((None, error.code))
+                    results.put((action, identity, None, error.code))
                 except Exception:
-                    results.put((None, "unavailable"))
+                    results.put((action, identity, None, "unavailable"))
 
             threading.Thread(target=worker, name="potbot-checked-research", daemon=True).start()
-            self.timer.start()
 
         def _finish(self) -> None:
             try:
-                run, error = results.get_nowait()
+                action, identity, value, error = results.get_nowait()
             except Empty:
                 return
             self.timer.stop()
-            self.run_id.setEnabled(True)
-            self.inspect.setEnabled(True)
-            if run is None:
+            if isinstance(value, ResearchRun):
+                self.unconfirmed.discard(identity)
+                self._display(value)
+            elif isinstance(value, ReviewedResearchPlan):
+                self.plan = value
+                self.plan_name.setText(value.name)
+                self.plan_name.setToolTip(value.name)
+                self.notice.setText("Review the selected plan when starting the run.")
+            else:
+                if action in {"start", "advance"} and error not in {
+                    "setup",
+                    "plan",
+                    "configuration",
+                    "run_id",
+                    "rejected",
+                }:
+                    self.unconfirmed.add(identity)
+                if action == "inspect" and self.run is not None:
+                    self.unconfirmed.add(identity)
                 self.notice.setText(
-                    errors.get(error, "Home is unavailable. Inspect the run again to retry.")
+                    "Command outcome unconfirmed. Inspect the run before issuing another command."
+                    if identity in self.unconfirmed
+                    else errors.get(error, "Home is unavailable. Inspect the run again to retry.")
                 )
-                return
+            self._controls()
 
+        def _display(self, run: ResearchRun) -> None:
             self.run = run
-            self.open_web.setEnabled(True)
+            self.stages.clear()
+            self.answer.clear()
+            self.answer.hide()
+            self.answer_label.hide()
             summary = run.state.capitalize()
             if run.error_code:
                 summary += " · " + run.error_code.replace("_", " ")
             if run.token_limit:
                 summary += "\n" + TOKEN_LIMIT[run.token_limit]
             self.notice.setText(summary)
-            labels = ("Generate hypotheses", "Critique hypotheses", "Synthesize answer")
-            for i, (label, stage) in enumerate(zip(labels, run.stages, strict=True)):
+            for i, (label, stage) in enumerate(zip(STAGE_LABELS, run.stages, strict=True)):
                 status = (
                     "Completed"
                     if stage.receipt
