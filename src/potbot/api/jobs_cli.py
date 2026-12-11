@@ -264,6 +264,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             from potbot.api.observability import EventLogger
             from potbot.controller.job_runner import HostedJobRunner
             from potbot.controller.remote_cog_config import configured_job_cogs
+            from potbot.persistence.database import DATABASE_INTERRUPTION_ERRORS
             from potbot.service_credentials import ServiceCredentials
 
             # Fail before announcing a worker if these UUIDs do not match the
@@ -286,6 +287,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     hosted_gateway(database, policy, worker_credentials),
                     logger=logger,
                     native_cogs=native_cogs,
+                    lease_seconds=150,
                     job_types=tuple(args.job_type) if args.job_type is not None else None,
                     operation_setup_token=lambda: worker_credentials.store.get("api.setup_token"),
                 )
@@ -294,8 +296,21 @@ def main(argv: Sequence[str] | None = None) -> int:
                     result = {"job": job, "idle": job is None}
                 else:
                     _print_result({"worker_id": args.worker_id, "status": "listening"})
+                    database_waiting = False
                     while True:
-                        job = runner.run_once(context, args.worker_id)
+                        try:
+                            job = runner.run_once(context, args.worker_id)
+                        except DATABASE_INTERRUPTION_ERRORS as error:
+                            # The next pass can only claim a queued job. The
+                            # abandoned generation keeps its durable lease fence.
+                            if not database_waiting:
+                                logger.emit("worker.database_wait", reason=error.code.value)
+                            database_waiting = True
+                            time.sleep(max(2, args.poll_interval))
+                            continue
+                        if database_waiting:
+                            logger.emit("worker.database_ready")
+                            database_waiting = False
                         if job is None:
                             time.sleep(args.poll_interval)
                         else:

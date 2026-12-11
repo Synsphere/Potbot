@@ -1,13 +1,20 @@
 """Pure authentication and canonical serialization contracts."""
 
+from contextlib import contextmanager
 from dataclasses import FrozenInstanceError
+from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import InvalidInputError
+from potbot.domain.errors import (
+    IndeterminateExecutionError,
+    InvalidInputError,
+    SourceUnavailableError,
+)
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.persistence import database as database_module
 from potbot.persistence.database import Database
 
 
@@ -67,3 +74,48 @@ def test_administrative_missing_configuration_is_a_versioned_error(
     assert payload["schema_version"] == 1
     assert payload["error"]["code"] == "invalid_input"
     assert payload["error"]["retryable"] is False
+
+
+@pytest.mark.parametrize("failures", [1, 2])
+def test_application_connection_retries_before_work_begins(monkeypatch, failures):
+    psycopg = pytest.importorskip("psycopg")
+    connections, pauses, scoped = [], [], []
+    returned = SimpleNamespace()
+
+    @contextmanager
+    def connect(_self, actor, timeout):
+        connections.append(timeout)
+        if len(connections) <= failures:
+            raise psycopg.OperationalError("transient connection stall")
+        scoped.append(actor)
+        yield returned
+
+    monkeypatch.setattr(Database, "_scoped_connection", connect)
+    monkeypatch.setattr(database_module.time, "sleep", pauses.append)
+    actor = WorkspaceContext(uuid4(), uuid4())
+    with Database("fixture").transaction(actor) as transaction:
+        assert transaction is returned
+    assert connections == [5, 10, 15][: failures + 1]
+    assert pauses == [1, 2][:failures]
+    assert scoped == [actor]
+
+
+@pytest.mark.parametrize("after_work", [False, True])
+def test_application_connection_refuses_to_retry_auth_or_transaction_work(monkeypatch, after_work):
+    psycopg = pytest.importorskip("psycopg")
+    connections, pauses = [], []
+
+    @contextmanager
+    def connect(_self, _actor, timeout):
+        connections.append(timeout)
+        if not after_work:
+            raise psycopg.errors.InvalidPassword("authentication failed")
+        yield object()
+
+    monkeypatch.setattr(Database, "_scoped_connection", connect)
+    monkeypatch.setattr(database_module.time, "sleep", pauses.append)
+    error = IndeterminateExecutionError if after_work else SourceUnavailableError
+    with pytest.raises(error), Database("fixture").transaction(WorkspaceContext(uuid4(), uuid4())):
+        raise psycopg.OperationalError("connection lost after transaction work started")
+    assert connections == [5]
+    assert pauses == []

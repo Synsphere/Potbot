@@ -5,14 +5,16 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Callable
+from datetime import UTC, datetime
 from functools import partial
 from typing import TYPE_CHECKING, Any
 
 from potbot.controller.jobs import JobService
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import DomainError, InvalidInputError, RevisionConflictError
-from potbot.domain.jobs import CHECK_JOB, COG_JOB, JobLease
+from potbot.domain.jobs import CHECK_JOB, COG_JOB, JobLease, lease_duration
 from potbot.models.hosted_gateway import HostedAdmissionError, HostedInferenceGateway
+from potbot.persistence.database import DATABASE_INTERRUPTION_ERRORS
 
 if TYPE_CHECKING:
     from potbot.controller.native_cog_dispatch import NativeCogDispatcher
@@ -28,11 +30,13 @@ class HostedJobRunner:
         native_cogs: NativeCogDispatcher | None = None,
         operation_setup_token: Callable[[], str | None] | None = None,
         job_types: tuple[str, ...] | None = None,
+        lease_seconds: float = 45,
     ) -> None:
         self.jobs, self.gateway, self.logger = jobs, gateway, logger
         self.native_cogs = native_cogs
         self.operation_setup_token = operation_setup_token
         self.job_types = job_types
+        self.lease_seconds = lease_duration(lease_seconds)
         self._claim_kinds()
 
     def _claim_kinds(self) -> tuple[str, ...]:
@@ -61,8 +65,47 @@ class HostedJobRunner:
         except RevisionConflictError:
             return self.jobs.inspect(context, lease.job_id)
 
+    def _heartbeat(
+        self,
+        context: WorkspaceContext,
+        lease: JobLease,
+        stopped: threading.Event,
+        abort: threading.Event,
+    ) -> None:
+        confirmed_until = lease.lease_until
+        renewal = time.monotonic() + 10
+        delayed = False
+        while not stopped.wait(1):
+            if datetime.now(UTC) >= confirmed_until:
+                abort.set()
+                return
+            try:
+                if self.jobs.cancelled(context, lease):
+                    abort.set()
+                if time.monotonic() >= renewal and not stopped.is_set():
+                    confirmed_until = self.jobs.renew(
+                        context, lease, lease_seconds=self.lease_seconds
+                    )
+                    renewal = time.monotonic() + 10
+            except DATABASE_INTERRUPTION_ERRORS:
+                # A failed heartbeat is not evidence that the current generation
+                # has expired. The renewal itself still checks the database fence.
+                renewal = 0
+                if not delayed and self.logger:
+                    self.logger.emit("job.heartbeat_delayed", run_id=str(lease.job_id))
+                delayed = True
+            except Exception:
+                abort.set()
+                return
+            else:
+                if delayed and self.logger:
+                    self.logger.emit("job.heartbeat_resumed", run_id=str(lease.job_id))
+                delayed = False
+
     def run_once(self, context: WorkspaceContext, worker_id: str) -> dict[str, Any] | None:
-        lease = self.jobs.claim(context, worker_id, kinds=self._claim_kinds(), lease_seconds=45)
+        lease = self.jobs.claim(
+            context, worker_id, kinds=self._claim_kinds(), lease_seconds=self.lease_seconds
+        )
         if lease is None:
             return None
         stopped, abort = threading.Event(), threading.Event()
@@ -71,21 +114,12 @@ class HostedJobRunner:
                 "job.claimed", run_id=str(lease.job_id), models=len(lease.selected_models)
             )
 
-        def heartbeat() -> None:
-            renewal = time.monotonic() + 10
-            while not stopped.wait(1):
-                try:
-                    if self.jobs.cancelled(context, lease):
-                        abort.set()
-                    if time.monotonic() >= renewal:
-                        self.jobs.renew(context, lease, lease_seconds=45)
-                        renewal = time.monotonic() + 10
-                except Exception:
-                    # Losing the lease cannot turn into permission to continue.
-                    abort.set()
-                    return
-
-        monitor = threading.Thread(target=heartbeat, name="potbot-job-heartbeat", daemon=True)
+        monitor = threading.Thread(
+            target=self._heartbeat,
+            args=(context, lease, stopped, abort),
+            name="potbot-job-heartbeat",
+            daemon=True,
+        )
         monitor.start()
         try:
             from potbot.controller.operation_checks import runner_checks
