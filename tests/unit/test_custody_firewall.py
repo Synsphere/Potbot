@@ -51,6 +51,21 @@ def test_working_tcp_never_requests_elevation(setup_firewall, monkeypatch):
     assert stages == ["custody-firewall"]
 
 
+@pytest.mark.parametrize("purpose", ["custody", "database"])
+def test_slow_wsl_tcp_does_not_prompt_for_firewall_repair(setup_firewall, monkeypatch, purpose):
+    manager, options, stages, elevations = setup_firewall
+    sleeps = []
+    probes = iter([False, False, True])
+    monkeypatch.setattr(firewall, "_inspect", lambda *_args: plan())
+    monkeypatch.setattr(firewall.time, "sleep", sleeps.append)
+    firewall.ensure_custody_firewall(
+        manager, **options, purpose=purpose, tcp_probe=lambda: next(probes)
+    )
+    assert not elevations
+    assert stages == [f"{purpose}-firewall"]
+    assert sleeps == [0.5, 0.5]
+
+
 def test_working_tcp_survives_restricted_policy_inspection(setup_firewall, monkeypatch):
     manager, options, _stages, elevations = setup_firewall
 
@@ -89,12 +104,12 @@ def test_verified_repair_retries_tcp_before_conflicting_non_admin_policy(
     )
 
     def probe():
-        result = bool(probes)
+        result = len(probes) >= 3
         probes.append(result)
         return result
 
     firewall.ensure_custody_firewall(manager, **options, purpose=purpose, tcp_probe=probe)
-    assert probes == [False, True]
+    assert probes == [False] * 3 + [True]
     assert inspections == [purpose]
     assert stages == [f"{purpose}-firewall", f"{purpose}-firewall-admin"]
 
@@ -116,15 +131,15 @@ def test_blocked_tcp_can_recover_during_bounded_post_repair_retries(
         return plan()
 
     def probe():
-        result = len(probes) > failed_retries
+        result = len(probes) >= 3 + failed_retries
         probes.append(result)
         return result
 
     monkeypatch.setattr(firewall, "_inspect", inspect)
     monkeypatch.setattr(firewall.time, "sleep", sleeps.append)
     firewall.ensure_custody_firewall(manager, **options, purpose=purpose, tcp_probe=probe)
-    assert probes == [False] * (1 + failed_retries) + [True]
-    assert sleeps == [0.5] * failed_retries
+    assert probes == [False] * (3 + failed_retries) + [True]
+    assert sleeps == [0.5] * (2 + failed_retries)
     assert stages == [f"{purpose}-firewall", f"{purpose}-firewall-admin"]
     assert len(elevations) == 1
     request = elevations[0]
@@ -152,13 +167,13 @@ def test_uac_decline_has_specific_failure_and_no_retry(setup_firewall, monkeypat
     monkeypatch.setattr(firewall, "_elevate", lambda *_args: 1223)
 
     def probe():
-        result = bool(probes)
+        result = len(probes) >= 3
         probes.append(result)
         return result
 
     with pytest.raises(CapabilityUnavailableError, match="approval was declined"):
         firewall.ensure_custody_firewall(manager, **options, purpose=purpose, tcp_probe=probe)
-    assert probes == [False]
+    assert probes == [False] * 3
     assert stages[-1] == f"{purpose}-firewall-declined"
 
 
@@ -190,7 +205,7 @@ def test_denied_inspection_elevates_only_when_tcp_also_fails(setup_firewall, mon
         raise firewall._InspectionNeedsAdmin("read access denied")
 
     monkeypatch.setattr(firewall, "_inspect", inspect)
-    probes = iter([False, True])
+    probes = iter([False] * 3 + [True])
     firewall.ensure_custody_firewall(manager, **options, tcp_probe=lambda: next(probes))
     assert len(elevations) == 1
     assert stages == ["custody-firewall", "custody-firewall-admin"]
@@ -234,13 +249,13 @@ def test_failed_or_timed_out_repair_stops_before_another_probe(
     monkeypatch.setattr(firewall, "_elevate", elevate)
 
     def probe():
-        result = bool(probes)
+        result = len(probes) >= 3
         probes.append(result)
         return result
 
     with pytest.raises(CapabilityUnavailableError):
         firewall.ensure_custody_firewall(manager, **options, purpose=purpose, tcp_probe=probe)
-    assert probes == [False]
+    assert probes == [False] * 3
     assert stages[-1] == f"{purpose}-firewall-failed"
 
 
@@ -258,12 +273,12 @@ def test_failed_live_connection_uses_policy_only_after_bounded_retries(
     def inspect(*_args):
         if not probes:
             return plan()
-        assert probes == [False] * 4
+        assert probes == [False] * 6
         return plan(after_repair)
 
     def probe():
         probes.append(False)
-        assert len(probes) <= 4, "TCP retries exceeded their startup budget"
+        assert len(probes) <= 6, "TCP retries exceeded their startup budget"
         return False
 
     monkeypatch.setattr(firewall, "_inspect", inspect)
@@ -278,8 +293,8 @@ def test_failed_live_connection_uses_policy_only_after_bounded_retries(
         assert "administrator helper's successful verification" in message
     else:
         assert "follow-up policy check also permits" in message
-    assert probes == [False] * 4
-    assert sleeps == [0.5, 0.5]
+    assert probes == [False] * 6
+    assert sleeps == [0.5] * 4
     assert len(elevations) == 1
     assert stages[-1] == f"{purpose}-firewall-failed"
 
@@ -310,12 +325,12 @@ def test_follow_up_inspection_errors_do_not_replace_failed_tcp(
     def inspect(*_args):
         if not probes:
             return plan()
-        assert probes == [False] * 4
+        assert probes == [False] * 6
         raise diagnostic_error
 
     def probe():
         probes.append(False)
-        assert len(probes) <= 4, "TCP retries exceeded their startup budget"
+        assert len(probes) <= 6, "TCP retries exceeded their startup budget"
         return False
 
     monkeypatch.setattr(firewall, "_inspect", inspect)
@@ -330,7 +345,7 @@ def test_follow_up_inspection_errors_do_not_replace_failed_tcp(
     else:
         assert type(diagnostic_error).__name__ in message
         assert "diagnostic-detail-must-not-appear" not in message
-    assert probes == [False] * 4
+    assert probes == [False] * 6
     assert len(elevations) == 1
     assert stages[-1] == f"{purpose}-firewall-failed"
 
@@ -411,7 +426,7 @@ def test_database_relay_uses_its_own_stage_labels_and_controller_identity(
     manager, options, stages, elevations = setup_firewall
     options["authority_pid"] = os.getpid()
     inspections = iter([plan(), plan(False)])
-    probes = iter([False, True])
+    probes = iter([False] * 3 + [True])
     monkeypatch.setattr(firewall, "_inspect", lambda *_args: next(inspections))
     firewall.ensure_custody_firewall(
         manager,
@@ -562,7 +577,7 @@ def test_uac_approved_helper_error_stops_before_another_probe(
     )
 
     def probe():
-        result = bool(probes)
+        result = len(probes) >= 3
         probes.append(result)
         return result
 
@@ -572,7 +587,7 @@ def test_uac_approved_helper_error_stops_before_another_probe(
     assert purpose in str(failure.value)
     assert "exit 1, repair-policy" in str(failure.value)
     assert "declined" not in str(failure.value)
-    assert probes == [False]
+    assert probes == [False] * 3
     assert stages == [
         f"{purpose}-firewall",
         f"{purpose}-firewall-admin",
@@ -604,13 +619,13 @@ def test_exit_zero_without_verified_repair_stops_before_another_probe(
     )
 
     def probe():
-        result = bool(probes)
+        result = len(probes) >= 3
         probes.append(result)
         return result
 
     with pytest.raises(CapabilityUnavailableError, match="no valid completion result"):
         firewall.ensure_custody_firewall(manager, **options, purpose=purpose, tcp_probe=probe)
-    assert probes == [False]
+    assert probes == [False] * 3
     assert stages[-1] == f"{purpose}-firewall-failed"
 
 

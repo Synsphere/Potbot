@@ -215,6 +215,15 @@ def _programs(python: Path) -> list[str]:
         raise CapabilityUnavailableError("Cannot identify the managed Python executable") from None
 
 
+def _wait_for_tcp(probe: Callable[[], bool]) -> bool:
+    for attempt in range(3):
+        if probe():
+            return True
+        if attempt < 2:
+            time.sleep(0.5)
+    return False
+
+
 def ensure_custody_firewall(
     manager: WslOperatorHost,
     *,
@@ -271,7 +280,8 @@ def ensure_custody_firewall(
             problem, plan = exc, {}
         # A successful live TCP connection is decisive: no firewall mutation or
         # elevation is necessary even if policy inspection is restricted.
-        if tcp_probe():
+        # WSL can take more than one bounded probe to become responsive.
+        if _wait_for_tcp(tcp_probe):
             return
         if problem is not None and not isinstance(problem, _InspectionNeedsAdmin):
             raise problem
@@ -316,11 +326,8 @@ def ensure_custody_firewall(
             flush=True,
         )
         # Give the real connection a bounded retry after policy verification.
-        for attempt in range(3):
-            if tcp_probe():
-                return
-            if attempt < 2:
-                time.sleep(0.5)
+        if _wait_for_tcp(tcp_probe):
+            return
         # Read-only policy inspection can add context to a failed connection,
         # but must not prevent a connection test or replace its failure.
         try:

@@ -25,6 +25,7 @@ from uuid import UUID
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
 from potbot.tools.temporary import TemporaryDirectory
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
+from potbot.tools.xpra_seamless import XPRA_STARTUP_TIMEOUT
 
 IMAGE = "ghcr.io/synsphere/potbot-sandbox"
 IMAGE_SIGNER = (
@@ -1190,7 +1191,8 @@ def _await_xpra(
     process: subprocess.Popen[Any], workspace: UUID, token: str, stopped: threading.Event
 ) -> None:
     """Require an authenticated bridge response, not merely an open port."""
-    deadline = time.monotonic() + 45
+    # The bridge prepares the checked display before binding its HTTP port.
+    deadline = time.monotonic() + XPRA_STARTUP_TIMEOUT + 30
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     request = urllib.request.Request(
         "http://127.0.0.1:8766/v1/xpra/status",
