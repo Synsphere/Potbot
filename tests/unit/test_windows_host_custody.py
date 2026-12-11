@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from potbot.domain.errors import StateMismatchError
-from potbot.syn_release import system_service, windows_custody, windows_service
+from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
+from potbot.syn_release import host, system_service, windows_custody, windows_service
 from potbot.syn_release.commands import SynPublicCommands
 
 
@@ -142,6 +142,51 @@ def test_live_parent_keystore_quiesces_the_exact_legacy_task_before_vault_open()
         source.index("def windows_host_custody"),
     )
     assert 'log_root / "parent-keystore-authority.log"' in source
+
+
+@pytest.mark.parametrize(("unit_state", "available"), [(3, True), (2, False)])
+def test_legacy_operator_probe_waits_for_the_cold_wsl_user_bus(
+    monkeypatch, unit_state, available
+) -> None:
+    manager = SimpleNamespace(
+        _read_receipt=lambda: {"installation_id": "a" * 32},
+        wsl="wsl.exe",
+        command=lambda exe, arguments: [exe, *arguments],
+    )
+    receipt = json.dumps({"profile": "potbot.parent-keystore-quiesce/1", "state": "absent"})
+    monkeypatch.setattr(host, "run_host", lambda *args, **kwargs: receipt)
+    elapsed = 0.0
+    timeouts = []
+
+    def sleep(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+
+    def run(command, *, timeout, **_options):
+        nonlocal elapsed
+        assert command == [
+            "/usr/bin/systemctl",
+            "--user",
+            "is-active",
+            "--quiet",
+            "potbot-syn-operator.service",
+        ]
+        timeouts.append(timeout)
+        if len(timeouts) == 1:
+            elapsed += 38
+            return SimpleNamespace(returncode=1)
+        return SimpleNamespace(returncode=unit_state)
+
+    monkeypatch.setattr(
+        windows_custody, "time", SimpleNamespace(monotonic=lambda: elapsed, sleep=sleep)
+    )
+    monkeypatch.setattr(windows_custody.subprocess, "run", run)
+    if available:
+        windows_custody._quiesce_windows_lifetime(manager)
+    else:
+        with pytest.raises(CapabilityUnavailableError, match="service state is unavailable"):
+            windows_custody._quiesce_windows_lifetime(manager)
+    assert timeouts == [90, 51]
 
 
 def test_parent_keystore_server_waits_for_retired_vault_owner() -> None:
