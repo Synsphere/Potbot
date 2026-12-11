@@ -4588,8 +4588,8 @@
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "ab8248afea1781d3e0f6699b912f23c988d895235e49637e27a21ebf4f756ba6",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
+          "sha256": "62474d33dc68fa85a4d582feef3499b51a4810c767af85f81fab33d089235fd5",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated. The private capture uses nine seconds inside the existing command deadline."
         },
         {
           "path": "src/potbot/tools/syn_browser_route.py",
@@ -4644,8 +4644,8 @@
         {
           "path": "tests/unit/test_browser_capture_recovery.py",
           "symbol": "test_capture_timeout_fences_subsequent_requests",
-          "sha256": "8de62537e02e64833ab39f7683c575a3e5c1cacb43daa755106339abe79dae02",
-          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated."
+          "sha256": "97b0171d37dc3ddb94544c394c6c19fa1c3f8f7afe6d935082487357e8ee291d",
+          "basis": "New failure regression also checked against the original worker; rendered/native qualification remains open. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated. The private capture uses nine seconds inside the existing command deadline."
         },
         {
           "path": "tests/unit/test_app_understanding.py",
@@ -72436,51 +72436,65 @@
     },
     {
       "path": "docs/implementation/browser-rendered-capture-recovery.md",
-      "sha256": "d6454382775393dff7d5f90929468bec710e58a9a950c769ac3228259aab8a8c",
+      "sha256": "83b94e60b33139760414c38f5cbaa6b68b69513c3ba4d95fb1bac0bbed020073",
       "families": [
         "browser"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "November17 timeout fencing and host channel retirement reviewed separately from historical November1 completed-error fallback and graphical acceptance. November29 plain-Playwright surface preference and independently reproduced native-view stall reviewed; hosted matrix and native Xpra qualification remain separate from regression fixtures. The same mapped-view stall later reproduced in Patchright; compositor-first behavior now covers both engines and stealth modes while preserving deadline/fencing rules.",
+      "assessment": "November17 timeout fencing and host channel retirement reviewed separately from historical November1 completed-error fallback and graphical acceptance. November29 plain-Playwright surface preference and independently reproduced native-view stall reviewed; hosted matrix and native Xpra qualification remain separate from regression fixtures. The same mapped-view stall later reproduced in Patchright; compositor-first behavior now covers both engines and stealth modes while preserving deadline/fencing rules. The updated capture deadline stays within the current worker command deadline.",
       "narrative": [
         {
           "locator": "line:1-2",
           "sha256": "dc57096ba4ede704c15f1bbbca27f3a51fe36b8f3cd4f1208fc6f0bce9b73419",
+          "excerpt": "# Browser rendered capture recovery",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:3-34",
+          "locator": "line:3-12",
+          "sha256": "daded02e913974589eebc115c023a42b9b1bf4ca9a44d43d5fe0563bdc5ec78f",
+          "excerpt": "## First-frame deadline adjustment, 11 December 2026\n\nThe [Patchright rendered acceptance run](https://github.com/Synsphere/Potbot/actions/runs/48694816392)\nrea",
+          "families": [
+            "browser"
+          ]
+        },
+        {
+          "locator": "line:13-44",
           "sha256": "ee963d352af778692b62cebc06e53cfd52bce29c5a263bc5b79b4da457442fde",
+          "excerpt": "## Current capture preference - 29 November 2026\n\nAt storage-support commit `b46d83b640cca6f9537523d2876a73601836800e`,\n[rendered acceptance run 46256136256](ht",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:35-65",
+          "locator": "line:45-75",
           "sha256": "efa92c1b753b54b4def3b30f7cdba639d4fa6449a7752794fcbe824a528eccf6",
+          "excerpt": "## Current follow-through \u2014 17 November 2026\n\nAt source baseline `413494517bd359dd908fcfd9571a22789b24ebb3`, the\n[rendered-worker matrix](https://github.com/kie",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:66-70",
+          "locator": "line:76-80",
           "sha256": "cbc508cf6691534f70b5b4fb5a00c03e13a1f387553a112f128d5e7ed367708c",
+          "excerpt": "## Historical repair \u2014 1 November 2026\n\nBaseline: `main` at `4c52d8b4402fec12ee1a8eb4e6f6795805f62ccd`.\nStatus at that historical checkpoint: source patch prepa",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:71-86",
+          "locator": "line:81-96",
           "sha256": "8dc798bd4a01e6a10c00dd815cf08d9ce6badb1e71eb41886aff6f8784982f89",
+          "excerpt": "## Confirmed failure and bounded repair\n\nIn the GitHub Actions rendered-worker matrix run `41301571455`, Patchright,\nPlaywright+Stealth and Patchright+Stealth p",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:87-116",
+          "locator": "line:97-126",
           "sha256": "b4d03c5e130d134fc2ecea3aa7408f3231df73f1586f7c4165ecc5501c42f7e9",
+          "excerpt": "## Requalification\n\nRun the added mock-based regression tests, then the existing four-profile\nrendered acceptance workflow against a clean checkout on its real ",
           "families": [
             "browser"
           ]

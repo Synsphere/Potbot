@@ -548,7 +548,8 @@ class BrowserWorker:
         # engine capture-unavailable error may authorize.
         paths = (True, False)
         try:
-            async with asyncio.timeout(6.0):
+            # Keep headroom for the accessibility read within the 12-second RPC.
+            async with asyncio.timeout(9.0):
                 for attempt, from_surface in enumerate(paths):
                     try:
                         reply = await self.cdp.send(
