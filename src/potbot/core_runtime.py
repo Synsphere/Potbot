@@ -26,6 +26,7 @@ if TYPE_CHECKING:
 
 XPRA_PORT = 8766
 UI_ORIGIN = "http://127.0.0.1:3100"
+UI_BROWSER_ORIGINS = (UI_ORIGIN, "http://localhost:3100")
 # The last upstream HTML5 revision before the protocol 7 upgrade interoperates with the managed Xpra 6.x server.
 XPRA_HTML5_COMMIT = "ac907bc82f439080fa136c2acb05faf303f7b2af"
 

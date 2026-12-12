@@ -756,6 +756,8 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         if xpra_remote_command is not None:
             commands["xpra"] = list(xpra_remote_command)
         else:
+            from potbot.core_runtime import UI_BROWSER_ORIGINS
+
             assert xpra_policy is not None and xpra_home is not None
             commands["xpra"] = _service_command()[:2] + [
                 "potbot.tools.x11_workspace_server",
@@ -763,8 +765,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
                 config.workspace_id,
                 "--sandbox-root",
                 str(xpra_home),
-                "--browser-origin",
-                "http://127.0.0.1:3100",
+                *(part for origin in UI_BROWSER_ORIGINS for part in ("--browser-origin", origin)),
                 "--port",
                 "8766",
                 "--apps-policy",

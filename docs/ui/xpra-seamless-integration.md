@@ -138,7 +138,10 @@ POTBOT_UI_XPRA_PUBLIC_WS_URL=ws://127.0.0.1:8765/v1/xpra/ws
 Only the UI server sees the private bearer. The authenticated same-origin Next
 route `POST /api/ui/xpra/ticket` mints a 30-second, one-use capability from the
 private relay. Browser WebSocket origin, ticket expiry/replay and relay size
-limits are checked. For an HTTPS public origin expose the relay through an
+limits are checked. The managed Potbot workbench accepts both
+`http://127.0.0.1:3100` and `http://localhost:3100`. Standalone deployments must
+list each exact trusted origin with `--browser-origin` (repeatable).
+For an HTTPS public origin expose the relay through an
 authenticated TLS WebSocket reverse proxy, specify `wss://.../v1/xpra/ws`, and
 preserve the original browser Origin for verification. A WebSocket ticket is a
 capability and must not be logged or reused. Do not deploy this single-operator
@@ -146,7 +149,9 @@ bridge as a general public multi-user proxy before additional authentication
 and access-control review.
 
 Closing a Dockview pane hides the view but leaves its application/process
-running in Xpra. Reconnecting after an interrupted browser session requests a
+running in Xpra. Bash is not started automatically: once Xpra connects, choose
+**Launch sandbox Bash (xterm)** from the Terminal pane if the recipe is available.
+Reconnecting after an interrupted browser session requests a
 new ticket. The backend continues independently; uncertain GUI input delivery
 is never replayed automatically.
 

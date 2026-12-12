@@ -383,7 +383,7 @@ class WorkspaceXServer:
 def create_app(
     server: WorkspaceXServer,
     token: str,
-    allowed_origin: str,
+    allowed_origin: str | tuple[str, ...],
     apps: XpraApplicationSupervisor | None = None,
     operator_fence: XpraOperatorFence | None = None,
     *,
@@ -392,8 +392,13 @@ def create_app(
     """Private HTTP admission and one-use WebSocket relay to Xpra over AF_UNIX."""
     if not isinstance(token, str) or len(token) < 32 or "\n" in token:
         raise ValueError("Xpra bridge needs a private service bearer")
-    if not allowed_origin.startswith(("http://127.0.0.1:", "http://localhost:", "https://")):
+    origins = (allowed_origin,) if isinstance(allowed_origin, str) else allowed_origin
+    if not origins or not all(
+        origin.startswith(("http://127.0.0.1:", "http://localhost:", "https://"))
+        for origin in origins
+    ):
         raise ValueError("Xpra browser origin must be explicitly trusted")
+    allowed_origins = frozenset(origins)
     app = FastAPI(
         title="Potbot Xpra Workspace Relay",
         docs_url=None,
@@ -640,7 +645,7 @@ def create_app(
             await ws.close(code=4403)
             return
         if (
-            ws.headers.get("origin") != allowed_origin
+            ws.headers.get("origin") not in allowed_origins
             or agent_streams is None
             or (operator_fence is not None and not operator_fence.healthy())
         ):
@@ -719,7 +724,7 @@ def create_app(
 
     @app.websocket("/v1/xpra/ws")
     async def websocket_bridge(ws: WebSocket) -> None:
-        if ws.headers.get("origin") != allowed_origin:
+        if ws.headers.get("origin") not in allowed_origins:
             await ws.close(code=4403)
             return
         if operator_fence is not None and not operator_fence.healthy():
@@ -798,7 +803,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--display", type=int)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--xpra-binary", default="xpra")
-    parser.add_argument("--browser-origin", required=True)
+    parser.add_argument(
+        "--browser-origin", action="append", required=True, help="exact trusted origin; repeatable"
+    )
     parser.add_argument(
         "--apps-policy",
         type=Path,
@@ -872,7 +879,7 @@ def main(argv: list[str] | None = None) -> int:
         elif os.environ.get("POTBOT_OPERATOR_REQUIRED") == "1":
             raise XpraBridgeError("managed Xpra requires a pinned applications policy")
         app = create_app(
-            server, token, args.browser_origin, apps, operator_fence, lifespan=lifespan
+            server, token, tuple(args.browser_origin), apps, operator_fence, lifespan=lifespan
         )
         http_server = uvicorn.Server(
             uvicorn.Config(

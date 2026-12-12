@@ -156,6 +156,10 @@ def test_runtime_hands_exact_scope_to_operator_before_launch(monkeypatch, finali
             assert order == ["secrets"]
             return start("operator", env)
         assert "potbot.tools.x11_workspace_server" in argv
+        assert [argv[i + 1] for i, part in enumerate(argv) if part == "--browser-origin"] == [
+            "http://127.0.0.1:3100",
+            "http://localhost:3100",
+        ]
         state = json.loads(rig.state.read_text())
         assert argv[argv.index("--xpra-binary") + 1] == state["xpraBinary"]
         assert env["POTBOT_XPRA_SHA256"] == "d" * 64 == state["xpraSha256"]

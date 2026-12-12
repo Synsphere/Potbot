@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any, TypedDict
 from uuid import UUID
 
+from potbot.core_runtime import UI_BROWSER_ORIGINS
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
 from potbot.tools.temporary import TemporaryDirectory
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
@@ -1350,8 +1351,7 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
                 str(workspace),
                 "--sandbox-root",
                 str(home),
-                "--browser-origin",
-                "http://127.0.0.1:3100",
+                *(part for origin in UI_BROWSER_ORIGINS for part in ("--browser-origin", origin)),
                 "--port",
                 "8766",
                 "--apps-policy",

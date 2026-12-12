@@ -15,6 +15,7 @@ from uuid import uuid4
 import pytest
 from fastapi.testclient import TestClient
 
+from potbot.core_runtime import UI_BROWSER_ORIGINS
 from potbot.tools.x11_workspace_server import WorkspaceXServer, XpraBridgeError, create_app
 
 
@@ -156,8 +157,9 @@ def test_clean_stop_allows_restarting_the_same_workspace(tmp_path: Path, fake_xp
     session.stop()
 
 
-def test_rejected_origin_does_not_consume_another_workspaces_capability(
-    tmp_path: Path, fake_xpra: Path
+@pytest.mark.parametrize("origin", ["http://127.0.0.1:3100", "http://localhost:3100"])
+def test_managed_browser_origins_keep_websocket_tickets_single_use(
+    tmp_path: Path, fake_xpra: Path, origin: str
 ) -> None:
     from starlette.websockets import WebSocketDisconnect
 
@@ -167,7 +169,7 @@ def test_rejected_origin_does_not_consume_another_workspaces_capability(
     server = WorkspaceXServer(uuid4(), root, xpra_executable=str(fake_xpra))
     server.start()
     try:
-        app = create_app(server, "c" * 48, "http://127.0.0.1:3100")
+        app = create_app(server, "c" * 48, UI_BROWSER_ORIGINS)
         with TestClient(app) as client:
             assert client.get("/v1/xpra/status").status_code == 401
             status = client.get("/v1/xpra/status", headers={"Authorization": "Bearer " + "c" * 48})
@@ -180,19 +182,25 @@ def test_rejected_origin_does_not_consume_another_workspaces_capability(
                 "agentPrivateDisplaysEnabled": False,
             }
             secret = server.ticket()
-            with pytest.raises(WebSocketDisconnect):
-                with client.websocket_connect(
-                    "/v1/xpra/ws?ticket=" + secret, headers={"Origin": "https://untrusted.example"}
-                ) as connection:
-                    connection.receive_bytes()
-            # The invalid Origin was rejected before consuming this one-use
-            # ticket. The legitimate Origin may still use it exactly once.
+            endpoint = "/v1/xpra/ws?ticket=" + secret
+            for headers in (
+                {},
+                {"Origin": "https://untrusted.example"},
+                {"Origin": "http://localhost:3101"},
+            ):
+                with pytest.raises(WebSocketDisconnect):
+                    with client.websocket_connect(endpoint, headers=headers) as connection:
+                        connection.receive_bytes()
+            # Invalid origins must not consume a ticket issued for the workbench.
             with client.websocket_connect(
-                "/v1/xpra/ws?ticket=" + secret, headers={"Origin": "http://127.0.0.1:3100"}
+                endpoint, headers={"Origin": origin}, subprotocols=["binary"]
             ) as connection:
+                assert connection.accepted_subprotocol == "binary"
                 connection.send_bytes(b"accept")
                 assert connection.receive_bytes() == b"accept"
-            assert not server.consume_ticket(secret)
+            with pytest.raises(WebSocketDisconnect):
+                with client.websocket_connect(endpoint, headers={"Origin": origin}) as connection:
+                    connection.receive_bytes()
     finally:
         server.stop()
 
