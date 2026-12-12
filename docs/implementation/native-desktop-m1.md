@@ -172,5 +172,24 @@ recorded zero. For a choice based on matched token or cost measurements, Qt
 shows the frozen comparison between the first available and selected options.
 
 The browser and Qt read the same owned run snapshot. Inspecting it does not
-refresh grades, launch a benchmark, or change a preferred model. Advisory
-benchmark review and installed cross-client qualification remain open.
+refresh grades, launch a benchmark, or change a preferred model.
+
+### Review automatic comparisons in Qt
+
+Choose **Benchmark reviews…** beside the saved runs. Home returns the latest
+20 synthesis comparison requests for your workspace and principal. Select a row
+to see the baseline model, route policy, schedule and available report digest.
+**Inspect source run** opens the original investigation in the research panel.
+
+![Qt benchmark reviews showing a held comparison and the Inspect source run button](../media/native-benchmark-review.png)
+
+*Windows Qt with synthetic records. The selected request followed an independent
+regression review. The other two followed failures on two distinct workloads.*
+
+A **Held** receipt alone cannot tell you why the comparison stopped. **Completed**
+means the comparison finished and still needs operator review. **Unavailable**
+means Home could not verify a matching receipt for the finished job. Reserved
+calls and cost are cumulative ceilings for the schedule. Inspecting this list
+does not run a comparison, approve a policy or change the selected model.
+
+Installed cross-client qualification remains open.

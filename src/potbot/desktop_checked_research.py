@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from potbot.controller.reasoning_step_selection import workflow_identity
 from potbot.controller.routed_reasoning_evidence import citation_selection
+from potbot.desktop_benchmark_review import BenchmarkPage, benchmark_dialog
 from potbot.desktop_settings_client import (
     MAX_RESPONSE,
     NativeConnection,
@@ -27,6 +28,7 @@ from potbot.desktop_settings_client import (
     _integer,
     _json,
     _object,
+    _rows,
     _text,
     _token,
     _uuid,
@@ -34,6 +36,7 @@ from potbot.desktop_settings_client import (
     load_native_clients,
 )
 from potbot.desktop_state import WEB_UI_URL
+from potbot.domain.benchmark_review import REVIEW_LIMIT, BenchmarkReview
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.research.desktop_sources import (
     RESEARCH_RESPONSE_LIMIT,
@@ -487,6 +490,24 @@ class CheckedResearchClient:
     def read(self, run_id: str) -> ResearchRun:
         return self._checkpoint(run_id)
 
+    def benchmarks(self) -> BenchmarkPage:
+        page = self._request("/v1/ui/checked-reasoning/benchmarks")
+        try:
+            if (page["workspace_id"], page["principal_id"]) != (
+                self.connection.workspace_id,
+                self.principal,
+            ):
+                raise NativeSettingsError("scope")
+            items = tuple(BenchmarkReview(**row) for row in _rows(page["items"], REVIEW_LIMIT))
+            omitted = _integer(page["omitted"])
+            if len(items) + omitted > REVIEW_LIMIT or len(
+                {item.request_id for item in items}
+            ) != len(items):
+                raise ValueError
+            return BenchmarkPage(items, omitted)
+        except (TypeError, KeyError, ValueError, OverflowError):
+            raise NativeSettingsError("invalid_response") from None
+
     def history(self, before: str | None = None) -> ResearchHistory:
         try:
             query = "" if before is None else "?" + urlencode({"before": _uuid(before)})
@@ -699,7 +720,12 @@ def create_checked_research_widget(
     )
 
     results: SimpleQueue[
-        tuple[str, str, ResearchRun | ReviewedResearchPlan | ResearchHistory | None, str]
+        tuple[
+            str,
+            str,
+            ResearchRun | ReviewedResearchPlan | ResearchHistory | BenchmarkPage | None,
+            str,
+        ]
     ] = SimpleQueue()
     pending_messages = {
         "load": "Reading the selected research plan…",
@@ -708,6 +734,7 @@ def create_checked_research_widget(
         "advance": "Advancing the checked stage…",
         "interrupt": "Requesting interruption…",
         "history": "Reading saved runs…",
+        "benchmarks": "Loading benchmark evidence…",
         "guide": "Saving stage guidance…",
     }
     errors = {
@@ -768,6 +795,8 @@ def create_checked_research_widget(
             history.addWidget(self.history_runs, 1)
             history.addWidget(self.history_older)
             history.addWidget(self.history_open)
+            self.benchmarks = QPushButton("Benchmark reviews…")
+            history.addWidget(self.benchmarks)
             layout.addLayout(history)
             self.history_notice = QLabel()
             self.history_notice.setTextFormat(Qt.TextFormat.PlainText)
@@ -845,6 +874,9 @@ def create_checked_research_widget(
             self.history_load.clicked.connect(lambda: self._load_history())
             self.history_older.clicked.connect(self._older_runs)
             self.history_open.clicked.connect(self._open_saved_run)
+            self.benchmarks.clicked.connect(
+                lambda: self._dispatch("benchmarks", lambda: client_loader().benchmarks())
+            )
             self.run_id.returnPressed.connect(self._inspect)
             self.run_id.textChanged.connect(self._clear)
             self.open_web.clicked.connect(self._open_web)
@@ -876,6 +908,7 @@ def create_checked_research_widget(
             self.source_browser.setEnabled(self.citations.isEnabled())
             self.inspect.setEnabled(ready)
             self.history_load.setEnabled(not busy)
+            self.benchmarks.setEnabled(not busy)
             self.history_runs.setEnabled(not busy and self.history_runs.count() > 0)
             self.history_older.setEnabled(
                 not busy
@@ -1119,12 +1152,14 @@ def create_checked_research_widget(
         def _dispatch(
             self,
             action: str,
-            call: Callable[[], ResearchRun | ReviewedResearchPlan | ResearchHistory],
+            call: Callable[
+                [], ResearchRun | ReviewedResearchPlan | ResearchHistory | BenchmarkPage
+            ],
         ) -> None:
             if self.timer.isActive():
                 return
             identity = self.run_id.text().strip()
-            (self.history_notice if action == "history" else self.notice).setText(
+            (self.history_notice if action in {"history", "benchmarks"} else self.notice).setText(
                 pending_messages[action]
             )
             self.timer.start()
@@ -1146,7 +1181,20 @@ def create_checked_research_widget(
             except Empty:
                 return
             self.timer.stop()
-            if action == "history":
+            if action == "benchmarks":
+                if isinstance(value, BenchmarkPage):
+                    self.history_notice.clear()
+                    dialog = benchmark_dialog(self, value)
+                    if dialog.exec():
+                        self.run_id.setText(dialog.property("anchor"))
+                        self._controls()
+                        self._inspect()
+                    dialog.deleteLater()
+                else:
+                    self.history_notice.setText(
+                        "Cannot load benchmark evidence for this workspace."
+                    )
+            elif action == "history":
                 if isinstance(value, ResearchHistory):
                     self.history_page = value
                     for item in value.items:

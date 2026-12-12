@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from potbot.api.ui_operation_workbench import _body, _integer, _query
+from potbot.controller.home_benchmark_review import benchmark_reviews
 from potbot.controller.routed_reasoning import HISTORY_LIMIT, ROLES, RoutedReasoning
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
@@ -89,6 +90,13 @@ def register_checked_reasoning_routes(
                 query.get("limit", str(HISTORY_LIMIT)), minimum=1, maximum=HISTORY_LIMIT
             ),
         )
+        return JSONResponse(value, headers=_HEADERS)
+
+    @app.get("/v1/ui/checked-reasoning/benchmarks")
+    async def benchmarks(request: Request) -> JSONResponse:
+        scope = actor(request, require_principal=True)
+        _query(request)
+        value = await run_in_threadpool(benchmark_reviews, database, scope)
         return JSONResponse(value, headers=_HEADERS)
 
     @app.get(_RUN)
