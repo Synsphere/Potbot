@@ -7,13 +7,13 @@ import re
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import partial
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from typing import Any, Literal
 from urllib.parse import urlencode
 from uuid import uuid4
 
+from potbot.api.workbench_transport import workbench_request
 from potbot.controller.reasoning_step_selection import workflow_identity
 from potbot.controller.routed_reasoning_evidence import citation_selection
 from potbot.desktop_benchmark_review import BenchmarkPage, benchmark_dialog
@@ -465,11 +465,13 @@ class CheckedResearchClient:
                 headers["X-Potbot-Setup-Token"] = _token(self.connection.setup())
             except Exception:
                 raise NativeSettingsError("setup") from None
-        transport = self.transport
-        if transport is http_transport and response_limit != MAX_RESPONSE:
-            transport = partial(http_transport, response_limit=response_limit, timeout=30)
-        status, raw = transport(
-            "GET" if body is None else "POST", self.connection.base + path, headers, body
+        status, raw = workbench_request(
+            self.transport,
+            "GET" if body is None else "POST",
+            self.connection.base + path,
+            headers,
+            body,
+            response_limit=response_limit,
         )
         if status != 200:
             if status == 400 and body is not None:

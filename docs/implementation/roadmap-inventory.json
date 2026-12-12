@@ -37968,7 +37968,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "b69f37cfae6e8c1536b66865cdc8990db2d5c76a5c14dced859e22cd75cdaa66",
+  "review_sha256": "c539d1bb2b516152410cc3f971a7af4496dcc33a570d92202389b71b6521a560",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -134444,13 +134444,13 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "85c1c8f8cfc36e18a686677890dfe4c070f1d499fae9f32df50167101fc81158",
+          "sha256": "30bf7270cb8ed9c3bf89da022cda61d3f1f6a922ff14f1f53a385da6043b253b",
           "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model. Native Qt shows bounded model-history counts, exact policy grades, and paired usage from the original run snapshot; no routing authority changes."
         },
         {
           "path": "src/potbot/desktop.py",
           "symbol": "_run_desktop",
-          "sha256": "2bddb4bca5057178bcaa494dac537f6ba245cf1b1d97615d5469a2ac5903d8fd",
+          "sha256": "06136f9b6e9ec4d524df2412ec93bab4d8c279bdcb49292dd454aca3cf22761c",
           "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
         }
       ],

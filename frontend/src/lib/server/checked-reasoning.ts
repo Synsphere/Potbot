@@ -72,7 +72,7 @@ export async function checkedReasoningRoute(request: Request, path: string[]): P
     const suffix = historyQuery.size ? "?" + historyQuery.toString() : "";
     const response = await upstream(config, "/v1/ui/checked-reasoning/" + path.join("/") + suffix, {
       method: request.method, headers, ...(body ? { body: JSON.stringify(body) } : {}),
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(post ? 30_000 : 15_000)]),
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(60_000)]),
     });
     if (!response.ok) {
       if ([400, 401, 403, 409].includes(response.status))

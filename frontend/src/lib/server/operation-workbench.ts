@@ -77,7 +77,7 @@ export async function operationWorkbenchRoute(request: Request, route: Route): P
   }
   try {
     const response = await upstream(config, path, { method: request.method, headers,
-      signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]), ...(body === undefined ? {} : { body }) });
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(60_000)]), ...(body === undefined ? {} : { body }) });
     if (!response.ok) {
       if (response.status === 409) return safeError("The request, task, check or runtime binding changed. Refresh and check again.", 409);
       if (response.status === 400) return safeError("The operation request was rejected. Review its task and typed input.", 400);

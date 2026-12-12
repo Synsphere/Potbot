@@ -96,7 +96,6 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             QListWidget,
             QMainWindow,
             QPushButton,
-            QSizePolicy,
             QVBoxLayout,
             QWidget,
         )
@@ -105,6 +104,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
+    from potbot.api.native_history import create_history_widget
     from potbot.api.native_operations_qt import create_operations_widget
     from potbot.desktop_checked_research import create_checked_research_widget
     from potbot.desktop_settings import create_settings_widget, native_stylesheet
@@ -176,18 +176,11 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             )
             explanation.setWordWrap(True)
             explanation.setObjectName("workspaceCopy")
-            empty_chat = QLabel(
-                "Use navigation or the Window menu to open native panels. "
-                "The browser workbench still provides chat and the reasoning graph."
-            )
-            empty_chat.setWordWrap(True)
-            empty_chat.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            empty_chat.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-            empty_chat.setObjectName("emptyWorkspace")
+            self.history_panel = create_history_widget(self)
             canvas.addWidget(eyebrow)
             canvas.addWidget(title)
             canvas.addWidget(explanation)
-            canvas.addWidget(empty_chat, 1)
+            canvas.addWidget(self.history_panel, 1)
             self.settings_panel = create_settings_widget(self)
             self.research_panel = create_checked_research_widget(self)
             self.settings_panel.preferencesChanged.connect(self._apply_preferences)
@@ -216,6 +209,9 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             operations.hide()
 
             def select_panel(index: int) -> None:
+                if index in (0, 1):
+                    self.history_panel.tabs.setCurrentIndex(index)
+                    return
                 if index == 9:
                     self._reveal_pane(operations)
                     return

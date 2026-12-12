@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import urlencode
 from uuid import uuid4
 
+from potbot.api.workbench_transport import workbench_request
 from potbot.desktop_settings_client import NativeSettingsClient, _json, _token, load_native_clients
 from potbot.domain.operation_workbench import (
     MAX_INPUT_BYTES,
@@ -67,8 +68,12 @@ class Operations:
             if not path.endswith("/cancel"):
                 headers["X-Potbot-Setup-Token"] = _token(c.setup())
             self.pending = (path, body, key)
-        status, raw = self.client.transport(
-            "GET" if body is None else "POST", c.base + "/v1/ui/operations" + path, headers, body
+        status, raw = workbench_request(
+            self.client.transport,
+            "GET" if body is None else "POST",
+            c.base + "/v1/ui/operations" + path,
+            headers,
+            body,
         )
         if status != (202 if path.endswith(("/checks", "/runs")) else 200):
             if status in (400, 401, 403, 404, 409, 422):
