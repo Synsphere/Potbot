@@ -118,6 +118,10 @@ def test_private_recipe_reader_rejects_links_shared_permissions_and_duplicate_fi
     path = tmp_path / "operator-recipe.json"
     path.write_text(json.dumps(recipe_document()), encoding="utf-8")
     path.chmod(0o600)
+    if os.name != "posix":
+        with pytest.raises(ScopeDeniedError, match="POSIX ownership"):
+            load_tool_recipe(path)
+        return
     expected = load_tool_recipe(path)
     assert expected.slug == "fixture-tool"
     path.chmod(0o644)
@@ -146,4 +150,11 @@ def test_recipe_file_accepts_unicode_without_changing_the_canonical_manifest(tmp
     path = tmp_path / "unicode.json"
     path.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
     path.chmod(0o600)
-    assert load_tool_recipe(path).digest == recipe.digest
+    assert (
+        ToolRecipe.from_dict(json.loads(path.read_text(encoding="utf-8"))).digest == recipe.digest
+    )
+    if os.name == "posix":
+        assert load_tool_recipe(path).digest == recipe.digest
+    else:
+        with pytest.raises(ScopeDeniedError, match="POSIX ownership"):
+            load_tool_recipe(path)

@@ -13,6 +13,8 @@ from potbot.persistence.database import RepositoryStore
 from potbot.tools.coding_sandbox import CodingSandbox
 from potbot.tools.repository_snapshot import SnapshotProfile, _entry, _snapshot
 
+pytestmark = pytest.mark.postgres
+
 
 def test_coding_recovery_and_negative_admission(app_env, monkeypatch):
     c = app_env.context

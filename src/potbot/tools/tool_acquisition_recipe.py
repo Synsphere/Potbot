@@ -205,6 +205,8 @@ def load_tool_recipe(path: Path) -> ToolRecipe:
         or path.resolve(strict=True) != path
     ):
         raise ScopeDeniedError("Tool recipe must be an exact private operator file")
+    if not hasattr(os, "geteuid") or not hasattr(os, "O_NOFOLLOW"):
+        raise ScopeDeniedError("Operator recipe files require POSIX ownership and no-follow checks")
     before = path.stat(follow_symlinks=False)
     if (
         before.st_uid != os.geteuid()

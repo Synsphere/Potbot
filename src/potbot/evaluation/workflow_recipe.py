@@ -96,7 +96,10 @@ class Receipt:
 
     def read(self) -> tuple[ToolUseAttempt, Row, bool]:
         def load(name: str) -> Row:
-            return json.loads((self.directory / name).read_bytes())
+            payload = json.loads((self.directory / name).read_bytes())
+            if not isinstance(payload, dict):
+                raise StateMismatchError("Workflow receipt must be an object")
+            return payload
 
         record = load("result.json")
         if content_hash(record) != self.digest:

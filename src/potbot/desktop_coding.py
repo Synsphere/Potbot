@@ -75,16 +75,16 @@ def review_text(value: Row) -> str:
     rows = [
         binding["goal"],
         binding["acceptance"],
-        f"{binding['model']} Â· {binding['routing']}",
+        f"{binding['model']} · {binding['routing']}",
         binding["revision"][:12]
-        + " Â· "
+        + " · "
         + ("Tracked edits" if binding["tracked"] else "Last commit"),
-        f"{tokens} tokens Â· {result.get('elapsed_ms', 0) / 1000:.1f} s Â· local CPU",
-        " â†’ ".join(
+        f"{tokens} tokens · {result.get('elapsed_ms', 0) / 1000:.1f} s · local CPU",
+        " → ".join(
             [e.get("tool") or e["stage"] for e in value["events"] if e["stage"] != "settled"][-8:]
         ),
         *[
-            f"{key.title()} Â· {report['check']} Â· {'Passed' if report['passed'] else 'Failed'}"
+            f"{key.title()} · {report['check']} · {'Passed' if report['passed'] else 'Failed'}"
             for key in ("baseline", "candidate")
             if key == "baseline" or result.get("diff")
             for report in result.get("reports" if key == "candidate" else key, [])
@@ -96,7 +96,7 @@ def review_text(value: Row) -> str:
         rows.extend(
             [
                 "",
-                "Checks passed Â· ready for review" if verified else "Unverified candidate",
+                "Checks passed · ready for review" if verified else "Unverified candidate",
                 result["diff"],
             ]
         )
@@ -106,7 +106,7 @@ def review_text(value: Row) -> str:
         for r in result.get(group, []):
             rows.extend(
                 [
-                    f"{label} Â· {r['check']} Â· {'Passed' if r['passed'] else 'Failed'} Â· exit {r['exit']}",
+                    f"{label} · {r['check']} · {'Passed' if r['passed'] else 'Failed'} · exit {r['exit']}",
                     ("Last part of output\n" if r.get("truncated") else "") + r["output"],
                 ]
             )
@@ -308,7 +308,7 @@ def create_coding_widget(parent: Any = None) -> Any:
                             value["revision"]
                             + "\n"
                             + ("\n".join(value["dirty"]) or "Clean working tree")
-                            + "\nEditable files Â· "
+                            + "\nEditable files · "
                             + ", ".join(value["editable"])
                         )
                         self.status.setText("Only the isolated candidate can change.")
@@ -319,7 +319,7 @@ def create_coding_widget(parent: Any = None) -> Any:
                             self.history.setCurrentIndex(1)
                             self.key = ""
                         self.status.setText(
-                            " Â· ".join(
+                            " · ".join(
                                 filter(
                                     None, [value["jobState"], value["stage"], value.get("error")]
                                 )

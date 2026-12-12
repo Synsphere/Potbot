@@ -323,9 +323,16 @@ def resource_value(run: Row, name: str) -> int | None:
     if name in run["missing"]:
         return None
     if name == "elapsed_ms":
-        return run[name]
-    aggregate = max if name.endswith("_peak") else sum
-    return aggregate(t[name] for t in run["turns"])
+        return measure(run[name])
+    values: list[int] = []
+    for turn in run["turns"]:
+        value = measure(turn[name])
+        if value is None:
+            return None
+        values.append(value)
+    if not values:
+        return None
+    return max(values) if name.endswith("_peak") else sum(values)
 
 
 def paired_resources(left: Row, right: Row, limits: dict[str, int]) -> Row:
@@ -351,7 +358,7 @@ def compare(
 ) -> Row:
     plan.check(home, context)
     limits = plan.resource_limits()
-    pairs = []
+    pairs: list[Row] = []
     wins = losses = 0
     eligible = True
     for case in plan.cases:

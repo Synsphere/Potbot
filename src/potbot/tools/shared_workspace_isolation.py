@@ -249,11 +249,14 @@ class SharedWorkspaceBubblewrapBackend(BubblewrapBackend):
         max_file_bytes: int,
         max_open_files: int,
         ipc_profile: str = "none",
+        read_only_workspace: bool = False,
         guest_uid: int | None = None,
         guest_gid: int | None = None,
         cog_log_scope: tuple[Path, UUID, UUID] | None = None,
         scoped_worker: bool = False,
     ) -> IsolationLaunch:
+        if read_only_workspace:
+            raise ScopeDeniedError("Shared sessions require a writable workspace")
         if (guest_uid is None) != (guest_gid is None) or (
             guest_uid is not None
             and (type(guest_uid) is not int or not 420 <= guest_uid <= 65533 or guest_gid != 69)

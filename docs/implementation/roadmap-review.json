@@ -657,7 +657,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "SharedWorkspaceRuntime",
-          "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
+          "sha256": "3125af4d74fc05f29cd8d4288c3b0fceef9f57da905039deda0ad0523520b770",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -1251,7 +1251,7 @@
         {
           "path": "src/potbot/tools/tool_acquisition_recipe.py",
           "symbol": "load_tool_recipe",
-          "sha256": "85c543ae11a1f7ced5f868f66e2f50f7d3b5d66344ebfaa01ed7d2825c813e5b",
+          "sha256": "b0f4b4f6fd813f00a7cd0054e3fa9c3fc23efa5e4684964dc816379b8e44a589",
           "symbol_sha256": "8f5dcece38e28c0beba342a46840cfd38bc19db6e0c87f7a932bd104d2b80cbd",
           "basis": "Worker-side recipe must match an exact private regular owner-controlled file, independent of the workspace database record."
         },
@@ -2953,7 +2953,7 @@
         {
           "path": "src/potbot/tools/tool_acquisition_recipe.py",
           "symbol": "ToolRecipe",
-          "sha256": "85c543ae11a1f7ced5f868f66e2f50f7d3b5d66344ebfaa01ed7d2825c813e5b",
+          "sha256": "b0f4b4f6fd813f00a7cd0054e3fa9c3fc23efa5e4684964dc816379b8e44a589",
           "symbol_sha256": "dac185b54976ed4032408ca4c1eb06759a93da7aa0a460d53bf0de3f6ddbb347",
           "basis": "Bounded operator recipe fixes repository, offline builder, source locks, artifact paths and smoke/unit suite before rendered-command review."
         },
@@ -3120,7 +3120,7 @@
         {
           "path": "src/potbot/tools/shared_workspace_isolation.py",
           "symbol": "_prepare_cog_logs",
-          "sha256": "5345249a4866b2773cd3842f6de1e4b823ae732cb67a137068ec505384152d51",
+          "sha256": "3125af4d74fc05f29cd8d4288c3b0fceef9f57da905039deda0ad0523520b770",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. U04-X current-source review: Hidden S10 incoming and S9 stage/withdrawal trees stay excluded from ordinary guest mounts; this source change is not installed-host isolation qualification."
         },
         {
@@ -3965,7 +3965,7 @@
         {
           "path": "src/potbot/desktop_coding.py",
           "symbol": "create_coding_widget",
-          "sha256": "89e03100938d7b7d9d8a1e71df586a9a940863123c190ebd22a3c77d9eb8b961",
+          "sha256": "916fd8501b3084aeacdb711b937164b8fc1954c3a5c4056d494a9fb732a5d33c",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -4009,7 +4009,7 @@
         {
           "path": "tests/integration/test_coding_controls.py",
           "symbol": "test_coding_recovery_and_negative_admission",
-          "sha256": "e91eed2089434652fc60f32ec9651ea23c69ad8566db6d5a9d01fddc7ea4b4fe",
+          "sha256": "5b4a7512494dfce3d4b64f52e679f567f9f6d3a3a72de5ad54778f2f0bae710b",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -5558,25 +5558,25 @@
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "compare",
-          "sha256": "6f7d649052a123f895ed75e321d54c1b492d1a7c3dd86f84323fc3935d950840",
+          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "Recommendation",
-          "sha256": "6f7d649052a123f895ed75e321d54c1b492d1a7c3dd86f84323fc3935d950840",
+          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
           "path": "src/potbot/evaluation/workflow_recipe.py",
           "symbol": "Recipe",
-          "sha256": "5f99432019b03156a01cc37f9353271e8ea6231b90a3734af07c64092b2708eb",
+          "sha256": "b65bc6e8e8e7801e159b736670d20adfcdb28fa776ccf46c099623bf685bfbf3",
           "basis": "A09 uses authored offline controls to check skill and tool permissions and compare independently graded workflow outcomes. Live qualification stays open."
         },
         {
           "path": "src/potbot/evaluation/workflow_recipe.py",
           "symbol": "compare_workflows",
-          "sha256": "5f99432019b03156a01cc37f9353271e8ea6231b90a3734af07c64092b2708eb",
+          "sha256": "b65bc6e8e8e7801e159b736670d20adfcdb28fa776ccf46c099623bf685bfbf3",
           "basis": "A09 uses authored offline controls to check skill and tool permissions and compare independently graded workflow outcomes. Live qualification stays open."
         },
         {
@@ -5600,19 +5600,19 @@
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "checked_deployment",
-          "sha256": "6f7d649052a123f895ed75e321d54c1b492d1a7c3dd86f84323fc3935d950840",
+          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "deployment_summary",
-          "sha256": "6f7d649052a123f895ed75e321d54c1b492d1a7c3dd86f84323fc3935d950840",
+          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "paired_resources",
-          "sha256": "6f7d649052a123f895ed75e321d54c1b492d1a7c3dd86f84323fc3935d950840",
+          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
           "basis": "R7.3 compares per-task resource differences against frozen allowances with synthetic evidence."
         }
       ],
@@ -97564,14 +97564,14 @@
         {
           "path": "src/potbot/tools/tool_acquisition_recipe.py",
           "symbol": "ToolRecipe",
-          "sha256": "85c543ae11a1f7ced5f868f66e2f50f7d3b5d66344ebfaa01ed7d2825c813e5b",
+          "sha256": "b0f4b4f6fd813f00a7cd0054e3fa9c3fc23efa5e4684964dc816379b8e44a589",
           "symbol_sha256": "dac185b54976ed4032408ca4c1eb06759a93da7aa0a460d53bf0de3f6ddbb347",
           "basis": "Bounded operator recipe fixes repository, offline builder, source locks, artifact paths and smoke/unit suite before rendered-command review."
         },
         {
           "path": "src/potbot/tools/tool_acquisition_recipe.py",
           "symbol": "load_tool_recipe",
-          "sha256": "85c543ae11a1f7ced5f868f66e2f50f7d3b5d66344ebfaa01ed7d2825c813e5b",
+          "sha256": "b0f4b4f6fd813f00a7cd0054e3fa9c3fc23efa5e4684964dc816379b8e44a589",
           "symbol_sha256": "8f5dcece38e28c0beba342a46840cfd38bc19db6e0c87f7a932bd104d2b80cbd",
           "basis": "Worker-side recipe must match an exact private regular owner-controlled file, independent of the workspace database record."
         },

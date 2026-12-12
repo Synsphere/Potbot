@@ -17,6 +17,7 @@ from potbot.tools.gateway import ToolGateway
 from potbot.tools.repository import Lease
 from potbot.tools.secrets import CaptureRedactionError, CaptureRedactor
 from potbot.tools.supervisor import ProcessResult
+from potbot.workspace_sandbox import WorkspaceSandbox
 
 
 def gateway_fixture(tmp_path):
@@ -128,10 +129,14 @@ def test_secret_scan_accepts_ordinary_binary_and_text_files(tmp_path):
 
 @pytest.mark.parametrize("reported_outcome", ["completed", "inconclusive"])
 def test_unconfirmed_process_stop_cannot_publish_a_receipt_or_completion(
-    tmp_path, reported_outcome
+    tmp_path, reported_outcome, monkeypatch
 ):
     rig = gateway_fixture(tmp_path)
     gateway = rig.gateway
+    sandbox = WorkspaceSandbox.prepare(tmp_path / "sandbox")
+    rig.root = sandbox.path("candidates") / "fixture"
+    rig.root.mkdir()
+    monkeypatch.setattr("potbot.workspace_sandbox.load_workspace_sandbox", lambda db, ctx: sandbox)
     context = WorkspaceContext(uuid4(), uuid4())
     action_id, reservation_id, run_id, candidate_id = (uuid4() for _ in range(4))
     lease = Lease(candidate_id, "fixture-owner", 1, datetime.now(UTC) + timedelta(minutes=1))
@@ -159,6 +164,7 @@ def test_unconfirmed_process_stop_cannot_publish_a_receipt_or_completion(
     )
     with pytest.raises(IndeterminateExecutionError, match="termination is unconfirmed"):
         gateway.execute(context, action_id, lease, reservation_id)
+    assert gateway.supervisor.run.call_args.args[0].sandbox_root == sandbox.root
     rig.receipts.write.assert_not_called()
     gateway._complete.assert_not_called()
     gateway._fingerprint.assert_not_called()
