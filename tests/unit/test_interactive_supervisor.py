@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import signal
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -103,7 +104,10 @@ def test_watchdog_terminates_idle_child_and_reaps(tmp_path: Path):
     run(scenario())
 
 
-def test_cancellation_during_shutdown_waits_for_reap_before_propagating(tmp_path: Path):
+@pytest.mark.parametrize("ignore_launcher_term", [False, True])
+def test_cancellation_during_shutdown_waits_for_reap_before_propagating(
+    tmp_path: Path, monkeypatch, ignore_launcher_term: bool
+):
     source = script(
         tmp_path,
         "import signal,time\nsignal.signal(signal.SIGTERM,signal.SIG_IGN)\n"
@@ -113,11 +117,24 @@ def test_cancellation_during_shutdown_waits_for_reap_before_propagating(tmp_path
     async def scenario():
         proc = await InteractiveProcessSupervisor().open(request(tmp_path, source, timeout=10_000))
         assert await asyncio.wait_for(proc.reader.readline(), 2) == b"ready\n"
+        # The guest ignores SIGTERM, but Bubblewrap itself can exit on it.
+        # Suppress only the graceful signal in the escalation case. The real
+        # process group must still be killed and reaped before timeout returns.
+        if ignore_launcher_term:
+            send = proc._signal
+
+            def ignore_term(*, force: bool) -> None:
+                if force:
+                    send(force=True)
+
+            monkeypatch.setattr(proc, "_signal", ignore_term)
         with pytest.raises(TimeoutError):
             await asyncio.wait_for(proc.close(), timeout=0.02)
         assert proc.process.returncode is not None
         receipt = await proc.close(force=True)
-        assert receipt.processes_stopped and receipt.forced_termination
+        assert receipt.processes_stopped
+        assert receipt.forced_termination is ignore_launcher_term
+        assert receipt.return_code == -(signal.SIGKILL if ignore_launcher_term else signal.SIGTERM)
 
     run(scenario())
 
