@@ -103,6 +103,55 @@ def test_mismatch_is_not_qualified(observation, original, changed):
         compare(web.replace(original, changed, 1), run)
 
 
+def test_stopped_handoff_requires_same_unstarted_run_and_disabled_controls(
+    observation, monkeypatch
+):
+    web, done = observation
+    run = replace(
+        done,
+        state="interrupted",
+        stage_index=0,
+        answer=None,
+        assessment=None,
+        stages=tuple(replace(s, receipt=None) for s in done.stages),
+    )
+    lines = [web.splitlines()[0], "Stage status", "interrupted"]
+    for i, stage in enumerate(run.stages):
+        lines.extend(
+            [
+                STAGE_LABELS[i] + " \u00b7 " + ("Pending" if i else "interrupted"),
+                "Model history \u00b7 " + stage.model,
+            ]
+        )
+    stopped = "\n".join(lines)
+    active = stopped.replace("interrupted", "active") + "\nAdvance checked stage\nInterrupt run"
+    check = handoff.compare_interruption
+    assert check(stopped, run, active)["active_capture_sha256"]
+    for bad in (
+        active,
+        stopped + "\nInterrupt run",
+        stopped.replace("demo:0", "demo:2"),
+        stopped.replace("Pending", "Completed"),
+    ):
+        with pytest.raises(handoff.Mismatch):
+            check(bad, run)
+    with pytest.raises(handoff.Mismatch):
+        check(stopped, run, active.replace(run.run_id, str(UUID(int=99))))
+    with pytest.raises(handoff.Mismatch):
+        check(stopped, replace(run, job_id=str(UUID(int=9))))
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    pytest.importorskip("PySide6.QtWidgets")
+    client = SimpleNamespace(
+        connection=SimpleNamespace(workspace_id=run.workspace_id),
+        principal=run.principal_id,
+        read=lambda identity: run,
+    )
+    monkeypatch.setattr(handoff, "load_local_research_client", lambda: client)
+    assert handoff.inspect_qt(stopped, interrupted=True, before=active) == check(
+        stopped, run, active
+    )
+
+
 def test_incomplete_native_run_is_rejected(observation):
     web, run = observation
     with pytest.raises(ValueError):

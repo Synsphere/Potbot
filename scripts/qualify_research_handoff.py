@@ -143,7 +143,48 @@ def compare(web: str, run: ResearchRun) -> dict[str, Any]:
     }
 
 
-def inspect_qt(web: str) -> dict[str, Any]:
+def compare_interruption(web: str, run: ResearchRun, before: str | None = None) -> dict[str, Any]:
+    """Compare collapsed stage lists for a run interrupted before dispatch."""
+    require(
+        run.state == "interrupted" and run.stage_index == 0 and len(run.stages) == 3, "interruption"
+    )
+    require(
+        all(
+            v is None
+            for v in (run.decision_id, run.check_job_id, run.job_id, run.answer, run.assessment)
+        )
+        and all(s.receipt is None for s in run.stages),
+        "unexpected work",
+    )
+
+    def check(text: str, state: str) -> str:
+        url, _, body = text.partition("\n")
+        require(address(url) == (run.workspace_id, run.run_id), "scope")
+        expected = ["Stage status", state]
+        for i, (label, stage) in enumerate(zip(STAGE_LABELS, run.stages, strict=True)):
+            expected.extend(
+                [
+                    label + " \u00b7 " + (state if i == 0 else "Pending"),
+                    "Model history \u00b7 " + stage.model,
+                ]
+            )
+        if state == "active":
+            expected.extend(["Advance checked stage", "Interrupt run"])
+        require(
+            [line.strip() for line in body.splitlines() if line.strip()] == expected,
+            "stage list and controls",
+        )
+        return hashlib.sha256(text.encode()).hexdigest()
+
+    return {
+        "state": run.state,
+        "matched_stages": 3,
+        "capture_sha256": check(web, "interrupted"),
+        "active_capture_sha256": check(before, "active") if before is not None else None,
+    }
+
+
+def inspect_qt(web: str, *, interrupted: bool = False, before: str | None = None) -> dict[str, Any]:
     from PySide6.QtCore import QEvent
     from PySide6.QtWidgets import QApplication
 
@@ -163,6 +204,23 @@ def inspect_qt(web: str) -> dict[str, Any]:
         run = widget.run
         require(run is not None and not widget.timer.isActive(), "Qt inspection")
         require(run.principal_id == client.principal, "principal")
+        if interrupted:
+            report = compare_interruption(web, run, before)
+            require(
+                not widget.advance_button.isEnabled()
+                and not widget.interrupt_button.isEnabled()
+                and not widget.answer.toPlainText(),
+                "Qt stopped controls",
+            )
+            require(widget.stages.topLevelItemCount() == 3, "Qt stage count")
+            for i, stage in enumerate(run.stages):
+                row = widget.stages.topLevelItem(i)
+                require(
+                    [row.text(j) for j in range(3)]
+                    == [STAGE_LABELS[i], "Interrupted" if i == 0 else "Pending", stage.model],
+                    "Qt stopped stage",
+                )
+            return report
         report = compare(web, run)
         require(
             widget.answer.toPlainText() == run.answer
@@ -235,12 +293,34 @@ def inspect_qt(web: str) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
+    parser.add_argument(
+        "--interrupted",
+        action="store_true",
+        help="Check a pre-dispatch interruption with histories collapsed",
+    )
+    parser.add_argument(
+        "--before",
+        type=Path,
+        help="Optional active Stage status capture of the same run after declining interruption",
+    )
     args = parser.parse_args()
+    if args.before and not args.interrupted:
+        parser.error("--before requires --interrupted")
     try:
-        with args.capture.open("rb") as source:
-            raw = source.read(1048577)
-        require(len(raw) <= 1048576, "oversized capture")
-        report = inspect_qt(raw.decode("utf-8-sig").replace("\r\n", "\n"))
+
+        def read_capture(path: Path) -> str:
+            with path.open("rb") as source:
+                raw = source.read(1048577)
+            require(len(raw) <= 1048576, "oversized capture")
+            return raw.decode("utf-8-sig").replace("\r\n", "\n")
+
+        web = read_capture(args.capture)
+        if args.interrupted:
+            report = inspect_qt(
+                web, interrupted=True, before=read_capture(args.before) if args.before else None
+            )
+        else:
+            report = inspect_qt(web)
     except Mismatch as error:
         parser.exit(1, f"Handoff check failed for {error}.\n")
     except (OSError, ValueError, RuntimeError, ImportError, NativeSettingsError):
