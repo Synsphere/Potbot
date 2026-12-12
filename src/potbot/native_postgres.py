@@ -19,6 +19,7 @@ import secrets
 import socket
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 from urllib.parse import quote
@@ -30,6 +31,8 @@ from potbot.tools.temporary import allocate_file
 
 PORT = 55436
 VERSION = "potbot-native-postgres/v1"
+# Crash recovery can spend several minutes syncing existing data before accepting connections.
+_STARTUP_WAIT_SECONDS = 600
 MAMBA_VERSION = "2.9.0-0"
 MAMBA_RELEASE = (
     f"https://github.com/mamba-org/micromamba-releases/releases/download/{MAMBA_VERSION}/"
@@ -331,7 +334,7 @@ def _port_in_use() -> bool:
         return sock.connect_ex(("127.0.0.1", PORT)) == 0
 
 
-def _command(command: list[str], root: Path, *, label: str) -> None:
+def _command(command: list[str], root: Path, *, label: str, timeout: float = 90) -> None:
     try:
         result = subprocess.run(
             command,
@@ -339,7 +342,7 @@ def _command(command: list[str], root: Path, *, label: str) -> None:
             env=_package_environment(root),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            timeout=90,
+            timeout=timeout,
             check=False,
         )
     except (OSError, subprocess.TimeoutExpired):
@@ -352,35 +355,87 @@ def _command(command: list[str], root: Path, *, label: str) -> None:
         )
 
 
+def _wait_for_running_cluster(pg_ctl: Path, env: dict[str, str]) -> None:
+    # pg_ctl status verifies the managed process exists, not that crash recovery
+    # is finished. A previous startup may have left it recovering in the background.
+    pg_isready = pg_ctl.with_name("pg_isready" + pg_ctl.suffix)
+    command = [
+        str(pg_isready),
+        "-q",
+        "-h",
+        "127.0.0.1",
+        "-p",
+        str(PORT),
+        "-U",
+        "potbot_admin",
+        "-d",
+        "postgres",
+        "-t",
+        "2",
+    ]
+    deadline = time.monotonic() + _STARTUP_WAIT_SECONDS
+    waiting = False
+    while (remaining := deadline - time.monotonic()) > 0:
+        try:
+            result = subprocess.run(
+                command,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                env=env,
+                timeout=min(5, remaining),
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            pass
+        except OSError:
+            raise CapabilityUnavailableError("Cannot check native PostgreSQL readiness") from None
+        else:
+            if result.returncode == 0:
+                return
+            if result.returncode not in (1, 2):  # Rejecting connections or no response.
+                raise CapabilityUnavailableError("Cannot check native PostgreSQL readiness")
+        if not waiting:
+            _notice("Waiting for the private native PostgreSQL server to accept connections")
+            waiting = True
+        time.sleep(max(0, min(1, deadline - time.monotonic())))
+    raise CapabilityUnavailableError(
+        "Native PostgreSQL did not become ready; inspect its local logfile before retrying"
+    )
+
+
 def _start_cluster(root: Path, password: str) -> None:
     parent, prefix, data, _marker = _paths(root)
     _initdb, pg_ctl, _config = _tools(prefix)
+    env = _package_environment(root)
     try:
         status = subprocess.run(
             [str(pg_ctl), "status", "-D", str(data)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            env=_package_environment(root),
+            env=env,
             timeout=15,
             check=False,
         )
     except (OSError, subprocess.TimeoutExpired):
         raise CapabilityUnavailableError("Cannot inspect the managed PostgreSQL process") from None
     if status.returncode == 0:
+        _wait_for_running_cluster(pg_ctl, env)
         validate_connection(_db_url(password, "postgres"))
         return
     if _port_in_use():
         raise CapabilityUnavailableError(
             "Native PostgreSQL port 55436 belongs to another process; refusing to adopt it"
         )
-    _notice("Starting the private native PostgreSQL server")
+    _notice(
+        "Starting the private native PostgreSQL server; crash recovery may take several minutes"
+    )
     _command(
         [
             str(pg_ctl),
             "start",
             "-w",
             "-t",
-            "60",
+            str(_STARTUP_WAIT_SECONDS),
             "-D",
             str(data),
             "-l",
@@ -390,6 +445,7 @@ def _start_cluster(root: Path, password: str) -> None:
         ],
         root,
         label="startup",
+        timeout=_STARTUP_WAIT_SECONDS + 30,
     )
     validate_connection(_db_url(password, "postgres"))
 

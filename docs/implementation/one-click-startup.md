@@ -51,6 +51,12 @@ Convenient commands: `start.bat start`, `start.bat stop`, `start.bat restart`,
 `start.bat status`, `start.bat logs`, `start.bat ui-password` (interactive terminal only) (and equivalent PowerShell/Bash launchers).
 A foreground fallback is stopped with Ctrl-C in its original terminal.
 
+After an unclean shutdown, the private PostgreSQL server may need several minutes
+to recover before the API and workbench can start. Potbot waits up to ten minutes
+for database startup. If it still does not become ready, check
+`.potbot/native-postgres/postgres.log` before trying again. Do not delete or
+reinitialize the database directory.
+
 **Security and system boundaries:** An existing configured PostgreSQL
 connection takes precedence; Potbot never overwrites an operator-managed server.
 The packaged native server is an actual OS PostgreSQL process, not Docker and

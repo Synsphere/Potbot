@@ -95,6 +95,73 @@ def test_unknown_postgres_listener_blocks_native_start(monkeypatch, tmp_path: Pa
         native_postgres._start_cluster(tmp_path, "secret")
 
 
+def test_cold_start_allows_crash_recovery_beyond_original_timeout(monkeypatch, tmp_path):
+    pg_ctl = tmp_path / "pg_ctl.exe"
+    monkeypatch.setattr(native_postgres, "_tools", lambda _: (None, pg_ctl, None))
+    monkeypatch.setattr(
+        native_postgres.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=3)
+    )
+    monkeypatch.setattr(native_postgres, "_port_in_use", lambda: False)
+    calls = []
+
+    def start(command, root, *, label, timeout):
+        assert root == tmp_path and label == "startup"
+        assert command[:3] == [str(pg_ctl), "start", "-w"]
+        wait = int(command[command.index("-t") + 1])
+        assert 150 <= wait < timeout
+        calls.append("started")
+
+    monkeypatch.setattr(native_postgres, "_command", start)
+    monkeypatch.setattr(native_postgres, "validate_connection", lambda _: calls.append("validated"))
+    native_postgres._start_cluster(tmp_path, "secret")
+    assert calls == ["started", "validated"]
+
+
+def test_running_cluster_waits_for_recovery_before_validating(monkeypatch, tmp_path):
+    pg_ctl = tmp_path / "pg_ctl.exe"
+    pg_isready = tmp_path / "pg_isready.exe"
+    monkeypatch.setattr(native_postgres, "_tools", lambda _: (None, pg_ctl, None))
+    monkeypatch.setattr(native_postgres.time, "sleep", lambda _: None)
+    monkeypatch.setattr(native_postgres, "_command", lambda *a, **k: pytest.fail("already running"))
+    calls = []
+    readiness = iter((2, 1, 0))
+
+    def run(command, **kwargs):
+        if command[0] == str(pg_ctl):
+            assert command[1] == "status"
+            calls.append("status")
+            return SimpleNamespace(returncode=0)
+        assert command[:6] == [
+            str(pg_isready),
+            "-q",
+            "-h",
+            "127.0.0.1",
+            "-p",
+            str(native_postgres.PORT),
+        ]
+        assert kwargs["timeout"] <= 5
+        result = next(readiness)
+        calls.append(result)
+        return SimpleNamespace(returncode=result)
+
+    monkeypatch.setattr(native_postgres.subprocess, "run", run)
+    monkeypatch.setattr(native_postgres, "validate_connection", lambda _: calls.append("validated"))
+    native_postgres._start_cluster(tmp_path, "secret")
+    assert calls == ["status", 2, 1, 0, "validated"]
+
+
+def test_already_running_cluster_cannot_wait_past_deadline(monkeypatch, tmp_path):
+    monkeypatch.setattr(native_postgres, "_STARTUP_WAIT_SECONDS", 3)
+    ticks = iter((0, 0, 2, 3))
+    monkeypatch.setattr(native_postgres.time, "monotonic", lambda: next(ticks))
+    monkeypatch.setattr(native_postgres.time, "sleep", lambda delay: None)
+    monkeypatch.setattr(
+        native_postgres.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1)
+    )
+    with pytest.raises(CapabilityUnavailableError, match="did not become ready"):
+        native_postgres._wait_for_running_cluster(tmp_path / "pg_ctl.exe", {})
+
+
 def test_managed_password_requires_exact_original_vault_identity(monkeypatch) -> None:
     value = "postgresql://potbot_admin:password@another-host:55436/potbot"
     monkeypatch.setattr(
