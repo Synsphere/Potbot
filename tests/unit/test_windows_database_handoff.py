@@ -238,6 +238,15 @@ def test_supervisor_keeps_database_and_custody_until_guest_cleanup(monkeypatch, 
         return 0
 
     def launch(command, **options):
+        if command == ["/usr/bin/cat"]:
+            assert options["stdin"] == subprocess.PIPE
+            assert "POTBOT_DSN" not in options["env"]
+            events.append("keeper-open")
+            return SimpleNamespace(
+                stdin=SimpleNamespace(close=lambda: events.append("keeper-close")),
+                poll=lambda: None,
+                wait=wait,
+            )
         events.append("launch")
         assert events[-2] == "database-probed"
         assert options["env"] == {"POTBOT_DSN": "guest-application-dsn"}
@@ -260,6 +269,7 @@ def test_supervisor_keeps_database_and_custody_until_guest_cleanup(monkeypatch, 
             },
         ),
     )
+    monkeypatch.setattr(host, "windows_environment", lambda: {})
     monkeypatch.setattr(host, "WslOperatorHost", lambda: manager)
     monkeypatch.setattr(windows_custody, "windows_host_custody", custody)
     monkeypatch.setattr(runtime, "_windows_database_connection", database)
@@ -271,13 +281,14 @@ def test_supervisor_keeps_database_and_custody_until_guest_cleanup(monkeypatch, 
     if launch_fails:
         with pytest.raises(OSError, match="cannot launch"):
             runtime._supervise_windows_core_runtime("/venv/bin/python", "/home/synoperator/state")
-        assert events[-2:] == ["database-close", "custody-close"]
+        assert events[-4:] == ["database-close", "custody-close", "keeper-close", ("wait", 10)]
     else:
         assert (
             runtime._supervise_windows_core_runtime("/venv/bin/python", "/home/synoperator/state")
             == 0
         )
         assert events == [
+            "keeper-open",
             "custody-open",
             "database-open",
             "database-probed",
@@ -287,4 +298,6 @@ def test_supervisor_keeps_database_and_custody_until_guest_cleanup(monkeypatch, 
             ("wait", 25),
             "database-close",
             "custody-close",
+            "keeper-close",
+            ("wait", 10),
         ]

@@ -55,7 +55,7 @@ CUSTODY_ENVIRONMENT = (
 )
 REQUIRED_MARKER = "POTBOT_WINDOWS_HOST_CUSTODY_REQUIRED"
 
-_WSL_CUSTODY_STARTUP_SECONDS = 90
+_WSL_CUSTODY_STARTUP_SECONDS = 300
 
 _QUIESCE_WINDOWS_LIFETIME = r"""& {
 $ErrorActionPreference = 'Stop'
@@ -137,22 +137,28 @@ def _quiesce_windows_lifetime(manager: WslOperatorHost) -> None:
     deadline = time.monotonic() + _WSL_CUSTODY_STARTUP_SECONDS
     state = 1
     # A cold guest can accept commands before systemd has started the user bus.
-    for attempt in range(3):
+    delay = 1
+    while True:
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             break
-        state = subprocess.run(
-            command,
-            env=environment,
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=remaining,
-            check=False,
-        ).returncode
-        if state != 1 or attempt == 2:
+        try:
+            state = subprocess.run(
+                command,
+                env=environment,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=min(remaining, 120),
+                check=False,
+            ).returncode
+        except subprocess.TimeoutExpired:
+            # Only the read-only status probe can be retried safely.
+            state = 1
+        if state != 1:
             break
-        time.sleep(min(1, max(0, deadline - time.monotonic())))
+        time.sleep(min(delay, max(0, deadline - time.monotonic())))
+        delay = min(5, delay * 2)
     if state == 0:
         stopped = subprocess.run(
             manager.command("/usr/bin/systemctl", ["--user", "stop", unit]),

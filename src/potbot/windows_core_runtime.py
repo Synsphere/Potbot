@@ -928,9 +928,47 @@ def _supervise_windows_core_runtime(python: str, state: str) -> int:
     token = os.environ.get("POTBOT_XPRA_BRIDGE_TOKEN", "")
     application_dsn = os.environ.get("POTBOT_DSN", "")
     from potbot.syn_release.host import WslOperatorHost
-    from potbot.syn_release.windows_custody import windows_host_custody
 
     manager = WslOperatorHost()
+    with _keep_guest_running(manager):
+        return _run_owned_core(manager, python, state, token, application_dsn)
+
+
+@contextmanager
+def _keep_guest_running(manager: WslOperatorHost) -> Iterator[None]:
+    """Bridge gaps between short WSL commands while Windows prepares custody.
+
+    WSL can shut down an idle guest even while systemd units are starting.
+    EOF releases this unprivileged process even if the supervisor crashes.
+    """
+    from potbot.syn_release.host import windows_environment
+
+    keeper = subprocess.Popen(
+        manager.command("/usr/bin/cat", []),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        env=windows_environment(),
+    )
+    try:
+        if keeper.poll() is not None:
+            raise CapabilityUnavailableError("Managed WSL session exited during startup")
+        yield
+    finally:
+        if keeper.stdin is not None:
+            keeper.stdin.close()
+        try:
+            keeper.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            keeper.kill()
+            keeper.wait(timeout=5)
+
+
+def _run_owned_core(
+    manager: WslOperatorHost, python: str, state: str, token: str, application_dsn: str
+) -> int:
+    from potbot.syn_release.windows_custody import windows_host_custody
+
     with windows_host_custody(manager) as custody_environment:
         with _windows_database_connection(manager, custody_environment, application_dsn) as dsn:
             environment = _wsl_environment(custody_environment, token, dsn)

@@ -173,7 +173,7 @@ def test_legacy_operator_probe_waits_for_the_cold_wsl_user_bus(
             "potbot-syn-operator.service",
         ]
         timeouts.append(timeout)
-        if len(timeouts) == 1:
+        if len(timeouts) <= 5:
             elapsed += 38
             return SimpleNamespace(returncode=1)
         return SimpleNamespace(returncode=unit_state)
@@ -187,7 +187,7 @@ def test_legacy_operator_probe_waits_for_the_cold_wsl_user_bus(
     else:
         with pytest.raises(CapabilityUnavailableError, match="service state is unavailable"):
             windows_custody._quiesce_windows_lifetime(manager)
-    assert timeouts == [90, 51]
+    assert timeouts == [120, 120, 120, 120, 120, 93]
 
 
 def test_parent_keystore_server_waits_for_retired_vault_owner() -> None:
