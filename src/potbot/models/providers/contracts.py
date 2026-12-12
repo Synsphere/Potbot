@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from potbot.domain.errors import InvalidInputError, ModelUnavailableError
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.models.compatible_services import is_compatible_provider
 
 if TYPE_CHECKING:
     from potbot.models.reasoning_schema import ReasoningOutputSpec
@@ -75,13 +76,21 @@ def default_protocol(provider: str, model: str) -> str:
             return "gemini"
         if name.startswith("gpt-"):
             return "responses"
+    if is_compatible_provider(provider):
+        return "chat_completions"
     return DEFAULT_PROTOCOLS[provider]
 
 
 def provider_name(value: object) -> str:
-    if not isinstance(value, str) or value not in (*PROVIDERS, OLLAMA_CPU_PROVIDER):
+    if not isinstance(value, str) or (
+        value not in (*PROVIDERS, OLLAMA_CPU_PROVIDER) and not is_compatible_provider(value)
+    ):
         raise InvalidInputError("Unknown model provider.")
     return value
+
+
+def allowed_protocols(provider: str) -> set[str]:
+    return {"chat_completions"} if is_compatible_provider(provider) else ALLOWED_PROTOCOLS[provider]
 
 
 def model_name(value: object) -> str:
@@ -115,12 +124,14 @@ class ProviderSelection:
         protocol = (
             default_protocol(self.provider, self.model) if self.protocol is None else self.protocol
         )
-        if not isinstance(protocol, str) or protocol not in ALLOWED_PROTOCOLS[self.provider]:
+        if not isinstance(protocol, str) or protocol not in allowed_protocols(self.provider):
             raise InvalidInputError("The provider does not support the selected API protocol.")
         object.__setattr__(self, "protocol", protocol)
 
     @property
     def origin(self) -> str:
+        if is_compatible_provider(self.provider):
+            raise InvalidInputError("Compatible endpoints must be resolved from operator policy.")
         return OLLAMA_CPU_ORIGIN if self.provider == OLLAMA_CPU_PROVIDER else ORIGINS[self.provider]
 
     @property

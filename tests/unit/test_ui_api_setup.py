@@ -57,7 +57,7 @@ class Credentials:
         )
 
 
-def setup_app():
+def setup_app(allowed_origins=(ORIGIN,)):
     credentials = Credentials()
     database_calls = []
     identity = WorkspaceContext(uuid4(), uuid4())
@@ -80,7 +80,7 @@ def setup_app():
     async def domain_errors(_request, error):
         return JSONResponse({"error": error.code.value}, status_code=403)
 
-    service = register_api_setup_routes(app, Database(), authenticate, (ORIGIN,), credentials)
+    service = register_api_setup_routes(app, Database(), authenticate, allowed_origins, credentials)
     return TestClient(app), service, credentials, database_calls
 
 
@@ -137,6 +137,41 @@ def test_user_workspace_bearer_does_not_grant_vault_read_write_or_delete():
         ).status_code
         >= 400
     )
+
+
+def test_managed_workbench_origins_admit_inventory_and_save_but_still_require_setup(tmp_path):
+    from potbot.service import ServiceConfig, _api_allowed_origins
+
+    config = ServiceConfig(
+        str(uuid4()), str(uuid4()), str(tmp_path / "providers.json"), frontend_enabled=True
+    )
+    client, _, credentials, _ = setup_app(_api_allowed_origins(config))
+    endpoint = "/v1/ui/setup/apis"
+    payload = {"key": "fixture-key", "confirm": True, "replace": False}
+    for origin in ("http://localhost:3100", "http://127.0.0.1:3100"):
+        inventory = client.get(endpoint, headers={**headers(), "origin": origin})
+        assert inventory.status_code == 200 and len(inventory.json()["providers"]) == 5
+        assert (
+            client.put(
+                endpoint + "/openai",
+                headers={**headers(admin=False), "origin": origin},
+                json=payload,
+            ).status_code
+            == 403
+        )
+    for origin in ("http://localhost:3101", "https://foreign.example"):
+        assert (
+            client.put(
+                endpoint + "/openai", headers={**headers(), "origin": origin}, json=payload
+            ).status_code
+            == 403
+        )
+    assert credentials.store.get("providers.openai") is None
+    saved = client.put(
+        endpoint + "/openai", headers={**headers(), "origin": "http://127.0.0.1:3100"}, json=payload
+    )
+    assert saved.status_code == 200 and saved.json()["configured"] is True
+    assert "fixture-key" not in saved.text
 
 
 def test_exact_provider_allowlist_and_no_query_credentials():

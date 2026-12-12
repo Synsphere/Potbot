@@ -57,6 +57,8 @@ OpenAI-standard parameter.
 Install the locked provider extras and configure `providers.openai` and/or
 `providers.gemini` through Potbot's OS credential vault. Use an operator-owned
 policy file permitting the exact model and authorizing disclosure.
+The smoke command can use a separate test policy: it does not modify the
+installed service's provider policy or enable hosted inference for the workspace.
 
 ```bash
 uv run --locked python scripts/qualify_hosted_reasoning.py \
@@ -64,19 +66,29 @@ uv run --locked python scripts/qualify_hosted_reasoning.py \
   --provider-policy providers.json
 ```
 
-The command above performs **only local preflight**. To authorize exactly one
-paid request and disclose the fixed synthetic prompt, add:
+The command above performs **only local preflight**. It reports missing
+credentials, denied disclosure, an absent exact reasoning model rule, or a
+request outside the policy limits. A successful preflight reports the estimated
+maximum in policy microunits, not a provider invoice. To authorize exactly one
+paid request and disclose the fixed synthetic prompt, run:
 
 ```bash
-  --allow-paid --confirm-prompt-disclosure \
+uv run --locked python scripts/qualify_hosted_reasoning.py \
+  --provider openai --model OPERATOR_ENABLED_MODEL \
+  --provider-policy providers.json --allow-paid --confirm-prompt-disclosure \
   --report artifacts/openai-reasoning-smoke.json
 ```
 
 For Gemini use `--provider gemini` and an operator-approved model. The smoke
-checks structured JSON, streaming terminal state and provider usage. It writes
-only the prompt/answer SHA256 hashes, latency, token metadata and returned model
-identity. It does not publish secrets, raw response text, hidden reasoning or
-provider error bodies. This is **smoke evidence**, not a qualified production
+checks the exact JSON result, successful terminal state, provider usage and
+matching returned model identity. If an alias resolves to a different snapshot,
+the test reports an unverified identity, not a pass. Use an account-enabled exact
+model ID. When a report is requested, its path must be new and is reserved before
+dispatch. Receipts retain request/policy hashes, latency, usage and model identity;
+failures report a sanitized code and whether dispatch may have occurred. A
+reserved or unconfirmed receipt must not trigger an automatic retry. The command
+does not expose secrets, raw response text, hidden reasoning or provider error
+bodies. This is **smoke evidence**, not a qualified production
 model deployment; account-specific rate limits and capability matrices remain
 subject to further acceptance work.
 

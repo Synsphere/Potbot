@@ -20,6 +20,13 @@ const ENV: Record<string, string> = {
   gemini: "GEMINI_API_KEY", xai: "XAI_API_KEY", evolink: "EVOLINK_API_KEY",
 };
 
+const COMPATIBLE = /^compatible-[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\s\S])/;
+function environmentVariable(id: string): string | null {
+  if (PROVIDERS.has(id)) return ENV[id];
+  return id.length <= 48 && COMPATIBLE.test(id) ?
+    `POTBOT_${id.toUpperCase().replaceAll("-", "_")}_API_KEY` : null;
+}
+
 function object(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
 }
@@ -27,11 +34,11 @@ function object(value: unknown): Record<string, unknown> | null {
 /** Pure, allowlisted schema projection. Discard all unknown fields. */
 export function projectSetupProvider(value: unknown): ProviderSetup | null {
   const p = object(value);
-  if (!p || typeof p.id !== "string" || !PROVIDERS.has(p.id) ||
+  if (!p || typeof p.id !== "string" || !environmentVariable(p.id) ||
       typeof p.label !== "string" || p.label.length < 1 || p.label.length > 100 ||
       typeof p.configured !== "boolean" || typeof p.editable !== "boolean" ||
       !STATES.has(p.status as string) || !SOURCES.has(p.source as null) ||
-      p.environmentVariable !== ENV[p.id]) return null;
+      p.environmentVariable !== environmentVariable(p.id)) return null;
   return {
     id: p.id, label: p.label, configured: p.configured,
     status: p.status as string, source: p.source as ProviderSetup["source"],
@@ -43,9 +50,11 @@ export function projectApiSetup(value: unknown, workspaceId: string): ApiSetup |
   if (!s || s.schema !== "potbot-api-setup/v1" ||
       s.scope !== "operator_credential_profile" || s.storage !== "native_os_credential_vault" ||
       s.secretsExposed !== false || typeof s.profile !== "string" || s.profile.length > 64 ||
-      !Array.isArray(s.providers) || s.providers.length !== 5) return null;
+      !Array.isArray(s.providers) || s.providers.length < 5 || s.providers.length > 21) return null;
   const providers = s.providers.map(projectSetupProvider);
-  if (providers.some(p => p === null) || new Set(providers.map(p => p?.id)).size !== 5)
+  const ids = new Set(providers.map(p => p?.id));
+  if (providers.some(p => p === null) || ids.size !== providers.length ||
+      [...PROVIDERS].some(id => !ids.has(id)))
     return null;
   return { schema: "potbot-api-setup/v1", workspaceId,
     scope: "operator_credential_profile", storage: "native_os_credential_vault",
@@ -79,7 +88,7 @@ export async function apiSetupRequest(
   if (!config) return safeError("Workspace backend not configured.", 503);
   const setup = setupCapability();
   if (!setup) return safeError("Operator API setup has not been provisioned.", 503);
-  if (provider !== undefined && !PROVIDERS.has(provider))
+  if (provider !== undefined && !environmentVariable(provider))
     return safeError("Unknown API provider.", 400);
   const path = "/v1/ui/setup/apis" + (provider ? `/${provider}` : "") + (method === "POST" ? "/test" : "");
   let body: string | undefined;
@@ -110,6 +119,8 @@ export async function apiSetupRequest(
     // Never forward an upstream error body: vault and provider libraries may
     // unexpectedly include secret-bearing transport diagnostics.
     if (!result.ok) {
+      if ([401, 403, 404].includes(result.status))
+        return safeError("The backend did not authorize API credential setup. Restart managed Potbot, or check the API origin and setup capability in a manual deployment.", 403);
       const status = result.status === 409 ? 409 : result.status === 503 ? 503 : 502;
       return safeError(status === 409 ? "API credential changed; reload status." :
         "Operator API setup request failed.", status);
@@ -124,12 +135,14 @@ export async function apiSetupRequest(
       const record = object(document);
       if (!record || record.id !== provider || typeof record.verified !== "boolean" ||
           typeof record.status !== "string" || !RESULTS.has(record.status) ||
+          (record.catalogUpdated !== undefined && typeof record.catalogUpdated !== "boolean") ||
           !(record.modelCount === undefined ||
             (typeof record.modelCount === "number" && Number.isSafeInteger(record.modelCount) &&
             record.modelCount >= 0 && record.modelCount <= 10000)))
         return safeError("Invalid provider test result.", 502);
       return Response.json({ id: provider, verified: record.verified, status: record.status,
-        ...(record.modelCount !== undefined ? { modelCount: record.modelCount } : {}) },
+        ...(record.modelCount !== undefined ? { modelCount: record.modelCount } : {}),
+        ...(record.catalogUpdated !== undefined ? { catalogUpdated: record.catalogUpdated } : {}) },
       { headers: { "Cache-Control": "private, no-store" } });
     }
     const item = projectSetupProvider(document);

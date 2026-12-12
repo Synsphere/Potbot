@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+from functools import partial
 from pathlib import Path
 from uuid import uuid4
 
+import httpx
 import pytest
 
 from potbot.api.openai_compat import CompatibilityError, parse_chat, parse_responses
@@ -13,7 +15,13 @@ from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError
 from potbot.models.hosted_policy import HostedPolicy, RateRule
-from potbot.models.providers import ProviderCompleted, ProviderTextDelta, ProviderUsage
+from potbot.models.providers import (
+    HostedProviderClient,
+    ProviderCompleted,
+    ProviderTextDelta,
+    ProviderUsage,
+)
+from scripts import qualify_hosted_reasoning as smoke
 from scripts.qualify_hosted_reasoning import qualification_request, qualify
 
 
@@ -76,6 +84,133 @@ def test_live_qualification_policy_and_provider_stream() -> None:
         assert "qualification" not in result  # no output text persisted
     with pytest.raises(InvalidInputError):
         qualification_request("xai", "fixture-model", policy)
+
+
+@pytest.mark.parametrize(
+    ("mode", "expected", "calls"),
+    [
+        ("preflight", "preflight_only", 0),
+        ("missing-approval", "preflight_only", 0),
+        ("missing-credential", "blocked", 0),
+        ("disabled-policy", "blocked", 0),
+        ("wildcard-only", "blocked", 0),
+        ("occupied-report", "report_unavailable", 0),
+        ("success", "pass", 1),
+        ("wrong-model", "model_identity_unverified", 1),
+        ("duplicate-json", "content_mismatch", 1),
+        ("array-json", "content_mismatch", 1),
+        ("missing-usage", "completion_unverified", 1),
+        ("rate-limited", "provider_error", 1),
+    ],
+)
+def test_openai_smoke_cli_exercises_real_responses_transport_offline(
+    mode, expected, calls, tmp_path, monkeypatch, capsys
+) -> None:
+    model = "fixture-openai-model"
+    secret = "fixture-private-canary"
+    policy_path = tmp_path / "policy.json"
+    report_path = tmp_path / "report.json"
+    policy = HostedPolicy(
+        mode != "disabled-policy",
+        (RateRule("openai", "*" if mode == "wildcard-only" else model, 100000, 100000),),
+    )
+    policy_path.write_text(json.dumps(policy.to_dict()), encoding="utf-8")
+    seen = []
+
+    class FixtureCredentials:
+        def configured(self, provider):
+            return provider == "openai" and mode != "missing-credential"
+
+        def resolve(self, reference):
+            assert reference == "secret://providers/openai"
+            return secret
+
+    def wire(request):
+        seen.append(request)
+        assert (
+            request.method == "POST" and str(request.url) == "https://api.openai.com/v1/responses"
+        )
+        assert request.headers["authorization"] == "Bearer " + secret
+        body = json.loads(request.content)
+        assert body["model"] == model and body["store"] is False and body["stream"] is True
+        assert body["max_output_tokens"] == 128 and body["text"]["format"]["type"] == "json_object"
+        assert "tools" not in body
+        assert json.loads(report_path.read_text("utf-8"))["do_not_replay"] is True
+        if mode == "rate-limited":
+            return httpx.Response(429, text=secret)
+        delta = '{"qualification":"ok"}'
+        if mode == "duplicate-json":
+            delta = '{"qualification":"wrong","qualification":"ok"}'
+        if mode == "array-json":
+            delta = '[["qualification","ok"]]'
+        messages = [
+            {"type": "response.output_text.delta", "delta": delta},
+            {
+                "type": "response.completed",
+                "response": {
+                    "id": "fixture-response",
+                    "status": "completed",
+                    "output": [],
+                    "model": "other-model" if mode == "wrong-model" else model,
+                    "usage": None
+                    if mode == "missing-usage"
+                    else {"input_tokens": 10, "output_tokens": 7, "total_tokens": 17},
+                },
+            },
+        ]
+        return httpx.Response(
+            200,
+            headers={"Content-Type": "text/event-stream"},
+            text="".join(f"data: {json.dumps(event)}\n\n" for event in messages),
+        )
+
+    monkeypatch.setattr(smoke, "ServiceCredentials", FixtureCredentials)
+    with httpx.Client(transport=httpx.MockTransport(wire)) as http:
+        monkeypatch.setattr(
+            smoke,
+            "qualify",
+            partial(qualify, client_factory=partial(HostedProviderClient, http_client=http)),
+        )
+        args = [
+            "--provider",
+            "openai",
+            "--model",
+            model,
+            "--provider-policy",
+            str(policy_path),
+            "--report",
+            str(report_path),
+        ]
+        if mode == "occupied-report":
+            report_path.write_text("original receipt", encoding="utf-8")
+        if mode != "preflight":
+            args.append("--allow-paid")
+        if mode not in {"preflight", "missing-approval"}:
+            args.append("--confirm-prompt-disclosure")
+        assert smoke.main(args) == (0 if expected in {"preflight_only", "pass"} else 1)
+    output = capsys.readouterr().out
+    report = json.loads(output)
+    assert report.get("status", report.get("result")) == expected
+    assert len(seen) == calls and secret not in output and '{"qualification":"ok"}' not in output
+    if mode == "missing-credential":
+        assert report["blockers"] == ["credential_unavailable"]
+    if mode == "occupied-report":
+        assert report_path.read_text("utf-8") == "original receipt"
+        assert report["dispatch_may_have_occurred"] is False
+    elif calls:
+        assert json.loads(report_path.read_text("utf-8")) == report
+        assert report["qualified_for_production"] is False
+        if mode == "rate-limited":
+            assert (
+                report["failure_code"] == "provider_rate_limited" and report["http_status"] == 429
+            )
+            assert report["dispatch_may_have_occurred"] is True
+        elif mode == "missing-usage":
+            assert report["finish_reason"] == "stop" and report["usage"] is None
+        else:
+            assert report["usage"]["total_tokens"] == 17
+    else:
+        assert report["paid_request_sent"] is False and not report_path.exists()
 
 
 def test_reasoning_budget_migration_keeps_previous_history() -> None:

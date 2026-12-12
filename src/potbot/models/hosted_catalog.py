@@ -15,6 +15,7 @@ from uuid import UUID
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import canonical_json
+from potbot.models.compatible_services import is_compatible_provider
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.profiles import default_model_profiles
 from potbot.models.providers import (
@@ -88,6 +89,8 @@ class HostedModelDirectory:
         self._lock = threading.Lock()
         self._cache: OrderedDict[tuple[UUID, str], _CachedCatalog] = OrderedDict()
         self._cache_bytes = 0
+        self._providers = (*PROVIDERS, *(service.id for service in policy.compatible_services))
+        self._credential_versions = dict.fromkeys(self._providers, 0)
 
     def _validate(self, context: WorkspaceContext) -> None:
         # Database.transaction checks both the restricted login binding and
@@ -102,8 +105,10 @@ class HostedModelDirectory:
 
     def invalidate_provider(self, provider: str) -> None:
         """Discard local provider metadata after an OS-vault key change."""
-        provider_name(provider)
+        if provider not in self._credential_versions:
+            raise InvalidInputError("Unknown hosted catalogue provider.")
         with self._lock:
+            self._credential_versions[provider] += 1
             for key in [key for key in self._cache if key[1] == provider]:
                 self._cache_bytes -= self._cache.pop(key).size_bytes
 
@@ -126,8 +131,13 @@ class HostedModelDirectory:
         models: tuple[CatalogModel, ...],
         discovered_at: str,
         size_bytes: int,
+        credential_version: int,
     ) -> bool:
         with self._lock:
+            if self._credential_versions[provider] != credential_version:
+                raise ScopeDeniedError(
+                    "Provider credentials changed during discovery; refresh the catalogue."
+                )
             self._prune()
             key = (workspace_id, provider)
             previous = self._cache.pop(key, None)
@@ -166,7 +176,11 @@ class HostedModelDirectory:
             roles=list(rule.roles) if rule else [],
             protocol=protocol,
             generation_enabled=bool(
-                configured and self.policy.allow_prompt_disclosure and rule and eligible
+                configured
+                and self.policy.allow_prompt_disclosure
+                and rule
+                and eligible
+                and (not is_compatible_provider(model.provider) or source == "provider_catalog")
             ),
             source=source,
         )
@@ -181,14 +195,14 @@ class HostedModelDirectory:
         snapshot = self._snapshot(context.workspace_id)
         providers: list[dict[str, Any]] = []
         models: list[dict[str, Any]] = []
-        for provider in PROVIDERS:
+        for provider in self._providers:
             configured = self.credentials.configured(provider)
             rules = [rule for rule in self.policy.rules if rule.provider == provider]
-            cached = snapshot.get(provider)
+            cached = snapshot.get(provider) if configured else None
             providers.append(
                 {
                     "id": provider,
-                    "label": _LABELS[provider],
+                    "label": _LABELS.get(provider, provider),
                     "configured": configured,
                     "disclosure_allowed": self.policy.allow_prompt_disclosure,
                     "generation_enabled": bool(
@@ -228,12 +242,19 @@ class HostedModelDirectory:
             "local_models": [profile.to_dict() for profile in default_model_profiles()],
             "providers": providers,
             "models": models,
+            "policy_fingerprint": self.policy.fingerprint,
         }
 
     def discover(self, context: WorkspaceContext, provider: str) -> dict[str, Any]:
         """Refresh one provider's complete bounded catalogue without generating text."""
         self._validate(context)
         provider_name(provider)
+        if is_compatible_provider(provider):
+            self.policy.compatible_service(provider)
+        if provider not in self._providers:
+            raise ScopeDeniedError("This provider does not support hosted catalogue discovery.")
+        with self._lock:
+            credential_version = self._credential_versions[provider]
         expected_ref = "secret://providers/" + provider
         used_secrets: list[str] = []
 
@@ -244,7 +265,9 @@ class HostedModelDirectory:
             used_secrets.append(secret)
             return secret
 
-        client = HostedProviderClient(resolve, authorize=self.policy.authorize)
+        client = HostedProviderClient(
+            resolve, authorize=self.policy.authorize, **self.policy.transport_options()
+        )
         try:
             models = tuple(client.list_models(provider))
         finally:
@@ -257,7 +280,14 @@ class HostedModelDirectory:
             raise ProviderAPIError("invalid_model_catalog", dispatched=True)
         serialized = canonical_json(public_models).encode()
         discovered_at = datetime.now(UTC).isoformat()
-        cached = self._save(context.workspace_id, provider, models, discovered_at, len(serialized))
+        cached = self._save(
+            context.workspace_id,
+            provider,
+            models,
+            discovered_at,
+            len(serialized),
+            credential_version,
+        )
         return {
             "provider": provider,
             "models": [

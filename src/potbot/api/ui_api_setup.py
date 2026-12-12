@@ -28,8 +28,13 @@ from potbot.domain.errors import (
     ScopeDeniedError,
     StateMismatchError,
 )
+from potbot.models.compatible_services import CompatibleService
 from potbot.models.providers import HostedProviderClient, ProviderAPIError
-from potbot.service_credentials import PROVIDER_ENVIRONMENT, ServiceCredentials
+from potbot.service_credentials import (
+    PROVIDER_ENVIRONMENT,
+    ServiceCredentials,
+    provider_credential_variable,
+)
 
 if TYPE_CHECKING:
     from potbot.domain.auth import WorkspaceContext
@@ -54,12 +59,6 @@ _HEADERS = {
     "Referrer-Policy": "no-referrer",
     "Content-Security-Policy": "default-src 'none'",
 }
-
-
-def _provider(value: str) -> str:
-    if not isinstance(value, str) or value not in _PROVIDER_NAMES:
-        raise InvalidInputError("Unsupported hosted API provider")
-    return value
 
 
 def _valid_key(value: object) -> str:
@@ -103,10 +102,12 @@ class ApiSetupCredentials:
         *,
         changed: Callable[[str], None] | None = None,
         probe: Callable[[ServiceCredentials, str], int] = _test_models,
+        compatible_services: tuple[CompatibleService, ...] = (),
     ) -> None:
         self.credentials = credentials
         self.changed = changed
         self.probe = probe
+        self.services = (*_PROVIDER_NAMES, *(entry.id for entry in compatible_services))
         self._mutation_lock = threading.RLock()
         self._test_lock = threading.Lock()
 
@@ -123,8 +124,8 @@ class ApiSetupCredentials:
             raise ScopeDeniedError("Operator setup permission required")
 
     def _state(self, provider: str) -> dict[str, Any]:
-        name = _provider(provider)
-        variable = PROVIDER_ENVIRONMENT[name]
+        name = self.provider(provider)
+        variable = provider_credential_variable(name)
         override = self.credentials.environment.get(variable)
         if override is not None and override != "":
             try:
@@ -135,7 +136,7 @@ class ApiSetupCredentials:
                 status = "configured"
             return {
                 "id": name,
-                "label": _PROVIDER_LABELS[name],
+                "label": _PROVIDER_LABELS.get(name, name),
                 "configured": status == "configured",
                 "status": status,
                 "source": "environment",
@@ -153,13 +154,18 @@ class ApiSetupCredentials:
             status = "vault_unavailable"
         return {
             "id": name,
-            "label": _PROVIDER_LABELS[name],
+            "label": _PROVIDER_LABELS.get(name, name),
             "configured": status == "configured",
             "status": status,
             "source": "native_vault" if status in {"configured", "invalid_vault"} else None,
             "editable": status != "vault_unavailable",
             "environmentVariable": variable,
         }
+
+    def provider(self, value: str) -> str:
+        if value not in self.services:
+            raise InvalidInputError("Unsupported hosted API provider")
+        return value
 
     def catalog(self) -> dict[str, Any]:
         return {
@@ -168,11 +174,11 @@ class ApiSetupCredentials:
             "profile": self.credentials.store.profile,
             "storage": "native_os_credential_vault",
             "secretsExposed": False,
-            "providers": [self._state(provider) for provider in _PROVIDER_NAMES],
+            "providers": [self._state(provider) for provider in self.services],
         }
 
     def put(self, provider: str, key: object, *, confirm: bool, replace: bool) -> dict[str, Any]:
-        name = _provider(provider)
+        name = self.provider(provider)
         if confirm is not True or type(replace) is not bool:
             raise InvalidInputError("Explicit API credential confirmation required")
         value = _valid_key(key)
@@ -192,7 +198,7 @@ class ApiSetupCredentials:
             return self._state(name)
 
     def delete(self, provider: str, *, confirm: bool) -> dict[str, Any]:
-        name = _provider(provider)
+        name = self.provider(provider)
         if confirm is not True:
             raise InvalidInputError("Explicit API credential deletion confirmation required")
         with self._mutation_lock:
@@ -204,8 +210,10 @@ class ApiSetupCredentials:
                 self.changed(name)
             return {**self._state(name), "deleted": deleted}
 
-    def test(self, provider: str) -> dict[str, Any]:
-        name = _provider(provider)
+    def test(
+        self, provider: str, discover: Callable[[], dict[str, Any]] | None = None
+    ) -> dict[str, Any]:
+        name = self.provider(provider)
         state = self._state(name)
         if not state["configured"]:
             return {"id": name, "verified": False, "status": "not_configured"}
@@ -215,7 +223,12 @@ class ApiSetupCredentials:
             raise StateMismatchError("A provider connectivity test is already running")
         try:
             try:
-                models = self.probe(self.credentials, name)
+                result = discover() if discover else None
+                models = (
+                    len(result["models"])
+                    if result is not None
+                    else self.probe(self.credentials, name)
+                )
                 if type(models) is not int or not 0 <= models <= 10000:
                     raise ValueError("Invalid metadata probe count")
             except ProviderAPIError as error:
@@ -233,7 +246,10 @@ class ApiSetupCredentials:
                 return {"id": name, "verified": False, "status": "provider_unavailable"}
             except Exception:
                 return {"id": name, "verified": False, "status": "provider_unavailable"}
-            return {"id": name, "verified": True, "status": "reachable", "modelCount": models}
+            outcome = {"id": name, "verified": True, "status": "reachable", "modelCount": models}
+            if result is not None:
+                outcome["catalogUpdated"] = result["cached"] is True
+            return outcome
         finally:
             self._test_lock.release()
 
@@ -290,6 +306,8 @@ def register_api_setup_routes(
     credentials: ServiceCredentials,
     *,
     changed: Callable[[str], None] | None = None,
+    discover: Callable[[WorkspaceContext, str], dict[str, Any]] | None = None,
+    compatible_services: tuple[CompatibleService, ...] = (),
 ) -> ApiSetupCredentials:
     """Register opt-in setup bridge; normal workspace API access is insufficient.
 
@@ -297,7 +315,9 @@ def register_api_setup_routes(
     The browser never receives the setup capability. The service's existing
     sanitized error middleware handles unexpected provider/vault failures.
     """
-    service = ApiSetupCredentials(credentials, changed=changed)
+    service = ApiSetupCredentials(
+        credentials, changed=changed, compatible_services=compatible_services
+    )
 
     def actor(request: Request, *, mutating: bool) -> WorkspaceContext:
         if request.query_params:
@@ -326,7 +346,7 @@ def register_api_setup_routes(
     @app.put("/v1/ui/setup/apis/{provider}")
     async def save_api(request: Request, provider: str) -> JSONResponse:
         actor(request, mutating=True)
-        name = _provider(provider)
+        name = service.provider(provider)
         body = await _document(request)
         if set(body) != {"key", "confirm", "replace"}:
             raise InvalidInputError("Unexpected API credential fields")
@@ -339,7 +359,7 @@ def register_api_setup_routes(
     @app.delete("/v1/ui/setup/apis/{provider}")
     async def remove_api(request: Request, provider: str) -> JSONResponse:
         actor(request, mutating=True)
-        name = _provider(provider)
+        name = service.provider(provider)
         body = await _document(request)
         if set(body) != {"confirm"}:
             raise InvalidInputError("Unexpected API credential fields")
@@ -347,11 +367,12 @@ def register_api_setup_routes(
 
     @app.post("/v1/ui/setup/apis/{provider}/test")
     async def test_api(request: Request, provider: str) -> JSONResponse:
-        actor(request, mutating=True)
-        name = _provider(provider)
+        identity = actor(request, mutating=True)
+        name = service.provider(provider)
         body = await _document(request)
         if set(body) != {"confirm"} or body["confirm"] is not True:
             raise InvalidInputError("Explicit metadata-only provider test confirmation required")
-        return response(await run_in_threadpool(service.test, name))
+        refresh = (lambda: discover(identity, name)) if discover is not None else None
+        return response(await run_in_threadpool(service.test, name, refresh))
 
     return service

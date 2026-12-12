@@ -16,9 +16,25 @@ export async function GET(request: Request): Promise<Response> {
     // Internal Potbot model catalogue, not the OpenAI-compatible /v1/models.
     const upstreamResponse = await upstream(config, "/v1/potbot/models");
     if (!upstreamResponse.ok) return upstreamFailure(upstreamResponse);
-    const bytes = await upstreamResponse.arrayBuffer();
-    if (bytes.byteLength > 700_000) return safeError("Model catalogue too large.", 502);
-    const catalog = projectModels(JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)));
+    const reader = upstreamResponse.body?.getReader();
+    if (!reader) return safeError("Invalid model catalogue.", 502);
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    const chunks: string[] = [];
+    let total = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > 12 * 1024 * 1024) {
+          await reader.cancel();
+          return safeError("Model catalogue too large.", 502);
+        }
+        chunks.push(decoder.decode(value, { stream: true }));
+      }
+      chunks.push(decoder.decode());
+    } finally { reader.releaseLock(); }
+    const catalog = projectModels(JSON.parse(chunks.join("")));
     if (!catalog) return safeError("Invalid model catalogue.", 502);
     return Response.json({ workspaceId: config.workspaceId, advisory: true,
       installTelemetry: false, models: catalog },

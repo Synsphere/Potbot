@@ -141,11 +141,13 @@ class ModelTarget:
         ):
             raise InvalidInputError("model benchmark target has invalid identity or roles")
         if self.backend == "hosted":
+            from potbot.models.compatible_services import is_compatible_provider
+            from potbot.models.providers import PROVIDERS
+
             if (
-                self.provider not in {"openai", "anthropic", "gemini", "xai", "evolink"}
-                or self.base_url is not None
-            ):
-                raise InvalidInputError("hosted benchmark requires a native provider identity")
+                self.provider not in PROVIDERS and not is_compatible_provider(self.provider)
+            ) or self.base_url is not None:
+                raise InvalidInputError("hosted benchmark requires an operator provider identity")
         elif self.backend == "deterministic":
             from potbot.evaluation.agentic_reference import (
                 REFERENCE_MODEL,

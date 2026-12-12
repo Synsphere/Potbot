@@ -2695,8 +2695,8 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "fc9053694b91b0be92b7397eaf69dc40e7d0a7aee923624d8f32955519ad1426",
-          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance."
+          "sha256": "4d6a56f59f7f8c6d833018962e011463f9ea4f7ea875f94fd57b0455a0c657e3",
+          "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The additional origin regression checks managed workbench defaults, deduplication and GUI-disabled behavior."
         },
         {
           "path": "tests/integration/test_python_profile.py",
@@ -3210,8 +3210,8 @@
         {
           "path": "src/potbot/models/providers/client.py",
           "symbol": "HostedProviderClient",
-          "sha256": "e87d24c356480e6aa79d03afe47812e625215b6b4a158529a9c7d492d65aa234",
-          "basis": "inspected integration owner; not whole-requirement implementation proof"
+          "sha256": "bc8bc819554e0f1c98dce22fd709e0650c2ea58a1bd35ddcb564f09188379e21",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Registered compatible services reuse bounded catalogue discovery and a single non-streaming Chat Completions route; mocked coverage is not live qualification."
         },
         {
           "path": "src/potbot/controller/operation_checks.py",
@@ -3222,8 +3222,8 @@
         {
           "path": "src/potbot/models/providers/contracts.py",
           "symbol": "ProviderRequest",
-          "sha256": "7c5151ba7625f343ce895fe5611f13cbe1a7e50f467bce1d915543bad3b0a4bb",
-          "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
+          "sha256": "a8fd2d315e9a9c17637729034e269b0a793dcdde24a8e5e01c73c662a04ab478",
+          "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated. A compatible provider has a distinct policy identity and never takes an endpoint from a request selection."
         },
         {
           "path": "src/potbot/models/providers/protocols.py",
@@ -3308,6 +3308,12 @@
           "sha256": "501882594cdc9ab028c76a1e6840ecb292a39e88041f49df0d1dd493c8ad04ee",
           "symbol": "ollama_cpu_events",
           "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline."
+        },
+        {
+          "path": "src/potbot/models/hosted_catalog.py",
+          "symbol": "HostedModelDirectory",
+          "sha256": "c3934f0b8bf5ebf1265c6c520ad2bb53f4ea20c1ed2bcf0511768d768e5c9eb4",
+          "basis": "Workspace-scoped provider discoveries feed the advisory model roster; compatible generation remains policy-gated."
         }
       ],
       "tests": [
@@ -3418,6 +3424,12 @@
           "sha256": "755cfdbe8aba21f13c07d6c1256907f16e81c1540fe1f97713f5f6e732935498",
           "symbol": "test_local_generation_checks_pin_context_and_cpu_residency",
           "basis": "Fixture verifies manifest and context fencing before dispatch and rejects a non-CPU result. Source identity renewed at the local storage and startup resilience baseline."
+        },
+        {
+          "path": "tests/unit/test_compatible_service_roster.py",
+          "symbol": "test_setup_discovery_feeds_reasoning_inference_and_benchmark",
+          "sha256": "bd1eacecb23be37e1194c883275a3eee16921df9c7c9bb2c2090e4a82f6b5e59",
+          "basis": "Local simulated service exercises the setup-to-roster flow, inference and benchmark export. No external provider was contacted."
         }
       ],
       "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts.",
@@ -5064,8 +5076,8 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "ModelTarget",
-          "sha256": "62c6ff37623fe0ef52e869570b6822629f284d731c53baee4587c936d3797c97",
-          "basis": "inspected integration owner; not whole-requirement implementation proof"
+          "sha256": "7b82547ba8298c7b67eabe89733146737a3df29661fa6787956fe2ce8ec9dee6",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Hosted benchmark targets accept registered compatible identities without accepting request-owned transport URLs."
         },
         {
           "path": "src/potbot/evaluation/benchmark_ledger.py",
@@ -5168,8 +5180,8 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "returned_model_identity",
-          "sha256": "62c6ff37623fe0ef52e869570b6822629f284d731c53baee4587c936d3797c97",
-          "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing."
+          "sha256": "7b82547ba8298c7b67eabe89733146737a3df29661fa6787956fe2ce8ec9dee6",
+          "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing. Hosted benchmark targets accept registered compatible identities without accepting request-owned transport URLs."
         },
         {
           "path": "src/potbot/evaluation/agentic_candidate_dataset.py",
@@ -5198,8 +5210,8 @@
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "d373c8ca6e58ded77ada416fd506a41d7f269075ef4add8e62a02cf120784a26",
-          "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing."
+          "sha256": "ad002991fcab5e751e96753cb1540bb454b63dece51e1acdf8778d918d727d74",
+          "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing. Explicitly selected discovered targets can be exported without dispatch and remain pinned to the supplied provider policy."
         },
         {
           "path": "src/potbot/evaluation/agentic_shadow.py",
@@ -5234,8 +5246,8 @@
         {
           "path": "src/potbot/evaluation/agentic_model_transport.py",
           "symbol": "BenchmarkTransport",
-          "sha256": "361637aa7fb539ba0fbf9fd4108f00909b92f2ce09b12b6437a49fc93f651d9f",
-          "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
+          "sha256": "47d3f7fb656b60dd3455d302316796c6bde8c97fd755132e70a08a7059d0b73c",
+          "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated. Compatible benchmark dispatch uses the same operator-owned endpoint and verifies the frozen policy identity."
         },
         {
           "path": "src/potbot/evaluation/prompt_contracts.py",
@@ -5294,8 +5306,8 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "rubric_score",
-          "sha256": "62c6ff37623fe0ef52e869570b6822629f284d731c53baee4587c936d3797c97",
-          "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules."
+          "sha256": "7b82547ba8298c7b67eabe89733146737a3df29661fa6787956fe2ce8ec9dee6",
+          "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules. Hosted benchmark targets accept registered compatible identities without accepting request-owned transport URLs."
         },
         {
           "path": "src/potbot/evaluation/agentic_gold_authentication.py",
@@ -5797,8 +5809,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "8740f7ae71779bd351defef4658dbbcc9ad64f2d99c8255f7320367b3d6e05d5",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The managed Xpra origin change leaves ServiceConfig and configuration ownership unchanged."
+          "sha256": "d1f8c23dc8100e362e0621da6bed0e30384d04ec75074ab7c83f211b1bff07a3",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The managed Xpra origin change leaves ServiceConfig and configuration ownership unchanged. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -6794,8 +6806,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "8740f7ae71779bd351defef4658dbbcc9ad64f2d99c8255f7320367b3d6e05d5",
-          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission."
+          "sha256": "d1f8c23dc8100e362e0621da6bed0e30384d04ec75074ab7c83f211b1bff07a3",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         }
       ],
       "tests": [
@@ -67502,12 +67514,12 @@
     },
     {
       "path": "docs/hosted-providers.md",
-      "sha256": "acc48ea69856a9f25e1ba4c9361b7164324fa84fd45595faaaef8018255510f4",
+      "sha256": "0303fa1f954e94f2156d6d2b2b31317f4572b5bdcdf0d91bff8c6587a4179c52",
       "families": [
         "models"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.",
+      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. The operator-registered compatible service path covers metadata discovery, policy-gated selection and a frozen benchmark target export without asserting paid qualification.",
       "narrative": [
         {
           "locator": "line:1-12",
@@ -67531,28 +67543,35 @@
           ]
         },
         {
-          "locator": "line:103-125",
-          "sha256": "ab1c6923576a0b68da0d82fae98d86b924f3faef9529192a939abcbd15e067b1",
+          "locator": "line:103-126",
+          "sha256": "467b32135399e02655c15e40f310d75464d52c6a319d4d0350a0b7ffcc70c066",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:126-161",
+          "locator": "line:127-181",
+          "sha256": "e16953fc8c9f6990be62089ee1a816dd25a271e3fcf24bba9f12a825340e96da",
+          "families": [
+            "models"
+          ]
+        },
+        {
+          "locator": "line:182-217",
           "sha256": "a0912611779ad8a5c6e9001064d0e8512ed288490b20f30e4a6a19ded46a60e5",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:162-170",
+          "locator": "line:218-226",
           "sha256": "5a6be9b878122079b0e746711edc842af72518a8b29496dc9198845b8ac307b4",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:171-193",
+          "locator": "line:227-249",
           "sha256": "b464504853ceffec6e416ce229659611868f99596095a2b2767a8992d5886058",
           "families": [
             "models"
@@ -69025,14 +69044,14 @@
     },
     {
       "path": "docs/implementation/21-reasoning-task-budgets-and-live-provider-qualification.md",
-      "sha256": "7628d5906a9b88c6b11336494d3140999139f8e47f6600aa94fa1337d2d2da1f",
+      "sha256": "53a4d3943de90f4814de463dabd79b74b082ed35915d6d88be212328dc34e3cb",
       "families": [
         "models",
         "reasoning",
         "durable"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial.; Existing action intents, durable receipts, recovery claims, at-least-once outbox and generation fences already cover the local supervised-tool path. This is not exactly-once execution across arbitrary remote producers.",
+      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit.; Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial.; Existing action intents, durable receipts, recovery claims, at-least-once outbox and generation fences already cover the local supervised-tool path. This is not exactly-once execution across arbitrary remote producers. The operator smoke now reports missing local prerequisites, requires an exact model rule and reserves the report before dispatch. The OpenAI transport fixture covers matching replies, usage and failure recovery boundaries; no live provider qualification is implied.",
       "narrative": [
         {
           "locator": "line:1-6",
@@ -69062,8 +69081,8 @@
           ]
         },
         {
-          "locator": "line:55-82",
-          "sha256": "33dcd9def14439ce5add0d6b423aa1a47d1fdf2939a9ed71a8bf405011904023",
+          "locator": "line:55-94",
+          "sha256": "6f3240c85e693b563610da81b2a52d14dcf86ea4b7c482dda55899bbb7dfe592",
           "families": [
             "models",
             "reasoning",
@@ -69071,7 +69090,7 @@
           ]
         },
         {
-          "locator": "line:83-96",
+          "locator": "line:95-108",
           "sha256": "616560f07b5156c4212a7d78efa290df76ba7cf04038e949ffdb3e56d4c702c1",
           "families": [
             "models",
@@ -69080,7 +69099,7 @@
           ]
         },
         {
-          "locator": "line:97-105",
+          "locator": "line:109-117",
           "sha256": "0b7cc2ddeee3aab2c00ca539d3769f961c9f9885ca1570110cb440f6da71a217",
           "families": [
             "models",

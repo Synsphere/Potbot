@@ -37,7 +37,9 @@ def database_context(args: argparse.Namespace) -> tuple[Database, WorkspaceConte
     )
 
 
-def protected_values(database: Database, credentials: ServiceCredentials) -> tuple[str, ...]:
+def protected_values(
+    database: Database, credentials: ServiceCredentials, policy: HostedPolicy | None = None
+) -> tuple[str, ...]:
     """Known secrets are capture filters, never job payloads or printed settings."""
     from psycopg.conninfo import conninfo_to_dict
 
@@ -48,8 +50,14 @@ def protected_values(database: Database, credentials: ServiceCredentials) -> tup
     password = conninfo_to_dict(database.dsn).get("password")
     if isinstance(password, str) and password:
         values.append(password)
-    references = ["secret://api/access-token"] + [
-        f"secret://providers/{provider}" for provider in PROVIDER_ENVIRONMENT
+    providers = (
+        (*PROVIDER_ENVIRONMENT, *(service.id for service in policy.compatible_services))
+        if policy
+        else tuple(PROVIDER_ENVIRONMENT)
+    )
+    references = [
+        "secret://api/access-token",
+        *(f"secret://providers/{provider}" for provider in providers),
     ]
     for reference in references:
         try:
@@ -75,7 +83,7 @@ def hosted_gateway(
         database,
         policy or HostedPolicy(),
         credentials.resolve,
-        protected_values=protected_values(database, credentials),
+        protected_values=protected_values(database, credentials, policy),
     )
 
 
@@ -277,7 +285,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if os.environ.get("POTBOT_LOG_FILE")
                 else None,
                 log_content=os.environ.get("POTBOT_LOG_CONTENT") == "1",
-                protected_values=protected_values(database, worker_credentials)
+                protected_values=protected_values(database, worker_credentials, policy)
                 if os.environ.get("POTBOT_LOG_CONTENT") == "1"
                 else (),
             )

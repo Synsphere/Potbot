@@ -76,7 +76,9 @@ def application(args: argparse.Namespace) -> FastAPI:
     events = EventLogger(
         log_path=args.log_file,
         log_content=args.log_content,
-        protected_values=protected_values(database, credentials) if args.log_content else (),
+        protected_values=protected_values(database, credentials, policy)
+        if args.log_content
+        else (),
     )
     state_store = PostgresReasoningStore(database) if args.reasoning_mode == "tree" else None
     budget_journal = ReasoningBudgetJournal(database, policy) if state_store is not None else None
@@ -197,6 +199,8 @@ def application(args: argparse.Namespace) -> FastAPI:
             settings.allowed_origins,
             credentials,
             changed=directory.invalidate_provider,
+            discover=directory.discover,
+            compatible_services=policy.compatible_services,
         )
         from potbot.api.ui_api_setup import ApiSetupCredentials
         from potbot.api.ui_checked_reasoning import register_checked_reasoning_routes

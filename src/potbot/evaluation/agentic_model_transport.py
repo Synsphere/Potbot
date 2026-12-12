@@ -116,6 +116,9 @@ class BenchmarkTransport:
             if self.policy is None or self.credentials is None:
                 raise ScopeDeniedError("hosted benchmark requires an explicit policy and vault")
             assert target.provider is not None
+            from potbot.evaluation.hosted_benchmark_roster import verify_benchmark_roster_policy
+
+            verify_benchmark_roster_policy((target,), self.policy)
             rule = self.policy.rule(target.provider, target.model)
             from potbot.evaluation.agentic_openai_profile import profile_for_target
 
@@ -133,7 +136,11 @@ class BenchmarkTransport:
                 temperature=profile["temperature"] if profile else None,
             )
             self.policy.authorize(request)
-            client = self.client_factory(self.credentials.resolve, authorize=self.policy.authorize)
+            client = self.client_factory(
+                self.credentials.resolve,
+                authorize=self.policy.authorize,
+                **self.policy.transport_options(),
+            )
             completed: ProviderCompleted | None = None
             pieces = []
             started = time.monotonic()

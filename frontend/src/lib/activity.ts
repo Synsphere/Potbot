@@ -14,7 +14,8 @@ export type ActivityEvent = { sequence: number; jobId: string; type: string; rec
 export type ActivityPage = { jobs: JobSummary[]; events: ActivityEvent[]; cursor: number;
   hasMore: boolean; gap: boolean; transferTelemetry: false; installTelemetry: false };
 export type ModelListing = { id: string; role: string; qualified: boolean; configured: boolean;
-  responseProtocol: string | null };
+  responseProtocol: string | null; provider?: string; generationEnabled?: boolean;
+  textGeneration?: boolean | null };
 
 function object(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
@@ -92,6 +93,25 @@ export function projectModels(value: unknown): ModelListing[] | null {
     result.push({ id: model.canonical_model, role,
       qualified: model.qualified === true, configured: model.deployment_configured === true,
       responseProtocol: bounded(model.response_protocol, 80) });
+  }
+  const hosted = doc?.models;
+  if (hosted === undefined) return result;
+  if (!Array.isArray(hosted) || hosted.length > 20_000) return null;
+  const ids = new Set(result.map(model => model.id));
+  for (const item of hosted) {
+    const model = object(item);
+    if (!model || typeof model.provider !== "string" || !/^[a-z][a-z0-9-]{0,47}$/.test(model.provider) ||
+        typeof model.model !== "string" || !/^[A-Za-z0-9][A-Za-z0-9_.\/:@-]{0,255}$/.test(model.model) ||
+        !Array.isArray(model.roles) || model.roles.length > 2 ||
+        !model.roles.every(role => role === "reasoning" || role === "coding") ||
+        (model.text_generation !== null && typeof model.text_generation !== "boolean") ||
+        typeof model.configured !== "boolean" || typeof model.generation_enabled !== "boolean") return null;
+    const id = `${model.provider}/${model.model}`;
+    if (ids.has(id)) return null;
+    ids.add(id);
+    result.push({ id, role: model.roles.join(" / ") || "No policy role", provider: model.provider,
+      configured: model.configured, qualified: false, textGeneration: model.text_generation,
+      generationEnabled: model.generation_enabled, responseProtocol: bounded(model.protocol, 80) });
   }
   return result;
 }

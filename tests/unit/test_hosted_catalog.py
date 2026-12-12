@@ -210,6 +210,20 @@ def test_discovery_revalidates_membership_after_http_before_publishing_or_cachin
     assert directory.catalog(context)["models"] == []
 
 
+def test_in_flight_discovery_cannot_repopulate_cache_after_key_change(http_factory):
+    context = WorkspaceContext(uuid4(), uuid4())
+    directory = HostedModelDirectory(ScopedDatabase(context), policy(rule()), credentials())
+
+    def changed(_request):
+        directory.invalidate_provider("evolink")
+        return httpx.Response(200, json={"data": [{"id": "old-account-model"}]})
+
+    http_factory(changed)
+    with pytest.raises(ScopeDeniedError, match="credentials changed"):
+        directory.discover(context, "evolink")
+    assert directory.catalog(context)["models"] == []
+
+
 def test_cache_ttl_and_lru_limits_do_not_return_partial_catalogs(http_factory):
     a, b = WorkspaceContext(uuid4(), uuid4()), WorkspaceContext(uuid4(), uuid4())
     database = ScopedDatabase(a, b)

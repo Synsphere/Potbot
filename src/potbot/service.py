@@ -649,6 +649,24 @@ def _prepare_windows(config: ServiceConfig, token: str, lease: Any) -> Any:
         raise value
 
 
+def _api_allowed_origins(config: ServiceConfig) -> tuple[str, ...]:
+    if not config.frontend_enabled:
+        return config.allowed_origins
+
+    from potbot.api.server_cli import _origins
+    from potbot.core_runtime import UI_BROWSER_ORIGINS
+
+    # Explicit --allowed-origin flags replace the API's listener defaults.
+    # Preserve those defaults (or the operator's explicit list) when adding the
+    # supervised frontend, whose server sends its own origin on protected calls.
+    existing = _origins(
+        argparse.Namespace(
+            host=config.host, port=config.port, allowed_origin=config.allowed_origins
+        )
+    )
+    return tuple(dict.fromkeys((*existing, *UI_BROWSER_ORIGINS)))
+
+
 def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     if config.credential_profile != credential_profile():
         raise InvalidInputError("Service credential profile does not match the running user.")
@@ -709,7 +727,11 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
                 if config.inventory_profile
                 else []
             ),
-            *(part for origin in config.allowed_origins for part in ("--allowed-origin", origin)),
+            *(
+                part
+                for origin in _api_allowed_origins(config)
+                for part in ("--allowed-origin", origin)
+            ),
         ],
         "worker": _service_command()[:2]
         + ["potbot.startup", "jobs", "worker", *common, "--provider-policy", policy],

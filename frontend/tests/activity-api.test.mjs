@@ -63,7 +63,9 @@ test('Activity and model routes are authenticated, scoped and refuse raw backend
       return Response.json(wrap({local:[{
         canonical_model:'Qwen/Qwen3-0.6B', role:'reasoning', qualified:false,
         deployment_configured:false, private_path:'/mnt/private', access_token:'hidden',
-      }]}));
+      }], models: [{ provider: 'compatible-team', model: 'vendor/available', roles: ['reasoning'],
+        configured:true, text_generation:null, generation_enabled:true, protocol:'chat_completions',
+        raw_url:'https://private.example/v1', secret:'PRIVATE' }]}));
     };
     const res=await modelsRoute(request('/api/ui/models',{headers:{cookie}}));
     assert.equal(res.status,200);
@@ -71,8 +73,11 @@ test('Activity and model routes are authenticated, scoped and refuse raw backend
     assert.equal(body.advisory,true);
     assert.equal(body.installTelemetry,false);
     assert.deepEqual(body.models,[{ id:'Qwen/Qwen3-0.6B', role:'reasoning',
-      qualified:false, configured:false, responseProtocol:null }]);
+      qualified:false, configured:false, responseProtocol:null }, {
+      id:'compatible-team/vendor/available', role:'reasoning', provider:'compatible-team', qualified:false,
+      configured:true, textGeneration:null, generationEnabled:true, responseProtocol:'chat_completions' }]);
     assert.ok(!JSON.stringify(body).includes('/mnt/private'));
+    assert.ok(!JSON.stringify(body).includes('private.example'));
     assert.equal((await modelsRoute(request('/api/ui/models?provider=other',{headers:{cookie}}))).status,400);
   });
 });

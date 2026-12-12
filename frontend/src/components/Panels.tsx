@@ -326,12 +326,15 @@ export function InstallationsPanel() {
     <p role="status">{modelStatus}</p>
     {!demo && <p><a href={`/tools?workspace=${encodeURIComponent(workspace.id)}`}>Inspect operations, readiness and recent accounting ↗</a></p>}
     <button type="button" disabled={demo} onClick={() => refreshModels()}>Refresh catalogue</button>
-    <p className="muted-note">These profiles describe candidate models, not installed weights or validated runtimes.
-      Only the immutable artifact worker can mark an installation complete after checking file size and SHA-256.</p>
+    <p className="muted-note">Local profiles are not proof of installation. Hosted models come from operator policy
+      and recently discovered provider catalogues; being listed does not authorize generation.</p>
     <ul className="activity-jobs" aria-label="Available model catalogue profiles">
       {models.map(model => <li className="activity-job" key={model.id}>
         <strong>{model.id}</strong><small>{model.role} · {model.responseProtocol || "Protocol unspecified"}</small>
-        <span className="subtle">{model.qualified ? "Qualified profile reported" : "Not qualified"} · {model.configured ? "Deployment configured" : "No deployment configured"}</span>
+        <span className="subtle">{model.qualified ? "Qualified profile reported" : "Not qualified"} · {model.provider ?
+          (model.generationEnabled ? "Policy permits generation" : "Generation unavailable") :
+          (model.configured ? "Deployment configured" : "No deployment configured")}
+          {model.textGeneration === null ? " · Text capability unverified" : model.textGeneration === false ? " · Not a text model" : ""}</span>
       </li>)}
     </ul>
     {models.length === 0 && <p className="muted-note">No model profiles reported by this workspace yet.</p>}

@@ -19,6 +19,7 @@ from potbot.api.observability import EventLogger
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
 from potbot.memory.embedding_profile import QWEN_MODEL
+from potbot.models.compatible_services import is_compatible_provider
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.providers import (
     HostedProviderClient,
@@ -107,7 +108,7 @@ def parse_chat(value: object) -> dict[str, Any]:
     if set(value) - allowed:
         raise CompatibilityError("Unsupported chat-completion parameters.")
     model = value.get("model")
-    if not isinstance(model, str) or not model or len(model) > 256:
+    if not isinstance(model, str) or not model or len(model) > 305:
         raise CompatibilityError("model must be a bounded string.")
     task_id = value.get("potbot_task_id")
     if task_id is not None:
@@ -418,7 +419,11 @@ class OpenAICompatibility:
                 code="budget_exceeded",
             )
         # Secrets stay in the resolver and the client; never appear in events.
-        client = self.client_factory(self.credentials.resolve, authorize=self.policy.authorize)
+        client = self.client_factory(
+            self.credentials.resolve,
+            authorize=self.policy.authorize,
+            **self.policy.transport_options(),
+        )
         output: list[str] = []
         usage: dict[str, int] = _usage(None)
         finish: str | None = None
@@ -428,6 +433,12 @@ class OpenAICompatibility:
                     output.append(event.text)
                     on_text(event.text)
                 elif isinstance(event, ProviderCompleted):
+                    if event.usage is None and is_compatible_provider(provider):
+                        raise CompatibilityError(
+                            "The compatible service did not report token usage.",
+                            status=502,
+                            code="provider_error",
+                        )
                     usage = _usage(event.usage.to_dict() if event.usage else None)
                     finish = event.finish_reason
         finally:

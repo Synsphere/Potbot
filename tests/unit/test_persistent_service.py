@@ -323,6 +323,42 @@ def test_revalidation_setting_preserves_scope_and_applies_on_next_start(
     assert service.ServiceConfig.load(path) == config
 
 
+@pytest.mark.parametrize(
+    ("frontend", "explicit", "expected"),
+    [
+        (False, (), ()),
+        (False, ("https://operator.example",), ("https://operator.example",)),
+        (
+            True,
+            (),
+            (
+                "http://127.0.0.1:8765",
+                "http://localhost:8765",
+                "http://127.0.0.1:3100",
+                "http://localhost:3100",
+            ),
+        ),
+        (
+            True,
+            ("https://operator.example", "http://localhost:3100"),
+            ("https://operator.example", "http://localhost:3100", "http://127.0.0.1:3100"),
+        ),
+    ],
+)
+def test_supervised_api_admits_the_exact_workbench_origins_only_when_enabled(
+    tmp_path, frontend, explicit, expected
+):
+    config = service.ServiceConfig(
+        str(uuid4()),
+        str(uuid4()),
+        str(tmp_path / "providers.json"),
+        frontend_enabled=frontend,
+        allowed_origins=explicit,
+    )
+    assert service._api_allowed_origins(config) == expected
+    assert config.allowed_origins == explicit
+
+
 def test_service_restarts_only_the_exited_scoped_revalidation_child(monkeypatch, tmp_path):
     monkeypatch.setattr(service, "project_root", lambda: tmp_path)
     monkeypatch.setattr(service, "credential_profile", lambda *_: "default")

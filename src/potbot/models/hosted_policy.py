@@ -1,6 +1,6 @@
 """Operator-owned disclosure and rate ceilings for paid hosted inference.
 
-This policy contains no credentials. Provider endpoints are fixed by the adapter;
+This policy contains no credentials. Provider endpoints come from the adapter or policy;
 job payloads cannot supply an endpoint, credential reference or pricing rule.
 """
 
@@ -8,16 +8,22 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypedDict
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import content_hash
+from potbot.models.compatible_services import (
+    MAX_COMPATIBLE_SERVICES,
+    CompatibleService,
+    is_compatible_provider,
+)
 from potbot.models.providers import ProviderRequest, ProviderSelection, ProviderUsage
 from potbot.models.providers.contracts import (
-    ALLOWED_PROTOCOLS,
     OLLAMA_CPU_PROVIDER,
+    allowed_protocols,
     model_name,
     provider_name,
 )
@@ -58,6 +64,8 @@ class RateRule:
                 )
         elif self.ollama_manifest_sha256 is not None:
             raise InvalidInputError("The Ollama manifest pin is only valid for an Ollama rule.")
+        if is_compatible_provider(self.provider) and self.model == "*":
+            raise InvalidInputError("Compatible service generation requires an exact model rule.")
 
     @classmethod
     def from_dict(cls, value: object) -> RateRule:
@@ -89,7 +97,7 @@ class RateRule:
             raise InvalidInputError("Provider roles must be distinct reasoning/coding identities.")
         protocol = value.get("protocol")
         if protocol is not None and (
-            not isinstance(protocol, str) or protocol not in ALLOWED_PROTOCOLS[provider]
+            not isinstance(protocol, str) or protocol not in allowed_protocols(provider)
         ):
             raise InvalidInputError("The provider rate rule selects an unsupported protocol.")
         return cls(
@@ -132,6 +140,10 @@ class RateRule:
         return _integer((numerator + 999999) // 1000000, "Calculated cost", 0, 2**53 - 1)
 
 
+class _TransportOptions(TypedDict, total=False):
+    compatible_service: Callable[[str], CompatibleService]
+
+
 @dataclass(frozen=True, slots=True)
 class HostedPolicy:
     allow_prompt_disclosure: bool = False
@@ -140,6 +152,32 @@ class HostedPolicy:
     max_output_tokens: int = 8192
     max_timeout_seconds: int = 300
     max_cost_microunits: int = 1000000
+    compatible_services: tuple[CompatibleService, ...] = ()
+
+    def __post_init__(self) -> None:
+        ids = {service.id for service in self.compatible_services}
+        if (
+            len(ids) != len(self.compatible_services)
+            or len(ids) > MAX_COMPATIBLE_SERVICES
+            or any(
+                is_compatible_provider(rule.provider) and rule.provider not in ids
+                for rule in self.rules
+            )
+        ):
+            raise InvalidInputError(
+                "Compatible service identities must be distinct and registered in policy."
+            )
+
+    def compatible_service(self, provider: str) -> CompatibleService:
+        for service in self.compatible_services:
+            if service.id == provider:
+                return service
+        raise ScopeDeniedError(
+            "This OpenAI-compatible service is not registered in operator policy."
+        )
+
+    def transport_options(self) -> _TransportOptions:
+        return {"compatible_service": self.compatible_service} if self.compatible_services else {}
 
     @classmethod
     def from_dict(cls, value: object) -> HostedPolicy:
@@ -154,7 +192,8 @@ class HostedPolicy:
         }
         if (
             not isinstance(value, dict)
-            or set(value) != allowed
+            or not allowed <= value.keys()
+            or set(value) - allowed - {"compatible_services"}
             or type(value["schema_version"]) is not int
             or value["schema_version"] != 1
         ):
@@ -167,6 +206,9 @@ class HostedPolicy:
         rules = tuple(RateRule.from_dict(rule) for rule in raw_rules)
         if len({(r.provider, r.model) for r in rules}) != len(rules):
             raise InvalidInputError("Provider/model rules must be distinct.")
+        services = value.get("compatible_services", [])
+        if not isinstance(services, list) or len(services) > MAX_COMPATIBLE_SERVICES:
+            raise InvalidInputError("Hosted policy requires a bounded compatible service list.")
         return cls(
             value["allow_prompt_disclosure"],
             rules,
@@ -174,6 +216,7 @@ class HostedPolicy:
             _integer(value["max_output_tokens"], "Output tokens", 1, 1048576),
             _integer(value["max_timeout_seconds"], "Timeout", 1, 3600),
             _integer(value["max_cost_microunits"], "Cost allowance", 0, 2**53 - 1),
+            tuple(CompatibleService.from_dict(service) for service in services),
         )
 
     @classmethod
@@ -190,7 +233,7 @@ class HostedPolicy:
             ) from None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        result = {
             "schema_version": 1,
             "allow_prompt_disclosure": self.allow_prompt_disclosure,
             "rules": [rule.to_dict() for rule in self.rules],
@@ -199,6 +242,11 @@ class HostedPolicy:
             "max_timeout_seconds": self.max_timeout_seconds,
             "max_cost_microunits": self.max_cost_microunits,
         }
+        if self.compatible_services:
+            result["compatible_services"] = [
+                service.to_dict() for service in self.compatible_services
+            ]
+        return result
 
     @property
     def fingerprint(self) -> str:

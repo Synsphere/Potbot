@@ -439,6 +439,7 @@ class HostedInferenceGateway:
                 ),
                 http_client=self.http_client,
                 authorize=self.policy.authorize,
+                **self.policy.transport_options(),
             )
 
             def record_dispatch() -> None:

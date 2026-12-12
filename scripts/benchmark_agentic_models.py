@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any, cast
 from uuid import UUID, uuid4
 
-from potbot.domain.errors import InvalidInputError, SchemaViolationError
+from potbot.domain.errors import InvalidInputError, SchemaViolationError, ScopeDeniedError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_model_bench import (
     ModelTarget,
@@ -861,6 +861,19 @@ def main(
 ) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     command = parser.add_subparsers(dest="command", required=True)
+    roster = command.add_parser(
+        "export-hosted-models", help="Freeze selected discovered models without running them"
+    )
+    roster.add_argument(
+        "--catalog", required=True, type=Path, help="Saved response from /v1/potbot/models"
+    )
+    roster.add_argument("--provider-policy", required=True, type=Path)
+    roster.add_argument(
+        "--model",
+        action="append",
+        required=True,
+        help="Exact provider/model ID; repeat to select more",
+    )
     for name in ("preflight", "run"):
         group = command.add_parser(name)
         group.add_argument("--suite", type=Path, required=True)
@@ -1005,6 +1018,31 @@ def main(
             raise InvalidInputError("A supervised benchmark must use its frozen primary matrix")
         if hasattr(args, "holdout_release"):
             _check_holdout_paths(args)
+        if args.command == "export-hosted-models":
+            from potbot.evaluation.hosted_benchmark_roster import benchmark_roster
+            from potbot.models.providers.contracts import ProviderAPIError
+            from potbot.models.providers.protocols import parse_json
+
+            limit = 12 * 1024 * 1024
+            with args.catalog.open("rb") as stream:
+                raw = stream.read(limit + 1)
+            if len(raw) > limit:
+                raise InvalidInputError("Benchmark catalogue exceeds its size limit.")
+            try:
+                catalogue = parse_json(raw.decode("utf-8"))
+            except ProviderAPIError:
+                raise InvalidInputError("Benchmark catalogue is not valid JSON.") from None
+
+            print(
+                canonical_json(
+                    benchmark_roster(
+                        catalogue,
+                        args.model,
+                        HostedPolicy.read(args.provider_policy),
+                    )
+                )
+            )
+            return 0
         if args.command == "prepare-holdout-protocol":
             from potbot.evaluation.agentic_holdout import (
                 holdout_release_message,
@@ -1377,6 +1415,9 @@ def main(
             raise InvalidInputError("invalid judge or evidence minimum")
         experiment = _experiment_admission(args, suite, models, variants)
         policy = HostedPolicy.read(args.provider_policy) if args.provider_policy else None
+        from potbot.evaluation.hosted_benchmark_roster import verify_benchmark_roster_policy
+
+        verify_benchmark_roster_policy(models, policy)
         run_id = str(planned_run_id or uuid4())
         destination = args.output_dir / run_id
         if experiment is not None and (
@@ -1437,6 +1478,7 @@ def main(
         return 0 if report["execution"]["status"] == "completed" else 2
     except (
         InvalidInputError,
+        ScopeDeniedError,
         SchemaViolationError,
         ValueError,
         OSError,

@@ -291,6 +291,8 @@ def prepare_frontend(root: Path | None = None) -> Path:
 def frontend_environment(
     config: ServiceConfig, store: CredentialStore | None = None
 ) -> dict[str, str]:
+    from potbot.core_runtime import UI_ORIGIN
+
     store = store or CredentialStore(credential_profile())
     access = store.get("api.access_token")
     password = store.get("ui.password")
@@ -301,7 +303,7 @@ def frontend_environment(
     host = f"[{config.host}]" if ":" in config.host else config.host
     env.update(
         {
-            "POTBOT_UI_PUBLIC_ORIGIN": "http://127.0.0.1:3100",
+            "POTBOT_UI_PUBLIC_ORIGIN": UI_ORIGIN,
             "POTBOT_UI_PASSWORD": password,
             "POTBOT_UI_COOKIE_SECRET": secret,
             "POTBOT_UI_BACKEND_URL": f"http://{host}:{config.port}",

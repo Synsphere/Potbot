@@ -29,9 +29,13 @@ export default function RemoteApisSetup() {
       const response = await fetch("/api/ui/setup/apis", {
         credentials: "same-origin", cache: "no-store", headers: scopes(id),
       });
+      if (response.status === 403) {
+        setNotice("The backend did not authorize credential setup. Restart managed Potbot, or check the API origin and setup capability in a manual deployment.");
+        return;
+      }
       if (!response.ok) throw new Error("API setup unavailable");
       const data = await response.json() as Catalog;
-      if (data.workspaceId !== id || !Array.isArray(data.providers) || data.providers.length !== 5)
+      if (data.workspaceId !== id || !Array.isArray(data.providers))
         throw new Error("Unexpected setup response");
       setCatalog(data); setNotice("");
     } catch { setNotice("Cannot load remote API credentials. Check operator login and backend setup access."); }
@@ -57,22 +61,40 @@ export default function RemoteApisSetup() {
       setNotice("Enter a valid API key containing 1–4096 visible ASCII characters."); return;
     }
     if (method === "DELETE" && !window.confirm(`Remove the saved ${provider.label} API credential from the native OS vault?`)) return;
-    if (method === "PUT" && provider.configured && !window.confirm(`Rotate the saved ${provider.label} API credential?`)) return;
-    if (method === "POST" && !window.confirm(`Test ${provider.label} using a read-only provider models request?`)) return;
+    if (method === "PUT" && !window.confirm(`${provider.configured ? "Rotate" : "Save"} the ${provider.label} API credential and discover models with a read-only request?`)) return;
+    if (method === "POST" && !window.confirm(`Refresh the ${provider.label} model roster with a read-only provider request?`)) return;
     const origin = window.location.origin;
-    const endpoint = `/api/ui/setup/apis/${provider.id}${method === "POST" ? "/test" : ""}`;
-    setBusy(provider.id); setNotice(method === "POST" ? "Checking provider connectivity…" : "Saving credential change…");
+    const endpoint = `/api/ui/setup/apis/${provider.id}`;
+    const headers = { ...scopes(workspace), "Content-Type": "application/json", "Origin": origin };
+    async function discover(prefix = "") {
+      setNotice(`${prefix}Discovering models…`);
+      try {
+        const response = await fetch(`${endpoint}/test`, { method: "POST", credentials: "same-origin",
+          headers, body: JSON.stringify({ confirm: true }) });
+        if (!response.ok) throw new Error("Discovery failed");
+        const outcome = await response.json() as { verified?: boolean; status?: string;
+          modelCount?: number; catalogUpdated?: boolean };
+        if (!outcome.verified) {
+          setNotice(`${prefix}${provider.label}: model discovery failed (${outcome.status || "unavailable"}).`);
+        } else if (outcome.catalogUpdated) {
+          setNotice(`${prefix}${provider.label}: ${outcome.modelCount ?? 0} models reported; the workspace roster is updated.`);
+        } else {
+          setNotice(`${prefix}${provider.label}: ${outcome.modelCount ?? 0} models reported, but the workspace roster was not updated.`);
+        }
+      } catch { setNotice(`${prefix}${provider.label}: could not refresh the model roster. Use Refresh models to try again.`); }
+    }
+    setBusy(provider.id); setNotice("Saving credential change…");
     try {
-      const response = await fetch(endpoint, { method, credentials: "same-origin",
-        headers: { ...scopes(workspace), "Content-Type": "application/json", "Origin": origin },
-        body: JSON.stringify(method === "PUT" ? { key, confirm: true, replace: provider.configured } : { confirm: true }),
+      if (method === "POST") { await discover(); return; }
+      const response = await fetch(endpoint, { method, credentials: "same-origin", headers,
+        body: JSON.stringify(method === "PUT" ? { key, confirm: true,
+          replace: provider.configured || provider.status === "invalid_vault" } : { confirm: true }),
       });
       if (!response.ok) throw new Error("Operation failed");
-      const outcome = await response.json() as { verified?: boolean; status?: string };
       setSecrets(prev => ({ ...prev, [provider.id]: "" }));
-      if (method === "POST") setNotice(outcome.verified ? `${provider.label}: metadata connection successful.` :
-        `${provider.label}: connection result ${outcome.status || "unavailable"}.`);
-      else { await load(workspace); setNotice(method === "PUT" ? "API credential saved in the native vault." : "Credential removed from the native vault."); }
+      await load(workspace);
+      if (method === "PUT") await discover("API credential saved. ");
+      else setNotice("Credential removed from the native vault.");
     } catch { setNotice("Provider operation failed. No credential value was returned; reload status before retrying."); }
     finally { setBusy(""); }
   }
@@ -86,7 +108,7 @@ export default function RemoteApisSetup() {
     </header>
     <section className={styles.toolbar} aria-label="Credential profile and workspace">
       <label>Authorized workspace
-        <select value={workspace} onChange={e => { setWorkspace(e.target.value); setSecrets({}); void load(e.target.value); }}>
+        <select value={workspace} disabled={busy !== ""} onChange={e => { setWorkspace(e.target.value); setSecrets({}); void load(e.target.value); }}>
           {workspaces.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
         </select>
       </label>
@@ -113,14 +135,15 @@ export default function RemoteApisSetup() {
         <div className={styles.actions}>
           <button type="button" disabled={!provider.editable || busy !== ""} onClick={() => void act(provider, "PUT")}>
             {provider.configured ? "Rotate key" : "Save key"}</button>
-          <button type="button" disabled={!provider.configured || busy !== ""} onClick={() => void act(provider, "POST")}>Test connection</button>
+          <button type="button" disabled={!provider.configured || busy !== ""} onClick={() => void act(provider, "POST")}>Refresh models</button>
           <button type="button" className={styles.danger} disabled={!provider.configured || !provider.editable || busy !== ""}
             onClick={() => void act(provider, "DELETE")}>Remove</button>
         </div>
       </article>)}
     </section>
     <footer className={styles.footer}>
-      <p>A configured API key does not automatically permit model generation. Potbot's separate provider/model disclosure and budget policies still apply. Connection tests use metadata-only model listing requests.</p>
+      <p>Saving a key or refreshing models sends a metadata-only request, not a prompt. Discovered models appear in the workspace catalogue. Separate provider policy, role and budget rules still control inference.</p>
+      <p>Register custom OpenAI-compatible endpoints in the operator's provider policy before configuring their keys here.</p>
       <p>For headless services, set provider environment variables directly. Environment overrides are visible here but cannot be edited through this page.</p>
     </footer>
   </main>;

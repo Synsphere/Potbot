@@ -117,11 +117,67 @@ requests, job records or exception messages. Provider error bodies can contain
 prompt text or credentials, so errors expose only a stable local classification,
 HTTP status, retryability and whether dispatch may have occurred.
 
-Every destination is fixed in the provider adapter. Requests cannot supply an
-arbitrary base URL. Production HTTP clients verify TLS, ignore environment proxy
+Built-in destinations are fixed in the provider adapter. Compatible destinations
+come only from the operator policy, never from a browser or job request.
+Production HTTP clients verify TLS, ignore environment proxy
 configuration, disable redirects and disable implicit transport retries. Explicit
 catalogue reads use the fixed provider metadata endpoint and require the matching
 credential; they do not send prompts or repository content.
+
+### Connect an OpenAI-compatible service
+
+Add a `compatible_services` array to the installed hosted provider policy. Keep
+`allow_prompt_disclosure` unchanged if you only want discovery. For example, add:
+
+```json
+"compatible_services": [
+  {"id": "compatible-team", "base_url": "https://models.example.org/v1"}
+]
+```
+
+Use a different `compatible-…` ID and key for each service. The URL is the API
+root (including any version or gateway prefix), not the `/models` endpoint.
+Only HTTPS or HTTP on literal `127.0.0.1`/`[::1]` is allowed. Do not include
+user information, a key, query parameters, or a fragment in the URL. Register
+only endpoints you trust to receive the service credential and any explicitly
+authorized prompts. This adapter uses Bearer authentication and non-streaming
+upstream Chat Completions. It defaults to `max_tokens`; set
+`"output_limit_field": "max_completion_tokens"` if the service requires it.
+The direct compatibility gateway requires reported token usage for a successful
+response; a missing usage record is not treated as zero.
+
+Once the service loads the policy, open **Remote API credentials**, save the key
+for the new service, and confirm discovery. The workbench then requests
+`GET <base_url>/models` without prompt content and adds the result to the
+workspace catalogue. **Refresh models** repeats only the metadata request. A
+failed listing does not undo a saved key. Operators can also save the key in an
+interactive terminal (`potbot credentials service-set --name
+providers.compatible-team`) and trigger discovery with the UI or the existing
+`POST /v1/providers/compatible-team/models/discover` API. For headless setups,
+the equivalent environment variable is `POTBOT_COMPATIBLE_TEAM_API_KEY`.
+
+The workbench and `GET /v1/potbot/models` show discoveries even when inference
+is disabled. Discovery is cached per workspace and must be refreshed after cache
+expiry or service restart. To enter the compatibility API's selectable roster,
+a compatible model must be in the discovered list and have disclosure enabled
+and an **exact** provider/model rate rule; wildcard rules are not accepted for
+compatible services. An eligible model appears in the
+OpenAI-compatible `/v1/models` as `compatible-team/<model-id>`. The `reasoning`
+role also makes it eligible for Potbot's general reasoning router. Discovery does
+not qualify native structured/checked reasoning or establish capability, pricing,
+or benchmark quality.
+
+To benchmark, save the authenticated `GET /v1/potbot/models` response, then
+export only the exact discovered model IDs you intend to test:
+
+```powershell
+python scripts/benchmark_agentic_models.py export-hosted-models --catalog roster.json --provider-policy policy.json --model compatible-team/vendor/model > benchmark-models.json
+```
+
+Use PowerShell 7 (or another shell that redirects UTF-8), and pass the output to
+benchmark `preflight` or `run` with `--models`. The export does not make a network
+request. A paid run still requires the same policy, explicit prompt-disclosure
+and paid opt-ins, and call and cost caps.
 
 ## Streaming and accounting
 

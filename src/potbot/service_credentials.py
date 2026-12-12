@@ -7,6 +7,7 @@ from collections.abc import Mapping
 
 from potbot.credentials import CredentialStore, credential_profile
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
+from potbot.models.compatible_services import compatible_credential_variable
 
 PROVIDER_ENVIRONMENT = {
     "anthropic": "ANTHROPIC_API_KEY",
@@ -15,6 +16,10 @@ PROVIDER_ENVIRONMENT = {
     "gemini": "GEMINI_API_KEY",
     "evolink": "EVOLINK_API_KEY",
 }
+
+
+def provider_credential_variable(provider: str) -> str:
+    return PROVIDER_ENVIRONMENT.get(provider) or compatible_credential_variable(provider)
 
 
 class ServiceCredentials:
@@ -34,9 +39,7 @@ class ServiceCredentials:
             name, variable = "api.access_token", "POTBOT_API_TOKEN"
         elif reference.startswith("secret://providers/"):
             provider = reference.removeprefix("secret://providers/")
-            if provider not in PROVIDER_ENVIRONMENT:
-                raise InvalidInputError("Unknown provider credential reference.")
-            name, variable = f"providers.{provider}", PROVIDER_ENVIRONMENT[provider]
+            name, variable = f"providers.{provider}", provider_credential_variable(provider)
         else:
             raise InvalidInputError("Unknown service credential reference.")
         value = self.environment.get(variable)

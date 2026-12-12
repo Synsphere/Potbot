@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from uuid import UUID
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
+from potbot.models.compatible_services import CompatibleService, is_compatible_provider
 from potbot.models.providers.contracts import (
     CATALOG_ORIGINS,
     OLLAMA_CPU_PROVIDER,
@@ -31,6 +32,7 @@ from potbot.models.providers.protocols import (
     parse_json,
     request_body,
 )
+from potbot.tools.secrets import CaptureRedactor
 
 if TYPE_CHECKING:
     import httpx
@@ -216,6 +218,7 @@ class HostedProviderClient:
         *,
         http_client: httpx.Client | None = None,
         authorize: Callable[[ProviderRequest], None] | None = None,
+        compatible_service: Callable[[str], CompatibleService] | None = None,
     ) -> None:
         try:
             import httpx
@@ -236,12 +239,27 @@ class HostedProviderClient:
         self._owns_client = http_client is None
         self._secret_resolver = secret_resolver
         self._authorize = authorize
+        self._compatible_service = compatible_service
         self._lock = threading.Lock()
         self._active: dict[UUID, tuple[threading.Event, httpx.Response | None]] = {}
 
     def close(self) -> None:
         if self._owns_client:
             self._client.close()
+
+    def _service(self, provider: str) -> CompatibleService | None:
+        if not is_compatible_provider(provider):
+            return None
+        if self._compatible_service is None:
+            raise ScopeDeniedError(
+                "This OpenAI-compatible service is not registered in operator policy."
+            )
+        service = self._compatible_service(provider)
+        if service.id != provider:
+            raise ScopeDeniedError(
+                "OpenAI-compatible service identity does not match operator policy."
+            )
+        return service
 
     def _headers(self, provider: str, *, sse: bool = False) -> dict[str, str]:
         try:
@@ -301,6 +319,7 @@ class HostedProviderClient:
         if self._authorize is None:
             raise ScopeDeniedError("Hosted generation requires a controller disclosure policy.")
         self._authorize(request)
+        service = self._service(request.selection.provider)
         signal = threading.Event()
         with self._lock:
             if operation_id in self._active:
@@ -326,7 +345,25 @@ class HostedProviderClient:
                 )
                 return
             path, body = request_body(request)
+            if service is not None:
+                url = service.base_url + "/chat/completions"
+                # The minimal compatible route need not implement stream_options.
+                # A JSON response can still report usage using the standard fields.
+                body["stream"] = False
+                body.pop("stream_options", None)
+                body.pop("max_completion_tokens", None)
+                body[service.output_limit_field] = request.max_output_tokens
+            else:
+                url = request.selection.origin + path
             headers = self._headers(request.selection.provider, sse=True)
+            protected = None
+            if service is not None:
+                headers["Accept"] = "application/json"
+                protected = CaptureRedactor((headers["Authorization"].removeprefix("Bearer "),))
+                if any(pattern in request.disclosure_bytes for pattern in protected.patterns):
+                    raise ScopeDeniedError(
+                        "A service credential cannot be disclosed in a model prompt."
+                    )
             if request.selection.protocol == "messages":
                 headers["anthropic-version"] = "2023-06-01"
             check()
@@ -341,7 +378,7 @@ class HostedProviderClient:
             dispatched = True
             with self._client.stream(
                 "POST",
-                request.selection.origin + path,
+                url,
                 headers=headers,
                 json=body,
                 timeout=timeout,
@@ -370,8 +407,14 @@ class HostedProviderClient:
                 assert protocol is not None
                 content_type = response.headers.get("content-type", "").split(";", 1)[0].strip()
                 if content_type == "application/json":
-                    events = decode_document(protocol, parse_json(b"".join(chunks())), request_id)
-                elif content_type == "text/event-stream":
+                    document = parse_json(b"".join(chunks()))
+                    if protected is not None and (
+                        protected.redact_metadata(document) != document
+                        or protected.redact_metadata(request_id) != request_id
+                    ):
+                        raise ProviderAPIError("protected_provider_response", dispatched=True)
+                    events = decode_document(protocol, document, request_id)
+                elif content_type == "text/event-stream" and service is None:
                     decoder = StreamDecoder(protocol, request_id)
 
                     def streamed() -> Iterator[ProviderEvent]:
@@ -407,7 +450,7 @@ class HostedProviderClient:
                         return
                 if not completed:
                     raise ProviderAPIError("incomplete_provider_stream", dispatched=True)
-        except ProviderAPIError:
+        except (ProviderAPIError, ScopeDeniedError):
             raise
         except self._httpx.TimeoutException:
             raise ProviderAPIError(
@@ -442,8 +485,10 @@ class HostedProviderClient:
         if provider == OLLAMA_CPU_PROVIDER:
             raise ScopeDeniedError("Local models must be pinned in operator policy.")
         deadline = time.monotonic() + 60
+        service = self._service(provider)
         headers = self._headers(provider)
         path = "/v1beta/models" if provider == "gemini" else "/v1/models"
+        url = service.base_url + "/models" if service else CATALOG_ORIGINS[provider] + path
         params: dict[str, str | int] = (
             {"pageSize": 1000}
             if provider == "gemini"
@@ -458,7 +503,7 @@ class HostedProviderClient:
                     raise ProviderAPIError("model_catalog_deadline_exceeded", dispatched=True)
                 with self._client.stream(
                     "GET",
-                    CATALOG_ORIGINS[provider] + path,
+                    url,
                     headers=headers,
                     params=params,
                     timeout=min(15, remaining),

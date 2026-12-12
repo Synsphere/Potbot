@@ -48,6 +48,19 @@ SERVICE_CREDENTIAL_NAMES = (
     "ui.password_confirmed",
 )
 _NAMES = {"postgres.application", "postgres.admin", *SERVICE_CREDENTIAL_NAMES}
+
+
+def _is_compatible_credential(name: str) -> bool:
+    from potbot.models.compatible_services import is_compatible_provider
+
+    return name.startswith("providers.") and is_compatible_provider(name.removeprefix("providers."))
+
+
+def _validate_service_credential(name: str) -> None:
+    if name not in SERVICE_CREDENTIAL_NAMES and not _is_compatible_credential(name):
+        raise InvalidInputError("Unknown service credential name.")
+
+
 _MCP_TOKEN_NAME = re.compile(r"mcp\.oauth\.[a-f0-9]{64}\Z")
 _REMOTE_SSH_NAME = re.compile(
     r"remote_nodes\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.ssh\Z"
@@ -174,6 +187,7 @@ class CredentialStore:
             name not in _NAMES
             and not _MCP_TOKEN_NAME.fullmatch(name)
             and not _REMOTE_SSH_NAME.fullmatch(name)
+            and not _is_compatible_credential(name)
         ):
             raise InvalidInputError("Unknown credential name.")
         return f"{self.profile}:{name}"
@@ -474,7 +488,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     for name in ("service-set", "service-delete"):
         command = commands.add_parser(name)
-        command.add_argument("--name", required=True, choices=SERVICE_CREDENTIAL_NAMES)
+        command.add_argument("--name", required=True)
     for name in ("set", "delete"):
         command = commands.add_parser(name)
         command.add_argument("--purpose", choices=tuple(_PURPOSE_ENV), default="application")
@@ -505,6 +519,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 0
         elif args.command == "service-set":
+            _validate_service_credential(args.name)
             value = _hidden_prompt(f"Value for {args.name} (hidden): ")
             if any(not 33 <= ord(char) <= 126 for char in value):
                 raise InvalidInputError(
@@ -515,6 +530,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             store.set(args.name, value)
             result = {"profile": store.profile, "name": args.name, "saved": True}
         elif args.command == "service-delete":
+            _validate_service_credential(args.name)
             result = {
                 "profile": store.profile,
                 "name": args.name,
