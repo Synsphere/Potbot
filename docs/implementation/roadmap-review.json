@@ -98420,7 +98420,7 @@
       "data_evidence": [
         {
           "path": "examples/registry/curated-capabilities.json",
-          "sha256": "c1abec1cccef6c94fbb10c4db51e17e2b4300ec55d0356e3d6323393e91a14bc",
+          "sha256": "9cebb07ed99b033156e9a331e31d411a8482ce382e56d3e67931ee35b71f997c",
           "basis": "Twenty source-only inspection profiles with exact retained implementation evidence and optional profiles explicitly unavailable; no bundled executable distribution."
         },
         {
