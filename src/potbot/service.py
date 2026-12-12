@@ -521,6 +521,7 @@ _XPRA_STARTUP_FAILURES = {
     "database-firewall-declined",
     "database-firewall-failed",
     "database-failed",
+    "wsl-preparation-failed",
 }
 
 
@@ -620,7 +621,7 @@ def _supervise(config: ServiceConfig) -> int:
                 signal.signal(signum, previous)
 
 
-def _prepare_windows(config: ServiceConfig, token: str, lease: Any) -> Any:
+def _begin_windows(config: ServiceConfig, token: str) -> queue.Queue[tuple[bool, Any]]:
     """Allow stop to exit a Windows supervisor during lengthy WSL preparation.
 
     The worker is daemonized, and both job and instance lease stay alive until
@@ -637,6 +638,12 @@ def _prepare_windows(config: ServiceConfig, token: str, lease: Any) -> Any:
             result.put((False, error))
 
     threading.Thread(target=prepare, daemon=True).start()
+    return result
+
+
+def _prepare_windows(config: ServiceConfig, token: str, lease: Any) -> Any:
+    """Operator-bound installations require preparation before other children."""
+    result = _begin_windows(config, token)
     while True:
         lease.check_stop()
         try:
@@ -686,11 +693,16 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     xpra_policy: Path | None = None
     xpra_token: str | None = None
     xpra_home: Path | None = None
+    pending: queue.Queue[tuple[bool, Any]] | None = None
     xpra_remote_command: tuple[str, ...] | None = None
     xpra_remote_environment: dict[str, str] | None = None
     if config.frontend_enabled:
         xpra_token = secrets.token_urlsafe(48)
-        if os.name == "nt":
+        if os.name == "nt" and config.operator_manifest is None:
+            # Home's Windows API and hosted jobs do not use the WSL operator.
+            # Admit the bridge only after its signed preparation succeeds.
+            pending = _begin_windows(config, xpra_token)
+        elif os.name == "nt":
             remote = _prepare_windows(config, xpra_token, lease)
             xpra_remote_command = remote.command
             xpra_remote_environment = remote.environment
@@ -777,7 +789,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         assert xpra_token is not None
         if xpra_remote_command is not None:
             commands["xpra"] = list(xpra_remote_command)
-        else:
+        elif pending is None:
             from potbot.core_runtime import UI_BROWSER_ORIGINS
 
             assert xpra_policy is not None and xpra_home is not None
@@ -881,7 +893,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
 
         if xpra_remote_environment is not None:
             child_envs["xpra"] = xpra_remote_environment
-        else:
+        elif pending is None:
             xpra_env = dict(env)
             xpra_env["POTBOT_XPRA_BRIDGE_TOKEN"] = xpra_token
             xpra_env["POTBOT_GUI_AUDIT_REQUIRED"] = "1"
@@ -890,7 +902,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         frontend_env.update(frontend_bridge_environment(config, xpra_token))
         child_envs["frontend"] = frontend_env
     threads: list[threading.Thread] = []
-    xpra_stage = "starting"
+    xpra_stage = "wsl-preparing" if pending is not None else "starting"
     xpra_failures = 0
     xpra_started = 0.0
     xpra_blocked = False
@@ -914,6 +926,21 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     debugger_exit_reported = False
     try:
         while not stopped.is_set():
+            if pending is not None and not pending.empty():
+                succeeded, prepared = pending.get_nowait()
+                pending = None
+                lease.check_stop()
+                if succeeded:
+                    commands["xpra"] = list(prepared.command)
+                    child_envs["xpra"] = prepared.environment
+                else:
+                    xpra_stage = "wsl-preparation-failed"
+                    xpra_blocked = True
+                    events.emit(
+                        "service.xpra_blocked",
+                        reason=type(prepared).__name__,
+                        recovery_required=True,
+                    )
             for name, command in commands.items():
                 previous = children.get(name)
                 if name == "xpra" and xpra_blocked:

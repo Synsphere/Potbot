@@ -162,17 +162,27 @@ test "$VERSION_ID" = 24.04
 export DEBIAN_FRONTEND=noninteractive
 
 progress "ubuntu-repositories"
-apt-get update
-apt-get install --yes --no-install-recommends software-properties-common
-command -v add-apt-repository >/dev/null
-add-apt-repository --yes universe
-apt-get update
-
-progress "core-packages"
-apt-get install --yes --no-install-recommends \
-  ca-certificates curl python3.12 python3.12-venv python3.12-dev \
-  xauth bubblewrap uidmap libseccomp2 strace build-essential python3-dbus-next \
-  skopeo umoci jq util-linux xserver-xorg-video-dummy python3-gi-cairo libx264-164
+# An already provisioned guest must boot without working package mirrors.
+core_packages="ca-certificates curl python3.12 python3.12-venv python3.12-dev
+  xauth bubblewrap uidmap libseccomp2 strace build-essential python3-dbus-next
+  skopeo umoci jq util-linux xserver-xorg-video-dummy python3-gi-cairo libx264-164"
+core_installed() {
+  statuses="$(dpkg-query -W -f='${db:Status-Status}\n' "$@" 2>/dev/null)" || return 1
+  test "$(printf '%s\n' "$statuses" | grep -cx installed)" -eq "$#"
+}
+if ! core_installed $core_packages; then
+  apt-get -o Acquire::Retries=3 update
+  apt-get install --yes --no-install-recommends software-properties-common
+  command -v add-apt-repository >/dev/null
+  add-apt-repository --yes universe
+  apt-get -o Acquire::Retries=3 update
+  progress "core-packages"
+  apt-get install --yes --no-install-recommends $core_packages
+  core_installed $core_packages
+else
+  progress "core-packages"
+  echo "[Potbot WSL] required Ubuntu packages already installed" >&2
+fi
 
 progress "xpra-packages"
 xpra_version="6.5.5-r0-1"
