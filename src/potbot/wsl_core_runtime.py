@@ -1240,6 +1240,25 @@ def _core_stage(stage: str) -> None:
     print("POTBOT_CORE_STAGE=" + stage, flush=True)
 
 
+def _await_operator(
+    operator: subprocess.Popen[Any], attachment: Any, stopped: threading.Event
+) -> None:
+    """Allow cold imports and history recovery before the first attestation."""
+    deadline = time.monotonic() + 120
+    while True:
+        _check_core_stop(stopped)
+        if operator.poll() is not None:
+            raise CapabilityUnavailableError("Managed WSL operator exited during startup")
+        try:
+            attachment.require_healthy()
+            return
+        except CapabilityUnavailableError:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise
+            stopped.wait(min(0.25, remaining))
+
+
 def _await_xpra(
     process: subprocess.Popen[Any], workspace: UUID, token: str, stopped: threading.Event
 ) -> None:
@@ -1380,17 +1399,7 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
             stdin=subprocess.DEVNULL,
         )
         _core_stage("operator-health")
-        for _ in range(100):
-            _check_core_stop(stopped)
-            if operator.poll() is not None:
-                raise CapabilityUnavailableError("Managed WSL operator exited during startup")
-            try:
-                if attachment.healthy():
-                    break
-            except Exception:
-                pass
-            stopped.wait(0.1)
-        attachment.require_healthy()
+        _await_operator(operator, attachment, stopped)
         _check_core_stop(stopped)
         _core_stage("xpra-starting")
         xpra = subprocess.Popen(
