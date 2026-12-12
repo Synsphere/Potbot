@@ -85,7 +85,8 @@ def _case(
         workspace_root=home,
         sandbox_root=home,
         environment={"HOME": "/home"},
-        timeout_ms=15000,
+        # A cold image on slow storage can spend most of this interval in I/O.
+        timeout_ms=60_000,
         memory_bytes=1024**3,
         cpu_seconds=15,
         max_output_bytes=8192,

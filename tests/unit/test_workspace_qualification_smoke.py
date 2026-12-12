@@ -73,6 +73,8 @@ def test_negative_case_is_never_confused_with_failed_sandbox_launch(
 ) -> None:
     class FakeSupervisor:
         def run(self, request: object) -> SimpleNamespace:
+            assert request.timeout_ms == 60_000
+            assert request.cpu_seconds == 15
             return case
 
     module = _qualifier()
