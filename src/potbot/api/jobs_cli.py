@@ -270,6 +270,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = hosted_gateway(database).reconcile(context, args.invocation_id, actual=actual)
         else:
             from potbot.api.observability import EventLogger
+            from potbot.controller.home_coding import HomeCoding
             from potbot.controller.job_runner import HostedJobRunner
             from potbot.controller.remote_cog_config import configured_job_cogs
             from potbot.persistence.database import DATABASE_INTERRUPTION_ERRORS
@@ -289,12 +290,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if os.environ.get("POTBOT_LOG_CONTENT") == "1"
                 else (),
             )
+            if policy is None:
+                raise InvalidInputError("Worker requires a provider policy")
             with configured_job_cogs(database, context) as native_cogs:
                 runner = HostedJobRunner(
                     service,
                     hosted_gateway(database, policy, worker_credentials),
                     logger=logger,
                     native_cogs=native_cogs,
+                    coding=HomeCoding(database, policy),
                     lease_seconds=150,
                     job_types=tuple(args.job_type) if args.job_type is not None else None,
                     operation_setup_token=lambda: worker_credentials.store.get("api.setup_token"),

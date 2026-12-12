@@ -285,6 +285,7 @@ def test_every_committed_python_path_has_an_explicit_source_inventory_owner():
         for name in (
             "core_runtime.py",
             "desktop.py",
+            "desktop_coding.py",
             "desktop_state.py",
             "desktop_inventory.py",
             "instance.py",

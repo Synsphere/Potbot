@@ -84,7 +84,7 @@ def _case(
         cwd=home,
         workspace_root=home,
         sandbox_root=home,
-        environment={"HOME": "/home"},
+        environment={},  # The shared image assigns the guest home.
         # A cold image on slow storage can spend most of this interval in I/O.
         timeout_ms=60_000,
         memory_bytes=1024**3,

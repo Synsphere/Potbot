@@ -10,7 +10,6 @@ import pytest
 
 from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_session_leases import BrowserSessionCoordinator
-from potbot.tools.isolation import IsolationLaunch
 from potbot.tools.xpra_app_sessions import AppRecipe, XpraApplicationSupervisor, _App
 
 
@@ -120,6 +119,8 @@ def test_private_xpra_retirement_requires_confirmed_stop():
 
 
 def test_agent_launch_uses_private_pool_not_shared_xpra(monkeypatch):
+    from tests.fixtures.isolated_process import simulated_launch
+
     host, app, agent, _retired = service(exited=True)
     host._apps = {}
     host._group_ids = set()
@@ -128,7 +129,7 @@ def test_agent_launch_uses_private_pool_not_shared_xpra(monkeypatch):
     called = []
     host.agent_displays.prepare = lambda agent_id, **options: (
         called.append((agent_id, options))
-        or IsolationLaunch(("qualified-bwrap",), (options["status_fd"],), "b" * 64)
+        or simulated_launch(options["argv"], options["status_fd"])
     )
     host.backend = SimpleNamespace(
         server=SimpleNamespace(environment=lambda: {"DISPLAY": ":411"}),

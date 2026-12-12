@@ -93,7 +93,7 @@
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/repository.py",
-            "sha256": "300edde12beec8c87e3200270470e6dc513a6231615e0c29190a4637756aeef4"
+            "sha256": "ea86ef99474b172e960ec2484919a9688bf6c1bd65538bc7fcac37ab3ce72262"
           }
         ],
         "profileState": "source_only",
@@ -197,7 +197,7 @@
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/repository.py",
-            "sha256": "300edde12beec8c87e3200270470e6dc513a6231615e0c29190a4637756aeef4"
+            "sha256": "ea86ef99474b172e960ec2484919a9688bf6c1bd65538bc7fcac37ab3ce72262"
           }
         ],
         "profileState": "source_only",
@@ -680,7 +680,7 @@
     {
       "canonicalId": "potbot.remote_debugging",
       "kind": "tool",
-      "version": "333f18d12fbb1ad8fde26314f392559d1054c011",
+      "version": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
       "name": "Remote debug profile",
       "description": "Inspect a remote process, remote breakpoint or remote Python debugger and gdbserver compatibility.",
       "publisher": {
@@ -711,11 +711,11 @@
       },
       "manifest": {
         "profile": "remote_debugging",
-        "sourceCommit": "333f18d12fbb1ad8fde26314f392559d1054c011",
+        "sourceCommit": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "e005fe34c9233c1f923e8bfa42c51b48cf732927a24b1553d89cbf21f5dc561c"
+            "sha256": "4ed6c1f70369ef482ca15ff25ecb12817174c086b4a0b57e9644d86390b79469"
           }
         ],
         "profileState": "planned_unavailable",
@@ -731,7 +731,7 @@
     {
       "canonicalId": "potbot.hardware_debugging",
       "kind": "tool",
-      "version": "333f18d12fbb1ad8fde26314f392559d1054c011",
+      "version": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
       "name": "Hardware debug profile",
       "description": "Inspect hardware breakpoint, board probe, JTAG, SWD and firmware debugging requirements.",
       "publisher": {
@@ -762,11 +762,11 @@
       },
       "manifest": {
         "profile": "hardware_debugging",
-        "sourceCommit": "333f18d12fbb1ad8fde26314f392559d1054c011",
+        "sourceCommit": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "e005fe34c9233c1f923e8bfa42c51b48cf732927a24b1553d89cbf21f5dc561c"
+            "sha256": "4ed6c1f70369ef482ca15ff25ecb12817174c086b4a0b57e9644d86390b79469"
           }
         ],
         "profileState": "planned_unavailable",
@@ -782,7 +782,7 @@
     {
       "canonicalId": "potbot.android_inspection",
       "kind": "tool",
-      "version": "333f18d12fbb1ad8fde26314f392559d1054c011",
+      "version": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
       "name": "Android inspection profile",
       "description": "Inspect Android screen, ADB and mobile emulator or Android application requirements.",
       "publisher": {
@@ -813,11 +813,11 @@
       },
       "manifest": {
         "profile": "android_inspection",
-        "sourceCommit": "333f18d12fbb1ad8fde26314f392559d1054c011",
+        "sourceCommit": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "e005fe34c9233c1f923e8bfa42c51b48cf732927a24b1553d89cbf21f5dc561c"
+            "sha256": "4ed6c1f70369ef482ca15ff25ecb12817174c086b4a0b57e9644d86390b79469"
           }
         ],
         "profileState": "planned_unavailable",
@@ -833,7 +833,7 @@
     {
       "canonicalId": "potbot.apple_inspection",
       "kind": "tool",
-      "version": "333f18d12fbb1ad8fde26314f392559d1054c011",
+      "version": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
       "name": "Apple inspection profile",
       "description": "Inspect iOS, iPhone, Apple host, macOS application and Xcode requirements.",
       "publisher": {
@@ -864,11 +864,11 @@
       },
       "manifest": {
         "profile": "apple_inspection",
-        "sourceCommit": "333f18d12fbb1ad8fde26314f392559d1054c011",
+        "sourceCommit": "a7d7a51252cc9a053854868cdf69815b555ee6fd",
         "sourceEvidence": [
           {
             "path": "src/potbot/tools/inventory.py",
-            "sha256": "e005fe34c9233c1f923e8bfa42c51b48cf732927a24b1553d89cbf21f5dc561c"
+            "sha256": "4ed6c1f70369ef482ca15ff25ecb12817174c086b4a0b57e9644d86390b79469"
           }
         ],
         "profileState": "planned_unavailable",

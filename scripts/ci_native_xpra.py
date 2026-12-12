@@ -454,6 +454,13 @@ def main():
     gui_home.mkdir(mode=0o700)
     accounts = []
     display = apps = protocol = None
+    from contextlib import ExitStack
+    from runpy import run_path
+
+    assignment = ExitStack()
+    assigned_target = run_path(str(Path(__file__).with_name("ci_remote_assignment.py")))[
+        "assigned_target"
+    ]
     unit = "potbot-nr-" + node.hex[:16] + "-gui.service"
     sessions = []
 
@@ -679,8 +686,21 @@ window.mainloop()
             )
             for index, label in enumerate(("one", "two"))
         )
+        source_workspace, source_node = uuid4(), uuid4()
+        control = assignment.enter_context(
+            assigned_target(
+                project,
+                worker,
+                workspace,
+                node,
+                source_workspace,
+                source_node,
+                profile.value["environment_sha256"],
+            )
+        )
         executor = SystemdNativeExecutor(
             EffectJournal(root / "spool"),
+            control=control,
             workspace_id=workspace,
             project_root=project,
             account=worker.pw_name,
@@ -703,8 +723,8 @@ window.mainloop()
                 "lease": {
                     "schema": "potbot.remote-control-lease/1",
                     "leaseId": str(uuid4()),
-                    "sourceWorkspaceId": str(uuid4()),
-                    "sourceNodeId": str(uuid4()),
+                    "sourceWorkspaceId": str(source_workspace),
+                    "sourceNodeId": str(source_node),
                     "targetWorkspaceId": str(workspace),
                     "targetNodeId": str(node),
                     "principalId": str(uuid4()),
@@ -837,6 +857,7 @@ window.mainloop()
                 timeout=15,
             )
         subprocess.run(["/usr/bin/systemctl", "stop", unit], capture_output=True, timeout=15)
+        assignment.close()
         for user in reversed(accounts):
             assert (
                 subprocess.run(

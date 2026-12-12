@@ -204,7 +204,17 @@ def application(args: argparse.Namespace) -> FastAPI:
         )
         from potbot.api.ui_api_setup import ApiSetupCredentials
         from potbot.api.ui_checked_reasoning import register_checked_reasoning_routes
+        from potbot.api.ui_coding import register_coding_routes
         from potbot.api.ui_tool_upgrades import register_tool_upgrade_routes
+        from potbot.controller.home_coding import HomeCoding
+
+        register_coding_routes(
+            app,
+            HomeCoding(database, policy),
+            authenticate,
+            settings.allowed_origins,
+            context.workspace_id,
+        )
 
         setup_authorizer = ApiSetupCredentials(credentials).authorize_setup
         register_checked_reasoning_routes(

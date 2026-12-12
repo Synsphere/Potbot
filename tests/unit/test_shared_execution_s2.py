@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -19,7 +20,7 @@ from potbot.domain.errors import (
 )
 from potbot.domain.execution import ToolDefinition, ToolRegistry
 from potbot.tools.gateway import ToolGateway
-from potbot.tools.isolation import IsolationLaunch
+from potbot.tools.isolation import BubblewrapBackend
 from potbot.tools.shared_bash_sessions import SharedBashSessionSupervisor
 from potbot.tools.shared_workspace_isolation import (
     SharedWorkspaceBubblewrapBackend,
@@ -87,15 +88,34 @@ def identity(tmp_path: Path):
     )
 
 
-class _TestOnlyUnconfinedBackend(SharedWorkspaceBubblewrapBackend):
-    """Only for unit testing interface lifecycle; NEVER a real OS sandbox."""
+class _FixtureBashBackend(SharedWorkspaceBubblewrapBackend):
+    """Run the PTY lifecycle in a private sandbox without a full shared image."""
 
     def prepare(self, *, status_fd: int, **kwargs):  # type: ignore[no-untyped-def]
-        del kwargs
-        return IsolationLaunch(
-            ("/bin/bash", "--noprofile", "--norc", "-i"),
-            (status_fd,),
-            "UNCONFINED_TEST_BACKEND_NOT_FOR_PRODUCTION",
+        kwargs.pop("guest_uid")
+        kwargs.pop("guest_gid")
+        launch = BubblewrapBackend().prepare(status_fd=status_fd, **kwargs)
+        # Keep the real private sandbox and use only shared-image environment keys.
+        first = launch.argv.index("--clearenv")
+        end = launch.argv.index("--chdir", first)
+        return replace(
+            launch,
+            argv=(
+                *launch.argv[: first + 1],
+                "--setenv",
+                "HOME",
+                "/tmp",
+                "--setenv",
+                "PATH",
+                "/usr/bin:/bin",
+                "--setenv",
+                "TMPDIR",
+                "/tmp",
+                "--setenv",
+                "LANG",
+                "C.UTF-8",
+                *launch.argv[end:],
+            ),
         )
 
 
@@ -287,7 +307,7 @@ def test_gateway_dispatched_exception_blocks_until_reconciliation(identity) -> N
 
 
 def test_bash_detach_reconnect_resize_and_terminal_exit(identity) -> None:
-    backend = _TestOnlyUnconfinedBackend(identity.runtime)
+    backend = _FixtureBashBackend(identity.runtime)
     broker = SharedBashSessionSupervisor(
         ledger=identity.ledger,
         backend=backend,
@@ -357,7 +377,7 @@ def test_bash_fails_closed_when_guest_isolation_unavailable(identity) -> None:
 def test_bash_authorization_and_runtime_change(identity) -> None:
     broker = SharedBashSessionSupervisor(
         ledger=identity.ledger,
-        backend=_TestOnlyUnconfinedBackend(identity.runtime),
+        backend=_FixtureBashBackend(identity.runtime),
         authorize=lambda ws, actor: False,
     )
     with pytest.raises(ScopeDeniedError):
@@ -372,7 +392,7 @@ def test_named_agent_terminal_reports_logical_identity_not_kernel_attestation(id
     agent_home = registry.provision(identity.workspace_id, identity.actor_id)
     observed: dict[str, object] = {}
 
-    class _CapturingTestOnlyBackend(_TestOnlyUnconfinedBackend):
+    class _CapturingTestOnlyBackend(_FixtureBashBackend):
         def prepare(self, *, status_fd: int, **kwargs):  # type: ignore[no-untyped-def]
             observed.update(kwargs)
             return super().prepare(status_fd=status_fd, **kwargs)

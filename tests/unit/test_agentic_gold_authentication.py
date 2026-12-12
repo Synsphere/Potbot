@@ -169,7 +169,7 @@ def test_signed_disagreement_remains_a_disagreement(candidate, exchange):
 
 
 def test_cli_freezes_executes_and_rechecks_the_authenticated_review(
-    tmp_path: Path, candidate, exchange
+    tmp_path: Path, candidate, exchange, monkeypatch
 ):
     suite, package, _, _ = candidate
     trust, _, review, author, author_id, reviewer, reviewer_id = exchange
@@ -186,6 +186,17 @@ def test_cli_freezes_executes_and_rechecks_the_authenticated_review(
     trust_path = write("trust", trust)
     review_path = write("review", review)
     prepared = tmp_path / "prepared"
+    if os.name == "nt":
+        # The synthetic assignment must inherit the pytest sandbox ACL on Windows.
+        # Keep exclusive creation and leave real private output directories alone.
+        mkdir = Path.mkdir
+
+        def fixture_mkdir(path, mode=0o777, parents=False, exist_ok=False):
+            if path == prepared and mode == 0o700:
+                mode = 0o777
+            return mkdir(path, mode=mode, parents=parents, exist_ok=exist_ok)
+
+        monkeypatch.setattr(Path, "mkdir", fixture_mkdir)
     assert (
         cli.main(
             [

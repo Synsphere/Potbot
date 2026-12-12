@@ -269,6 +269,7 @@ def test_supervisor_adapter_rejects_foreign_agent_and_mount_overrides(tmp_path: 
     )
     assert backend.prepare(**options).identity == "f" * 64
     for mutation in (
+        {"read_only_workspace": True},
         {"guest_uid": 421},
         {"writable_roots": (home,)},
         {"ipc_profile": "private-loopback-v1"},

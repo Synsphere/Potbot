@@ -146,6 +146,8 @@ def test_bubblewrap_rootfs_prepares_readonly_root_and_scoped_writes(
             max_file_bytes=10_000_000,
             max_open_files=256,
         )
+        with pytest.raises(ScopeDeniedError, match="writable workspace"):
+            bwrap.prepare(**kwargs, read_only_workspace=True)
         launch = bwrap.prepare(**kwargs)
         args = list(launch.argv)
         assert args[args.index("--ro-bind") + 1 : args.index("--ro-bind") + 3] == [str(rootfs), "/"]

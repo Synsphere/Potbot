@@ -31,6 +31,7 @@ class NativeApplications:
 
     def start(self, value: Any) -> dict[str, Any]:
         selected = launch(value)
+        self.executor.control.require(selected["lease"])
         operation = self.executor.operations.get(selected["operationId"])
         if (
             operation is None

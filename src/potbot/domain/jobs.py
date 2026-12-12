@@ -38,7 +38,8 @@ TERMINAL_JOB_STATES = frozenset(
 ACTIVE_JOB_STATES = frozenset({JobState.RUNNING, JobState.CANCELLING})
 COG_JOB = "cog.execute"
 CHECK_JOB = "operation.check"
-JOB_TYPES = frozenset({"model.generate", COG_JOB, CHECK_JOB})
+CODING_JOB = "coding.run"
+JOB_TYPES = frozenset({"model.generate", COG_JOB, CHECK_JOB, CODING_JOB})
 
 
 def identifier(value: object, name: str) -> str:
@@ -99,7 +100,7 @@ def selected_models(value: object) -> list[dict[str, str]]:
 
 
 def job_models(kind: str, value: object) -> list[dict[str, str]]:
-    if kind in {COG_JOB, CHECK_JOB}:
+    if kind in {COG_JOB, CHECK_JOB, CODING_JOB}:
         if value != []:
             raise InvalidInputError("A native Cog job cannot select hosted models.")
         return []
@@ -136,6 +137,18 @@ class JobSpec:
         payload = _json_object(value["input"], maximum=MAX_JOB_INPUT_BYTES)
         if value["job_type"] == COG_JOB:
             CogJobInput.parse(payload)
+        elif value["job_type"] == CODING_JOB:
+            from potbot.domain.operation_workbench import canonical_uuid
+
+            if (
+                set(payload) != {"run", "binding", "sequence"}
+                or not isinstance(payload["run"], str)
+                or not isinstance(payload["binding"], str)
+                or not re.fullmatch(r"[0-9a-f]{64}", payload["binding"])
+            ):
+                raise InvalidInputError("Coding requires the bound run and checkpoint")
+            canonical_uuid(payload["run"])
+            safe_integer(payload["sequence"], "Checkpoint")
         elif value["job_type"] == CHECK_JOB:
             from potbot.domain.operation_workbench import parse_check_input
 

@@ -96,7 +96,7 @@ def _selection(
     *,
     dispatched: bool = False,
     allow_unloaded: bool = False,
-) -> bool:
+) -> dict[str, Any] | None:
     # A freshly supervised CPU server can take several seconds to bind.
     # Only extend read-only registry connection retries, never generation.
     for attempt in range(24):
@@ -135,7 +135,7 @@ def _selection(
         if isinstance(entry, dict) and entry.get("name") == request.selection.model
     ]
     if not selected and allow_unloaded:
-        return False
+        return None
     if (
         len(selected) != 1
         or not isinstance(selected[0].get("digest"), str)
@@ -146,7 +146,7 @@ def _selection(
         type(selected[0].get("size_vram")) is not int or selected[0]["size_vram"] != 0
     ):
         raise ProviderAPIError("unverified_cpu_residency", dispatched=dispatched)
-    return True
+    return selected[0]
 
 
 def check_ollama_model(client: httpx.Client, request: ProviderRequest) -> None:
@@ -156,7 +156,7 @@ def check_ollama_model(client: httpx.Client, request: ProviderRequest) -> None:
 
 def _prepare_model(
     client: httpx.Client, request: ProviderRequest, cancelled: Callable[[], bool]
-) -> None:
+) -> bool:
     _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled)
     if _selection(
         client,
@@ -166,7 +166,7 @@ def _prepare_model(
         cancelled,
         allow_unloaded=True,
     ):
-        return
+        return True
 
     loaded = _json(
         client,
@@ -197,6 +197,7 @@ def _prepare_model(
         raise ProviderAPIError("invalid_local_model_load", dispatched=False)
     _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled)
     _selection(client, request, "/api/ps", time.monotonic() + REGISTRY_SECONDS, cancelled)
+    return False
 
 
 def ollama_cpu_chat_body(request: ProviderRequest) -> dict[str, Any]:
@@ -272,9 +273,10 @@ def ollama_cpu_events(
     cancelled: Callable[[], bool],
     *,
     before_dispatch: Callable[[], None] | None = None,
+    on_deployment: Callable[[dict[str, Any], bool], None] | None = None,
 ) -> Iterator[ProviderEvent]:
     body = ollama_cpu_chat_body(request)
-    _prepare_model(client, request, cancelled)
+    preloaded = _prepare_model(client, request, cancelled)
     if cancelled():
         raise ProviderAPIError("cancelled", dispatched=False)
     if before_dispatch is not None:
@@ -291,7 +293,15 @@ def ollama_cpu_events(
         data=body,
     )
     text, reason, usage = parse_ollama_cpu_completion(request, result)
-    _selection(client, request, "/api/ps", deadline, cancelled, dispatched=True)
+    resident = _selection(client, request, "/api/ps", deadline, cancelled, dispatched=True)
+    if on_deployment is not None and resident is not None:
+        from potbot.evaluation.agentic_ollama_measurements import capture_ollama_deployment
+
+        sample = capture_ollama_deployment(
+            "sha256:" + resident["digest"].removeprefix("sha256:"), result, resident
+        )
+        if sample is not None:
+            on_deployment(sample.to_dict(), preloaded)
     if text:
         yield ProviderTextDelta(text)
     yield ProviderCompleted(reason, usage, request.selection.model)

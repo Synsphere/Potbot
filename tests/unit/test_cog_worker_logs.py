@@ -126,6 +126,7 @@ def test_shared_cog_worker_logs_survive_restart_and_deny_peer_writes(tmp_path: P
                 ),
                 cwd=home / registration.directory,
                 workspace_root=home,
+                sandbox_root=home,
                 guest_uid=registration.uid,
                 guest_gid=registration.gid,
                 telemetry_workspace_id=workspace_id,

@@ -1,4 +1,4 @@
-"""T02.3 controller-to-MCP sandbox bridge; unit backend is not real isolation."""
+"""T02.3 controller-to-MCP bridge using an isolated fixture server."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import asyncio
 import hashlib
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
@@ -18,15 +17,9 @@ from potbot.tools.mcp_protocol import McpProtocolError
 from potbot.tools.mcp_sandbox import ReadOnlyMcpGrant, SandboxedMcpClient
 from potbot.tools.syn_mcp_route import SynMcpRoute
 from potbot.workspace_sandbox import WorkspaceSandbox
+from tests.fixtures.isolated_process import FixtureSandbox
 
 SERVER = Path(__file__).resolve().parents[1] / "fixtures" / "mcp_stdio_server.py"
-
-
-class UnitFixtureBackend:
-    def prepare(self, *, argv, status_fd, **_):
-        return SimpleNamespace(
-            argv=argv, pass_fds=(status_fd,), identity="unit-fixture-NOT-isolation"
-        )
 
 
 def sandbox(tmp_path: Path):
@@ -57,7 +50,7 @@ def kwargs(tmp_path: Path, *, scenario: str = "normal", allow: bool = True):
         sandbox=ws,
         candidate_root=candidate,
         server_kind=tool.name,
-        supervisor=InteractiveProcessSupervisor(UnitFixtureBackend()),
+        supervisor=InteractiveProcessSupervisor(FixtureSandbox()),
         registry=ToolRegistry((tool,)),
         capabilities=CapabilityContext((tool.name,)),
         task_contract={"capabilities": (tool.capability,)},
@@ -78,7 +71,7 @@ def test_end_to_end_mcp_sum_inside_approved_lifetime(tmp_path: Path):
             result = await session.call("add", {"a": 16, "b": 26})
             assert result.structured_content == {"sum": 42}
             assert len(session.binding_hash or "") == 64
-            assert session.isolation_identity == "unit-fixture-NOT-isolation"
+            assert len(session.isolation_identity) == 64
             assert (await session.call("add", {"a": 3, "b": 5})).structured_content == {"sum": 8}
 
     run(scenario())

@@ -22,7 +22,8 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid4
 
-from potbot.domain import DomainError, InvalidInputError, ScopeDeniedError
+from potbot.domain.errors import DomainError, InvalidInputError, ScopeDeniedError
+from potbot.tools.sandbox_environment import launcher_environment, windows_launcher_environment
 
 MARKER_NAME = ".potbot-fixture.json"
 SENTINEL_NAME = "caller-owned-sentinel.txt"
@@ -74,7 +75,7 @@ def _checked_path(path: Path) -> Path:
 
 
 def _git(path: Path, *args: str) -> str:
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env = windows_launcher_environment() if os.name == "nt" else launcher_environment()
     # Fixtures must not inherit a developer's signing, hooks, or template setup.
     env["GIT_CONFIG_NOSYSTEM"] = "1"
     env["GIT_CONFIG_GLOBAL"] = os.devnull
@@ -284,6 +285,7 @@ def check_repository_fixture(fixture: RepositoryFixture) -> subprocess.Completed
     return subprocess.run(
         [sys.executable, "-I", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"],
         cwd=fixture.path,
+        env=windows_launcher_environment() if os.name == "nt" else launcher_environment(),
         capture_output=True,
         text=True,
         timeout=30,
@@ -297,8 +299,41 @@ def cleanup_repository_fixture(fixture: RepositoryFixture) -> None:
     shutil.rmtree(fixture.path)
 
 
+def fixture_step(operation: str, payload: dict[str, Any]) -> dict[str, Any]:
+    """Worker-side operations. No externally supplied commands or absolute paths."""
+    from potbot.tools.repository_snapshot import safe_relative_path
+
+    work = Path.cwd()
+    if operation == "fixture-create":
+        parent = payload["parent"]
+        directory = work if parent == "." else work / safe_relative_path(parent)
+        fixture = create_repository_fixture(directory, payload["variant"])
+        result = fixture.to_dict()
+        del result["path"]
+        result["child"] = fixture.path.name
+        return result
+    name = payload["name"]
+    if not re.fullmatch(r"fixture-[0-9a-f]{32}", name):
+        raise ScopeDeniedError("Invalid fixture identity")
+    path = work / name if operation == "fixture-cleanup" else work
+    if path.name != name:
+        raise ScopeDeniedError("Fixture identity changed")
+    fixture = load_repository_fixture(path, payload["token"])
+    if operation == "fixture-check":
+        check = check_repository_fixture(fixture)
+        return {"returncode": check.returncode, "stdout": check.stdout, "stderr": check.stderr}
+    if operation == "fixture-repair":
+        return {"changed": repair_repository_fixture(fixture)}
+    if operation == "fixture-cleanup":
+        cleanup_repository_fixture(fixture)
+        return {}
+    raise InvalidInputError("Unknown fixture action")
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace", type=UUID, required=True)
+    parser.add_argument("--principal", type=UUID, required=True)
     sub = parser.add_subparsers(dest="command", required=True)
     create = sub.add_parser("create", help="create a marked disposable Git fixture")
     create.add_argument("--parent", type=Path, required=True)
@@ -309,32 +344,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         operation.add_argument("--token", required=True, help="ownership token returned by create")
     args = parser.parse_args(argv)
     try:
+        from potbot.credentials import resolve_postgres_dsn
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.persistence.database import Database
+        from potbot.tools.coding_sandbox import CodingSandbox
+        from potbot.workspace_sandbox import load_workspace_sandbox
+
+        context = WorkspaceContext(args.workspace, args.principal)
+        database = Database(resolve_postgres_dsn())
+        worker = CodingSandbox(
+            lambda: load_workspace_sandbox(database, context),
+            "tests",
+            os.environ.get("POTBOT_CODING_WSL"),
+        )
         if args.command == "create":
-            print(
-                json.dumps(
-                    create_repository_fixture(args.parent, args.variant).to_dict(), sort_keys=True
-                )
-            )
-            return 0
-        fixture = load_repository_fixture(args.path, args.token)
-        if args.command == "check":
-            result = check_repository_fixture(fixture)
-            print(
-                json.dumps(
-                    {
-                        "returncode": result.returncode,
-                        "stdout": result.stdout,
-                        "stderr": result.stderr,
-                    }
-                )
-            )
-            return result.returncode
-        if args.command == "repair":
-            print(json.dumps({"changed": repair_repository_fixture(fixture)}))
-        elif args.command == "cleanup":
-            cleanup_repository_fixture(fixture)
-            print(json.dumps({"removed": str(fixture.path)}))
-        return 0
+            result = worker.fixture("create", args.parent, variant=args.variant)
+        else:
+            result = worker.fixture(args.command, args.path, token=args.token)
+        print(json.dumps(result, sort_keys=True))
+        return int(result.get("returncode", 0))
     except DomainError as exc:
         print(json.dumps(exc.to_dict()), file=sys.stderr)
         return 2

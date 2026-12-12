@@ -143,6 +143,16 @@ class ToolGateway:
                 raise ScopeDeniedError("MCP routes must select a unique installed workspace")
             self._mcp_routes[route.workspace_id] = route
 
+    def _active_sandbox(self, context: WorkspaceContext, root: Path) -> WorkspaceSandbox:
+        from potbot.workspace_sandbox import load_workspace_sandbox
+
+        active = load_workspace_sandbox(self.database, context)
+        if self.workspace_sandbox is not None and self.workspace_sandbox != active:
+            raise ScopeDeniedError("The active workspace sandbox changed")
+        if active.confine(root, area="candidates", must_exist=True) != root:
+            raise ScopeDeniedError("Candidate path is not canonical in this workspace")
+        return active
+
     def _fingerprint(
         self,
         context: WorkspaceContext,
@@ -194,6 +204,8 @@ class ToolGateway:
         | None = None,
     ) -> tuple[dict[str, Any], ToolDefinition, ActionProposal, dict[str, Any]]:
         candidate = self.candidates.check_lease(context, lease)
+        if self.shared_runtime is None:
+            self._active_sandbox(context, Path(candidate["path"]))
         actual = self._fingerprint(context, candidate)
         with self.database.transaction(context) as conn:
             action, node, view = execution_inputs(conn, context, action_id)
@@ -498,15 +510,15 @@ class ToolGateway:
             sandbox_environment: dict[str, str] = {}
             writable_roots: tuple[Path, ...] = ()
             read_only_roots = self.read_only_roots
-            sandbox_root = root
             if self.shared_runtime is not None:
                 # Same mounted /home for all chats and tools. No other writable
                 # mounts can be added and no host CWD is trusted by the guest.
                 sandbox_root = self.shared_runtime.home
+            else:
+                sandbox = self._active_sandbox(context, root)
+                sandbox_root = sandbox.root
             if self.workspace_sandbox is not None:
                 sandbox = self.workspace_sandbox
-                sandbox.confine(root, area="candidates", must_exist=True)
-                sandbox_root = sandbox.root
                 sandbox_environment = sandbox.runtime_environment()
                 writable_roots = tuple(
                     sandbox.path(name)
@@ -548,8 +560,8 @@ class ToolGateway:
                 environment={
                     **sandbox_environment,
                     **dict(definition.environment),
-                    **material.environment,
                 },
+                secret_material=material if material.environment else None,
                 read_only_roots=read_only_roots,
                 writable_roots=writable_roots,
                 stdin=stdin,

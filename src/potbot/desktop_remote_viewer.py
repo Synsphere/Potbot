@@ -15,6 +15,31 @@ from potbot.desktop_settings_client import NativeSettingsClient, NativeSettingsE
 
 
 def create_viewer(parent: Any, api: RemoteApplicationsClient, epoch: str) -> Any:
+    def open_remote() -> tuple[Any, dict[str, Any]]:
+        setup = _token(api.client.connection.setup())
+        # Keep the existing native capability only in this scoped
+        # Python viewer. No keyring lookup is repeated per video chunk.
+        cached = NativeSettingsClient(
+            replace(api.client.connection, setup=lambda: setup), api.client.transport
+        )
+        client = RemoteApplicationsClient(cached, api.principal, api.connection)
+        remote = client.viewer("open", {"guiEpoch": epoch})
+        return client, remote
+
+    return create_window_stream(
+        parent,
+        api.client.connection.workspace_id,
+        api.connection["nodeId"][:8],
+        epoch,
+        ViewerServer,
+        open_remote,
+    )
+
+
+def create_window_stream(
+    parent: Any, workspace: str, label: str, epoch: str, server_type: Any, open_stream: Any
+) -> Any:
+    """Share the isolated decoder and native docks across Home and remote transports."""
     from PySide6.QtCore import QFile, QIODevice, QObject, Qt, QTimer, QUrl, Signal, Slot
     from PySide6.QtWebChannel import QWebChannel
     from PySide6.QtWebEngineCore import (
@@ -114,7 +139,7 @@ def create_viewer(parent: Any, api: RemoteApplicationsClient, epoch: str) -> Any
         def createWindow(self, kind: Any) -> Any:
             if not self.hub or viewer.closed or not viewer.pending:
                 return None
-            dock = Dock("Native application · " + api.connection["nodeId"][:8], parent)
+            dock = Dock("Native application · " + label, parent)
             view = QWebEngineView(dock)
             view.setMinimumSize(360, 240)
             page = Page(view)
@@ -141,7 +166,7 @@ def create_viewer(parent: Any, api: RemoteApplicationsClient, epoch: str) -> Any
                             return
                         raise ValueError("Original native window already has a dock")
                     metadata = viewer.pending.pop(key)
-                    dock.setWindowTitle(api.connection["nodeId"][:8] + " · " + metadata["title"])
+                    dock.setWindowTitle(label + " · " + metadata["title"])
                     viewer.docks[key] = dock
                     dock.show()
                 except Exception:
@@ -188,13 +213,10 @@ def create_viewer(parent: Any, api: RemoteApplicationsClient, epoch: str) -> Any
             if not resource.open(QIODevice.OpenModeFlag.ReadOnly):
                 raise NativeSettingsError("configuration")
             assets = ViewerAssets()
-            assets.assets["native/qwebchannel.js"] = bytes(resource.readAll())
+            assets.assets["native/qwebchannel.js"] = bytes(resource.readAll().data())
             resource.close()
-            self.server = ViewerServer(
-                scope="Workspace "
-                + api.client.connection.workspace_id[:8]
-                + " · node "
-                + api.connection["nodeId"][:8],
+            self.server = server_type(
+                scope="Workspace " + workspace[:8] + " · " + label,
                 changed=self.events.inputChanged.emit,
                 lost=self.events.lost.emit,
                 assets=assets,
@@ -242,14 +264,7 @@ def create_viewer(parent: Any, api: RemoteApplicationsClient, epoch: str) -> Any
 
         def open(self) -> None:
             try:
-                setup = _token(api.client.connection.setup())
-                # Keep the existing native capability only in this scoped
-                # Python viewer. No keyring lookup is repeated per video chunk.
-                cached = NativeSettingsClient(
-                    replace(api.client.connection, setup=lambda: setup), api.client.transport
-                )
-                client = RemoteApplicationsClient(cached, api.principal, api.connection)
-                remote = client.viewer("open", {"guiEpoch": epoch})
+                client, remote = open_stream()
                 self.server.api, self.server.remote = client, remote
                 if self.closed:
                     self.server.close()
@@ -308,12 +323,15 @@ def create_viewer(parent: Any, api: RemoteApplicationsClient, epoch: str) -> Any
             self.input_enabled = False
             self.server.close()
             for dock in list(self.docks.values()):
+                parent.removeDockWidget(dock)
                 dock.close()
                 dock.deleteLater()
             self.docks.clear()
             self.pending.clear()
             self.hub.close()
             self.hub.deleteLater()
+            self.channel.deleteLater()
+            self.bridge.deleteLater()
             QTimer.singleShot(0, self.profile.deleteLater)
 
     viewer = Viewer()

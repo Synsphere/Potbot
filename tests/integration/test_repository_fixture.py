@@ -196,16 +196,31 @@ def test_git_environment_cannot_redirect_fixture_to_caller_repository(
         cleanup_repository_fixture(fixture)
 
 
-def test_cli_round_trip_has_real_exit_codes_and_cleanup(tmp_path: Path, capsys) -> None:
-    assert main(["create", "--parent", str(tmp_path)]) == 0
+@pytest.mark.postgres
+def test_cli_round_trip_has_real_exit_codes_and_cleanup(
+    app_env, tmp_path: Path, capsys, monkeypatch
+) -> None:
+    monkeypatch.setenv("POTBOT_DSN", app_env.db.dsn)
+    scope = [
+        "--workspace",
+        str(app_env.context.workspace_id),
+        "--principal",
+        str(app_env.context.principal_id),
+    ]
+    parent = app_env.artifact_root.parents[1] / "tests" / "demo"
+    assert main([*scope, "create", "--parent", str(tmp_path)]) == 2
+    assert not list(tmp_path.glob("fixture-*"))
+    capsys.readouterr()
+    assert main([*scope, "create", "--parent", str(parent)]) == 0
     created = json.loads(capsys.readouterr().out)
+    assert Path(created["path"]).parent == parent
     args = [created["path"], "--token", created["ownership_token"]]
-    assert main(["check", *args]) == 1
+    assert main([*scope, "check", *args]) == 1
     assert json.loads(capsys.readouterr().out)["returncode"] == 1
-    assert main(["repair", *args]) == 0
+    assert main([*scope, "repair", *args]) == 0
     assert json.loads(capsys.readouterr().out)["changed"]
-    assert main(["check", *args]) == 0
+    assert main([*scope, "check", *args]) == 0
     assert json.loads(capsys.readouterr().out)["returncode"] == 0
-    assert main(["cleanup", *args]) == 0
+    assert main([*scope, "cleanup", *args]) == 0
     capsys.readouterr()
     assert not Path(created["path"]).exists()

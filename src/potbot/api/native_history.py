@@ -171,7 +171,7 @@ def create_history_widget(
         QWidget,
     )
 
-    class Panel(QWidget):
+    class Panel(QWidget):  # type: ignore[misc, unused-ignore]
         def __init__(self) -> None:
             super().__init__(parent)
             self.pool = ThreadPoolExecutor(max_workers=1)

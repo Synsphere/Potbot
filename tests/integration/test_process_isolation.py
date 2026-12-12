@@ -16,7 +16,9 @@ pytestmark = pytest.mark.sandbox
 
 
 def request(root: Path, program: str, **kwargs: object) -> ProcessRequest:
-    return ProcessRequest((sys.executable, "-I", "-c", program), root, root, **kwargs)
+    return ProcessRequest(
+        (sys.executable, "-I", "-c", program), root, root, sandbox_root=root, **kwargs
+    )
 
 
 def test_real_compile_and_test_with_literal_arguments(tmp_path: Path) -> None:
@@ -28,6 +30,7 @@ def test_real_compile_and_test_with_literal_arguments(tmp_path: Path) -> None:
             (sys.executable, "-I", "-c", "import sys;sys.path.insert(0,'.');" + program, literal),
             tmp_path,
             tmp_path,
+            sandbox_root=tmp_path,
         )
     )
     assert result.outcome == "completed", result
@@ -108,7 +111,7 @@ def test_secret_injection_redaction_output_bound_and_policy_failure(tmp_path: Pa
     )
     program = "import os,sys;assert os.environ['BUILD_KEY'];print(os.environ['BUILD_KEY']);print(os.environ['BUILD_KEY'],file=sys.stderr);print('x'*50000)"
     result = ProcessSupervisor().run(
-        request(tmp_path, program, environment=material.environment, max_output_bytes=128),
+        request(tmp_path, program, secret_material=material, max_output_bytes=128),
         redactor=material.redactor,
     )
     assert result.outcome == "completed", result

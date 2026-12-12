@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from uuid import UUID, uuid4
 
 import pytest
@@ -26,7 +25,9 @@ from potbot.persistence.database import (
     provision_workspace,
 )
 from potbot.persistence.schema import application_migrations
+from potbot.tools.coding_sandbox import CodingSandbox
 from potbot.tools.repository import RepositoryStateStore
+from potbot.workspace_sandbox import load_workspace_sandbox
 
 from .conftest import AppEnvironment
 
@@ -49,7 +50,6 @@ PHASE3_PREVIEW_CHECKSUMS = (
 @pytest.mark.parametrize(("lineage", "prefix"), [("main", 9), ("phase3-preview", 8)])
 def test_populated_published_histories_upgrade_with_original_rows_timestamps_and_grants(
     app_env: AppEnvironment,
-    tmp_path: Path,
     lineage: str,
     prefix: int,
 ) -> None:
@@ -97,10 +97,17 @@ def test_populated_published_histories_upgrade_with_original_rows_timestamps_and
                 (("git", "fixture"),),
             ),
         )
-    fixture = create_repository_fixture(tmp_path / "published-source")
-    state = RepositoryStateStore(database, artifacts).capture(
-        context, repository["id"], fixture.path, environment["id"]
+    # The published schema predates workspace assignments. Acquire bytes in the
+    # registered test workspace and seed just the historical database record.
+    worker = CodingSandbox(
+        lambda: load_workspace_sandbox(app_env.db, app_env.context), "repository"
     )
+    fixture = create_repository_fixture(worker.sandbox.path("repository") / "published-source")
+    snapshot = worker.capture_state(fixture.path, None, None)
+    with database.transaction(context) as connection:
+        state = RepositoryStateStore(database, artifacts).publish_in_transaction(
+            connection, context, repository["id"], environment["id"], snapshot
+        )
     definition = ToolDefinition(
         "compile", "compile", ("/usr/bin/python3", "-m", "py_compile", "calculator.py")
     )

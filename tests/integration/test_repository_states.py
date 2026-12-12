@@ -41,12 +41,16 @@ def environment(app_env) -> UUID:
 
 
 def setup(app_env, tmp_path: Path):
-    fixture = create_repository_fixture(tmp_path / "source", FixtureVariant.DIRTY_TRACKED)
+    fixture = create_repository_fixture(
+        app_env.artifact_root.parents[1] / "repository" / "source", FixtureVariant.DIRTY_TRACKED
+    )
     artifacts = ArtifactStore(app_env.db, LocalArtifactBackend(app_env.artifact_root))
     states = RepositoryStateStore(app_env.db, artifacts)
     env = environment(app_env)
     state = states.capture(app_env.context, app_env.repository_id, fixture.path, env)
-    manager = CandidateWorkspaceManager(app_env.db, artifacts, tmp_path / "candidates")
+    manager = CandidateWorkspaceManager(
+        app_env.db, artifacts, app_env.artifact_root.parents[1] / "candidates"
+    )
     return fixture, artifacts, states, env, state, manager
 
 

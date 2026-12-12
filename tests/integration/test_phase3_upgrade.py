@@ -30,6 +30,7 @@ from potbot.persistence.database import (
     Database,
     RepositoryStore,
     admin_connection,
+    configure_workspace_sandbox,
     migrate,
     provision_principal,
     provision_workspace,
@@ -345,11 +346,18 @@ def test_populated_v5_rollforward_preserves_historical_hashes_and_enables_new_ta
                 (("git", "fixture"),),
             ),
         )
-    fixture = create_repository_fixture(tmp_path / "upgrade-source")
+    configure_workspace_sandbox(
+        app_env.admin_dsn, old.schema, old.context.workspace_id, tmp_path / "upgrade-workspace"
+    )
+    fixture = create_repository_fixture(
+        load_workspace_sandbox(old.db, old.context).path("repository") / "upgrade-source"
+    )
     state = RepositoryStateStore(old.db, old.artifacts).capture(
         old.context, old.repository["id"], fixture.path, environment["id"]
     )
-    manager = CandidateWorkspaceManager(old.db, old.artifacts, tmp_path / "upgrade-candidates")
+    manager = CandidateWorkspaceManager(
+        old.db, old.artifacts, load_workspace_sandbox(old.db, old.context).path("candidates")
+    )
     manager.allocate(old.context, state["id"])
     registry = ToolRegistry(
         (

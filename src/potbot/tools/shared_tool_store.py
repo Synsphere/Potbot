@@ -28,6 +28,7 @@ from typing import Literal
 from uuid import UUID
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
+from potbot.tools.sandbox_environment import launcher_environment, windows_launcher_environment
 from potbot.tools.shared_tool_git import validate_git_metadata, validate_tracked_source
 from potbot.tools.workspace_concurrency import (
     AccessRequest,
@@ -316,7 +317,7 @@ class SharedToolStore:
         """Read-only git introspection; no hooks, repo scripts, fetch or filters."""
         validate_git_metadata(cwd)
         env = {
-            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+            **(windows_launcher_environment() if os.name == "nt" else launcher_environment()),
             "LANG": "C",
             "LC_ALL": "C",
             "GIT_CONFIG_NOSYSTEM": "1",

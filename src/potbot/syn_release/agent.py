@@ -17,6 +17,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
+from potbot.tools.sandbox_environment import launcher_environment
 
 from .agent_host import provision
 from .agent_runtime import runtime_view
@@ -281,6 +282,9 @@ class SynAgentDeployment(SynPublicCommands):
         )
         if new_identity:
             arguments += ("--new-identity",)
+        # Retain the custody preflight, but never forward the controller's
+        # session or credential bridge environment to a sandbox launcher.
+        self._environment()
         with prepared_launch(
             host=host, python=view / "bin/python", runtime_roots=roots, arguments=arguments
         ) as launch:
@@ -290,7 +294,7 @@ class SynAgentDeployment(SynPublicCommands):
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL,
-                env=self._environment(),
+                env=launcher_environment(),
             )
             session = AgentSession(
                 process,

@@ -17,6 +17,7 @@ from typing import Any
 
 from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError
 from potbot.tools.isolation import IsolationLaunch, _seccomp_fd
+from potbot.tools.sandbox_environment import launcher_environment
 from potbot.tools.temporary import TemporaryDirectory
 
 from .agent_host import agent_log_directory
@@ -37,6 +38,7 @@ def native_user_namespace(uid: int, gid: int) -> Iterator[int]:
             "30",
         ],
         stdin=subprocess.DEVNULL,
+        env=launcher_environment(),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         start_new_session=True,

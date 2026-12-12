@@ -188,6 +188,7 @@ def application_migrations(*, lineage: str = "main") -> tuple[SchemaMigration, .
         (65, "reasoning_step_history_schema"),
         (66, "home_rebenchmark_schema"),
         (67, "routed_reasoning_output_limit_schema"),
+        (68, "coding_agent_schema"),
     ):
         module = import_module(f"potbot.persistence.{module_name}")
         migrations.append(

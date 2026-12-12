@@ -28,6 +28,7 @@ from potbot.domain.errors import (
 from potbot.domain.jobs import (
     ACTIVE_JOB_STATES,
     CHECK_JOB,
+    CODING_JOB,
     COG_JOB,
     JOB_TYPES,
     MAX_JOB_OUTPUT_BYTES,
@@ -226,6 +227,7 @@ class JobService:
         key: str,
         *,
         trusted_operation: bool = False,
+        bind_coding: Callable[[Any, UUID, UUID], None] | None = None,
         operation_check_id: UUID | None = None,
         operation_authorization: dict[str, Any] | None = None,
         create_guard: Callable[[Any, dict[str, Any]], None] | None = None,
@@ -234,6 +236,15 @@ class JobService:
         from psycopg.types.json import Jsonb
 
         spec = JobSpec.from_dict(payload)
+        if (spec.job_type == CODING_JOB) != (bind_coding is not None) or (
+            bind_coding
+            and (
+                not trusted_operation
+                or operation_check_id is not None
+                or task_execution_binding is not None
+            )
+        ):
+            raise ScopeDeniedError("Coding runs require an active Home workspace binding")
         if (
             spec.job_type == CHECK_JOB
             or operation_check_id is not None
@@ -308,6 +319,8 @@ class JobService:
                         Jsonb(task_execution_binding) if task_execution_binding else None,
                     ),
                 ).fetchone()
+                if bind_coding is not None:
+                    bind_coding(conn, job_id, episode["active_contract_id"])
                 public = _public(dict(row))
                 _event(conn, context, job_id, "job.queued", {"job": public})
                 return public

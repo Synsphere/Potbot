@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import selectors
 import signal
 import subprocess
@@ -13,19 +12,19 @@ import time
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Literal
 from uuid import UUID
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
-from potbot.tools.isolation import BubblewrapBackend
-from potbot.tools.secrets import CaptureRedactionError, CaptureRedactor
+from potbot.tools.isolation import BubblewrapBackend, IsolationLaunch, require_isolated_launch
+from potbot.tools.sandbox_environment import checked_settings, environment_fd, launcher_environment
+from potbot.tools.secrets import CaptureRedactionError, CaptureRedactor, SecretMaterial
 from potbot.tools.worker_telemetry import WorkerMonitorConfig, WorkerMonitorSession
 
 Outcome = Literal[
     "completed", "nonzero_exit", "timeout", "cancelled", "infrastructure_error", "inconclusive"
 ]
-_ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,127}\Z")
-_FORBIDDEN_ENV = frozenset({"LD_PRELOAD", "LD_AUDIT", "LD_LIBRARY_PATH", "BASH_ENV", "ENV"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -33,7 +32,7 @@ class ProcessRequest:
     argv: tuple[str, ...]
     cwd: Path
     workspace_root: Path
-    sandbox_root: Path | None = None
+    sandbox_root: Path
     timeout_ms: int = 60_000
     max_output_bytes: int = 1_048_576
     environment: Mapping[str, str] = field(default_factory=dict, repr=False)
@@ -53,6 +52,7 @@ class ProcessRequest:
     telemetry_identity_kind: Literal["agent", "principal"] = "principal"
     telemetry_run_id: UUID | None = None
     cog_log_parent: Path | None = None
+    secret_material: SecretMaterial | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         if (self.telemetry_workspace_id is None) != (self.telemetry_agent_id is None) or (
@@ -115,8 +115,22 @@ class ProcessRequest:
                 raise InvalidInputError("process resource limits must be bounded positive integers")
         if not isinstance(self.stdin, bytes) or len(self.stdin) > 16_777_216:
             raise InvalidInputError("process input exceeds the supported bound")
-        sandbox = (self.sandbox_root or self.workspace_root).resolve()
-        workspace = self.workspace_root.resolve()
+        if any(
+            not isinstance(root, Path)
+            or not root.is_absolute()
+            or root.parent == root
+            or root.resolve() != root
+            for root in (self.sandbox_root, self.workspace_root)
+        ):
+            raise InvalidInputError("A canonical workspace sandbox is required for every process")
+        sandbox = self.sandbox_root
+        workspace = self.workspace_root
+        if (
+            not isinstance(self.cwd, Path)
+            or not self.cwd.is_absolute()
+            or not self.cwd.resolve().is_relative_to(workspace)
+        ):
+            raise InvalidInputError("Working directory must stay inside the active workspace")
         try:
             workspace.relative_to(sandbox)
         except ValueError:
@@ -133,16 +147,55 @@ class ProcessRequest:
                 raise InvalidInputError(
                     "writable mounts must remain inside the registered sandbox"
                 ) from None
-        if len(self.environment) > 128 or any(
-            not isinstance(name, str)
-            or not _ENV_NAME.fullmatch(name)
-            or name in _FORBIDDEN_ENV
-            or not isinstance(value, str)
-            or "\x00" in value
-            or len(value.encode("utf-8")) > 65536
-            for name, value in self.environment.items()
-        ):
-            raise InvalidInputError("process environment is not an allowed explicit mapping")
+        settings = checked_settings(self.environment, sandbox)
+        object.__setattr__(self, "environment", MappingProxyType(settings))
+        if self.secret_material is not None:
+            material = self.secret_material
+            if type(material) is not SecretMaterial or not material.references:
+                raise InvalidInputError("A resolved tool credential is required")
+            credentials = checked_settings(material.environment, sandbox, credential=True)
+            if len(settings) + len(credentials) > 128:
+                raise InvalidInputError("Too many sandbox environment entries")
+            object.__setattr__(
+                self,
+                "secret_material",
+                SecretMaterial(
+                    MappingProxyType(credentials), material.redactor, material.references
+                ),
+            )
+
+    def prepare_environment(
+        self, launch: IsolationLaunch, status_fd: int, *, shared: bool
+    ) -> IsolationLaunch:
+        """Validate the launcher first. Only this boundary can add private settings."""
+        require_isolated_launch(launch, self.argv, status_fd, shared=shared)
+        if shared:
+            if self.secret_material is not None:
+                raise CapabilityUnavailableError("Shared tools cannot receive credential bindings")
+            # Shared tools already have a fixed guest profile, including agent HOME.
+            return launch
+        settings = checked_settings(self.environment, self.sandbox_root)
+        if self.secret_material is not None:
+            settings.update(
+                checked_settings(
+                    self.secret_material.environment, self.sandbox_root, credential=True
+                )
+            )
+        if not settings:
+            return launch
+        fd = environment_fd(settings)
+        try:
+            # --args is interpreted by Bubblewrap after --clearenv. Never pass
+            # these values to prlimit, the monitor or the host's command line.
+            cursor = -len(self.argv) - 7
+            return IsolationLaunch(
+                (*launch.argv[:cursor], "--args", str(fd), *launch.argv[cursor:]),
+                (*launch.pass_fds, fd),
+                launch.identity,
+            )
+        except BaseException:
+            os.close(fd)
+            raise
 
     def shared_launch_options(self, backend: BubblewrapBackend) -> dict[str, Any]:
         if self.guest_uid is None:
@@ -206,6 +259,10 @@ class ProcessSupervisor:
         redactor: CaptureRedactor | None = None,
     ) -> ProcessResult:
         started = time.monotonic()
+        if request.secret_material is not None:
+            if redactor is not None and redactor is not request.secret_material.redactor:
+                raise InvalidInputError("The tool credential requires its approved redactor")
+            redactor = request.secret_material.redactor
         redactor = redactor or CaptureRedactor()
         # Poll for operator disappearance while a guest is running. A worker
         # never treats an old positive handshake as authority after an epoch
@@ -256,7 +313,7 @@ class ProcessSupervisor:
                 cwd=request.cwd,
                 read_only_roots=request.read_only_roots,
                 writable_roots=request.writable_roots,
-                sandbox_root=request.sandbox_root or request.workspace_root,
+                sandbox_root=request.sandbox_root,
                 status_fd=status_write,
                 memory_bytes=request.memory_bytes,
                 cpu_seconds=request.cpu_seconds,
@@ -265,13 +322,7 @@ class ProcessSupervisor:
                 ipc_profile=request.ipc_profile,
                 **launch_options,
             )
-            environment = {
-                "PATH": "/usr/bin:/bin",
-                "LANG": "C.UTF-8",
-                "LC_ALL": "C.UTF-8",
-                "PYTHONDONTWRITEBYTECODE": "1",
-                **request.environment,
-            }
+            launch = request.prepare_environment(launch, status_write, shared=config is not None)
             if config is not None:
                 assert isinstance(self.backend, SharedWorkspaceBubblewrapBackend)
                 if request.telemetry_workspace_id is None or request.telemetry_agent_id is None:
@@ -303,7 +354,7 @@ class ProcessSupervisor:
                 if telemetry is not None
                 else launch.argv,
                 cwd="/",
-                env=environment,
+                env=launcher_environment(),
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -342,9 +393,8 @@ class ProcessSupervisor:
                 processes_stopped=observed_stopped,
             )
         finally:
-            os.close(status_write)
-            if launch is not None:
-                os.close(launch.pass_fds[0])
+            for fd in {status_write, *(launch.pass_fds if launch is not None else ())}:
+                os.close(fd)
             if process is None:
                 os.close(status_read)
         assert (

@@ -137,6 +137,11 @@ def validate_ollama_deployment_binding(row: Observation) -> None:
 
 def ollama_deployment_statistics(rows: Iterable[Observation]) -> dict[str, Any] | None:
     samples = [row.ollama_deployment for row in rows if row.ollama_deployment is not None]
+    return deployment_sample_statistics(samples)
+
+
+def deployment_sample_statistics(samples: list[OllamaDeploymentSample]) -> dict[str, Any] | None:
+    """Summarize measured values only, retaining the denominator for each field."""
     if not samples:
         return None
     metrics = {}

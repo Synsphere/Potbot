@@ -46,7 +46,7 @@ pytestmark = pytest.mark.postgres
 
 
 def setup(app_env, tmp_path: Path):
-    fixture = create_repository_fixture(tmp_path / "source")
+    fixture = create_repository_fixture(app_env.artifact_root.parents[1] / "repository" / "source")
     source = (fixture.path / "calculator.py").read_text()
     patch = "".join(
         difflib.unified_diff(
@@ -143,7 +143,9 @@ def setup(app_env, tmp_path: Path):
         app_env.context, episode_id, contract_id, state["id"], spec, "handoff"
     )
     producer = ScriptedCodingProducer(app_env.db, artifacts)
-    candidates = CandidateWorkspaceManager(app_env.db, artifacts, tmp_path / "candidates")
+    candidates = CandidateWorkspaceManager(
+        app_env.db, artifacts, app_env.artifact_root.parents[1] / "candidates"
+    )
     registry = ToolRegistry((patch_tool_definition(),))
     gateway = ToolGateway(
         app_env.db,

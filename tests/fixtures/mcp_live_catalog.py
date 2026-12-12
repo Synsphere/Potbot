@@ -17,6 +17,10 @@ class RawCatalogPeer:
         self.client: Any = None
 
     async def exchange(self, request: dict[str, Any], expect_reply: bool) -> dict[str, Any] | None:
+        return self.respond(request, expect_reply)
+
+    def respond(self, request: dict[str, Any], expect_reply: bool) -> dict[str, Any] | None:
+        """The pipe peer needs no event loop or socket pair inside the sandbox."""
         self.calls.append(copy.deepcopy(request))
         method = request["method"]
         if method == "notifications/initialized":
