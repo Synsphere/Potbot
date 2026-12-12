@@ -503,20 +503,26 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def http_transport(
-    method: str, url: str, headers: dict[str, str], body: bytes | None
+    method: str,
+    url: str,
+    headers: dict[str, str],
+    body: bytes | None,
+    *,
+    response_limit: int = MAX_RESPONSE,
+    timeout: float = 5,
 ) -> tuple[int, bytes]:
     request = urllib.request.Request(url, data=body, headers=headers, method=method)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
     try:
-        with opener.open(request, timeout=5) as response:
+        with opener.open(request, timeout=timeout) as response:
             if response.headers.get_content_type() != "application/json":
                 raise NativeSettingsError("invalid_response")
             raw = bytearray()
-            deadline = time.monotonic() + 10
+            deadline = time.monotonic() + max(10, timeout)
             while True:
-                chunk = response.read(min(16384, MAX_RESPONSE + 1 - len(raw)))
+                chunk = response.read(min(16384, response_limit + 1 - len(raw)))
                 raw.extend(chunk)
-                if len(raw) > MAX_RESPONSE or time.monotonic() > deadline:
+                if len(raw) > response_limit or time.monotonic() > deadline:
                     raise NativeSettingsError("invalid_response")
                 if not chunk:
                     break
@@ -530,7 +536,7 @@ def http_transport(
         raise NativeSettingsError() from None
 
 
-def _json(raw: bytes) -> Any:
+def _json(raw: bytes, *, response_limit: int = MAX_RESPONSE) -> Any:
     def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
         result: dict[str, Any] = {}
         for key, value in items:
@@ -539,7 +545,7 @@ def _json(raw: bytes) -> Any:
             result[key] = value
         return result
 
-    if len(raw) > MAX_RESPONSE:
+    if len(raw) > response_limit:
         raise ValueError
     return json.loads(
         raw.decode("utf-8"),

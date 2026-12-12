@@ -1628,12 +1628,12 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "e5a212fc4f09118ba20b2b9f9a21960bf6cfc5e2f2163c7ab0a9200991320216",
-      "bytes": 9000,
+      "sha256": "d673adc9bfad6f350f9f195743ccd69290cef454fc8977b6f78bd1f95a2847a4",
+      "bytes": 9848,
       "kind": "narrative_text",
-      "text_sha256": "e5a212fc4f09118ba20b2b9f9a21960bf6cfc5e2f2163c7ab0a9200991320216",
-      "characters": 8993,
-      "lines": 159,
+      "text_sha256": "d673adc9bfad6f350f9f195743ccd69290cef454fc8977b6f78bd1f95a2847a4",
+      "characters": 9841,
+      "lines": 176,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2561,6 +2561,13 @@
       "path": "docs/media/native-remote-prepare-demo.webm",
       "sha256": "32c7594630a4ac17152f156029e84bb7086c22aacceee0d93cc455803178826d",
       "bytes": 157234,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/media/native-retained-research-source.png",
+      "sha256": "eb7f3624a17de93741bc7b547cd868ac28a5ff93561ab7d773745cdf8ccd0f4e",
+      "bytes": 25579,
       "kind": "media",
       "interpretation": "asset_identity_only"
     },
@@ -37954,7 +37961,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "2da91ed7b285eb33e6882cfdbc73985a3b347c0e759e15d15b7175d124fca633",
+  "review_sha256": "7d969d74c1c89827fd7844325a0abd84f36800e7cc26a3a0bf0e3e0723c42b0e",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118299,7 +118306,7 @@
     {
       "source": "docs/implementation/native-desktop-m1.md",
       "locator": "line:94-108",
-      "sha256": "b778f99a30d950dbe4ee8dc4dad5290b49be5e21e7b734a637e383853b0101fe",
+      "sha256": "bd55e63861d0a036ce515fcefcfa2994b7bf7771b9641a5d5d8bd60efc1566ec",
       "excerpt": "### Interrupt checked research from Qt\n\nOpen **Checked research**, enter the exact run ID, and select **Inspect run**.\nQt shows the retained decision and job ID",
       "review_families": [
         "frontend",
@@ -118334,8 +118341,20 @@
     },
     {
       "source": "docs/implementation/native-desktop-m1.md",
-      "locator": "line:145-159",
-      "sha256": "f5fdd05af037ede3720fcad5609b6a0ca3d3a0a8dfa1b354b150af6b89b64736",
+      "locator": "line:145-162",
+      "sha256": "e554bedf80cad4827eed7fbfc1df47e64594e525deeac7d527e2ee28a25cb8b7",
+      "excerpt": "### Browse retained sources in Qt\n\nLoad a checked-research plan for a single task episode and choose **Browse\nsources**. Select a completed research run, load i",
+      "review_families": [
+        "frontend",
+        "reasoning",
+        "research",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/native-desktop-m1.md",
+      "locator": "line:163-176",
+      "sha256": "a90441732ba2ba37ed9fdec3b5a658d470ceba651164248b5a773cd7ba8c1181",
       "excerpt": "### Inspect model history in Qt\n\nInspect a saved or active run and expand **Model history at plan start** under\nits stage. It shows the selected model, held alt",
       "review_families": [
         "frontend",
@@ -134407,7 +134426,7 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "3d3b11f878856fdf036888af1ec2101c6b5082736f2136ac4f0d322a15deaf5f",
+          "sha256": "0c515663e0a6c7531e42b85a21e8970768c1da250dd253df42f401865424be1d",
           "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model. Native Qt shows bounded model-history counts, exact policy grades, and paired usage from the original run snapshot; no routing authority changes."
         },
         {
@@ -134613,14 +134632,14 @@
         {
           "path": "tests/unit/test_ui_research.py",
           "symbol": "test_citation_is_an_explicit_origin_checked_read_without_key_or_setup",
-          "sha256": "9b7f4b730468f040662c60210dd508cf5256be3ff36f4d580392a68b64fdfbc9",
+          "sha256": "95b73284b55668cd229adb25b6f90c1aef1253ec3e334c693e22776c802b9e13",
           "symbol_sha256": "bb2afdf7c6baf100a3d0223069236160ac2ebea28952c58a14f454666c6221ef",
           "basis": "Citation verification reads retained evidence without setup capability or a mutation key."
         },
         {
           "path": "tests/unit/test_ui_research.py",
           "symbol": "test_recovered_command_cannot_execute_under_rotated_bearer_principal",
-          "sha256": "9b7f4b730468f040662c60210dd508cf5256be3ff36f4d580392a68b64fdfbc9",
+          "sha256": "95b73284b55668cd229adb25b6f90c1aef1253ec3e334c693e22776c802b9e13",
           "symbol_sha256": "92a0c90974d1e82824797fe89cf7fe98851880eaa9590a1558bba932218626a8",
           "basis": "All six POST owners reject a changed authenticated principal before owner or setup-capability calls; browser recovery cannot execute a retained command under a rotated bearer."
         },

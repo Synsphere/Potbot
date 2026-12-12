@@ -4817,7 +4817,7 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "3d3b11f878856fdf036888af1ec2101c6b5082736f2136ac4f0d322a15deaf5f",
+          "sha256": "0c515663e0a6c7531e42b85a21e8970768c1da250dd253df42f401865424be1d",
           "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model. Native Qt shows bounded model-history counts, exact policy grades, and paired usage from the original run snapshot; no routing authority changes."
         },
         {
@@ -5023,14 +5023,14 @@
         {
           "path": "tests/unit/test_ui_research.py",
           "symbol": "test_citation_is_an_explicit_origin_checked_read_without_key_or_setup",
-          "sha256": "9b7f4b730468f040662c60210dd508cf5256be3ff36f4d580392a68b64fdfbc9",
+          "sha256": "95b73284b55668cd229adb25b6f90c1aef1253ec3e334c693e22776c802b9e13",
           "symbol_sha256": "bb2afdf7c6baf100a3d0223069236160ac2ebea28952c58a14f454666c6221ef",
           "basis": "Citation verification reads retained evidence without setup capability or a mutation key."
         },
         {
           "path": "tests/unit/test_ui_research.py",
           "symbol": "test_recovered_command_cannot_execute_under_rotated_bearer_principal",
-          "sha256": "9b7f4b730468f040662c60210dd508cf5256be3ff36f4d580392a68b64fdfbc9",
+          "sha256": "95b73284b55668cd229adb25b6f90c1aef1253ec3e334c693e22776c802b9e13",
           "symbol_sha256": "92a0c90974d1e82824797fe89cf7fe98851880eaa9590a1558bba932218626a8",
           "basis": "All six POST owners reject a changed authenticated principal before owner or setup-capability calls; browser recovery cannot execute a retained command under a rotated bearer."
         },
@@ -73217,13 +73217,13 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "e5a212fc4f09118ba20b2b9f9a21960bf6cfc5e2f2163c7ab0a9200991320216",
+      "sha256": "d673adc9bfad6f350f9f195743ccd69290cef454fc8977b6f78bd1f95a2847a4",
       "families": [
         "frontend",
         "recovery"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Native checked research can now interrupt the same scoped Home run and inspect linked job receipts; installed cross-client acceptance remains separate. Qt and the browser can page through saved runs using the same metadata-only owner-scoped endpoint. No further runtime qualification is implied. The native workspace now supports persistent dock layouts, and its checked-research panel attaches exact citation specifications and saves scoped stage guidance. Native source browsing and installed cross-client acceptance remain open. Qt exposes frozen model-history counts and paired resource evidence. This read-only fixture-tested slice does not qualify installed parity.",
+      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Native checked research can now interrupt the same scoped Home run and inspect linked job receipts; installed cross-client acceptance remains separate. Qt and the browser can page through saved runs using the same metadata-only owner-scoped endpoint. No further runtime qualification is implied. The native workspace now supports persistent dock layouts, and its checked-research panel attaches exact citation specifications and saves scoped stage guidance. Installed cross-client acceptance remains open. Qt exposes frozen model-history counts and paired resource evidence. This read-only fixture-tested slice does not qualify installed parity. The retained-source browser verifies exact source bytes and adds scoped citations to the local draft through the existing Home API. Qt and API fixture tests cover the interaction, task ownership and changed evidence.",
       "narrative": [
         {
           "locator": "line:1-26",
@@ -73282,7 +73282,8 @@
         },
         {
           "locator": "line:94-108",
-          "sha256": "b778f99a30d950dbe4ee8dc4dad5290b49be5e21e7b734a637e383853b0101fe",
+          "sha256": "bd55e63861d0a036ce515fcefcfa2994b7bf7771b9641a5d5d8bd60efc1566ec",
+          "excerpt": "### Interrupt checked research from Qt\n\nOpen **Checked research**, enter the exact run ID, and select **Inspect run**.\nQt shows the retained decision and job ID",
           "families": [
             "frontend",
             "reasoning",
@@ -73312,8 +73313,19 @@
           ]
         },
         {
-          "locator": "line:145-159",
-          "sha256": "f5fdd05af037ede3720fcad5609b6a0ca3d3a0a8dfa1b354b150af6b89b64736",
+          "locator": "line:145-162",
+          "sha256": "e554bedf80cad4827eed7fbfc1df47e64594e525deeac7d527e2ee28a25cb8b7",
+          "excerpt": "### Browse retained sources in Qt\n\nLoad a checked-research plan for a single task episode and choose **Browse\nsources**. Select a completed research run, load i",
+          "families": [
+            "frontend",
+            "reasoning",
+            "research",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:163-176",
+          "sha256": "a90441732ba2ba37ed9fdec3b5a658d470ceba651164248b5a773cd7ba8c1181",
           "excerpt": "### Inspect model history in Qt\n\nInspect a saved or active run and expand **Model history at plan start** under\nits stage. It shows the selected model, held alt",
           "families": [
             "frontend",
@@ -73323,6 +73335,17 @@
           ]
         }
       ]
+    },
+    {
+      "path": "docs/media/native-retained-research-source.png",
+      "sha256": "eb7f3624a17de93741bc7b547cd868ac28a5ff93561ab7d773745cdf8ccd0f4e",
+      "families": [
+        "frontend",
+        "research"
+      ],
+      "disposition": "implemented_contract_with_separate_runtime_gates",
+      "assessment": "Actual Qt capture using a synthetic retained source, with a verified quote awaiting attachment to the local checked-research draft.",
+      "narrative": []
     },
     {
       "path": "docs/implementation/one-click-startup.md",

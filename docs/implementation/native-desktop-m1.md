@@ -104,7 +104,7 @@ command. Qt never resends the interruption automatically.
 This increment needs no migration or new API. Rollback reverts the native
 client control only; the existing web control and saved run state are unchanged.
 Offscreen Qt tests exercise confirmation and recovery with a fixture transport.
-Native source browsing and installed cross-client acceptance remain separate work.
+Installed cross-client acceptance remains open.
 
 ### Browse saved checked-research runs
 
@@ -142,6 +142,24 @@ selected model. It shows held and canary-only choices, and the digest of the
 reviewed study when the controller used one to select a model. A retained study
 does not itself authorize a model change.
 
+### Browse retained sources in Qt
+
+Load a checked-research plan for a single task episode and choose **Browse
+sources**. Select a completed research run, load its documents, and open a
+retained extraction. Highlight a quote in the read-only text, or set exact
+UTF-8 byte positions, then choose **Verify quote**. Potbot checks the selected
+bytes and the retained source receipt through the same Home research API.
+
+Choose **Add citation to draft** to include the verified quote in the plan.
+The same repository snapshot must cover every citation. The first citation
+defaults to local-only disclosure. **Start run** still requires review of the
+updated plan.
+
+![Qt source browser with a selected and verified quote](../media/native-retained-research-source.png)
+
+*Actual Qt capture using a synthetic saved run. The dialog shows the selected
+text, its byte range, and the verified quote before it is added to the draft.*
+
 ### Inspect model history in Qt
 
 Inspect a saved or active run and expand **Model history at plan start** under
@@ -154,6 +172,5 @@ recorded zero. For a choice based on matched token or cost measurements, Qt
 shows the frozen comparison between the first available and selected options.
 
 The browser and Qt read the same owned run snapshot. Inspecting it does not
-refresh grades, launch a benchmark, or change a preferred model. This slice does
-not add advisory benchmark review, native source browsing, or installed
-cross-client qualification.
+refresh grades, launch a benchmark, or change a preferred model. Advisory
+benchmark review and installed cross-client qualification remain open.

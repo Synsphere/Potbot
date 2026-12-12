@@ -7,6 +7,7 @@ import re
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from typing import Any, Literal
@@ -16,6 +17,7 @@ from uuid import uuid4
 from potbot.controller.reasoning_step_selection import workflow_identity
 from potbot.controller.routed_reasoning_evidence import citation_selection
 from potbot.desktop_settings_client import (
+    MAX_RESPONSE,
     NativeConnection,
     NativeSettingsError,
     Transport,
@@ -33,6 +35,11 @@ from potbot.desktop_settings_client import (
 )
 from potbot.desktop_state import WEB_UI_URL
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.research.desktop_sources import (
+    RESEARCH_RESPONSE_LIMIT,
+    RetainedResearchSources,
+    browse_retained_citation,
+)
 
 ROLES = ("hypothesis_generator", "critic", "synthesizer")
 STAGE_LABELS = ("Generate hypotheses", "Critique hypotheses", "Synthesize answer")
@@ -435,7 +442,12 @@ class CheckedResearchClient:
         self.transport = transport
 
     def _request(
-        self, path: str, body: bytes | None = None, *, setup: bool = False
+        self,
+        path: str,
+        body: bytes | None = None,
+        *,
+        setup: bool = False,
+        response_limit: int = MAX_RESPONSE,
     ) -> dict[str, Any]:
         headers = {
             "Authorization": "Bearer " + self.connection.token,
@@ -450,7 +462,10 @@ class CheckedResearchClient:
                 headers["X-Potbot-Setup-Token"] = _token(self.connection.setup())
             except Exception:
                 raise NativeSettingsError("setup") from None
-        status, raw = self.transport(
+        transport = self.transport
+        if transport is http_transport and response_limit != MAX_RESPONSE:
+            transport = partial(http_transport, response_limit=response_limit, timeout=30)
+        status, raw = transport(
             "GET" if body is None else "POST", self.connection.base + path, headers, body
         )
         if status != 200:
@@ -459,7 +474,15 @@ class CheckedResearchClient:
             if status == 409:
                 raise NativeSettingsError("conflict")
             raise NativeSettingsError("scope" if status in {401, 403, 404} else "unavailable")
-        return _object(_json(raw))
+        return _object(_json(raw, response_limit=response_limit))
+
+    def sources(self, episode: str) -> RetainedResearchSources:
+        return RetainedResearchSources(
+            lambda path, body: self._request(path, body, response_limit=RESEARCH_RESPONSE_LIMIT),
+            self.connection.workspace_id,
+            self.principal,
+            episode,
+        )
 
     def read(self, run_id: str) -> ResearchRun:
         return self._checkpoint(run_id)
@@ -756,6 +779,8 @@ def create_checked_research_widget(
             self.load_plan.setObjectName("loadCheckedResearchPlan")
             self.citations = QPushButton("Edit citations…")
             self.citations.setObjectName("editCheckedResearchCitations")
+            self.source_browser = QPushButton("Browse sources…")
+            self.source_browser.setObjectName("browseCheckedResearchSources")
             self.plan_name = QLabel()
             self.plan_name.setTextFormat(Qt.TextFormat.PlainText)
             self.plan_name.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
@@ -767,6 +792,7 @@ def create_checked_research_widget(
             self.interrupt_button.setObjectName("interruptCheckedResearch")
             actions.addWidget(self.load_plan)
             actions.addWidget(self.citations)
+            actions.addWidget(self.source_browser)
             actions.addWidget(self.plan_name, 1)
             actions.addWidget(self.start_button)
             actions.addWidget(self.advance_button)
@@ -809,6 +835,7 @@ def create_checked_research_widget(
             self.new_id.clicked.connect(lambda: self.run_id.setText(str(uuid4())))
             self.load_plan.clicked.connect(self._load_plan)
             self.citations.clicked.connect(self._edit_citations)
+            self.source_browser.clicked.connect(self._browse_sources)
             self.start_button.clicked.connect(self._start_run)
             self.advance_button.clicked.connect(self._advance)
             self.interrupt_button.clicked.connect(self._interrupt)
@@ -846,6 +873,7 @@ def create_checked_research_widget(
             self.new_id.setEnabled(not busy)
             self.load_plan.setEnabled(not busy)
             self.citations.setEnabled(not busy and self.plan is not None and self.run is None)
+            self.source_browser.setEnabled(self.citations.isEnabled())
             self.inspect.setEnabled(ready)
             self.history_load.setEnabled(not busy)
             self.history_runs.setEnabled(not busy and self.history_runs.count() > 0)
@@ -885,6 +913,36 @@ def create_checked_research_widget(
                 self.plan_name.clear()
                 self.plan_name.setToolTip("")
                 self._dispatch("load", lambda: load_research_plan(Path(path)))
+
+        def _browse_sources(self) -> None:
+            draft = self.plan
+            if draft is None or not self.source_browser.isEnabled():
+                return
+            try:
+                plan = _object(_json(draft.raw))
+                (episode,) = {
+                    _uuid(option["request"]["episode_id"])
+                    for stage in plan["stages"]
+                    for option in (stage, *stage.get("fallbacks", []))
+                }
+                existing = plan.get("evidence_citations")
+            except (TypeError, KeyError, ValueError):
+                self.notice.setText(
+                    "The plan must identify one task episode to browse its sources."
+                )
+                return
+            selection = browse_retained_citation(
+                self, lambda: client_loader().sources(episode), existing
+            )
+            if selection is not None and self.plan is draft and self.source_browser.isEnabled():
+                try:
+                    self.plan = plan_with_citations(draft, canonical_json(selection))
+                except NativeSettingsError:
+                    self.notice.setText("The selected citation would exceed the draft limits.")
+                    return
+                self.notice.setText(
+                    "Verified citation added. Review the exact plan before starting."
+                )
 
         def _edit_citations(self) -> None:
             draft = self.plan

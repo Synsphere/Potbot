@@ -317,6 +317,7 @@ def test_run_cannot_replace_admitted_query_or_policy(api, changes):
         '"not an object"',
         '{"confirm":true,"extra":"' + ("x" * MAX_BODY_BYTES) + '"}',
     ],
+    ids=("duplicate-keys", "nonfinite", "non-object", "oversized"),
 )
 def test_ambiguous_nonfinite_or_oversized_body_is_rejected(api, raw):
     response = api.client().post(
