@@ -72,3 +72,46 @@ def test_posix_npm_still_executes_its_native_binary(monkeypatch, tmp_path):
     npm = tmp_path / "node runtime" / "bin" / "npm"
     frontend_worker._run_npm(npm, ["ci"], cwd=tmp_path, env={})
     assert calls == [[str(npm), "ci"]]
+
+
+def test_frontend_fingerprint_prunes_generated_trees_and_preserves_the_build_key(
+    monkeypatch, tmp_path
+):
+    from hashlib import sha256
+
+    frontend = tmp_path / "frontend"
+    files = {
+        "src/index.ts": b"export const ready = true;",
+        "package-lock.json": b"{}",
+    }
+    for name, payload in {
+        **files,
+        ".env.local": b"unused",
+        ".next/cache/build.js": b"generated",
+        "node_modules/next/index.js": b"dependency",
+        "src/.potbot/private/build.js": b"not frontend source",
+    }.items():
+        target = frontend / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(payload)
+    real_walk = frontend_worker.os.walk
+
+    def observe(directory):
+        for current, directories, filenames in real_walk(directory):
+            assert not set(Path(current).relative_to(frontend).parts) & {
+                ".next",
+                "node_modules",
+                ".potbot",
+            }
+            yield current, directories, filenames
+
+    def source_tree_only(path, *args, **kwargs):
+        pytest.fail(f"The frontend fingerprint recursively searched {path}")
+
+    monkeypatch.setattr(frontend_worker.os, "walk", observe)
+    monkeypatch.setattr(Path, "rglob", source_tree_only)
+    expected = sha256()
+    for path in sorted(Path(name) for name in files):
+        expected.update(str(path).encode() + b"\0")
+        expected.update((frontend / path).read_bytes())
+    assert frontend_worker._frontend_fingerprint(frontend) == expected.hexdigest()

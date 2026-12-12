@@ -201,25 +201,31 @@ def ensure_node(root: Path | None = None) -> tuple[Path, Path, dict[str, str]]:
 
 
 def _frontend_fingerprint(frontend: Path) -> str:
-    h = hashlib.sha256()
-    seen = 0
-    for path in sorted(frontend.rglob("*")):
-        if {"node_modules", ".next", ".git", ".potbot"} & set(path.relative_to(frontend).parts):
-            continue
-        if path.is_symlink():
-            raise InvalidInputError("Frontend source contains an unexpected symbolic link")
-        if not path.is_file() or path.name == ".env.local":
-            continue
-        if path.suffix not in {".ts", ".tsx", ".json", ".js", ".mjs", ".css", ".html", ".svg"}:
-            continue
-        seen += 1
-        if seen > 20_000:
-            raise InvalidInputError("Frontend source inventory exceeds the supported limit")
-        h.update(str(path.relative_to(frontend)).encode("utf-8") + b"\0")
-        with path.open("rb") as reader:
-            for chunk in iter(lambda: reader.read(1 << 20), b""):
-                h.update(chunk)
-    return h.hexdigest()
+    paths: list[Path] = []
+    ignored = {"node_modules", ".next", ".git", ".potbot"}
+    source_suffixes = {".ts", ".tsx", ".json", ".js", ".mjs", ".css", ".html", ".svg"}
+    for directory, directories, filenames in os.walk(frontend):
+        # Prune generated subtrees before the filesystem enumerates their contents.
+        directories[:] = [name for name in directories if name not in ignored]
+        filenames = [name for name in filenames if name not in ignored]
+        parent = Path(directory)
+        for name in (*directories, *filenames):
+            path = parent / name
+            if path.is_symlink():
+                raise InvalidInputError("Frontend source contains an unexpected symbolic link")
+        for name in filenames:
+            path = parent / name
+            if name != ".env.local" and path.suffix in source_suffixes and path.is_file():
+                paths.append(path)
+                if len(paths) > 20_000:
+                    raise InvalidInputError("Frontend source inventory exceeds the supported limit")
+    digest = hashlib.sha256()
+    for path in sorted(paths):
+        digest.update(str(path.relative_to(frontend)).encode("utf-8") + b"\0")
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1 << 20), b""):
+                digest.update(chunk)
+    return digest.hexdigest()
 
 
 def _npm_cli(node: Path, npm: Path) -> Path | None:
