@@ -11,6 +11,8 @@ from potbot.api.server import ServerSettings, create_app
 from potbot.api.tasks import DevelopmentBearerAuth
 from potbot.api.ui_checked_reasoning import register_checked_reasoning_routes
 from potbot.controller.tasks import TaskService
+from potbot.desktop_checked_research import CheckedResearchClient
+from potbot.desktop_settings_client import NativeConnection, NativeSettingsError
 from potbot.domain.errors import ScopeDeniedError
 from tests.integration import test_hosted_gateway as mock
 from tests.integration import test_routed_reasoning
@@ -25,7 +27,7 @@ from tests.integration.test_routed_reasoning import (
 
 pytestmark = pytest.mark.postgres
 routed = test_routed_reasoning.routed
-_ORIGIN = "http://operator.test"
+_ORIGIN = "http://127.0.0.1:3100"
 _OWNER = "fixture-operator-access-token-0001"
 _OTHER = "fixture-reviewer-access-token-0002"
 
@@ -172,7 +174,34 @@ def test_operator_interrupt_fences_through_same_owned_scope(routed):
         checking = _ok(client.post(path + "/advance", headers=advance_headers, json=tick))
         assert _worker(routed, "succeeded")["id"] == checking["check_job_id"]
         queued = _ok(client.post(path + "/advance", headers=advance_headers, json=tick))
-        stopped = _ok(client.post(path + "/interrupt", headers=headers, json={"confirm": True}))
+        base = "http://127.0.0.1:8765"
+
+        def transport(method, url, headers, body):
+            assert url.startswith(base + "/")
+            response = client.request(method, url.removeprefix(base), headers=headers, content=body)
+            return response.status_code, response.content
+
+        def native(actor, token):
+            return CheckedResearchClient(
+                NativeConnection(
+                    str(actor.workspace_id),
+                    "Fixture Home",
+                    base,
+                    token,
+                    principal_id=str(actor.principal_id),
+                ),
+                transport,
+            )
+
+        owner = native(routed.actor, _OWNER)
+        existing = owner.read(started["run_id"])
+        assert existing.job_id == queued["job_id"]
+        with pytest.raises(NativeSettingsError, match="authorization"):
+            native(routed.reviewer, _OTHER).interrupt(existing)
+        interrupted = owner.interrupt(existing)
+        assert interrupted.state == "interrupted" and interrupted.job_id == existing.job_id
+        assert owner.read(existing.run_id) == interrupted
+        stopped = _ok(client.get(path, headers=headers))
         assert stopped["state"] == "interrupted" and stopped["job_id"] == queued["job_id"]
         assert _ok(client.post(path + "/advance", headers=advance_headers, json=tick)) == stopped
         assert (

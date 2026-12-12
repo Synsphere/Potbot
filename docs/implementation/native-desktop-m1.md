@@ -55,7 +55,7 @@ a stale WSL operator from intermittently calling a dead custody transport.
 
 ## Python desktop workbench parity
 
-**Planned under U13.** Bring the Python Qt client up to the web workbench's
+**In progress under U13.** Bring the Python Qt client up to the web workbench's
 supported operator workflows using the same Home APIs, run history and
 authorization decisions.
 
@@ -78,4 +78,20 @@ authorization decisions.
 ![Web checked research workbench showing stage progress and available controls](../media/r7-checked-reasoning-workbench.png)
 
 *Existing web workbench captured with synthetic run data. It shows the
-stage controls and receipts the Qt workbench will expose.*
+stage controls and receipts shared by the two clients.*
+
+### Interrupt checked research from Qt
+
+Open **Checked research**, enter the exact run ID, and select **Inspect run**.
+Qt shows the retained decision and job IDs for the current stage. For an active
+run, select **Interrupt run** and confirm. The existing Home controller prevents
+new stages and requests cancellation of linked jobs. The interrupted run and
+its receipts stay readable, and an in-flight job can still need reconciliation.
+If the command reply is unconfirmed, inspect the same run before sending another
+command. Qt never resends the interruption automatically.
+
+This increment needs no migration or new API. Rollback reverts the native
+client control only; the existing web control and saved run state are unchanged.
+Offscreen Qt tests exercise confirmation and recovery with a fixture transport.
+Evidence selection, run browsing, and installed cross-client acceptance remain
+separate work.

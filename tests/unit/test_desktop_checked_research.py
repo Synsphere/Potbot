@@ -24,6 +24,8 @@ PRINCIPAL = "23456789-2345-4234-8234-234567890abc"
 RUN = "34567890-3456-4345-8345-34567890abcd"
 DECISION = "4567890a-4567-4456-8456-4567890abcde"
 FALLBACK = "567890ab-5678-4567-8567-567890abcdef"
+CHECK_JOB = "67890abc-6789-4678-8678-67890abcdef0"
+MODEL_JOB = "7890abcd-7890-4789-8789-7890abcdef01"
 BASE = "http://127.0.0.1:8765"
 TOKEN = "fixture-native-access-" * 3
 SETUP = "fixture-operator-setup-" * 3
@@ -37,6 +39,8 @@ class FixtureHome:
         self.state = "completed"
         self.stage = 0
         self.lose_advance = False
+        self.lose_interrupt = False
+        self.ignore_interrupt = False
         self.reject_start = False
         self.commands: list[tuple[str, bytes]] = []
         self.result_text = ANSWER
@@ -74,6 +78,13 @@ class FixtureHome:
                 if self.reject_start:
                     return 400, b"a private backend error"
                 self.state, self.stage = "active", 0
+            elif path.endswith("/interrupt"):
+                assert "X-Potbot-Setup-Token" not in headers
+                assert command == {"confirm": True}
+                if not self.ignore_interrupt:
+                    self.state = "interrupted"
+                if self.lose_interrupt:
+                    return 503, b""
             else:
                 assert path.endswith("/advance") and headers["X-Potbot-Setup-Token"] == SETUP
                 assert command == {"confirm": True, "expected_stage": self.stage}
@@ -96,13 +107,17 @@ class FixtureHome:
             }
         else:
             active = self.state == "active"
+            index = 3 if self.state == "completed" else self.stage
             row = {
                 "run_id": RUN,
                 "state": self.state,
-                "stage_index": self.stage if active else 3,
-                "phase": ROLES[self.stage] if active else None,
+                "stage_index": index,
+                "phase": ROLES[index] if index < len(ROLES) else None,
+                "decision_id": DECISION if index < len(ROLES) else None,
+                "check_job_id": CHECK_JOB if index < len(ROLES) else None,
+                "job_id": MODEL_JOB if index < len(ROLES) else None,
                 "error_code": None,
-                "completed": [receipt] * (self.stage if active else 3),
+                "completed": [receipt] * index,
                 "step_history": [{"step": role, "model": "qwen2.5-coder:1.5b"} for role in ROLES],
                 "model_choices": {
                     "synthesizer": {
@@ -266,6 +281,46 @@ def test_native_advance_requires_the_inspected_owner_and_setup_before_post() -> 
     assert not service.commands
 
 
+def test_native_interrupt_only_sends_the_owned_active_run_confirmation() -> None:
+    service = FixtureHome()
+    service.state, service.stage = "active", 1
+    client = service.connect(setup=False)
+    run = client.read(RUN)
+    for other in (replace(run, workspace_id=FALLBACK), replace(run, principal_id=FALLBACK)):
+        with pytest.raises(NativeSettingsError) as error:
+            client.interrupt(other)
+        assert error.value.code == "scope"
+    for state in ("completed", "interrupted", "blocked"):
+        with pytest.raises(NativeSettingsError) as error:
+            client.interrupt(replace(run, state=state))
+        assert error.value.code == "conflict"
+    assert not service.commands
+
+    # Even an exhausted stage can be interrupted without an advancement token.
+    stopped = client.interrupt(replace(run, token_limit="retry_exhausted"))
+    path = f"/v1/ui/checked-reasoning/{RUN}/interrupt"
+    assert service.commands == [(path, b'{"confirm":true}')]
+    assert stopped.state == "interrupted" and stopped.stage_index == 1
+    assert (stopped.decision_id, stopped.check_job_id, stopped.job_id) == (
+        DECISION,
+        CHECK_JOB,
+        MODEL_JOB,
+    )
+    assert stopped.stages[0].receipt == run.stages[0].receipt
+    assert not stopped.can_advance and not stopped.can_interrupt
+
+
+def test_native_interrupt_does_not_accept_an_active_reply_as_confirmation() -> None:
+    service = FixtureHome()
+    service.state = "active"
+    service.ignore_interrupt = True
+    client = service.connect()
+    with pytest.raises(NativeSettingsError) as error:
+        client.interrupt(client.read(RUN))
+    assert error.value.code == "invalid_response"
+    assert len(service.commands) == 1
+
+
 @pytest.mark.parametrize(
     "content",
     [
@@ -372,5 +427,72 @@ def test_qt_reviews_the_plan_and_requires_readback_after_a_lost_advance(
         assert len(service.commands) == 3
     finally:
         timeout.stop()
+        dispose_qt_widgets([widget])
+        assert application is not None
+
+
+@pytest.mark.parametrize("lose_reply", [False, True], ids=["confirmed", "lost-reply"])
+def test_qt_interrupts_only_after_confirmation_and_recovers_by_reading(
+    monkeypatch, lose_reply: bool
+) -> None:
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    if os.environ.get("POTBOT_REQUIRE_DESKTOP_TESTS") != "1":
+        pytest.importorskip("PySide6", reason="Qt desktop runtime has its own CI lane")
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication, QMessageBox
+
+    from tests.native_qt_cleanup import dispose_qt_widgets
+
+    application = QApplication.instance() or QApplication([])
+    service = FixtureHome()
+    service.state, service.stage = "active", 1
+    service.lose_interrupt = lose_reply
+    widget = create_checked_research_widget(client_loader=service.connect)
+    widget.show()
+    confirmations = []
+
+    def confirm(_widget, title, prompt, _buttons, default):
+        assert title == "Interrupt run" and RUN in prompt and "reconciliation" in prompt
+        assert default == QMessageBox.StandardButton.No
+        confirmations.append(prompt)
+        return (
+            QMessageBox.StandardButton.No
+            if len(confirmations) == 1
+            else QMessageBox.StandardButton.Yes
+        )
+
+    def click(button):
+        QTest.mouseClick(button, Qt.MouseButton.LeftButton)
+        for _ in range(80):
+            if widget.inspect.isEnabled():
+                return
+            QTest.qWait(25)
+        pytest.fail("Native research operation did not settle")
+
+    monkeypatch.setattr(QMessageBox, "question", confirm)
+    try:
+        assert not widget.interrupt_button.isEnabled()
+        widget.run_id.setText(RUN)
+        click(widget.inspect)
+        assert widget.interrupt_button.isEnabled()
+        click(widget.interrupt_button)
+        assert len(confirmations) == 1 and not service.commands
+        click(widget.interrupt_button)
+        assert len(confirmations) == 2 and len(service.commands) == 1
+        assert not widget.interrupt_button.isEnabled() and not widget.advance_button.isEnabled()
+        if lose_reply:
+            assert "Command outcome unconfirmed" in widget.notice.text()
+            assert widget.run.state == "active"
+            click(widget.inspect)
+            assert len(service.commands) == 1
+        assert widget.run.state == "interrupted"
+        assert "Linked jobs may still require reconciliation" in widget.notice.text()
+        stage = widget.stages.topLevelItem(1)
+        rows = {stage.child(i).text(0): stage.child(i).text(2) for i in range(stage.childCount())}
+        assert rows == {"Decision": DECISION, "Check job": CHECK_JOB, "Model job": MODEL_JOB}
+        assert not widget.interrupt_button.isEnabled() and not widget.advance_button.isEnabled()
+        assert widget.open_web.isEnabled()
+    finally:
         dispose_qt_widgets([widget])
         assert application is not None

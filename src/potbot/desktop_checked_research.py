@@ -76,10 +76,17 @@ class ResearchRun:
     answer: str | None
     assessment: str | None
     principal_id: str
+    decision_id: str | None = None
+    check_job_id: str | None = None
+    job_id: str | None = None
 
     @property
     def can_advance(self) -> bool:
         return self.state == "active" and self.token_limit != "retry_exhausted"
+
+    @property
+    def can_interrupt(self) -> bool:
+        return self.state == "active"
 
     @property
     def workbench_url(self) -> str:
@@ -226,17 +233,26 @@ class CheckedResearchClient:
         return self._checkpoint(run_id, "start", b'{"confirm":true,"plan":' + plan.raw + b"}")
 
     def advance(self, run: ResearchRun) -> ResearchRun:
-        if run.workspace_id != self.connection.workspace_id or run.principal_id != self.principal:
-            raise NativeSettingsError("scope")
+        self._require_owner(run)
         if not run.can_advance:
             raise NativeSettingsError("conflict")
         body = json.dumps({"confirm": True, "expected_stage": run.stage_index}).encode()
         return self._checkpoint(run.run_id, "advance", body)
 
+    def interrupt(self, run: ResearchRun) -> ResearchRun:
+        self._require_owner(run)
+        if not run.can_interrupt:
+            raise NativeSettingsError("conflict")
+        return self._checkpoint(run.run_id, "interrupt", b'{"confirm":true}')
+
+    def _require_owner(self, run: ResearchRun) -> None:
+        if run.workspace_id != self.connection.workspace_id or run.principal_id != self.principal:
+            raise NativeSettingsError("scope")
+
     def _checkpoint(
         self,
         run_id: str,
-        action: Literal["start", "advance"] | None = None,
+        action: Literal["start", "advance", "interrupt"] | None = None,
         body: bytes | None = None,
     ) -> ResearchRun:
         try:
@@ -256,8 +272,13 @@ class CheckedResearchClient:
                 or not 0 <= index < len(phases)
                 or (state == "completed") != (index == len(ROLES))
                 or status["phase"] != phases[index]
+                or (action == "interrupt" and state == "active")
             ):
                 raise ValueError
+            decision, check_job, job = (
+                _uuid(value) if (value := status[key]) is not None else None
+                for key in ("decision_id", "check_job_id", "job_id")
+            )
             completed = status["completed"]
             if not isinstance(completed, list) or len(completed) != index:
                 raise ValueError
@@ -306,6 +327,9 @@ class CheckedResearchClient:
                 answer,
                 assessment,
                 self.principal,
+                decision,
+                check_job,
+                job,
             )
         except (KeyError, TypeError, ValueError, RecursionError):
             raise NativeSettingsError("invalid_response") from None
@@ -352,6 +376,7 @@ def create_checked_research_widget(
         "inspect": "Reading Home research…",
         "start": "Starting the reviewed run…",
         "advance": "Advancing the checked stage…",
+        "interrupt": "Requesting interruption…",
     }
     errors = {
         "run_id": "Enter a valid run ID.",
@@ -404,10 +429,13 @@ def create_checked_research_widget(
             self.start_button.setObjectName("startCheckedResearch")
             self.advance_button = QPushButton("Advance stage")
             self.advance_button.setObjectName("advanceCheckedResearch")
+            self.interrupt_button = QPushButton("Interrupt run")
+            self.interrupt_button.setObjectName("interruptCheckedResearch")
             actions.addWidget(self.load_plan)
             actions.addWidget(self.plan_name, 1)
             actions.addWidget(self.start_button)
             actions.addWidget(self.advance_button)
+            actions.addWidget(self.interrupt_button)
             layout.addLayout(actions)
 
             self.notice = QLabel()
@@ -438,6 +466,7 @@ def create_checked_research_widget(
             self.load_plan.clicked.connect(self._load_plan)
             self.start_button.clicked.connect(self._start_run)
             self.advance_button.clicked.connect(self._advance)
+            self.interrupt_button.clicked.connect(self._interrupt)
             self.inspect.clicked.connect(self._inspect)
             self.run_id.returnPressed.connect(self._inspect)
             self.run_id.textChanged.connect(self._clear)
@@ -470,6 +499,9 @@ def create_checked_research_widget(
             self.start_button.setEnabled(may_mutate and self.plan is not None and self.run is None)
             self.advance_button.setEnabled(
                 may_mutate and self.run is not None and self.run.can_advance
+            )
+            self.interrupt_button.setEnabled(
+                may_mutate and self.run is not None and self.run.can_interrupt
             )
             retry = self.run is not None and self.run.token_limit == "retry_available"
             self.advance_button.setText("Retry with shorter prompt" if retry else "Advance stage")
@@ -545,6 +577,29 @@ def create_checked_research_widget(
             ):
                 self._dispatch("advance", lambda: client_loader().advance(run))
 
+        def _interrupt(self) -> None:
+            run = self.run
+            if not self.interrupt_button.isEnabled() or run is None:
+                return
+            question = (
+                f"Interrupt run {run.run_id}?\n\n"
+                "Potbot will prevent new stages and request cancellation of linked jobs. "
+                "An in-flight job may still require reconciliation."
+            )
+            if (
+                QMessageBox.question(
+                    self,
+                    "Interrupt run",
+                    question,
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No,
+                )
+                == QMessageBox.StandardButton.Yes
+            ):
+                # The confirmation dialog runs its own event loop.
+                if self.run is run and self.interrupt_button.isEnabled():
+                    self._dispatch("interrupt", lambda: client_loader().interrupt(run))
+
         def _dispatch(
             self, action: str, call: Callable[[], ResearchRun | ReviewedResearchPlan]
         ) -> None:
@@ -580,7 +635,7 @@ def create_checked_research_widget(
                 self.plan_name.setToolTip(value.name)
                 self.notice.setText("Review the selected plan when starting the run.")
             else:
-                if action in {"start", "advance"} and error not in {
+                if action in {"start", "advance", "interrupt"} and error not in {
                     "setup",
                     "plan",
                     "configuration",
@@ -608,6 +663,8 @@ def create_checked_research_widget(
                 summary += " · " + run.error_code.replace("_", " ")
             if run.token_limit:
                 summary += "\n" + TOKEN_LIMIT[run.token_limit]
+            if run.state == "interrupted" and (run.check_job_id or run.job_id):
+                summary += "\nLinked jobs may still require reconciliation."
             self.notice.setText(summary)
             for i, (label, stage) in enumerate(zip(STAGE_LABELS, run.stages, strict=True)):
                 status = (
@@ -631,7 +688,20 @@ def create_checked_research_widget(
                     ):
                         receipt = QTreeWidgetItem(item, [caption, "", value])
                         receipt.setToolTip(2, value)
-                if stage.candidates:
+                checkpoint = (
+                    (
+                        ("Decision", run.decision_id),
+                        ("Check job", run.check_job_id),
+                        ("Model job", run.job_id),
+                    )
+                    if i == run.stage_index
+                    else ()
+                )
+                for caption, identity in checkpoint:
+                    if identity is not None:
+                        linked = QTreeWidgetItem(item, [caption, "", identity])
+                        linked.setToolTip(2, identity)
+                if stage.candidates or any(identity for _, identity in checkpoint):
                     item.setExpanded(True)
             if run.answer is not None and run.assessment is not None:
                 self.answer_label.setText(ASSESSMENTS[run.assessment])

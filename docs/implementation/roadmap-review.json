@@ -534,14 +534,14 @@
         {
           "path": "tests/integration/test_ui_checked_reasoning.py",
           "symbol": "test_operator_finishes_and_reopens_three_checked_stages",
-          "sha256": "bf1c4e49485f28f18429b96356f741b41c5656fbc624571958f62b9bd37fa642",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open."
+          "sha256": "a19f463046ffa0c5b3e3c461549efb9848572a407db6d54dba2d959ce64fad3e",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence."
         },
         {
           "path": "tests/integration/test_ui_checked_reasoning.py",
           "symbol": "test_operator_interrupt_fences_through_same_owned_scope",
-          "sha256": "bf1c4e49485f28f18429b96356f741b41c5656fbc624571958f62b9bd37fa642",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open."
+          "sha256": "a19f463046ffa0c5b3e3c461549efb9848572a407db6d54dba2d959ce64fad3e",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence."
         },
         {
           "path": "tests/integration/test_checked_reasoning_guidance.py",
@@ -1173,8 +1173,8 @@
         {
           "path": "tests/integration/test_ui_checked_reasoning.py",
           "symbol": "test_operator_lost_provider_reply_preserves_original_job_and_hold",
-          "sha256": "bf1c4e49485f28f18429b96356f741b41c5656fbc624571958f62b9bd37fa642",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open."
+          "sha256": "a19f463046ffa0c5b3e3c461549efb9848572a407db6d54dba2d959ce64fad3e",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence."
         }
       ],
       "assessment": "The worker audit joins namespaced forks to operator-side trace and TASKSTATS identities. A positive receipt also requires terminal task traces and recursive cgroup release. The Linux fixture checks cancellation fencing, cleanup of a timed-out worker alongside a live peer, and renewal of both leases while concurrent workers remain isolated. The context RPC fixture checks durable results against audited worker exits. Qualification of the deployed worker routes remains open. U04-Q follow-on: runs every prepared qualification case through the existing task budget reservation, candidate lease, execution and usage-settlement owners. U04-S follow-on: runs transient query/document embeddings through the existing combined task budget reservation, usage-origin and settlement owners under one bounded runtime deadline. U04-T follow-on: verifies selected results against the existing settled task usage and gateway/native invocation receipts before evaluating declared assertions. T05-A follow-on: reserves bounded requests, bytes, runtime and declared monetary ceilings before disclosure and settles confirmed usage through the existing budget ledger. T05-B/R7.1 follow-on: Accounts for specialist rate floors and PubMed metadata before disclosure and checks durable urgent state before budgeted model dispatch. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection.",
@@ -4805,8 +4805,8 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "65e5da33362e6611751150d161ef696daf47ee7c9c0fefae721cacb24c88c26e",
-          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home."
+          "sha256": "d3260e90caf923ba4877e08ba21ad48c6ddc168c2eb63d0cb1f5018d3f5a0fb1",
+          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities."
         }
       ],
       "tests": [
@@ -5026,8 +5026,8 @@
         {
           "path": "tests/unit/test_desktop_checked_research.py",
           "symbol": "test_qt_reviews_the_plan_and_requires_readback_after_a_lost_advance",
-          "sha256": "77a8f2a63dd8184dc8d71a443751dc7f0c27cf57d6f726529993e5d7b4524685",
-          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command."
+          "sha256": "c727b59163733b1a2a90752daf8bd92ba1a66eefabc7228889708a958870f929",
+          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation."
         }
       ],
       "assessment": "Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. U04-E adds the complete operation form/check/launch/monitor/cancel/result workflow, retained uncertain-mutation identities and scoped late-response fences. U04-A adds a complete /skills acquisition/review/install/activation/resource/update/rollback/disable/revoke workshop with scoped durable mutation recovery. U04-X follow-on: adds the complete /setup/tools source/review/build/test/promotion/repin/postflight/rollback/recovery workflow, preserving legacy tested approvals and exact scoped uncertain-request journals. U04-D follow-on: adds /discover search, source/publisher decisions, exact review and bounded host-measurement monitoring with stable scoped uncertain-request recovery. Handoff links select the exact existing package or tool operation and do not automatically install, activate or execute it. U04-M follow-on: adds /discover/mcp for current binding review, tools/resources/templates/prompts inspection, exact reference copy, explicit queued reconciliation, monitoring and enable/disable/revoke/cancel decisions with scoped uncertain-response recovery. U04-Q follow-on: adds /discover/mcp/qualification for scoped suite/case review, exact request/control/cancel decisions, bounded GET monitoring, explicit identical-request recovery and current versus historical task report inspection. U04-S follow-on: adds /discover/tasks for explicit context review, typed constraints, lexical/pending hybrid requests, explained shortlists/exclusions, progressive inspection and exact reviewed selections/cancellation. U04-T follow-on: adds a selection-bound /tools workbench with explicit check then launch, exact job resume, independent verification, fixed BFF routes and stable-key recovery. T05-A follow-on: adds /research from task/need creation through reviewed action and disclosure admission, exact run resume, source inspection, citation verification and historical comparison readback. T05-B/R7.1 follow-on: Displays all specialist source metadata and lineage under the existing research workflow, accepts the actual PostgreSQL/HTTP fixture, and retains the safe reasoning graph projection for interrupted runs. CFG01 follow-on adds /settings, seven revisioned preference controls, workspace-scoped inventories and swarm request review while retaining the active Home context. CFG02 adds native Qt settings, preferences, model/tool inventories and swarm grant review directly over existing APIs, independent of Next.js.",
@@ -73174,13 +73174,13 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "7c4c84b1b184327f00b237436bff0434a34404a657b3291e3b2b71ddc8ce2d50",
+      "sha256": "7574174c9b69ebb911096aec60e520561557b014c69ed933c5b73cfb0bb252b9",
       "families": [
         "frontend",
         "recovery"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work.",
+      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Native checked research can now interrupt the same scoped Home run and inspect linked job receipts; installed cross-client acceptance remains separate.",
       "narrative": [
         {
           "locator": "line:1-26",
@@ -73219,9 +73219,19 @@
           ]
         },
         {
-          "locator": "line:56-81",
-          "sha256": "e0e6c622c01103eb59a5deaec6c6229113a4954387a90ef155a91e81b1cca3a7",
+          "locator": "line:56-82",
+          "sha256": "4f98f245acc9469beb79934199d2f328796676a5d59cb5f531eeb40a56ba889b",
           "excerpt": "## Python desktop workbench parity\n\n**Planned under U13.** Bring the Python Qt client up to the web workbench's\nsupported operator workflows using the same Home",
+          "families": [
+            "frontend",
+            "reasoning",
+            "research",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:83-97",
+          "sha256": "61fd98ca14881b2fc0a6c0454b3f34cd8899adef9baea822e4dee87b0788325a",
           "families": [
             "frontend",
             "reasoning",
@@ -95953,7 +95963,7 @@
       },
       {
         "path": ".github/workflows/native-settings.yml",
-        "sha256": "4a6cec241c403167d5e9dc05406049aa6fb7a9cbb32e500c9d7168535f90e0cd",
+        "sha256": "be82e12cd6d742bdc51fa3c223fec8299d28476db8fb00fe786377f529e6d63c",
         "name": "Native Python settings and swarm UI",
         "state": "active",
         "at_reviewed_base": false,
@@ -96150,7 +96160,8 @@
           "i",
           "o",
           "n",
-          "."
+          ".",
+          "Required offscreen checked research confirmation, interruption and lost-reply readback fixtures"
         ],
         "qualification_limit": "Only an actual inspected current-head run establishes execution. These fixtures do not qualify an installed production host, model or remote node."
       },
