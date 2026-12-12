@@ -22,10 +22,12 @@ import sys
 import tarfile
 import threading
 import time
+from collections import deque
 from collections.abc import Iterator, Sequence
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from queue import Empty, Full, Queue
 from typing import TYPE_CHECKING, TextIO
 
 from potbot.dependencies import project_root
@@ -537,42 +539,69 @@ def _stream_process(
         env=env,
     )
     assert process.stdout is not None and process.stderr is not None
-    captured: dict[str, list[str]] = {"stdout": [], "stderr": []}
-    sizes = {"stdout": 0, "stderr": 0}
-    lock = threading.Lock()
+    captured: dict[str, deque[tuple[str, int]]] = {"stdout": deque(), "stderr": deque()}
+    live: Queue[tuple[str, str]] = Queue(maxsize=128)
+    failures: Queue[str] = Queue()
 
-    def pump(name: str, stream: TextIO, sink: TextIO) -> None:
-        for line in iter(stream.readline, ""):
-            print(line, end="", file=sink, flush=True)
-            with lock:
-                captured[name].append(line)
-                sizes[name] += len(line.encode("utf-8", errors="replace"))
-                while sizes[name] > _MAX_PROCESS_LOG_BYTES and captured[name]:
-                    removed = captured[name].pop(0)
-                    sizes[name] -= len(removed.encode("utf-8", errors="replace"))
+    def pump(name: str, stream: TextIO) -> None:
+        tail = captured[name]
+        size = 0
+        try:
+            with stream:
+                while line := stream.readline(8192):
+                    count = len(line.encode("utf-8"))
+                    tail.append((line, count))
+                    size += count
+                    while size > _MAX_PROCESS_LOG_BYTES:
+                        size -= tail.popleft()[1]
+                    try:
+                        live.put_nowait((name, line))
+                    except Full:
+                        # A slow console or redirected logfile cannot withhold the receipt.
+                        pass
+        except (OSError, ValueError):
+            failures.put(name)
 
     threads = (
-        threading.Thread(target=pump, args=("stdout", process.stdout, sys.stdout), daemon=True),
-        threading.Thread(target=pump, args=("stderr", process.stderr, sys.stderr), daemon=True),
+        threading.Thread(target=pump, args=("stdout", process.stdout), daemon=True),
+        threading.Thread(target=pump, args=("stderr", process.stderr), daemon=True),
     )
-    for thread in threads:
-        thread.start()
+    sinks: dict[str, TextIO | None] = {"stdout": sys.stdout, "stderr": sys.stderr}
+    deadline = time.monotonic() + timeout
     try:
-        return_code = process.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        process.kill()
-        process.wait(timeout=10)
-        raise
-    finally:
         for thread in threads:
-            thread.join(timeout=5)
-        process.stdout.close()
-        process.stderr.close()
+            thread.start()
+        while (
+            process.poll() is None
+            or any(thread.is_alive() for thread in threads)
+            or not live.empty()
+        ):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            try:
+                name, line = live.get(timeout=min(0.1, remaining))
+            except Empty:
+                continue
+            sink = sinks[name]
+            if sink is not None:
+                try:
+                    print(line, end="", file=sink, flush=True)
+                except (OSError, ValueError):
+                    sinks[name] = None
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=10)
+    if not failures.empty():
+        raise CapabilityUnavailableError("Managed WSL process output could not be collected")
+    return_code = process.poll()
+    assert return_code is not None
     return subprocess.CompletedProcess(
         argv,
         return_code,
-        stdout="".join(captured["stdout"]),
-        stderr="".join(captured["stderr"]),
+        stdout="".join(line for line, _ in captured["stdout"]),
+        stderr="".join(line for line, _ in captured["stderr"]),
     )
 
 

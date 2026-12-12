@@ -37961,7 +37961,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7d969d74c1c89827fd7844325a0abd84f36800e7cc26a3a0bf0e3e0723c42b0e",
+  "review_sha256": "cfa3dbedf8ab4e586da4d8f4ad30f9fc0f2dc6b3c112c22fb6cbe4971b205bbe",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -134239,7 +134239,7 @@
         {
           "path": "src/potbot/windows_core_runtime.py",
           "symbol": "_probe_wsl_database",
-          "sha256": "2f44de84130d8742216a233ce6e9fd6921d803bd6bd6719702514d96aae32ccf",
+          "sha256": "4ccc93ffcf097887c5fd0dadbc619c69d18bc485bd3c0b62d6a41613fed6effa",
           "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The managed Windows startup verifies owned WSL stop state before admitting local Xpra lease recovery; no live qualification is inferred."
         }
       ],

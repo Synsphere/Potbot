@@ -4630,7 +4630,7 @@
         {
           "path": "src/potbot/windows_core_runtime.py",
           "symbol": "_probe_wsl_database",
-          "sha256": "2f44de84130d8742216a233ce6e9fd6921d803bd6bd6719702514d96aae32ccf",
+          "sha256": "4ccc93ffcf097887c5fd0dadbc619c69d18bc485bd3c0b62d6a41613fed6effa",
           "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The managed Windows startup verifies owned WSL stop state before admitting local Xpra lease recovery; no live qualification is inferred."
         }
       ],

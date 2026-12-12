@@ -312,6 +312,34 @@ def test_stream_process_forwards_and_retains_output(capsys) -> None:
     assert "live-err" in result.stderr
 
 
+def test_stream_process_retains_final_receipt_while_progress_sink_blocks(monkeypatch) -> None:
+    import io
+    import sys
+    import time
+
+    class SlowLog(io.StringIO):
+        def flush(self) -> None:
+            if self.getvalue() == "progress\n":
+                time.sleep(5.25)
+
+    sink = SlowLog()
+    with monkeypatch.context() as local:
+        local.setattr(sys, "stdout", sink)
+        result = _stream_process(
+            [
+                sys.executable,
+                "-c",
+                "import sys; print('progress'); print('receipt'); print('complete', file=sys.stderr)",
+            ],
+            timeout=15,
+            env=dict(os.environ),
+        )
+
+    assert result.returncode == 0
+    assert result.stdout == sink.getvalue() == "progress\nreceipt\n"
+    assert result.stderr == "complete\n"
+
+
 def test_sandbox_image_source_is_git_derived_and_tracks_workflow_triggers() -> None:
     assert ".github/workflows/sandbox-system-image.yml" in _SANDBOX_IMAGE_INPUTS
     assert "sandbox" in _SANDBOX_IMAGE_INPUTS
