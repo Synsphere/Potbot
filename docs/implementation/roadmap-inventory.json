@@ -37961,7 +37961,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "c581ef6f2d86aa8f455e4c9debf7ec2642f26cc634b00eec09dc6bc56b3bbc82",
+  "review_sha256": "07f385182016eaec87521547a4609aab1f959b8e9014c85d4c65774135960526",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -131866,7 +131866,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "f6385543c550dd1dae06561d258aa3a899e484cc62d1814b3688429b0982fc00",
+          "sha256": "c21a317c481a9a8cf701b34e622ae9bf1bc1358af0fdb6de3acacad1dfaf166c",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification. Dev30 registers native research source ownership and checks the opt-in benchmark transport."
         },
         {
@@ -134239,7 +134239,7 @@
         {
           "path": "src/potbot/windows_core_runtime.py",
           "symbol": "_probe_wsl_database",
-          "sha256": "4ccc93ffcf097887c5fd0dadbc619c69d18bc485bd3c0b62d6a41613fed6effa",
+          "sha256": "a3358fe55734b885e5081128800b8b120e79f510248abea1e8063979992a01b8",
           "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The managed Windows startup verifies owned WSL stop state before admitting local Xpra lease recovery; no live qualification is inferred."
         }
       ],
@@ -134283,7 +134283,7 @@
         {
           "path": "tests/unit/test_windows_database_handoff.py",
           "symbol": "test_guest_process_timeout_uses_the_existing_restart_policy",
-          "sha256": "dd066bcdf7fbdca888189b4a726c824623823d523c5894f2c185d0d75850c03f",
+          "sha256": "e380c8b86851525b7f40ce1a9c2e5f81cd785f265987026f67c43e1435ff757d",
           "basis": "Probe timeout is retryable and diagnostics redact the private login material."
         }
       ],
@@ -135418,7 +135418,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "d1f8c23dc8100e362e0621da6bed0e30384d04ec75074ab7c83f211b1bff07a3",
+          "sha256": "de01d0f10500f2008873ba24e15bc0d1558f6fcf1fe3a18b3c45c5ccaad70782",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The managed Xpra origin change leaves ServiceConfig and configuration ownership unchanged. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         },
         {
@@ -136427,7 +136427,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "d1f8c23dc8100e362e0621da6bed0e30384d04ec75074ab7c83f211b1bff07a3",
+          "sha256": "de01d0f10500f2008873ba24e15bc0d1558f6fcf1fe3a18b3c45c5ccaad70782",
           "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         }
       ],

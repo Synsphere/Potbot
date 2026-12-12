@@ -43,6 +43,7 @@ ROOT_OWNERS = {
     "__main__.py": "entrypoints",
     "cli.py": "entrypoints",
     "startup.py": "entrypoints",
+    "qualification_recovery.py": "entrypoints",
     "service.py": "entrypoints",
     "service_inventory.py": "entrypoints",
     "instance.py": "entrypoints",
