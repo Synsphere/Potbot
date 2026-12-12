@@ -5,7 +5,6 @@ import json
 import os
 import subprocess
 import zipfile
-from contextlib import nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -54,6 +53,8 @@ def test_legacy_snapshot_preserves_profile_and_active_area(tmp_path, monkeypatch
             "input": {"profile": profile.to_dict(), "ref": "HEAD"},
         }
         assert argv[1:3] == ["-IB", "-c"]
+        archive = workspace.root / argv[-2]
+        assert archive.is_file() and archive.parent.parent == workspace.path("tmp")
         return subprocess.CompletedProcess(
             argv,
             0,
@@ -69,11 +70,9 @@ def test_legacy_snapshot_preserves_profile_and_active_area(tmp_path, monkeypatch
     monkeypatch.setattr(
         coding_sandbox, "sys", SimpleNamespace(platform="linux", executable="python")
     )
-    monkeypatch.setattr(
-        coding_sandbox.tempfile, "TemporaryDirectory", lambda *, dir: nullcontext(dir)
-    )
     monkeypatch.setattr(subprocess, "run", transport)
     assert worker.capture_state(source, profile, "HEAD") == snapshot
+    assert not list(workspace.path("tmp").iterdir())
 
 
 @pytest.mark.parametrize(

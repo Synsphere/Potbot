@@ -37975,7 +37975,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "48c3ba2107bc8cb7f14b84c3994645086214e8a95e7c2afb4b19f53e1cceb8a9",
+  "review_sha256": "3930ec8007235015e9ed4dd63b2de28a988ca87528493a09d186d213bf1856ce",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -132078,7 +132078,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "e005fe34c9233c1f923e8bfa42c51b48cf732927a24b1553d89cbf21f5dc561c",
+          "sha256": "4ed6c1f70369ef482ca15ff25ecb12817174c086b4a0b57e9644d86390b79469",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification. Dev30 registers native research source ownership and checks the opt-in benchmark transport."
         },
         {
@@ -132422,7 +132422,7 @@
         {
           "path": "tests/unit/test_tool_inventory.py",
           "symbol": "test_every_committed_python_path_has_an_explicit_source_inventory_owner",
-          "sha256": "ba0610ce0ea675ceda80dd9f12cb11608a77684edba9eaa258f84ba81af621b6",
+          "sha256": "496b9e77d23112735b43f70a614bd8b8bb05f5336df0a96f92d2e776eb4601f0",
           "basis": "Committed Python path namespace with inert synthetic bodies; all existing root modules have explicit integration owners and unknown root modules still fail closed. This is not source-body or runtime qualification. Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed."
         }
       ],
@@ -133806,7 +133806,7 @@
         {
           "path": "tests/unit/test_scoped_snapshot.py",
           "symbol": "test_snapshot_requires_read_only_backend_and_never_falls_back",
-          "sha256": "0f721bc8551d9fb9b44d4a78888c94cd353a317454a0c73b533d22543c9fa0fe",
+          "sha256": "958c51a7166febe09136f82ee8b8cf8edbd0a59662ea177056999dc7a411d78b",
           "basis": "Scripted Git acquisition requires a read-only worker in the current workspace. Dispatch tests exercise denial when isolation is unavailable."
         },
         {
