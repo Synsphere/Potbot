@@ -37968,7 +37968,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "32b0bd0afef4006199cd4b507fd0aaacfc0bbaf67ef6fa3fa610730af2f1698c",
+  "review_sha256": "11e65d95d6a270b8a5f2d47e1579a9a694dd11c023e8f8aee88c99f84b95a0fb",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -132932,7 +132932,7 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "501882594cdc9ab028c76a1e6840ecb292a39e88041f49df0d1dd493c8ad04ee",
+          "sha256": "952ebee8ad07a95f82560b5723fe412031dc54353dc139cafbadd73d79dbe511",
           "symbol": "ollama_cpu_events",
           "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline."
         },
@@ -135000,7 +135000,7 @@
           "path": "src/potbot/models/providers/ollama_cpu.py",
           "symbol": "ollama_cpu_chat_body",
           "basis": "Owns the request payload used by both checked live generation and the workflow benchmark. Source identity renewed at the local storage and startup resilience baseline.",
-          "sha256": "501882594cdc9ab028c76a1e6840ecb292a39e88041f49df0d1dd493c8ad04ee"
+          "sha256": "952ebee8ad07a95f82560b5723fe412031dc54353dc139cafbadd73d79dbe511"
         },
         {
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
@@ -135436,7 +135436,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "de01d0f10500f2008873ba24e15bc0d1558f6fcf1fe3a18b3c45c5ccaad70782",
+          "sha256": "e3613ede055b6cd7a4d5cb939c815641153e5ce91a3661eab997c6fb3a79cbad",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The managed Xpra origin change leaves ServiceConfig and configuration ownership unchanged. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         },
         {
@@ -136445,7 +136445,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "de01d0f10500f2008873ba24e15bc0d1558f6fcf1fe3a18b3c45c5ccaad70782",
+          "sha256": "e3613ede055b6cd7a4d5cb939c815641153e5ce91a3661eab997c6fb3a79cbad",
           "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         }
       ],

@@ -97,7 +97,9 @@ def _selection(
     dispatched: bool = False,
     allow_unloaded: bool = False,
 ) -> bool:
-    for attempt in range(3):
+    # A freshly supervised CPU server can take several seconds to bind.
+    # Only extend read-only registry connection retries, never generation.
+    for attempt in range(24):
         try:
             inventory = _json(
                 client,
@@ -116,9 +118,13 @@ def _selection(
                 "deadline_exceeded",
             } or error.status_code in {429, 500, 502, 503, 504}
             remaining = deadline - time.monotonic()
-            if not retryable or attempt == 2 or remaining <= 0:
+            starting = (
+                path == "/api/tags" and error.provider_error_code == "provider_connection_error"
+            )
+            if not retryable or attempt >= (23 if starting else 2) or remaining <= 0:
                 raise
-            time.sleep(min(0.2, remaining))
+            delay = min(2.0, 0.2 * (attempt + 1)) if starting else 0.2
+            time.sleep(min(delay, remaining))
 
     available = inventory.get("models")
     if not isinstance(available, list):

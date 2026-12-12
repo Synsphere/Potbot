@@ -763,6 +763,18 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             "8",
         ],
     }
+    if (
+        os.name == "nt"
+        and config.operator_manifest is None
+        and (project_root() / ".potbot/local-cpu-research/runtime.json").is_file()
+    ):
+        # Run independently of WSL preparation and API readiness. The helper
+        # rechecks the provider policy and file pins before every launch.
+        commands = {
+            "ollama-cpu": _service_command()[:2]
+            + ["potbot.models.ollama_service", "--provider-policy", policy],
+            **commands,
+        }
     if config.workflow_revalidation:
         commands["workflow-revalidation"] = _service_command()[:2] + [
             "potbot.startup",
