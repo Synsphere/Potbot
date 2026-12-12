@@ -1628,12 +1628,12 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "d673adc9bfad6f350f9f195743ccd69290cef454fc8977b6f78bd1f95a2847a4",
-      "bytes": 9848,
+      "sha256": "c017f19ac3b2310d32a34dd51853d36ac3e143143a60dd806625bcd4b7db4349",
+      "bytes": 10855,
       "kind": "narrative_text",
-      "text_sha256": "d673adc9bfad6f350f9f195743ccd69290cef454fc8977b6f78bd1f95a2847a4",
-      "characters": 9841,
-      "lines": 176,
+      "text_sha256": "c017f19ac3b2310d32a34dd51853d36ac3e143143a60dd806625bcd4b7db4349",
+      "characters": 10846,
+      "lines": 195,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2544,6 +2544,13 @@
       "path": "docs/media/local-generation.svg",
       "sha256": "1c6e62d8c7f31a74c8b7a54e506848db1ed64bebc189fe65f302ac8f8cc35638",
       "bytes": 2003,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/media/native-benchmark-review.png",
+      "sha256": "487ce65294f5ef866bacf5a519b42a4ea3a12ee9e81c46d791ed8062edc54527",
+      "bytes": 44968,
       "kind": "media",
       "interpretation": "asset_identity_only"
     },
@@ -37961,7 +37968,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "07f385182016eaec87521547a4609aab1f959b8e9014c85d4c65774135960526",
+  "review_sha256": "32b0bd0afef4006199cd4b507fd0aaacfc0bbaf67ef6fa3fa610730af2f1698c",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118354,11 +118361,22 @@
     {
       "source": "docs/implementation/native-desktop-m1.md",
       "locator": "line:163-176",
-      "sha256": "a90441732ba2ba37ed9fdec3b5a658d470ceba651164248b5a773cd7ba8c1181",
+      "sha256": "6662729b4710800f6142bcf192e7a33b4dca7b63e4bb31dc8e28bf4e558f831b",
       "excerpt": "### Inspect model history in Qt\n\nInspect a saved or active run and expand **Model history at plan start** under\nits stage. It shows the selected model, held alt",
       "review_families": [
         "frontend",
         "reasoning",
+        "research",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/native-desktop-m1.md",
+      "locator": "line:177-195",
+      "sha256": "1916dc3d98dfad1597f9be26d7f2c84628d99939a22747d31426e508b1a400c5",
+      "excerpt": "### Review automatic comparisons in Qt\n\nChoose **Benchmark reviews\u2026** beside the saved runs. Home returns the latest\n20 synthesis comparison requests for your w",
+      "review_families": [
+        "frontend",
         "research",
         "evaluation"
       ]
@@ -129836,7 +129854,7 @@
         {
           "path": "src/potbot/api/ui_checked_reasoning.py",
           "symbol": "register_checked_reasoning_routes",
-          "sha256": "eae00838b438d8d0a2a3b4711626e3770aef8256840766ce93a96e9e5acf99ff",
+          "sha256": "f1e10bd2e2603a6a107458922efcb9c116dff2456fdece451ca5282b6e323d73",
           "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. History requires the expected principal, bounds its query and returns only owned run metadata."
         }
       ],
@@ -131866,7 +131884,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "c21a317c481a9a8cf701b34e622ae9bf1bc1358af0fdb6de3acacad1dfaf166c",
+          "sha256": "e005fe34c9233c1f923e8bfa42c51b48cf732927a24b1553d89cbf21f5dc561c",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification. Dev30 registers native research source ownership and checks the opt-in benchmark transport."
         },
         {
@@ -134426,7 +134444,7 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "0c515663e0a6c7531e42b85a21e8970768c1da250dd253df42f401865424be1d",
+          "sha256": "85c1c8f8cfc36e18a686677890dfe4c070f1d499fae9f32df50167101fc81158",
           "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model. Native Qt shows bounded model-history counts, exact policy grades, and paired usage from the original run snapshot; no routing authority changes."
         },
         {
