@@ -363,6 +363,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 event.ignore()
                 return
             self._closing = True
+            self.applications_panel.end_view()
             self._layout_settings.setValue(_DOCK_LAYOUT_KEY, self.saveState(_DOCK_LAYOUT_VERSION))
             self._layout_settings.sync()
             self.timer.stop()

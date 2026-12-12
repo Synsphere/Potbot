@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
@@ -236,6 +237,66 @@ def create_applications_widget(
             line.addWidget(self.toggle)
             line.addWidget(self.stop)
             layout.addLayout(line)
+            stream = QHBoxLayout()
+            self.windows = QPushButton("Show live windows")
+            self.windows.clicked.connect(self.show_windows)
+            self.disconnect_view = QPushButton("Disconnect view")
+            self.disconnect_view.clicked.connect(lambda: self.end_view())
+            self.stream_status = QLabel("View only · workspace windows")
+            self.stream_status.setWordWrap(True)
+            stream.addWidget(self.windows)
+            stream.addWidget(self.stream_status, 1)
+            stream.addWidget(self.disconnect_view)
+            layout.addLayout(stream)
+            self.viewer: Any = None
+            self.view_workspace = ""
+            self.view_timer = QTimer(self)
+            self.view_timer.timeout.connect(self.update_view)
+            self.controls()
+
+        def show_windows(self) -> None:
+            if not self.online or not self.snapshot or not self.snapshot.configured:
+                return
+            if self.viewer is not None and self.viewer.closed:
+                self.end_view()
+            if self.viewer is not None:
+                self.viewer.show_windows()
+                return
+            try:
+                from potbot.api.home_viewer import open_home
+
+                self.view_workspace = self.snapshot.workspace
+                self.viewer = open_home(parent, service, self.view_workspace)
+            except Exception:
+                self.end_view("Live windows unavailable. Check Qt WebEngine and Home.")
+                return
+            self.connect_deadline = time.monotonic() + 120
+            self.view_timer.start(500)
+            self.update_view()
+            self.controls()
+
+        def update_view(self) -> None:
+            viewer = self.viewer
+            if viewer is None:
+                return
+            if viewer.closed:
+                self.end_view("Stream disconnected. Reconnect to show windows.")
+            elif viewer.server.connected.is_set():
+                count = len(viewer.docks)
+                self.stream_status.setText(
+                    f"View only · {count} live window" + ("" if count == 1 else "s")
+                )
+            elif time.monotonic() >= self.connect_deadline:
+                self.end_view("Connection timed out. Show live windows to retry.")
+            else:
+                self.stream_status.setText("Connecting to Home…")
+
+        def end_view(self, message: str = "View only · workspace windows") -> None:
+            self.view_timer.stop()
+            viewer, self.viewer = self.viewer, None
+            if viewer is not None:
+                viewer.close()
+            self.stream_status.setText(message)
             self.controls()
 
         def selected(self) -> Session | None:
@@ -247,6 +308,8 @@ def create_applications_widget(
         def controls(self) -> None:
             idle = self.online and self.future is None
             writable = bool(idle and self.snapshot and self.snapshot.configured)
+            self.windows.setEnabled(writable)
+            self.disconnect_view.setEnabled(self.viewer is not None)
             self.refresh.setEnabled(idle)
             self.choices.setEnabled(writable)
             self.start.setEnabled(writable and self.choices.currentIndex() >= 0)
@@ -267,6 +330,8 @@ def create_applications_widget(
             if online != self.online:
                 self.generation += 1
                 self.online = online
+                if not online:
+                    self.end_view()
                 self.clear()
                 if online:
                     self.load()
@@ -368,6 +433,10 @@ def create_applications_widget(
             self.display(result)
 
         def display(self, inventory: Inventory) -> None:
+            if self.viewer and (
+                self.view_workspace != inventory.workspace or not inventory.configured
+            ):
+                self.end_view()
             previous = self.selected()
             kind = self.choices.currentData()
             self.clear()

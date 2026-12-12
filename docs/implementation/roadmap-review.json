@@ -4823,7 +4823,7 @@
         {
           "path": "src/potbot/desktop.py",
           "symbol": "_run_desktop",
-          "sha256": "656e6e32d9fa518fd6a7f633785b445e9e5cadcbfc9b29e0717ccccec177891e",
+          "sha256": "3afb4668ea20bb9b5975a46525323a50cf5a44836926240eb2b68fa0e6e204d2",
           "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
         }
       ],
@@ -6388,7 +6388,7 @@
         {
           "path": "src/potbot/desktop_remote_viewer.py",
           "symbol": "create_viewer",
-          "sha256": "90f9e5c391aa504114b46079c3d56052522a19c0fc0a5a75199df4ade9e89fe4",
+          "sha256": "b62156e4e2a855130ba79ac9563c419bb488ca1090f53e8bd48268ac0d31532a",
           "basis": "Qt WebEngine offline decoder imports one native dock per Xpra window generation using maintained frame contracts; actual synthetic bitmap fixture passes, real wire/performance pending."
         },
         {
