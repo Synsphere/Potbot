@@ -44,6 +44,19 @@ class FixtureHome:
         self.reject_start = False
         self.commands: list[tuple[str, bytes]] = []
         self.result_text = ANSWER
+        self.history_page = {
+            "workspace_id": WORKSPACE,
+            "principal_id": PRINCIPAL,
+            "items": [
+                {
+                    "run_id": RUN,
+                    "state": "completed",
+                    "stage_index": 3,
+                    "created_at": "2026-12-12T03:00:00.000000+00:00",
+                }
+            ],
+            "next_before": None,
+        }
 
     def connect(self, *, setup: bool = True) -> CheckedResearchClient:
         return CheckedResearchClient(
@@ -94,6 +107,8 @@ class FixtureHome:
                     return 503, b""
         else:
             assert method == "GET" and body is None and "X-Potbot-Setup-Token" not in headers
+            if path.partition("?")[0].endswith("/history"):
+                return 200, json.dumps(self.history_page).encode()
         receipt = {"decision_id": DECISION, "output_sha256": content_hash(ANSWER)}
         if self.failed:
             return 403, b"a private backend error"
@@ -170,6 +185,26 @@ def test_native_rejects_a_run_id_before_calling_home() -> None:
         service.connect().read("../result")
     assert error.value.code == "run_id"
     assert not service.paths
+
+
+def test_native_history_checks_scope_cursor_and_metadata_before_display() -> None:
+    service = FixtureHome()
+    client = service.connect(setup=False)
+    assert client.history(CHECK_JOB).items[0].run_id == RUN
+    assert service.paths == [f"/v1/ui/checked-reasoning/history?before={CHECK_JOB}"]
+    with pytest.raises(NativeSettingsError):
+        client.history("?limit=100")
+    assert len(service.paths) == 1
+    service.history_page["principal_id"] = FALLBACK
+    with pytest.raises(NativeSettingsError) as error:
+        client.history()
+    assert error.value.code == "scope"
+    service.history_page["principal_id"] = PRINCIPAL
+    service.history_page["next_before"] = RUN
+    with pytest.raises(NativeSettingsError) as error:
+        client.history()
+    assert error.value.code == "invalid_response"
+    assert not service.commands
 
 
 def test_qt_refreshes_a_compact_retry_then_displays_its_checked_result() -> None:
@@ -493,6 +528,43 @@ def test_qt_interrupts_only_after_confirmation_and_recovers_by_reading(
         assert rows == {"Decision": DECISION, "Check job": CHECK_JOB, "Model job": MODEL_JOB}
         assert not widget.interrupt_button.isEnabled() and not widget.advance_button.isEnabled()
         assert widget.open_web.isEnabled()
+    finally:
+        dispose_qt_widgets([widget])
+        assert application is not None
+
+
+def test_qt_loads_history_without_inspecting_until_a_run_is_explicitly_selected():
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    if os.environ.get("POTBOT_REQUIRE_DESKTOP_TESTS") != "1":
+        pytest.importorskip("PySide6", reason="Qt desktop runtime has its own CI lane")
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication
+
+    from tests.native_qt_cleanup import dispose_qt_widgets
+
+    application = QApplication.instance() or QApplication([])
+    service = FixtureHome()
+    widget = create_checked_research_widget(client_loader=service.connect)
+
+    def wait():
+        for _ in range(80):
+            if widget.history_load.isEnabled():
+                return
+            QTest.qWait(25)
+        pytest.fail("History read did not settle")
+
+    try:
+        widget.history_load.click()
+        wait()
+        assert service.paths == ["/v1/ui/checked-reasoning/history"]
+        assert widget.run_id.text() == "" and widget.run is None
+        assert widget.history_open.isEnabled() and not widget.history_older.isEnabled()
+        widget.history_open.click()
+        wait()
+        assert widget.run_id.text() == RUN and widget.answer.toPlainText() == ANSWER
+        path = f"/v1/ui/checked-reasoning/{RUN}"
+        assert service.paths[1:] == [path, path + "/result"]
+        assert not service.commands
     finally:
         dispose_qt_widgets([widget])
         assert application is not None

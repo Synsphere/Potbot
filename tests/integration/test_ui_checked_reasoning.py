@@ -32,21 +32,22 @@ _OWNER = "fixture-operator-access-token-0001"
 _OTHER = "fixture-reviewer-access-token-0002"
 
 
-def _client(routed):
+def _client(routed, *, database=None):
     authenticate = DevelopmentBearerAuth({_OWNER: routed.actor, _OTHER: routed.reviewer})
+    database = routed.env.db if database is None else database
 
     def authorize(token):
         if token != TOKEN:
             raise ScopeDeniedError("Invalid fixture setup token")
 
     app = create_app(
-        task_service=TaskService(routed.env.db),
+        task_service=TaskService(database),
         job_service=routed.jobs,
         authenticate=authenticate,
         settings=ServerSettings(allowed_origins=(_ORIGIN,)),
     )
     register_checked_reasoning_routes(
-        app, routed.env.db, authenticate, (_ORIGIN,), routed.actor.workspace_id, authorize
+        app, database, authenticate, (_ORIGIN,), routed.actor.workspace_id, authorize
     )
     return TestClient(app)
 
@@ -63,6 +64,54 @@ def _ok(response):
     assert response.status_code == 200, response.text
     assert response.headers["Cache-Control"] == "private, no-store"
     return response.json()
+
+
+def test_checked_research_history_is_bounded_owner_only_and_read_only(routed):
+    root = "/v1/ui/checked-reasoning/"
+    history = root + "history"
+    owner = _headers(routed)
+    ids = [str(uuid4()) for _ in range(3)]
+    with _client(routed) as client:
+        for identity in ids:
+            _ok(
+                client.post(
+                    root + identity + "/start",
+                    headers=owner,
+                    json={
+                        "confirm": True,
+                        "plan": routed.plan,
+                    },
+                )
+            )
+        _ok(client.post(root + ids[0] + "/interrupt", headers=owner, json={"confirm": True}))
+        page = _ok(client.get(history + "?limit=2", headers=owner))
+        assert page["workspace_id"] == str(routed.actor.workspace_id)
+        assert page["principal_id"] == str(routed.actor.principal_id)
+        assert [item["run_id"] for item in page["items"]] == ids[:0:-1]
+        assert page["next_before"] == ids[1]
+        assert set(page["items"][0]) == {"run_id", "created_at", "state", "stage_index"}
+        assert page["items"][0]["created_at"].endswith("+00:00")
+        older = _ok(client.get(history, params={"before": page["next_before"]}, headers=owner))
+        assert older["next_before"] is None
+        assert [(x["run_id"], x["state"], x["stage_index"]) for x in older["items"]] == [
+            (ids[0], "interrupted", 0)
+        ]
+        foreign = {
+            **owner,
+            "Authorization": f"Bearer {_OTHER}",
+            "X-Potbot-Expected-Principal": str(routed.reviewer.principal_id),
+        }
+        assert (
+            client.get(history, headers={"Authorization": owner["Authorization"]}).status_code
+            == 404
+        )
+        for query in ("limit=0", "limit=21", "limit=1&limit=2", "before=bad", "state=active"):
+            assert client.get(history + "?" + query, headers=owner).status_code == 400
+    with _client(routed, database=routed.env.other_db) as client:
+        assert _ok(client.get(history, params={"before": ids[1]}, headers=foreign))["items"] == []
+        assert _ok(client.get(history, headers=foreign))["items"] == []
+    assert routed.runner.run_once(routed.actor, "history-read-only") is None
+    assert not routed.requests
 
 
 def test_operator_finishes_and_reopens_three_checked_stages(routed, monkeypatch):

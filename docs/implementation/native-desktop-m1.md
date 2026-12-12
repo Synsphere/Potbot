@@ -93,5 +93,18 @@ command. Qt never resends the interruption automatically.
 This increment needs no migration or new API. Rollback reverts the native
 client control only; the existing web control and saved run state are unchanged.
 Offscreen Qt tests exercise confirmation and recovery with a fixture transport.
-Evidence selection, run browsing, and installed cross-client acceptance remain
-separate work.
+Evidence selection and installed cross-client acceptance remain separate work.
+
+### Browse saved checked-research runs
+
+In Qt or the browser's **Checked reasoning** workbench, select **Load history**.
+The list shows up to 20 runs at a time for the current workspace and principal,
+newest created first. Select **Older runs** to page backward or **Load history**
+to return to the newest page. Choose a run and select **Inspect selected run**
+to read its current checkpoint. Loading history alone never advances a run or
+fetches its plan, evidence, or answer.
+
+Both clients use a read-only endpoint backed by the existing checked-run table
+and owner index. The listing returns only run IDs, creation times, states, and
+stage indexes. No migration is required. Rolling back the history controls
+does not change stored runs; inspection by an exact run ID remains available.

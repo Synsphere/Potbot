@@ -1,5 +1,5 @@
 /** Explicit routes for the operator-owned checked reasoning lifecycle. */
-import { MAX_REASONING_PLAN, guidanceConstraints, object, reasoningPlan, reasoningResult, reasoningStatus } from "../checked-reasoning.ts";
+import { MAX_REASONING_PLAN, REASONING_HISTORY_LIMIT, guidanceConstraints, object, reasoningHistory, reasoningPlan, reasoningResult, reasoningStatus } from "../checked-reasoning.ts";
 import { UUID } from "../operation-workbench.ts";
 import { potbotConfigForRequest, upstream, upstreamFailure } from "./potbot.ts";
 import { requireOperator, safeError, validOrigin } from "./security.ts";
@@ -10,10 +10,12 @@ export async function checkedReasoningRoute(request: Request, path: string[]): P
   if (operator instanceof Response) return operator;
   const [id, action] = path;
   const post = request.method === "POST";
+  const history = request.method === "GET" && path.length === 1 && id === "history";
+  const url = new URL(request.url);
   const allowed = post
     ? path.length === 2 && ["start", "advance", "guide", "interrupt"].includes(action)
     : request.method === "GET" && (path.length === 1 || path.length === 2 && action === "result");
-  if (!UUID.test(id ?? "") || !allowed || new URL(request.url).search)
+  if (!history && (!UUID.test(id ?? "") || !allowed || url.search))
     return safeError("Unsupported checked reasoning route.", 400);
   if ((post || request.headers.has("origin")) && !validOrigin(request, operator))
     return safeError("Unapproved checked reasoning origin.", 403);
@@ -21,9 +23,23 @@ export async function checkedReasoningRoute(request: Request, path: string[]): P
   if (!config) return safeError("Workspace backend unavailable.", 503);
   const headers: Record<string, string> = {};
   const principal = request.headers.get("X-Potbot-Expected-Principal");
-  if ((post || principal !== null) && !UUID.test(principal ?? ""))
+  if ((post || history || principal !== null) && !UUID.test(principal ?? ""))
     return safeError("Checked reasoning requires the current principal.", 400);
   if (principal !== null) headers["X-Potbot-Expected-Principal"] = principal;
+  const historyQuery = new URLSearchParams();
+  let historyLimit = REASONING_HISTORY_LIMIT;
+  let before: string | null = null;
+  if (history) {
+    if (url.search.length > 257) return safeError("Invalid checked reasoning history query.", 400);
+    for (const [key, value] of url.searchParams) {
+      if (historyQuery.has(key) || !(key === "before" && UUID.test(value) ||
+          key === "limit" && /^[1-9][0-9]?$/.test(value) && Number(value) <= REASONING_HISTORY_LIMIT))
+        return safeError("Invalid checked reasoning history query.", 400);
+      historyQuery.set(key, value);
+    }
+    before = historyQuery.get("before");
+    historyLimit = Number(historyQuery.get("limit") ?? REASONING_HISTORY_LIMIT);
+  }
   let body: Record<string, unknown> | undefined;
   if (post) {
     if (request.headers.get("content-type")?.split(";", 1)[0] !== "application/json")
@@ -53,7 +69,8 @@ export async function checkedReasoningRoute(request: Request, path: string[]): P
     }
   }
   try {
-    const response = await upstream(config, "/v1/ui/checked-reasoning/" + path.join("/"), {
+    const suffix = historyQuery.size ? "?" + historyQuery.toString() : "";
+    const response = await upstream(config, "/v1/ui/checked-reasoning/" + path.join("/") + suffix, {
       method: request.method, headers, ...(body ? { body: JSON.stringify(body) } : {}),
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(post ? 30_000 : 15_000)]),
     });
@@ -63,7 +80,9 @@ export async function checkedReasoningRoute(request: Request, path: string[]): P
       return upstreamFailure(response);
     }
     const value = await taskDiscoveryJSON(response, action === "result" ? 262_144 : 32_768);
-    const projected = action === "result"
+    const projected = history && principal !== null
+      ? reasoningHistory(value, config.workspaceId, principal, historyLimit, before)
+      : action === "result"
       ? object(value)?.schema === "potbot.checked-reasoning-result/1" && object(value)?.role === "synthesizer" && reasoningResult(value)
       : reasoningStatus(value, id);
     if (!projected) return safeError("Checked reasoning returned an invalid response.", 502);

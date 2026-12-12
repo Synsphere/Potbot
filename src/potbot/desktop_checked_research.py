@@ -19,6 +19,7 @@ from potbot.desktop_settings_client import (
     NativeSettingsError,
     Transport,
     _choice,
+    _date,
     _hash,
     _json,
     _object,
@@ -35,6 +36,8 @@ ROLES = ("hypothesis_generator", "critic", "synthesizer")
 STAGE_LABELS = ("Generate hypotheses", "Critique hypotheses", "Synthesize answer")
 MAX_REASONING_PLAN = 32_768
 STATES = ("active", "completed", "blocked", "interrupted")
+HISTORY_LIMIT = 20
+HISTORY_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{6}\+00:00")
 TOKEN_LIMIT = {
     "retry_available": "The stage reached its output token limit. A shorter retry is available.",
     "retry_in_progress": "This stage is using a shorter prompt under the same limits.",
@@ -62,6 +65,20 @@ class ResearchStage:
     reason: str
     candidates: tuple[tuple[str, str], ...]
     receipt: tuple[str, str] | None
+
+
+@dataclass(frozen=True)
+class ResearchHistoryItem:
+    run_id: str
+    created_at: str
+    state: str
+    stage_index: int
+
+
+@dataclass(frozen=True)
+class ResearchHistory:
+    items: tuple[ResearchHistoryItem, ...]
+    next_before: str | None
 
 
 @dataclass(frozen=True)
@@ -225,6 +242,49 @@ class CheckedResearchClient:
     def read(self, run_id: str) -> ResearchRun:
         return self._checkpoint(run_id)
 
+    def history(self, before: str | None = None) -> ResearchHistory:
+        try:
+            query = "" if before is None else "?" + urlencode({"before": _uuid(before)})
+        except ValueError:
+            raise NativeSettingsError("run_id") from None
+        try:
+            page = self._request("/v1/ui/checked-reasoning/history" + query)
+            if (page["workspace_id"], page["principal_id"]) != (
+                self.connection.workspace_id,
+                self.principal,
+            ):
+                raise NativeSettingsError("scope")
+            values = page["items"]
+            if not isinstance(values, list) or len(values) > HISTORY_LIMIT:
+                raise ValueError
+            items: list[ResearchHistoryItem] = []
+            seen = {before}
+            for value in values:
+                row = _object(value)
+                identity = _uuid(row["run_id"])
+                created = _date(row["created_at"])
+                stage = row["stage_index"]
+                state = _choice(row["state"], STATES)
+                if (
+                    identity in seen
+                    or HISTORY_DATE.fullmatch(created) is None
+                    or (items and (created, identity) >= (items[-1].created_at, items[-1].run_id))
+                    or type(stage) is not int
+                    or not 0 <= stage <= len(ROLES)
+                    or (state == "completed") != (stage == len(ROLES))
+                ):
+                    raise ValueError
+                items.append(ResearchHistoryItem(identity, created, state, stage))
+                seen.add(identity)
+            following = page["next_before"]
+            if following is not None and (
+                len(items) != HISTORY_LIMIT or _uuid(following) != items[-1].run_id
+            ):
+                raise ValueError
+            return ResearchHistory(tuple(items), following)
+        except (KeyError, TypeError, ValueError, RecursionError):
+            raise NativeSettingsError("invalid_response") from None
+
     def start(self, run_id: str, plan: ReviewedResearchPlan) -> ResearchRun:
         try:
             _validate_plan(plan.raw)
@@ -352,6 +412,7 @@ def create_checked_research_widget(
     from PySide6.QtCore import Qt, QTimer, QUrl
     from PySide6.QtGui import QDesktopServices
     from PySide6.QtWidgets import (
+        QComboBox,
         QDialog,
         QDialogButtonBox,
         QFileDialog,
@@ -368,15 +429,16 @@ def create_checked_research_widget(
         QWidget,
     )
 
-    results: SimpleQueue[tuple[str, str, ResearchRun | ReviewedResearchPlan | None, str]] = (
-        SimpleQueue()
-    )
+    results: SimpleQueue[
+        tuple[str, str, ResearchRun | ReviewedResearchPlan | ResearchHistory | None, str]
+    ] = SimpleQueue()
     pending_messages = {
         "load": "Reading the selected research plan…",
         "inspect": "Reading Home research…",
         "start": "Starting the reviewed run…",
         "advance": "Advancing the checked stage…",
         "interrupt": "Requesting interruption…",
+        "history": "Reading saved runs…",
     }
     errors = {
         "run_id": "Enter a valid run ID.",
@@ -395,6 +457,7 @@ def create_checked_research_widget(
             self.run: ResearchRun | None = None
             self.plan: ReviewedResearchPlan | None = None
             self.unconfirmed: set[str] = set()
+            self.history_page: ResearchHistory | None = None
             layout = QVBoxLayout(self)
             heading = QLabel("Checked research")
             heading.setObjectName("workspaceTitle")
@@ -418,6 +481,27 @@ def create_checked_research_widget(
             toolbar.addWidget(self.inspect)
             toolbar.addWidget(self.open_web)
             layout.addLayout(toolbar)
+
+            history = QHBoxLayout()
+            self.history_runs = QComboBox()
+            self.history_runs.setAccessibleName("Saved checked-research runs")
+            self.history_runs.setMinimumContentsLength(14)
+            self.history_runs.setSizeAdjustPolicy(
+                QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+            )
+            self.history_load = QPushButton("Load history")
+            self.history_load.setObjectName("loadCheckedResearchHistory")
+            self.history_older = QPushButton("Older runs")
+            self.history_open = QPushButton("Inspect selected run")
+            history.addWidget(self.history_load)
+            history.addWidget(self.history_runs, 1)
+            history.addWidget(self.history_older)
+            history.addWidget(self.history_open)
+            layout.addLayout(history)
+            self.history_notice = QLabel()
+            self.history_notice.setTextFormat(Qt.TextFormat.PlainText)
+            self.history_notice.setWordWrap(True)
+            layout.addWidget(self.history_notice)
 
             actions = QHBoxLayout()
             self.load_plan = QPushButton("Load plan…")
@@ -468,6 +552,9 @@ def create_checked_research_widget(
             self.advance_button.clicked.connect(self._advance)
             self.interrupt_button.clicked.connect(self._interrupt)
             self.inspect.clicked.connect(self._inspect)
+            self.history_load.clicked.connect(lambda: self._load_history())
+            self.history_older.clicked.connect(self._older_runs)
+            self.history_open.clicked.connect(self._open_saved_run)
             self.run_id.returnPressed.connect(self._inspect)
             self.run_id.textChanged.connect(self._clear)
             self.open_web.clicked.connect(self._open_web)
@@ -495,6 +582,14 @@ def create_checked_research_widget(
             self.new_id.setEnabled(not busy)
             self.load_plan.setEnabled(not busy)
             self.inspect.setEnabled(ready)
+            self.history_load.setEnabled(not busy)
+            self.history_runs.setEnabled(not busy and self.history_runs.count() > 0)
+            self.history_older.setEnabled(
+                not busy
+                and self.history_page is not None
+                and self.history_page.next_before is not None
+            )
+            self.history_open.setEnabled(self.history_runs.isEnabled())
             self.open_web.setEnabled(self.run is not None and not busy)
             self.start_button.setEnabled(may_mutate and self.plan is not None and self.run is None)
             self.advance_button.setEnabled(
@@ -526,6 +621,21 @@ def create_checked_research_widget(
                         reader(identity) if reader is not None else client_loader().read(identity)
                     ),
                 )
+
+        def _load_history(self, before: str | None = None) -> None:
+            self.history_page = None
+            self.history_runs.clear()
+            self._dispatch("history", lambda: client_loader().history(before))
+
+        def _older_runs(self) -> None:
+            if self.history_page is not None and self.history_page.next_before is not None:
+                self._load_history(self.history_page.next_before)
+
+        def _open_saved_run(self) -> None:
+            identity = self.history_runs.currentData()
+            if self.history_open.isEnabled() and isinstance(identity, str):
+                self.run_id.setText(identity)
+                self._inspect()
 
         def _start_run(self) -> None:
             draft = self.plan
@@ -601,12 +711,16 @@ def create_checked_research_widget(
                     self._dispatch("interrupt", lambda: client_loader().interrupt(run))
 
         def _dispatch(
-            self, action: str, call: Callable[[], ResearchRun | ReviewedResearchPlan]
+            self,
+            action: str,
+            call: Callable[[], ResearchRun | ReviewedResearchPlan | ResearchHistory],
         ) -> None:
             if self.timer.isActive():
                 return
             identity = self.run_id.text().strip()
-            self.notice.setText(pending_messages[action])
+            (self.history_notice if action == "history" else self.notice).setText(
+                pending_messages[action]
+            )
             self.timer.start()
             self._controls()
 
@@ -626,7 +740,19 @@ def create_checked_research_widget(
             except Empty:
                 return
             self.timer.stop()
-            if isinstance(value, ResearchRun):
+            if action == "history":
+                if isinstance(value, ResearchHistory):
+                    self.history_page = value
+                    for item in value.items:
+                        self.history_runs.addItem(
+                            f"{item.created_at[:19].replace('T', ' ')} UTC · "
+                            f"{item.state.capitalize()} · {item.run_id}",
+                            item.run_id,
+                        )
+                    self.history_notice.setText("" if value.items else "No runs on this page.")
+                else:
+                    self.history_notice.setText("Cannot load saved runs for this workspace.")
+            elif isinstance(value, ResearchRun):
                 self.unconfirmed.discard(identity)
                 self._display(value)
             elif isinstance(value, ReviewedResearchPlan):

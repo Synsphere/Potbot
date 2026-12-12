@@ -10,8 +10,8 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
-from potbot.api.ui_operation_workbench import _body, _query
-from potbot.controller.routed_reasoning import ROLES, RoutedReasoning
+from potbot.api.ui_operation_workbench import _body, _integer, _query
+from potbot.controller.routed_reasoning import HISTORY_LIMIT, ROLES, RoutedReasoning
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.operation_workbench import canonical_uuid
@@ -39,7 +39,12 @@ def register_checked_reasoning_routes(
 ) -> None:
     service = RoutedReasoning(database)
 
-    def actor(request: Request, *, mutation: bool = False) -> WorkspaceContext:
+    def actor(
+        request: Request,
+        *,
+        mutation: bool = False,
+        require_principal: bool = False,
+    ) -> WorkspaceContext:
         if len(request.headers.getlist("authorization")) != 1 or any(
             len(request.headers.getlist(name)) > 1
             for name in ("origin", "x-potbot-expected-principal", "x-potbot-setup-token")
@@ -51,9 +56,14 @@ def register_checked_reasoning_routes(
         scope = authenticate(request.headers.get("authorization"))
         expected = request.headers.get("x-potbot-expected-principal")
         if scope.workspace_id != workspace_id or (
-            (expected is not None or mutation) and expected != str(scope.principal_id)
+            (expected is not None or mutation or require_principal)
+            and expected != str(scope.principal_id)
         ):
             raise ScopeDeniedError("Checked reasoning owner changed; reopen the operator session")
+        return scope
+
+    def run_actor(request: Request, *, mutation: bool = False) -> WorkspaceContext:
+        scope = actor(request, mutation=mutation)
         _query(request)
         return scope
 
@@ -65,26 +75,42 @@ def register_checked_reasoning_routes(
             raise InvalidInputError("Checked reasoning requires the exact confirmed command")
         return value
 
+    @app.get("/v1/ui/checked-reasoning/history")
+    async def history(request: Request) -> JSONResponse:
+        scope = actor(request, require_principal=True)
+        if len(request.scope["query_string"]) > 256:
+            raise InvalidInputError("Checked research history query is too long")
+        query = _query(request, frozenset({"before", "limit"}))
+        value = await run_in_threadpool(
+            service.history,
+            scope,
+            before=canonical_uuid(query["before"]) if "before" in query else None,
+            limit=_integer(
+                query.get("limit", str(HISTORY_LIMIT)), minimum=1, maximum=HISTORY_LIMIT
+            ),
+        )
+        return JSONResponse(value, headers=_HEADERS)
+
     @app.get(_RUN)
     async def inspect(request: Request, run_id: str) -> JSONResponse:
-        value = await run_in_threadpool(service.inspect, actor(request), canonical_uuid(run_id))
+        value = await run_in_threadpool(service.inspect, run_actor(request), canonical_uuid(run_id))
         return JSONResponse(value, headers=_HEADERS)
 
     @app.get(_RUN + "/result")
     async def result(request: Request, run_id: str) -> JSONResponse:
-        value = await run_in_threadpool(service.result, actor(request), canonical_uuid(run_id))
+        value = await run_in_threadpool(service.result, run_actor(request), canonical_uuid(run_id))
         return JSONResponse(value, headers=_HEADERS)
 
     @app.get(_RUN + "/benchmark-case")
     async def benchmark_case(request: Request, run_id: str) -> JSONResponse:
         value = await run_in_threadpool(
-            service.benchmark_case, actor(request), canonical_uuid(run_id)
+            service.benchmark_case, run_actor(request), canonical_uuid(run_id)
         )
         return JSONResponse(value, headers=_HEADERS)
 
     @app.post(_RUN + "/start")
     async def start(request: Request, run_id: str) -> JSONResponse:
-        scope = actor(request, mutation=True)
+        scope = run_actor(request, mutation=True)
         command = await confirmed(request, "plan")
         value = await run_in_threadpool(
             service.start, scope, canonical_uuid(run_id), command["plan"]
@@ -93,7 +119,7 @@ def register_checked_reasoning_routes(
 
     @app.post(_RUN + "/advance")
     async def advance(request: Request, run_id: str) -> JSONResponse:
-        scope = actor(request, mutation=True)
+        scope = run_actor(request, mutation=True)
         token = request.headers.get("x-potbot-setup-token")
         if not token:
             raise ScopeDeniedError("Checked reasoning advancement requires operator setup")
@@ -109,7 +135,7 @@ def register_checked_reasoning_routes(
 
     @app.post(_RUN + "/guide")
     async def guide(request: Request, run_id: str) -> JSONResponse:
-        scope = actor(request, mutation=True)
+        scope = run_actor(request, mutation=True)
         command = await confirmed(request, "expected_stage", "constraints")
         value = await run_in_threadpool(
             service.guide,
@@ -122,7 +148,7 @@ def register_checked_reasoning_routes(
 
     @app.post(_RUN + "/interrupt")
     async def interrupt(request: Request, run_id: str) -> JSONResponse:
-        scope = actor(request, mutation=True)
+        scope = run_actor(request, mutation=True)
         await confirmed(request)
         value = await run_in_threadpool(service.interrupt, scope, canonical_uuid(run_id))
         return JSONResponse(value, headers=_HEADERS)

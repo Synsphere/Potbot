@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC
 from typing import Any
 from uuid import UUID
 
@@ -34,6 +35,7 @@ from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 from potbot.persistence.database import Database
 
 ROLES = ("hypothesis_generator", "critic", "synthesizer")
+HISTORY_LIMIT = 20
 _BLOCKED = {
     "blocked": "check_blocked",
     "check_failed": "check_failed",
@@ -185,6 +187,44 @@ class RoutedReasoning:
 
     def inspect(self, actor: WorkspaceContext, run_id: UUID) -> dict[str, Any]:
         return self._view(self._read_owned(actor, run_id))
+
+    def history(
+        self, actor: WorkspaceContext, *, before: UUID | None = None, limit: int = HISTORY_LIMIT
+    ) -> dict[str, Any]:
+        """Read a bounded page of owned run metadata, newest creation first."""
+        if type(limit) is not int or not 1 <= limit <= HISTORY_LIMIT:
+            raise InvalidInputError("Invalid checked research history limit")
+        if before is not None and not isinstance(before, UUID):
+            raise InvalidInputError("Invalid checked research history cursor")
+        scope = (actor.workspace_id, actor.principal_id)
+        with self.database.transaction(actor) as conn:
+            rows = conn.execute(
+                "SELECT id,created_at,state,stage_index FROM routed_reasoning_runs "
+                "WHERE workspace_id=%s AND principal_id=%s "
+                + (
+                    "AND (created_at,id) < (SELECT created_at,id FROM routed_reasoning_runs "
+                    "WHERE workspace_id=%s AND principal_id=%s AND id=%s) "
+                    if before is not None
+                    else ""
+                )
+                + "ORDER BY created_at DESC,id DESC LIMIT %s",
+                (*scope, *scope, before, limit + 1) if before is not None else (*scope, limit + 1),
+            ).fetchall()
+        items = [
+            {
+                "run_id": str(row["id"]),
+                "created_at": row["created_at"].astimezone(UTC).isoformat(timespec="microseconds"),
+                "state": row["state"],
+                "stage_index": row["stage_index"],
+            }
+            for row in rows[:limit]
+        ]
+        return {
+            "workspace_id": str(actor.workspace_id),
+            "principal_id": str(actor.principal_id),
+            "items": items,
+            "next_before": items[-1]["run_id"] if len(rows) > limit else None,
+        }
 
     def benchmark_case(self, actor: WorkspaceContext, run_id: UUID) -> dict[str, Any]:
         """Read the typed facts of a graded synthesis as a private development case."""

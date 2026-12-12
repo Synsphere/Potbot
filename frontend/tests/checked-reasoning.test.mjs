@@ -22,8 +22,8 @@ const select = {
 };
 const upstream = [];
 let fixture;
-function request(path, body, override = {}) {
-  return checkedReasoningRoute(new Request(origin + "/api/ui/checked-reasoning/" + path.join("/"), {
+function request(path, body, override = {}, query = "") {
+  return checkedReasoningRoute(new Request(origin + "/api/ui/checked-reasoning/" + path.join("/") + query, {
     method: body === undefined ? "GET" : "POST", headers: { ...headers, ...override },
     ...(body === undefined ? {} : { body: typeof body === "string" ? body : JSON.stringify(body) }),
   }), path);
@@ -152,5 +152,28 @@ test("checked reasoning forwards exactly the admitted action and leaves retries 
     assert.equal((await request([run])).status, 502);
     fixture = { ...saved, operator_constraints: [" x"] };
     assert.equal((await request([run])).status, 502);
+  });
+
+  await t.test("history forwards only bounded reads and removes private fields", async () => {
+    upstream.length = 0;
+    const summary = { run_id: run, state: "active", stage_index: 0,
+      created_at: "2026-12-12T03:00:00.000000+00:00" };
+    for (const query of ["?limit=999", "?limit=1&limit=2", "?before=invalid", "?state=active"])
+      assert.equal((await request(["history"], undefined, {}, query)).status, 400);
+    assert.equal((await request(["history"], { confirm: true })).status, 400);
+    assert.equal((await request(["history"], undefined, { "X-Potbot-Expected-Principal": "" })).status, 400);
+    assert.equal(upstream.length, 0);
+    fixture = { workspace_id: workspace, principal_id: principal,
+      items: [{ ...summary, private_plan: "do not expose" }], next_before: run };
+    const reply = await request(["history"], undefined, {}, "?limit=1&before=" + workspace);
+    assert.equal(reply.status, 200);
+    assert.deepEqual(await reply.json(), { workspace_id: workspace, principal_id: principal,
+      items: [summary], next_before: run });
+    assert.equal(upstream[0].url, "http://127.0.0.1:8100/v1/ui/checked-reasoning/history?limit=1&before=" + workspace);
+    assert.equal(upstream[0].init.headers["X-Potbot-Setup-Token"], undefined);
+    fixture = { ...fixture, principal_id: workspace };
+    assert.equal((await request(["history"], undefined, {}, "?limit=1")).status, 502);
+    fixture = { ...fixture, principal_id: principal, next_before: workspace };
+    assert.equal((await request(["history"], undefined, {}, "?limit=1")).status, 502);
   });
 });

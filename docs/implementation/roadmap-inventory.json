@@ -1628,12 +1628,12 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "7574174c9b69ebb911096aec60e520561557b014c69ed933c5b73cfb0bb252b9",
-      "bytes": 5364,
+      "sha256": "32e17fda6ba680ca0e379811318de6e126546c4a5acc4807689988c1837a5613",
+      "bytes": 6140,
       "kind": "narrative_text",
-      "text_sha256": "7574174c9b69ebb911096aec60e520561557b014c69ed933c5b73cfb0bb252b9",
-      "characters": 5359,
-      "lines": 97,
+      "text_sha256": "32e17fda6ba680ca0e379811318de6e126546c4a5acc4807689988c1837a5613",
+      "characters": 6135,
+      "lines": 110,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37954,7 +37954,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "c80a804522ee1437f6620ec18442413538d1841f5a007d7b1e4bb42b6e6e11d8",
+  "review_sha256": "6056dc122b600bda31464dfcc8716148ac3ba922c8fc74490a896ec2a118c893",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118280,8 +118280,20 @@
     {
       "source": "docs/implementation/native-desktop-m1.md",
       "locator": "line:83-97",
-      "sha256": "61fd98ca14881b2fc0a6c0454b3f34cd8899adef9baea822e4dee87b0788325a",
+      "sha256": "0ebcd8623af37be491fca1c0a6ee07718bba3198f6eb54149cf122525f96bc8e",
       "excerpt": "### Interrupt checked research from Qt\n\nOpen **Checked research**, enter the exact run ID, and select **Inspect run**.\nQt shows the retained decision and job ID",
+      "review_families": [
+        "frontend",
+        "reasoning",
+        "research",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/native-desktop-m1.md",
+      "locator": "line:98-110",
+      "sha256": "120bed75a31d3e2ebc9b64fd2fb03859bdd6dc62b3dbf738959ad4d3bc71c618",
+      "excerpt": "### Browse saved checked-research runs\n\nIn Qt or the browser's **Checked reasoning** workbench, select **Load history**.\nThe list shows up to 20 runs at a time ",
       "review_families": [
         "frontend",
         "reasoning",
@@ -129741,8 +129753,8 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "advance",
-          "sha256": "8062674ef5a76f47da0312492ba8d7429746fa2b25efb1ebd323c75065d09f49",
-          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage."
+          "sha256": "ba2dde30657e61d96afe86944bdb072321044640f645ab6aade6938a8e1ec4d4",
+          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
@@ -129753,8 +129765,8 @@
         {
           "path": "src/potbot/api/ui_checked_reasoning.py",
           "symbol": "register_checked_reasoning_routes",
-          "sha256": "346f6db82155ad9e066f530bc2050999e97be67db50d515e09508a823128b446",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open."
+          "sha256": "eae00838b438d8d0a2a3b4711626e3770aef8256840766ce93a96e9e5acf99ff",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. History requires the expected principal, bounds its query and returns only owned run metadata."
         }
       ],
       "tests": [
@@ -130060,14 +130072,14 @@
         {
           "path": "tests/integration/test_ui_checked_reasoning.py",
           "symbol": "test_operator_finishes_and_reopens_three_checked_stages",
-          "sha256": "a19f463046ffa0c5b3e3c461549efb9848572a407db6d54dba2d959ce64fad3e",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence."
+          "sha256": "e677d856f270a76c18d20099b85f7a22abdfa39d9ea70c923999377390285d94",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence. The API fixture also checks owner-only paging, the absence of effects, and refusal of invalid history queries."
         },
         {
           "path": "tests/integration/test_ui_checked_reasoning.py",
           "symbol": "test_operator_interrupt_fences_through_same_owned_scope",
-          "sha256": "a19f463046ffa0c5b3e3c461549efb9848572a407db6d54dba2d959ce64fad3e",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence."
+          "sha256": "e677d856f270a76c18d20099b85f7a22abdfa39d9ea70c923999377390285d94",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence. The API fixture also checks owner-only paging, the absence of effects, and refusal of invalid history queries."
         },
         {
           "path": "tests/integration/test_checked_reasoning_guidance.py",
@@ -130699,8 +130711,8 @@
         {
           "path": "tests/integration/test_ui_checked_reasoning.py",
           "symbol": "test_operator_lost_provider_reply_preserves_original_job_and_hold",
-          "sha256": "a19f463046ffa0c5b3e3c461549efb9848572a407db6d54dba2d959ce64fad3e",
-          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence."
+          "sha256": "e677d856f270a76c18d20099b85f7a22abdfa39d9ea70c923999377390285d94",
+          "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. The HTTP interruption acceptance also drives the native client against the same owned run and checks the queued job fence. The API fixture also checks owner-only paging, the absence of effects, and refusal of invalid history queries."
         }
       ],
       "assessment": "The worker audit joins namespaced forks to operator-side trace and TASKSTATS identities. A positive receipt also requires terminal task traces and recursive cgroup release. The Linux fixture checks cancellation fencing, cleanup of a timed-out worker alongside a live peer, and renewal of both leases while concurrent workers remain isolated. The context RPC fixture checks durable results against audited worker exits. Qualification of the deployed worker routes remains open. U04-Q follow-on: runs every prepared qualification case through the existing task budget reservation, candidate lease, execution and usage-settlement owners. U04-S follow-on: runs transient query/document embeddings through the existing combined task budget reservation, usage-origin and settlement owners under one bounded runtime deadline. U04-T follow-on: verifies selected results against the existing settled task usage and gateway/native invocation receipts before evaluating declared assertions. T05-A follow-on: reserves bounded requests, bytes, runtime and declared monetary ceilings before disclosure and settles confirmed usage through the existing budget ledger. T05-B/R7.1 follow-on: Accounts for specialist rate floors and PubMed metadata before disclosure and checks durable urgent state before budgeted model dispatch. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection.",
@@ -133195,8 +133207,8 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "_check_facts",
-          "sha256": "8062674ef5a76f47da0312492ba8d7429746fa2b25efb1ebd323c75065d09f49",
-          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage."
+          "sha256": "ba2dde30657e61d96afe86944bdb072321044640f645ab6aade6938a8e1ec4d4",
+          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution."
         },
         {
           "path": "src/potbot/controller/routed_reasoning_evidence.py",
@@ -133207,8 +133219,8 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "guide",
-          "sha256": "8062674ef5a76f47da0312492ba8d7429746fa2b25efb1ebd323c75065d09f49",
-          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. A confirmed token limit can allocate one compact retry at the original checked stage."
+          "sha256": "ba2dde30657e61d96afe86944bdb072321044640f645ab6aade6938a8e1ec4d4",
+          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution."
         },
         {
           "path": "src/potbot/controller/model_route_canaries.py",
@@ -134331,8 +134343,8 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "d3260e90caf923ba4877e08ba21ad48c6ddc168c2eb63d0cb1f5018d3f5a0fb1",
-          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities."
+          "sha256": "bcc7f5b873599016900abfaa33d241d78fa52bf3e4717da3d4cec03da8cd260c",
+          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints."
         }
       ],
       "tests": [
@@ -134552,8 +134564,8 @@
         {
           "path": "tests/unit/test_desktop_checked_research.py",
           "symbol": "test_qt_reviews_the_plan_and_requires_readback_after_a_lost_advance",
-          "sha256": "c727b59163733b1a2a90752daf8bd92ba1a66eefabc7228889708a958870f929",
-          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation."
+          "sha256": "555a0e975d6d55bacafa9056084cba845631b51f8de8f8f2389583a930eb2241",
+          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation. Native fixtures also cover scoped history and opening a selection without submitting a mutation."
         }
       ],
       "assessment": "Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. U04-E adds the complete operation form/check/launch/monitor/cancel/result workflow, retained uncertain-mutation identities and scoped late-response fences. U04-A adds a complete /skills acquisition/review/install/activation/resource/update/rollback/disable/revoke workshop with scoped durable mutation recovery. U04-X follow-on: adds the complete /setup/tools source/review/build/test/promotion/repin/postflight/rollback/recovery workflow, preserving legacy tested approvals and exact scoped uncertain-request journals. U04-D follow-on: adds /discover search, source/publisher decisions, exact review and bounded host-measurement monitoring with stable scoped uncertain-request recovery. Handoff links select the exact existing package or tool operation and do not automatically install, activate or execute it. U04-M follow-on: adds /discover/mcp for current binding review, tools/resources/templates/prompts inspection, exact reference copy, explicit queued reconciliation, monitoring and enable/disable/revoke/cancel decisions with scoped uncertain-response recovery. U04-Q follow-on: adds /discover/mcp/qualification for scoped suite/case review, exact request/control/cancel decisions, bounded GET monitoring, explicit identical-request recovery and current versus historical task report inspection. U04-S follow-on: adds /discover/tasks for explicit context review, typed constraints, lexical/pending hybrid requests, explained shortlists/exclusions, progressive inspection and exact reviewed selections/cancellation. U04-T follow-on: adds a selection-bound /tools workbench with explicit check then launch, exact job resume, independent verification, fixed BFF routes and stable-key recovery. T05-A follow-on: adds /research from task/need creation through reviewed action and disclosure admission, exact run resume, source inspection, citation verification and historical comparison readback. T05-B/R7.1 follow-on: Displays all specialist source metadata and lineage under the existing research workflow, accepts the actual PostgreSQL/HTTP fixture, and retains the safe reasoning graph projection for interrupted runs. CFG01 follow-on adds /settings, seven revisioned preference controls, workspace-scoped inventories and swarm request review while retaining the active Home context. CFG02 adds native Qt settings, preferences, model/tool inventories and swarm grant review directly over existing APIs, independent of Next.js.",

@@ -56,6 +56,40 @@ export type ReasoningResult = Receipt & {
   semantic_correctness: "not_evaluated" | "verified_against_frozen_records";
 };
 
+export const REASONING_HISTORY_LIMIT = 20;
+export type ReasoningHistory = {
+  workspace_id: string;
+  principal_id: string;
+  items: { run_id: string; created_at: string; state: State; stage_index: number }[];
+  next_before: string | null;
+};
+
+export function reasoningHistory(value: unknown, workspace: string, principal: string,
+    limit = REASONING_HISTORY_LIMIT, before: string | null = null): ReasoningHistory | null {
+  const page = object(value);
+  if (!page || page.workspace_id !== workspace || page.principal_id !== principal ||
+      !Array.isArray(page.items) || page.items.length > limit) return null;
+  const items: ReasoningHistory["items"] = [];
+  const seen = new Set([before]);
+  for (const item of page.items) {
+    const row = object(item), state = row?.state, stage = row?.stage_index, created = row?.created_at;
+    if (!row || !uuid(row.run_id) || seen.has(row.run_id) || typeof created !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}\+00:00$/.test(created) ||
+        !Number.isFinite(Date.parse(created)) ||
+        (state !== "active" && state !== "completed" && state !== "blocked" && state !== "interrupted") ||
+        typeof stage !== "number" || !Number.isInteger(stage) || stage < 0 || stage > REASONING_ROLES.length ||
+        (state === "completed") !== (stage === REASONING_ROLES.length)) return null;
+    const previous = items.at(-1);
+    if (previous && (created > previous.created_at ||
+        created === previous.created_at && row.run_id >= previous.run_id)) return null;
+    seen.add(row.run_id);
+    items.push({ run_id: row.run_id, created_at: created, state, stage_index: stage });
+  }
+  if (page.next_before !== null && (!uuid(page.next_before) || items.length !== limit ||
+      page.next_before !== items.at(-1)?.run_id)) return null;
+  return { workspace_id: workspace, principal_id: principal, items, next_before: page.next_before };
+}
+
 export function object(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === "object" && !Array.isArray(value)
     ? value as Record<string, unknown> : null;

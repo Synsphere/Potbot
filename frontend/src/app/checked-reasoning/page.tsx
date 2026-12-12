@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MAX_REASONING_PLAN, REASONING_ROLE_LABELS, guidanceConstraints, object, reasoningPlan,
-  reasoningResult, reasoningStatus, type ReasoningResult, type ReasoningStatus } from "../../lib/checked-reasoning.ts";
+  reasoningHistory, reasoningResult, reasoningStatus, type ReasoningHistory, type ReasoningResult,
+  type ReasoningStatus } from "../../lib/checked-reasoning.ts";
 import { projectOperationListing } from "../../lib/operation-catalogue.ts";
 import { UUID } from "../../lib/operation-workbench.ts";
 import { parseMcpJSON } from "../../lib/task-discovery.ts";
@@ -31,8 +32,15 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
   const [notice, setNotice] = useState("Reading workspace authority…");
   const [busy, setBusy] = useState(false);
   const [uncertain, setUncertain] = useState(false);
+  const [history, setHistory] = useState<ReasoningHistory | null>(null);
+  const [historyRun, setHistoryRun] = useState("");
+  const [historyNotice, setHistoryNotice] = useState("");
   const pending = useRef(false);
+  const unconfirmed = useRef(new Set<string>());
   const planRead = useRef(0);
+  const historyRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => () => historyRequest.current?.abort(), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,7 +64,7 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
     setGuidanceDraft("");
     setStatus(null);
     setResult(null);
-    setUncertain(false);
+    setUncertain(unconfirmed.current.has(value));
     const url = new URL(window.location.href);
     url.searchParams.set("workspace", workspace);
     if (UUID.test(value)) url.searchParams.set("run", value);
@@ -88,8 +96,40 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
   const canAdvance = status?.state === "active" && status.token_limit !== "retry_exhausted" && !unsavedGuidance;
   const constraints = guidanceConstraints(guidanceDraft.split("\n"));
 
-  async function request(action: Action | "status" | "result") {
-    if (pending.current || !UUID.test(runId) || !principal) return;
+  async function loadHistory(before: string | null = null) {
+    if (pending.current || !principal) return;
+    const controller = new AbortController();
+    historyRequest.current = controller;
+    pending.current = true;
+    setBusy(true);
+    setHistory(null);
+    setHistoryRun("");
+    setHistoryNotice("Reading saved runs…");
+    try {
+      const query = before ? "?" + new URLSearchParams({ before }) : "";
+      const response = await fetch(endpoint + "/history" + query, {
+        ...sameOrigin, signal: controller.signal,
+        headers: { ...workspaceHeader(workspace), "X-Potbot-Expected-Principal": principal },
+      });
+      const value = response.ok && reasoningHistory(await response.json(), workspace, principal, undefined, before);
+      if (!value) throw new Error("History unavailable");
+      if (!controller.signal.aborted) {
+        setHistory(value);
+        setHistoryRun(value.items[0]?.run_id ?? "");
+        setHistoryNotice(value.items.length ? "" : "No runs on this page.");
+      }
+    } catch {
+      if (!controller.signal.aborted) setHistoryNotice("Cannot load saved runs for this workspace.");
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+      pending.current = false;
+      historyRequest.current = null;
+    }
+  }
+
+  async function request(action: Action | "status" | "result", selectedRun?: string) {
+    const identity = selectedRun ?? runId;
+    if (pending.current || !UUID.test(identity) || !principal) return;
     const mutation = action !== "status" && action !== "result";
     const body = action === "start" && plan && !status ? { confirm: true, plan: plan.data } :
       action === "advance" && canAdvance ? { confirm: true, expected_stage: status.stage_index } :
@@ -106,7 +146,7 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
     pending.current = true;
     setBusy(true);
     try {
-      const response = await fetch(endpoint + "/" + runId + (action === "status" ? "" : "/" + action), {
+      const response = await fetch(endpoint + "/" + identity + (action === "status" ? "" : "/" + action), {
         ...sameOrigin,
         headers: {
           ...workspaceHeader(workspace), "X-Potbot-Expected-Principal": principal,
@@ -122,16 +162,18 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
           throw new Error("Result scope changed");
         setResult(original);
       } else {
-        const observed = reasoningStatus(raw, runId, "workbench");
+        const observed = reasoningStatus(raw, identity, "workbench");
         if (!observed) throw new Error("Status scope changed");
         if (observed.stage_index !== status?.stage_index || observed.operator_constraints) setGuidanceDraft("");
         setStatus(observed);
+        unconfirmed.current.delete(identity);
         setUncertain(false);
       }
       setNotice(action === "start" ? "Plan saved. Review the stage before advancing." :
         action === "guide" ? "Guidance saved. Review the stage before advancing." : "Retained evidence refreshed.");
     } catch {
       if (mutation) {
+        unconfirmed.current.add(identity);
         setUncertain(true);
         setNotice("The command was not confirmed. Inspect retained status before issuing another command.");
       } else {
@@ -151,6 +193,28 @@ function CheckedReasoningWorkbench({ workspace, initialRun }: { workspace: strin
     <section className={styles.panel} aria-labelledby="reasoning-plan">
       <div className={styles.panelHeading}><h2 id="reasoning-plan">Run and plan</h2></div>
       <div className={styles.body}>
+        <section aria-label="Saved checked-research runs">
+          <div className={styles.actions}>
+            <button type="button" disabled={busy || !principal} onClick={() => void loadHistory()}>Load history</button>
+            {history?.next_before && <button type="button" disabled={busy}
+              onClick={() => void loadHistory(history.next_before)}>Older runs</button>}
+          </div>
+          {history?.items.length ? <>
+            <label className={styles.field}>Saved run
+              <select value={historyRun} disabled={busy} onChange={event => setHistoryRun(event.target.value)}>
+                {history.items.map(run => <option key={run.run_id} value={run.run_id}>
+                  {run.created_at.slice(0, 19).replace("T", " ")} UTC · {run.state} · {run.run_id}
+                </option>)}
+              </select>
+            </label>
+            <button type="button" disabled={busy || !historyRun} onClick={() => {
+              if (pending.current) return;
+              selectRun(historyRun);
+              void request("status", historyRun);
+            }}>Inspect selected run</button>
+          </> : null}
+          {historyNotice && <p role="status">{historyNotice}</p>}
+        </section>
         <label className={styles.field}>Run ID
           <input autoComplete="off" spellCheck={false} maxLength={36} value={runId}
             disabled={busy} onChange={event => selectRun(event.target.value)} />
