@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -93,7 +94,29 @@ class _FixtureBashBackend(SharedWorkspaceBubblewrapBackend):
     def prepare(self, *, status_fd: int, **kwargs):  # type: ignore[no-untyped-def]
         kwargs.pop("guest_uid")
         kwargs.pop("guest_gid")
-        return BubblewrapBackend().prepare(status_fd=status_fd, **kwargs)
+        launch = BubblewrapBackend().prepare(status_fd=status_fd, **kwargs)
+        # Keep the real private sandbox and use only shared-image environment keys.
+        first = launch.argv.index("--clearenv")
+        end = launch.argv.index("--chdir", first)
+        return replace(
+            launch,
+            argv=(
+                *launch.argv[: first + 1],
+                "--setenv",
+                "HOME",
+                "/tmp",
+                "--setenv",
+                "PATH",
+                "/usr/bin:/bin",
+                "--setenv",
+                "TMPDIR",
+                "/tmp",
+                "--setenv",
+                "LANG",
+                "C.UTF-8",
+                *launch.argv[end:],
+            ),
+        )
 
 
 class _DeniedBackend(SharedWorkspaceBubblewrapBackend):

@@ -37396,12 +37396,12 @@
     },
     {
       "path": ".github/workflows/artifact-controller-s45.yml",
-      "sha256": "3600683e133005438b05c32ca99dd5e680e664b28beb5237307d91f0bd8c9239",
-      "bytes": 3930,
+      "sha256": "3e58583314b185be0ef767a5375eab107fed506821774a2bbdb2c6644bed65d6",
+      "bytes": 4037,
       "kind": "narrative_text",
-      "text_sha256": "3600683e133005438b05c32ca99dd5e680e664b28beb5237307d91f0bd8c9239",
-      "characters": 3930,
-      "lines": 88,
+      "text_sha256": "3e58583314b185be0ef767a5375eab107fed506821774a2bbdb2c6644bed65d6",
+      "characters": 4037,
+      "lines": 90,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37426,12 +37426,12 @@
     },
     {
       "path": ".github/workflows/browser-controller-s48.yml",
-      "sha256": "62694c4702536f5a2867e26c0ae3947ab16055cdbd24b5f6c2a32ae5cf221042",
-      "bytes": 6446,
+      "sha256": "abc1fef52c4e8e7d174c17f7d234e17a8bfeb19b5565ce01e7d58ac1f108dd58",
+      "bytes": 6553,
       "kind": "narrative_text",
-      "text_sha256": "62694c4702536f5a2867e26c0ae3947ab16055cdbd24b5f6c2a32ae5cf221042",
-      "characters": 6446,
-      "lines": 137,
+      "text_sha256": "abc1fef52c4e8e7d174c17f7d234e17a8bfeb19b5565ce01e7d58ac1f108dd58",
+      "characters": 6553,
+      "lines": 139,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37516,12 +37516,12 @@
     },
     {
       "path": ".github/workflows/frontend-ui-checks.yml",
-      "sha256": "3e2079a5ffeb62f0c3045a730907dbe869137e55bc94ed1c17f0d2315048fb8f",
-      "bytes": 1068,
+      "sha256": "242207cbb920519845f7e192ab45bb7f2720a8e1ae46da34e55570312c8caba7",
+      "bytes": 1213,
       "kind": "narrative_text",
-      "text_sha256": "3e2079a5ffeb62f0c3045a730907dbe869137e55bc94ed1c17f0d2315048fb8f",
-      "characters": 1068,
-      "lines": 37,
+      "text_sha256": "242207cbb920519845f7e192ab45bb7f2720a8e1ae46da34e55570312c8caba7",
+      "characters": 1213,
+      "lines": 40,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37566,22 +37566,22 @@
     },
     {
       "path": ".github/workflows/mcp-discovery-u04-m.yml",
-      "sha256": "bd4ac61a51fb1762c2c47af9a3103a5e8b6090cd46cc319e34e58cab5467ffae",
-      "bytes": 4367,
+      "sha256": "823d8e898d490e314cb6cadfe534eb13d1d7a6d520a1a99b9e5546a0869263a4",
+      "bytes": 4474,
       "kind": "narrative_text",
-      "text_sha256": "bd4ac61a51fb1762c2c47af9a3103a5e8b6090cd46cc319e34e58cab5467ffae",
-      "characters": 4367,
-      "lines": 100,
+      "text_sha256": "823d8e898d490e314cb6cadfe534eb13d1d7a6d520a1a99b9e5546a0869263a4",
+      "characters": 4474,
+      "lines": 102,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
       "path": ".github/workflows/mcp-qualification-u04-q.yml",
-      "sha256": "64674070100ad28243ea4f609db9e866bc487d44979ec577545c0ae7e22b2960",
-      "bytes": 4303,
+      "sha256": "2183a807d82235a4cf5b2eb4eb9924a46060ecd3f033723915c528945d5c10ae",
+      "bytes": 4410,
       "kind": "narrative_text",
-      "text_sha256": "64674070100ad28243ea4f609db9e866bc487d44979ec577545c0ae7e22b2960",
-      "characters": 4303,
-      "lines": 99,
+      "text_sha256": "2183a807d82235a4cf5b2eb4eb9924a46060ecd3f033723915c528945d5c10ae",
+      "characters": 4410,
+      "lines": 101,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37736,12 +37736,12 @@
     },
     {
       "path": ".github/workflows/sandbox-system-image.yml",
-      "sha256": "cf6dd72136bc398840a02eb315f66c66cdd8354de3a0eb55cac42ba299ca910f",
-      "bytes": 10145,
+      "sha256": "480c7482d723cca51bdb3a4c12a6feb66c0d66bbc9cfc50c4e757be3b42d8d5b",
+      "bytes": 10252,
       "kind": "narrative_text",
-      "text_sha256": "cf6dd72136bc398840a02eb315f66c66cdd8354de3a0eb55cac42ba299ca910f",
-      "characters": 10145,
-      "lines": 219,
+      "text_sha256": "480c7482d723cca51bdb3a4c12a6feb66c0d66bbc9cfc50c4e757be3b42d8d5b",
+      "characters": 10252,
+      "lines": 221,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37756,12 +37756,12 @@
     },
     {
       "path": ".github/workflows/shared-tool-s10-s11.yml",
-      "sha256": "da22317f6b04c8ac3edd54eaccb58f8763fa4a2dff84449025fac82bafdcbc18",
-      "bytes": 4010,
+      "sha256": "dd7b4569aba0e664e5b31642ee4f3c1f1419b36204bbc0591ebea6923f9ad1be",
+      "bytes": 4117,
       "kind": "narrative_text",
-      "text_sha256": "da22317f6b04c8ac3edd54eaccb58f8763fa4a2dff84449025fac82bafdcbc18",
-      "characters": 4010,
-      "lines": 90,
+      "text_sha256": "dd7b4569aba0e664e5b31642ee4f3c1f1419b36204bbc0591ebea6923f9ad1be",
+      "characters": 4117,
+      "lines": 92,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37975,7 +37975,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d31debfb3b4d05eb52b780804568f168fe549834f884d8479aeb7c12c1dd9cfd",
+  "review_sha256": "27643c6e5071bcb603736f3927efb76b8a040b8c62797b66c4e82fc8a3712186",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -130557,7 +130557,7 @@
         {
           "path": "tests/unit/test_shared_execution_s2.py",
           "symbol": "test_guard_renews_and_blocks_other_agents",
-          "sha256": "765c5bb172238d0e526f9b84ccfdbc7a2417ce9bc5ee5ed2dbeeace9a1530f1d",
+          "sha256": "ffbbc93c0d4ac62d1c46e6082b2208e4ca632cc593b242f6d46bffa519e8954f",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {
@@ -130734,7 +130734,7 @@
         {
           "path": "tests/unit/test_sandbox_environment.py",
           "symbol": "test_each_supervisor_spawn_gets_a_new_clean_environment",
-          "sha256": "8ff6c95e26cbbf2fe2f1df778a9811fb993ed68269a35154ed7335d735cbcc1e",
+          "sha256": "649a5fa3145bdb1b111945641ee4212378a1d44b88791397ee8b64841961c0b8",
           "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification."
         },
         {
@@ -133738,7 +133738,7 @@
         {
           "path": "src/potbot/tools/coding_sandbox.py",
           "symbol": "CodingSandbox",
-          "sha256": "1353cc2c61fa1fba4869f9055111a5a3481555088cd14d293a7b9a88990b019c",
+          "sha256": "2a28d4ba477adf2fc9bd0a245dfeb7f644aef88e67c53e9d11aec48fe21e37de",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -134985,7 +134985,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_desktop_navigation_opens_qt_panels_without_a_browser",
-          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Offscreen native Qt exercises the actual menu actions, floating panes, close and reopen, layout persistence and reset."
         }
       ],
@@ -136832,7 +136832,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The Qt suite additionally verifies dock, float, hide, reopen, restart restoration and reset while retaining the existing inventory controls."
         },
         {
@@ -136850,7 +136850,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_inventory_profile_review_save_and_disable",
-          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The Qt suite additionally verifies dock, float, hide, reopen, restart restoration and reset while retaining the existing inventory controls."
         }
       ],

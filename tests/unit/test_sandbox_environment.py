@@ -244,9 +244,7 @@ def test_coding_transport_clears_host_and_packages_policy(tmp_path, monkeypatch,
     monkeypatch.setattr(
         coding_sandbox, "sys", SimpleNamespace(platform=platform, executable="/usr/bin/python3")
     )
-    monkeypatch.setattr(
-        coding_sandbox.tempfile, "TemporaryDirectory", lambda *, dir: nullcontext(dir)
-    )
+    monkeypatch.setattr(coding_sandbox, "TemporaryDirectory", lambda *, dir: nullcontext(dir))
     worker = coding_sandbox.CodingSandbox(lambda: work, "demo", "potbot-test")
 
     def record(argv, **kwargs):

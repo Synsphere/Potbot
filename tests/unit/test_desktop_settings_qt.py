@@ -320,19 +320,29 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
                 if isinstance(widget, QMainWindow) and widget.windowTitle() == "Potbot"
             )
             nav = owned.findChild(QListWidget, "workspaceNav")
-            assert [nav.item(index).text() for index in range(nav.count())][-6:] == [
+            labels = [nav.item(index).text() for index in range(nav.count())]
+            assert labels == [
+                "Chat",
+                "Reasoning graph",
+                "Applications",
                 "Models",
                 "Tools",
                 "Workspace swarm",
                 "Settings",
                 "Preferences",
                 "Checked research",
+                "Operations",
+                "Coding",
             ]
-            nav.setCurrentRow(4)
+            nav.setCurrentRow(labels.index("Tools"))
             assert owned.settings_panel.isVisible()
             assert owned.settings_panel._section == "tools"
             capture(owned, "native-desktop-settings-shell")
-            nav.setCurrentRow(nav.count() - 1)
+            nav.setCurrentRow(labels.index("Operations"))
+            assert owned.operations_panel.isVisible()
+            nav.setCurrentRow(labels.index("Coding"))
+            assert owned.coding_panel.isVisible()
+            nav.setCurrentRow(labels.index("Checked research"))
             assert owned.research_panel.isVisible() and owned.settings_panel.isVisible()
             assert owned.research_panel.start_button.isVisible()
             assert owned.research_panel.advance_button.isVisible()

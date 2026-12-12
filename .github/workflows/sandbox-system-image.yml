@@ -98,6 +98,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install and verify Linux command isolation
+        run: bash scripts/ci_require_isolation.sh
       - name: Check source contract without running any sandbox
         run: |
           python -m compileall -q scripts/sandbox_image_manifest.py scripts/qualify_shared_workspace.py src/potbot/tools/

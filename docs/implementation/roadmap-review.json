@@ -772,7 +772,7 @@
         {
           "path": "tests/unit/test_shared_execution_s2.py",
           "symbol": "test_guard_renews_and_blocks_other_agents",
-          "sha256": "765c5bb172238d0e526f9b84ccfdbc7a2417ce9bc5ee5ed2dbeeace9a1530f1d",
+          "sha256": "ffbbc93c0d4ac62d1c46e6082b2208e4ca632cc593b242f6d46bffa519e8954f",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {
@@ -949,7 +949,7 @@
         {
           "path": "tests/unit/test_sandbox_environment.py",
           "symbol": "test_each_supervisor_spawn_gets_a_new_clean_environment",
-          "sha256": "8ff6c95e26cbbf2fe2f1df778a9811fb993ed68269a35154ed7335d735cbcc1e",
+          "sha256": "649a5fa3145bdb1b111945641ee4212378a1d44b88791397ee8b64841961c0b8",
           "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification."
         },
         {
@@ -3953,7 +3953,7 @@
         {
           "path": "src/potbot/tools/coding_sandbox.py",
           "symbol": "CodingSandbox",
-          "sha256": "1353cc2c61fa1fba4869f9055111a5a3481555088cd14d293a7b9a88990b019c",
+          "sha256": "2a28d4ba477adf2fc9bd0a245dfeb7f644aef88e67c53e9d11aec48fe21e37de",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -5200,7 +5200,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_desktop_navigation_opens_qt_panels_without_a_browser",
-          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Offscreen native Qt exercises the actual menu actions, floating panes, close and reopen, layout persistence and reset."
         }
       ],
@@ -7047,7 +7047,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The Qt suite additionally verifies dock, float, hide, reopen, restart restoration and reset while retaining the existing inventory controls."
         },
         {
@@ -7065,7 +7065,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_inventory_profile_review_save_and_disable",
-          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The Qt suite additionally verifies dock, float, hide, reopen, restart restoration and reset while retaining the existing inventory controls."
         }
       ],
@@ -95762,10 +95762,11 @@
       },
       {
         "path": ".github/workflows/artifact-controller-s45.yml",
-        "sha256": "3600683e133005438b05c32ca99dd5e680e664b28beb5237307d91f0bd8c9239",
+        "sha256": "3e58583314b185be0ef767a5375eab107fed506821774a2bbdb2c6644bed65d6",
         "name": "S45 artifact controller acceptance",
         "state": "active",
         "scope": [
+          "Install and verify Linux command isolation",
           "Install locked application and test dependencies",
           "Check evidence validation and retain the worker isolation boundary",
           "Start disposable PostgreSQL",
@@ -95831,10 +95832,11 @@
       },
       {
         "path": ".github/workflows/browser-controller-s48.yml",
-        "sha256": "62694c4702536f5a2867e26c0ae3947ab16055cdbd24b5f6c2a32ae5cf221042",
+        "sha256": "abc1fef52c4e8e7d174c17f7d234e17a8bfeb19b5565ce01e7d58ac1f108dd58",
         "name": "S48 browser controller provenance",
         "state": "active",
         "scope": [
+          "Install and verify Linux command isolation",
           "Install the locked application and test dependencies",
           "Verify browser contracts and retain worker isolation checks",
           "Start disposable PostgreSQL",
@@ -96014,13 +96016,14 @@
       },
       {
         "path": ".github/workflows/frontend-ui-checks.yml",
-        "sha256": "3e2079a5ffeb62f0c3045a730907dbe869137e55bc94ed1c17f0d2315048fb8f",
+        "sha256": "242207cbb920519845f7e192ab45bb7f2720a8e1ae46da34e55570312c8caba7",
         "name": "Potbot Next.js UI",
         "state": "defined_in_follow_on_source",
         "scope": [
           "Offline interaction/API-contract tests",
           "CPU-only graph workbench performance diagnostic",
           "Install committed dependency lockfile with npm ci",
+          "Render the coding review with installed React",
           "Typecheck",
           "Production build"
         ],
@@ -96100,10 +96103,11 @@
       },
       {
         "path": ".github/workflows/mcp-discovery-u04-m.yml",
-        "sha256": "bd4ac61a51fb1762c2c47af9a3103a5e8b6090cd46cc319e34e58cab5467ffae",
+        "sha256": "823d8e898d490e314cb6cadfe534eb13d1d7a6d520a1a99b9e5546a0869263a4",
         "name": "U04-M admitted live MCP reconciliation",
         "state": "defined_in_follow_on_source",
         "scope": [
+          "Install and verify Linux command isolation",
           "Bounded modern/legacy tool/resource/template/prompt metadata contracts, exact native profile/runtime/lease and metadata-only transport fixtures",
           "Real PostgreSQL43 migration, scoped signature/claim/control/snapshot/reference authority and linked existing gateway admission/receipt recovery",
           "Actual exported HTTP envelopes, strict fixed BFF projections and scoped operator decision/uncertainty recovery with retained test evidence"
@@ -96114,10 +96118,11 @@
       },
       {
         "path": ".github/workflows/mcp-qualification-u04-q.yml",
-        "sha256": "64674070100ad28243ea4f609db9e866bc487d44979ec577545c0ae7e22b2960",
+        "sha256": "2183a807d82235a4cf5b2eb4eb9924a46060ecd3f033723915c528945d5c10ae",
         "name": "U04-Q installed MCP task qualification",
         "state": "defined_in_follow_on_source",
         "scope": [
+          "Install and verify Linux command isolation",
           "Bounded private suites and independent result oracles; exact native preparation, budgeted gateway execution and receipt-only recovery",
           "Real PostgreSQL44 migration, principal isolation, signed event authority, claim races, cancellation/revocation and current-history report ordering",
           "Actual exported HTTP envelopes, fixed BFF projections, scoped browser command recovery and inherited discovery/gateway regressions"
@@ -96271,10 +96276,11 @@
       },
       {
         "path": ".github/workflows/sandbox-system-image.yml",
-        "sha256": "cf6dd72136bc398840a02eb315f66c66cdd8354de3a0eb55cac42ba299ca910f",
+        "sha256": "480c7482d723cca51bdb3a4c12a6feb66c0d66bbc9cfc50c4e757be3b42d8d5b",
         "name": "Sandbox system image build and publication",
         "state": "active",
         "scope": [
+          "Install and verify Linux command isolation",
           "Check source contract without running any sandbox",
           "Gate model cache destinations for the image",
           "Verify named agent homes, original MOTD sources and shared tool admission",
@@ -96323,10 +96329,11 @@
       },
       {
         "path": ".github/workflows/shared-tool-s10-s11.yml",
-        "sha256": "da22317f6b04c8ac3edd54eaccb58f8763fa4a2dff84449025fac82bafdcbc18",
+        "sha256": "dd7b4569aba0e664e5b31642ee4f3c1f1419b36204bbc0591ebea6923f9ad1be",
         "name": "S10 S11 S12 shared tools offline contracts",
         "state": "active",
         "scope": [
+          "Install and verify Linux command isolation",
           "S9-S12 offline tool state, lease, approval, release and tamper contracts",
           "Frontend public/route contracts, typecheck and production build"
         ],

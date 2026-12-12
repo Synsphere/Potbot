@@ -9,7 +9,6 @@ import json
 import re
 import subprocess
 import sys
-import tempfile
 import zipfile
 from collections.abc import Callable
 from pathlib import Path
@@ -26,6 +25,7 @@ from potbot.domain.serialization import canonical_json
 from potbot.tools.coding_linux import CHECKS, FIXTURE_OPS
 from potbot.tools.repository_snapshot import RepositorySnapshot, SnapshotProfile, safe_relative_path
 from potbot.tools.sandbox_environment import launcher_environment, windows_launcher_environment
+from potbot.tools.temporary import TemporaryDirectory
 from potbot.workspace_sandbox import WorkspaceSandbox
 
 _BOOT = """import hashlib,os,sys,runpy,pathlib
@@ -122,7 +122,7 @@ class CodingSandbox:
         checked = sandbox.confine(directory, area=area, must_exist=True)
         if checked != directory or not directory.is_dir():
             raise ScopeDeniedError("Workspace directory is not canonical")
-        with tempfile.TemporaryDirectory(dir=sandbox.path("tmp")) as tmp:
+        with TemporaryDirectory(dir=sandbox.path("tmp")) as tmp:
             archive = Path(tmp) / "worker.pyz"
             digest = package(archive, fixture=operation in FIXTURE_OPS)
             if sys.platform == "win32":
@@ -271,7 +271,7 @@ class CodingSandbox:
         if not checks or set(checks) - CHECKS.keys() or bool(diff) != bool(changes):
             raise ScopeDeniedError("Missing or unapproved check or patch")
         sandbox = self.confirm()
-        with tempfile.TemporaryDirectory(dir=sandbox.path("candidates")) as tmp:
+        with TemporaryDirectory(dir=sandbox.path("candidates")) as tmp:
             work = Path(tmp)
             original = {}
             for item in json.loads(snapshot.payload)["files"]:
