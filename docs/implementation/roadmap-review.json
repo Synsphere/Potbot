@@ -97522,7 +97522,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         },
@@ -97986,7 +97986,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         },
@@ -98420,7 +98420,7 @@
       "data_evidence": [
         {
           "path": "examples/registry/curated-capabilities.json",
-          "sha256": "6f1244258d6c7413f873bc2a4086c1a699ee6fc26d60b2ae79dd5f289ad70b36",
+          "sha256": "c1abec1cccef6c94fbb10c4db51e17e2b4300ec55d0356e3d6323393e91a14bc",
           "basis": "Twenty source-only inspection profiles with exact retained implementation evidence and optional profiles explicitly unavailable; no bundled executable distribution."
         },
         {
@@ -98495,7 +98495,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         },
@@ -98672,35 +98672,35 @@
         {
           "path": "tests/unit/test_mcp_discovery_host.py",
           "symbol": "test_authority_revoked_after_native_lease_start_never_launches",
-          "sha256": "6a056c16c330ceb84b401a473715c844ece91c7456de4f5079727120552bf1dc",
+          "sha256": "f0e408b3ea49aa4098531b7e105fd5b62aa5462f3761ff98d33c61edba5dc4f3",
           "symbol_sha256": "50f92175c8fc862667744d524400a094226e6861aa309d5203d4165f28a7b1c2",
           "basis": "Delayed native admission is rechecked after lease start, and denied work never reaches process launch."
         },
         {
           "path": "tests/unit/test_mcp_discovery_host.py",
           "symbol": "test_baseline_http_metadata_watch_keeps_exact_argv_and_has_no_tool_call",
-          "sha256": "6a056c16c330ceb84b401a473715c844ece91c7456de4f5079727120552bf1dc",
+          "sha256": "f0e408b3ea49aa4098531b7e105fd5b62aa5462f3761ff98d33c61edba5dc4f3",
           "symbol_sha256": "48b17acc6cf841c9ab50bcdf86d1fc77abfe29e17f30a9af3219d46fe26fc660",
           "basis": "Explicit HTTP fixture watch uses the existing fixed relay and registered broker/Syn contract without granting invocation."
         },
         {
           "path": "tests/unit/test_mcp_discovery_host.py",
           "symbol": "test_host_runs_collector_with_real_lease_and_confirmed_actual_subprocess_stop",
-          "sha256": "6a056c16c330ceb84b401a473715c844ece91c7456de4f5079727120552bf1dc",
+          "sha256": "f0e408b3ea49aa4098531b7e105fd5b62aa5462f3761ff98d33c61edba5dc4f3",
           "symbol_sha256": "eca7a2494b45c59b438a4a5ca1f74990532535cb3055084d556fdf0f8d5d60e5",
           "basis": "Real SQLite lease and actual local fixture subprocess frames/stopped receipt exercise the production host without claiming deployed native isolation."
         },
         {
           "path": "tests/unit/test_mcp_live_discovery.py",
           "symbol": "test_collects_all_advertised_interfaces_without_invoking_any",
-          "sha256": "5488a667da834990e1410101b1c1217d3ec33b45d6acc8d59eaed9bbd25ce1a0",
+          "sha256": "0dcaee34ebcbb3cc77a5dff651d5cfd68bcbee2ce87b49bd2b9b70bd4cdc3398",
           "symbol_sha256": "e502d6ef295d9985995d071fd11a1d020cc1f7782ca0cb9f816cb60f098bfaa0",
           "basis": "Actual collector receives modern and legacy peer frames for all metadata collections without any invocation method."
         },
         {
           "path": "tests/unit/test_mcp_live_discovery.py",
           "symbol": "test_incomplete_or_changed_collection_cannot_replace_a_retained_catalog",
-          "sha256": "5488a667da834990e1410101b1c1217d3ec33b45d6acc8d59eaed9bbd25ce1a0",
+          "sha256": "0dcaee34ebcbb3cc77a5dff651d5cfd68bcbee2ce87b49bd2b9b70bd4cdc3398",
           "symbol_sha256": "f17dd24332d3d4da0ada8da6391655d4f2456dccbae5a403d4ccd5daf1245b3d",
           "basis": "Repeated cursors, duplicate identities, missing collection pages and change notifications cannot produce a complete observation."
         },
@@ -98800,12 +98800,12 @@
       "data_evidence": [
         {
           "path": "tests/fixtures/mcp_live_catalog.py",
-          "sha256": "6c1f4e4408fe94ebd2f1b155d9248f6249c117609820d81586ee3af37ddcfcb6",
+          "sha256": "0fc4ea53330f614159621fd4e93e89ffa3d2182ac5dfbbf0fb7e68101c34ef6a",
           "basis": "Explicit raw peer-frame responder, not a signed precomputed catalogue or live provider qualification."
         },
         {
           "path": "tests/fixtures/mcp_live_stdio_server.py",
-          "sha256": "aaa4d4cf8a03ff067777cf380867f05e12d776bb2b2e6374623c5db9d9f53f25",
+          "sha256": "b8a6fb34cd8932800d5e66d6c76c4b64fee7b1626d6a72df83e8fff38e83a504",
           "basis": "Actual local fixture wire server used under a marked supervisor backend; never a native isolation certificate."
         }
       ],
@@ -98865,14 +98865,14 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         },
         {
           "path": "src/potbot/tools/gateway.py",
           "symbol": "ToolGateway",
-          "sha256": "02e5fa97b923398552349f80c7b45b0ce30bc0dc437bb07bce08cd8f9fa75fc5",
+          "sha256": "92cabf207702f5b56e7719601a97c71fa53e83aedca5cdaf3c22fc2d3ac86eea",
           "symbol_sha256": "42c58a125a932b17ba3e9c62fba61e2a7b4e3c113c9037d2f36df05eab2c6994",
           "basis": "Qualification uses the existing durable budget reservation, candidate lease, invocation, artifact and stopped-receipt completion flow."
         },
@@ -99383,7 +99383,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         }
@@ -99779,7 +99779,7 @@
         {
           "path": "src/potbot/controller/jobs.py",
           "symbol": "JobService",
-          "sha256": "0dea0a479dba0b32e1274f189d89c2093a8e3b7a55aed6944b812ea410b5e44a",
+          "sha256": "32e875ecdeb7359c39b091bbdf08abeceb0a23c33e5df0ea5c8790ac3e02f706",
           "symbol_sha256": "e78e0616727b67519f715988d34d62aac69139683eabe62257d60c3b4ecee33b",
           "basis": "Existing persisted jobs retain immutable selected provenance and dispatch fences."
         },
@@ -99891,7 +99891,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         },
@@ -100414,7 +100414,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "a19581b916bce8b3ffe4fec3bbf6519213e01739122367d0c9d57aee60226326",
+          "sha256": "ed84483a4e3ddf408d6011654b8d82e8d5a1ad9b78f042b515a9ccf6d3d671d5",
           "symbol_sha256": "84c771283ab14dcb803fa552de788148ea9c1b35c7a05d55c4d679c5dc083567",
           "basis": "Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage."
         },
@@ -101433,7 +101433,7 @@
       "frontend_evidence": [
         {
           "path": "frontend/src/components/OrbWorkspace.tsx",
-          "sha256": "59b14ee0f87847db1c869ece399ca8c350f3766a17b0d48195a26543603367df"
+          "sha256": "0d109be177071fc6954c098eba7838d48bae26eca7b9235860518eb548c9b600"
         },
         {
           "path": "frontend/tests/live-schema.test.mjs",
@@ -101762,14 +101762,14 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_scope_switch_discards_late_read_and_preserves_home_context",
-          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "symbol_sha256": "d8d0ed4807acdacbe3dbac1fb508abc6873e80615b5d668733b65942b2f4ed11",
           "basis": "Actual Qt drops late responses while retaining Home."
         },
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_revocation_reviews_exact_identity_and_survives_a_lost_reply",
-          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "symbol_sha256": "19a428787a51b8a2752ceeaf74d39abd73b89166c11826329b86f6c0637e3627",
           "basis": "Actual Qt review/cancel and explicit same-request retry."
         },
@@ -101913,7 +101913,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport."
         },
         {
@@ -101946,7 +101946,7 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_owned_widgets_are_destroyed_on_the_gui_thread",
-          "sha256": "55e447d956f2e2166cf358ac360b45346bb2941320f04a535e2f80a3c0bdbcb2",
+          "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "An actual destroyed signal records the GUI thread and the native wrapper becomes invalid before subsequent worker activity."
         }
       ],
@@ -102194,13 +102194,13 @@
         {
           "path": "src/potbot/tools/remote_workspace_runner.py",
           "symbol": "NativeWorkspaceRunner",
-          "sha256": "22e7a12975ea1c2a2ee78297de0e2e3edb5f6bb6c3cefc01f64793868c9075de",
+          "sha256": "604f399cea2aec171f786b9f46d00f0f999d22932be6a6cef9454bfb2a2efb75",
           "basis": "Pinned direct Home sender, fresh scoped control/effect leases and target grant replica; model readiness remains false; GUI readiness requires a fresh local display/backend status and does not prove end-to-end viewer qualification."
         },
         {
           "path": "src/potbot/tools/native_workspace_executor.py",
           "symbol": "SystemdNativeExecutor",
-          "sha256": "f24c7ffad39fab24a17383dbc09d76442e69026a7195973256138c67b5cff6a4",
+          "sha256": "ea902df840ec06c9f16e4a7d61e54cff94b5691f7b781e89daf81dc79b31147a",
           "basis": "Actual workspace UID, durable intent, node resource reservations and reconciliation of the complete owned cgroup before terminal capacity release. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required."
         },
         {
@@ -102230,7 +102230,7 @@
         {
           "path": "src/potbot/tools/native_applications.py",
           "symbol": "NativeApplications",
-          "sha256": "303b2778f7748bba6452b89ae79f32adf3e99be407b0df564c1d09a2de794974",
+          "sha256": "8915a049330c1188f1b5df056d0b23722327751d96eee5bab4ef8127f085b174",
           "basis": "Manual original application intent before PID 1; jobs and applications share one atomic capacity ledger; unacknowledged absent starts retain capacity, and whole-cgroup retirement precedes release."
         },
         {
@@ -102266,7 +102266,7 @@
         {
           "path": "src/potbot/desktop_remote_viewer.py",
           "symbol": "create_viewer",
-          "sha256": "90f9e5c391aa504114b46079c3d56052522a19c0fc0a5a75199df4ade9e89fe4",
+          "sha256": "b62156e4e2a855130ba79ac9563c419bb488ca1090f53e8bd48268ac0d31532a",
           "basis": "Qt WebEngine offline decoder imports one native dock per Xpra window generation using maintained frame contracts; actual synthetic bitmap fixture passes, real wire/performance pending."
         },
         {
@@ -102346,7 +102346,7 @@
         {
           "path": "tests/integration/test_native_remote_linux.py",
           "symbol": "test_actual_workspace_uid_result_duplicate_and_controller_restart",
-          "sha256": "47f91454ebc4404fdfd4af86d911e4509ec5b2615c641aed9a9c0c98b80aa0e1",
+          "sha256": "533ff99b6f4ab45bc204289fc36a903551f4facbfb8b2424abd92bb6435bb2b7",
           "basis": "Actual Linux systemd UID/result/duplicate/reopened-journal acceptance passed on an ephemeral CI host; no Syn custody claim from this test."
         },
         {
@@ -102364,7 +102364,7 @@
         {
           "path": "scripts/ci_native_xpra.py",
           "symbol": "main",
-          "sha256": "ed9b366e89f8097b571910e9d85a589710454f90d295e2e670b11a2e3ea52de3",
+          "sha256": "3abc302222099506cf417b9ff52ce909bc665622b75acc46daa99f45a239f822",
           "basis": "Required disposable pinned Xpra/Xorg, actual application UID/processes, protocol input/close fencing, original PID recovery and actual Qt decoder/input via synthetic route admission; inspect exact-head outcome. No native Syn streaming, physical host or performance claim. Current disposable CI records bounded RPC latency and native stack diagnostics; this hash is not a passing native viewer or performance result."
         },
         {
@@ -102376,13 +102376,13 @@
         {
           "path": "tests/unit/test_native_applications.py",
           "symbol": "test_reopened_intent_and_new_kernel_never_reconstruct_a_start",
-          "sha256": "92f72579ecd6596a0f0ed6db66a76ff4dc09fcea51eab3aa7e97732e5e3da260",
+          "sha256": "74afb3504dab5a237af42aaad1c619c45e3429d6e8eff7f9173bb4fa68679a3e",
           "basis": "Actual SQLite with synthetic OS manager proves absent unacknowledged starts retain capacity, cannot be declared stopped, and never relaunch automatically."
         },
         {
           "path": "tests/integration/test_native_remote_linux.py",
           "symbol": "test_actual_native_application_recovers_original_pid_and_detach_does_not_stop_it",
-          "sha256": "47f91454ebc4404fdfd4af86d911e4509ec5b2615c641aed9a9c0c98b80aa0e1",
+          "sha256": "533ff99b6f4ab45bc204289fc36a903551f4facbfb8b2424abd92bb6435bb2b7",
           "basis": "Required actual Linux systemd/workspace UID/original PID/whole-cgroup case; its display binding is synthetic and does not qualify Xpra."
         },
         {

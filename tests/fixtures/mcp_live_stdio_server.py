@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import asyncio
 import json
 import sys
 import time
@@ -25,7 +24,7 @@ for line in sys.stdin:
         print(
             json.dumps({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"}), flush=True
         )
-    reply = asyncio.run(peer.exchange(request, "id" in request))
+    reply = peer.respond(request, "id" in request)
     if reply is not None:
         print(json.dumps(reply), flush=True)
 

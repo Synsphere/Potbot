@@ -37975,7 +37975,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "27643c6e5071bcb603736f3927efb76b8a040b8c62797b66c4e82fc8a3712186",
+  "review_sha256": "b91fdbb0b2d4a29c0f3128a5bb97bad73a4419cd0aaa6b6e53a85a22336fa379",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
