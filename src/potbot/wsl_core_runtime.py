@@ -434,6 +434,7 @@ def _verify_image(
     consumer_commit: str,
     variant: str = "system-v1",
     expected_digest: str | None = None,
+    cold_start: bool = False,
 ) -> tuple[Path, dict[str, str]]:
     from potbot.sandbox_image_selection import SIGNERS
 
@@ -519,6 +520,10 @@ def _verify_image(
     report = qroot / "summary.json"
     in_progress = qroot / ".qualification-in-progress"
     needs_run = not report.is_file()
+    if cold_start and needs_run and in_progress.exists():
+        from potbot.qualification_recovery import retain_interrupted_probe
+
+        retain_interrupted_probe(qroot, service.pw_uid)
     if in_progress.exists() or in_progress.is_symlink() or (needs_run and qroot.exists()):
         raise CapabilityUnavailableError(
             f"Incomplete core qualification needs reconciliation. Evidence retained under {key}."
@@ -938,6 +943,7 @@ def _prepare(args: argparse.Namespace) -> int:
         consumer_commit=args.consumer_commit,
         variant=selection.variant,
         expected_digest=selection.image_digest,
+        cold_start=args.cold_xpra_recovery,
     )
 
     _qualification_stage("workspace-state")
