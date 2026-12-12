@@ -5785,8 +5785,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "b60f6dbb35bb5b7609c99fc995505e8a6f9f88e3347ab75fa755b25e43116b53",
-          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
+          "sha256": "8740f7ae71779bd351defef4658dbbcc9ad64f2d99c8255f7320367b3d6e05d5",
+          "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The managed Xpra origin change leaves ServiceConfig and configuration ownership unchanged."
         },
         {
           "path": "src/potbot/tools/tool_acquisition.py",
@@ -6782,8 +6782,8 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "b60f6dbb35bb5b7609c99fc995505e8a6f9f88e3347ab75fa755b25e43116b53",
-          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
+          "sha256": "8740f7ae71779bd351defef4658dbbcc9ad64f2d99c8255f7320367b3d6e05d5",
+          "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission."
         }
       ],
       "tests": [
@@ -73233,18 +73233,18 @@
     },
     {
       "path": "docs/implementation/one-click-startup.md",
-      "sha256": "afc8287ee59876429c775f106a67224f589325f6978d35281a03ff590d2ce883",
+      "sha256": "d727f7bcd1baacd21919aa7a106e68e6ea37f428b7bce30b8cffe1076de7def4",
       "families": [
         "recovery",
         "downloads",
         "models"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates.",
+      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The guide documents a bounded PostgreSQL recovery wait without resetting the existing cluster.",
       "narrative": [
         {
-          "locator": "line:1-72",
-          "sha256": "3e2d48d01c7f0b93f2c6933f37d9ed98629cd836d59844d072ade965848556ac",
+          "locator": "line:1-78",
+          "sha256": "cd8c56e812e4a7dbae7da60ab1ea9bb948bc581f4a96b96689cb42f2ed56e93a",
           "families": [
             "recovery",
             "downloads",
@@ -81949,13 +81949,13 @@
     },
     {
       "path": "docs/ui/xpra-seamless-integration.md",
-      "sha256": "8fcf6f31993bbac54bf992465eb2f9045c1b52e896c4e5870ac63052e542e116",
+      "sha256": "f5519a1ae7cc0f55cb0de694c9bbdca643c59de5f4f2034284f443b4daf169ab",
       "families": [
         "browser",
         "frontend"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Visible Xpra Chromium, admitted browser Cogs, private displays, evidence/gallery and bounded capture recovery have implementations. Rendered fixture acceptance and production Xpra/kernel/network/provenance are independent gates.; Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete.",
+      "assessment": "Visible Xpra Chromium, admitted browser Cogs, private displays, evidence/gallery and bounded capture recovery have implementations. Rendered fixture acceptance and production Xpra/kernel/network/provenance are independent gates.; Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. The session guide now documents both exact managed loopback origins and the explicit launch of a Bash window.",
       "narrative": [
         {
           "locator": "line:1-8",
@@ -81990,15 +81990,15 @@
           ]
         },
         {
-          "locator": "line:110-152",
-          "sha256": "126a4ba9ee8f51a994874d12820d7fb4367ed3946d4a33e01640dbb93ff95285",
+          "locator": "line:110-157",
+          "sha256": "ebd758c87078c03f6d59d8f88154eccce2439e1e3987548a77079c71d8f5d305",
           "families": [
             "browser",
             "frontend"
           ]
         },
         {
-          "locator": "line:153-179",
+          "locator": "line:158-184",
           "sha256": "b994fcb8f53c8999d6e863eb5a65be23b325bdeb020eaed1d6d301bcd7d64f20",
           "families": [
             "browser",
@@ -82006,7 +82006,7 @@
           ]
         },
         {
-          "locator": "line:180-192",
+          "locator": "line:185-197",
           "sha256": "a959fe724d6649ddfbfbc93902765714994b17f16ce74dfe4dad0defa6bad9ec",
           "families": [
             "browser",
@@ -82014,7 +82014,7 @@
           ]
         },
         {
-          "locator": "line:193-217",
+          "locator": "line:198-222",
           "sha256": "b1986ce04958a931889c4152987d3f0bcc041b44dc8426074e1d2f5ecf0ec87d",
           "families": [
             "browser",
