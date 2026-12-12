@@ -269,7 +269,7 @@ def test_scoped_image_qualification_allows_monitor_to_flush_audit(tmp_path, monk
         monkeypatch.setenv(key, value)
 
     with _monitor_scope(tmp_path, qualification_audit) as monitor:
-        assert monitor.monitor_shutdown_seconds == 15.0
+        assert monitor.monitor_shutdown_seconds == 60.0
         assert monitor.audit_root == qualification_audit
         assert monitor.cgroup_root == cgroup
         assert monitor.strace_sha256 == digest

@@ -449,7 +449,7 @@ class WorkerMonitorConfig:
         if (
             not 1024 * 1024 <= self.max_trace_bytes <= 4 * 1024**3
             or not 0.05 <= self.sample_seconds <= 2
-            or not 1 <= self.monitor_shutdown_seconds <= 15
+            or not 1 <= self.monitor_shutdown_seconds <= 60
         ):
             raise ValueError("worker monitor limits invalid")
 

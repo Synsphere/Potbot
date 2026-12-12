@@ -949,7 +949,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
+          "sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {

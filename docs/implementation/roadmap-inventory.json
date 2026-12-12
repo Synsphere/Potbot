@@ -37190,10 +37190,10 @@
     },
     {
       "path": "src/potbot/tools/worker_telemetry.py",
-      "sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
+      "sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
       "bytes": 52344,
       "kind": "narrative_text",
-      "text_sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
+      "text_sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
       "characters": 52334,
       "lines": 1241,
       "interpretation": "source_content_not_runtime_evidence"
@@ -37961,7 +37961,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "cfa3dbedf8ab4e586da4d8f4ad30f9fc0f2dc6b3c112c22fb6cbe4971b205bbe",
+  "review_sha256": "c581ef6f2d86aa8f455e4c9debf7ec2642f26cc634b00eec09dc6bc56b3bbc82",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -130558,7 +130558,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "221a65de4e70ed9e2f1f1c932395c74464c84402cf16492c4ea952909ae2f439",
+          "sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
