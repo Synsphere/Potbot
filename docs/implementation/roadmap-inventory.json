@@ -37968,7 +37968,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "11e65d95d6a270b8a5f2d47e1579a9a694dd11c023e8f8aee88c99f84b95a0fb",
+  "review_sha256": "b69f37cfae6e8c1536b66865cdc8990db2d5c76a5c14dced859e22cd75cdaa66",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -134450,7 +134450,7 @@
         {
           "path": "src/potbot/desktop.py",
           "symbol": "_run_desktop",
-          "sha256": "87c2f4580f317133b2808456c143b0d70d09b44410dcccbcb096e2e17d4a2807",
+          "sha256": "2bddb4bca5057178bcaa494dac537f6ba245cf1b1d97615d5469a2ac5903d8fd",
           "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
         }
       ],

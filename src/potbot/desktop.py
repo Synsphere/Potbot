@@ -105,6 +105,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
+    from potbot.api.native_operations_qt import create_operations_widget
     from potbot.desktop_checked_research import create_checked_research_widget
     from potbot.desktop_settings import create_settings_widget, native_stylesheet
     from potbot.oneclick import start_services
@@ -151,6 +152,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                     "Settings",
                     "Preferences",
                     "Checked research",
+                    "Operations",
                 ]
             )
             navigation.setCurrentRow(0)
@@ -204,8 +206,19 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             )
             settings_dock.hide()
             research_dock.hide()
+            self.operations_panel = create_operations_widget(self)
+            operations = self._add_pane(
+                "operations",
+                "Operations",
+                self.operations_panel,
+                Qt.DockWidgetArea.RightDockWidgetArea,
+            )
+            operations.hide()
 
             def select_panel(index: int) -> None:
+                if index == 9:
+                    self._reveal_pane(operations)
+                    return
                 if index == 8:
                     self._reveal_pane(research_dock)
                     return
@@ -224,7 +237,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
 
             def reopen_selected() -> None:
                 index = navigation.currentRow()
-                pane = {2: applications, 8: research_dock}.get(index)
+                pane = {2: applications, 8: research_dock, 9: operations}.get(index)
                 if pane is None and 3 <= index <= 7:
                     pane = settings_dock
                 if pane is not None and not pane.isVisible():
@@ -366,6 +379,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             ):
                 pane.hide()
             self.research_panel.close()
+            self.operations_panel.close()
             self.settings_panel.close()
             super().closeEvent(event)
 
@@ -417,6 +431,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                     status.xpra, "failed/unreachable" if status.xpra_failed else "starting"
                 )
             )
+            self.operations_panel.xpra.setText(self.status_labels["xpra"].text())
             self.status_labels["web"].setText("Remote web interface · " + self._label(status.web))
             self.web_button.setEnabled(status.web)
             if status.backend and not self._settings_backend_ready:
