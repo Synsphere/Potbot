@@ -64,6 +64,7 @@ def application(monkeypatch):
     )
     executor = SimpleNamespace(
         journal=effects,
+        control=SimpleNamespace(require=lambda lease: None),
         boot_id=str(uuid4()),
         operations={operation.operation_id: operation},
         memory_capacity_bytes=100,
@@ -135,6 +136,20 @@ def application(monkeypatch):
     supervisor = NativeApplications(executor, display, max_session_seconds=3600)
     yield supervisor, value, state, effects
     effects.db.close()
+
+
+def test_unprovisioned_application_cannot_reserve_or_launch(application):
+    apps, value, state, effects = application
+
+    def deny(lease):
+        assert lease == value["lease"]
+        raise ScopeDeniedError("Missing dedicated host assignment")
+
+    apps.executor.control.require = deny
+    with pytest.raises(ScopeDeniedError, match="dedicated"):
+        apps.start(value)
+    assert not apps.journal.active() and state["launches"] == 0
+    assert not effects.db.execute("SELECT * FROM allocations").fetchall()
 
 
 def test_lost_start_reply_recovers_original_process_without_resubmission(application):

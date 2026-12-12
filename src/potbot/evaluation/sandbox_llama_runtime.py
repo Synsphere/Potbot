@@ -19,6 +19,7 @@ from typing import Any
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.tools.isolation import _seccomp_fd
+from potbot.tools.sandbox_environment import launcher_environment
 
 
 @dataclass(frozen=True)
@@ -132,6 +133,7 @@ class SandboxLlamaServer:
         args = [
             "/usr/bin/bwrap",
             "--unshare-all",
+            "--clearenv",
             "--die-with-parent",
             "--new-session",
             "--cap-drop",
@@ -206,7 +208,7 @@ print(json.dumps(result))
                 capture_output=True,
                 timeout=30,
                 check=False,
-                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"},
+                env=launcher_environment(),
             )
         finally:
             os.close(descriptor)
@@ -305,7 +307,7 @@ print(json.dumps(result))
                 stdout=self._log_stream,
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
-                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"},
+                env=launcher_environment(),
             )
         finally:
             os.close(descriptor)

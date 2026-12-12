@@ -19,6 +19,7 @@ from potbot.evaluation.repository_fixture import (
     create_repository_fixture,
 )
 from potbot.tools.isolation import _seccomp_fd
+from potbot.tools.sandbox_environment import launcher_environment
 
 
 class RepositoryReplay(BenchmarkSession):
@@ -269,6 +270,10 @@ class RepositoryReplay(BenchmarkSession):
         command = [
             "/usr/bin/bwrap",
             "--unshare-all",
+            "--clearenv",
+            "--setenv",
+            "LC_ALL",
+            "C.UTF-8",
             "--die-with-parent",
             "--new-session",
             "--cap-drop",
@@ -317,7 +322,7 @@ class RepositoryReplay(BenchmarkSession):
                 pass_fds=(descriptor,),
                 capture_output=True,
                 timeout=20,
-                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"},
+                env=launcher_environment(),
                 check=False,
             )
         finally:

@@ -20,6 +20,7 @@ from typing import Any
 from uuid import UUID
 
 from potbot.domain.errors import CapabilityUnavailableError
+from potbot.tools.sandbox_environment import launcher_environment
 from potbot.tools.scoped_taskstats import (
     ScopedTaskstatsClient,
     _cgroup_identity,
@@ -37,7 +38,6 @@ _WSL_INFRASTRUCTURE_PREFIXES = ("/mnt/wslg",)
 _MODULE = "potbot.tools.scoped_launcher"
 _PACKET = 128 * 1024
 _MAX_FDS = 8
-_SAFE_ENV = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"}
 
 
 def _peer(channel: socket.socket) -> tuple[int, int, int]:
@@ -156,7 +156,7 @@ def _proxy(fd: int, targets: list[int], argv: list[str]) -> int:
             return 125
         _send(
             channel,
-            {"argv": argv, "env": dict(os.environ), "targets": targets},
+            {"argv": argv, "targets": targets},
             (0, 1, 2, *targets),
         )
         # Only the scoped child should keep the worker's stdio and status pipe open.
@@ -214,7 +214,7 @@ def _worker_exec(spec_fd: int, received: list[int]) -> None:
     for source, target in zip(copies, targets, strict=True):
         os.dup2(source, target)
         os.close(source)
-    os.execve(spec["argv"][0], spec["argv"], spec["env"])
+    os.execve(spec["argv"][0], spec["argv"], launcher_environment())
 
 
 def _windows_filesystem_mounts(mountinfo: str) -> tuple[str, ...]:
@@ -257,6 +257,7 @@ def _detach_wsl_infrastructure_shares(mounts: Path) -> None:
     for mountpoint in sorted(candidates, key=lambda value: value.count("/"), reverse=True):
         subprocess.run(
             ["/usr/bin/umount", "--", mountpoint],
+            env=launcher_environment(),
             check=True,
             stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL,
@@ -268,16 +269,14 @@ def _detach_wsl_infrastructure_shares(mounts: Path) -> None:
 
 
 def _validate_worker(request: dict[str, Any], fds: list[int]) -> list[int]:
-    if set(request) != {"argv", "env", "targets"}:
+    if set(request) != {"argv", "targets"}:
         raise CapabilityUnavailableError("Invalid scoped worker launch")
-    argv, env, targets = (request[key] for key in ("argv", "env", "targets"))
+    argv, targets = request["argv"], request["targets"]
     if (
         type(argv) is not list
         or not argv
         or not all(isinstance(arg, str) for arg in argv)
         or not os.path.isabs(argv[0])
-        or type(env) is not dict
-        or not all(isinstance(value, str) for value in env.values())
         or type(targets) is not list
         or len(targets) > _MAX_FDS
         or any(type(fd) is not int or not 3 <= fd < 65536 for fd in targets)
@@ -405,7 +404,7 @@ def _scope(
                     *parent_namespaces,
                 ],
                 cwd="/",
-                env=_SAFE_ENV,
+                env=launcher_environment(),
                 stdin=subprocess.DEVNULL,
                 pass_fds=(second.fileno(),),
             )
@@ -452,7 +451,7 @@ def _scope(
                         *map(str, fds[3:]),
                     ],
                     cwd="/",
-                    env=_SAFE_ENV,
+                    env=launcher_environment(),
                     stdin=fds[0],
                     stdout=fds[1],
                     stderr=fds[2],
@@ -548,7 +547,7 @@ def _accept(
                 *(["probe"] if probe else []),
             ],
             cwd="/",
-            env=_SAFE_ENV,
+            env=launcher_environment(),
             stdin=subprocess.DEVNULL,
             pass_fds=(channel.fileno(),),
         ).returncode

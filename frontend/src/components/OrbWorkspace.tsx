@@ -28,6 +28,7 @@ import { XpraApplicationsPanel } from "./XpraApplicationsPanel";
 import { AgentXpraHub } from "@/lib/agent-xpra-hub";
 import { AgentXpraProvider, AgentXpraStreamHost, AgentXpraWindowPanel, useAgentXpra } from "./AgentXpraStreams";
 import { ActivityPanel } from "./ActivityPanel";
+import { CodingPanel } from "./CodingPanel";
 import { BrowserPanel, ChatPanel, DownloadsPanel, FullscreenGraph, GraphPanel, InstallationsPanel, MenuPanel, PreferencesPanel, TerminalPanel } from "./Panels";
 
 const COMPONENTS = {
@@ -1141,6 +1142,7 @@ export function OrbWorkspace({ demo }: { demo: boolean }) {
       <button className="top-menu-toggle" onClick={() => openPanel("menu")}
         aria-label="Open control menu" title="Open menu">☰ <span>Menu</span></button>
       <div className="utility-rail" aria-label="Utility panes">
+        {!demo && <CodingPanel key={workspace.id} workspace={workspace.id} />}
         {graphMinimized && <motion.button layoutId="potbot-graph-window" className="utility-orb" onClick={() => openPanel("graph")}
           aria-label="Restore reasoning graph" title="Restore thought graph">◇</motion.button>}
         {!demo && <button className="utility-small" onClick={() => openPanel("applications")}

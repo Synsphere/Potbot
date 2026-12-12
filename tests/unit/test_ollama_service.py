@@ -121,6 +121,9 @@ def test_home_launch_and_shutdown(tmp_path, monkeypatch, platform, profile, mana
         path = tmp_path / ".potbot/local-cpu-research/runtime.json"
         path.parent.mkdir(parents=True)
         path.write_text("{}")
+    # The simulated platform must not select a restrictive Windows ACL for
+    # the temporary service home. Inherit the fixture parent's permissions.
+    (tmp_path / ".potbot/service").mkdir(parents=True)
     stopped = Mock()
     stopped.is_set.side_effect = lambda: stopped.wait.called
     launches = {}

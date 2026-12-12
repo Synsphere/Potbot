@@ -103,8 +103,22 @@ json.dump({'type_ref':'syn://type/native-ci-result-v1','value':{'uid':os.getuid(
         64 * 1024**2,
         100,
     )
+    from scripts.ci_remote_assignment import assigned_target
+
+    assignment = assigned_target(
+        project,
+        user,
+        authority.workspace_id,
+        authority.node_id,
+        authority.source_workspace_id,
+        authority.source_node_id,
+        selected["environmentSha256"],
+    )
+    control = assignment.__enter__()
+    request.addfinalizer(lambda: assignment.__exit__(None, None, None))
     executor = SystemdNativeExecutor(
         journal,
+        control=control,
         workspace_id=authority.workspace_id,
         project_root=project,
         account=account,

@@ -113,7 +113,7 @@ def setup(
     allowed_secret_refs=(),
     candidate_root: Path | None = None,
 ):
-    fixture = create_repository_fixture(tmp_path / "source")
+    fixture = create_repository_fixture(app_env.artifact_root.parents[1] / "repository" / "source")
     repair_repository_fixture(fixture)
     tasks = TaskService(app_env.db)
     task = tasks.submit(app_env.context, app_env.repository_id, specification(), "execution-task")
@@ -137,7 +137,7 @@ def setup(
     states = RepositoryStateStore(app_env.db, artifacts)
     state = states.capture(app_env.context, app_env.repository_id, fixture.path, environment["id"])
     candidates = CandidateWorkspaceManager(
-        app_env.db, artifacts, candidate_root or tmp_path / "candidates"
+        app_env.db, artifacts, candidate_root or app_env.artifact_root.parents[1] / "candidates"
     )
     candidate = candidates.allocate(app_env.context, state["id"])
     initialized = tasks.transition(

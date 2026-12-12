@@ -32,7 +32,8 @@ from potbot.domain.errors import (
     StateMismatchError,
 )
 from potbot.domain.serialization import content_hash
-from potbot.tools.isolation import IsolationLaunch, _seccomp_fd
+from potbot.tools.isolation import IsolationLaunch, _seccomp_fd, require_isolated_launch
+from potbot.tools.sandbox_environment import launcher_environment
 
 if TYPE_CHECKING:
     from potbot.tools.agent_xpra_displays import AgentXpraDisplayPool
@@ -712,6 +713,7 @@ class XpraApplicationSupervisor:
                         and getattr(self.backend, "browser_gateway", None) is not None
                         else self.backend.prepare(argv=self.recipes[kind].argv, status_fd=write_fd)
                     )
+                require_isolated_launch(launch, self.recipes[kind].argv, write_fd, shared=True)
                 argv = launch.argv
                 launch_fds = launch.pass_fds
                 if self.gui_audit_factory is not None:
@@ -735,7 +737,7 @@ class XpraApplicationSupervisor:
                     stdout=subprocess.PIPE if controlled_browser else subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     cwd="/",
-                    env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"},
+                    env=launcher_environment(),
                     close_fds=True,
                     pass_fds=launch_fds,
                     start_new_session=True,

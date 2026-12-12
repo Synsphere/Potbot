@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.tools.isolation import _seccomp_fd
+from potbot.tools.sandbox_environment import launcher_environment
 
 
 def native_probe_interpreter() -> str:
@@ -47,6 +48,10 @@ def python_probe(
     args = [
         "/usr/bin/bwrap",
         "--unshare-all",
+        "--clearenv",
+        "--setenv",
+        "LC_ALL",
+        "C.UTF-8",
         "--die-with-parent",
         "--new-session",
         "--cap-drop",
@@ -106,7 +111,7 @@ def python_probe(
                 stderr=stderr,
                 pass_fds=(descriptor,),
                 start_new_session=True,
-                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"},
+                env=launcher_environment(),
             )
         finally:
             os.close(descriptor)

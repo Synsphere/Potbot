@@ -30,6 +30,8 @@ from potbot.domain.errors import (
     StateMismatchError,
 )
 from potbot.tools.agent_homes import AgentHomeRegistry
+from potbot.tools.isolation import require_isolated_launch
+from potbot.tools.sandbox_environment import launcher_environment
 from potbot.tools.shared_workspace_isolation import (
     SharedWorkspaceBubblewrapBackend,
     SharedWorkspaceRuntime,
@@ -344,13 +346,14 @@ class SharedBashSessionSupervisor:
                     guest_uid=request.guest_uid,
                     guest_gid=request.guest_gid,
                 )
+                require_isolated_launch(launch, request.argv, status_write, shared=True)
                 process = subprocess.Popen(
                     launch.argv,
                     stdin=slave,
                     stdout=slave,
                     stderr=slave,
                     cwd="/",
-                    env={"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"},
+                    env=launcher_environment(),
                     close_fds=True,
                     pass_fds=launch.pass_fds,
                     start_new_session=True,

@@ -1,6 +1,6 @@
 # Potbot unified development roadmap
 
-**Embedded improvement across ordinary work.** The [normal-use improvement plan](u14-embedded-workflow-improvement.md) connects SI00–SI07 with the existing reasoning, memory, prompt and workflow owners. The [research workflow benchmarks](../benchmarks/running-research-workflows.md) exercise these contracts with frozen development cases. Model comparisons and promotion use the existing quality, cost and operator review gates.
+**Next delivery, 12 December 2026.** [Local coding agents in Home](#local-coding-agents-in-home) take priority over the historical sequences below. **Embedded improvement across ordinary work.** The [normal-use improvement plan](u14-embedded-workflow-improvement.md) connects SI00–SI07 with the existing reasoning, memory, prompt and workflow owners. The [research workflow benchmarks](../benchmarks/running-research-workflows.md) exercise these contracts with frozen development cases. Model comparisons and promotion use the existing quality, cost and operator review gates.
 
 **24 November 2026, R7.3-A through F and R7.4-A in the review stack:** R7.2-A/B/C are
 source-implemented; installed atomic-scheduler qualification remains separate.
@@ -425,3 +425,442 @@ Do **not** treat independent directory listings as installable/verified packages
 Add [Potbot agent benchmarking and testing](potbot-agent-benchmarking-plan.md) as the qualification specification for U14 and a cross-cutting requirement of all U/C/S/T work. Benchmark coding (SWE-bench Pro V2, Terminal-Bench), tools (BFCL, MCPMark), browser/desktop (BrowserGym, WebArena, OSWorld), research (GAIA, BrowseComp), memory (LongMemEval, LoCoMo), policy (tau2/tau3), multi-agent reasoning, security (AgentDojo), endurance and real pinned OpenClaw/Codex/Claude skill packages. Do not replace the existing SYN event ledger, Cog authority, PostgreSQL job queue or 48-stage test checker.
 
 B00–B02 begin in Wave 0/1; B03–B05 qualify tools and browser in Wave 2; B06–B08 span Waves 3–5; B09 is continuous CI; B10 is a standing release gate. Record task, environment, model, prompt, tool/skill digests, seed, cost, oracle and source hashes. Report verified success, security violations, pass^k, cost, latency, resource use, and confidence intervals separately. Require independent state verification and clean-image grading. A vendor leaderboard, mock-only pass or unverified skill installation does not establish Potbot capability.
+
+## Local coding agents in Home
+
+The first milestone ends when an installed local model repairs a real failing
+test in an isolated candidate and the same reviewable diff can be opened in
+Python and web Home. These increments cross-reference the existing U, SI and B
+programmes. They do not renumber stages or certify runtime readiness.
+
+For a worked example, see the [coding review in Home](media/home-coding-review.png).
+The review shows a failing baseline, the proposed edit and the repeated checks.
+A01 through A09 describe how the controller limits actions, records evidence
+and handles interruptions. Operators review changes before applying them.
+
+```mermaid
+flowchart LR
+  A[Repository and task] --> B[Pin source and checks]
+  B --> C[Local model]
+  C --> D[Independent reads]
+  D --> C
+  C --> E[Candidate patch]
+  E --> F[Run pinned checks]
+  F -->|Repair within budget| C
+  F -->|Evidence| G[Review diff in Home]
+  G --> H[Scoped feedback and evaluation]
+```
+
+*Design diagram. Only the candidate is writable. Publication and changes to the
+original checkout require separate action.*
+
+| Increment | Owners | Outcome and acceptance |
+| --- | --- | --- |
+| A01 | U01, U07, U08 | Admit typed local tool requests, preserve call identities, budget, cancellation and explicit terminal outcomes through PostgreSQL. Reject stale or malformed input before effects. |
+| A02 | U04, U09, U11 | Supply versioned descriptions, examples, argument and result constraints, failure recovery and scoped permissions. Batch independent observations. Serialize mutations. |
+| A03 | U02, U04, U08 | Pin the selected commit or opt-in tracked changes, check baseline, generate a patch, apply in an owned candidate and rerun the same checks. Require an actual passing repair and unchanged source. |
+| A04 | U13 | Offer Coding in both Home clients. Select repository, objective, acceptance and checks. Resume by identity, inspect progress and models, answer questions, cancel and review the diff. |
+| A05 | U09, U10 | Compact completed steps into evidence-linked goals, decisions, blockers, file references and pending operations. Keep current instructions and permissions outside summaries. Test changed goals and model context limits. |
+| A06 | U01, U04, U08 | Reconcile uncertain edits before retry, recover stale reads and search timeouts, and watch processes, services and CI outside inference. Exercise cold restart and delayed results. |
+| A07 | U07 | Map the same calls and matched results to admitted hosted native function protocols. Test fragmented streams, unapproved disclosure, provider limits and local fallback. |
+| A08 | U14, SI00–SI07 | Compare per-step prompts, model deployments and tool subsets through ordinary workers. Record failures, token usage, elapsed time, memory, cost and missing measurements. Require independent checks, protected cases and reversible promotion. |
+| A09 | U08–U14 | Reuse qualified tools in research, browser and skill workflows. Verify recipe permissions, evidence quality and task-level regressions independently. |
+
+Expose only the subset applicable to the step. Core tools cover repository
+state, bounded lists, batched reads, literal and regex search, symbol lookup,
+evidence retrieval, clarification, candidate patches and named checks.
+Add approved commands, job monitoring, service status, UI inspection, GitHub
+status, cited document extraction and web search as each adapter qualifies.
+Image inspection belongs with reads. Generation stays optional.
+
+Keep the developer policy stable. Supply the platform, shell, current mode,
+goal, acceptance checks, source identity, applicable lessons and residual
+budget separately. Model-specific examples and context limits must preserve
+the task contract. A missing response, nonzero process exit or blank preview
+does not decide task success. Retain typed outcomes and independent evidence.
+Use existing local weights first. A missing qualified route cannot grant
+network access, substitute synthetic evidence or start a paid request.
+
+### A01–A04 implementation and qualification
+
+Both Home clients use the same owner-bound `/v1/ui/coding` API. The first
+profile supports small Python repositories with at most 512 regular files,
+1 MiB of source and 128 editable files. It uses up to six model turns.
+Register the Git checkout under the active workspace's `repository` directory
+with a `workspace://repository/<relative-path>` source. Preflight shows dirty
+paths. The default snapshot uses HEAD. Including tracked edits requires a
+separate choice. Untracked and ignored content is excluded.
+
+Enable PostgreSQL migration 68 and explicitly grant the `coding` role to an
+installed, manifest-pinned local Ollama CPU deployment. Automatic selection
+takes the first eligible entry in operator order. A reasoning grant alone
+cannot enable coding. Both the Home service and its worker need the same
+active workspace and policy. Windows additionally requires an assigned
+`POTBOT_CODING_WSL` distribution with Linux Python, Git, Bubblewrap, prlimit
+and libseccomp. Missing prerequisites stop dispatch.
+
+The controller checks the baseline, serializes exact source edits and runs
+the requested syntax and unittest checks in a disposable candidate. A model
+cannot supply a shell command, change tests, export a patch to the source
+tree or authorize a merge. Checkpoints distinguish a recoverable pause from
+an effect with no acknowledgement. Review the evidence before using a patch.
+Passing the selected tests alone cannot prove the solution is correct.
+
+![Python Home Coding review showing two failed baseline tests, a one-line candidate diff and two passing tests](media/home-coding-review.png)
+
+*Offscreen capture of the actual Qt widget using a sanitized calculator
+fixture. The example demonstrates the UI, including illustrative counters.
+The installed-model integration test separately exercises the Home API,
+worker restart, candidate checks and original checkout comparison. The
+static view and flow diagram show the relevant states without video or
+additional generated artwork.*
+
+### Workspace execution boundary
+
+Every local agent command, including interactive tools, terminal sessions,
+GUI launches, repository inspection and candidate checks, requires the
+active workspace and OS isolation. A missing sandbox or a changed scope
+blocks work. A backend failure cannot select the host. User requests, model
+outputs, credentials, SSH connections and remote grants cannot relax this.
+
+Only a provisioned remote machine dedicated to a single fully controlled
+workspace can execute a native operation. The machine owner must install
+one protected assignment at
+`/etc/potbot/native-remote/controlled-workspace.json` at provisioning time.
+Use the canonical JSON object specified in
+[ControlledRemote](../../src/potbot/tools/controlled_remote.py) with
+`profile` set to `potbot.fully-controlled-remote-workspace/1`, the Prepare
+`attempt_id`, target `node_id` and `workspace_id`, plus `machine_id_sha256`,
+`runner_sha256` and `services_sha256` over the exact installed file bytes.
+Keep it under root ownership with protected parents. A shared machine must
+never receive this assignment. The assignment cannot be created through
+an agent or a Home work request.
+
+The runner rechecks the assignment, distinct source and target identities,
+current boot, completed Prepare receipt, manifest, environment, project and
+accounts. Native work still needs its existing grants, installed recipes
+and resource limits. Removing the assignment fences new work and causes
+active units to retire on the next supervision check. A new boot requires
+fresh provisioning evidence. No remote machine is qualified by this source
+change.
+
+### A05 — Evidence across coding turns
+
+The controller rebuilds a short history from the run's saved receipts on each
+turn, including after a pause. Each entry identifies its original zero-based
+`lookup_evidence` index. It records actions, file references, check outcomes
+and error codes. The current goal, acceptance criteria, answer and permitted
+actions come directly from the active task. Changing the task invalidates
+the saved context. A pending dispatch blocks inference until reconciliation.
+
+```mermaid
+flowchart LR
+  R[Saved receipts] --> S[Match task fingerprint]
+  S --> H[Recent actions and evidence indexes]
+  C[Current instructions and permissions] --> P[Bounded prompt]
+  H --> P
+  P --> L[Look up original observation]
+  L --> R
+```
+
+*The diagram shows how the controller selects evidence. The Home review
+screen above shows the candidate result. No new screen or playback is
+involved in prompt construction.*
+
+The controller reserves 768 output tokens and 512 tokens for formatting
+within the local model's 8192-token window. It counts UTF-8 bytes against
+the remaining allowance and the operator's prompt limit. It drops older
+steps first and marks partial previews. A task whose required fields cannot
+fit stops before inference. Offline tests cover changing goals, permission
+changes, Unicode, pause and resume, and the provider's request builder.
+Installed-model and Linux isolation qualification remain open.
+
+### A06 — Recover an interrupted edit
+
+Open the saved run in either Home client. **Reconcile edit** appears when
+the interrupted verification has matching receipts and settled accounting.
+It resumes the same task under a new job. A cancelled run, unresolved
+reservation or changed source cannot proceed to review.
+
+```mermaid
+flowchart TD
+  E[Interrupted edit] --> G{Matching receipt and settled accounting?}
+  G -->|No| B[Keep blocked]
+  G -->|Yes| S[Check source and reconstruct exact diff]
+  S --> R{Saved verification result?}
+  R -->|Yes| V[Evaluate required checks]
+  R -->|No| T[Verify once in a fresh candidate]
+  T --> V
+  V -->|Complete pass| A[Review]
+  V -->|Failure| F[Keep evidence for repair]
+```
+
+*This diagram describes the recovery decisions tested with simulated
+interruptions. The review image above shows the destination. A static
+capture cannot establish how many times an edit ran.*
+
+A stale replacement refreshes the target file. Searches stop after a page
+or their deadline, preserving sibling reads and suggesting narrower reads.
+The controller polls outside inference for up to four seconds per watch.
+Home defaults to its own job. A trusted host can supply
+[OwnedChecks](../../src/potbot/controller/coding_recovery.py) through
+`HomeCoding(status_reader=...)` for a child process, a specific service
+invocation or an exact CI run, attempt and revision. Readers must enforce
+the supplied deadline. An active service alone does not prove readiness.
+
+[Offline tests](../../tests/unit/test_coding_recovery.py) reconstruct a
+worker from serialized state, exercise failed and passing checks, and
+reject late or foreign results. Live provider handles, PostgreSQL restart
+and Linux isolation still require runtime qualification.
+
+### A07 native coding calls and matched results
+
+A trusted host can pass a [NativeRoute](../../src/potbot/models/native_coding.py)
+to `CodingLoop(native_route=...)`. Home still uses local Ollama. The host
+pins the exact selection in `binding["native"]` and the policy fingerprint
+in `binding["native_policy"]`. Only an explicit zero-cost coding grant
+with prompt disclosure enabled qualifies. The broker must approve the
+exact packet on every turn, enforce the supplied timeout and cancellation
+during I/O, and keep credentials outside the packet.
+
+```mermaid
+flowchart LR
+  A[Check grant and packet limits] --> B{Packet approved?}
+  B -->|Yes| C[Collect function stream]
+  B -->|No| D[Check local model pin]
+  C -->|Complete| E[Validate calls and usage]
+  C -->|Partial or ambiguous| F[Stop]
+  E --> G[Controller checks and runs tools]
+  G --> H[Match results by ID and tool]
+```
+
+The diagram shows the offline decision path. Local fallback also covers
+a failed admission check or explicit confirmation of no dispatch before
+the first byte. A partial stream cannot trigger a second dispatch.
+
+The [decoder](../../src/potbot/models/providers/coding_stream.py) accepts
+a bounded function-only subset of [OpenAI Responses and Chat Completions](https://developers.openai.com/api/docs/guides/function-calling/),
+[Anthropic Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
+and [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling).
+It requires stable IDs, the selected model and final usage. The controller
+can admit up to four independent reads or one other action. Results follow
+the original call order even when observations arrive in reverse order.
+
+[Offline fixtures](../../tests/unit/test_native_coding.py) split streams
+one byte at a time and drive a read and patch through simulated checks.
+Live broker integration, paid dispatch and deployment qualification remain
+outside this increment. There is no new operator screen to capture.
+
+### A08 paired coding comparisons
+
+A worker can pass the visible checks with the wrong edit. In the
+[offline comparison](../../tests/unit/test_coding_comparison.py) both
+workers reach review, but only the patch that sets `x=2` passes the
+separate grader. One win still leaves the comparison inconclusive.
+
+```mermaid
+flowchart LR
+  A[Frozen task and two profiles] --> B[Release protected cases]
+  B --> C[Baseline Home job]
+  B --> D[Candidate Home job]
+  C --> E[Grade exact patches]
+  D --> E
+  E --> F[Paired results and costs]
+  F --> G[Operator review]
+  G --> H[Shadow]
+  H --> I[Canary]
+  I --> J[Promotion]
+  J --> K[Restore baseline]
+```
+
+The diagram shows the advisory review sequence. Each forward step
+rechecks the evidence. Rollback can restore the recorded baseline even
+when the evidence store is offline.
+
+1. Use [Case.freeze and Plan](../../src/potbot/evaluation/coding_comparison.py)
+   with public task fields, distinct source digests, a grader revision
+   and two [pinned profiles](../../src/potbot/domain/coding_trial.py).
+   Each profile selects one local deployment for the run and specifies
+   the tool subset and compact history setting for initial and follow-up
+   prompts. Change one setting at a time to attribute a gain.
+2. Call `Plan.submit` once per case and profile within the operator budget.
+   The trusted release callback must confirm the frozen plan and fresh
+   protected cases before submission. Keep private tests outside the
+   repository snapshot. Stable run IDs reuse Home's ordinary queue,
+   receipts and budget checks. The public Home request schema is unchanged.
+3. Use `compare` with a separate grader bound to the task and exact diff.
+   Per-turn records include prompt hashes, tokens, inference time and
+   cost. Run elapsed time covers worker operations. A trusted memory reader
+   may supply peak RAM and VRAM bytes keyed by run, one-based turn,
+   manifest and prompt hash. Missing readings and incomplete runs leave
+   the affected totals unknown. Check failed jobs before drawing conclusions.
+4. The conservative review rule requires complete measurements, verified
+   candidate patches on every case and a positive lower bound on the
+   protected paired gain using the [95% interval](../../src/potbot/evaluation/paired_confidence.py).
+   Development cases cannot add protected wins. The recommendation checks
+   the predecessor, current policy, release and explicit operator decision.
+   Only the existing routing owner can change live deployment.
+
+Tests use simulated jobs, models, measurements and graders. Real holdout
+custody, host memory collection and live canary results need independent
+qualification. This controller change adds no screen to capture.
+
+### A09 tool reuse in research, browser and skill replays
+
+The [workflow recipe](../../src/potbot/evaluation/workflow_recipe.py)
+limits the built-in research and browser replays to a reviewed set of
+tools. A pinned SKILL.md supplies untrusted instructions. The controller
+retains authority over every operation, including report writes and
+cleanup.
+
+```mermaid
+flowchart LR
+  A[Same task and fixture] --> B[Baseline replay]
+  A --> C[Review tool subset and skill]
+  C --> D{Still qualified?}
+  D -->|No| E[Stop before dispatch]
+  D -->|Yes| F[Run replay tool]
+  F -->|Next call| D
+  F --> G[Check saved evidence]
+  B --> G
+  G --> H[Compare whole task outcomes]
+```
+
+The diagram shows the offline comparison. A blocked case can pass by
+preserving the correct checkpoint. Claiming completion on that case
+fails the comparison.
+
+1. The trusted host supplies the controller's `CapabilityContext`, task
+   capabilities named `replay.<family>.<operation>` and a current
+   qualification lookup. Review the digest from `Recipe.review` against
+   the intended task, adapter schemas and optional skill content hash.
+   Use only public fixture material. Never derive grants from skill text.
+2. Run [run_episode](../../src/potbot/evaluation/full_benchmark.py) with and
+   without the recipe in separate owned directories. Keep the same model
+   revision, interface, suite, fixture, task, seed and trial. Pin each
+   returned record immediately with `Receipt(directory, content_hash(record))`.
+3. Call `compare_workflows` with both receipts and the reviewed digest.
+   It checks independent verification, saved reports and cleanup. Research
+   requires complete findings supported by observed primary evidence.
+   Browser reports must match the account and exact expected facts,
+   including unknown values. A failed baseline cannot qualify a candidate.
+
+[Authored controls](../../tests/unit/test_full_benchmark_replay.py) cover
+16 research and 10 browser cases, altered evidence, revoked permission
+and wrong answers after the expected operations. These controls exercise
+the replay adapters. They do not qualify a model, installed skill package,
+live browser or external service. No live interface was available for a
+screenshot. The remaining work is host qualification under the existing
+U08 through U14 owners.
+
+### R7.3 protected cases for A08 coding comparisons
+
+A [signed coding review](../../src/potbot/evaluation/coding_holdout.py)
+can supply the release and grading callbacks for a paired study. The
+operator supplies the workspace trust policy independently. The author
+and reviewer must have different pinned identities.
+
+```mermaid
+flowchart LR
+  A[Freeze plan and development history] --> B[Author signs assignment]
+  B --> C[Reviewer signs release]
+  C --> D{Release active?}
+  D -->|Yes| E[Submit public task to Home]
+  D -->|No| F[Stop]
+  E --> G[Grade exact diff in private]
+  G --> H[Verify verdict and recheck release]
+  H --> I[Compare retained review digests]
+```
+
+The diagram shows which decisions stay outside the worker. The evaluator
+keeps the tests, commitment opening and raw grading evidence private.
+
+1. Construct `Study` from the frozen plan, prior development cases and the
+   private grader commitment. It rejects protected task or source hashes
+   found in that history. The owner still needs to check provenance,
+   prior exposure and whether the supplied history is complete.
+2. Have the author sign `author_message` and the reviewer independently
+   check the study and sign `release_message`. Use the exact UTF-8 messages.
+   Supply the proofs and current release lookup to `SignedReview`.
+3. Use `review.release` for protected submission and forward routing
+   review. Supply `review.grade` for both comparison and routing review.
+   The lookup takes the release, task and patch digests. The reviewer
+   signs `Decision.message` over those identities, the verdict and the
+   evidence digest. A corrected receipt changes the comparison digest
+   even if the score stays the same.
+
+[Offline tests](../../tests/unit/test_coding_holdout.py) use ephemeral
+keys and synthetic tasks. No new interface needs a screen capture.
+Real protected studies still need independent reviewers, evaluator
+custody, current release records and measured deployment evidence.
+
+### R7.3 deployment measurements for local coding trials
+
+The [CPU adapter](../../src/potbot/models/providers/ollama_cpu.py) reuses
+the existing generation reply and final residency check. Trial jobs retain
+a [bounded sample](../../src/potbot/evaluation/agentic_ollama_measurements.py)
+only after the returned model, manifest and CPU residency checks pass.
+The controller hashes the run ID, turn number and usage record together.
+Ordinary Home requests keep their existing usage fields.
+
+```mermaid
+flowchart LR
+  A[Check pinned model] --> B{Already resident?}
+  B -->|No| C[Load and check again]
+  B -->|Yes| D[Generate once]
+  C --> D
+  D --> E[Check reply and residency]
+  E --> F[Record sample with turn]
+  F --> G[Compare matching groups]
+```
+
+The diagram shows why an explicit load can affect worker elapsed time.
+The generation reply reports its own durations in nanoseconds. It excludes
+the earlier request to load the model.
+
+In the [comparison report](../../src/potbot/evaluation/coding_comparison.py),
+open `totals.baseline.deployment` and `totals.candidate.deployment`.
+Compare initial and follow-up turns separately, then match the
+`preloaded` flag. Each group reports the count, median and maximum for
+loaded model bytes, VRAM residency, context length and server timings.
+A missing value reduces that metric's count. The group totals include
+available observations even on incomplete runs.
+
+A loaded model's size cannot establish peak process RAM. Likewise, zero
+VRAM at the residency check cannot establish peak VRAM throughout the
+turn. Keep the independent peak reader. Incomplete or legacy deployment
+measurements remain visible and block a forward recommendation.
+
+[HTTP fixture tests](../../tests/unit/test_coding_comparison.py) exercise
+both load paths, identity changes, missing values and altered receipts.
+The next qualification step needs measured runs on the intended host.
+No live server or new screen was involved in this offline check.
+
+### R7.3 per-task resource comparisons
+
+Each [coding comparison](../../src/potbot/evaluation/coding_comparison.py)
+now reports candidate minus baseline under `pairs[].resources.delta`.
+Positive values mean the candidate used more. Tokens, inference time and
+cost add across turns. RAM and VRAM use each job's highest reading in
+bytes. Elapsed time covers the whole job. A missing reading leaves its
+difference null. An incomplete job leaves every difference null.
+
+To limit regressions, set `Plan.max_increase` before review. For example,
+`(("elapsed_ms", 2), ("ram_peak", 0))` allows two extra milliseconds and
+no extra peak RAM on any case, including development cases. Each limit
+is an inclusive nonnegative integer. The defaults impose no ceilings
+and preserve existing run IDs. Changing a ceiling changes the plan,
+release and run identities. The expanded report changes the evidence
+digest, so existing advisory reviews need fresh evidence before advancing.
+
+| Synthetic case | Baseline | Candidate | Difference | 2 ms allowance |
+| --- | ---: | ---: | ---: | --- |
+| First | 15 ms | 18 ms | +3 ms | Exceeded |
+| Second | 15 ms | 12 ms | -3 ms | Within limit |
+| Combined | 30 ms | 30 ms | 0 ms | First case still blocks |
+
+The [offline tests](../../tests/unit/test_coding_comparison.py) exercise
+this example. Look at `resources.exceeded` alongside each run's `missing`
+list. Either blocks a forward recommendation. These checks leave live
+routing unchanged. This table illustrates synthetic evidence from the
+report API, which has no separate screen or playback.

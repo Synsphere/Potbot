@@ -25,6 +25,7 @@ def test_invalid_process_contracts_rejected(tmp_path: Path, change: dict[str, ob
         "argv": (sys.executable, "-c", "pass"),
         "cwd": tmp_path,
         "workspace_root": tmp_path,
+        "sandbox_root": tmp_path,
         **change,
     }
     with pytest.raises(InvalidInputError):
@@ -39,6 +40,7 @@ def test_unavailable_isolation_never_launches_host_command(tmp_path: Path) -> No
             (sys.executable, "-c", f"open({str(sentinel)!r},'w').write('unsafe')"),
             tmp_path,
             tmp_path,
+            sandbox_root=tmp_path,
         )
     )
     assert result.outcome == "infrastructure_error"
@@ -48,7 +50,7 @@ def test_unavailable_isolation_never_launches_host_command(tmp_path: Path) -> No
 
 def test_missing_executable_is_operational_failure(tmp_path: Path) -> None:
     result = ProcessSupervisor().run(
-        ProcessRequest((str(tmp_path / "missing"),), tmp_path, tmp_path)
+        ProcessRequest((str(tmp_path / "missing"),), tmp_path, tmp_path, sandbox_root=tmp_path)
     )
     assert result.outcome == "infrastructure_error"
     assert result.error_code == "source_unavailable"

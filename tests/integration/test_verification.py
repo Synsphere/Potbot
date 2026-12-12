@@ -115,7 +115,7 @@ def profile() -> VerificationProfile:
 
 def setup(app_env: AppEnvironment, tmp_path: Path) -> SimpleNamespace:
     fixture = create_repository_fixture(
-        tmp_path / "source",
+        app_env.artifact_root.parents[1] / "repository" / "source",
         variant=FixtureVariant.PRE_EXISTING_FAILURE,
     )
     tasks = TaskService(app_env.db)
@@ -138,7 +138,9 @@ def setup(app_env: AppEnvironment, tmp_path: Path) -> SimpleNamespace:
     artifacts = ArtifactStore(app_env.db, LocalArtifactBackend(app_env.artifact_root))
     states = RepositoryStateStore(app_env.db, artifacts)
     base = states.capture(app_env.context, app_env.repository_id, fixture.path, environment["id"])
-    candidates = CandidateWorkspaceManager(app_env.db, artifacts, tmp_path / "candidates")
+    candidates = CandidateWorkspaceManager(
+        app_env.db, artifacts, app_env.artifact_root.parents[1] / "candidates"
+    )
     initialized = tasks.transition(
         app_env.context,
         episode,

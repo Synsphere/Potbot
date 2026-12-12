@@ -21,6 +21,7 @@ from pathlib import Path
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.domain.serialization import content_hash
+from potbot.tools.sandbox_environment import guest_defaults, valid_environment_options
 
 _DENIED_SYSCALLS = (
     "socket",
@@ -321,12 +322,56 @@ class IsolationLaunch:
     identity: str
 
 
+def require_isolated_launch(
+    launch: IsolationLaunch, command: tuple[str, ...], status_fd: int, *, shared: bool = False
+) -> None:
+    """Reject direct argv or a substituted launcher before handing off any process.
+
+    All local adapters, including Xpra and the monitored workers, preserve
+    the same outer resource limits and inner seccomp/status suffix.
+    """
+    message = "A qualified workspace sandbox is required before dispatch"
+    if type(launch) is not IsolationLaunch or not command:
+        raise CapabilityUnavailableError(message)
+    args = launch.argv
+    fds = launch.pass_fds
+    size = len(command)
+    if (
+        len(args) < size + 19
+        or args[0] not in {"/usr/bin/prlimit", "/bin/prlimit"}
+        or any(
+            not arg.startswith(prefix) or not arg[len(prefix) :].isdecimal()
+            for arg, prefix in zip(
+                args[1:5], ("--as=", "--cpu=", "--fsize=", "--nofile="), strict=True
+            )
+        )
+        or args[5] != "--"
+        or args[6] not in {"/usr/bin/bwrap", "/bin/bwrap"}
+        or args[7:12]
+        != ("--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL")
+        or len(fds) < 2
+        or fds[0] == status_fd
+        or status_fd not in fds
+        or args[-size - 7] != "--chdir"
+        or args[-size - 5 :]
+        != ("--seccomp", str(fds[0]), "--json-status-fd", str(status_fd), "--", *command)
+        or "--" in args[7 : -size - 1]
+        or "--share-net" in args[7 : -size - 1]
+        or not valid_environment_options(args[12 : -size - 7], shared=shared)
+    ):
+        raise CapabilityUnavailableError(message)
+
+
 class BubblewrapBackend:
     """One qualified backend; absence or setup failure never launches on the host."""
 
     def __init__(self, executable: Path | None = None, prlimit: Path | None = None) -> None:
-        self.executable = executable or Path(shutil.which("bwrap") or "/unavailable/bwrap")
-        self.prlimit = prlimit or Path(shutil.which("prlimit") or "/unavailable/prlimit")
+        self.executable = executable or Path(
+            shutil.which("bwrap", path="/usr/bin:/bin") or "/unavailable/bwrap"
+        )
+        self.prlimit = prlimit or Path(
+            shutil.which("prlimit", path="/usr/bin:/bin") or "/unavailable/prlimit"
+        )
 
     def prepare(
         self,
@@ -343,6 +388,7 @@ class BubblewrapBackend:
         max_file_bytes: int,
         max_open_files: int,
         ipc_profile: str = "none",
+        read_only_workspace: bool = False,
     ) -> IsolationLaunch:
         if ipc_profile not in {"none", "private-loopback-v1"}:
             raise InvalidInputError("Unknown explicit IPC isolation profile")
@@ -409,13 +455,16 @@ class BubblewrapBackend:
                 "--hostname",
                 "potbot",
             ]
-            arguments.extend(("--bind", str(root), str(root)))
+            arguments.extend(
+                ("--ro-bind" if read_only_workspace else "--bind", str(root), str(root))
+            )
             for path in writable:
                 arguments.extend(("--bind", str(path), str(path)))
             for path in roots:
                 arguments.extend(("--ro-bind", str(path), str(path)))
             arguments.extend(
                 (
+                    *guest_defaults(),
                     "--chdir",
                     str(work),
                     "--seccomp",
@@ -428,11 +477,13 @@ class BubblewrapBackend:
             arguments.extend(argv)
             identity = content_hash(
                 {
-                    "backend": "bubblewrap-seccomp-v2",
+                    "backend": "bubblewrap-seccomp-v3",
+                    "guest_defaults": guest_defaults(),
                     "binary_sha256": hashlib.sha256(self.executable.read_bytes()).hexdigest(),
                     "prlimit_sha256": hashlib.sha256(self.prlimit.read_bytes()).hexdigest(),
                     "roots": [str(p) for p in roots],
                     "writable_root": str(root),
+                    **({"read_only_workspace": True} if read_only_workspace else {}),
                     "writable_support_roots": [str(p) for p in writable],
                     "sandbox_root": str(sandbox),
                     "network": "private-namespace-tcp" if ipc_profile != "none" else "deny",

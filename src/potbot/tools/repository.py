@@ -94,7 +94,15 @@ class RepositoryStateStore:
         # the trusted controller, never accepted as authority from repository text.
         with self.database.transaction(context) as connection:
             self._scope(connection, context, repository_id, environment_id)
-        snapshot = capture_snapshot(source_path, profile=profile, committed_ref=committed_ref)
+        from potbot.tools.coding_sandbox import CodingSandbox
+        from potbot.workspace_sandbox import load_workspace_sandbox
+
+        worker = CodingSandbox(
+            lambda: load_workspace_sandbox(self.database, context),
+            "repository",
+            os.environ.get("POTBOT_CODING_WSL"),
+        )
+        snapshot = worker.capture_state(source_path, profile, committed_ref)
         with self.database.transaction(context) as connection:
             return self.publish_in_transaction(
                 connection, context, repository_id, environment_id, snapshot, parent_ids=parent_ids

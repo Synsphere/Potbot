@@ -108,6 +108,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
     from potbot.api.native_history import create_history_widget
     from potbot.api.native_operations_qt import create_operations_widget
     from potbot.desktop_checked_research import create_checked_research_widget
+    from potbot.desktop_coding import create_coding_widget
     from potbot.desktop_settings import create_settings_widget, native_stylesheet
     from potbot.oneclick import start_services
 
@@ -154,6 +155,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                     "Preferences",
                     "Checked research",
                     "Operations",
+                    "Coding",
                 ]
             )
             navigation.setCurrentRow(0)
@@ -208,10 +210,18 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 Qt.DockWidgetArea.RightDockWidgetArea,
             )
             operations.hide()
+            self.coding_panel = create_coding_widget(self)
+            coding = self._add_pane(
+                "coding", "Coding", self.coding_panel, Qt.DockWidgetArea.RightDockWidgetArea
+            )
+            coding.hide()
 
             def select_panel(index: int) -> None:
                 if index in (0, 1):
                     self.history_panel.tabs.setCurrentIndex(index)
+                    return
+                if index == 10:
+                    self._reveal_pane(coding)
                     return
                 if index == 9:
                     self._reveal_pane(operations)
@@ -234,7 +244,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
 
             def reopen_selected() -> None:
                 index = navigation.currentRow()
-                pane = {2: applications, 8: research_dock, 9: operations}.get(index)
+                pane = {2: applications, 8: research_dock, 9: operations, 10: coding}.get(index)
                 if pane is None and 3 <= index <= 7:
                     pane = settings_dock
                 if pane is not None and not pane.isVisible():
@@ -375,6 +385,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 pane.hide()
             self.research_panel.close()
             self.operations_panel.close()
+            self.coding_panel.close()
             self.settings_panel.close()
             super().closeEvent(event)
 

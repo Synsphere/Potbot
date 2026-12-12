@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import json
 import os
+import subprocess
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -30,10 +31,30 @@ def test_committed_inventory_cog_durable_stats_and_workspace_api(app_env, tmp_pa
     registry = BoundCogRegistry.tool_inventory()
     artifacts = ArtifactStore(app_env.db, LocalArtifactBackend(app_env.artifact_root))
     states = RepositoryStateStore(app_env.db, artifacts)
+    area = app_env.artifact_root.parents[1] / "repository"
+    source = area / "inventory"
+    # Use a self-contained fixture. The isolated reader has no mount for the
+    # test runner's original checkout, Git alternates or linked worktrees.
+    subprocess.run(
+        [
+            "git",
+            "clone",
+            "--quiet",
+            "--no-local",
+            "--depth=1",
+            "--no-checkout",
+            "--no-recurse-submodules",
+            "--",
+            str(Path(__file__).resolve().parents[2]),
+            str(source),
+        ],
+        cwd=area,
+        check=True,
+    )
     state = states.capture(
         app_env.context,
         app_env.repository_id,
-        Path(__file__).resolve().parents[2],
+        source,
         environment(app_env),
         committed_ref="HEAD",
         # This Cog inventories source. Documentation and demonstration media

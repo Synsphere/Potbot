@@ -31,7 +31,9 @@ pytestmark = [pytest.mark.postgres, pytest.mark.sandbox]
 
 
 def _controller(app_env, tmp_path: Path, artifacts: ArtifactStore):
-    candidates = CandidateWorkspaceManager(app_env.db, artifacts, tmp_path / "candidates")
+    candidates = CandidateWorkspaceManager(
+        app_env.db, artifacts, app_env.artifact_root.parents[1] / "candidates"
+    )
     registry = fixture_tools()
     gateway = ToolGateway(
         app_env.db,
@@ -47,7 +49,7 @@ def _controller(app_env, tmp_path: Path, artifacts: ArtifactStore):
 
 def setup(app_env, tmp_path: Path, *, preexisting=False, partial=False):
     fixture = create_repository_fixture(
-        tmp_path / "source",
+        app_env.artifact_root.parents[1] / "repository" / "source",
         FixtureVariant.PRE_EXISTING_FAILURE if preexisting else FixtureVariant.BASELINE,
     )
     assert fixture.baseline_commit is not None

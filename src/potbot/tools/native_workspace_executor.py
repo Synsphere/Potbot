@@ -21,6 +21,7 @@ from uuid import UUID
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.domain.remote_execution import envelope
 from potbot.domain.serialization import canonical_json
+from potbot.tools.controlled_remote import ControlledRemote
 from potbot.tools.native_units import empty_cgroup
 from potbot.tools.remote_effect_journal import EffectJournal
 
@@ -117,6 +118,7 @@ class SystemdNativeExecutor:
         self,
         journal: EffectJournal,
         *,
+        control: ControlledRemote,
         workspace_id: UUID,
         project_root: Path,
         account: str,
@@ -133,6 +135,16 @@ class SystemdNativeExecutor:
                 "Native execution requires the privileged Linux workspace controller"
             )
         import pwd
+
+        if (
+            type(control) is not ControlledRemote
+            or control.workspace != str(workspace_id)
+            or control.project != project_root
+            or any(op.environment_sha256 != control.environment for op in operations)
+        ):
+            raise ScopeDeniedError("Native execution requires the provisioned remote workspace")
+        control.require()
+        self.control = control
 
         total_memory = (
             int(
@@ -174,8 +186,42 @@ class SystemdNativeExecutor:
             raise ScopeDeniedError("Native execution requires distinct installed operations")
         self.boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
 
-    @staticmethod
-    def command(argv: list[str]) -> bytes:
+    def command(self, argv: list[str]) -> bytes:
+        # Retirement and observation must remain possible after revocation.
+        if argv and argv[0] == "/usr/bin/systemd-run":
+            self.control.require()
+            if (
+                argv[:3] != ["/usr/bin/systemd-run", "--quiet", "--no-block"]
+                or len(argv) < 9
+                or not re.fullmatch(r"--unit=potbot-r[wa]-[0-9a-f]{32}\.service", argv[3])
+                or argv[4:7]
+                != [
+                    "--uid=" + str(self.uid),
+                    "--gid=" + str(self.gid),
+                    "--working-directory=" + str(self.project_root),
+                ]
+                or "--" not in argv
+                or not any(
+                    tuple(argv[argv.index("--") + 1 :]) == op.argv
+                    for op in self.operations.values()
+                )
+            ):
+                raise ScopeDeniedError("Native launch is outside the registered workspace recipe")
+        elif (
+            len(argv) not in (3, 4)
+            or argv[0] != "/usr/bin/systemctl"
+            or not re.fullmatch(r"potbot-r[wa]-[0-9a-f]{32}\.service", argv[2])
+            or (
+                argv[1:] != ["stop", argv[2]]
+                and argv[1:]
+                != [
+                    "show",
+                    argv[2],
+                    "--property=LoadState,ActiveState,SubState,MainPID,ExecMainCode,ExecMainStatus,ControlGroup",
+                ]
+            )
+        ):
+            raise ScopeDeniedError("Only owned workspace service operations are permitted")
         try:
             result = subprocess.run(
                 argv,
@@ -195,6 +241,7 @@ class SystemdNativeExecutor:
         return result.stdout
 
     def _operation(self, selected: dict[str, Any]) -> NativeOperation:
+        self.control.require(selected)
         operation = self.operations.get(selected["operationId"])
         if (
             operation is None

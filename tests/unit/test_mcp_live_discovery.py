@@ -9,7 +9,6 @@ import json
 import runpy
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -22,6 +21,7 @@ from potbot.tools.mcp_http import McpHttpTransport
 from potbot.tools.mcp_protocol import MODERN, TOOLS_LISTEN, McpClient, McpProtocolError
 from potbot.tools.mcp_sandbox import ReadOnlyMcpGrant, SandboxedMcpClient
 from potbot.workspace_sandbox import WorkspaceSandbox
+from tests.fixtures.isolated_process import FixtureSandbox
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 RawCatalogPeer = runpy.run_path(str(FIXTURES / "mcp_live_catalog.py"))["RawCatalogPeer"]
@@ -357,13 +357,6 @@ def test_modern_watch_observes_declared_collections_and_correlated_completion(fa
         assert observed == []
 
 
-class UnitFixtureBackend:
-    def prepare(self, *, argv, status_fd, **_):
-        return SimpleNamespace(
-            argv=argv, pass_fds=(status_fd,), identity="unit-fixture-NOT-isolation"
-        )
-
-
 def sandbox_session(tmp_path, *, variant="normal", authorize=lambda: None):
     root = tmp_path / "registered"
     candidate = root / "candidates" / "discovery"
@@ -383,7 +376,7 @@ def sandbox_session(tmp_path, *, variant="normal", authorize=lambda: None):
         timeout_ms=5000,
     )
     return SandboxedMcpClient(
-        supervisor=InteractiveProcessSupervisor(UnitFixtureBackend()),
+        supervisor=InteractiveProcessSupervisor(FixtureSandbox()),
         sandbox=WorkspaceSandbox(root),
         candidate_root=candidate,
         server_kind=definition.name,

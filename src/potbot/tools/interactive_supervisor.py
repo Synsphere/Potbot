@@ -26,6 +26,7 @@ from potbot.domain.errors import (
     CapabilityUnavailableError,
     IndeterminateExecutionError,
 )
+from potbot.tools.sandbox_environment import launcher_environment
 from potbot.tools.supervisor import ProcessRequest, ProcessSupervisor
 from potbot.tools.worker_telemetry import WorkerMonitorConfig, WorkerMonitorSession
 
@@ -303,7 +304,7 @@ class InteractiveProcessSupervisor(ProcessSupervisor):
                 cwd=request.cwd,
                 read_only_roots=request.read_only_roots,
                 writable_roots=request.writable_roots,
-                sandbox_root=request.sandbox_root or request.workspace_root,
+                sandbox_root=request.sandbox_root,
                 status_fd=status_write,
                 memory_bytes=request.memory_bytes,
                 cpu_seconds=request.cpu_seconds,
@@ -312,14 +313,9 @@ class InteractiveProcessSupervisor(ProcessSupervisor):
                 ipc_profile=request.ipc_profile,
                 **launch_options,
             )
-            # Do not inherit environment or CWD from the model/controller host.
-            environment = {
-                "PATH": "/usr/bin:/bin",
-                "LANG": "C.UTF-8",
-                "LC_ALL": "C.UTF-8",
-                "PYTHONDONTWRITEBYTECODE": "1",
-                **request.environment,
-            }
+            if request.secret_material is not None:
+                raise CapabilityUnavailableError("Interactive credentials require a scoped broker")
+            launch = request.prepare_environment(launch, status_write, shared=config is not None)
             if config is not None:
                 assert isinstance(self.backend, SharedWorkspaceBubblewrapBackend)
                 if request.telemetry_workspace_id is None or request.telemetry_agent_id is None:
@@ -358,7 +354,7 @@ class InteractiveProcessSupervisor(ProcessSupervisor):
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 cwd="/",
-                env=environment,
+                env=launcher_environment(),
                 start_new_session=True,
                 pass_fds=(
                     *launch.pass_fds,

@@ -49,6 +49,7 @@ from potbot.tools.mcp_discovery_host import (
 from potbot.tools.mcp_http import McpHttpTransport
 from potbot.tools.mcp_protocol import TOOLS_LISTEN
 from potbot.tools.syn_mcp_route import SynMcpRoute
+from tests.fixtures.isolated_process import FixtureSandbox
 from tests.fixtures.mcp_live_catalog import RawCatalogPeer
 from tests.unit import test_mcp_oauth as oauth_fixtures
 from tests.unit import test_skill_eligibility as runtime_fixtures
@@ -265,12 +266,6 @@ def test_http_profile_reuses_actual_registration_without_reading_credentials(oau
         read_mcp_profile(fixture.runtime.context, fixture.path, credentials=fixture.credentials)
 
 
-class ExplicitFixtureBackend:
-    def prepare(self, *, argv, status_fd, **_):
-        os.write(status_fd, b"explicit subprocess fixture; not native qualification\n")
-        return SimpleNamespace(argv=argv, pass_fds=(status_fd,), identity="a" * 64)
-
-
 class ExplicitInteractiveSupervisor(InteractiveProcessSupervisor):
     """Fixture launch only; the production native owners remain around it."""
 
@@ -287,7 +282,7 @@ class ExplicitInteractiveSupervisor(InteractiveProcessSupervisor):
         suffix = request.argv[1:] or ("-u", str(STDIO))
         if self.linger:
             suffix = (*suffix, "--linger-after-eof")
-        child = await InteractiveProcessSupervisor(ExplicitFixtureBackend()).open(
+        child = await InteractiveProcessSupervisor(FixtureSandbox()).open(
             replace(request, argv=(sys.executable, *suffix), guest_uid=None, guest_gid=None),
             cancelled=cancelled,
         )

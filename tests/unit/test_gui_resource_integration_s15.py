@@ -10,8 +10,8 @@ import sys
 import types
 from uuid import uuid4
 
-from potbot.tools.isolation import IsolationLaunch
 from potbot.tools.xpra_app_sessions import AppRecipe, XpraApplicationSupervisor
+from tests.fixtures.isolated_process import simulated_launch
 
 
 class FakeAudit:
@@ -79,7 +79,7 @@ def test_gui_launch_is_wrapped_and_lease_waits_for_kernel_audit(monkeypatch):
         runtime = types.SimpleNamespace(image_digest="a" * 64)
 
         def prepare(self, *, argv, status_fd):
-            return IsolationLaunch(("/operator/bwrap", *argv), (status_fd,), "b" * 64)
+            return simulated_launch(argv, status_fd)
 
     def launch(*args, **kwargs):
         assert args[0][0] == "/operator/pinned-cgroup-join"
@@ -154,7 +154,7 @@ def test_failed_gui_audit_cannot_be_reported_as_clean(monkeypatch):
         runtime = types.SimpleNamespace(image_digest="a" * 64)
 
         def prepare(self, *, argv, status_fd):
-            return IsolationLaunch(("/operator/bwrap", *argv), (status_fd,), "b" * 64)
+            return simulated_launch(argv, status_fd)
 
     proc = FakeProcess()
 

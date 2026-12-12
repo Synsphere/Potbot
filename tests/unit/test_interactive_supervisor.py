@@ -1,4 +1,4 @@
-"""T02.3 offline contract tests: a fake backend is NEVER a security qualification."""
+"""T02.3 contract tests. Real child processes require the Linux sandbox."""
 
 from __future__ import annotations
 
@@ -12,15 +12,7 @@ import pytest
 from potbot.domain.errors import CapabilityUnavailableError
 from potbot.tools.interactive_supervisor import InteractiveProcessSupervisor
 from potbot.tools.supervisor import ProcessRequest
-
-
-class LocalOnlyFixtureBackend:
-    """Deliberately unconfined; restricted to authored unit fixtures."""
-
-    def prepare(self, *, argv, status_fd, **_):
-        return SimpleNamespace(
-            argv=argv, pass_fds=(status_fd,), identity="unit-fixture-NOT-isolation"
-        )
+from tests.fixtures.isolated_process import simulated_launch
 
 
 class RejectBackend:
@@ -36,6 +28,7 @@ def request(tmp_path: Path, script: Path, *, timeout: int = 1500) -> ProcessRequ
         cwd=root,
         workspace_root=root,
         sandbox_root=tmp_path,
+        read_only_roots=(script,),
         timeout_ms=timeout,
         max_output_bytes=4096,
     )
@@ -69,9 +62,7 @@ def test_bidirectional_pipes_and_no_parent_environment(tmp_path: Path, monkeypat
     monkeypatch.setenv("POTBOT_SECRET_CANARY", "must-not-inherit")
 
     async def scenario():
-        async with await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
-            request(tmp_path, source)
-        ) as proc:
+        async with await InteractiveProcessSupervisor().open(request(tmp_path, source)) as proc:
             proc.writer.write(b"ping\n")
             await proc.writer.drain()
             assert await asyncio.wait_for(proc.reader.readline(), 1) == b"ping/None\n"
@@ -89,9 +80,7 @@ def test_stderr_flood_is_drained_not_returned(tmp_path: Path):
     )
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
-            request(tmp_path, source)
-        )
+        proc = await InteractiveProcessSupervisor().open(request(tmp_path, source))
         assert await asyncio.wait_for(proc.reader.readline(), 2) == b"done\n"
         report = await proc.close()
         assert report.stderr_bytes == 200000
@@ -106,9 +95,7 @@ def test_watchdog_terminates_idle_child_and_reaps(tmp_path: Path):
     source = script(tmp_path, "import time\ntime.sleep(30)\n")
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
-            request(tmp_path, source, timeout=100)
-        )
+        proc = await InteractiveProcessSupervisor().open(request(tmp_path, source, timeout=100))
         await asyncio.wait_for(proc.process.wait(), 3)
         assert proc.closed
         assert proc.process.returncode is not None
@@ -124,9 +111,7 @@ def test_cancellation_during_shutdown_waits_for_reap_before_propagating(tmp_path
     )
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
-            request(tmp_path, source, timeout=10_000)
-        )
+        proc = await InteractiveProcessSupervisor().open(request(tmp_path, source, timeout=10_000))
         assert await asyncio.wait_for(proc.reader.readline(), 2) == b"ready\n"
         with pytest.raises(TimeoutError):
             await asyncio.wait_for(proc.close(), timeout=0.02)
@@ -141,9 +126,7 @@ def test_closes_after_early_child_exit(tmp_path: Path):
     source = script(tmp_path, "raise SystemExit(13)\n")
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
-            request(tmp_path, source)
-        )
+        proc = await InteractiveProcessSupervisor().open(request(tmp_path, source))
         await proc.process.wait()
         report = await proc.close()
         assert report.return_code == 13
@@ -157,7 +140,7 @@ def test_authoritative_cancellation_stops_process(tmp_path: Path):
     cancelled = [False]
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
+        proc = await InteractiveProcessSupervisor().open(
             request(tmp_path, source, timeout=5000), cancelled=lambda: cancelled[0]
         )
         cancelled[0] = True
@@ -175,7 +158,7 @@ def test_cancel_check_failure_fails_closed(tmp_path: Path):
         raise RuntimeError("database lease unavailable")
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
+        proc = await InteractiveProcessSupervisor().open(
             request(tmp_path, source, timeout=5000), cancelled=broken
         )
         await asyncio.wait_for(proc.process.wait(), 3.0)
@@ -195,23 +178,30 @@ def test_forced_shutdown_terminates_subprocess_group(tmp_path: Path):
     )
 
     async def scenario():
-        proc = await InteractiveProcessSupervisor(LocalOnlyFixtureBackend()).open(
-            request(tmp_path, source, timeout=3000)
-        )
-        child_pid = int((await asyncio.wait_for(proc.reader.readline(), 2)).decode())
+        proc = await InteractiveProcessSupervisor().open(request(tmp_path, source, timeout=3000))
+        assert int((await asyncio.wait_for(proc.reader.readline(), 2)).decode()) > 0
+
+        # Child PIDs in the guest do not identify host processes. Observe
+        # descendants of this one launcher while the child is still running.
+        def descendants(pid):
+            children = Path(f"/proc/{pid}/task/{pid}/children").read_text().split()
+            return children + [child for p in children for child in descendants(p)]
+
+        observed = descendants(proc.process.pid)
+        assert observed
         report = await proc.close(force=True)
         assert report.forced_termination
         assert report.processes_stopped
         # A killed grandchild can briefly be a zombie under PID 1 in CI;
         # either disappearance or zombie state shows it no longer executes.
         for _ in range(30):
-            status = Path(f"/proc/{child_pid}/status")
-            try:
-                state = status.read_text()
-            except (FileNotFoundError, ProcessLookupError):
-                # /proc entries may disappear between existence and read.
-                break
-            if "State:\tZ" in state:
+            states = []
+            for child_pid in observed:
+                try:
+                    states.append(Path(f"/proc/{child_pid}/status").read_text())
+                except (FileNotFoundError, ProcessLookupError):
+                    continue
+            if all("State:\tZ" in state for state in states):
                 break
             await asyncio.sleep(0.05)
         else:
@@ -241,7 +231,7 @@ def test_monitored_launch_uses_native_wrapper_without_python_preexec(tmp_path, m
             self.runtime = SimpleNamespace(home=selected.workspace_root)
 
         def prepare(self, *, argv, status_fd, **kwargs):
-            return SimpleNamespace(argv=argv, pass_fds=(status_fd,), identity="a" * 64)
+            return simulated_launch(argv, status_fd)
 
     class FixtureMonitor:
         launch_fds = ()
@@ -269,5 +259,6 @@ def test_monitored_launch_uses_native_wrapper_without_python_preexec(tmp_path, m
         run(InteractiveProcessSupervisor(FixtureBackend(), monitor_config=config).open(selected))
     assert spawn.await_count == 1
     assert spawn.await_args.args[1:4] == ("/operator/cgroup-join", "/operator/cgroup", "--")
-    assert spawn.await_args.args[4:] == selected.argv
+    assert spawn.await_args.args[4] == "/usr/bin/prlimit"
+    assert spawn.await_args.args[-len(selected.argv) :] == selected.argv
     assert "preexec_fn" not in spawn.await_args.kwargs

@@ -57,10 +57,16 @@ class RateRule:
                 or not re.fullmatch(r"[0-9a-f]{64}", self.ollama_manifest_sha256)
                 or self.input_microunits_per_million != 0
                 or self.output_microunits_per_million != 0
-                or self.roles != ("reasoning",)
+                or self.roles
+                not in {
+                    ("reasoning",),
+                    ("coding",),
+                    ("reasoning", "coding"),
+                    ("coding", "reasoning"),
+                }
             ):
                 raise InvalidInputError(
-                    "An Ollama rule requires one exact model manifest, reasoning scope and zero fees."
+                    "An Ollama rule requires an exact model manifest, explicit roles and zero fees."
                 )
         elif self.ollama_manifest_sha256 is not None:
             raise InvalidInputError("The Ollama manifest pin is only valid for an Ollama rule.")
@@ -85,6 +91,8 @@ class RateRule:
         model = value["model"]
         if model != "*":
             model = model_name(model)
+        if provider == OLLAMA_CPU_PROVIDER and "roles" not in value:
+            raise InvalidInputError("Local CPU roles must be explicitly qualified")
         roles = value.get("roles", ["reasoning", "coding"])
         if (
             not isinstance(roles, list)

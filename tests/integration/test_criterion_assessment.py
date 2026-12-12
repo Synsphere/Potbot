@@ -27,7 +27,7 @@ def test_agent_authored_passes_do_not_verify_their_own_or_unrelated_criteria(
     app_env: AppEnvironment,
     tmp_path: Path,
 ) -> None:
-    fixture = create_repository_fixture(tmp_path / "source")
+    fixture = create_repository_fixture(app_env.artifact_root.parents[1] / "repository" / "source")
     assert fixture.baseline_commit is not None
     contract = fixture_contract(fixture.baseline_commit)
     original = fixture_profile()
@@ -73,7 +73,7 @@ def test_passing_baseline_regression_blocks_verified_even_when_another_criterion
     app_env: AppEnvironment,
     tmp_path: Path,
 ) -> None:
-    fixture = create_repository_fixture(tmp_path / "source")
+    fixture = create_repository_fixture(app_env.artifact_root.parents[1] / "repository" / "source")
     assert fixture.baseline_commit is not None
     repair_repository_fixture(fixture)
     before = (fixture.path / "calculator.py").read_text(encoding="utf-8")

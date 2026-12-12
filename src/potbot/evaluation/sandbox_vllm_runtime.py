@@ -13,6 +13,7 @@ from typing import Any, BinaryIO
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.evaluation.sandbox_llama_runtime import _UnixConnection
 from potbot.tools.isolation import _seccomp_fd
+from potbot.tools.sandbox_environment import launcher_environment
 
 
 class SandboxVllmServer:
@@ -65,6 +66,7 @@ class SandboxVllmServer:
         args = [
             "/usr/bin/bwrap",
             "--unshare-all",
+            "--clearenv",
             "--die-with-parent",
             "--new-session",
             "--cap-drop",
@@ -176,7 +178,7 @@ print(json.dumps(r))
                 pass_fds=(descriptor,),
                 capture_output=True,
                 timeout=30,
-                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"},
+                env=launcher_environment(),
                 check=False,
             )
         finally:
@@ -263,7 +265,7 @@ print(json.dumps(r))
                 stdout=self.log_stream,
                 stderr=subprocess.STDOUT,
                 start_new_session=True,
-                env={"PATH": "/usr/bin:/bin", "LC_ALL": "C.UTF-8"},
+                env=launcher_environment(),
             )
         finally:
             os.close(descriptor)

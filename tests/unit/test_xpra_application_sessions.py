@@ -195,7 +195,7 @@ def test_grouped_application_lease_and_detach_do_not_kill_running_processes(monk
     import sys
     import types
 
-    from potbot.tools.isolation import IsolationLaunch
+    from tests.fixtures.isolated_process import simulated_launch
 
     workspace = uuid4()
     principal = uuid4()
@@ -242,12 +242,10 @@ def test_grouped_application_lease_and_detach_do_not_kill_running_processes(monk
 
         def prepare(self, *, argv, status_fd):
             events.append(tuple(argv))
-            return IsolationLaunch(
-                ("qualified-bwrap", *argv), (status_fd,), "hash-of-sandbox-admission"
-            )
+            return simulated_launch(argv, status_fd)
 
     def fake_popen(*args, **kwargs):
-        assert args[0][0] == "qualified-bwrap"
+        assert args[0][0] == "/usr/bin/prlimit"
         assert kwargs["start_new_session"] is True
         process = FakeProcess()
         processes.append(process)

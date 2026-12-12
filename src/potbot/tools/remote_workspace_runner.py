@@ -224,6 +224,7 @@ class NativeWorkspaceRunner:
             def authorize(value: Any, permission: str) -> None:
                 if self.fenced:
                     raise ScopeDeniedError("The native viewer is fenced")
+                self.executor.control.require(value)
                 control_lease(
                     value,
                     authority,
@@ -247,6 +248,7 @@ class NativeWorkspaceRunner:
                 "Remote controller is fenced or the sender is outside its direct registration"
             )
         if method == "host.qualify":
+            self.executor.control.require()
             native_host_status = native_client("native_host").native_host_status
 
             if (
@@ -457,6 +459,7 @@ class NativeWorkspaceRunner:
         def valid(effect_id: str) -> bool:
             try:
                 selected = self.executor.journal.binding(effect_id)
+                self.executor.control.require(selected)
                 grant = self.grants.current(selected["grantId"])
                 # Existing lease validity is checked by executor.tick. This
                 # check independently applies the latest replicated revocation.
@@ -482,6 +485,7 @@ class NativeWorkspaceRunner:
             def app_valid(value: Any) -> bool:
                 try:
                     lease = value["lease"]
+                    self.executor.control.require(lease)
                     grant = self.grants.current(lease["grantId"])
                     grant.authorize(
                         WorkspaceContext(
@@ -493,7 +497,7 @@ class NativeWorkspaceRunner:
                         revocation_generation=lease["revocationGeneration"],
                         now=datetime.now(UTC),
                     )
-                    return True
+                    return not self.fenced
                 except Exception:
                     return False
 
@@ -532,6 +536,7 @@ def main(argv: Any = None) -> int:
 
     from potbot.syn_release.contracts import document, fields
     from potbot.syn_release.remote_route import NativeRemoteRoute
+    from potbot.tools.controlled_remote import ControlledRemote
     from potbot.tools.native_remote_profile import host_pins, protected_bytes
     from potbot.tools.native_workspace_executor import NativeOperation
 
@@ -541,7 +546,8 @@ def main(argv: Any = None) -> int:
     try:
         if os.name != "posix" or os.getuid() != 0:
             raise ScopeDeniedError("Native runner requires the installed Linux Root controller")
-        raw_profile = document(protected_bytes(args.profile))
+        raw = protected_bytes(args.profile)
+        raw_profile = document(raw)
         selected = fields(
             raw_profile,
             {
@@ -646,9 +652,11 @@ def main(argv: Any = None) -> int:
                     or any(ord(char) < 32 for char in item[name])
                 ):
                     raise ScopeDeniedError("Native inventory public metadata is invalid")
+        control = ControlledRemote.from_target(args.profile, raw)
         journal = EffectJournal(Path(resources["spool"]))
         executor = SystemdNativeExecutor(
             journal,
+            control=control,
             workspace_id=UUID(selected["workspace_id"]),
             project_root=Path(resources["project_root"]),
             account=resources["account"],

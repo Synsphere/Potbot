@@ -12,11 +12,12 @@ from typing import TYPE_CHECKING, Any
 from potbot.controller.jobs import JobService
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import DomainError, InvalidInputError, RevisionConflictError
-from potbot.domain.jobs import CHECK_JOB, COG_JOB, JobLease, lease_duration
+from potbot.domain.jobs import CHECK_JOB, CODING_JOB, COG_JOB, JobLease, lease_duration
 from potbot.models.hosted_gateway import HostedAdmissionError, HostedInferenceGateway
 from potbot.persistence.database import DATABASE_INTERRUPTION_ERRORS
 
 if TYPE_CHECKING:
+    from potbot.controller.home_coding import HomeCoding
     from potbot.controller.native_cog_dispatch import NativeCogDispatcher
 
 
@@ -28,12 +29,14 @@ class HostedJobRunner:
         logger: Any | None = None,
         *,
         native_cogs: NativeCogDispatcher | None = None,
+        coding: HomeCoding | None = None,
         operation_setup_token: Callable[[], str | None] | None = None,
         job_types: tuple[str, ...] | None = None,
         lease_seconds: float = 45,
     ) -> None:
         self.jobs, self.gateway, self.logger = jobs, gateway, logger
         self.native_cogs = native_cogs
+        self.coding = coding
         self.operation_setup_token = operation_setup_token
         self.job_types = job_types
         self.lease_seconds = lease_duration(lease_seconds)
@@ -41,6 +44,8 @@ class HostedJobRunner:
 
     def _claim_kinds(self) -> tuple[str, ...]:
         available: tuple[str, ...] = ("model.generate", CHECK_JOB)
+        if self.coding is not None:
+            available += (CODING_JOB,)
         if self.native_cogs is not None:
             available += (COG_JOB,)
         selected = available if self.job_types is None else self.job_types
@@ -124,6 +129,23 @@ class HostedJobRunner:
         try:
             from potbot.controller.operation_checks import runner_checks
 
+            if lease.job_type == CODING_JOB and self.coding is not None:
+                result = self.coding.execute(context, lease, abort)
+                if abort.is_set() or self.jobs.cancelled(context, lease):
+                    from potbot.domain.errors import OperationCancelledError
+
+                    raise OperationCancelledError("The active coding workspace or task changed")
+                if result["finish_reason"] in {"stale_source", "exhausted"}:
+                    return self._finish(
+                        context,
+                        lease,
+                        "failed",
+                        result=result,
+                        error_code="state_mismatch"
+                        if result["finish_reason"] == "stale_source"
+                        else "budget_exhausted",
+                    )
+                return self._finish(context, lease, "succeeded", result=result)
             if lease.job_type == CHECK_JOB:
                 report = runner_checks(self).evaluate(context, lease)
                 if abort.is_set() or self.jobs.cancelled(context, lease):
@@ -144,7 +166,7 @@ class HostedJobRunner:
             state = "indeterminate" if current["dispatched_at"] is not None else "failed"
             if (
                 error.code.value == "cancelled"
-                and current["dispatched_at"] is None
+                and (current["dispatched_at"] is None or lease.job_type == CODING_JOB)
                 and current["cancellation_requested"]
             ):
                 state = "cancelled"
@@ -155,7 +177,9 @@ class HostedJobRunner:
             return self._finish(context, lease, state, error_code="internal_error")
         finally:
             stopped.set()
-            monitor.join(timeout=1)
+            # Give the last coding heartbeat time to release its database
+            # connection on slow disks, with a bound for a stalled database.
+            monitor.join(timeout=30 if lease.job_type == CODING_JOB else 1)
 
     def _run(
         self, context: WorkspaceContext, lease: JobLease, abort: threading.Event

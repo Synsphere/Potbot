@@ -45,8 +45,10 @@ def _demo_pipeline(
     from potbot.domain.errors import RevisionConflictError, StateMismatchError
     from potbot.domain.serialization import content_hash
     from potbot.evaluation.patch_fixture import fixture_contract, fixture_patch, fixture_profile
-    from potbot.evaluation.repository_fixture import FixtureVariant, create_repository_fixture
+    from potbot.evaluation.repository_fixture import FixtureVariant
     from potbot.persistence.database import RepositoryStore, idempotent_command
+    from potbot.tools.coding_sandbox import CodingSandbox
+    from potbot.workspace_sandbox import load_workspace_sandbox
 
     parent = Path(os.path.abspath(fixtures))
     profile = fixture_profile(preexisting=preexisting)
@@ -100,20 +102,26 @@ def _demo_pipeline(
                         "This demo key was used for different fixture options."
                     )
                 return dict(prior["result"])
-            fixture = create_repository_fixture(parent, variant)
+            worker = CodingSandbox(
+                lambda: load_workspace_sandbox(database, context),
+                "tests",
+                os.environ.get("POTBOT_CODING_WSL"),
+            )
+            fixture = worker.fixture("create", parent, variant=variant.value)
+            path = Path(fixture["path"])
             repository = RepositoryStore(database).create(
                 context,
                 name="Phase 4 scripted fixture",
-                source_uri=fixture.path.as_uri(),
+                source_uri=path.as_uri(),
             )
-            assert fixture.baseline_commit is not None
+            assert fixture["baseline_commit"] is not None
             return pipeline.create(
                 context,
                 repository["id"],
-                fixture.path,
-                fixture_contract(fixture.baseline_commit),
+                path,
+                fixture_contract(fixture["baseline_commit"]),
                 profile,
-                fixture_patch(fixture.path),
+                fixture_patch(path),
                 key,
             )
 
