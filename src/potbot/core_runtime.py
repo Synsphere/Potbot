@@ -31,7 +31,7 @@ UI_BROWSER_ORIGINS = (UI_ORIGIN, "http://localhost:3100")
 XPRA_HTML5_COMMIT = "ac907bc82f439080fa136c2acb05faf303f7b2af"
 
 
-def _private_write(path: Path, document: dict[str, object]) -> Path:
+def _private_write(path: Path, document: dict[str, object], *, durable: bool = True) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     if path.is_symlink():
         raise InvalidInputError("Core runtime policy path cannot be a symbolic link")
@@ -44,7 +44,8 @@ def _private_write(path: Path, document: dict[str, object]) -> Path:
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(payload)
             stream.flush()
-            os.fsync(stream.fileno())
+            if durable:
+                os.fsync(stream.fileno())
         os.replace(temporary, path)
         if os.name != "nt":
             path.chmod(0o600)

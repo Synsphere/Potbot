@@ -545,7 +545,7 @@ def _xpra_health(workspace: str, token: str) -> bool:
     )
     try:
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        with opener.open(request, timeout=0.8) as response:
+        with opener.open(request, timeout=3) as response:
             raw = response.read(8193)
         value = json.loads(raw) if len(raw) <= 8192 else None
         return (
@@ -569,6 +569,8 @@ def _write_xpra_status(home: Path, workspace: str, stage: str, ready: bool) -> N
                 "ready": ready,
                 "updated": time.time(),
             },
+            # A replaceable heartbeat must not stall supervision on a disk flush.
+            durable=False,
         )
     except OSError:
         # Windows may briefly hold the status file open in the desktop reader.

@@ -37,6 +37,8 @@ _XPRA_MESSAGES = {
     "database-health": "Checking the application database login from WSL",
     "database-ready": "Application database connection verified from WSL",
     "database-failed": "WSL application database connection failed; inspect the supervisor log",
+    "wsl-preparing": "Preparing the WSL runtime and verifying the sandbox image",
+    "wsl-preparation-failed": "WSL preparation failed. Check the bootstrap and qualification logs.",
     "wsl-launch": "Launching managed WSL runtime",
     "secret-service": "Starting parent-backed Secret Service",
     "operator-starting": "Starting managed operator",

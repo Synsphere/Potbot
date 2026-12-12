@@ -436,6 +436,7 @@ def _xpra_readiness(config: Any) -> tuple[bool, str]:
             "custody-auth-failed",
             "custody-firewall-failed",
             "custody-firewall-declined",
+            "wsl-preparation-failed",
             "restart-limit",
             "startup-timeout",
             "database-firewall-declined",

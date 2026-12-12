@@ -21,7 +21,9 @@ from pathlib import Path
 from typing import Any, BinaryIO
 from uuid import UUID, uuid4
 
-XPRA_STARTUP_TIMEOUT = 45.0
+# Cold, audited Xorg startup can take over a minute on contended storage.
+# The WSL bridge shares this budget and allows another 30s for its HTTP bind.
+XPRA_STARTUP_TIMEOUT = 180.0
 
 
 class XpraSessionError(RuntimeError):
@@ -52,7 +54,7 @@ class XpraSeamlessSession:
             raise ValueError("Xpra authority must be absolute and private")
         if not binary or ("/" in binary and not Path(binary).is_absolute()):
             raise ValueError("Xpra executable must be trusted")
-        if not 2 <= startup_timeout <= 60:
+        if not 2 <= startup_timeout <= XPRA_STARTUP_TIMEOUT:
             raise ValueError("Xpra startup timeout out of bounds")
         self.root, self.display, self.authority = root, display, authority
         if type(readonly_mode) is not bool:
