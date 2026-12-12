@@ -1206,24 +1206,36 @@ def _start_secret_service(
         stdin=subprocess.DEVNULL,
     )
     try:
-        for _ in range(50):
+        # Cold imports on a busy Windows volume can outlast the old 50 polls.
+        # Keep the same child alive and still honour cancellation between probes.
+        deadline = time.monotonic() + 90
+        probe_timeouts = 0
+        while time.monotonic() < deadline:
             _check_core_stop(stopped)
             if process.poll() is not None:
                 raise CapabilityUnavailableError(
                     "Parent-backed Secret Service exited during startup"
                 )
-            probe = subprocess.run(
-                ["/usr/bin/busctl", "--user", "--quiet", "status", "org.freedesktop.secrets"],
-                env=env,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                timeout=2,
-                check=False,
-            )
+            try:
+                probe = subprocess.run(
+                    ["/usr/bin/busctl", "--user", "--quiet", "status", "org.freedesktop.secrets"],
+                    env=env,
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=2,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired:
+                probe_timeouts += 1
+                if probe_timeouts >= 3:
+                    raise
+                stopped.wait(0.5)
+                continue
+            probe_timeouts = 0
             if probe.returncode == 0:
                 return process
-            stopped.wait(0.1)
+            stopped.wait(min(0.5, max(0.0, deadline - time.monotonic())))
         raise CapabilityUnavailableError("Parent-backed Secret Service did not become ready")
     except BaseException:
         if process.poll() is None:

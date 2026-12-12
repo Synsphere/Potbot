@@ -104,6 +104,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
+    from potbot.api.native_applications import create_applications_widget
     from potbot.api.native_history import create_history_widget
     from potbot.api.native_operations_qt import create_operations_widget
     from potbot.desktop_checked_research import create_checked_research_widget
@@ -268,17 +269,14 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 "status", "Startup status", status_body, Qt.DockWidgetArea.RightDockWidgetArea
             )
 
-            app_body = QWidget()
-            app_layout = QVBoxLayout(app_body)
-            self.app_message = QLabel(
-                "No X applications are running yet. The workspace remains available."
+            self.applications_panel = create_applications_widget(
+                self,
+                empty_message="No X applications are running yet. The workspace remains available.",
             )
-            self.app_message.setWordWrap(True)
-            app_layout.addWidget(self.app_message)
             applications = self._add_pane(
                 "applications",
                 "Workspace applications",
-                app_body,
+                self.applications_panel,
                 Qt.DockWidgetArea.BottomDockWidgetArea,
             )
 
@@ -434,19 +432,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 self.settings_panel.backend_available()
             self._settings_backend_ready = status.backend
             self.retry_button.setEnabled(self._starter is None or not self._starter.is_alive())
-            if status.xpra:
-                self.app_message.setText(
-                    "Xpra is online. No X applications are running yet; an empty application "
-                    "inventory never hides the workspace."
-                )
-            else:
-                self.app_message.setText(
-                    status.xpra_detail
-                    or (
-                        "Xpra is still starting. The workspace remains available while application "
-                        "services come online."
-                    )
-                )
+            self.applications_panel.readiness(status.web, status.xpra, status.xpra_detail)
 
         def _refresh(self) -> None:
             interrupt.dispatch(lease)

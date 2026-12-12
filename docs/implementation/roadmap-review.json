@@ -4823,7 +4823,7 @@
         {
           "path": "src/potbot/desktop.py",
           "symbol": "_run_desktop",
-          "sha256": "06136f9b6e9ec4d524df2412ec93bab4d8c279bdcb49292dd454aca3cf22761c",
+          "sha256": "656e6e32d9fa518fd6a7f633785b445e9e5cadcbfc9b29e0717ccccec177891e",
           "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
         }
       ],
