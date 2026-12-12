@@ -15,6 +15,7 @@ from potbot.desktop_checked_research import (
     CheckedResearchClient,
     create_checked_research_widget,
     load_research_plan,
+    plan_with_citations,
 )
 from potbot.desktop_settings_client import NativeConnection, NativeSettingsError
 from potbot.domain.serialization import content_hash
@@ -42,6 +43,9 @@ class FixtureHome:
         self.lose_interrupt = False
         self.ignore_interrupt = False
         self.reject_start = False
+        self.allocated = True
+        self.guidance: list[str] = []
+        self.lose_guide = False
         self.commands: list[tuple[str, bytes]] = []
         self.result_text = ANSWER
         self.history_page = {
@@ -98,10 +102,17 @@ class FixtureHome:
                     self.state = "interrupted"
                 if self.lose_interrupt:
                     return 503, b""
+            elif path.endswith("/guide"):
+                assert "X-Potbot-Setup-Token" not in headers
+                assert command["confirm"] is True and command["expected_stage"] == self.stage
+                self.guidance = command["constraints"]
+                if self.lose_guide:
+                    return 503, b""
             else:
                 assert path.endswith("/advance") and headers["X-Potbot-Setup-Token"] == SETUP
                 assert command == {"confirm": True, "expected_stage": self.stage}
                 self.stage += 1
+                self.guidance = []
                 if self.lose_advance:
                     self.lose_advance = False
                     return 503, b""
@@ -128,9 +139,9 @@ class FixtureHome:
                 "state": self.state,
                 "stage_index": index,
                 "phase": ROLES[index] if index < len(ROLES) else None,
-                "decision_id": DECISION if index < len(ROLES) else None,
-                "check_job_id": CHECK_JOB if index < len(ROLES) else None,
-                "job_id": MODEL_JOB if index < len(ROLES) else None,
+                "decision_id": DECISION if self.allocated and index < len(ROLES) else None,
+                "check_job_id": CHECK_JOB if self.allocated and index < len(ROLES) else None,
+                "job_id": MODEL_JOB if self.allocated and index < len(ROLES) else None,
                 "error_code": None,
                 "completed": [receipt] * index,
                 "step_history": [{"step": role, "model": "qwen2.5-coder:1.5b"} for role in ROLES],
@@ -149,8 +160,10 @@ class FixtureHome:
                     }
                 },
             }
-            if active:
+            if active and self.allocated:
                 row["token_limit"] = "retry_in_progress"
+            if self.guidance:
+                row["operator_constraints"] = self.guidance
         return 200, json.dumps(row).encode()
 
 
@@ -161,6 +174,7 @@ def test_native_reads_the_owned_run_and_matches_the_final_receipt() -> None:
     assert service.paths == [path, path + "/result"]
     assert observed.state == "completed" and observed.answer == ANSWER
     assert observed.stages[2].model == "qwen2.5-coder:1.5b"
+    assert observed.stages[2].preferred == ("qwen3.5:0.8b", "held")
     assert observed.stages[2].candidates == (("qwen3.5:0.8b", "held"),)
     assert observed.stages[2].receipt == (DECISION, content_hash(ANSWER))
     assert observed.workbench_url.endswith(f"workspace={WORKSPACE}&run={RUN}")
@@ -280,6 +294,70 @@ def reviewed_fixture() -> bytes:
         ).encode()
         + b"\n"
     )
+
+
+def citation_fixture() -> dict[str, Any]:
+    return {
+        "repository_state_id": WORKSPACE,
+        "allow_hosted_disclosure": False,
+        "citations": [
+            {
+                "runId": RUN,
+                "sourceId": "a" * 64,
+                "quoteSha256": "b" * 64,
+                "startByte": 5,
+                "endByte": 25,
+            }
+        ],
+    }
+
+
+def test_native_citations_create_a_separate_exact_draft_without_sending(tmp_path):
+    service = FixtureHome()
+    path = tmp_path / "reviewed.json"
+    path.write_bytes(reviewed_fixture())
+    original = load_research_plan(path)
+    selection = citation_fixture()
+    edited = plan_with_citations(original, json.dumps(selection))
+    assert path.read_bytes() == original.raw
+    assert json.loads(edited.raw) == json.loads(original.raw) | {"evidence_citations": selection}
+    assert not service.commands
+    for invalid in (
+        selection | {"allow_hosted_disclosure": "no"},
+        selection | {"citations": selection["citations"] * 2},
+        selection | {"citations": [selection["citations"][0] | {"endByte": 2000}]},
+    ):
+        with pytest.raises(NativeSettingsError) as error:
+            plan_with_citations(original, json.dumps(invalid))
+        assert error.value.code == "citations"
+    service.connect().start(RUN, edited)
+    assert json.loads(service.commands[0][1])["plan"]["evidence_citations"] == selection
+
+
+def test_native_guide_checks_stage_owner_and_exact_constraints_before_post():
+    service = FixtureHome()
+    service.state, service.stage, service.allocated = "active", 1, False
+    client = service.connect(setup=False)
+    run = client.read(RUN)
+    for invalid in ((" too early",), ("same", "same"), ("é" * 129,)):
+        with pytest.raises(NativeSettingsError) as error:
+            client.guide(run, invalid)
+        assert error.value.code == "guidance"
+    for not_ready in (
+        replace(run, stage_index=0),
+        replace(run, decision_id=DECISION),
+        replace(run, principal_id=FALLBACK),
+    ):
+        with pytest.raises(NativeSettingsError):
+            client.guide(not_ready, ("Use the measured result",))
+    assert not service.commands
+    saved = client.guide(run, ("Use the measured result",))
+    assert saved.guidance == ("Use the measured result",) and not saved.can_guide
+    assert json.loads(service.commands[0][1]) == {
+        "confirm": True,
+        "expected_stage": 1,
+        "constraints": ["Use the measured result"],
+    }
 
 
 def test_native_start_preserves_the_reviewed_file_and_advance_uses_its_checkpoint(tmp_path) -> None:
@@ -565,6 +643,53 @@ def test_qt_loads_history_without_inspecting_until_a_run_is_explicitly_selected(
         path = f"/v1/ui/checked-reasoning/{RUN}"
         assert service.paths[1:] == [path, path + "/result"]
         assert not service.commands
+    finally:
+        dispose_qt_widgets([widget])
+        assert application is not None
+
+
+def test_qt_guidance_blocks_advance_and_recovers_a_lost_save_by_inspection(monkeypatch):
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    if os.environ.get("POTBOT_REQUIRE_DESKTOP_TESTS") != "1":
+        pytest.importorskip("PySide6", reason="Qt desktop runtime has its own CI lane")
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication, QMessageBox
+
+    from tests.native_qt_cleanup import dispose_qt_widgets
+
+    application = QApplication.instance() or QApplication([])
+    service = FixtureHome()
+    service.state, service.stage, service.allocated = "active", 1, False
+    service.lose_guide = True
+    monkeypatch.setattr(QMessageBox, "question", lambda *_: QMessageBox.StandardButton.Yes)
+    widget = create_checked_research_widget(client_loader=service.connect)
+    widget.show()
+
+    def click(button):
+        button.click()
+        for _ in range(80):
+            if widget.inspect.isEnabled():
+                return
+            QTest.qWait(25)
+        pytest.fail("Native research operation did not settle")
+
+    try:
+        widget.run_id.setText(RUN)
+        click(widget.inspect)
+        assert widget.advance_button.isEnabled()
+        widget.guidance_editor.setPlainText("Use the measured result")
+        assert not widget.advance_button.isEnabled() and widget.guide_button.isEnabled()
+        click(widget.guide_button)
+        assert "Command outcome unconfirmed" in widget.notice.text()
+        assert not widget.advance_button.isEnabled() and not widget.guide_button.isEnabled()
+        click(widget.inspect)
+        assert widget.advance_button.isEnabled()
+        assert widget.guidance_editor.isHidden() and not widget.guide_button.isEnabled()
+        item = widget.stages.topLevelItem(1)
+        assert any(
+            item.child(i).text(2) == "Use the measured result" for i in range(item.childCount())
+        )
+        assert len(service.commands) == 1
     finally:
         dispose_qt_widgets([widget])
         assert application is not None

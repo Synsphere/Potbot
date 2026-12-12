@@ -546,8 +546,8 @@
         {
           "path": "tests/integration/test_checked_reasoning_guidance.py",
           "symbol": "test_postgres_refuses_late_guidance_even_for_the_owner",
-          "sha256": "357afac972033136d6acbfa3edd4dadbef1ff9cf18badf028ff00635eff77050",
-          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate."
+          "sha256": "1f8d94418d454fc938fb3444b90c4b1a9c82713e5dd1929c56f00bc1ddd575b0",
+          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. The PostgreSQL guidance race fixture verifies that the native wire client reads back the same retained guidance as the web operator API."
         }
       ],
       "assessment": "Existing action intents, durable receipts, recovery claims, at-least-once outbox and generation fences already cover the local supervised-tool path. This is not exactly-once execution across arbitrary remote producers. U04-E also retains purpose-signed checks, a unique run per check, immutable request bindings and same-key recovery on the existing queue; possible effects are never replayed automatically. U04-X follow-on: uses original committed command receipts and fenced phase/action claims on the existing approval owner. Recovery invalidates delayed build, promotion and postflight claims; uncertain effects are held, not automatically rescheduled. U04-D follow-on: retains original source/control/review/handoff command receipts and fences one explicit measurement attempt. Same-key recovery reads committed evidence before native setup; an incomplete attempt is not dispatched again and cancellation does not prove process stop. U04-M follow-on: retains exact admitted reconciliation requests, one fenced native claim, immutable complete snapshots, current terminal recovery and stopped invocation receipts. Original command recovery never silently dispatches a second native attempt. U04-Q follow-on: retains prepared case identities before dispatch and joins finished results to existing actions, reservations, artifacts and stopped receipts. Exact command recovery never repeats native tool calls. U04-S follow-on: retains exact reviewed commands, fenced native claims, immutable shortlists/selections and original receipts through existing signed persistence and idempotency owners. U04-T follow-on: uses additive migration 46 and the existing jobs queue for immutable selected provenance, one run per check, exact original receipts and bounded retained history. T05-A follow-on: extends the existing research queue with additive migration 47, immutable external authorization and request receipts, original command recovery and bounded history. T05-B/R7.1 follow-on: Uses the existing research queue and PostgreSQL reasoning run/inbox owners. Additive migration 48 stores temporal source/dispatch state without a second scheduler. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection. R7.4-L fences stage guidance before the checked allocation.",
@@ -3809,8 +3809,8 @@
         {
           "path": "tests/integration/test_checked_reasoning_guidance.py",
           "symbol": "test_guidance_racing_advance_is_checked_on_the_next_attempt",
-          "sha256": "357afac972033136d6acbfa3edd4dadbef1ff9cf18badf028ff00635eff77050",
-          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate."
+          "sha256": "1f8d94418d454fc938fb3444b90c4b1a9c82713e5dd1929c56f00bc1ddd575b0",
+          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. The PostgreSQL guidance race fixture verifies that the native wire client reads back the same retained guidance as the web operator API."
         },
         {
           "path": "tests/integration/test_model_route_canaries.py",
@@ -4805,8 +4805,14 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "bcc7f5b873599016900abfaa33d241d78fa52bf3e4717da3d4cec03da8cd260c",
-          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints."
+          "sha256": "02e050de36615479bc9e5900703e3a6fcce3040f91aee32fb721257f267a01fb",
+          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model."
+        },
+        {
+          "path": "src/potbot/desktop.py",
+          "symbol": "_run_desktop",
+          "sha256": "87c2f4580f317133b2808456c143b0d70d09b44410dcccbcb096e2e17d4a2807",
+          "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
         }
       ],
       "tests": [
@@ -5026,8 +5032,14 @@
         {
           "path": "tests/unit/test_desktop_checked_research.py",
           "symbol": "test_qt_reviews_the_plan_and_requires_readback_after_a_lost_advance",
-          "sha256": "555a0e975d6d55bacafa9056084cba845631b51f8de8f8f2389583a930eb2241",
-          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation. Native fixtures also cover scoped history and opening a selection without submitting a mutation."
+          "sha256": "4d1e1af1df3d90bc6038d69283f166f5b6ea16a75302597966f3f70b1d7a8414",
+          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation. Native fixtures also cover scoped history and opening a selection without submitting a mutation. The fixture suite also covers exact citation drafts, stage- and owner-fenced guidance, and read-only recovery from a lost save reply."
+        },
+        {
+          "path": "tests/unit/test_desktop_settings_qt.py",
+          "symbol": "test_native_desktop_navigation_opens_qt_panels_without_a_browser",
+          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "basis": "Offscreen native Qt exercises the actual menu actions, floating panes, close and reopen, layout persistence and reset."
         }
       ],
       "assessment": "Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. U04-E adds the complete operation form/check/launch/monitor/cancel/result workflow, retained uncertain-mutation identities and scoped late-response fences. U04-A adds a complete /skills acquisition/review/install/activation/resource/update/rollback/disable/revoke workshop with scoped durable mutation recovery. U04-X follow-on: adds the complete /setup/tools source/review/build/test/promotion/repin/postflight/rollback/recovery workflow, preserving legacy tested approvals and exact scoped uncertain-request journals. U04-D follow-on: adds /discover search, source/publisher decisions, exact review and bounded host-measurement monitoring with stable scoped uncertain-request recovery. Handoff links select the exact existing package or tool operation and do not automatically install, activate or execute it. U04-M follow-on: adds /discover/mcp for current binding review, tools/resources/templates/prompts inspection, exact reference copy, explicit queued reconciliation, monitoring and enable/disable/revoke/cancel decisions with scoped uncertain-response recovery. U04-Q follow-on: adds /discover/mcp/qualification for scoped suite/case review, exact request/control/cancel decisions, bounded GET monitoring, explicit identical-request recovery and current versus historical task report inspection. U04-S follow-on: adds /discover/tasks for explicit context review, typed constraints, lexical/pending hybrid requests, explained shortlists/exclusions, progressive inspection and exact reviewed selections/cancellation. U04-T follow-on: adds a selection-bound /tools workbench with explicit check then launch, exact job resume, independent verification, fixed BFF routes and stable-key recovery. T05-A follow-on: adds /research from task/need creation through reviewed action and disclosure admission, exact run resume, source inspection, citation verification and historical comparison readback. T05-B/R7.1 follow-on: Displays all specialist source metadata and lineage under the existing research workflow, accepts the actual PostgreSQL/HTTP fixture, and retains the safe reasoning graph projection for interrupted runs. CFG01 follow-on adds /settings, seven revisioned preference controls, workspace-scoped inventories and swarm request review while retaining the active Home context. CFG02 adds native Qt settings, preferences, model/tool inventories and swarm grant review directly over existing APIs, independent of Next.js.",
@@ -6699,8 +6711,8 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_metadata_filters_and_details_use_real_bounded_files",
-          "sha256": "1db5bc20741f340e391724e23e1bfcecbd27f3cc72b3c458a870b85751cca4cf",
-          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. Dev30 reviewed source tracks the release work and retains the stated qualification scope."
+          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "basis": "Actual Qt interaction with temporary metadata and a fixture HTTP transport. GUI-thread deferred deletion now completes before fixture references reach later background garbage collection. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The Qt suite additionally verifies dock, float, hide, reopen, restart restoration and reset while retaining the existing inventory controls."
         },
         {
           "path": "tests/integration/test_desktop_settings.py",
@@ -6717,8 +6729,8 @@
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
           "symbol": "test_native_inventory_profile_review_save_and_disable",
-          "sha256": "1db5bc20741f340e391724e23e1bfcecbd27f3cc72b3c458a870b85751cca4cf",
-          "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart. Dev30 reviewed source tracks the release work and retains the stated qualification scope."
+          "sha256": "ddd1f44f45802cabca4cbe33353ba04c32d3d6f7cd09a69becccde03da30a2da",
+          "basis": "Actual isolated Qt interaction with temporary profile files and a synthetic HTTP transport; explicit approval, save and disable, without a real service restart. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The Qt suite additionally verifies dock, float, hide, reopen, restart restoration and reset while retaining the existing inventory controls."
         }
       ],
       "assessment": "The native GUI reports directory model declarations and shard presence, plus Python dependency and command names, without promoting those observations to runtime readiness or permission. Dev27 adds an operator-selected managed-service inventory profile and native Home review/save/disable controls. Concurrent service/profile changes invalidate the reviewed selection.",
@@ -73174,13 +73186,13 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "32e17fda6ba680ca0e379811318de6e126546c4a5acc4807689988c1837a5613",
+      "sha256": "0b05dcdb170d4a302af31385751b14ed7784f0c7abd4619e15dba3673ad4c4b0",
       "families": [
         "frontend",
         "recovery"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Native checked research can now interrupt the same scoped Home run and inspect linked job receipts; installed cross-client acceptance remains separate. Qt and the browser can page through saved runs using the same metadata-only owner-scoped endpoint. No further runtime qualification is implied.",
+      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. CFG02 adds native Qt settings, inventories and reviewed swarm control through existing APIs; remote and assistive-technology qualification remain separate. CFG03 adds revisioned live workspace editing and protected native worker drain/restart; installed-host and remote-runtime acceptance remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Native checked research can now interrupt the same scoped Home run and inspect linked job receipts; installed cross-client acceptance remains separate. Qt and the browser can page through saved runs using the same metadata-only owner-scoped endpoint. No further runtime qualification is implied. The native workspace now supports persistent dock layouts, and its checked-research panel attaches exact citation specifications and saves scoped stage guidance. Native source browsing and installed cross-client acceptance remain open.",
       "narrative": [
         {
           "locator": "line:1-26",
@@ -73219,7 +73231,15 @@
           ]
         },
         {
-          "locator": "line:56-82",
+          "locator": "line:56-66",
+          "sha256": "0cdb52ac612feb9fb884775e25d372b5473365291b4d324d3483a3fa72ba7b7f",
+          "families": [
+            "frontend",
+            "recovery"
+          ]
+        },
+        {
+          "locator": "line:67-93",
           "sha256": "4f98f245acc9469beb79934199d2f328796676a5d59cb5f531eeb40a56ba889b",
           "excerpt": "## Python desktop workbench parity\n\n**In progress under U13.** Bring the Python Qt client up to the web workbench's\nsupported operator workflows using the same ",
           "families": [
@@ -73230,8 +73250,8 @@
           ]
         },
         {
-          "locator": "line:83-97",
-          "sha256": "0ebcd8623af37be491fca1c0a6ee07718bba3198f6eb54149cf122525f96bc8e",
+          "locator": "line:94-108",
+          "sha256": "b778f99a30d950dbe4ee8dc4dad5290b49be5e21e7b734a637e383853b0101fe",
           "families": [
             "frontend",
             "reasoning",
@@ -73240,8 +73260,18 @@
           ]
         },
         {
-          "locator": "line:98-110",
-          "sha256": "120bed75a31d3e2ebc9b64fd2fb03859bdd6dc62b3dbf738959ad4d3bc71c618",
+          "locator": "line:109-122",
+          "sha256": "8479607ad48649b6ce4ae8a86d3cfd68bcf84a8ee7a4831f9f8faf66cef264eb",
+          "families": [
+            "frontend",
+            "reasoning",
+            "research",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:123-143",
+          "sha256": "e7625d1a6c0e2b3780df6a0a182eb9512305c5af3aa9feae6475dbe35a53f768",
           "families": [
             "frontend",
             "reasoning",

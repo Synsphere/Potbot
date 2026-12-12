@@ -53,6 +53,17 @@ a stale WSL operator from intermittently calling a dead custody transport.
 5. Keep API/view-model contracts shared with Next.js so remote and native clients
    cannot silently diverge.
 
+### Arrange native windows
+
+Workspace navigation, settings and inventories, checked research, startup
+status, and the applications panel are independent Qt panes. Drag a title bar
+to move or tab a pane, or double-click it to switch between docked and floating.
+The **Window** menu can reopen a hidden pane, undock or redock it, and place it
+on any edge. Closing one pane does not close the workspace or interrupt a run.
+Potbot remembers the layout locally. Use **Window → Reset window layout** to
+restore the original positions and visibility. This changes only window layout,
+not saved runs, workspace settings, or backend services.
+
 ## Python desktop workbench parity
 
 **In progress under U13.** Bring the Python Qt client up to the web workbench's
@@ -93,7 +104,7 @@ command. Qt never resends the interruption automatically.
 This increment needs no migration or new API. Rollback reverts the native
 client control only; the existing web control and saved run state are unchanged.
 Offscreen Qt tests exercise confirmation and recovery with a fixture transport.
-Evidence selection and installed cross-client acceptance remain separate work.
+Native source browsing and installed cross-client acceptance remain separate work.
 
 ### Browse saved checked-research runs
 
@@ -108,3 +119,25 @@ Both clients use a read-only endpoint backed by the existing checked-run table
 and owner index. The listing returns only run IDs, creation times, states, and
 stage indexes. No migration is required. Rolling back the history controls
 does not change stored runs; inspection by an exact run ID remains available.
+
+### Attach citations and guide a stage in Qt
+
+Load a checked-research plan and choose **Edit citations**. Paste the same
+`evidence_citations` JSON object used by the web workbench: the repository
+snapshot ID, an explicit hosted-disclosure choice, and one to four exact
+citation specifications. Applying the selection changes only the in-memory
+draft. **Start run** still shows the complete plan for approval, and Home
+still verifies the cited artifacts, ownership, task revision, and disclosure.
+This editor does not fetch sources or invent citation records.
+
+On an active critique or synthesis stage with no allocated job, enter one
+constraint per line and choose **Save stage guidance**. Unsaved guidance blocks
+**Advance stage**; clear the editor if you do not want to send it. Saved guidance
+is shown with the stage, and a lost reply requires inspection before another
+command. Saving guidance does not start inference. Both controls reuse existing
+APIs and require no migration. Reverting the Qt controls preserves saved runs.
+
+The stage tree distinguishes the first model named in the plan from the
+selected model. It shows held and canary-only choices, and the digest of the
+reviewed study when the controller used one to select a model. A retained study
+does not itself authorize a model change.

@@ -14,6 +14,7 @@ from urllib.parse import urlencode
 from uuid import uuid4
 
 from potbot.controller.reasoning_step_selection import workflow_identity
+from potbot.controller.routed_reasoning_evidence import citation_selection
 from potbot.desktop_settings_client import (
     NativeConnection,
     NativeSettingsError,
@@ -30,7 +31,7 @@ from potbot.desktop_settings_client import (
     load_native_clients,
 )
 from potbot.desktop_state import WEB_UI_URL
-from potbot.domain.serialization import content_hash
+from potbot.domain.serialization import canonical_json, content_hash
 
 ROLES = ("hypothesis_generator", "critic", "synthesizer")
 STAGE_LABELS = ("Generate hypotheses", "Critique hypotheses", "Synthesize answer")
@@ -65,6 +66,8 @@ class ResearchStage:
     reason: str
     candidates: tuple[tuple[str, str], ...]
     receipt: tuple[str, str] | None
+    preferred: tuple[str, str] | None = None
+    study_sha256: str | None = None
 
 
 @dataclass(frozen=True)
@@ -96,6 +99,7 @@ class ResearchRun:
     decision_id: str | None = None
     check_job_id: str | None = None
     job_id: str | None = None
+    guidance: tuple[str, ...] = ()
 
     @property
     def can_advance(self) -> bool:
@@ -104,6 +108,14 @@ class ResearchRun:
     @property
     def can_interrupt(self) -> bool:
         return self.state == "active"
+
+    @property
+    def can_guide(self) -> bool:
+        return (
+            self.state == "active"
+            and self.stage_index in (1, 2)
+            and not any((self.decision_id, self.check_job_id, self.job_id, self.guidance))
+        )
 
     @property
     def workbench_url(self) -> str:
@@ -116,8 +128,27 @@ def _receipt(value: Any) -> tuple[str, str]:
     return _uuid(row["decision_id"]), _hash(row["output_sha256"])
 
 
+def _guidance(value: Any) -> tuple[str, ...]:
+    if (
+        not isinstance(value, (list, tuple))
+        or not 1 <= len(value) <= 4
+        or any(
+            not isinstance(item, str)
+            or not item.isprintable()
+            or item.strip() != item
+            or not 1 <= len(item.encode()) <= 256
+            for item in value
+        )
+        or len(set(value)) != len(value)
+    ):
+        raise ValueError
+    return tuple(value)
+
+
 def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None) -> ResearchStage:
     model = reason = ""
+    preferred: tuple[str, str] | None = None
+    study = None
     if history is not None:
         row = _object(history)
         if row["step"] != role:
@@ -140,6 +171,10 @@ def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None
             if identity in seen:
                 raise ValueError
             seen.add(identity)
+            if preferred is None:
+                # The backend retains these candidates in original plan order,
+                # even when it selects a later available alternative.
+                preferred = (name, status)
             if identity == selected and status == "available":
                 selected_model = name
             elif identity != selected:
@@ -148,8 +183,11 @@ def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None
             raise ValueError
         model = selected_model
         if "learning" in row:
-            reason = _choice(_object(row["learning"])["reason"], SELECTION_REASONS)
-    return ResearchStage(model, reason, tuple(candidates), receipt)
+            learning = _object(row["learning"])
+            reason = _choice(learning["reason"], SELECTION_REASONS)
+            if reason == "signed_protected_study":
+                study = _hash(_object(learning["protected_study"])["study_sha256"])
+    return ResearchStage(model, reason, tuple(candidates), receipt, preferred, study)
 
 
 @dataclass(frozen=True)
@@ -171,6 +209,8 @@ def _validate_plan(raw: bytes) -> None:
         raise ValueError
     if "workflow_step" in plan:
         workflow_identity(plan["workflow_step"])
+    if "evidence_citations" in plan:
+        citation_selection(plan["evidence_citations"])
     stages = plan["stages"]
     if not isinstance(stages, list) or len(stages) != len(ROLES):
         raise ValueError
@@ -200,6 +240,21 @@ def load_research_plan(path: Path) -> ReviewedResearchPlan:
         return ReviewedResearchPlan(path.name, raw)
     except (OSError, KeyError, TypeError, ValueError, RecursionError):
         raise NativeSettingsError("plan") from None
+
+
+def plan_with_citations(plan: ReviewedResearchPlan, text: str) -> ReviewedResearchPlan:
+    """Create a new review draft from exact citation specs; this performs no I/O."""
+    try:
+        raw = text.encode("utf-8")
+        if not 1 <= len(raw) <= 8192:
+            raise ValueError
+        selection = citation_selection(_json(raw))
+        draft = _object(_json(plan.raw)) | {"evidence_citations": selection}
+        updated = canonical_json(draft).encode("utf-8")
+        _validate_plan(updated)
+        return ReviewedResearchPlan(plan.name, updated)
+    except (KeyError, TypeError, ValueError, RecursionError):
+        raise NativeSettingsError("citations") from None
 
 
 class CheckedResearchClient:
@@ -305,6 +360,22 @@ class CheckedResearchClient:
             raise NativeSettingsError("conflict")
         return self._checkpoint(run.run_id, "interrupt", b'{"confirm":true}')
 
+    def guide(self, run: ResearchRun, constraints: tuple[str, ...]) -> ResearchRun:
+        self._require_owner(run)
+        if not run.can_guide:
+            raise NativeSettingsError("conflict")
+        try:
+            constraints = _guidance(constraints)
+        except ValueError:
+            raise NativeSettingsError("guidance") from None
+        body = canonical_json(
+            {"confirm": True, "expected_stage": run.stage_index, "constraints": constraints}
+        ).encode()
+        observed = self._checkpoint(run.run_id, "guide", body)
+        if observed.stage_index <= run.stage_index and observed.guidance != constraints:
+            raise NativeSettingsError("invalid_response")
+        return observed
+
     def _require_owner(self, run: ResearchRun) -> None:
         if run.workspace_id != self.connection.workspace_id or run.principal_id != self.principal:
             raise NativeSettingsError("scope")
@@ -312,7 +383,7 @@ class CheckedResearchClient:
     def _checkpoint(
         self,
         run_id: str,
-        action: Literal["start", "advance", "interrupt"] | None = None,
+        action: Literal["start", "advance", "interrupt", "guide"] | None = None,
         body: bytes | None = None,
     ) -> ResearchRun:
         try:
@@ -347,6 +418,13 @@ class CheckedResearchClient:
                 _choice(status["token_limit"], TOKEN_LIMIT) if "token_limit" in status else None
             )
             if token_limit and state != "active":
+                raise ValueError
+            guidance = (
+                _guidance(status["operator_constraints"])
+                if "operator_constraints" in status
+                else ()
+            )
+            if guidance and index not in (1, 2):
                 raise ValueError
             error = status["error_code"]
             if error is not None and not re.fullmatch(r"[a-z][a-z0-9_]{0,79}", _text(error, 80)):
@@ -390,6 +468,7 @@ class CheckedResearchClient:
                 decision,
                 check_job,
                 job,
+                guidance,
             )
         except (KeyError, TypeError, ValueError, RecursionError):
             raise NativeSettingsError("invalid_response") from None
@@ -439,12 +518,14 @@ def create_checked_research_widget(
         "advance": "Advancing the checked stage…",
         "interrupt": "Requesting interruption…",
         "history": "Reading saved runs…",
+        "guide": "Saving stage guidance…",
     }
     errors = {
         "run_id": "Enter a valid run ID.",
         "scope": "This run is unavailable in the local workspace.",
         "configuration": "The local Home workspace is not configured.",
         "plan": "Choose an unambiguous UTF-8 JSON plan of up to 32 KiB with three ordered stages.",
+        "guidance": "Enter one to four distinct lines of up to 256 UTF-8 bytes each.",
         "setup": "Local operator approval to advance research is unavailable.",
         "rejected": "Home rejected the research command. Review the selected plan or inspect the run.",
         "invalid_response": "Home returned inconsistent run evidence. Refresh to inspect again.",
@@ -506,6 +587,8 @@ def create_checked_research_widget(
             actions = QHBoxLayout()
             self.load_plan = QPushButton("Load plan…")
             self.load_plan.setObjectName("loadCheckedResearchPlan")
+            self.citations = QPushButton("Edit citations…")
+            self.citations.setObjectName("editCheckedResearchCitations")
             self.plan_name = QLabel()
             self.plan_name.setTextFormat(Qt.TextFormat.PlainText)
             self.plan_name.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
@@ -516,6 +599,7 @@ def create_checked_research_widget(
             self.interrupt_button = QPushButton("Interrupt run")
             self.interrupt_button.setObjectName("interruptCheckedResearch")
             actions.addWidget(self.load_plan)
+            actions.addWidget(self.citations)
             actions.addWidget(self.plan_name, 1)
             actions.addWidget(self.start_button)
             actions.addWidget(self.advance_button)
@@ -527,6 +611,15 @@ def create_checked_research_widget(
             self.notice.setTextFormat(Qt.TextFormat.PlainText)
             self.notice.setWordWrap(True)
             layout.addWidget(self.notice)
+
+            self.guidance_editor = QPlainTextEdit()
+            self.guidance_editor.setPlaceholderText("One constraint per line, up to four.")
+            self.guidance_editor.setAccessibleName("Stage guidance")
+            self.guidance_editor.setFixedHeight(72)
+            self.guide_button = QPushButton("Save stage guidance")
+            self.guide_button.setObjectName("saveCheckedResearchGuidance")
+            layout.addWidget(self.guidance_editor)
+            layout.addWidget(self.guide_button)
 
             self.stages = QTreeWidget()
             self.stages.setObjectName("checkedResearchStages")
@@ -548,9 +641,12 @@ def create_checked_research_widget(
             self.timer.timeout.connect(self._finish)
             self.new_id.clicked.connect(lambda: self.run_id.setText(str(uuid4())))
             self.load_plan.clicked.connect(self._load_plan)
+            self.citations.clicked.connect(self._edit_citations)
             self.start_button.clicked.connect(self._start_run)
             self.advance_button.clicked.connect(self._advance)
             self.interrupt_button.clicked.connect(self._interrupt)
+            self.guidance_editor.textChanged.connect(self._controls)
+            self.guide_button.clicked.connect(self._save_guidance)
             self.inspect.clicked.connect(self._inspect)
             self.history_load.clicked.connect(lambda: self._load_history())
             self.history_older.clicked.connect(self._older_runs)
@@ -562,6 +658,7 @@ def create_checked_research_widget(
 
         def _clear(self) -> None:
             self.run = None
+            self.guidance_editor.clear()
             self.stages.clear()
             self.answer.clear()
             self.answer.hide()
@@ -581,6 +678,7 @@ def create_checked_research_widget(
             self.run_id.setEnabled(not busy)
             self.new_id.setEnabled(not busy)
             self.load_plan.setEnabled(not busy)
+            self.citations.setEnabled(not busy and self.plan is not None and self.run is None)
             self.inspect.setEnabled(ready)
             self.history_load.setEnabled(not busy)
             self.history_runs.setEnabled(not busy and self.history_runs.count() > 0)
@@ -593,7 +691,17 @@ def create_checked_research_widget(
             self.open_web.setEnabled(self.run is not None and not busy)
             self.start_button.setEnabled(may_mutate and self.plan is not None and self.run is None)
             self.advance_button.setEnabled(
-                may_mutate and self.run is not None and self.run.can_advance
+                may_mutate
+                and self.run is not None
+                and self.run.can_advance
+                and not (self.run.can_guide and self.guidance_editor.toPlainText())
+            )
+            can_guide = self.run is not None and self.run.can_guide
+            self.guidance_editor.setVisible(can_guide)
+            self.guidance_editor.setEnabled(may_mutate)
+            self.guide_button.setVisible(can_guide)
+            self.guide_button.setEnabled(
+                may_mutate and can_guide and bool(self.guidance_editor.toPlainText())
             )
             self.interrupt_button.setEnabled(
                 may_mutate and self.run is not None and self.run.can_interrupt
@@ -610,6 +718,79 @@ def create_checked_research_widget(
                 self.plan_name.clear()
                 self.plan_name.setToolTip("")
                 self._dispatch("load", lambda: load_research_plan(Path(path)))
+
+        def _edit_citations(self) -> None:
+            draft = self.plan
+            if not self.citations.isEnabled() or draft is None:
+                return
+            dialog = QDialog(self)
+            dialog.setWindowTitle("Attach exact research citations")
+            layout = QVBoxLayout(dialog)
+            instructions = QLabel(
+                "Paste the evidence_citations JSON object: repository_state_id, "
+                "allow_hosted_disclosure, and one to four exact citation specs. "
+                "Home verifies their sources and byte ranges when the plan starts."
+            )
+            instructions.setWordWrap(True)
+            layout.addWidget(instructions)
+            editor = QPlainTextEdit()
+            editor.setAccessibleName("Exact citation selection JSON")
+            existing = _object(_json(draft.raw)).get("evidence_citations")
+            if existing is not None:
+                editor.setPlainText(json.dumps(existing, ensure_ascii=False, indent=2))
+            layout.addWidget(editor)
+            error = QLabel()
+            error.setWordWrap(True)
+            layout.addWidget(error)
+            buttons = QDialogButtonBox(
+                QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+            )
+            buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Apply to draft")
+            layout.addWidget(buttons)
+
+            def apply() -> None:
+                try:
+                    updated = plan_with_citations(draft, editor.toPlainText())
+                except NativeSettingsError:
+                    error.setText(
+                        "Use a valid selection of one to four distinct citations with an explicit disclosure choice."
+                    )
+                    return
+                if self.plan is draft and self.citations.isEnabled():
+                    self.plan = updated
+                    self.notice.setText(
+                        "Citations added to the draft. Review the exact plan before starting."
+                    )
+                dialog.accept()
+
+            buttons.accepted.connect(apply)
+            buttons.rejected.connect(dialog.reject)
+            dialog.resize(620, 360)
+            dialog.exec()
+            dialog.deleteLater()
+
+        def _save_guidance(self) -> None:
+            run = self.run
+            if run is None or not self.guide_button.isEnabled():
+                return
+            try:
+                constraints = _guidance(self.guidance_editor.toPlainText().split("\n"))
+            except ValueError:
+                self.notice.setText(errors["guidance"])
+                return
+            answer = QMessageBox.question(
+                self,
+                "Save stage guidance",
+                "Save these exact constraints? Advancing the stage may disclose them to the configured model.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if (
+                answer == QMessageBox.StandardButton.Yes
+                and self.run is run
+                and self.guide_button.isEnabled()
+            ):
+                self._dispatch("guide", lambda: client_loader().guide(run, constraints))
 
         def _inspect(self) -> None:
             if self.inspect.isEnabled():
@@ -761,12 +942,13 @@ def create_checked_research_widget(
                 self.plan_name.setToolTip(value.name)
                 self.notice.setText("Review the selected plan when starting the run.")
             else:
-                if action in {"start", "advance", "interrupt"} and error not in {
+                if action in {"start", "advance", "interrupt", "guide"} and error not in {
                     "setup",
                     "plan",
                     "configuration",
                     "run_id",
                     "rejected",
+                    "guidance",
                 }:
                     self.unconfirmed.add(identity)
                 if action == "inspect" and self.run is not None:
@@ -779,7 +961,10 @@ def create_checked_research_widget(
             self._controls()
 
         def _display(self, run: ResearchRun) -> None:
+            previous = self.run
             self.run = run
+            if previous is None or previous.stage_index != run.stage_index or run.guidance:
+                self.guidance_editor.clear()
             self.stages.clear()
             self.answer.clear()
             self.answer.hide()
@@ -801,8 +986,23 @@ def create_checked_research_widget(
                     else "Pending"
                 )
                 item = QTreeWidgetItem(self.stages, [label, status, stage.model])
+                if stage.preferred:
+                    name, availability = stage.preferred
+                    QTreeWidgetItem(
+                        item,
+                        ["First choice in plan", availability.replace("_", " ").capitalize(), name],
+                    )
                 if stage.reason:
                     QTreeWidgetItem(item, ["Selection reason", "", SELECTION_REASONS[stage.reason]])
+                if stage.study_sha256:
+                    QTreeWidgetItem(
+                        item, ["Reviewed study SHA-256", "", stage.study_sha256]
+                    ).setToolTip(2, stage.study_sha256)
+                if i == run.stage_index and run.guidance:
+                    for constraint in run.guidance:
+                        QTreeWidgetItem(item, ["Saved stage guidance", "", constraint]).setToolTip(
+                            2, constraint
+                        )
                 for model, availability in stage.candidates:
                     QTreeWidgetItem(
                         item,
@@ -827,7 +1027,11 @@ def create_checked_research_widget(
                     if identity is not None:
                         linked = QTreeWidgetItem(item, [caption, "", identity])
                         linked.setToolTip(2, identity)
-                if stage.candidates or any(identity for _, identity in checkpoint):
+                if (
+                    stage.candidates
+                    or any(identity for _, identity in checkpoint)
+                    or (i == run.stage_index and run.guidance)
+                ):
                     item.setExpanded(True)
             if run.answer is not None and run.assessment is not None:
                 self.answer_label.setText(ASSESSMENTS[run.assessment])

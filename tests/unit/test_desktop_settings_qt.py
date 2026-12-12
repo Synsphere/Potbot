@@ -20,10 +20,10 @@ if os.environ.get("POTBOT_REQUIRE_DESKTOP_TESTS") == "1":
 else:
     pytest.importorskip("PySide6", reason="Qt desktop runtime has its own required CI lane")
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QFont, QFontDatabase
+from PySide6.QtCore import QSettings, Qt, QTimer
+from PySide6.QtGui import QAction, QFont, QFontDatabase
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QListWidget, QMainWindow
+from PySide6.QtWidgets import QApplication, QDockWidget, QListWidget, QMainWindow
 
 from potbot.desktop_settings import create_settings_widget
 from potbot.desktop_settings_client import NativeConnection, NativeSettingsClient
@@ -295,6 +295,8 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
     monkeypatch.setattr(
         "potbot.instance.runtime_home", lambda root=None: tmp_path / "instance-leases"
     )
+    settings = QSettings(str(tmp_path / "layout.ini"), QSettings.Format.IniFormat)
+    monkeypatch.setattr(desktop, "_workspace_layout_settings", lambda: settings)
     factory = desktop_settings.create_settings_widget
     api, starts, errors = FixtureAPI(), [], []
     monkeypatch.setattr(
@@ -331,9 +333,26 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
             assert owned.settings_panel._section == "tools"
             capture(owned, "native-desktop-settings-shell")
             nav.setCurrentRow(nav.count() - 1)
-            assert owned.research_panel.isVisible() and not owned.settings_panel.isVisible()
+            assert owned.research_panel.isVisible() and owned.settings_panel.isVisible()
             assert owned.research_panel.start_button.isVisible()
             assert owned.research_panel.advance_button.isVisible()
+            pane = owned.findChild(QDockWidget, "workspaceDock-research")
+            toggle = owned.findChild(QAction, "workspaceFloat-research")
+            assert pane.widget() is owned.research_panel and not pane.isFloating()
+            toggle.trigger()
+            assert pane.isFloating() and pane.isVisible()
+            assert toggle.text() == "Redock pane"
+            owned.findChild(QAction, "workspaceDock-research-left").trigger()
+            assert not pane.isFloating()
+            assert owned.dockWidgetArea(pane) == Qt.DockWidgetArea.LeftDockWidgetArea
+            pane.close()
+            assert owned.isVisible() and not pane.isVisible()
+            pane.toggleViewAction().trigger()
+            assert pane.isVisible() and pane.widget() is owned.research_panel
+            toggle.trigger()
+            capture(owned, "native-desktop-dock-layout")
+            owned.close()
+            assert not pane.isVisible()
         except Exception as error:
             errors.append(error)
         finally:
@@ -352,6 +371,34 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
     assert len(starts) == 1
     assert starts[0]["open_browser"] is False
     assert isinstance(starts[0]["stop_event"], threading.Event)
+
+    def inspect_restored():
+        owned = None
+        try:
+            owned = next(
+                widget
+                for widget in QApplication.topLevelWidgets()
+                if isinstance(widget, QMainWindow) and widget.windowTitle() == "Potbot"
+            )
+            pane = owned.findChild(QDockWidget, "workspaceDock-research")
+            assert pane.isFloating() and pane.isVisible()
+            assert owned.findChild(QAction, "workspaceFloat-research").text() == "Redock pane"
+            owned.findChild(QAction, "resetWorkspaceDockLayout").trigger()
+            assert not pane.isFloating() and not pane.isVisible()
+            assert owned.findChild(QDockWidget, "workspaceDock-navigation").isVisible()
+            assert not settings.contains(desktop._DOCK_LAYOUT_KEY)
+        except Exception as error:
+            errors.append(error)
+        finally:
+            if owned:
+                dispose_qt_widgets([owned])
+            application.quit()
+
+    timer.start(6000)
+    QTimer.singleShot(200, inspect_restored)
+    assert desktop.main() == 0
+    timer.stop()
+    assert not errors, errors
 
 
 @pytest.mark.parametrize("section", ["models", "tools"])

@@ -7,6 +7,8 @@ import pytest
 
 from potbot.controller.checked_reasoning import CheckedReasoning
 from potbot.controller.routed_reasoning import RoutedReasoning
+from potbot.desktop_checked_research import CheckedResearchClient
+from potbot.desktop_settings_client import NativeConnection
 from potbot.domain.errors import RevisionConflictError
 from tests.integration import test_hosted_gateway as mock
 from tests.integration import test_routed_reasoning, test_ui_checked_reasoning
@@ -71,6 +73,25 @@ def test_guidance_racing_advance_is_checked_on_the_next_attempt(routed, monkeypa
         }
         assert client.post(path + "/guide", headers=foreign, json=guide).status_code == 404
 
+        base = "http://127.0.0.1:8765"
+
+        def transport(method, url, headers, body):
+            assert url.startswith(base + "/")
+            response = client.request(method, url.removeprefix(base), headers=headers, content=body)
+            return response.status_code, response.content
+
+        native = CheckedResearchClient(
+            NativeConnection(
+                str(routed.actor.workspace_id),
+                "Fixture Home",
+                base,
+                owner["Authorization"].removeprefix("Bearer "),
+                principal_id=str(routed.actor.principal_id),
+            ),
+            transport,
+        )
+        native_successor = native.read(str(run_id))
+        assert native_successor.can_guide
         start_check = CheckedReasoning.begin
 
         def guide_after_read(checked, *args, **kwargs):
@@ -87,7 +108,9 @@ def test_guidance_racing_advance_is_checked_on_the_next_attempt(routed, monkeypa
         assert observed["decision_id"] is None
         assert routed.runner.run_once(routed.actor, "no-unguided-check") is None
 
-        assert ok(client.post(path + "/guide", headers=owner, json=guide)) == observed
+        assert native.guide(native_successor, tuple(guide["constraints"])).guidance == tuple(
+            guide["constraints"]
+        )
         assert (
             client.post(
                 path + "/guide",

@@ -15,6 +15,15 @@ from potbot.desktop_state import WEB_UI_URL, DesktopStatus, probe_status
 from potbot.domain.errors import CapabilityUnavailableError, DomainError
 from potbot.instance import InstanceBusy, InstanceLease, StartupCancelled, request_stop
 
+_DOCK_LAYOUT_KEY = "workspace/dock-layout-v1"
+_DOCK_LAYOUT_VERSION = 1
+
+
+def _workspace_layout_settings() -> Any:
+    from PySide6.QtCore import QSettings
+
+    return QSettings(QSettings.Scope.UserScope, "Synsphere", "Potbot")
+
 
 @dataclass
 class _DesktopInterrupt:
@@ -77,7 +86,7 @@ def main() -> int:
 
 def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
     try:
-        from PySide6.QtCore import Qt, QTimer, QUrl
+        from PySide6.QtCore import QByteArray, Qt, QTimer, QUrl
         from PySide6.QtGui import QDesktopServices
         from PySide6.QtWidgets import (
             QApplication,
@@ -88,8 +97,6 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             QMainWindow,
             QPushButton,
             QSizePolicy,
-            QSplitter,
-            QStackedWidget,
             QVBoxLayout,
             QWidget,
         )
@@ -108,8 +115,14 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
         def __init__(self) -> None:
             super().__init__()
             self._starter: threading.Thread | None = None
+            self._closing = False
             self._startup_error = ""
             self._settings_backend_ready = False
+            self._layout_settings = _workspace_layout_settings()
+            self.setDockOptions(
+                QMainWindow.DockOption.AllowNestedDocks | QMainWindow.DockOption.AllowTabbedDocks
+            )
+            self._window_menu = self.menuBar().addMenu("&Window")
             self.setWindowTitle("Potbot")
             self.resize(1260, 780)
             self.setMinimumSize(860, 560)
@@ -125,7 +138,6 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             self.banner.setAlignment(Qt.AlignmentFlag.AlignCenter)
             layout.addWidget(self.banner)
 
-            scene = QSplitter(Qt.Orientation.Horizontal)
             navigation = QListWidget()
             navigation.setObjectName("workspaceNav")
             navigation.addItems(
@@ -142,8 +154,12 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 ]
             )
             navigation.setCurrentRow(0)
-            navigation.setMaximumWidth(210)
-            scene.addWidget(navigation)
+            self._add_pane(
+                "navigation",
+                "Workspace navigation",
+                navigation,
+                Qt.DockWidgetArea.LeftDockWidgetArea,
+            )
 
             content = QFrame()
             content.setObjectName("workspaceCanvas")
@@ -159,8 +175,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             explanation.setWordWrap(True)
             explanation.setObjectName("workspaceCopy")
             empty_chat = QLabel(
-                "Chat and reasoning controls will move into this native surface in the next "
-                "milestones. The complete remote interface remains available in Next.js."
+                "Use navigation or the Window menu to open native panels. "
+                "The browser workbench still provides chat and the reasoning graph."
             )
             empty_chat.setWordWrap(True)
             empty_chat.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -174,31 +190,50 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             self.research_panel = create_checked_research_widget(self)
             self.settings_panel.preferencesChanged.connect(self._apply_preferences)
             self.settings_panel.mutationBusy.connect(navigation.setDisabled)
-            pages = QStackedWidget()
-            pages.addWidget(content)
-            pages.addWidget(self.settings_panel)
-            pages.addWidget(self.research_panel)
+            settings_dock = self._add_pane(
+                "settings",
+                "Settings and inventories",
+                self.settings_panel,
+                Qt.DockWidgetArea.RightDockWidgetArea,
+            )
+            research_dock = self._add_pane(
+                "research",
+                "Checked research",
+                self.research_panel,
+                Qt.DockWidgetArea.RightDockWidgetArea,
+            )
+            settings_dock.hide()
+            research_dock.hide()
 
             def select_panel(index: int) -> None:
                 if index == 8:
-                    pages.setCurrentWidget(self.research_panel)
+                    self._reveal_pane(research_dock)
+                    return
+                if index == 2:
+                    self._reveal_pane(applications)
                     return
                 section = {3: "models", 4: "tools", 5: "swarm", 6: "overview", 7: "appearance"}.get(
                     index
                 )
-                if section is None:
-                    pages.setCurrentWidget(content)
-                else:
-                    pages.setCurrentWidget(self.settings_panel)
+                if section is not None:
+                    self._reveal_pane(settings_dock)
                     self.settings_panel.open_section(section)
 
             navigation.currentRowChanged.connect(select_panel)
-            scene.addWidget(pages)
-            scene.setStretchFactor(1, 1)
-            layout.addWidget(scene, 1)
+            navigation.itemActivated.connect(lambda item: select_panel(navigation.row(item)))
+
+            def reopen_selected() -> None:
+                index = navigation.currentRow()
+                pane = {2: applications, 8: research_dock}.get(index)
+                if pane is None and 3 <= index <= 7:
+                    pane = settings_dock
+                if pane is not None and not pane.isVisible():
+                    select_panel(index)
+
+            navigation.itemClicked.connect(reopen_selected)
+            layout.addWidget(content, 1)
             self.setCentralWidget(root)
 
-            status_dock = QDockWidget("Startup status", self)
             status_body = QWidget()
             status_layout = QVBoxLayout(status_body)
             self.status_labels: dict[str, QLabel] = {}
@@ -220,10 +255,10 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             self.web_button.clicked.connect(self._open_web)
             self.web_button.setEnabled(False)
             status_layout.addWidget(self.web_button)
-            status_dock.setWidget(status_body)
-            self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, status_dock)
+            self._add_pane(
+                "status", "Startup status", status_body, Qt.DockWidgetArea.RightDockWidgetArea
+            )
 
-            applications = QDockWidget("Workspace applications", self)
             app_body = QWidget()
             app_layout = QVBoxLayout(app_body)
             self.app_message = QLabel(
@@ -231,8 +266,22 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             )
             self.app_message.setWordWrap(True)
             app_layout.addWidget(self.app_message)
-            applications.setWidget(app_body)
-            self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, applications)
+            applications = self._add_pane(
+                "applications",
+                "Workspace applications",
+                app_body,
+                Qt.DockWidgetArea.BottomDockWidgetArea,
+            )
+
+            self._default_dock_layout = self.saveState(_DOCK_LAYOUT_VERSION)
+            self._window_menu.addSeparator()
+            reset = self._window_menu.addAction("Reset window layout")
+            reset.setObjectName("resetWorkspaceDockLayout")
+            reset.triggered.connect(self._reset_dock_layout)
+            state = self._layout_settings.value(_DOCK_LAYOUT_KEY)
+            if isinstance(state, QByteArray) and 0 < state.size() <= 65536:
+                if not self.restoreState(state, _DOCK_LAYOUT_VERSION):
+                    self._reset_dock_layout()
 
             self.setStyleSheet(native_stylesheet("dark"))
 
@@ -241,6 +290,54 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             self.timer.start(800)
             self._refresh()
 
+        @staticmethod
+        def _reveal_pane(dock: QDockWidget) -> None:
+            dock.show()
+            dock.raise_()
+            if dock.isFloating():
+                dock.activateWindow()
+
+        def _add_pane(
+            self, key: str, title: str, body: QWidget, area: Qt.DockWidgetArea
+        ) -> QDockWidget:
+            dock = QDockWidget(title, self)
+            dock.setObjectName(f"workspaceDock-{key}")
+            dock.setWidget(body)
+            self.addDockWidget(area, dock)
+            pane_menu = self._window_menu.addMenu(title)
+            pane_menu.addAction(dock.toggleViewAction())
+            toggle = pane_menu.addAction("Undock pane")
+            toggle.setObjectName(f"workspaceFloat-{key}")
+            dock.topLevelChanged.connect(
+                lambda floating: toggle.setText("Redock pane" if floating else "Undock pane")
+            )
+
+            def set_floating() -> None:
+                dock.setFloating(not dock.isFloating())
+                self._reveal_pane(dock)
+
+            toggle.triggered.connect(set_floating)
+
+            def place(target: Qt.DockWidgetArea) -> None:
+                dock.setFloating(False)
+                self.addDockWidget(target, dock)
+                self._reveal_pane(dock)
+
+            for label, target in (
+                ("Left", Qt.DockWidgetArea.LeftDockWidgetArea),
+                ("Right", Qt.DockWidgetArea.RightDockWidgetArea),
+                ("Top", Qt.DockWidgetArea.TopDockWidgetArea),
+                ("Bottom", Qt.DockWidgetArea.BottomDockWidgetArea),
+            ):
+                action = pane_menu.addAction("Dock " + label.lower())
+                action.setObjectName(f"workspaceDock-{key}-{label.lower()}")
+                action.triggered.connect(lambda _checked=False, target=target: place(target))
+            return dock
+
+        def _reset_dock_layout(self) -> None:
+            self.restoreState(self._default_dock_layout, _DOCK_LAYOUT_VERSION)
+            self._layout_settings.remove(_DOCK_LAYOUT_KEY)
+
         def _apply_preferences(self, settings: dict[str, object]) -> None:
             application = QApplication.instance()
             assert isinstance(application, QApplication)
@@ -248,6 +345,9 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             self.setStyleSheet(native_stylesheet(str(settings.get("theme", "system")), system_dark))
 
         def closeEvent(self, event: Any) -> None:
+            if self._closing:
+                super().closeEvent(event)
+                return
             if self._starter is not None and self._starter.is_alive():
                 # Preserve ownership until the setup worker acknowledges this.
                 # The shared event also covers a worker not yet inside _start.
@@ -255,6 +355,16 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 self.banner.setText("Cancelling Potbot startup…")
                 event.ignore()
                 return
+            self._closing = True
+            self._layout_settings.setValue(_DOCK_LAYOUT_KEY, self.saveState(_DOCK_LAYOUT_VERSION))
+            self._layout_settings.sync()
+            self.timer.stop()
+            # A floating dock is a top-level Qt window. Closing the workspace
+            # must also hide those windows, without persisting the teardown.
+            for pane in self.findChildren(
+                QDockWidget, options=Qt.FindChildOption.FindDirectChildrenOnly
+            ):
+                pane.hide()
             self.research_panel.close()
             self.settings_panel.close()
             super().closeEvent(event)
