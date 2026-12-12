@@ -3312,8 +3312,8 @@
         {
           "path": "src/potbot/models/hosted_catalog.py",
           "symbol": "HostedModelDirectory",
-          "sha256": "c3934f0b8bf5ebf1265c6c520ad2bb53f4ea20c1ed2bcf0511768d768e5c9eb4",
-          "basis": "Workspace-scoped provider discoveries feed the advisory model roster; compatible generation remains policy-gated."
+          "sha256": "a4f6b71a5a3412740b3b1203b7227753be3ae88c05b610082246c214a3dfd9ac",
+          "basis": "Workspace-scoped provider discoveries feed the advisory model roster; compatible generation remains policy-gated. Digest corrected to the committed LF source bytes; no change to the qualification claim."
         }
       ],
       "tests": [
@@ -3428,8 +3428,8 @@
         {
           "path": "tests/unit/test_compatible_service_roster.py",
           "symbol": "test_setup_discovery_feeds_reasoning_inference_and_benchmark",
-          "sha256": "bd1eacecb23be37e1194c883275a3eee16921df9c7c9bb2c2090e4a82f6b5e59",
-          "basis": "Local simulated service exercises the setup-to-roster flow, inference and benchmark export. No external provider was contacted."
+          "sha256": "689bc261b9bbe2b352311c1435aa05c417604f99eab249899bf139298328aa48",
+          "basis": "Local simulated service exercises the setup-to-roster flow, inference and benchmark export. No external provider was contacted. Digest corrected to the committed LF source bytes; no change to the qualification claim."
         }
       ],
       "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts.",
@@ -4630,8 +4630,8 @@
         {
           "path": "src/potbot/windows_core_runtime.py",
           "symbol": "_probe_wsl_database",
-          "sha256": "014ec87ed11b9ccfe2fc1a96ebffaa20b6af0152a0e12f546fb291e87764f976",
-          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope."
+          "sha256": "2f44de84130d8742216a233ce6e9fd6921d803bd6bd6719702514d96aae32ccf",
+          "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The managed Windows startup verifies owned WSL stop state before admitting local Xpra lease recovery; no live qualification is inferred."
         }
       ],
       "tests": [
@@ -5853,6 +5853,12 @@
           "sha256": "afbf6d5271d5c2166fdc6f770eecd03f31c38cb8c1e95b3f97d4425fadbca2ab",
           "symbol_sha256": "32a6694529890842ac3046511f36799ed9792feb943806ec41b4176d20fa7eed",
           "basis": "Quarantines expired dispatched runs and preserves indeterminate send/accounting evidence. T05-B/R7.1 current-source review: Preflights every configured provider wire route before run or budget admission, then reconstructs the complete admitted provider/metadata sequence for both dispatch and independent audit; PubMed IDs come only from retained ESearch bytes. Reservations include adapter interval floors and the possible second PubMed call."
+        },
+        {
+          "path": "src/potbot/tools/xpra_lease_recovery.py",
+          "symbol": "recover_stopped_xpra_leases",
+          "sha256": "0df5c4e368c42c738706ea9b2faf5e9a5362b1f353bb725d8a207d4655a5fa6a",
+          "basis": "Local Xpra process-scope recovery retains a durable receipt and does not replay unknown work."
         }
       ],
       "tests": [
@@ -5973,6 +5979,12 @@
           "sha256": "efa9b31c5ad9dfd475800893833c12ec843299030be440153fd3a14050d6ab87",
           "symbol_sha256": "8c3c61def580827e6a0eb9153c1ee38329c41375addc89a6ec0fd8f232a3c234",
           "basis": "Rotated setup and stale task state do not revoke ordinary cancellation authority."
+        },
+        {
+          "path": "tests/unit/test_xpra_lease_recovery.py",
+          "symbol": "test_managed_finalization_recovers_before_repin_and_refuses_a_live_owner",
+          "sha256": "dd1838a5b6e68959c3ecd52ca88b1bf63cfcef230e3036eb158da06aa534dfc7",
+          "basis": "An isolated Linux SQLite and flock fixture checks proof-gated recovery before repinning, not live installed qualification."
         }
       ],
       "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. U04-X follow-on: closes the supported executable-maintenance recovery path with signed fencing and independent native readback, including lost repin/release acknowledgments and unchanged held failed-postflight outcomes. It does not infer that a live child stopped or permit test replay. U04-Q follow-on: reconciles only retained prepared actions, frozen input bytes, actual result artifacts and stopped receipts. Recovery cannot relabel older execution under changed runtime, profile, source or storage identities or displace a newer latest attempt/report. U04-S follow-on: replays retained command receipts and refuses repeated native claims while fencing changed task, model/profile, source and owner identities. U04-T follow-on: recovers original check and launch receipts after expiry or context change, keeps uncertain browser requests exact, and permits owned cancellation even if positive binding evidence is lost. T05-A follow-on: retains original mutation bodies and keys, permits read/cancel after damaged positive evidence, and quarantines lost dispatched attempts with truthful resource uncertainty. T05-B/R7.1 follow-on: Retains original steering source components and exact known dispatch outcomes across interruptions without treating stop acknowledgement as remote cancellation.",
@@ -67514,7 +67526,7 @@
     },
     {
       "path": "docs/hosted-providers.md",
-      "sha256": "0303fa1f954e94f2156d6d2b2b31317f4572b5bdcdf0d91bff8c6587a4179c52",
+      "sha256": "fa00868bb6efffa7e69a957c2c20b9eeba00dcd0d63d261ed20661859a227bca",
       "families": [
         "models"
       ],
@@ -73314,22 +73326,30 @@
     },
     {
       "path": "docs/implementation/one-click-startup.md",
-      "sha256": "d727f7bcd1baacd21919aa7a106e68e6ea37f428b7bce30b8cffe1076de7def4",
+      "sha256": "0570edf4850090813602e1e4776ccff5cc06a1fe325ada716c6fc5d4410a91a8",
       "families": [
         "recovery",
         "downloads",
         "models"
       ],
       "disposition": "implemented_contract_with_separate_runtime_gates",
-      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The guide documents a bounded PostgreSQL recovery wait without resetting the existing cluster.",
+      "assessment": "24 November source/plan review: this supported increment reuses the existing authorities. Declared host/provider/fault acceptance and broader programme qualification remain separate; no live deployment is established by source or fixture tests. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. The guide documents a bounded PostgreSQL recovery wait without resetting the existing cluster. Windows/WSL can release stopped local Xpra leases using host stop or kernel boot evidence without modifying the original audit or replaying work.",
       "narrative": [
         {
-          "locator": "line:1-78",
-          "sha256": "cd8c56e812e4a7dbae7da60ab1ea9bb948bc581f4a96b96689cb42f2ed56e93a",
+          "locator": "line:1-79",
+          "sha256": "d727f7bcd1baacd21919aa7a106e68e6ea37f428b7bce30b8cffe1076de7def4",
           "families": [
             "recovery",
             "downloads",
             "models"
+          ]
+        },
+        {
+          "locator": "line:80-97",
+          "sha256": "ef9f69b2d06e6aa66392dba519773ff3ebb1bc21c0d952de8d26a8a3caa7997a",
+          "excerpt": "## Recover a stopped Windows/WSL application lease\n\nAn interrupted Bash terminal or controlled browser can leave an Xpra workspace\nlease held even after its pro",
+          "families": [
+            "recovery"
           ]
         }
       ]

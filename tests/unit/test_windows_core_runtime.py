@@ -30,6 +30,68 @@ from potbot.windows_core_runtime import (
 )
 
 
+@pytest.mark.parametrize(
+    "names,running", [("Ubuntu\n", False), ("\ufeffPOTBOT-SynOperator\r\n", True)]
+)
+def test_cold_stop_observation_checks_owned_registration_before_and_after(
+    monkeypatch, names, running
+):
+    from types import SimpleNamespace
+
+    from potbot import windows_core_runtime as core
+    from potbot.syn_release import host
+
+    receipt = {"state": "ready", "registration_id": "owned"}
+    registration = host.WslRegistration("owned", Path("owned"), 2)
+    calls = []
+
+    def verify(selected, record):
+        calls.append((selected, record))
+        assert record == receipt
+        return selected
+
+    manager = SimpleNamespace(
+        wsl="wsl.exe", _read_receipt=lambda: dict(receipt), _require_registration=verify
+    )
+    monkeypatch.setattr(host, "_registered_distro", lambda: registration)
+
+    def check_status(argv, *, timeout):
+        assert calls == [(registration, receipt)]
+        assert timeout == 15
+        if argv == ["wsl.exe", "--list", "--quiet"]:
+            return "Ubuntu\nPotbot-SynOperator\n"
+        assert argv == ["wsl.exe", "--list", "--running", "--quiet"]
+        return names
+
+    monkeypatch.setattr(host, "run_host", check_status)
+    assert core._owned_distribution_running(manager) is running
+    assert calls == [(registration, receipt)] * 2
+
+
+def test_unrecognized_wsl_status_does_not_confirm_stop(monkeypatch):
+    from types import SimpleNamespace
+
+    from potbot import windows_core_runtime as core
+    from potbot.domain.errors import CapabilityUnavailableError
+    from potbot.syn_release import host
+
+    manager = SimpleNamespace(
+        wsl="wsl.exe",
+        _read_receipt=lambda: {"state": "ready", "registration_id": "owned"},
+        _require_registration=lambda selected, _record: selected,
+    )
+    monkeypatch.setattr(host, "_registered_distro", lambda: "owned")
+    monkeypatch.setattr(
+        host,
+        "run_host",
+        lambda argv, **_kw: (
+            "Potbot-SynOperator\n" if argv[2] == "--quiet" else "Unexpected status text\n"
+        ),
+    )
+    with pytest.raises(CapabilityUnavailableError, match="Cannot verify"):
+        core._owned_distribution_running(manager)
+
+
 def test_windows_core_runtime_forwards_only_scoped_runtime_secrets(monkeypatch) -> None:
     from potbot.syn_release import host
 

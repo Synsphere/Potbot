@@ -23,7 +23,12 @@ from typing import Any, TypedDict
 from uuid import UUID
 
 from potbot.core_runtime import UI_BROWSER_ORIGINS
-from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
+from potbot.domain.errors import (
+    CapabilityUnavailableError,
+    InvalidInputError,
+    ScopeDeniedError,
+    StateMismatchError,
+)
 from potbot.tools.temporary import TemporaryDirectory
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 from potbot.tools.xpra_seamless import XPRA_STARTUP_TIMEOUT
@@ -717,6 +722,11 @@ def _activate_workspace_image_pin(
 def _finalize(args: argparse.Namespace) -> int:
     if os.geteuid() == 0:
         raise CapabilityUnavailableError("Final core runtime ownership must be unprivileged")
+    with _core_runtime_lock():
+        return _finalize_owned(args)
+
+
+def _finalize_owned(args: argparse.Namespace) -> int:
     from potbot.persistence.database import _identifier
 
     workspace, principal = UUID(args.workspace_id), UUID(args.principal_id)
@@ -748,14 +758,39 @@ def _finalize(args: argparse.Namespace) -> int:
         "controller_ledger": private / "leases.sqlite",
     }
     ledger = WorkspaceLeaseLedger(paths["controller_ledger"], workspace_home=home)
-    _activate_workspace_image_pin(
-        ledger,
-        workspace,
-        image_digest=image_digest,
-        image_source=image_source,
-        rootfs=rootfs,
-        qualification=qualification,
-    )
+    if ledger.held_xpra_leases(workspace, principal):
+        from potbot.tools.xpra_lease_recovery import recover_stopped_xpra_leases
+
+        monitor = _monitor_environment()
+        recovered = recover_stopped_xpra_leases(
+            ledger,
+            workspace,
+            principal,
+            worker_cgroups=Path(monitor["POTBOT_OPERATOR_CGROUP_ROOT"]),
+            distro_was_stopped=args.cold_xpra_recovery,
+        )
+        for generation in recovered:
+            print(
+                f"[Potbot WSL] Reconciled stopped Xpra application lease {generation}",
+                file=sys.stderr,
+            )
+    try:
+        _activate_workspace_image_pin(
+            ledger,
+            workspace,
+            image_digest=image_digest,
+            image_source=image_source,
+            rootfs=rootfs,
+            qualification=qualification,
+        )
+    except StateMismatchError:
+        held = ledger.held_xpra_leases(workspace, principal)
+        if held:
+            raise StateMismatchError(
+                f"Xpra application lease {held[0].lease.generation} is held; "
+                "stop Potbot normally so Windows can verify the owned WSL distro has stopped, then start it again."
+            ) from None
+        raise
 
     entrypoints = {}
     if getattr(args, "image_variant", "system-v1") == "pixelcue-v1":
@@ -940,6 +975,14 @@ def _prepare(args: argparse.Namespace) -> int:
     _ensure_directory(home / ".tmp", service.pw_uid, service.pw_gid, 0o700)
 
     _qualification_stage("finalize")
+    # runuser does not start a logind session. Provision the ordinary systemd
+    # user runtime directory before taking the same lock as the live core.
+    runtime = Path(f"/run/user/{service.pw_uid}")
+    if not runtime.is_dir():
+        _run(
+            ["/usr/bin/systemctl", "start", f"user-runtime-dir@{service.pw_uid}.service"],
+            timeout=30,
+        )
     command = [
         "/usr/sbin/runuser",
         "-u",
@@ -985,6 +1028,7 @@ def _prepare(args: argparse.Namespace) -> int:
         str(ai),
         "--ai-past",
         str(past),
+        *(["--cold-xpra-recovery"] if args.cold_xpra_recovery else []),
     ]
     result = subprocess.run(
         command,
@@ -1003,6 +1047,8 @@ def _prepare(args: argparse.Namespace) -> int:
                     flush=True,
                 )
         raise CapabilityUnavailableError("Required WSL core-runtime finalize command failed")
+    if result.stderr.strip():
+        print(result.stderr[-16384:].rstrip(), file=sys.stderr, flush=True)
     _qualification_stage("complete")
     print(result.stdout.strip())
     return 0
@@ -1297,6 +1343,7 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
             "POTBOT_OPERATOR_MOUNTS_SHA256": attachment.mounts_sha256,
             "POTBOT_OPERATOR_SCOPED_LAUNCHER": str(SCOPED_SOCKET),
             "POTBOT_GUI_AUDIT_REQUIRED": "1",
+            "POTBOT_MANAGED_WSL_XPRA": "1",
             "POTBOT_XPRA_LOG_ROOT": str(private / "xpra-logs"),
             "POTBOT_XPRA_SHA256": data["xpraSha256"],
             "POTBOT_XPRA_BRIDGE_TOKEN": token,
@@ -1398,6 +1445,7 @@ def main(argv: list[str] | None = None) -> int:
     prepare.add_argument("--source-sha256", required=True)
     prepare.add_argument("--consumer-commit", required=True)
     prepare.add_argument("--image-source", required=True)
+    prepare.add_argument("--cold-xpra-recovery", action="store_true", help=argparse.SUPPRESS)
 
     finalize = commands.add_parser("finalize")
     finalize.add_argument("--workspace-id", required=True)
@@ -1419,6 +1467,7 @@ def main(argv: list[str] | None = None) -> int:
     finalize.add_argument("--shared-tools", required=True)
     finalize.add_argument("--ai-config", required=True)
     finalize.add_argument("--ai-past", required=True)
+    finalize.add_argument("--cold-xpra-recovery", action="store_true", help=argparse.SUPPRESS)
 
     run = commands.add_parser("run")
     run.add_argument("--state", required=True)
@@ -1432,6 +1481,7 @@ def main(argv: list[str] | None = None) -> int:
         return _run_core(args)
     except (
         ScopeDeniedError,
+        StateMismatchError,
         CapabilityUnavailableError,
         InvalidInputError,
         OSError,

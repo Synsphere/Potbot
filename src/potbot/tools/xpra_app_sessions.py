@@ -682,7 +682,12 @@ class XpraApplicationSupervisor:
                     operation="xpra.apps",
                     idempotency_key="xpra-" + uuid4().hex,
                 )
-                guard.start()
+                if os.environ.get("POTBOT_MANAGED_WSL_XPRA") == "1" and self.backend.scoped_worker:
+                    from potbot.tools.xpra_lease_recovery import kernel_boot_id
+
+                    guard.start(xpra_boot_id=kernel_boot_id())
+                else:
+                    guard.start()
                 self._guard = guard
             if self._guard.fenced:
                 raise StateMismatchError("workspace application lease has been fenced")

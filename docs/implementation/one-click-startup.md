@@ -76,3 +76,22 @@ repository metadata checksums. Installed native Syn/Cog operations still need
 independent host/WSL/isolation qualification and startup never grants paid
 inference access. Native installer and supervised process acceptance must still
 be exercised on Windows, Linux and macOS before describing them as qualified.
+
+## Recover a stopped Windows/WSL application lease
+
+An interrupted Bash terminal or controlled browser can leave an Xpra workspace
+lease held even after its processes exit. On managed Windows/WSL startup,
+Potbot recovers these local application leases before activating the sandbox
+image if Windows verified that its owned distro was stopped, or if the lease
+has a recorded kernel boot ID that differs from the current boot. Recovery also
+requires the guest runtime lock, empty worker scopes, and an exact workspace,
+principal, and lease match. An expired timer alone is not proof of termination.
+
+Potbot records a private receipt under the workspace controller's
+`xpra-lease-recovery` directory before releasing the lease. It retains the
+original audit files and digest; it does not claim a clean audit, undo file
+changes, or retry the old command. Other operations, live scopes, and
+unverified same-boot leases remain held. For an unverified same-boot lease,
+use the normal **Stop** and **Start** commands so Potbot can verify the owned
+distro has stopped. Never delete the lease database. An Xpra display that
+times out while starting is a separate failure from a held application lease.

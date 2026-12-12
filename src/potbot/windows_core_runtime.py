@@ -939,6 +939,36 @@ def _supervise_windows_core_runtime(python: str, state: str) -> int:
                     process.wait(timeout=5)
 
 
+def _owned_distribution_running(manager: WslOperatorHost) -> bool:
+    from potbot.syn_release.host import DISTRO, _registered_distro, run_host
+
+    # An absent or replaced registration is not evidence of a cold stop.
+    record = manager._read_receipt()
+    if record.get("state") != "ready" or not record.get("registration_id"):
+        raise StateMismatchError("Managed WSL ownership is not ready for a cold-stop check")
+    registration = manager._require_registration(_registered_distro(), record)
+    registered = run_host([manager.wsl, "--list", "--quiet"], timeout=15)
+    output = run_host([manager.wsl, "--list", "--running", "--quiet"], timeout=15)
+    after = manager._read_receipt()
+    if after.get("state") != "ready" or after.get("registration_id") != record["registration_id"]:
+        raise StateMismatchError("Managed WSL ownership changed during status check")
+    if manager._require_registration(_registered_distro(), after) != registration:
+        raise StateMismatchError("Managed WSL registration changed during status check")
+
+    def names(value: str) -> set[str]:
+        return {
+            line.strip().lstrip("\ufeff").casefold()
+            for line in value.splitlines()
+            if line.strip().lstrip("\ufeff")
+        }
+
+    known, running = names(registered), names(output)
+    # Never interpret an error or informational message as an empty runtime.
+    if DISTRO.casefold() not in known or not running <= known:
+        raise CapabilityUnavailableError("Cannot verify the owned WSL distribution is stopped")
+    return DISTRO.casefold() in running
+
+
 def _stop_owned_distribution(manager: WslOperatorHost) -> bool:
     """Stop only the registration proved by Potbot's existing host receipt.
 
@@ -1051,6 +1081,13 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
         else:
             print("[Potbot startup] WSL memory default awaits kernel maintenance", flush=True)
     manager.setup()
+    # Observe before the kernel check or bootstrap starts the distro. Never
+    # interrupt a running distro just to create a recovery opportunity.
+    try:
+        cold_xpra_recovery = not _owned_distribution_running(manager)
+    except CapabilityUnavailableError:
+        # Status unavailable supplies no stop proof; normal admission still applies.
+        cold_xpra_recovery = False
     _ensure_required_wsl_kernel(manager)
 
     staging = manager.root / "core-runtime" / source_sha
@@ -1139,6 +1176,7 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
             _head(root),
             "--image-source",
             image_source,
+            *(["--cold-xpra-recovery"] if cold_xpra_recovery else []),
         ],
         timeout=1800,
         env={**os.environ, "PATH": os.environ.get("PATH", "")},

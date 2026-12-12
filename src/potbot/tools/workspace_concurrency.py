@@ -221,6 +221,16 @@ class AccessLease:
     token: str = field(repr=False)  # Host-only capability; never expose to sandbox.
 
 
+@dataclass(frozen=True, slots=True)
+class HeldXpraLease:
+    """Private recovery snapshot, including the original audit disposition."""
+
+    lease: AccessLease
+    request: AccessRequest
+    prior_result_sha256: str | None
+    prior_boot_id: UUID | None
+
+
 class WorkspaceLeaseLedger:
     """SQLite transactions serialize leases across processes on ONE trusted host.
 
@@ -275,6 +285,11 @@ class WorkspaceLeaseLedger:
                 );
                 CREATE INDEX IF NOT EXISTS lease_scopes
                 ON leases(workspace_id,state);
+                CREATE TABLE IF NOT EXISTS xpra_lease_boots(
+                    lease_id TEXT PRIMARY KEY,
+                    boot_id TEXT NOT NULL,
+                    FOREIGN KEY(lease_id) REFERENCES leases(lease_id)
+                );
                 CREATE TABLE IF NOT EXISTS workspace_image_pins(
                     workspace_id TEXT PRIMARY KEY,
                     digest TEXT NOT NULL,
@@ -340,9 +355,16 @@ class WorkspaceLeaseLedger:
         *,
         ttl_seconds: int = 60,
         replay_existing: bool = True,
+        xpra_boot_id: UUID | None = None,
     ) -> AccessLease:
         if type(ttl_seconds) is not int or not 1 <= ttl_seconds <= 300:
             raise InvalidInputError("lease TTL must be between 1 and 300 seconds")
+        if xpra_boot_id is not None and (
+            request.operation != "xpra.apps"
+            or not isinstance(xpra_boot_id, UUID)
+            or not xpra_boot_id.int
+        ):
+            raise InvalidInputError("Only managed Xpra leases can record a kernel boot identity")
         self._validate_home_aliases(request)
         now = time.time_ns()
         with self._connect() as db:
@@ -398,6 +420,10 @@ class WorkspaceLeaseLedger:
                     now + ttl_seconds * 1_000_000_000,
                 ),
             )
+            if xpra_boot_id is not None:
+                db.execute(
+                    "INSERT INTO xpra_lease_boots VALUES (?,?)", (identifier, str(xpra_boot_id))
+                )
             row = db.execute("SELECT * FROM leases WHERE lease_id=?", (identifier,)).fetchone()
             assert row is not None
             return self._lease(row)
@@ -481,6 +507,85 @@ class WorkspaceLeaseLedger:
                 (str(workspace_id),),
             ).fetchall()
             return [dict(row) for row in rows]
+
+    def held_xpra_leases(self, workspace_id: UUID, principal_id: UUID) -> tuple[HeldXpraLease, ...]:
+        """Read held rows without expiring them or exposing their authority outside the host."""
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT leases.*, xpra_lease_boots.boot_id FROM leases "
+                "LEFT JOIN xpra_lease_boots USING(lease_id) "
+                "WHERE workspace_id=? AND actor_id=? AND operation='xpra.apps' "
+                "AND state IN ('active','indeterminate') ORDER BY generation LIMIT 2",
+                (str(workspace_id), str(principal_id)),
+            ).fetchall()
+        if len(rows) > 1:
+            raise StateMismatchError("More than one exclusive Xpra lease needs operator review")
+        held = []
+        for row in rows:
+            key = row["idempotency_key"]
+            if not re.fullmatch(r"xpra-[0-9a-f]{32}", key):
+                raise StateMismatchError(
+                    "Held Xpra lease does not match the managed application profile"
+                )
+            request = AccessRequest(
+                workspace_id,
+                principal_id,
+                "xpra.apps",
+                key,
+                "unknown",
+                (
+                    AccessResource("workspace", "*", "write"),
+                    AccessResource("shared_tool", "*", "read"),
+                ),
+                row["image_digest"],
+            )
+            if request.fingerprint != row["request_hash"] or json.loads(row["resources"]) != [
+                resource.to_dict() for resource in request.resources
+            ]:
+                raise StateMismatchError("Held Xpra lease has unexpected resource scope")
+            boot = UUID(row["boot_id"]) if row["boot_id"] is not None else None
+            held.append(HeldXpraLease(self._lease(row), request, row["result_sha256"], boot))
+        return tuple(held)
+
+    def reconcile_stopped_xpra(self, held: HeldXpraLease, *, evidence_sha256: str) -> None:
+        """Host-only CAS after positive cold-stop proof, not a TTL-based reconciliation.
+
+        An untouched active row may belong to a killed guest even before expiry.
+        The recovery owner must hold the runtime exclusion and retain stop
+        evidence before calling. This does not certify the original effect.
+        """
+        lease, request = held.lease, held.request
+        if (
+            request.operation != "xpra.apps"
+            or request.workspace_id != lease.workspace_id
+            or lease.state not in {"active", "indeterminate"}
+            or not isinstance(evidence_sha256, str)
+            or not _SHA256.fullmatch(evidence_sha256)
+        ):
+            raise InvalidInputError("Cold Xpra reconciliation requires exact retained evidence")
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            changed = db.execute(
+                "UPDATE leases SET state='reconciled',result_sha256=? WHERE lease_id=? "
+                "AND workspace_id=? AND generation=? AND token=? AND state=? AND expires_ns=? "
+                "AND operation='xpra.apps' AND actor_id=? AND request_hash=? AND result_sha256 IS ? "
+                "AND (SELECT boot_id FROM xpra_lease_boots WHERE lease_id=leases.lease_id) IS ?",
+                (
+                    evidence_sha256,
+                    lease.lease_id,
+                    str(lease.workspace_id),
+                    lease.generation,
+                    lease.token,
+                    lease.state,
+                    lease.expires_ns,
+                    str(request.actor_id),
+                    request.fingerprint,
+                    held.prior_result_sha256,
+                    str(held.prior_boot_id) if held.prior_boot_id is not None else None,
+                ),
+            ).rowcount
+            if changed != 1:
+                raise StateMismatchError("Held Xpra lease changed during cold recovery")
 
     def pin_image(
         self,

@@ -105,13 +105,21 @@ class WorkspaceLeaseGuard:
     def fenced(self) -> bool:
         return self._fenced.is_set()
 
-    def start(self) -> AccessLease:
+    def start(self, *, xpra_boot_id: UUID | None = None) -> AccessLease:
         with self._lock:
             if self.lease is not None:
                 raise StateMismatchError("lease guard has already started")
-            lease = self.ledger.claim(
-                self.request, ttl_seconds=self.ttl_seconds, replay_existing=False
-            )
+            if xpra_boot_id is None:
+                lease = self.ledger.claim(
+                    self.request, ttl_seconds=self.ttl_seconds, replay_existing=False
+                )
+            else:
+                lease = self.ledger.claim(
+                    self.request,
+                    ttl_seconds=self.ttl_seconds,
+                    replay_existing=False,
+                    xpra_boot_id=xpra_boot_id,
+                )
             if lease.state != "active":
                 raise StateMismatchError("previous tool attempt requires reconciliation")
             self.lease = lease
