@@ -48,6 +48,7 @@ class FixtureHome:
         self.lose_guide = False
         self.commands: list[tuple[str, bytes]] = []
         self.result_text = ANSWER
+        self.status_updates: dict[str, Any] = {}
         self.history_page = {
             "workspace_id": WORKSPACE,
             "principal_id": PRINCIPAL,
@@ -164,6 +165,7 @@ class FixtureHome:
                 row["token_limit"] = "retry_in_progress"
             if self.guidance:
                 row["operator_constraints"] = self.guidance
+            row.update(self.status_updates)
         return 200, json.dumps(row).encode()
 
 
@@ -177,7 +179,113 @@ def test_native_reads_the_owned_run_and_matches_the_final_receipt() -> None:
     assert observed.stages[2].preferred == ("qwen3.5:0.8b", "held")
     assert observed.stages[2].candidates == (("qwen3.5:0.8b", "held"),)
     assert observed.stages[2].receipt == (DECISION, content_hash(ANSWER))
+    assert observed.stages[2].model_history[0].performance is None
     assert observed.workbench_url.endswith(f"workspace={WORKSPACE}&run={RUN}")
+
+
+def measured_history_fixture() -> dict[str, Any]:
+    counts = {
+        "attempts": 3,
+        "tasks": 2,
+        "adopted": 3,
+        "completed_workflows": 2,
+        "fact_passes": 2,
+        "fact_failures": 0,
+        "reviewed_acceptable": 1,
+        "reviewed_regression": 0,
+        "reviewed_inconclusive": 1,
+    }
+    alternative = counts | {"policy_id": FALLBACK, "attempts": 2, "adopted": 2}
+    return {
+        "step_history": [{"step": role, "model": "qwen2.5-coder:1.5b"} for role in ROLES[:2]]
+        + [
+            counts
+            | {
+                "step": "synthesizer",
+                "model": "qwen2.5-coder:1.5b",
+                "policy_id": DECISION,
+                "review_current": True,
+                "verification_focus": None,
+                "alternatives": [alternative],
+            }
+        ],
+        "model_choices": {
+            "synthesizer": {
+                "selected_policy_id": DECISION,
+                "candidates": [
+                    {"policy_id": WORKSPACE, "model": "held-model", "status": "held"},
+                    {
+                        "policy_id": FALLBACK,
+                        "model": "qwen3.5:0.8b",
+                        "status": "available",
+                        "context_profile": "checked_facts_only_v1",
+                    },
+                    {
+                        "policy_id": DECISION,
+                        "model": "qwen2.5-coder:1.5b",
+                        "status": "available",
+                        "context_profile": "checked_facts_prepared_v1",
+                    },
+                ],
+                "learning": {
+                    "reason": "lower_reported_tokens",
+                    "sample_window": 32,
+                    "tasks": {
+                        FALLBACK: {"passed": 2, "failed": 0},
+                        DECISION: {"passed": 2, "failed": 0},
+                    },
+                    "usage_comparison": {
+                        "metric": "provider_tokens",
+                        "matched_inputs": 2,
+                        "first_total": 220,
+                        "selected_total": 175,
+                    },
+                    "scope": {"internal": "do-not-display"},
+                },
+            }
+        },
+    }
+
+
+def test_native_model_history_joins_measurements_by_policy_not_display_name() -> None:
+    service = FixtureHome()
+    service.status_updates = measured_history_fixture()
+    candidates = service.status_updates["model_choices"]["synthesizer"]["candidates"]
+    candidates[0]["model"] = candidates[1]["model"] = candidates[2]["model"]
+    stage = service.connect().read(RUN).stages[2]
+    held, baseline, selected = stage.model_history
+    assert held.status == "held" and held.performance is None and held.graded_tasks is None
+    assert baseline.performance is not None and baseline.performance.attempts == 2
+    assert selected.status == "selected" and selected.graded_tasks == (2, 0)
+    assert selected.performance is not None and selected.performance.completed_workflows == 2
+    assert stage.comparison is not None and stage.comparison.selected_total == 175
+    assert "do-not-display" not in repr(stage)
+    assert not service.commands
+
+
+@pytest.mark.parametrize(
+    "defect", ("overflow", "boolean", "invalid_total", "foreign_policy", "unmatched_usage")
+)
+def test_native_rejects_invalid_model_history(defect: str) -> None:
+    service = FixtureHome()
+    service.status_updates = measured_history_fixture()
+    history = service.status_updates["step_history"][2]
+    if defect == "overflow":
+        history["attempts"] = 33
+    elif defect == "boolean":
+        history["attempts"] = True
+    elif defect == "invalid_total":
+        history["completed_workflows"] = 4
+    elif defect == "foreign_policy":
+        history["alternatives"][0]["policy_id"] = RUN
+    else:
+        service.status_updates["model_choices"]["synthesizer"]["learning"]["usage_comparison"][
+            "matched_inputs"
+        ] = 3
+    with pytest.raises(NativeSettingsError) as error:
+        service.connect().read(RUN)
+    assert error.value.code == "invalid_response"
+    assert service.paths == [f"/v1/ui/checked-reasoning/{RUN}"] and not service.commands
 
 
 @pytest.mark.parametrize(
@@ -260,6 +368,7 @@ def test_qt_refreshes_a_compact_retry_then_displays_its_checked_result() -> None
         assert widget.answer.isHidden() and len(service.paths) == 1
 
         service.state = "completed"
+        service.status_updates = measured_history_fixture()
         QTest.mouseClick(widget.inspect, Qt.MouseButton.LeftButton)
         for _ in range(60):
             if widget.inspect.isEnabled():
@@ -267,11 +376,26 @@ def test_qt_refreshes_a_compact_retry_then_displays_its_checked_result() -> None
             QTest.qWait(25)
         assert widget.notice.text() == "Completed"
         assert widget.stages.topLevelItem(2).text(2) == "qwen2.5-coder:1.5b"
+        stage = widget.stages.topLevelItem(2)
+        model_history = next(
+            stage.child(i)
+            for i in range(stage.childCount())
+            if stage.child(i).text(0) == "Model history at plan start"
+        )
+        assert model_history.child(0).text(1) == "Held"
+        assert model_history.child(0).child(0).text(1) == "Not recorded"
+        assert model_history.child(2).text(1) == "Selected"
+        assert model_history.child(2).child(0).text(2) == "Prepared facts"
+        assert (
+            model_history.child(3).text(2)
+            == "2 matched inputs · 220 → 175 provider-reported tokens"
+        )
         assert widget.answer.toPlainText() == ANSWER
         assert widget.answer_label.text() == "Verified against frozen records"
         assert widget.open_web.isEnabled()
         widget.run_id.clear()
         assert widget.answer.isHidden() and not widget.open_web.isEnabled()
+        assert widget.stages.topLevelItemCount() == 0 and not service.commands
     finally:
         release.set()
         dispose_qt_widgets([widget])

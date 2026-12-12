@@ -22,6 +22,7 @@ from potbot.desktop_settings_client import (
     _choice,
     _date,
     _hash,
+    _integer,
     _json,
     _object,
     _text,
@@ -54,6 +55,17 @@ SELECTION_REASONS = {
     "lower_reported_tokens": "Fewer reported tokens",
     "signed_protected_study": "Signed protected study",
 }
+CONTEXT_PROFILES = {
+    "research_subjects_v1": "Subject-linked research context",
+    "checked_step_feedback_v1": "Checked-step feedback",
+    "checked_facts_only_v1": "Checked facts only",
+    "checked_facts_prepared_v1": "Prepared facts",
+    "evidence_first_branches_v1": "Evidence-first research",
+}
+COMPARISON_METRICS = {
+    "provider_tokens": "provider-reported tokens",
+    "money_microunits": "money microunits",
+}
 ASSESSMENTS = {
     "verified_against_frozen_records": "Verified against frozen records",
     "not_evaluated": "Semantic correctness has not been evaluated",
@@ -68,6 +80,39 @@ class ResearchStage:
     receipt: tuple[str, str] | None
     preferred: tuple[str, str] | None = None
     study_sha256: str | None = None
+    model_history: tuple[ResearchModelHistory, ...] = ()
+    comparison: ResearchModelComparison | None = None
+    verification_focus: str | None = None
+
+
+@dataclass(frozen=True)
+class ResearchPerformance:
+    attempts: int
+    tasks: int
+    adopted: int
+    completed_workflows: int
+    fact_passes: int
+    fact_failures: int
+    reviewed_acceptable: int
+    reviewed_regression: int
+    reviewed_inconclusive: int
+
+
+@dataclass(frozen=True)
+class ResearchModelHistory:
+    model: str
+    status: str
+    context_profile: str | None
+    performance: ResearchPerformance | None
+    graded_tasks: tuple[int, int] | None
+
+
+@dataclass(frozen=True)
+class ResearchModelComparison:
+    metric: str
+    matched_inputs: int
+    first_total: int
+    selected_total: int
 
 
 @dataclass(frozen=True)
@@ -145,16 +190,67 @@ def _guidance(value: Any) -> tuple[str, ...]:
     return tuple(value)
 
 
+def _history_count(value: Any) -> int:
+    result = _integer(value)
+    if result > 32:
+        raise ValueError
+    return result
+
+
+def _performance(row: dict[str, Any]) -> ResearchPerformance | None:
+    # Older checkpoints may contain only a model label. Missing observations
+    # are not equivalent to zero graded attempts.
+    fields = ResearchPerformance.__dataclass_fields__
+    if not any(key in row for key in fields):
+        return None
+    result = ResearchPerformance(**{key: _history_count(row[key]) for key in fields})
+    if (
+        result.tasks > result.attempts
+        or result.completed_workflows > result.adopted
+        or result.adopted > result.attempts
+        or result.fact_passes + result.fact_failures > result.attempts
+        or result.reviewed_acceptable + result.reviewed_regression + result.reviewed_inconclusive
+        > result.attempts
+    ):
+        raise ValueError
+    return result
+
+
 def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None) -> ResearchStage:
     model = reason = ""
     preferred: tuple[str, str] | None = None
-    study = None
+    study = focus = None
+    performance = None
+    history_policy = None
+    observed: dict[str, ResearchPerformance] = {}
     if history is not None:
         row = _object(history)
         if row["step"] != role:
             raise ValueError
         model = _text(row["model"], 512)
+        performance = _performance(row)
+        history_policy = _uuid(row["policy_id"]) if "policy_id" in row else None
+        if row.get("verification_focus") is not None:
+            if (
+                role != "synthesizer"
+                or row.get("review_current") is not True
+                or not (performance and performance.fact_failures)
+            ):
+                raise ValueError
+            focus = _choice(row["verification_focus"], ("counts", "minimum_cost"))
+        alternatives = row.get("alternatives", [])
+        if not isinstance(alternatives, list) or len(alternatives) > 2:
+            raise ValueError
+        for entry in alternatives:
+            other = _object(entry)
+            identity = _uuid(other["policy_id"])
+            measure = _performance(other)
+            if identity == history_policy or identity in observed or measure is None:
+                raise ValueError
+            observed[identity] = measure
     candidates: list[tuple[str, str]] = []
+    model_history: list[ResearchModelHistory] = []
+    comparison = None
     if choice is not None:
         row = _object(choice)
         selected = _uuid(row["selected_policy_id"])
@@ -162,15 +258,25 @@ def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None
         if not isinstance(options, list) or not 2 <= len(options) <= 3:
             raise ValueError
         seen = set()
+        available = []
+        descriptions = []
         selected_model = ""
         for option in options:
             candidate = _object(option)
             identity = _uuid(candidate["policy_id"])
             name = _text(candidate["model"], 512)
             status = _choice(candidate["status"], ("available", "held", "canary_only"))
+            profile = (
+                _choice(candidate["context_profile"], CONTEXT_PROFILES)
+                if "context_profile" in candidate
+                else None
+            )
             if identity in seen:
                 raise ValueError
             seen.add(identity)
+            descriptions.append((identity, name, status, profile))
+            if status == "available":
+                available.append(identity)
             if preferred is None:
                 # The backend retains these candidates in original plan order,
                 # even when it selects a later available alternative.
@@ -181,13 +287,74 @@ def _stage(history: Any, choice: Any, role: str, receipt: tuple[str, str] | None
                 candidates.append((name, status))
         if not selected_model:
             raise ValueError
+        if (
+            observed.keys() - (seen - {selected})
+            or (history_policy and history_policy != selected)
+            or (performance is not None and model != selected_model)
+        ):
+            raise ValueError
         model = selected_model
+        tasks: dict[str, tuple[int, int]] = {}
         if "learning" in row:
             learning = _object(row["learning"])
             reason = _choice(learning["reason"], SELECTION_REASONS)
             if reason == "signed_protected_study":
                 study = _hash(_object(learning["protected_study"])["study_sha256"])
-    return ResearchStage(model, reason, tuple(candidates), receipt, preferred, study)
+            if "tasks" in learning:
+                grades = _object(learning["tasks"])
+                if grades.keys() != set(available):
+                    raise ValueError
+                for policy, value in grades.items():
+                    grade = _object(value)
+                    tasks[policy] = (
+                        _history_count(grade["passed"]),
+                        _history_count(grade["failed"]),
+                    )
+                if sum(passed + failed for passed, failed in tasks.values()) > 32:
+                    raise ValueError
+            if reason in ("lower_verified_cost", "lower_reported_tokens"):
+                pair = _object(learning["usage_comparison"])
+                metric = (
+                    "money_microunits" if reason == "lower_verified_cost" else "provider_tokens"
+                )
+                matched = _history_count(pair["matched_inputs"])
+                first, last = _integer(pair["first_total"]), _integer(pair["selected_total"])
+                baseline = available[0]
+                if (
+                    pair["metric"] != metric
+                    or selected == baseline
+                    or not 2 <= matched <= first
+                    or first <= last
+                    or not tasks
+                    or matched > min(tasks[baseline][0], tasks[selected][0])
+                    or tasks[baseline][1]
+                    or tasks[selected][1]
+                ):
+                    raise ValueError
+                comparison = ResearchModelComparison(metric, matched, first, last)
+        for policy, name, status, profile in descriptions:
+            model_history.append(
+                ResearchModelHistory(
+                    name,
+                    "selected" if policy == selected else status,
+                    profile,
+                    performance if policy == selected else observed.get(policy),
+                    tasks.get(policy),
+                )
+            )
+    elif performance is not None:
+        model_history.append(ResearchModelHistory(model, "selected", None, performance, None))
+    return ResearchStage(
+        model,
+        reason,
+        tuple(candidates),
+        receipt,
+        preferred,
+        study,
+        tuple(model_history),
+        comparison,
+        focus,
+    )
 
 
 @dataclass(frozen=True)
@@ -1008,6 +1175,26 @@ def create_checked_research_widget(
                         item,
                         ["Alternative model", availability.replace("_", " ").capitalize(), model],
                     )
+                if stage.model_history:
+                    evidence = QTreeWidgetItem(item, ["Model history at plan start"])
+                    for observation in stage.model_history:
+                        self._show_model_history(evidence, observation, i == 2)
+                    if stage.verification_focus:
+                        focus = (
+                            "Recount each label"
+                            if stage.verification_focus == "counts"
+                            else "Filter by capacity before comparing costs"
+                        )
+                        QTreeWidgetItem(evidence, ["Prompt guidance", "", focus])
+                    if stage.comparison:
+                        measured = stage.comparison
+                        value = (
+                            f"{measured.matched_inputs} matched inputs · {measured.first_total:,} → "
+                            f"{measured.selected_total:,} {COMPARISON_METRICS[measured.metric]}"
+                        )
+                        QTreeWidgetItem(
+                            evidence, ["First available → selected", "", value]
+                        ).setToolTip(2, value)
                 if stage.receipt:
                     for caption, value in zip(
                         ("Decision", "Output SHA-256"), stage.receipt, strict=True
@@ -1038,6 +1225,73 @@ def create_checked_research_widget(
                 self.answer.setPlainText(run.answer)
                 self.answer_label.show()
                 self.answer.show()
+
+        @staticmethod
+        def _show_model_history(
+            parent: QTreeWidgetItem, observation: ResearchModelHistory, synthesis: bool
+        ) -> None:
+            item = QTreeWidgetItem(
+                parent,
+                ["Model", observation.status.replace("_", " ").capitalize(), observation.model],
+            )
+            if observation.context_profile:
+                QTreeWidgetItem(
+                    item, ["Context profile", "", CONTEXT_PROFILES[observation.context_profile]]
+                )
+            measured = observation.performance
+            if measured is None:
+                QTreeWidgetItem(item, ["Earlier attempts", "Not recorded"])
+            elif not measured.attempts:
+                QTreeWidgetItem(item, ["Earlier attempts", "", "No comparable earlier attempts"])
+            else:
+                QTreeWidgetItem(
+                    item,
+                    [
+                        "Earlier attempts",
+                        "",
+                        f"{measured.attempts} across {measured.tasks} distinct tasks",
+                    ],
+                )
+                QTreeWidgetItem(
+                    item,
+                    ["Stage contract passed", "", f"{measured.adopted} of {measured.attempts}"],
+                )
+                QTreeWidgetItem(
+                    item,
+                    [
+                        "Workflow completed",
+                        "",
+                        f"{measured.completed_workflows} of {measured.attempts}",
+                    ],
+                )
+                if synthesis:
+                    QTreeWidgetItem(
+                        item,
+                        [
+                            "Independent fact checks",
+                            "",
+                            f"{measured.fact_passes} passed, {measured.fact_failures} failed",
+                        ],
+                    )
+                if (
+                    measured.reviewed_acceptable
+                    or measured.reviewed_regression
+                    or measured.reviewed_inconclusive
+                ):
+                    QTreeWidgetItem(
+                        item,
+                        [
+                            "Independent outcome reviews",
+                            "",
+                            f"{measured.reviewed_acceptable} acceptable, {measured.reviewed_regression} regression, "
+                            f"{measured.reviewed_inconclusive} inconclusive",
+                        ],
+                    )
+            if observation.graded_tasks is not None:
+                passed, failed = observation.graded_tasks
+                QTreeWidgetItem(
+                    item, ["Comparable graded tasks", "", f"{passed} passed, {failed} failed"]
+                )
 
         def _open_web(self) -> None:
             if self.run is not None:

@@ -141,3 +141,19 @@ The stage tree distinguishes the first model named in the plan from the
 selected model. It shows held and canary-only choices, and the digest of the
 reviewed study when the controller used one to select a model. A retained study
 does not itself authorize a model change.
+
+### Inspect model history in Qt
+
+Inspect a saved or active run and expand **Model history at plan start** under
+its stage. It shows the selected model, held alternatives, context profiles,
+and counts for comparable attempts, passed stage contracts, completed workflows,
+and independent grades. Historical measurements are matched to the exact route
+policy, so two recipes for the same model do not share counts. Older runs that
+did not retain these measurements show **Not recorded**, distinct from a
+recorded zero. For a choice based on matched token or cost measurements, Qt
+shows the frozen comparison between the first available and selected options.
+
+The browser and Qt read the same owned run snapshot. Inspecting it does not
+refresh grades, launch a benchmark, or change a preferred model. This slice does
+not add advisory benchmark review, native source browsing, or installed
+cross-client qualification.

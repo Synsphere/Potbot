@@ -1628,12 +1628,12 @@
     },
     {
       "path": "docs/implementation/native-desktop-m1.md",
-      "sha256": "0b05dcdb170d4a302af31385751b14ed7784f0c7abd4619e15dba3673ad4c4b0",
-      "bytes": 8086,
+      "sha256": "e5a212fc4f09118ba20b2b9f9a21960bf6cfc5e2f2163c7ab0a9200991320216",
+      "bytes": 9000,
       "kind": "narrative_text",
-      "text_sha256": "0b05dcdb170d4a302af31385751b14ed7784f0c7abd4619e15dba3673ad4c4b0",
-      "characters": 8079,
-      "lines": 143,
+      "text_sha256": "e5a212fc4f09118ba20b2b9f9a21960bf6cfc5e2f2163c7ab0a9200991320216",
+      "characters": 8993,
+      "lines": 159,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37954,7 +37954,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "5849cf33083a46bcd0161dadd6a0f77083d55e2a04002c77943312f54cfc80a9",
+  "review_sha256": "8eb000dd81fb7c774414b7ea53c038be65aa04ad62e94f3f52544d95178bad52",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -118322,9 +118322,21 @@
     },
     {
       "source": "docs/implementation/native-desktop-m1.md",
-      "locator": "line:123-143",
-      "sha256": "e7625d1a6c0e2b3780df6a0a182eb9512305c5af3aa9feae6475dbe35a53f768",
+      "locator": "line:123-144",
+      "sha256": "38061845440e3eba469c03462adc9d7d11d88c3ae5dbca41e1e8c260fcecc0de",
       "excerpt": "### Attach citations and guide a stage in Qt\n\nLoad a checked-research plan and choose **Edit citations**. Paste the same\n`evidence_citations` JSON object used b",
+      "review_families": [
+        "frontend",
+        "reasoning",
+        "research",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/implementation/native-desktop-m1.md",
+      "locator": "line:145-159",
+      "sha256": "f5fdd05af037ede3720fcad5609b6a0ca3d3a0a8dfa1b354b150af6b89b64736",
+      "excerpt": "### Inspect model history in Qt\n\nInspect a saved or active run and expand **Model history at plan start** under\nits stage. It shows the selected model, held alt",
       "review_families": [
         "frontend",
         "reasoning",
@@ -134386,8 +134398,8 @@
         {
           "path": "src/potbot/desktop_checked_research.py",
           "symbol": "create_checked_research_widget",
-          "sha256": "02e050de36615479bc9e5900703e3a6fcce3040f91aee32fb721257f267a01fb",
-          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model."
+          "sha256": "3d3b11f878856fdf036888af1ec2101c6b5082736f2136ac4f0d322a15deaf5f",
+          "basis": "Native Qt plan review and stage controls use the same owner-scoped research routes as Home. Native Qt interruption uses the same owner-scoped run fence and shows the retained linked job identities. An explicit read-only history selection discovers saved runs and opens their existing checkpoints. Qt attaches exact citation specifications for plan review, saves owned unallocated-stage guidance, and distinguishes the plan preference from the effective model. Native Qt shows bounded model-history counts, exact policy grades, and paired usage from the original run snapshot; no routing authority changes."
         },
         {
           "path": "src/potbot/desktop.py",
@@ -134613,8 +134625,8 @@
         {
           "path": "tests/unit/test_desktop_checked_research.py",
           "symbol": "test_qt_reviews_the_plan_and_requires_readback_after_a_lost_advance",
-          "sha256": "4d1e1af1df3d90bc6038d69283f166f5b6ea16a75302597966f3f70b1d7a8414",
-          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation. Native fixtures also cover scoped history and opening a selection without submitting a mutation. The fixture suite also covers exact citation drafts, stage- and owner-fenced guidance, and read-only recovery from a lost save reply."
+          "sha256": "aa36789a1d0e24af6550689c515bfe60575c26d15f6ddfce503ea5fcf14a6af7",
+          "basis": "Offscreen Qt verifies explicit review and retained status verification after an uncertain command. The accompanying Qt interruption cases cover declined confirmation, a lost response and read-only reconciliation. Native fixtures also cover scoped history and opening a selection without submitting a mutation. The fixture suite also covers exact citation drafts, stage- and owner-fenced guidance, and read-only recovery from a lost save reply. Read projection and offscreen Qt cover exact policy joins, held/missing evidence and paired usage, rejecting invalid history without mutation."
         },
         {
           "path": "tests/unit/test_desktop_settings_qt.py",
