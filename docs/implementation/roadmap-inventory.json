@@ -37954,7 +37954,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "864d56b0cd4a445650e3b6ff343efaf285f20e089b61d3dae1d645646c6e61b2",
+  "review_sha256": "2da91ed7b285eb33e6882cfdbc73985a3b347c0e759e15d15b7175d124fca633",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -135447,8 +135447,8 @@
         {
           "path": "src/potbot/tools/xpra_lease_recovery.py",
           "symbol": "recover_stopped_xpra_leases",
-          "sha256": "0df5c4e368c42c738706ea9b2faf5e9a5362b1f353bb725d8a207d4655a5fa6a",
-          "basis": "Local Xpra process-scope recovery retains a durable receipt and does not replay unknown work."
+          "sha256": "ee32ee268b8976170e9433bb305521dc8e445b6b5572c3626521a1940f3371a5",
+          "basis": "Local Xpra process-scope recovery retains a durable receipt and does not replay unknown work. Digest records committed LF source bytes."
         }
       ],
       "tests": [
@@ -135573,8 +135573,8 @@
         {
           "path": "tests/unit/test_xpra_lease_recovery.py",
           "symbol": "test_managed_finalization_recovers_before_repin_and_refuses_a_live_owner",
-          "sha256": "dd1838a5b6e68959c3ecd52ca88b1bf63cfcef230e3036eb158da06aa534dfc7",
-          "basis": "An isolated Linux SQLite and flock fixture checks proof-gated recovery before repinning, not live installed qualification."
+          "sha256": "6eab3ec8365c089b8d37bad110927af23467ec56bd3353ef39b1a607c06f047e",
+          "basis": "An isolated Linux SQLite and flock fixture checks proof-gated recovery before repinning, not live installed qualification. Digest records committed LF source bytes."
         }
       ],
       "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. U04-X follow-on: closes the supported executable-maintenance recovery path with signed fencing and independent native readback, including lost repin/release acknowledgments and unchanged held failed-postflight outcomes. It does not infer that a live child stopped or permit test replay. U04-Q follow-on: reconciles only retained prepared actions, frozen input bytes, actual result artifacts and stopped receipts. Recovery cannot relabel older execution under changed runtime, profile, source or storage identities or displace a newer latest attempt/report. U04-S follow-on: replays retained command receipts and refuses repeated native claims while fencing changed task, model/profile, source and owner identities. U04-T follow-on: recovers original check and launch receipts after expiry or context change, keeps uncertain browser requests exact, and permits owned cancellation even if positive binding evidence is lost. T05-A follow-on: retains original mutation bodies and keys, permits read/cancel after damaged positive evidence, and quarantines lost dispatched attempts with truthful resource uncertainty. T05-B/R7.1 follow-on: Retains original steering source components and exact known dispatch outcomes across interruptions without treating stop acknowledgement as remote cancellation.",
