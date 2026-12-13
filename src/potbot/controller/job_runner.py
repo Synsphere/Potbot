@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 from collections.abc import Callable
@@ -15,6 +16,7 @@ from potbot.domain.errors import DomainError, InvalidInputError, RevisionConflic
 from potbot.domain.jobs import CHECK_JOB, CODING_JOB, COG_JOB, JobLease, lease_duration
 from potbot.models.hosted_gateway import HostedAdmissionError, HostedInferenceGateway
 from potbot.persistence.database import DATABASE_INTERRUPTION_ERRORS
+from potbot.queue_telemetry import QueueTelemetry
 
 if TYPE_CHECKING:
     from potbot.controller.home_coding import HomeCoding
@@ -35,6 +37,9 @@ class HostedJobRunner:
         lease_seconds: float = 45,
     ) -> None:
         self.jobs, self.gateway, self.logger = jobs, gateway, logger
+        self._telemetry = QueueTelemetry(
+            logger if os.environ.get("POTBOT_QUEUE_TELEMETRY") == "1" else None
+        )
         self.native_cogs = native_cogs
         self.coding = coding
         self.operation_setup_token = operation_setup_token
@@ -64,6 +69,7 @@ class HostedJobRunner:
     ) -> dict[str, Any]:
         try:
             result = self.jobs.finish(context, lease, state, **kwargs)
+            self._telemetry.finished(result)
             if self.logger:
                 self.logger.emit("job.finished", run_id=str(lease.job_id), state=state)
             return result
@@ -113,6 +119,10 @@ class HostedJobRunner:
         )
         if lease is None:
             return None
+        with self._telemetry.job(context, getattr(lease, "generation", 0)):
+            return self._execute(context, lease)
+
+    def _execute(self, context: WorkspaceContext, lease: JobLease) -> dict[str, Any]:
         stopped, abort = threading.Event(), threading.Event()
         if self.logger:
             self.logger.emit(

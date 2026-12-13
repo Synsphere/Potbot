@@ -528,6 +528,19 @@ def _execute(
 ) -> dict[str, Any]:
     if not 1 <= args.repeat <= 5:
         raise InvalidInputError("repeats must be between one and five")
+    # Home also imports the file readers from this script alongside a released wheel.
+    # Only model benchmark execution needs the new recommendation interface.
+    try:
+        from potbot.evaluation.agentic_model_bench import RoutingTargets
+    except ImportError:
+        raise InvalidInputError("Run the model benchmark with the matching Potbot source") from None
+    values = getattr(args, "routing_targets", None)
+    targets = RoutingTargets() if values is None else RoutingTargets(*values)
+    difficulty = {
+        case.id: (case.context or {}).get("difficulty", "standard") for case in suite.cases
+    }
+    for level in difficulty.values():
+        targets.target(level)
     started_at = datetime.now(UTC).isoformat()
     experiment = _experiment_admission(args, suite, models, variants)
     review_bundle_sha256 = _review_admission(args, suite, models)
@@ -779,7 +792,12 @@ def _execute(
             replace(row, response=row.response if args.store_text else None).to_dict()
             for row in all_rows
         ],
-        "summary": summarise(all_rows, minimum_samples=args.min_samples),
+        "summary": summarise(
+            all_rows,
+            minimum_samples=args.min_samples,
+            routing_targets=targets,
+            difficulty_by_case=difficulty,
+        ),
         "judges": judge_agreement(all_rows),
         "qualified": False,
         "auto_promoted": False,
@@ -905,6 +923,13 @@ def main(
             group.add_argument("--judge-derived", action="store_true")
             group.add_argument("--max-judge-pairs", type=int, default=8)
             group.add_argument("--min-samples", type=int, default=12)
+            group.add_argument(
+                "--routing-targets",
+                nargs=3,
+                type=int,
+                metavar=("SIMPLE", "STANDARD", "COMPLEX"),
+                help="Minimum reliability percentages by query difficulty (default 99 95 90)",
+            )
             group.add_argument("--store-text", action="store_true")
     for name in ("prepare-experiment", "audit-experiment", "shadow-routing"):
         experiment_command = command.add_parser(name)

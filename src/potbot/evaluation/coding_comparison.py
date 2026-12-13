@@ -19,6 +19,7 @@ from potbot.evaluation.agentic_ollama_measurements import (
     OllamaDeploymentSample,
     deployment_sample_statistics,
 )
+from potbot.evaluation.agentic_ollama_process import process_memory_profile
 from potbot.evaluation.paired_confidence import exact_discordance_interval_95
 
 Row = dict[str, Any]
@@ -57,6 +58,15 @@ class Case:
         return cls(content_hash(request), request["digest"], protected)
 
 
+def arm_identity(arm: Arm) -> Row:
+    """Keep established run IDs for trials without process observation."""
+    require(type(arm.measure_process_memory) is bool)
+    fields = asdict(arm)
+    if not fields.pop("measure_process_memory"):
+        return fields
+    return {**fields, "measure_process_memory": process_memory_profile()}
+
+
 @dataclass(frozen=True)
 class Plan:
     baseline: Arm
@@ -71,6 +81,7 @@ class Plan:
     def fingerprint(self) -> str:
         require(
             self.baseline != self.candidate
+            and self.baseline.measure_process_memory is self.candidate.measure_process_memory
             and bool(self.grader)
             and type(self.cases) is tuple
             and 1 <= len(self.cases) <= 128
@@ -82,8 +93,8 @@ class Plan:
         limits = self.resource_limits()
         return content_hash(
             [
-                asdict(self.baseline),
-                asdict(self.candidate),
+                arm_identity(self.baseline),
+                arm_identity(self.candidate),
                 [asdict(c) for c in self.cases],
                 self.policy,
                 self.grader,
@@ -114,7 +125,9 @@ class Plan:
 
     def run_id(self, case: Case, arm: Arm) -> UUID:
         require(case in self.cases and arm in (self.baseline, self.candidate))
-        return uuid5(self.workspace, content_hash([self.fingerprint(), case.task, asdict(arm)]))
+        return uuid5(
+            self.workspace, content_hash([self.fingerprint(), case.task, arm_identity(arm)])
+        )
 
     def check(self, home: HomeCoding, context: WorkspaceContext) -> None:
         require(
@@ -173,7 +186,9 @@ def measure(value: Any) -> int | None:
     return value if type(value) is int and value >= 0 else None
 
 
-def checked_deployment(run: str, turn: int, usage: Row) -> Row | None:
+def checked_deployment(
+    run: str, turn: int, usage: Row, *, measure_process_memory: bool
+) -> Row | None:
     if not {"deployment", "preloaded", "deployment_sha256"}.intersection(usage):
         return None
     recorded = usage.copy()
@@ -183,7 +198,7 @@ def checked_deployment(run: str, turn: int, usage: Row) -> Row | None:
     require(
         sample.manifest_revision == "sha256:" + usage["manifest"]
         and sample.loaded_model_vram_bytes == 0
-        and sample.process_memory is None
+        and (sample.process_memory is None or measure_process_memory)
         and usage["reason"] in ("stop", "length")
     )
     return sample.to_dict()
@@ -244,7 +259,9 @@ def observe(
             and u["tools"] == TOOLS_SHA
             and u["profile"] == PROFILE
         )
-        deployment = checked_deployment(run, i + 1, u)
+        deployment = checked_deployment(
+            run, i + 1, u, measure_process_memory=arm.measure_process_memory
+        )
         if memory is not None:
             key = (run, i + 1, arm.pin, u["prompt"])
             sample = memory(*key)
@@ -267,14 +284,20 @@ def observe(
                 **{k: measure(u.get(k)) for k in METRICS},
             )
         )
+    # HostedJobRunner marks a normal turn-limit stop as a failed job. A
+    # completed negative example still has measured costs. Other failures,
+    # interruptions and unsettled operations cannot supply paired evidence.
+    terminal = (row["jobState"], row["stage"], row["error"])
     completed = (
-        row["jobState"] == "succeeded"
-        and row["stage"] in ("review", "exhausted")
-        and not row["error"]
-        and not result.get("pending")
+        terminal
+        in (
+            ("succeeded", "review", None),
+            ("failed", "exhausted", "budget_exhausted"),
+        )
+        and result.get("pending") is None
     )
     if completed:
-        require(0 < len(turns) == result["turn"] <= MAX_TURNS)
+        require(type(result["turn"]) is int and 0 < len(turns) == result["turn"] <= MAX_TURNS)
     outcome = "incomplete"
     patch = None
     review = None
@@ -301,6 +324,11 @@ def observe(
     missing = [k for k in METRICS if not completed or not turns or any(t[k] is None for t in turns)]
     if not turns or any(t["deployment"] is None or None in t["deployment"].values() for t in turns):
         missing.append("deployment")
+    if arm.measure_process_memory and (
+        not turns
+        or any(t["deployment"] is None or "process_memory" not in t["deployment"] for t in turns)
+    ):
+        missing.append("process_memory")
     elapsed = measure(result.get("elapsed_ms"))
     if elapsed is None or not completed:
         missing.append("elapsed_ms")

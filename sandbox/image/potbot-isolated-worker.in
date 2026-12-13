@@ -1,0 +1,36 @@
+#!/usr/bin/python3 -I
+"""Root-only Potbot worker boundary for the local WSL distribution."""
+import os, sys
+
+if os.geteuid() != 0 or len(sys.argv) < 3 or not os.path.isabs(sys.argv[1]):
+    raise SystemExit("Expected root launcher, absolute working directory and worker argv")
+os.chdir("/")
+env = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "HOME": "/home/synoperator",
+       "USER": "synoperator", "LOGNAME": "synoperator", "HF_HUB_OFFLINE": "1",
+       "PYTHONDONTWRITEBYTECODE": "1"}
+inside = """
+import os, sys, subprocess, pathlib
+def shares():
+    rows = pathlib.Path('/proc/self/mountinfo').read_text().splitlines()
+    if not rows:
+        raise SystemExit('No mount table')
+    return [r.split()[4] for r in rows if r.split(' - ',1)[1].split()[0].lower() in ('9p','drvfs')]
+if os.readlink('/proc/self/ns/mnt') == sys.argv[1]:
+    raise SystemExit('Worker namespace unavailable')
+for path in shares():
+    if path not in ('/usr/lib/wsl/drivers','/mnt/potbot-coding-@WORKSPACE_HEX@'):
+        raise SystemExit('Unexpected controller share')
+    subprocess.run(['/usr/bin/umount','--',path],check=True)
+if shares():
+    raise SystemExit('Windows filesystem visible')
+models = '/opt/potbot/pixelcue/models'
+subprocess.run(['/usr/bin/mount','--bind',models,models],check=True)
+subprocess.run(['/usr/bin/mount','-o','remount,bind,ro,nosuid,nodev,noexec',models],check=True)
+os.execv('/usr/bin/setpriv',['setpriv','--reuid=synoperator','--regid=potbot-workspace',
+    '--clear-groups','--no-new-privs','/usr/bin/env','-C',sys.argv[2],*sys.argv[3:]])
+"""
+args = ["unshare","--mount","--propagation","private","--pid","--fork","--mount-proc"]
+if sys.argv[2] == "/usr/local/libexec/potbot-pixelcue":
+    args.append("--net")
+os.execve("/usr/bin/unshare",args+["/usr/bin/python3","-I","-c",inside,
+          os.readlink("/proc/self/ns/mnt"),*sys.argv[1:]],env)

@@ -1,3 +1,3 @@
 """potbot foundation, with no import-time service connections."""
 
-__version__ = "0.5.0.dev32"
+__version__ = "0.5.0.dev33"

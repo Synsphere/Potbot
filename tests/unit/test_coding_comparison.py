@@ -1,21 +1,22 @@
 """A08 offline comparison through Home submission, coding loop and saved inspections."""
 
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 from threading import Event
 from types import SimpleNamespace
-from uuid import uuid4
+from uuid import uuid4, uuid5
 
 import httpx
 import pytest
 
 from potbot.controller import coding_loop, home_coding
-from potbot.domain.coding_actions import PROFILE, TOOLS_SHA
+from potbot.domain.coding_actions import MAX_TURNS, PROFILE, TOOLS_SHA
 from potbot.domain.coding_trial import Arm, Step
 from potbot.domain.errors import InvalidInputError, RevisionConflictError, StateMismatchError
 from potbot.domain.model_routing import RoutingStage
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.agentic_ollama_measurements import capture_ollama_deployment
+from potbot.evaluation.agentic_ollama_process import OllamaProcessMemory, ProcessSnapshot
 from potbot.evaluation.coding_comparison import Case, Peaks, Plan, Recommendation, Verdict, compare
 from potbot.models import coding_agent
 from potbot.models.hosted_policy import HostedPolicy, RateRule
@@ -197,9 +198,14 @@ def test_invalid_step(tools):
         Step(tools).packet(["unittest"])
 
 
-def saved(monkeypatch, n=12, protected=True, limits=()):
+def saved(monkeypatch, n=12, protected=True, limits=(), *, process=False):
     ctx, home, plan, requests = setup_plan(n, protected)
-    plan = replace(plan, max_increase=limits)
+    plan = replace(
+        plan,
+        max_increase=limits,
+        baseline=replace(plan.baseline, measure_process_memory=process),
+        candidate=replace(plan.candidate, measure_process_memory=process),
+    )
     rows = {}
     for case, request in zip(plan.cases, requests, strict=True):
         for arm in (plan.baseline, plan.candidate):
@@ -351,10 +357,30 @@ def test_protected_release_before_job(monkeypatch, release):
         plan.submit(home, ctx, plan.cases[0], requests[0], plan.baseline, release=release)
 
 
-@pytest.mark.parametrize("mode", ["cold", "warm", "partial", "changed", "gpu", "ordinary"])
+def process_sample():
+    return OllamaProcessMemory("windows-peak-working-set/v1", "c" * 64, "d" * 64, "e" * 64, 123)
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "cold",
+        "warm",
+        "partial",
+        "changed",
+        "gpu",
+        "ordinary",
+        "measured",
+        "different_runner",
+        "decreased",
+        "unavailable",
+        "cancelled",
+    ],
+)
 def test_cpu_capture_uses_verified_residency(monkeypatch, mode):
     _, home, plan, _ = setup_plan()
-    arm = plan.baseline
+    measure = mode in {"measured", "different_runner", "decreased", "unavailable", "cancelled"}
+    arm = replace(plan.baseline, measure_process_memory=measure)
     binding = dict(model=arm.model, pin=arm.pin)
     if mode != "ordinary":
         binding["trial"] = arm.packet(["unittest"])
@@ -409,8 +435,42 @@ def test_cpu_capture_uses_verified_residency(monkeypatch, mode):
         httpx, "Client", lambda **kw: client(transport=httpx.MockTransport(handle), **kw)
     )
 
+    probes = []
+    process = process_sample()
+
+    def snapshot(origin, *, with_runner):
+        assert origin == coding_agent.OLLAMA_CPU_ORIGIN and with_runner
+        assert paths[-1] == "/api/ps" and not generated
+        probes.append("before")
+        if mode == "unavailable":
+            return None
+        return ProcessSnapshot(
+            process.method, process.listener_sha256, process.runner_sha256, "private path", 120
+        )
+
+    def finish(origin, pin, before):
+        assert origin == coding_agent.OLLAMA_CPU_ORIGIN and pin == arm.pin
+        assert before.model_path == "private path" and paths[-1] == "/api/ps" and generated
+        probes.append("after")
+        if mode == "different_runner":
+            return replace(process, runner_sha256="f" * 64)
+        if mode == "decreased":
+            return replace(process, peak_rss_bytes=119)
+        return process
+
+    monkeypatch.setattr(coding_agent, "snapshot_ollama_process", snapshot)
+    monkeypatch.setattr(coding_agent, "finish_ollama_process_memory", finish)
+
     def run():
-        return coding_agent.generate(home.policy, binding, "private prompt", lambda: False)
+        return coding_agent.generate(
+            home.policy, binding, "private prompt", lambda: mode == "cancelled" and bool(probes)
+        )
+
+    if mode == "cancelled":
+        with pytest.raises(ProviderAPIError) as err:
+            run()
+        assert not err.value.dispatched and not generated and probes == ["before"]
+        return
 
     if mode in ("changed", "gpu"):
         with pytest.raises(ProviderAPIError) as err:
@@ -424,9 +484,14 @@ def test_cpu_capture_uses_verified_residency(monkeypatch, mode):
         ["/api/chat", "/api/tags", "/api/ps"] if mode == "cold" else []
     ) + ["/api/chat", "/api/ps"]
     if mode == "ordinary":
-        assert "deployment" not in usage
+        assert "deployment" not in usage and not probes
         return
+    assert probes == (
+        ["before"] if mode == "unavailable" else ["before", "after"] if measure else []
+    )
     expected = deployment(arm.pin)
+    if mode == "measured":
+        expected.update(schema="potbot.ollama-deployment-sample/2", process_memory=asdict(process))
     if mode == "partial":
         expected["eval_duration_ns"] = None
     assert usage["deployment"] == expected
@@ -548,3 +613,143 @@ def test_paired_resource_aggregation(monkeypatch):
     pair = compare(plan, home, ctx, grade)["pairs"][0]
     assert set(pair["resources"]["delta"].values()) == {None}
     assert not pair["resources"]["exceeded"]
+
+
+def test_process_observation_frozen_for_both_arms():
+    _, _, plan, _ = setup_plan()
+    case = plan.cases[0]
+
+    def original(arm):
+        fields = asdict(arm)
+        del fields["measure_process_memory"]
+        return fields
+
+    before = content_hash(
+        [
+            original(plan.baseline),
+            original(plan.candidate),
+            [asdict(case)],
+            plan.policy,
+            plan.grader,
+            str(plan.workspace),
+            str(plan.principal),
+            PROFILE,
+            TOOLS_SHA,
+            MAX_TURNS,
+        ]
+    )
+    assert plan.fingerprint() == before
+    assert plan.run_id(case, plan.baseline) == uuid5(
+        plan.workspace, content_hash([before, case.task, original(plan.baseline)])
+    )
+    assert "measure_process_memory" not in plan.baseline.packet(["unittest"])
+    left = replace(plan.baseline, measure_process_memory=True)
+    with pytest.raises(StateMismatchError):
+        replace(plan, baseline=left).fingerprint()
+    with pytest.raises(InvalidInputError):
+        replace(left, measure_process_memory=1).packet(["unittest"])
+    measured = replace(
+        plan, baseline=left, candidate=replace(plan.candidate, measure_process_memory=True)
+    )
+    assert measured.run_id(case, left) != plan.run_id(case, plan.baseline)
+    assert left.packet(["unittest"])["measure_process_memory"] is True
+
+
+def sign_turn(row, turn, usage):
+    usage.pop("deployment_sha256", None)
+    usage["deployment_sha256"] = content_hash([row["id"], turn, usage])
+
+
+def test_qualified_process_samples_do_not_replace_turn_peaks(monkeypatch):
+    ctx, home, plan, rows = saved(monkeypatch, process=True)
+    report = compare(plan, home, ctx, grade)
+    assert report["pairs"][0]["baseline"]["missing"] == ["process_memory"]
+    assert not report["eligible"]
+    for row in rows.values():
+        usage = row["result"]["usage"][0]
+        usage["deployment"].update(
+            schema="potbot.ollama-deployment-sample/2", process_memory=asdict(process_sample())
+        )
+        sign_turn(row, 1, usage)
+    report = compare(plan, home, ctx, grade)
+    assert report["eligible"]
+    stats = report["totals"]["candidate"]["deployment"]["groups"][0]["statistics"]
+    assert stats["process_memory"] == [
+        dict(
+            method=process_sample().method,
+            reported=12,
+            distinct_runners=1,
+            maximum_observed_peak_rss_bytes=123,
+        )
+    ]
+    assert report["totals"]["candidate"]["ram_peak"] == 512
+    usage["ram_peak"] = None
+    usage["vram_peak"] = None
+    sign_turn(row, 1, usage)
+    report = compare(plan, home, ctx, grade)
+    assert not report["eligible"]
+    assert report["pairs"][-1]["candidate"]["missing"] == ["ram_peak", "vram_peak"]
+    usage["deployment"]["process_memory"]["peak_rss_bytes"] += 1
+    with pytest.raises(StateMismatchError):
+        compare(plan, home, ctx, grade)
+
+
+def test_unrequested_runner_evidence_rejected(monkeypatch):
+    ctx, home, plan, rows = saved(monkeypatch, 1)
+    row = next(iter(rows.values()))
+    usage = row["result"]["usage"][0]
+    usage["deployment"].update(
+        schema="potbot.ollama-deployment-sample/2", process_memory=asdict(process_sample())
+    )
+    sign_turn(row, 1, usage)
+    with pytest.raises(StateMismatchError):
+        compare(plan, home, ctx, grade)
+
+
+@pytest.mark.parametrize(
+    "change", ["none", "pending", "worker_lost", "succeeded", "short", "count", "bool"]
+)
+def test_exhausted_job_preserves_cost_only_at_the_turn_limit(monkeypatch, change):
+    ctx, home, plan, rows = saved(monkeypatch, 1)
+    row = rows[plan.run_id(plan.cases[0], plan.baseline)]
+    row.update(stage="exhausted", jobState="failed", error="budget_exhausted")
+    result = row["result"]
+    result.update(turn=MAX_TURNS, diff="", reports=[])
+    for turn in range(2, MAX_TURNS + 1):
+        usage = dict(
+            result["usage"][0],
+            step="followup",
+            variant=content_hash(row["binding"]["trial"]["followup"]),
+        )
+        sign_turn(row, turn, usage)
+        result["usage"].append(usage)
+    if change == "pending":
+        result["pending"] = {"key": "unsettled"}
+    if change == "worker_lost":
+        row["error"] = "worker_lost"
+    if change == "succeeded":
+        row.update(jobState="succeeded", error=None)
+    if change in ("short", "count", "bool"):
+        result["turn"] = True if change == "bool" else MAX_TURNS - 1
+        if change == "short":
+            result["usage"].pop()
+        with pytest.raises(StateMismatchError):
+            compare(plan, home, ctx, grade)
+        return
+
+    def verified_only(task, diff):
+        assert diff == "+x=2"
+        return grade(task, diff)
+
+    report = compare(plan, home, ctx, verified_only)
+    pair = report["pairs"][0]
+    if change == "none":
+        assert pair["baseline"]["outcome"] == "exhausted"
+        assert not pair["baseline"]["missing"]
+        assert report["wins"] == 1 and report["interval95"] is not None
+        assert pair["resources"]["delta"]["input_tokens"] == 9 * (1 - MAX_TURNS)
+        assert report["totals"]["baseline"]["output_tokens"] == 3 * MAX_TURNS
+    else:
+        assert pair["baseline"]["outcome"] == "incomplete"
+        assert set(pair["resources"]["delta"].values()) == {None}
+        assert report["wins"] == 0 and report["interval95"] is None

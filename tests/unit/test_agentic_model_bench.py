@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -14,6 +15,8 @@ from potbot.evaluation.agentic_model_bench import (
     ModelTarget,
     RoleCase,
     RoleSuite,
+    RoutingTargets,
+    benchmark_query_selectors,
     judge_agreement,
     judge_case,
     monitor_history,
@@ -147,12 +150,207 @@ def test_no_routing_from_small_or_uncertain_samples() -> None:
     assert summarise(many)["recommendations"]["triage"]["decision"] == "insufficient_evidence"
     unpaired_repeat = summarise([replace(one, trial=i) for i in range(12)])
     assert unpaired_repeat["recommendations"]["triage"]["decision"] == "insufficient_evidence"
-    # Four different cases, each repeated three times, are eligible only for
-    # advisory review. Repeated copies of one case never earn confidence.
+    # A few cases or repeated copies cannot establish reliability.
     diverse = [replace(one, case_id=f"case-{n}", trial=i) for n in range(4) for i in range(3)]
     recommended = summarise(diverse)
+    assert recommended["recommendations"]["triage"]["decision"] == "insufficient_evidence"
     assert recommended["recommendations"]["triage"]["automatically_promoted"] is False
     assert recommended["production_qualified"] is False
+
+
+def routing_observations(count=100):
+    base = observe_case(
+        model=target(),
+        case=case(),
+        variant="generic",
+        trial=1,
+        generate=lambda m, _: Generation(
+            '{"route":"local"}',
+            20,
+            input_tokens=10,
+            output_tokens=3,
+            billed_microunits=0,
+            returned_model=m.model,
+        ),
+    )
+    return [
+        replace(base, case_id=str(i), input_sha256=f"{i:064x}", tier="small") for i in range(count)
+    ]
+
+
+@pytest.mark.parametrize(
+    ("level", "count", "qualified"),
+    [
+        ("simple", 380, False),
+        ("simple", 381, True),
+        ("standard", 72, False),
+        ("standard", 73, True),
+        ("complex", 34, False),
+        ("complex", 35, True),
+    ],
+)
+def test_query_reliability_uses_distinct_inputs(level, count, qualified):
+    rows = routing_observations(count)
+    decisions = summarise(rows, difficulty_by_case={r.case_id: level for r in rows})[
+        "recommendations"
+    ]["triage"]
+    assert (decisions["decision"] == "recommend_for_operator_review") is qualified
+    assert decisions["target_percent"] == {"simple": 99, "standard": 95, "complex": 90}[level]
+    assert not decisions["automatically_promoted"]
+
+
+def test_query_targets_configurable_and_distinct_by_difficulty():
+    rows = routing_observations(120)
+    difficulty = {r.case_id: ("complex" if i < 60 else "standard") for i, r in enumerate(rows)}
+    report = summarise(rows, difficulty_by_case=difficulty)
+    levels = report["recommendations"]["triage"]["by_difficulty"]
+    assert levels["complex"]["model_id"] == "small"
+    assert levels["standard"]["decision"] == "insufficient_evidence"
+    custom = RoutingTargets(simple=97, standard=93, complex=98)
+    report = summarise(rows, difficulty_by_case=difficulty, routing_targets=custom)
+    levels = report["recommendations"]["triage"]["by_difficulty"]
+    assert levels["standard"]["model_id"] == "small"
+    assert levels["complex"]["decision"] == "insufficient_evidence"
+    assert report["routing_targets_percent"] == custom.percentages()
+    with pytest.raises(InvalidInputError):
+        summarise(rows, difficulty_by_case={"0": "unknown"})
+
+
+@pytest.mark.parametrize("value", [True, 0, -1, 101, 95.5, "90"])
+def test_query_targets_reject_ambiguous_percentages(value):
+    with pytest.raises(InvalidInputError):
+        RoutingTargets(standard=value)
+
+
+def test_smallest_reliable_worker_then_measured_resource_use():
+    large = routing_observations(160)
+    small = [
+        replace(
+            r,
+            tier="micro",
+            model_id="light",
+            model="light-v1",
+            returned_model="light-v1",
+            score=float(i > 0),
+            elapsed_ms=25,
+        )
+        for i, r in enumerate(large)
+    ]
+    cheaper = [
+        replace(r, model_id="efficient", model="fast", returned_model="fast", output_tokens=1)
+        for r in small
+    ]
+    decision = summarise(large + small + cheaper)["recommendations"]["triage"]
+    assert [row["model_id"] for row in decision["eligible"]] == ["efficient", "light", "small"]
+    assert decision["model_id"] == "efficient"
+    worse = [replace(r, score=float(i > 8)) for i, r in enumerate(cheaper)]
+    assert summarise(large + worse)["recommendations"]["triage"]["model_id"] == "small"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        dict(input_sha256="a" * 64),
+        dict(split="development"),
+        dict(tier="unknown"),
+        dict(grader="json_shape"),
+        dict(returned_model="different"),
+        dict(model_identity="unknown"),
+        dict(output_tokens=None),
+        dict(elapsed_ms=None),
+        dict(billed_microunits=None),
+        dict(status="indeterminate", score=None),
+    ],
+)
+def test_query_recommendation_requires_complete_matched_evidence(change):
+    rows = [replace(r, **change) for r in routing_observations()]
+    report = summarise(rows)
+    assert report["recommendations"]["triage"]["decision"] == "insufficient_evidence"
+    assert not report["rows"][0]["eligible_for_advisory_routing"]
+
+
+def selector_replay_data(count=100):
+    calibration = routing_observations(count)
+    calibration += [
+        replace(r, model_id="larger", model="big", tier="large", returned_model="big")
+        for r in calibration
+    ]
+    workers = [
+        replace(
+            r,
+            case_id="fresh-" + r.case_id,
+            input_sha256=f"{i % count + count:064x}",
+            score=float(i != 0),
+        )
+        for i, r in enumerate(calibration)
+    ]
+
+    def choose(r, name, model):
+        answer = json.dumps({"model_id": model})
+        return replace(
+            r,
+            model_id=name,
+            model=name,
+            returned_model=name,
+            response=answer,
+            score=1.0,
+            output_sha256=hashlib.sha256(answer.encode()).hexdigest(),
+            tier="micro",
+        )
+
+    selectors = [
+        choose(r, "router", "larger" if i == 0 else "small") for i, r in enumerate(workers[:count])
+    ]
+    selectors.extend(choose(r, "wasteful", "larger") for r in workers[:count])
+    return calibration, workers, selectors
+
+
+def test_query_selectors_score_fresh_answers_and_routing_overhead():
+    calibration, workers, selectors = selector_replay_data()
+    result = benchmark_query_selectors(calibration, workers, selectors, difficulty="standard")
+    assert result["recommendation"]["model_id"] == "router"
+    assert result["fixed_correct"] == {"small": 99, "larger": 100}
+    assert result["oracle_correct"] == 100
+    good, wasteful = result["selectors"]
+    assert good["smallest_correct"] == good["correct"] == wasteful["correct"] == 100
+    assert wasteful["smallest_correct"] == 1
+    assert good["elapsed_ms"] == 4000 and good["tokens"] == 2600
+    assert not result["automatically_promoted"]
+    strict = benchmark_query_selectors(calibration, workers, selectors, difficulty="simple")
+    assert strict["decision"] == "insufficient_evidence"
+
+
+@pytest.mark.parametrize(
+    "change", ["reused", "unpaired", "duplicate", "tampered", "stale", "incomplete"]
+)
+def test_selector_replay_refuses_incomplete_or_mismatched_records(change):
+    calibration, workers, selectors = selector_replay_data()
+    if change == "reused":
+        workers[0] = replace(workers[0], input_sha256=calibration[0].input_sha256)
+    if change == "unpaired":
+        workers.pop()
+    if change == "duplicate":
+        selectors.append(selectors[0])
+    if change == "tampered":
+        selectors[0] = replace(selectors[0], response='{"model_id":"small"}')
+    if change == "stale":
+        workers[0] = replace(workers[0], revision="another")
+    if change == "incomplete":
+        selectors.pop()
+    with pytest.raises(InvalidInputError):
+        benchmark_query_selectors(calibration, workers, selectors, difficulty="standard")
+
+
+def test_bad_selector_output_is_charged_and_scored_as_failure():
+    calibration, workers, selectors = selector_replay_data()
+    output = '{"model_id":"larger","model_id":"small"}'
+    selectors[0] = replace(
+        selectors[0], response=output, output_sha256=hashlib.sha256(output.encode()).hexdigest()
+    )
+    result = benchmark_query_selectors(calibration, workers, selectors, difficulty="standard")
+    router = result["selectors"][0]
+    assert router["invalid"] == 1 and router["correct"] == 99 and router["elapsed_ms"] == 3980
+    assert result["decision"] == "insufficient_evidence"
 
 
 def test_judge_order_flip_and_symmetric_accuracy() -> None:

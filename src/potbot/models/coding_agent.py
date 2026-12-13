@@ -4,14 +4,23 @@ from __future__ import annotations
 
 import time
 from collections.abc import Callable
+from dataclasses import replace
 from typing import Any
 
 from potbot.domain.coding_actions import EXAMPLES, MAX_TURNS, PROFILE, TOOLS_SHA
 from potbot.domain.errors import ModelUnavailableError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.evaluation.agentic_ollama_measurements import OllamaDeploymentSample
+from potbot.evaluation.agentic_ollama_process import (
+    ProcessSnapshot,
+    finish_ollama_process_memory,
+    snapshot_ollama_process,
+)
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.providers.contracts import (
+    OLLAMA_CPU_ORIGIN,
     OLLAMA_CPU_PROVIDER,
+    ProviderAPIError,
     ProviderCompleted,
     ProviderRequest,
     ProviderSelection,
@@ -164,6 +173,18 @@ def generate(
     begin = time.monotonic()
     text = ""
     measurements: dict[str, Any] = {}
+    trial = binding.get("trial")
+    measure_process = trial is not None and trial.get("measure_process_memory") is True
+    before: ProcessSnapshot | None = None
+    probe_seconds = 0.0
+
+    def observe_runner() -> None:
+        nonlocal before, probe_seconds
+        started = time.monotonic()
+        before = snapshot_ollama_process(OLLAMA_CPU_ORIGIN, with_runner=True)
+        probe_seconds = time.monotonic() - started
+        if cancelled():
+            raise ProviderAPIError("cancelled", dispatched=False)
 
     def retain(sample: dict[str, Any], preloaded: bool) -> None:
         measurements.update(deployment=sample, preloaded=preloaded)
@@ -173,11 +194,28 @@ def generate(
             client,
             request,
             cancelled,
-            on_deployment=retain if binding.get("trial") is not None else None,
+            before_dispatch=observe_runner if measure_process else None,
+            on_deployment=retain if trial is not None else None,
         ):
             if isinstance(event, ProviderTextDelta):
                 text += event.text
             if isinstance(event, ProviderCompleted) and event.usage is not None:
+                # The job clock includes both probes. Keep their overhead out of inference.
+                inference_ms = int(1000 * (time.monotonic() - begin - probe_seconds))
+                if before is not None and "deployment" in measurements:
+                    process = finish_ollama_process_memory(
+                        OLLAMA_CPU_ORIGIN, binding["pin"], before
+                    )
+                    if (
+                        process is not None
+                        and process.runner_sha256 == before.runner_sha256
+                        and before.peak_rss_bytes is not None
+                        and process.peak_rss_bytes >= before.peak_rss_bytes
+                    ):
+                        sample = OllamaDeploymentSample.from_dict(measurements["deployment"])
+                        measurements["deployment"] = replace(
+                            sample, process_memory=process
+                        ).to_dict()
                 return text, {
                     "model": model,
                     "manifest": binding["pin"],
@@ -188,7 +226,7 @@ def generate(
                     "reason": event.finish_reason,
                     "input_tokens": event.usage.input_tokens,
                     "output_tokens": event.usage.output_tokens,
-                    "inference_ms": int(1000 * (time.monotonic() - begin)),
+                    "inference_ms": inference_ms,
                     "money_microunits": 0,
                     "ram_peak": None,
                     "vram_peak": None,

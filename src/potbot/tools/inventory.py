@@ -71,6 +71,7 @@ ROOT_OWNERS = {
     "desktop_remote_applications_client.py": "entrypoints",
     "desktop_remote_viewer.py": "entrypoints",
     "desktop_remote_viewer_server.py": "entrypoints",
+    "queue_telemetry.py": "controller",
     "frontend_worker.py": "entrypoints",
     "native_postgres.py": "persistence",
     "wsl_postgres.py": "persistence",

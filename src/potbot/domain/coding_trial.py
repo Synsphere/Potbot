@@ -34,13 +34,20 @@ class Arm:
     pin: str
     initial: Step
     followup: Step
+    measure_process_memory: bool = False
 
     def packet(self, checks: list[str]) -> dict[str, Any]:
-        if not self.model or self.model == "auto" or not re.fullmatch("[0-9a-f]{64}", self.pin):
+        if (
+            type(self.measure_process_memory) is not bool
+            or not self.model
+            or self.model == "auto"
+            or not re.fullmatch("[0-9a-f]{64}", self.pin)
+        ):
             raise InvalidInputError("Exact coding deployment required")
         return dict(
             model=self.model,
             pin=self.pin,
             initial=self.initial.packet(checks),
             followup=self.followup.packet(checks),
+            **({"measure_process_memory": True} if self.measure_process_memory else {}),
         )
