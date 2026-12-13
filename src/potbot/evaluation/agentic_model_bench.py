@@ -14,7 +14,7 @@ import re
 import statistics
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal, TypedDict, cast
 
 from potbot.domain.errors import InvalidInputError, StateMismatchError
@@ -646,16 +646,296 @@ class _ModelSummary(TypedDict):
     production_qualified: bool
 
 
-def _quality(row: _ModelSummary) -> float:
-    confidence = row["wilson_lower_95"]
-    if confidence is None:
-        raise InvalidInputError("Routing requires objective confidence evidence")
-    return confidence
+@dataclass(frozen=True, slots=True)
+class RoutingTargets:
+    """Minimum success percentages. The operator assigns difficulty before the run."""
+
+    simple: int = 99
+    standard: int = 95
+    complex: int = 90
+
+    def __post_init__(self) -> None:
+        if any(type(p) is not int or not 1 <= p <= 100 for p in self.percentages().values()):
+            raise InvalidInputError("Routing targets must be integer percentages from 1 to 100")
+
+    def percentages(self) -> dict[str, int]:
+        return {"simple": self.simple, "standard": self.standard, "complex": self.complex}
+
+    def target(self, difficulty: str) -> int:
+        if not isinstance(difficulty, str) or difficulty not in self.percentages():
+            raise InvalidInputError("Unknown query difficulty")
+        return self.percentages()[difficulty]
 
 
-def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12) -> dict[str, Any]:
+def _measured(row: Observation) -> bool:
+    return (
+        row.status == "completed"
+        and row.model_identity == "matched"
+        and row.returned_model == row.model
+        and row.score is not None
+        and not isinstance(row.score, bool)
+        and 0 <= row.score <= 1
+        and bool(re.fullmatch("[0-9a-f]{64}", row.input_sha256))
+        and all(
+            type(v) is int and v >= 0
+            for v in (row.elapsed_ms, row.input_tokens, row.output_tokens, row.billed_microunits)
+        )
+    )
+
+
+def _recommend(
+    observations: list[Observation], minimum_samples: int, target: int
+) -> dict[str, Any]:
+    """Rank paired, objectively graded holdouts using unrounded reliability bounds."""
+    result: dict[str, Any] = {
+        "target_percent": target,
+        "decision": "insufficient_evidence",
+        "automatically_promoted": False,
+        "eligible": [],
+    }
+    workers: dict[tuple[str, str], list[Observation]] = defaultdict(list)
+    for row in observations:
+        if row.split == "holdout" and row.grader != "json_shape":
+            workers[row.model_id, row.variant].append(row)
+    cohorts = {
+        tuple(sorted((r.case_id, r.input_sha256, r.trial, r.grader) for r in group))
+        for group in workers.values()
+    }
+    if len(cohorts) > 1:
+        return {**result, "decision": "unpaired_evidence"}
+    sizes = {"micro": 0, "small": 1, "large": 2}
+    ranked: list[dict[str, Any]] = []
+    for (model, variant), group in workers.items():
+        first = group[0]
+        if (
+            len(group) < minimum_samples
+            or first.tier not in sizes
+            or first.backend not in {"hosted", "loopback_openai", "loopback_ollama_v1"}
+            or len({(r.model, r.revision, r.backend, r.tier) for r in group}) != 1
+            or len({(r.case_id, r.trial) for r in group}) != len(group)
+            or any(not _measured(r) for r in group)
+        ):
+            continue
+        # Aliases of an input and repeat seeds cannot increase the sample size.
+        cases = {r.input_sha256 for r in group}
+        if len(cases) < min(4, minimum_samples):
+            continue
+        failures = {r.input_sha256 for r in group if r.score != 1}
+        lower = _wilson_lower(len(cases) - len(failures), len(cases))
+        if lower < target / 100:
+            continue
+        deployments = [r.ollama_deployment for r in group]
+        loaded = [
+            d.loaded_model_size_bytes
+            for d in deployments
+            if d and d.loaded_model_size_bytes is not None
+        ]
+        vram = [
+            d.loaded_model_vram_bytes
+            for d in deployments
+            if d and d.loaded_model_vram_bytes is not None
+        ]
+        ranked.append(
+            dict(
+                model_id=model,
+                variant=variant,
+                revision=first.revision,
+                tier=first.tier,
+                wilson_lower_95=lower,
+                distinct_inputs=len(cases),
+                loaded_bytes=max(loaded) if len(loaded) == len(group) else None,
+                vram_bytes=max(vram) if len(vram) == len(group) else None,
+                tokens=sum((r.input_tokens or 0) + (r.output_tokens or 0) for r in group),
+                billed_microunits=sum(r.billed_microunits or 0 for r in group),
+                elapsed_ms=sum(r.elapsed_ms or 0 for r in group),
+            )
+        )
+    if not ranked:
+        return result
+    # Compare measured sizes only where the entire field is available. Never
+    # substitute a zero for an unknown footprint.
+    columns = [
+        key for key in ("loaded_bytes", "vram_bytes") if all(r[key] is not None for r in ranked)
+    ]
+    ranked.sort(
+        key=lambda r: (
+            sizes[r["tier"]],
+            *(r[k] for k in columns),
+            r["tokens"],
+            r["billed_microunits"],
+            r["elapsed_ms"],
+            -r["wilson_lower_95"],
+            r["model_id"],
+            r["variant"],
+        )
+    )
+    return {
+        **result,
+        **ranked[0],
+        "decision": "recommend_for_operator_review",
+        "eligible": ranked,
+        "fast_local_substitute": None,
+    }
+
+
+def benchmark_query_selectors(
+    calibration: Sequence[Observation],
+    workers: Sequence[Observation],
+    selectors: Sequence[Observation],
+    *,
+    difficulty: str,
+    targets: RoutingTargets | None = None,
+    minimum_samples: int = 12,
+) -> dict[str, Any]:
+    """Replay one role and difficulty. Workers and selectors see the same fresh inputs.
+
+    Use one pinned variant per worker and one attempt per challenge. Retain the
+    selector response as a JSON object with just model_id. The cost of selecting
+    a worker counts even when its answer or the selection itself is wrong.
+    """
+    target = (targets if targets is not None else RoutingTargets()).target(difficulty)
+    if (
+        not calibration
+        or not workers
+        or not selectors
+        or type(minimum_samples) is not int
+        or not 1 <= minimum_samples <= 10000
+        or len({r.role for rows in (calibration, workers, selectors) for r in rows}) != 1
+    ):
+        raise InvalidInputError("Supply one complete role and difficulty for selector replay")
+    policy = _recommend(list(calibration), minimum_samples, target)
+    report: dict[str, Any] = dict(
+        difficulty=difficulty, policy=policy, automatically_promoted=False
+    )
+    if not policy["eligible"]:
+        return {**report, "decision": policy["decision"]}
+    order = [e["model_id"] for e in policy["eligible"]]
+    allowed = set(order)
+    identities = {
+        (r.model_id, r.model, r.revision, r.backend, r.variant, r.tier)
+        for r in calibration
+        if r.model_id in allowed and r.split == "holdout" and r.grader != "json_shape"
+    }
+    if len(identities) != len(order) or len(allowed) != len(order):
+        raise InvalidInputError("Use one pinned worker deployment per model ID")
+    prior = {r.input_sha256 for r in calibration}
+    outcomes: dict[str, dict[str, Observation]] = defaultdict(dict)
+    for row in workers:
+        if row.model_id not in allowed:
+            continue
+        if (
+            row.input_sha256 in prior
+            or row.model_id in outcomes[row.input_sha256]
+            or (row.model_id, row.model, row.revision, row.backend, row.variant, row.tier)
+            not in identities
+            or row.split != "holdout"
+            or row.grader == "json_shape"
+            or not _measured(row)
+        ):
+            raise InvalidInputError("Worker outcomes must be fresh, matched and complete")
+        outcomes[row.input_sha256][row.model_id] = row
+    if not outcomes or any(
+        set(group) != allowed or len({(r.case_id, r.trial, r.grader) for r in group.values()}) != 1
+        for group in outcomes.values()
+    ):
+        raise InvalidInputError("Missing paired worker answers")
+    oracle = {
+        key: next((name for name in order if group[name].score == 1), None)
+        for key, group in outcomes.items()
+    }
+    fixed = {name: sum(group[name].score == 1 for group in outcomes.values()) for name in order}
+    seen: set[tuple[str, str, str]] = set()
+    scored: list[Observation] = []
+    counts: dict[tuple[str, str], dict[str, int]] = {}
+    for row in selectors:
+        key = (row.model_id, row.variant)
+        unique = (*key, row.input_sha256)
+        group = outcomes.get(row.input_sha256)
+        if (
+            unique in seen
+            or not group
+            or row.split != "holdout"
+            or (row.case_id, row.trial) != (group[order[0]].case_id, group[order[0]].trial)
+            or not _measured(row)
+            or row.response is None
+            or _hash_text(row.response) != row.output_sha256
+        ):
+            raise InvalidInputError("Missing, repeated or mismatched selector observation")
+        seen.add(unique)
+        counter = counts.setdefault(
+            key,
+            dict(
+                correct=0,
+                smallest_correct=0,
+                invalid=0,
+                elapsed_ms=0,
+                tokens=0,
+                billed_microunits=0,
+            ),
+        )
+        try:
+            answer = json.loads(row.response, object_pairs_hook=_unique_json_fields)
+        except (ValueError, InvalidInputError, RecursionError):
+            answer = None
+        choice = (
+            answer["model_id"]
+            if isinstance(answer, dict)
+            and set(answer) == {"model_id"}
+            and isinstance(answer["model_id"], str)
+            else ""
+        )
+        worker = group.get(choice)
+        correct = bool(worker and worker.score == 1)
+        smallest = correct and choice == oracle[row.input_sha256]
+        counter["invalid"] += int(worker is None)
+        counter["correct"] += int(correct)
+        counter["smallest_correct"] += int(smallest)
+        combined = replace(
+            row,
+            score=float(smallest),
+            grader="smallest_correct_worker",
+            input_tokens=(row.input_tokens or 0) + ((worker.input_tokens or 0) if worker else 0),
+            output_tokens=(row.output_tokens or 0) + ((worker.output_tokens or 0) if worker else 0),
+            elapsed_ms=(row.elapsed_ms or 0) + ((worker.elapsed_ms or 0) if worker else 0),
+            billed_microunits=(row.billed_microunits or 0)
+            + ((worker.billed_microunits or 0) if worker else 0),
+        )
+        counter["elapsed_ms"] += combined.elapsed_ms or 0
+        counter["tokens"] += (combined.input_tokens or 0) + (combined.output_tokens or 0)
+        counter["billed_microunits"] += combined.billed_microunits or 0
+        scored.append(combined)
+    if len(seen) != len(counts) * len(outcomes):
+        raise InvalidInputError("Every selector must see every challenge")
+    selection = _recommend(scored, minimum_samples, target)
+    return {
+        **report,
+        "decision": selection["decision"],
+        "queries": len(outcomes),
+        "fixed_correct": fixed,
+        "oracle_correct": sum(value is not None for value in oracle.values()),
+        "selectors": [
+            dict(model_id=key[0], variant=key[1], **counter)
+            for key, counter in sorted(counts.items())
+        ],
+        "recommendation": selection,
+    }
+
+
+def summarise(
+    observations: Iterable[Observation],
+    *,
+    minimum_samples: int = 12,
+    routing_targets: RoutingTargets | None = None,
+    difficulty_by_case: Mapping[str, str] | None = None,
+) -> dict[str, Any]:
     rows = list(observations)
-    if not 1 <= minimum_samples <= 10000:
+    targets = routing_targets if routing_targets is not None else RoutingTargets()
+    if not isinstance(targets, RoutingTargets):
+        raise InvalidInputError("Invalid routing targets")
+    difficulty = difficulty_by_case if difficulty_by_case is not None else {}
+    for level in difficulty.values():
+        targets.target(level)
+    if type(minimum_samples) is not int or not 1 <= minimum_samples <= 10000:
         raise InvalidInputError("invalid benchmark evidence minimum")
     groups: dict[tuple[str, str, str], list[Observation]] = defaultdict(list)
     for record in rows:
@@ -683,16 +963,6 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
         )
         times = [r.elapsed_ms for r in completed if r.elapsed_ms is not None]
         charges = [r.billed_microunits for r in records if r.billed_microunits is not None]
-        # Quality metrics include only completed, objectively graded attempts.
-        # Missing outputs block route admission; they are not silently scored 0.
-        eligible = (
-            len(completed) >= minimum_samples
-            and len(completed) == len(records)
-            and len(objective_cases) >= min(4, minimum_samples)
-            and len({(r.case_id, r.trial) for r in records}) == len(records)
-            and len({r.revision for r in records}) == 1
-            and all(r.backend != "deterministic" for r in records)
-        )
         results.append(
             {
                 "role": role,
@@ -725,58 +995,40 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
                 "mismatched_model_identity_attempts": sum(
                     r.model_identity == "mismatch" for r in records
                 ),
-                "eligible_for_advisory_routing": eligible,
+                "eligible_for_advisory_routing": False,
                 "production_qualified": False,
             }
         )
     recommendations: dict[str, dict[str, Any]] = {}
     for role in sorted({r["role"] for r in results}):
-        candidates = [
-            r for r in results if r["role"] == role and r["eligible_for_advisory_routing"]
-        ]
-        if not candidates:
-            recommendations[role] = {"decision": "insufficient_evidence"}
-            continue
-        # Withhold model rankings if the candidates saw different case/trial sets.
-        cohorts = {tuple(r["case_trials"]) for r in candidates}
-        if len(cohorts) != 1:
-            recommendations[role] = {"decision": "unpaired_evidence"}
-            continue
-        # Conservative quality-first ordering. Cost/latency only break ties.
-        candidates.sort(
-            key=lambda r: (
-                -_quality(r),
-                r["median_latency_ms"] or 10**12,
-                r["model_id"],
-                r["variant"],
-            )
-        )
-        best = candidates[0]
-        # A fast *local* substitute may be suggested only when its lower
-        # confidence bound is close and its measured latency is lower.
-        substitutes = [
-            r
-            for r in candidates
-            if r["backend"] in {"loopback_openai", "loopback_ollama_v1"}
-            and r["tier"] in {"micro", "small"}
-            and _quality(r) >= _quality(best) - 0.03
-            and r["median_latency_ms"] is not None
-            and best["median_latency_ms"] is not None
-            and r["median_latency_ms"] < best["median_latency_ms"]
-        ]
-        substitutes.sort(key=lambda r: (r["median_latency_ms"], -_quality(r)))
-        recommendations[role] = {
-            "decision": "recommend_for_operator_review",
-            "model_id": best["model_id"],
-            "variant": best["variant"],
-            "wilson_lower_95": best["wilson_lower_95"],
-            "fast_local_substitute": (
-                {"model_id": substitutes[0]["model_id"], "variant": substitutes[0]["variant"]}
-                if substitutes
-                else None
-            ),
-            "automatically_promoted": False,
+        buckets: dict[str, list[Observation]] = defaultdict(list)
+        for row in rows:
+            if row.role == role:
+                buckets[difficulty.get(row.case_id, "standard")].append(row)
+        by_difficulty = {
+            level: _recommend(group, minimum_samples, targets.target(level))
+            for level, group in sorted(buckets.items())
         }
+        recommendations[role] = (
+            {**next(iter(by_difficulty.values())), "difficulty": next(iter(by_difficulty))}
+            if len(by_difficulty) == 1
+            else {
+                "decision": "by_difficulty",
+                "by_difficulty": by_difficulty,
+                "automatically_promoted": False,
+            }
+        )
+        qualified = {
+            (entry["model_id"], entry["variant"])
+            for bucket in by_difficulty.values()
+            for entry in bucket["eligible"]
+        }
+        for item in results:
+            if item["role"] == role:
+                item["eligible_for_advisory_routing"] = (
+                    item["model_id"],
+                    item["variant"],
+                ) in qualified
     inputs: dict[tuple[str, str, str, str], dict[str, list[Observation]]] = defaultdict(
         lambda: defaultdict(list)
     )
@@ -814,6 +1066,7 @@ def summarise(observations: Iterable[Observation], *, minimum_samples: int = 12)
         "schema_version": 1,
         "rows": results,
         "recommendations": recommendations,
+        "routing_targets_percent": targets.percentages(),
         "input_comparisons": input_comparisons,
         "n_observations": len(rows),
         "production_qualified": False,

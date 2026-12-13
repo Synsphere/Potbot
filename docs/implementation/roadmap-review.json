@@ -2293,7 +2293,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "4ed6c1f70369ef482ca15ff25ecb12817174c086b4a0b57e9644d86390b79469",
+          "sha256": "07765cb57d5962b56feb7c79494e41df82680212342d5b18ae39eeacfb5968fe",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification. Dev30 registers native research source ownership and checks the opt-in benchmark transport."
         },
         {
@@ -3594,7 +3594,7 @@
         {
           "path": "src/potbot/models/coding_agent.py",
           "symbol": "compact_history",
-          "sha256": "907d217b093173f0205f0665fd5532e700c53618b57ff159ddaf88c1a8733cfb",
+          "sha256": "f6dd7beef1cf531e2b6d86bc018734738cdb0b4267d8bcfbc1912bd29fb12a57",
           "basis": "A05 retains task-scoped evidence indexes and bounds the current prompt. Coverage uses offline receipts and simulated inference."
         }
       ],
@@ -5226,7 +5226,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "ModelTarget",
-          "sha256": "7b82547ba8298c7b67eabe89733146737a3df29661fa6787956fe2ce8ec9dee6",
+          "sha256": "d70b07a2b4d776dfd8cf5dfd5e63fafdb7ad432f3d5c67dbece8e75d23ee794c",
           "basis": "inspected integration owner; not whole-requirement implementation proof Hosted benchmark targets accept registered compatible identities without accepting request-owned transport URLs."
         },
         {
@@ -5330,7 +5330,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "returned_model_identity",
-          "sha256": "7b82547ba8298c7b67eabe89733146737a3df29661fa6787956fe2ce8ec9dee6",
+          "sha256": "d70b07a2b4d776dfd8cf5dfd5e63fafdb7ad432f3d5c67dbece8e75d23ee794c",
           "basis": "R7.3-D offline file/deployment binding and synthetic no-replay mismatch accounting. Caller-local file checks and returned labels do not authenticate the serving process or qualify model routing. Hosted benchmark targets accept registered compatible identities without accepting request-owned transport URLs."
         },
         {
@@ -5360,7 +5360,7 @@
         {
           "path": "scripts/benchmark_agentic_models.py",
           "symbol": "_experiment_admission",
-          "sha256": "ad002991fcab5e751e96753cb1540bb454b63dece51e1acdf8778d918d727d74",
+          "sha256": "b6faf5e95b0243d72cc9caf0ef78de38777103a4cf23b9833c83fbd50de895e9",
           "basis": "R7.3-F frozen primary matrices, exact pre-transport admission, retained plan and full-cohort regrading. Synthetic/reference protocols do not qualify independent gold, actual model resources or live routing. Explicitly selected discovered targets can be exported without dispatch and remain pinned to the supplied provider policy."
         },
         {
@@ -5456,7 +5456,7 @@
         {
           "path": "src/potbot/evaluation/agentic_model_bench.py",
           "symbol": "rubric_score",
-          "sha256": "7b82547ba8298c7b67eabe89733146737a3df29661fa6787956fe2ce8ec9dee6",
+          "sha256": "d70b07a2b4d776dfd8cf5dfd5e63fafdb7ad432f3d5c67dbece8e75d23ee794c",
           "basis": "Optional typed payload comparison accepts a single complete JSON code block. The existing raw JSON cases retain their original rules. Hosted benchmark targets accept registered compatible identities without accepting request-owned transport URLs."
         },
         {
@@ -5552,19 +5552,19 @@
         {
           "path": "src/potbot/domain/coding_trial.py",
           "symbol": "Arm",
-          "sha256": "2ad46a8de0b67b642bf8bdd90a1c12f05556a521dbcff599b967ca53f17c68ef",
+          "sha256": "18ae7d52812662a58ff47e2c1b0e406690897d57010f593fb37e1d51a285644c",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "compare",
-          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
+          "sha256": "53bfd5d00f31aef89001933ae6878a724146eb96f598a06a5ecd22623be4eb27",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "Recommendation",
-          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
+          "sha256": "53bfd5d00f31aef89001933ae6878a724146eb96f598a06a5ecd22623be4eb27",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
@@ -5600,27 +5600,51 @@
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "checked_deployment",
-          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
+          "sha256": "53bfd5d00f31aef89001933ae6878a724146eb96f598a06a5ecd22623be4eb27",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "deployment_summary",
-          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
+          "sha256": "53bfd5d00f31aef89001933ae6878a724146eb96f598a06a5ecd22623be4eb27",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "src/potbot/evaluation/coding_comparison.py",
           "symbol": "paired_resources",
-          "sha256": "92835c2a6eb48dbd380682d2e245e7ef2ea85d1317709e598dac50648f7961ce",
+          "sha256": "53bfd5d00f31aef89001933ae6878a724146eb96f598a06a5ecd22623be4eb27",
           "basis": "R7.3 compares per-task resource differences against frozen allowances with synthetic evidence."
+        },
+        {
+          "path": "src/potbot/models/coding_agent.py",
+          "symbol": "generate",
+          "sha256": "f6dd7beef1cf531e2b6d86bc018734738cdb0b4267d8bcfbc1912bd29fb12a57",
+          "basis": "The coding worker accepts a lifetime peak only from the same verified runner across a turn."
+        },
+        {
+          "path": "src/potbot/evaluation/coding_comparison.py",
+          "symbol": "observe",
+          "sha256": "53bfd5d00f31aef89001933ae6878a724146eb96f598a06a5ecd22623be4eb27",
+          "basis": "A settled six-turn failure retains measured costs. Missing requested process evidence blocks recommendations."
+        },
+        {
+          "path": "src/potbot/evaluation/agentic_model_bench.py",
+          "symbol": "RoutingTargets",
+          "sha256": "d70b07a2b4d776dfd8cf5dfd5e63fafdb7ad432f3d5c67dbece8e75d23ee794c",
+          "basis": "Configurable minimum success rates are evaluated separately for each role and difficulty."
+        },
+        {
+          "path": "src/potbot/evaluation/agentic_model_bench.py",
+          "symbol": "benchmark_query_selectors",
+          "sha256": "d70b07a2b4d776dfd8cf5dfd5e63fafdb7ad432f3d5c67dbece8e75d23ee794c",
+          "basis": "Offline replay compares selector choices against fresh paired worker answers and includes selection costs."
         }
       ],
       "tests": [
         {
           "path": "tests/unit/test_agentic_model_bench.py",
           "symbol": "test_loopback_address_only_and_no_credentials",
-          "sha256": "7979d055980231653d579071af6e66d9351c990b7f80bffc907b55d415657bd1",
+          "sha256": "ae1d4b6cc41a4cc9fa7476c621d043d53c8c5f87859c9d01f6320c5d532be590",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {
@@ -5903,7 +5927,7 @@
         {
           "path": "tests/unit/test_agentic_model_bench.py",
           "symbol": "test_json_payload_contract_is_opt_in_and_does_not_disclose_the_answer",
-          "sha256": "7979d055980231653d579071af6e66d9351c990b7f80bffc907b55d415657bd1",
+          "sha256": "ae1d4b6cc41a4cc9fa7476c621d043d53c8c5f87859c9d01f6320c5d532be590",
           "basis": "Confirms separate suite and prompt identities and preserves hidden reference values."
         },
         {
@@ -5981,13 +6005,13 @@
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_ordinary_submission_and_controller",
-          "sha256": "c20244a021d555b31dbc5a38bb2cbe4a15b2e49407667a2bac09a12eb4fe1e90",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_review_rechecks_evidence_and_rollback",
-          "sha256": "c20244a021d555b31dbc5a38bb2cbe4a15b2e49407667a2bac09a12eb4fe1e90",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
@@ -6017,35 +6041,59 @@
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_cpu_capture_uses_verified_residency",
-          "sha256": "c20244a021d555b31dbc5a38bb2cbe4a15b2e49407667a2bac09a12eb4fe1e90",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_deployment_is_scoped_to_each_turn",
-          "sha256": "c20244a021d555b31dbc5a38bb2cbe4a15b2e49407667a2bac09a12eb4fe1e90",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_limits_frozen_before_submission",
-          "sha256": "c20244a021d555b31dbc5a38bb2cbe4a15b2e49407667a2bac09a12eb4fe1e90",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
           "basis": "R7.3 compares per-task resource differences against frozen allowances with synthetic evidence."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_paired_resource_aggregation",
-          "sha256": "c20244a021d555b31dbc5a38bb2cbe4a15b2e49407667a2bac09a12eb4fe1e90",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
           "basis": "R7.3 compares per-task resource differences against frozen allowances with synthetic evidence."
+        },
+        {
+          "path": "tests/unit/test_coding_comparison.py",
+          "symbol": "test_exhausted_job_preserves_cost_only_at_the_turn_limit",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "basis": "Worker loss, unsettled actions and malformed turn counts cannot masquerade as a completed negative example."
+        },
+        {
+          "path": "tests/unit/test_coding_comparison.py",
+          "symbol": "test_qualified_process_samples_do_not_replace_turn_peaks",
+          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "basis": "Process peaks cannot fill unknown per-turn RAM and VRAM."
+        },
+        {
+          "path": "tests/unit/test_agentic_model_bench.py",
+          "symbol": "test_query_targets_configurable_and_distinct_by_difficulty",
+          "sha256": "ae1d4b6cc41a4cc9fa7476c621d043d53c8c5f87859c9d01f6320c5d532be590",
+          "basis": "Changing thresholds affects only the matching difficulty cohort."
+        },
+        {
+          "path": "tests/unit/test_agentic_model_bench.py",
+          "symbol": "test_query_selectors_score_fresh_answers_and_routing_overhead",
+          "sha256": "ae1d4b6cc41a4cc9fa7476c621d043d53c8c5f87859c9d01f6320c5d532be590",
+          "basis": "Synthetic selector replay distinguishes successful answers from efficient choices."
         }
       ],
-      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification.",
+      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification. Two local CPU development cases exercised process observations and a settled turn-limit failure. Difficulty thresholds and query selection replay have synthetic coverage.",
       "support_scope": "Current fixture, judge/calibration and ledger definitions, not completed B00-B10 external benchmark campaigns. U04-D follow-on: The deterministic forty-request discovery set checks class selection and hard exclusions, with adversarial name/popularity/keyword repetition and exact installed-owner preference. These retrieval fixtures are not general reasoning, tool execution or task-success benchmarks. U04-Q follow-on: Failed assertions, peer errors, malformed/changed outputs and missing stopped evidence cannot produce a successful task report. Server-provided success flags and hashes are not independent expected results. U04-S follow-on: Retrieval score, installation and provider-authored text are not general success measurements. Passing synthetic fixtures do not substitute for independent deployed model/task evidence. U04-T follow-on: Passing applies only to fixed assertions. It does not complete a whole task, independently qualify a deployed provider/host, or turn a truncated UI preview into outcome evidence. T05-A follow-on: Supported means verified cited-source agreement only. Different values remain unresolved; retrieval time does not replace publication time, and no need or task is automatically resolved. Home can recheck an approved prepared-facts route using its own verified outcome history. The PostgreSQL fixture verifies exact trigger scope, foreground deferral and replay prevention. Comparisons remain advisory, with installed automatic activation left for qualification.",
       "remaining": [
         "Freeze chronological tasks, independent graders, exact returned patch and real cost/time/resource provenance",
         "Compare roles/prompts/routing with uncertainty, regression/security gates and reversible promotion"
       ],
-      "next_action": "Continue R7.3 with actual protected-data isolation, independently controlled reviewer custody and measured small/strong and reviewer deployments. Use the existing pinned local-host profiles and retain runtime, licence, quantization, RAM and VRAM evidence before promotion."
+      "next_action": "Continue R7.3 with actual protected-data isolation, independently controlled reviewer custody and measured small/strong and reviewer deployments. Use the existing pinned local-host profiles and retain runtime, licence, quantization, RAM and VRAM evidence before promotion. Measure selector performance on fresh difficulty-labelled inputs with paired worker results and separate process and turn peaks."
     },
     {
       "id": "automation",
@@ -77864,7 +77912,7 @@
     },
     {
       "path": "docs/implementation/unified-development-roadmap.md",
-      "sha256": "f7b12302ff986bc42f1944f9d4e6c3679bd8052cb6a91f5f0a979ed3a09b3a13",
+      "sha256": "9fc4e24cd729368096c9c969355e5b8b29852e83268325e9578994acc091521d",
       "families": [
         "accounting",
         "api",
@@ -77885,7 +77933,7 @@
         "tool-schema"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Dev30 links the frozen benchmark prototype and current workflow improvement plan. A01 through A04 add workspace-scoped coding to Home. A05 through A09 retain separate recovery, evaluation and promotion gates. A05 implements bounded receipt history in source. A06 recovery and installed runtime checks remain open. A06 adds receipt reconciliation, bounded search and status monitoring in source. Live service and CI readers still require host integration. A07 maps native calls to approved packets and matched results in offline fixtures. Live hosted integration remains open. A08 adds paired coding evaluations and advisory promotion. Host qualification remains open. A09 checks research and browser recipe reuse in offline skill replays. Live qualification remains open. R7.3 provides optional signed releases and verdicts for A08 coding studies. R7.3 separates initial and subsequent coding steps by model residency and retains deployment counters. R7.3 compares job costs and bounds per-task increases before advisory review.",
+      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Dev30 links the frozen benchmark prototype and current workflow improvement plan. A01 through A04 add workspace-scoped coding to Home. A05 through A09 retain separate recovery, evaluation and promotion gates. A05 implements bounded receipt history in source. A06 recovery and installed runtime checks remain open. A06 adds receipt reconciliation, bounded search and status monitoring in source. Live service and CI readers still require host integration. A07 maps native calls to approved packets and matched results in offline fixtures. Live hosted integration remains open. A08 adds paired coding evaluations and advisory promotion. Host qualification remains open. A09 checks research and browser recipe reuse in offline skill replays. Live qualification remains open. R7.3 provides optional signed releases and verdicts for A08 coding studies. R7.3 separates initial and subsequent coding steps by model residency and retains deployment counters. R7.3 compares job costs and bounds per-task increases before advisory review. R7.3 measures local coding jobs including failed attempts. R7.4 compares the smallest eligible models and replays selector decisions with configurable targets by query difficulty.",
       "narrative": [
         {
           "locator": "line:1-46",
@@ -78333,13 +78381,32 @@
           ]
         },
         {
-          "locator": "line:839-866",
-          "sha256": "d83d011d933637f33c4cdc9699694126e144d6cf189f413abe50bfe300234f71",
+          "locator": "line:839-867",
+          "sha256": "3f0a36b0830bd40a4f681f8dfdb281d1b3196bf523f792f45de04fb1276469b7",
           "excerpt": "### R7.3 per-task resource comparisons\n\nEach [coding comparison](../../src/potbot/evaluation/coding_comparison.py)\nnow reports candidate minus baseline under `p",
           "families": [
             "evaluation",
             "models",
             "patches"
+          ]
+        },
+        {
+          "locator": "line:868-909",
+          "sha256": "349c1feea0603d6020f64a257c9b639956298571050d535c7641171d33a99b47",
+          "excerpt": "### R7.3 coding costs on a local CPU\n\nSet `measure_process_memory=True` on both [trial arms](../../src/potbot/domain/coding_trial.py)\nbefore freezing a comparis",
+          "families": [
+            "evaluation",
+            "models",
+            "patches"
+          ]
+        },
+        {
+          "locator": "line:910-961",
+          "sha256": "81d17cbfba0484de420f640a8b8e35af0fd828981b1d55aea3098549229542a6",
+          "excerpt": "### R7.4 choosing a worker for each query difficulty\n\nLabel each benchmark case using `context.difficulty`. Use `simple`,\n`standard` or `complex`. An omitted la",
+          "families": [
+            "evaluation",
+            "models"
           ]
         }
       ]
@@ -94317,7 +94384,7 @@
     },
     {
       "key": "unified:U16",
-      "requirement_sha256": "cc91e69af32a3974eeef9c3000a615dcbaadaa6f841437e0764d29fd303f0d66",
+      "requirement_sha256": "768a28979b199c9f615a65546453136753f462d35b18c4bbca066721d7901269",
       "families": [
         "recovery"
       ],

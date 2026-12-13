@@ -17,6 +17,7 @@ from potbot.models.providers.contracts import (
     ProviderUsage,
 )
 from potbot.models.providers.protocols import parse_json
+from potbot.queue_telemetry import observe_cpu
 
 if TYPE_CHECKING:
     import httpx
@@ -166,8 +167,10 @@ def _prepare_model(
         cancelled,
         allow_unloaded=True,
     ):
+        observe_cpu(request.ollama_manifest_sha256, load_ms=None)
         return True
 
+    load_start = time.monotonic()
     loaded = _json(
         client,
         "POST",
@@ -197,6 +200,9 @@ def _prepare_model(
         raise ProviderAPIError("invalid_local_model_load", dispatched=False)
     _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled)
     _selection(client, request, "/api/ps", time.monotonic() + REGISTRY_SECONDS, cancelled)
+    observe_cpu(
+        request.ollama_manifest_sha256, load_ms=round((time.monotonic() - load_start) * 1000)
+    )
     return False
 
 

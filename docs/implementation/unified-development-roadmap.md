@@ -864,3 +864,98 @@ this example. Look at `resources.exceeded` alongside each run's `missing`
 list. Either blocks a forward recommendation. These checks leave live
 routing unchanged. This table illustrates synthetic evidence from the
 report API, which has no separate screen or playback.
+
+### R7.3 coding costs on a local CPU
+
+Set `measure_process_memory=True` on both [trial arms](../../src/potbot/domain/coding_trial.py)
+before freezing a comparison. The worker samples the local Ollama runner
+after loading the pinned model and again after generation. It keeps a
+process peak only when the listener, runner and weight identity match
+and the counter has stayed level or risen. A requested reading that cannot
+be attributed blocks a recommendation. Existing unmeasured plans retain
+their IDs.
+
+Read `statistics.process_memory` in each deployment group. A process peak
+covers the runner's lifetime. It can include earlier requests. Per-turn
+RAM and VRAM need their own measurements and stay unknown without them.
+The job clock includes sampling overhead. The inference timer excludes it.
+
+A worker that uses all six turns can finish with `failed`, `exhausted`
+and `budget_exhausted`. A settled run with that exact outcome contributes
+a failed task and its measured costs. A lost worker or an unresolved action
+still leaves the paired differences unknown.
+
+In a local CPU development run, two pinned models received the same
+requests with the order reversed on the second task. The grader required
+the exact reference diff and passing checks. The earlier attempt lost
+a model connection, so the complete four-job run below was repeated
+from fresh repositories.
+
+| Task | Model | Result | Turns | Tokens | Job time | Lifetime peak |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Calculator | Qwen2.5 Coder 1.5B | Verified | 1 | 888 | 33.34 s | 1.42 GB |
+| Calculator | Qwen3.5 0.8B | Verified | 1 | 886 | 28.97 s | 1.90 GB |
+| Track duration | Qwen2.5 Coder 1.5B | Exhausted | 6 | 6,317 | 123.52 s | 1.51 GB |
+| Track duration | Qwen3.5 0.8B | Verified | 1 | 1,078 | 33.43 s | 2.00 GB |
+
+The smaller model used fewer tokens and had a higher observed process
+peak on both tasks. A separate guided Home request specified the modulo
+operation and Qwen2.5 Coder reached review in one turn. These are
+development examples. No protected holdout or route promotion followed.
+
+See the [Home review example](media/home-coding-review.png) for the
+separate baseline and candidate checks. The process counters and comparison
+report are available through the evaluation API.
+
+### R7.4 choosing a worker for each query difficulty
+
+Label each benchmark case using `context.difficulty`. Use `simple`,
+`standard` or `complex`. An omitted label means `standard`. The
+[benchmark command](../../scripts/benchmark_agentic_models.py) accepts
+`run --routing-targets 99 95 90` alongside the normal run options.
+The three numbers are minimum success percentages in the order below.
+The saved summary includes the effective values under `routing_targets_percent`.
+
+| Difficulty | Default minimum | Distinct perfect answers needed |
+| --- | ---: | ---: |
+| Simple | 99% | 381 |
+| Standard | 95% | 73 |
+| Complex | 90% | 35 |
+
+The last column assumes no failures. Each role and difficulty has its own
+paired holdouts. The unrounded lower end of the 95% Wilson interval has
+to reach the chosen minimum. Repeats share one input, and every attempt
+for that input must pass. A small perfect demonstration cannot establish
+the probability of success on an unseen question.
+
+```mermaid
+flowchart LR
+    Q[Role and difficulty] --> P[Matched holdout questions]
+    P --> R{Reliability threshold met?}
+    R -->|No| H[Withhold recommendation]
+    R -->|Yes| S[Smallest eligible tier]
+    S --> C[Compare resource use]
+    C --> A[Advisory choice]
+```
+
+The [ranking code](../../src/potbot/evaluation/agentic_model_bench.py)
+requires a known size tier, matched model labels, measured tokens, charges
+and time. It prefers micro, then small, then large. Within a tier it uses
+loaded bytes and VRAM when all candidates report them, then total tokens,
+billing and elapsed time. These are resource proxies. They do not measure
+energy consumption.
+
+Use `benchmark_query_selectors(calibration, workers, selectors,
+difficulty="standard", targets=RoutingTargets())` to compare models that
+choose a worker. Supply observations from one role and difficulty. Use
+fresh matched questions for the workers and selectors, with one attempt
+per input and a single variant per worker. A selector's retained reply
+must contain just the JSON object `{"model_id":"worker-id"}`.
+The evaluator counts correct answers and how often the selector chose
+the smallest eligible worker that succeeded. It also reports each fixed
+worker's successes, the best achievable result across workers, and costs
+including the selector call. A malformed choice still consumes resources.
+
+[Replay tests](../../tests/unit/test_agentic_model_bench.py) use synthetic
+observations. A representative independent test of real selectors remains
+open. This advisory report does not change Home's live grants or routing.
