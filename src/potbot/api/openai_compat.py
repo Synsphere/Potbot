@@ -12,7 +12,7 @@ import json
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
 
 from potbot.api.observability import EventLogger
@@ -30,6 +30,9 @@ from potbot.models.providers import (
 )
 from potbot.models.providers.contracts import is_known_non_text_model
 from potbot.service_credentials import ServiceCredentials
+
+if TYPE_CHECKING:
+    from potbot.evaluation.routing_evidence import Candidate
 
 
 class CompatibilityError(Exception):
@@ -230,6 +233,7 @@ class OpenAICompatibility:
         credentials: ServiceCredentials,
         *,
         log: EventLogger | None = None,
+        select: Callable[[WorkspaceContext, str, str | None], list[Candidate]] | None = None,
         client_factory: Callable[..., Any] = HostedProviderClient,
         max_potbot_calls: int = 3,
         embedding_encoder: Callable[[tuple[str, ...]], Any] | None = None,
@@ -238,6 +242,7 @@ class OpenAICompatibility:
         if not 1 <= max_potbot_calls <= 3:
             raise ValueError("potbot reasoning calls must be bounded")
         self.catalog, self.policy, self.credentials = catalog, policy, credentials
+        self.select = select
         self.log = log or EventLogger()
         self.client_factory = client_factory
         self.max_potbot_calls = max_potbot_calls
@@ -323,6 +328,10 @@ class OpenAICompatibility:
 
     def models(self, context: WorkspaceContext) -> dict[str, Any]:
         entries = [{"id": "potbot", "object": "model", "created": 0, "owned_by": "potbot"}]
+        if self.select is not None:
+            entries.append(
+                {"id": "potbot-coding", "object": "model", "created": 0, "owned_by": "potbot"}
+            )
         entries.extend(
             {
                 "id": f"{record['provider']}/{record['model']}",
@@ -347,10 +356,41 @@ class OpenAICompatibility:
             "The requested model is unavailable or disallowed.", status=404, code="model_not_found"
         )
 
-    def _route(self, context: WorkspaceContext, model: str) -> list[dict[str, Any]]:
+    def _route(
+        self, context: WorkspaceContext, model: str, query: str | None = None
+    ) -> list[dict[str, Any]]:
         records = self._eligible(context)
-        if model == "potbot":
-            choices = [r for r in records if "reasoning" in r.get("roles", [])]
+        if model == "potbot" or (model == "potbot-coding" and self.select is not None):
+            role = "coding" if model == "potbot-coding" else "reasoning"
+            choices = [r for r in records if role in r.get("roles", [])]
+            if self.select is not None:
+                # Recheck eligibility against the live catalogue. Never combine
+                # a local answer and a hosted request in the same Auto run.
+                for candidate in self.select(context, role, query):
+                    if candidate.local:
+                        rule = self.policy.rule("ollama", candidate.name, role)
+                        if rule.ollama_manifest_sha256 == candidate.revision:
+                            return [
+                                {
+                                    "provider": "ollama",
+                                    "model": candidate.name,
+                                    "protocol": rule.protocol,
+                                    "ollama_manifest_sha256": candidate.revision,
+                                    "roles": [role],
+                                }
+                            ]
+                    else:
+                        for item in choices:
+                            if (item["provider"], item["model"]) == (
+                                candidate.provider,
+                                candidate.name,
+                            ):
+                                return [{**item, "_benchmark_connection": candidate.revision}]
+                raise CompatibilityError(
+                    f"No benchmark-qualified {role} model for this query. Choose an explicit permitted model or check automatic routing status.",
+                    status=503,
+                    code="model_unavailable",
+                )
             if not choices:
                 raise CompatibilityError(
                     "No configured reasoning model is available for potbot.",
@@ -386,19 +426,35 @@ class OpenAICompatibility:
             temperature=options["temperature"],
             top_p=options["top_p"],
             response_format=options.get("response_format", "text"),
+            ollama_manifest_sha256=model.get("ollama_manifest_sha256"),
         )
         self.policy.authorize(request)
         from potbot.tools.secrets import CaptureRedactor
 
-        key = self.credentials.resolve(request.selection.credential_ref)
-        protected = CaptureRedactor((key,))
-        prompt_bytes = (prompt + system).encode("utf-8")
-        if any(pattern in prompt_bytes for pattern in protected.patterns):
-            raise CompatibilityError(
-                "A service credential cannot appear in a model prompt.",
-                status=403,
-                code="invalid_request_error",
-            )
+        def resolve(reference: str) -> str:
+            key = self.credentials.resolve(reference)
+            connection = model.get("_benchmark_connection")
+            if connection is not None:
+                from potbot.evaluation.routing_discovery import connection_id
+
+                if connection_id(provider, key) != connection:
+                    raise CompatibilityError(
+                        "Provider connection changed. Select again.",
+                        status=503,
+                        code="model_unavailable",
+                    )
+            return key
+
+        if provider != "ollama":
+            key = resolve(request.selection.credential_ref)
+            protected = CaptureRedactor((key,))
+            prompt_bytes = (prompt + system).encode("utf-8")
+            if any(pattern in prompt_bytes for pattern in protected.patterns):
+                raise CompatibilityError(
+                    "A service credential cannot appear in a model prompt.",
+                    status=403,
+                    code="invalid_request_error",
+                )
         self.log.emit(
             "model.query",
             run_id=operation_id,
@@ -420,7 +476,7 @@ class OpenAICompatibility:
             )
         # Secrets stay in the resolver and the client; never appear in events.
         client = self.client_factory(
-            self.credentials.resolve,
+            resolve,
             authorize=self.policy.authorize,
             **self.policy.transport_options(),
         )
@@ -473,7 +529,9 @@ class OpenAICompatibility:
         operation_id: str,
         cancelled: Callable[[], bool] | None = None,
     ) -> FinalAnswer:
-        routes = self._route(context, options["model"])
+        routes = self._route(
+            context, options["model"], options["system"] + "\n" + options["prompt"]
+        )
         self.log.emit(
             "api.query",
             run_id=operation_id,

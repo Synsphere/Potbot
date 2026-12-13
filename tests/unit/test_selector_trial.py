@@ -165,3 +165,37 @@ def test_partial_receipt_stops_dispatch(trial, failure):
     assert result["decision"] == "incomplete"
     assert result["attempts"] == len(receipts) == 1
     assert "recommendation" not in result
+
+
+def test_schema_variant_requires_ollama_and_preserves_invalid_attempts(trial):
+    with pytest.raises(InvalidInputError):
+        run_selector_trial(
+            **trial, selector_variant="selector_json_v1", generate=pytest.fail, record=pytest.fail
+        )
+    trial["selectors"] = [
+        replace(
+            model("local"),
+            backend="loopback_ollama_v1",
+            base_url="http://127.0.0.1:11435/api",
+            revision="sha256:" + "b" * 64,
+        )
+    ]
+    trial["max_calls"] = 35
+    receipts = []
+
+    def generate(t, p):
+        assert p.worker_ids == ("tiny", "big")
+        assert "private-gold" not in p.user
+        return Generation('{"model_id":"unknown"}', 5, 2, 1, 0, t.model)
+
+    report = run_selector_trial(
+        **trial,
+        selector_variant="selector_json_v1",
+        generate=generate,
+        record=receipts.append,
+    )
+    assert len(receipts) == 35
+    assert all(r.variant == "selector_json_v1" and r.score == 0 for r in receipts)
+    assert report["selectors"][0]["invalid"] == 35
+    assert report["selectors"][0]["tokens"] == 105
+    assert not report["automatically_promoted"]

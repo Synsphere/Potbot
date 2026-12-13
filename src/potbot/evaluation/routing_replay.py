@@ -4,7 +4,6 @@ Load times are per-destination estimates from separate warm-ups. Never promote a
 route from development evidence or silently turn missing measurements into zero.
 """
 
-import json
 from collections.abc import Mapping, Sequence
 from typing import Any, Literal
 
@@ -14,24 +13,15 @@ from potbot.evaluation.agentic_model_bench import (
     Observation,
     RoleCase,
     RoutingTargets,
+    SelectorVariant,
     _hash_text,
-    _unique_json_fields,
     _wilson_lower,
     prompt_for_case,
     rubric_score,
+    selector_choice,
 )
 from potbot.evaluation.agentic_ollama_measurements import validate_ollama_deployment_binding
-from potbot.evaluation.selector_profiles import profile_packets
-
-
-def _choice(text: str) -> str | None:
-    try:
-        obj = json.loads(text, object_pairs_hook=_unique_json_fields)
-    except (ValueError, RecursionError, InvalidInputError):
-        return None
-    if isinstance(obj, dict) and set(obj) == {"model_id"} and isinstance(obj["model_id"], str):
-        return str(obj["model_id"])
-    return None
+from potbot.evaluation.selector_profiles import escalation_packets, profile_packets, resource_order
 
 
 def _difficulty(c: RoleCase) -> str:
@@ -47,6 +37,8 @@ def replay_routes(
     *,
     load_ms: Mapping[str, int],
     targets: RoutingTargets | None = None,
+    selector_variant: SelectorVariant = "generic",
+    escalation_task_prefix: str | None = None,
     resident: str | tuple[str, ...] | None = None,
     capacity: int = 1,
     eviction: Literal["lru", "cheapest_reload"] = "lru",
@@ -54,6 +46,8 @@ def replay_routes(
     """Replay in question order. Supply generic worker history and one direct,
     plain and profiled call per model and question. The profile panel order must
     match the recording. Every strategy starts in the same residency state.
+    Set escalation_task_prefix to replay a fourth, guided selector call against
+    matched history. Its choices never override the separate threshold gate.
 
     Supply initial models from least to most recently used. A switch counts
     any change of active model, including a cache hit. Charge load time only
@@ -72,10 +66,18 @@ def replay_routes(
         raise InvalidInputError("Invalid initial residency")
     targets = targets if targets is not None else RoutingTargets()
     ids = [m.id for m in models]
-    tiers = {"micro": 0, "small": 1, "large": 2}
+    tiers = {m.id: m.tier for m in models}
     all_cases = (*history, *questions)
+    modes = ["direct", "plain", "profile"]
+    if escalation_task_prefix is not None:
+        modes.append("escalation")
     if (
-        not questions
+        selector_variant not in ("generic", "selector_json_v1")
+        or (
+            selector_variant == "selector_json_v1"
+            and any(m.backend != "loopback_ollama_v1" for m in models)
+        )
+        or not questions
         or not history
         or len(set(ids)) != len(ids)
         or len(ids) < 2
@@ -83,7 +85,7 @@ def replay_routes(
         or len({c.task.strip() for c in all_cases}) != len(all_cases)
         or len({c.role for c in all_cases}) != 1
         or any(c.grader == "json_shape" or c.split != "development" for c in all_cases)
-        or any(m.tier not in tiers or "triage" not in m.roles for m in models)
+        or any(m.tier == "unknown" or "triage" not in m.roles for m in models)
         or set(load_ms) != set(ids)
         or any(type(x) is not int or x < 0 for x in load_ms.values())
         or eviction not in ("lru", "cheapest_reload")
@@ -92,7 +94,7 @@ def replay_routes(
         or len(initial) > capacity
         or any(n not in ids for n in initial)
         or len(set(initial)) != len(initial)
-        or len(calls) != 3 * len(questions) * len(ids)
+        or len(calls) != len(modes) * len(questions) * len(ids)
         or len(answers) != len(history) * len(ids)
         or len({r.trial for r in calls}) != 1
         or len({r.trial for r in answers}) != 1
@@ -113,32 +115,22 @@ def replay_routes(
         prior = [c for c in history if _difficulty(c) == d]
         keys = {c.id for c in prior}
         samples = [r for r in answers if r.case_id in keys]
-        plain, profile = profile_packets(q, models, prior, samples)
+        packets = [q]
+        if escalation_task_prefix is None:
+            packets.extend(profile_packets(q, models, prior, samples))
+        else:
+            packets.extend(
+                escalation_packets(
+                    q, models, prior, samples, task_prefix=escalation_task_prefix, targets=targets
+                )
+            )
         if d not in profiles:
             minimum = targets.target(d)
-            scores = (profile.context or {})["prior_results"]["correct_answers"]
+            scores = (packets[2].context or {})["prior_results"]["correct_answers"]
             bounds = {n: _wilson_lower(scores[n], len(prior)) for n in ids}
-            sizes = {}
-            # A missing reading disables that tie-break for the entire panel.
-            memory = [
-                field
-                for field in ("loaded_model_size_bytes", "loaded_model_vram_bytes")
-                if all(getattr(r.ollama_deployment, field, None) is not None for r in samples)
-            ]
-            for m in models:
-                group = [r for r in samples if r.model_id == m.id]
-                sizes[m.id] = (
-                    tiers[m.tier],
-                    tuple(
-                        max(getattr(r.ollama_deployment, field) for r in group) for field in memory
-                    ),
-                    sum((r.input_tokens or 0) + (r.output_tokens or 0) for r in group),
-                    sum(r.elapsed_ms or 0 for r in group),
-                    m.id,
-                )
-            ranked = sorted(ids, key=lambda n: sizes[n])
+            ranked = resource_order(models, samples)
             admitted = [n for n in ranked if bounds[n] >= minimum / 100]
-            eligible[d] = [n for n in admitted if sizes[n][0] == sizes[admitted[0]][0]]
+            eligible[d] = [n for n in admitted if tiers[n] == tiers[admitted[0]]]
             profiles[d] = dict(
                 target_percent=minimum,
                 samples=len(prior),
@@ -148,9 +140,8 @@ def replay_routes(
                 diagnostic=max(ranked, key=lambda n: scores[n]),
             )
         for m in models:
-            for label, packet in zip(
-                ("direct", "plain", "profile"), (q, plain, profile), strict=True
-            ):
+            for label, packet in zip(modes, packets, strict=True):
+                variant: SelectorVariant = "generic" if label == "direct" else selector_variant
                 row = lookup.pop((m.id, packet.input_digest), None)
                 if (
                     row is None
@@ -160,14 +151,14 @@ def replay_routes(
                     or row.case_id != q.id
                     or row.role != packet.role
                     or row.grader != packet.grader
-                    or row.variant != "generic"
+                    or row.variant != variant
                     or row.returned_model != m.model
                     or (row.model, row.revision, row.backend, row.tier)
                     != (m.model, m.revision, m.backend, m.tier)
-                    or row.prompt_sha256 != prompt_for_case(m.model, packet, "generic").identity
+                    or row.prompt_sha256 != prompt_for_case(m.model, packet, variant).identity
                     or row.response is None
                     or _hash_text(row.response) != row.output_sha256
-                    or row.score != rubric_score(packet, row.response, variant="generic")
+                    or row.score != rubric_score(packet, row.response, variant=variant)
                 ):
                     raise InvalidInputError("Missing or mismatched paired observation")
                 indexed[q.id, m.id, label] = row
@@ -189,11 +180,11 @@ def replay_routes(
         choices: list[str | None] = []
         for case in questions:
             used = []
-            if mode in {"plain", "profile"}:
+            if mode in {"plain", "profile", "escalation"}:
                 assert model is not None
                 selector = indexed[case.id, model, mode]
                 used.append(selector)
-                worker = _choice(selector.response or "")
+                worker = selector_choice(selector.response or "")
             elif mode == "threshold":
                 candidates = eligible[_difficulty(case)]
                 worker = next(
@@ -239,6 +230,7 @@ def replay_routes(
 
     return dict(
         development_only=True,
+        selector_variant=selector_variant,
         automatically_promoted=False,
         initial_model=initial[-1] if initial else None,
         initial_residents=list(initial),
@@ -249,5 +241,5 @@ def replay_routes(
         profiles=profiles,
         threshold=simulate("threshold"),
         diagnostic=simulate("diagnostic"),
-        strategies={m: {k: simulate(k, m) for k in ("direct", "plain", "profile")} for m in ids},
+        strategies={m: {k: simulate(k, m) for k in modes} for m in ids},
     )

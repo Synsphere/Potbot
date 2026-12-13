@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "targets": {
+    "simple": 99,
+    "standard": 95,
+    "complex": 90
+  },
+  "minimum_available_ram_mib": 512,
+  "measure_runner_memory": false,
+  "maximum_runner_mib": null,
+  "local_daily": 512,
+  "hosted_daily": 48,
+  "confirmed_free": {}
+}

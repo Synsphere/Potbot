@@ -73,15 +73,16 @@ class ReasoningBudgetJournal:
             or any(c not in "0123456789abcdef" for c in prompt_hash)
         ):
             raise InvalidInputError("Reasoning prompt requires immutable SHA256 identity")
+        rule = self.policy.rule(provider, model, "reasoning")
         request = ProviderRequest(
             ProviderSelection(provider, model, protocol),
             prompt=prompt,
             system=system,
             max_output_tokens=max_output_tokens,
             timeout_seconds=timeout_seconds,
+            ollama_manifest_sha256=rule.ollama_manifest_sha256,
         )
         self.policy.authorize(request)
-        rule = self.policy.rule(provider, model, "reasoning")
         # UTF-8 bytes are the conservative admission proxy already used by the
         # hosted gateway. Cache discounts are not assumed.
         input_ceiling = len((prompt + system).encode("utf-8"))

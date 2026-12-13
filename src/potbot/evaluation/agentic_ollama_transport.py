@@ -162,7 +162,11 @@ def generate_ollama(
 ) -> Generation:
     import httpx
 
-    from potbot.evaluation.agentic_model_bench import Generation
+    from potbot.evaluation.agentic_model_bench import (
+        Generation,
+        IntegerRepairPrompt,
+        SelectorPrompt,
+    )
     from potbot.evaluation.agentic_model_transport import validate_ollama_url
 
     if target.backend != BACKEND or target.base_url is None:
@@ -170,6 +174,14 @@ def generate_ollama(
     base, digest = validate_ollama_url(target.base_url), expected_manifest(target.revision)
     profile = transport_profile()
     format_fields: dict[str, Any] = {}
+    if isinstance(prompt, IntegerRepairPrompt):
+        if prompt.model != target.model or "coding" not in target.roles:
+            raise InvalidInputError("Integer repair prompt differs from its target")
+        format_fields["format"] = prompt.response_schema()
+    if isinstance(prompt, SelectorPrompt):
+        if prompt.model != target.model or "triage" not in target.roles:
+            raise InvalidInputError("Selector prompt differs from its target")
+        format_fields["format"] = prompt.response_schema()
     if isinstance(prompt, QwenAtomicPrompt):
         validate_qwen_target(target)
         if prompt.model != target.model:

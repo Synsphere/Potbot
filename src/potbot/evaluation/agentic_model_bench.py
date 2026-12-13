@@ -349,10 +349,70 @@ def _unique_json_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     return fields
 
 
+SelectorVariant = Literal["generic", "selector_json_v1"]
+RepairVariant = Literal["generic", "integer_repair_v1"]
+
+
+@dataclass(frozen=True, slots=True)
+class IntegerRepairPrompt(CompiledPrompt):
+    """One bare decimal integer. All 257 values remain available on every task."""
+
+    @staticmethod
+    def response_schema() -> dict[str, Any]:
+        return {"type": "integer", "minimum": 0, "maximum": 256}
+
+
+def selector_choice(text: str) -> str | None:
+    """Read one unambiguous worker ID. The caller checks panel membership."""
+    try:
+        obj = json.loads(text, object_pairs_hook=_unique_json_fields)
+    except (ValueError, RecursionError, InvalidInputError):
+        return None
+    if isinstance(obj, dict) and set(obj) == {"model_id"} and isinstance(obj["model_id"], str):
+        return str(obj["model_id"])
+    return None
+
+
+def _selector_ids(case: RoleCase) -> tuple[str, ...]:
+    panel = (case.context or {}).get("preference_order")
+    if (
+        case.role != "triage"
+        or case.grader != "json_shape"
+        or case.expected != {"model_id": "text"}
+        or not isinstance(panel, list)
+        or len(panel) < 2
+    ):
+        raise InvalidInputError("Expected a selector packet with distinct worker IDs")
+    ids = []
+    for worker in panel:
+        name = worker.get("model_id") if isinstance(worker, dict) else None
+        if not isinstance(name, str) or len(name) > 80 or not _ID_RE.fullmatch(name):
+            raise InvalidInputError("Invalid selector worker ID")
+        ids.append(name)
+    if len(set(ids)) != len(ids):
+        raise InvalidInputError("Duplicate selector worker ID")
+    return tuple(ids)
+
+
+@dataclass(frozen=True, slots=True)
+class SelectorPrompt(CompiledPrompt):
+    worker_ids: tuple[str, ...]
+
+    def response_schema(self) -> dict[str, Any]:
+        return {
+            "type": "object",
+            "properties": {"model_id": {"type": "string", "enum": list(self.worker_ids)}},
+            "required": ["model_id"],
+            "additionalProperties": False,
+        }
+
+
 def rubric_score(case: RoleCase, output: str, *, variant: str | None = None) -> float:
     """Return 0 or 1 for an objectively checkable rubric, never an LLM opinion."""
     if not isinstance(output, str) or len(output) > _MAX_OUTPUT_CHARS:
         return 0.0
+    if variant == "selector_json_v1":
+        return float(selector_choice(output) in _selector_ids(case))
     if variant == QWEN_WORKFLOW_REVIEW_PREPARED:
         choice = prepared_review_choice(case, output)
         return float(choice is not None and case.expected == {"choice": choice})
@@ -379,7 +439,41 @@ def rubric_score(case: RoleCase, output: str, *, variant: str | None = None) -> 
     return float(_subset(case.expected, document))
 
 
-def prompt_for_case(model: str, case: RoleCase, variant: BenchmarkVariant) -> CompiledPrompt:
+def prompt_for_case(
+    model: str, case: RoleCase, variant: BenchmarkVariant | SelectorVariant | RepairVariant
+) -> CompiledPrompt:
+    if variant == "integer_repair_v1":
+        if case.role != "coding" or case.grader != "exact_text" or case.split != "development":
+            raise InvalidInputError("Integer repairs require a development coding case")
+        base = prompt_for_case(model, case, "generic")
+        return IntegerRepairPrompt(
+            base.role,
+            model,
+            base.system,
+            base.user,
+            base.profile,
+            variant,
+            content_hash(
+                {
+                    "variant": variant,
+                    "base": base.identity,
+                    "format": IntegerRepairPrompt.response_schema(),
+                }
+            ),
+        )
+    if variant == "selector_json_v1":
+        ids = _selector_ids(case)
+        # Keep the text identical to the control, with a distinct schema-bound identity.
+        base = prompt_for_case(model, case, "generic")
+        prompt = SelectorPrompt(
+            base.role, model, base.system, base.user, base.profile, variant, base.identity, ids
+        )
+        return replace(
+            prompt,
+            identity=content_hash(
+                {"variant": variant, "base": base.identity, "format": prompt.response_schema()}
+            ),
+        )
     if variant in QWEN_NATIVE_WORKFLOW_ARMS:
         return compile_qwen_workflow(model, case, variant)
     if variant == QWEN_ATOMIC_VARIANT:
@@ -525,11 +619,19 @@ def observe_case(
     *,
     model: ModelTarget,
     case: RoleCase,
-    variant: BenchmarkVariant,
+    variant: BenchmarkVariant | SelectorVariant | RepairVariant,
     trial: int,
     generate: Callable[[ModelTarget, CompiledPrompt], Generation],
     retain_response: bool = False,
 ) -> Observation:
+    if variant == "integer_repair_v1" and (
+        model.backend != "loopback_ollama_v1" or "coding" not in model.roles
+    ):
+        raise InvalidInputError("Integer repairs require a local Ollama coding target")
+    if variant == "selector_json_v1" and (
+        model.backend != "loopback_ollama_v1" or "triage" not in model.roles
+    ):
+        raise InvalidInputError("Constrained selectors require a local Ollama triage target")
     prompt = prompt_for_case(model.model, case, variant)
     try:
         generation = generate(model, prompt)
@@ -873,18 +975,8 @@ def benchmark_query_selectors(
                 billed_microunits=0,
             ),
         )
-        try:
-            answer = json.loads(row.response, object_pairs_hook=_unique_json_fields)
-        except (ValueError, InvalidInputError, RecursionError):
-            answer = None
-        choice = (
-            answer["model_id"]
-            if isinstance(answer, dict)
-            and set(answer) == {"model_id"}
-            and isinstance(answer["model_id"], str)
-            else ""
-        )
-        worker = group.get(choice)
+        choice = selector_choice(row.response)
+        worker = group.get(choice) if choice is not None else None
         correct = bool(worker and worker.score == 1)
         smallest = correct and choice == oracle[row.input_sha256]
         counter["invalid"] += int(worker is None)

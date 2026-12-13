@@ -18,6 +18,7 @@ from potbot.evaluation.agentic_model_bench import (
     Observation,
     RoleCase,
     RoutingTargets,
+    SelectorVariant,
     _hash_text,
     _measured,
     _recommend,
@@ -118,13 +119,15 @@ def run_selector_trial(
     record: Callable[[Observation], None],
     max_calls: int,
     targets: RoutingTargets | None = None,
+    selector_variant: SelectorVariant = "generic",
 ) -> dict[str, Any]:
     """Compare local choices with always using each worker. Never change live routes."""
     selectors = tuple(selectors)
     calibration = tuple(calibration)
     workers = tuple(workers)
     if (
-        not challenges
+        selector_variant not in ("generic", "selector_json_v1")
+        or not challenges
         or not selectors
         or not callable(record)
         or not callable(generate)
@@ -134,6 +137,7 @@ def run_selector_trial(
         or any(
             "triage" not in s.roles
             or s.backend not in {"loopback_openai", "loopback_ollama_v1"}
+            or (selector_variant == "selector_json_v1" and s.backend != "loopback_ollama_v1")
             or s.tier == "unknown"
             for s in selectors
         )
@@ -193,7 +197,7 @@ def run_selector_trial(
             raw = observe_case(
                 model=selector,
                 case=packet,
-                variant="generic",
+                variant=selector_variant,
                 trial=workers[0].trial,
                 generate=generate,
                 retain_response=True,
