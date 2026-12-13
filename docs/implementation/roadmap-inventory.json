@@ -37975,7 +37975,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "2c2aeb6f8217162d9837b90c9e6f9b452d6ccaec2359d81d4db0c678bbcb7826",
+  "review_sha256": "741dd56825889066d3f17a39578d6ff5924f9a4c00af4239db374e6ec168f11d",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -133147,7 +133147,7 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "695e674611ba242b91cc286fe2528a8d49f2fee32c841bafd2c9f2060c70eb1e",
+          "sha256": "4f8a91f4b1aee3a0b26f3ce11ae69774d203f66c2c0df81a7628b5139a0b42e4",
           "symbol": "ollama_cpu_events",
           "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline."
         },
@@ -135329,7 +135329,7 @@
           "path": "src/potbot/models/providers/ollama_cpu.py",
           "symbol": "ollama_cpu_chat_body",
           "basis": "Owns the request payload used by both checked live generation and the workflow benchmark. Source identity renewed at the local storage and startup resilience baseline.",
-          "sha256": "695e674611ba242b91cc286fe2528a8d49f2fee32c841bafd2c9f2060c70eb1e"
+          "sha256": "4f8a91f4b1aee3a0b26f3ce11ae69774d203f66c2c0df81a7628b5139a0b42e4"
         },
         {
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
