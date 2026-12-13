@@ -156,7 +156,10 @@ def check_ollama_model(client: httpx.Client, request: ProviderRequest) -> None:
 
 
 def _prepare_model(
-    client: httpx.Client, request: ProviderRequest, cancelled: Callable[[], bool]
+    client: httpx.Client,
+    request: ProviderRequest,
+    cancelled: Callable[[], bool],
+    before_load: Callable[[], None] | None = None,
 ) -> bool:
     _selection(client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled)
     if _selection(
@@ -170,6 +173,8 @@ def _prepare_model(
         observe_cpu(request.ollama_manifest_sha256, load_ms=None)
         return True
 
+    if before_load is not None:
+        before_load()
     load_start = time.monotonic()
     loaded = _json(
         client,
@@ -279,10 +284,11 @@ def ollama_cpu_events(
     cancelled: Callable[[], bool],
     *,
     before_dispatch: Callable[[], None] | None = None,
+    before_load: Callable[[], None] | None = None,
     on_deployment: Callable[[dict[str, Any], bool], None] | None = None,
 ) -> Iterator[ProviderEvent]:
     body = ollama_cpu_chat_body(request)
-    preloaded = _prepare_model(client, request, cancelled)
+    preloaded = _prepare_model(client, request, cancelled, before_load)
     if cancelled():
         raise ProviderAPIError("cancelled", dispatched=False)
     if before_dispatch is not None:

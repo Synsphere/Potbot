@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import quote
 
@@ -16,6 +17,31 @@ from potbot.models.providers.contracts import (
     ProviderTextDelta,
     ProviderUsage,
 )
+
+
+@dataclass(frozen=True, slots=True)
+class GeminiRepairRequest(ProviderRequest):
+    """Fixed scalar contract for opt-in coding trials. No caller-supplied schema."""
+
+    integer: bool = False
+
+    def __post_init__(self) -> None:
+        ProviderRequest.__post_init__(self)
+        if (
+            self.selection.provider != "gemini"
+            or self.selection.model != "gemini-3.1-flash-lite"
+            or self.response_format != "text"
+            or type(self.integer) is not bool
+        ):
+            raise InvalidInputError("Invalid Gemini repair request")
+
+    @property
+    def response_schema(self) -> dict[str, Any] | None:
+        return {"type": "integer", "minimum": 0, "maximum": 256} if self.integer else None
+
+    def to_dict(self) -> dict[str, Any]:
+        # Include the versioned sampling contract even on unconstrained choices.
+        return {**ProviderRequest.to_dict(self), "profile": "gemini-repair-v1"}
 
 
 def request_body(request: ProviderRequest) -> tuple[str, dict[str, Any]]:
@@ -66,7 +92,11 @@ def request_body(request: ProviderRequest) -> tuple[str, dict[str, Any]]:
         }
         if request.system:
             body["systemInstruction"] = {"parts": [{"text": request.system}]}
-        if request.response_format == "json_object":
+        if isinstance(request, GeminiRepairRequest):
+            config["thinkingConfig"] = {"thinkingLevel": "minimal"}
+            if schema is not None:
+                config.update(responseMimeType="application/json", responseJsonSchema=schema)
+        elif request.response_format == "json_object":
             config["responseMimeType"] = "application/json"
         for source, target in (("temperature", "temperature"), ("top_p", "topP"), ("seed", "seed")):
             value = getattr(request, source)
@@ -312,13 +342,19 @@ class StreamDecoder:
                 yield self._terminal()
             return
         if self.protocol == "gemini":
-            self.model = _identity(value.get("modelVersion")) or self.model
+            model = _identity(value.get("modelVersion"))
+            if model and self.model and model != self.model:
+                raise ProviderAPIError("inconsistent_provider_model", dispatched=True)
+            self.model = model or self.model
             self.request_id = _identity(value.get("responseId")) or self.request_id
             self.usage_data.update(_dict(value.get("usageMetadata")))
             feedback = _dict(value.get("promptFeedback"))
             if feedback.get("blockReason"):
                 self.reason = "refusal"
-            for candidate in value.get("candidates", []):
+            candidates = value.get("candidates", [])
+            if not isinstance(candidates, list) or len(candidates) > 1:
+                raise ProviderAPIError("unexpected_provider_candidate", dispatched=True)
+            for candidate in candidates:
                 if not isinstance(candidate, dict) or candidate.get("index", 0) != 0:
                     raise ProviderAPIError("unexpected_provider_candidate", dispatched=True)
                 content = _dict(candidate.get("content"))
@@ -327,7 +363,7 @@ class StreamDecoder:
                         if "functionCall" in part:
                             self.reason = "tool_calls"
                         yield from self._text(part.get("text"))
-                if candidate.get("finishReason") and self.reason != "tool_calls":
+                if candidate.get("finishReason") and self.reason not in {"tool_calls", "refusal"}:
                     self.reason = _reason(self.protocol, candidate["finishReason"])
             if self.reason is not None and isinstance(value.get("usageMetadata"), dict):
                 self.usage_is_terminal = True

@@ -48,6 +48,7 @@ def _origins(args: argparse.Namespace) -> tuple[str, ...]:
 
 def application(args: argparse.Namespace) -> FastAPI:
     """Build explicit service dependencies; construction never starts a worker."""
+    from potbot.api.automatic_routing import AutomaticRouting
     from potbot.api.jobs_cli import protected_values
     from potbot.api.observability import EventLogger
     from potbot.api.openai_compat import OpenAICompatibility
@@ -72,6 +73,8 @@ def application(args: argparse.Namespace) -> FastAPI:
     token = credentials.resolve("secret://api/access-token")
     authenticate = DevelopmentBearerAuth({token: context})
     directory = HostedModelDirectory(database, policy, credentials)
+    automatic = AutomaticRouting(directory, context, args.provider_policy)
+    select = automatic.select if automatic.settings.enabled else None
     gateway = hosted_gateway(database, policy, credentials)
     events = EventLogger(
         log_path=args.log_file,
@@ -94,7 +97,12 @@ def application(args: argparse.Namespace) -> FastAPI:
         else None
     )
     compatibility = OpenAICompatibility(
-        directory.catalog, policy, credentials, log=events, reasoning_investigator=investigator
+        directory.catalog,
+        policy,
+        credentials,
+        log=events,
+        reasoning_investigator=investigator,
+        select=select,
     )
     events.emit(
         "server.ready",
@@ -146,7 +154,7 @@ def application(args: argparse.Namespace) -> FastAPI:
         task_service=TaskService(database),
         job_service=JobService(database),
         authenticate=authenticate,
-        model_catalog=directory.catalog,
+        model_catalog=automatic.catalog,
         discover_models=directory.discover,
         invocation_reader=gateway.inspect,
         invocation_list_reader=gateway.list_for_job,
@@ -198,7 +206,7 @@ def application(args: argparse.Namespace) -> FastAPI:
             authenticate,
             settings.allowed_origins,
             credentials,
-            changed=directory.invalidate_provider,
+            changed=automatic.invalidate,
             discover=directory.discover,
             compatible_services=policy.compatible_services,
         )
@@ -210,7 +218,7 @@ def application(args: argparse.Namespace) -> FastAPI:
 
         register_coding_routes(
             app,
-            HomeCoding(database, policy),
+            HomeCoding(database, policy, select=select),
             authenticate,
             settings.allowed_origins,
             context.workspace_id,
@@ -325,6 +333,8 @@ def application(args: argparse.Namespace) -> FastAPI:
         context.workspace_id,
         setup_authorizer,
     )
+    if automatic.settings.enabled:
+        automatic.install(app)
     return app
 
 

@@ -32,6 +32,7 @@ from potbot.controller.reasoning_tree import ReasoningTree
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
 from potbot.models.prompt_compiler import ReasoningRole, compile_reasoning_prompt
+from potbot.tools.temporary import create_directory
 
 SearchChannel = Literal["external_libraries", "external_tools", "internal_workflows"]
 _CHANNELS: frozenset[SearchChannel] = frozenset(
@@ -409,7 +410,7 @@ class ReasoningInvestigator:
             raise InvalidInputError("reasoning run already exists; never replay")
         if self.root.is_symlink() or tree_path.parent.is_symlink():
             raise InvalidInputError("reasoning directory cannot be a symlink")
-        tree_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        create_directory(tree_path.parent)
         if os.name == "posix":
             os.chmod(tree_path.parent, 0o700)
         task_identity = options.get("potbot_task_id")
@@ -518,7 +519,7 @@ class ReasoningInvestigator:
                     prompt_hash=packet.identity,
                 )
                 selection_options = {**options, "max_output_tokens": output_limit}
-                if role != "synthesizer" and model["provider"] in {"openai", "gemini"}:
+                if role != "synthesizer" and model["provider"] in {"openai", "gemini", "ollama"}:
                     selection_options["response_format"] = "json_object"
                 ticket = None
                 if episode_id is not None:

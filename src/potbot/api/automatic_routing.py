@@ -1,0 +1,249 @@
+"""One idle-time benchmark loop for a scoped Potbot service."""
+
+from __future__ import annotations
+
+import asyncio
+import threading
+import time
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from potbot.domain.auth import WorkspaceContext
+from potbot.domain.errors import ScopeDeniedError
+from potbot.domain.serialization import content_hash
+from potbot.evaluation.routing_discovery import Discovery, benchmark_capacity
+from potbot.evaluation.routing_evidence import Candidate, Evidence, Score, Settings, ranked
+from potbot.evaluation.routing_probes import LEVELS, ROLES, SUITE, difficulty
+from potbot.evaluation.routing_resources import ProbeDeferred
+from potbot.models.hosted_catalog import HostedModelDirectory
+from potbot.models.hosted_policy import HostedPolicy
+
+if TYPE_CHECKING:
+    from fastapi import FastAPI
+
+
+class AutomaticRouting:
+    """Background I/O is separate from read-only catalog and selection calls."""
+
+    def __init__(
+        self,
+        directory: HostedModelDirectory,
+        context: WorkspaceContext,
+        policy_path: Path,
+    ):
+        self.directory, self.context, self.policy_path = directory, context, policy_path
+        self.settings_path = policy_path.with_name("automatic-routing.json")
+        self.settings = Settings.read(self.settings_path)
+        # An unrelated provider grant must not re-run every installed model.
+        policy = directory.policy
+        scope = content_hash(
+            [
+                str(context.workspace_id),
+                str(context.principal_id),
+                min(48, policy.max_output_tokens),
+                min(60, policy.max_timeout_seconds),
+            ]
+        )
+        self.evidence = Evidence(directory.database, context, scope, self.settings)
+        self.discovery = Discovery(directory, context, self.evidence)
+        self.stop = threading.Event()
+        self.wake = threading.Event()
+        self.lock = threading.Lock()
+        self.version = 0
+        self.scanned = 0.0
+        self.candidates: list[Candidate] = []
+        self.scores: list[Score] = []
+        self.held: dict[str, str] = {}
+        self.state = "starting" if self.settings.enabled else "disabled"
+
+    def invalidate(self, provider: str) -> None:
+        self.directory.invalidate_provider(provider)
+        with self.lock:
+            self.version += 1
+            self.scanned = 0
+            self.scores = [s for s in self.scores if s.model.provider != provider]
+        self.wake.set()
+
+    def _current(self) -> bool:
+        return (
+            HostedPolicy.read(self.policy_path).fingerprint == self.directory.policy.fingerprint
+            and Settings.read(self.settings_path) == self.settings
+        )
+
+    def _idle(self) -> bool:
+        with self.directory.database.transaction(self.context) as conn:
+            row = conn.execute(
+                """SELECT NOT EXISTS (
+                SELECT 1 FROM jobs WHERE workspace_id=%s AND state IN ('queued','running','cancelling'))
+                AND NOT EXISTS (SELECT 1 FROM routed_reasoning_runs WHERE workspace_id=%s AND state='active')
+                AND NOT EXISTS (SELECT 1 FROM reasoning_runtime_runs WHERE workspace_id=%s AND state='running'
+                AND lease_until>clock_timestamp()) AS idle""",
+                (self.context.workspace_id,) * 3,
+            ).fetchone()
+        return bool(row and row["idle"])
+
+    def _clear(self, state: str) -> None:
+        with self.lock:
+            self.scanned = 0
+            self.scores = []
+            self.state = state
+
+    def step(self) -> bool:
+        """Refresh membership and perform at most one pre-reserved inference."""
+        if not self.settings.enabled or self.stop.is_set():
+            return False
+        if not self._current():
+            self._clear("configuration_changed_restart_required")
+            return False
+        with self.lock:
+            version = self.version
+            refresh = not self.scanned or time.monotonic() - self.scanned >= 30
+        if refresh:
+            candidates, held = self.discovery.scan()
+            with self.lock:
+                if self.version != version:
+                    return False
+                self.candidates, self.held = candidates, held
+                self.scanned = time.monotonic()
+        idle = self._idle()
+        capacity = (
+            benchmark_capacity(self.settings.minimum_available_ram_mib)
+            if idle and any(m.local for m in self.candidates)
+            else None
+        )
+        scores, attempt = self.evidence.inspect(
+            self.candidates, reserve=idle and not self.stop.is_set(), capacity=capacity
+        )
+        with self.lock:
+            if version == self.version:
+                self.scores = scores
+                self.state = "benchmarking" if attempt else ("watching" if idle else "busy")
+        if not attempt:
+            return False
+
+        def cancelled() -> bool:
+            return self.stop.is_set() or self.version != version
+
+        grade = None
+        deferred = None
+        try:
+            if not cancelled() and self._current():
+                result = self.discovery.measure(
+                    attempt.score, cancelled, idle=lambda: self._current() and self._idle()
+                )
+                if not cancelled() and self._current():
+                    grade = result
+        except ProbeDeferred as exc:
+            deferred = str(exc)
+        except Exception:
+            # Failures may contain sensitive provider data. Retain the count only.
+            pass
+        finally:
+            if deferred is None:
+                self.evidence.finish(attempt, grade)
+            else:
+                self.evidence.defer(attempt)
+        if deferred is not None:
+            with self.lock:
+                if self.version == version:
+                    self.state = deferred
+            return False
+        if grade is None:
+            with self.lock:
+                self.scanned = 0
+        scores, _ = self.evidence.inspect(self.candidates, capacity=capacity)
+        with self.lock:
+            if self.version == version:
+                self.scores = scores
+        return True
+
+    def _run(self) -> None:
+        while not self.stop.is_set():
+            self.wake.clear()
+            try:
+                delay = 2 if self.step() else 30
+            except Exception:
+                self._clear("unavailable")
+                delay = 30
+            if not self.stop.is_set():
+                self.wake.wait(delay)
+
+    def install(self, app: FastAPI) -> None:
+        previous = app.router.lifespan_context
+
+        @asynccontextmanager
+        async def lifespan(application: FastAPI) -> AsyncIterator[Any]:
+            async with previous(application) as state:
+                self.stop.clear()
+                worker = threading.Thread(target=self._run, name="potbot-routing", daemon=True)
+                worker.start()
+                try:
+                    yield state
+                finally:
+                    self.stop.set()
+                    self.wake.set()
+                    await asyncio.to_thread(worker.join)
+                    self._clear("stopped")
+
+        app.router.lifespan_context = lifespan
+
+    def catalog(self, c: WorkspaceContext) -> dict[str, Any]:
+        listing = self.directory.catalog(c)
+        if c == self.context:
+            with self.lock:
+                routes = [s for s in self.scores if s.model.granted and s.status == "qualified"]
+                fresh = bool(self.scanned and time.monotonic() - self.scanned <= 120)
+                listing["automatic_routing"] = {
+                    "suite": SUITE,
+                    "state": self.state,
+                    "fresh": fresh,
+                    "decision_tree": {
+                        role: {
+                            level: [
+                                {"provider": s.model.provider, "model": s.model.name}
+                                for s in ranked(
+                                    [
+                                        s
+                                        for s in routes
+                                        if fresh and s.level == level and s.role == role
+                                    ]
+                                )
+                            ]
+                            for level in LEVELS
+                        }
+                        for role in ROLES
+                    },
+                    "targets": self.settings.targets.percentages(),
+                    "minimum_available_ram_mib": self.settings.minimum_available_ram_mib,
+                    "measure_runner_memory": self.settings.measure_runner_memory,
+                    "maximum_runner_mib": self.settings.maximum_runner_mib,
+                    "held": dict(self.held),
+                    "results": [s.view() for s in self.scores],
+                }
+        return listing
+
+    def select(self, c: WorkspaceContext, role: str, query: str | None) -> list[Candidate]:
+        """Restrict Auto to live deployments with role-specific passing evidence."""
+        if c != self.context:
+            raise ScopeDeniedError("Automatic model selection is workspace scoped")
+        level = difficulty(query) if query is not None else None
+        with self.lock:
+            if not self.scanned or time.monotonic() - self.scanned > 120:
+                return []
+            scores = [
+                s
+                for s in self.scores
+                if s.role == role
+                and (level is None or s.level == level)
+                and s.model.granted
+                and s.status == "qualified"
+            ]
+        if not scores or not self._current():
+            return []
+        result = []
+        for s in ranked(scores):
+            if s.model not in result and self.discovery.current(s.model):
+                result.append(s.model)
+        return result

@@ -6,7 +6,7 @@ import codecs
 import threading
 import time
 from collections.abc import Callable, Iterator
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
@@ -313,6 +313,8 @@ class HostedProviderClient:
         cancelled: Callable[[], bool] | None = None,
         *,
         before_dispatch: Callable[[], None] | None = None,
+        before_load: Callable[[], None] | None = None,
+        on_deployment: Callable[[dict[str, Any], bool], None] | None = None,
     ) -> Iterator[ProviderEvent]:
         if not isinstance(request, ProviderRequest) or not isinstance(operation_id, UUID):
             raise InvalidInputError("Hosted dispatch requires a typed request and operation UUID.")
@@ -342,6 +344,8 @@ class HostedProviderClient:
                     request,
                     lambda: signal.is_set() or bool(cancelled and cancelled()),
                     before_dispatch=before_dispatch,
+                    before_load=before_load,
+                    on_deployment=on_deployment,
                 )
                 return
             path, body = request_body(request)

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from threading import Event
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
 from potbot.controller.coding_loop import CodingLoop
@@ -30,6 +31,9 @@ from potbot.tools.coding_linux import CHECKS
 from potbot.tools.coding_sandbox import CodingSandbox, portable
 from potbot.workspace_sandbox import load_workspace_sandbox
 
+if TYPE_CHECKING:
+    from potbot.evaluation.routing_evidence import Candidate
+
 PREFIX = "workspace://repository/"
 _SCOPE = "workspace_id=%s AND principal_id=%s AND id=%s"
 
@@ -51,8 +55,14 @@ def _owner(context: WorkspaceContext, identity: UUID) -> tuple[UUID, UUID, UUID]
 
 class HomeCoding:
     def __init__(
-        self, database: Database, policy: HostedPolicy, *, status_reader: StatusReader | None = None
+        self,
+        database: Database,
+        policy: HostedPolicy,
+        *,
+        status_reader: StatusReader | None = None,
+        select: Callable[[WorkspaceContext, str, str | None], list[Candidate]] | None = None,
     ):
+        self.select = select
         self.status_reader = status_reader
         self.db = database
         self.policy = policy
@@ -144,11 +154,6 @@ class HomeCoding:
         run = canonical_uuid(p["run"])
         model = p["model"]
         choices = self.models()
-        if model == "auto" and choices:
-            model = choices[0]
-        if model not in choices:
-            raise ScopeDeniedError("Choose a qualified local coding model")
-        rule = self.policy.rule("ollama", model, "coding")
         checks = p["checks"]
         if (
             not isinstance(checks, list)
@@ -159,14 +164,40 @@ class HomeCoding:
             raise InvalidInputError("Select distinct named checks")
         goal, acceptance = _text(p["goal"], 600), _text(p["acceptance"], 400)
         profile = trial.packet(checks) if trial else None
-        if trial and (trial.model != p["model"] or trial.pin != rule.ollama_manifest_sha256):
-            raise ScopeDeniedError("Comparison deployment changed")
         request = content_hash([p, profile]) if trial else content_hash(p)
         existing = self._row(c, run, optional=True)
         if existing:
             if existing["binding"]["request"] != request:
                 raise RevisionConflictError("A different request already uses this coding identity")
             return self.inspect(c, run)
+        # Retries above retain their original binding even if the ranking changed.
+        routing = "operator override"
+        if model == "auto" and choices:
+            routing = "first qualified local deployment"
+            if self.select is None:
+                model = choices[0]
+            else:
+                routing = "automatic benchmark selection"
+                model = next(
+                    (
+                        m.name
+                        for m in self.select(c, "coding", goal + "\n" + acceptance)
+                        if m.local
+                        and m.name in choices
+                        and self.policy.rule("ollama", m.name, "coding").ollama_manifest_sha256
+                        == m.revision
+                    ),
+                    None,
+                )
+                if model is None:
+                    raise ScopeDeniedError(
+                        "No local model meets the automatic coding target. Choose a permitted model explicitly."
+                    )
+        if model not in choices:
+            raise ScopeDeniedError("Choose a qualified local coding model")
+        rule = self.policy.rule("ollama", model, "coding")
+        if trial and (trial.model != p["model"] or trial.pin != rule.ollama_manifest_sha256):
+            raise ScopeDeniedError("Comparison deployment changed")
         pre = self.preflight(c, p["repository"], p["tracked"])
         if p["revision"] != pre["revision"] or p["digest"] != pre["digest"]:
             raise StateMismatchError("Repository changed. Inspect the new revision first")
@@ -177,9 +208,7 @@ class HomeCoding:
             **({"trial": profile} if trial else {}),
             "model": model,
             "pin": rule.ollama_manifest_sha256,
-            "routing": "first qualified local deployment"
-            if p["model"] == "auto"
-            else "operator override",
+            "routing": routing,
             "checks": checks,
             "goal": goal,
             "acceptance": acceptance,
