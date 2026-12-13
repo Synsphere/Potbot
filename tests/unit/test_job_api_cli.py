@@ -64,6 +64,9 @@ def rig(monkeypatch, tmp_path):
         raise CapabilityUnavailableError("missing unrelated provider")
 
     credentials = SimpleNamespace(resolve=Mock(side_effect=resolve))
+    directory.policy = HostedPolicy()
+    directory.database = database
+    directory.credentials = credentials
     constructors = {}
     for name, instance in (
         ("potbot.persistence.database.Database", database),
@@ -117,7 +120,13 @@ def test_serve_wires_scoped_services_origin_defaults_and_bounded_transport(rig, 
     bound = factory.call_args.kwargs
     assert bound["authenticate"]("Bearer " + rig.token) == rig.context
     assert bound["job_service"] is rig.service
-    assert bound["model_catalog"] is rig.directory.catalog
+    # The scoped catalog wraps the same directory with the live Auto tree.
+    assert bound["model_catalog"].__self__.directory is rig.directory
+    listing = bound["model_catalog"](rig.context)
+    rig.directory.catalog.assert_called_once_with(rig.context)
+    assert listing["automatic_routing"]["state"] == "starting"
+    assert not listing["automatic_routing"]["fresh"]
+    assert rig.scope_checks == [rig.context]
     assert bound["discover_models"] is rig.directory.discover
     assert bound["invocation_reader"] is rig.gateway.inspect
     assert bound["invocation_list_reader"] is rig.gateway.list_for_job

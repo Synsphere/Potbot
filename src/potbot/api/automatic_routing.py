@@ -32,7 +32,6 @@ class AutomaticRouting:
         directory: HostedModelDirectory,
         context: WorkspaceContext,
         policy_path: Path,
-        root: Path,
     ):
         self.directory, self.context, self.policy_path = directory, context, policy_path
         self.settings_path = policy_path.with_name("automatic-routing.json")
@@ -47,7 +46,7 @@ class AutomaticRouting:
                 min(60, policy.max_timeout_seconds),
             ]
         )
-        self.evidence = Evidence(root / "routing-evidence.sqlite3", scope, self.settings)
+        self.evidence = Evidence(directory.database, context, scope, self.settings)
         self.discovery = Discovery(directory, context, self.evidence)
         self.stop = threading.Event()
         self.wake = threading.Event()

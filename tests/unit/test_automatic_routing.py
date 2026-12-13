@@ -67,6 +67,7 @@ class Fixture:
     idle = True
 
     def __init__(self):
+        self.ledger = "{}"
         self.tags = []
         self.calls = []
         self.prompts = []
@@ -91,6 +92,17 @@ class Fixture:
         return nullcontext(self)
 
     def execute(self, query, args):
+        if "automatic_routing_state" in query:
+            assert args[-2:] == (ACTOR.workspace_id, ACTOR.principal_id)
+            if query.startswith("INSERT"):
+                assert "ON CONFLICT" in query
+            elif query.startswith("SELECT"):
+                assert "FOR UPDATE" in query
+                return SimpleNamespace(fetchone=lambda: {"ledger": json.loads(self.ledger)})
+            else:
+                assert query.startswith("UPDATE")
+                self.ledger = args[0]
+            return SimpleNamespace(rowcount=1)
         assert "jobs" in query and args == (ACTOR.workspace_id,) * 3
         return SimpleNamespace(fetchone=lambda: {"idle": self.idle})
 
@@ -182,7 +194,7 @@ def rig(tmp_path, monkeypatch):
         f.write_text(json.dumps(policy.to_dict()))
         (tmp_path / "automatic-routing.json").write_text(json.dumps(options))
         directory = HostedModelDirectory(service, policy, service)
-        return AutomaticRouting(directory, ACTOR, f, tmp_path / "state")
+        return AutomaticRouting(directory, ACTOR, f)
 
     return service, start
 
@@ -253,8 +265,8 @@ def test_background_qualification_reorders_auto_and_resumes_without_duplicates(r
         s["status"] == "qualified" for s in status["results"]
     )
     assert not start().step()
-    assert service.key.encode() not in auto.evidence.path.read_bytes()
-    assert b"decimal integer" not in auto.evidence.path.read_bytes()
+    assert service.key.encode() not in service.ledger.encode()
+    assert b"decimal integer" not in service.ledger.encode()
     with pytest.raises(ScopeDeniedError):
         auto.select(WorkspaceContext(uuid4(), ACTOR.principal_id), "coding", "Hello")
     service.tags = [tag(replace(TINY, revision="d" * 64)), tag(BIG)]
@@ -361,9 +373,9 @@ def test_gemini_model_drift_multiple_answers_and_blocked_finish():
     assert decoder.reason == "refusal"
 
 
-def test_crash_reservation_daily_limit_retry_and_old_receipt(tmp_path):
+def test_crash_reservation_daily_limit_retry_and_old_receipt():
     now = [86400.0]
-    evidence = Evidence(tmp_path / "state.db", "scope", Settings(local_daily=2), lambda: now[0])
+    evidence = Evidence(Fixture(), ACTOR, "scope", Settings(local_daily=2), lambda: now[0])
 
     def claim():
         return evidence.inspect([TINY], reserve=True)[1]
@@ -566,8 +578,8 @@ def test_unknown_and_low_ram_hold_before_claim_and_recover(rig, monkeypatch):
         assert not auto.step() and not service.prompts
         assert {s.view()["benchmark_hold"] for s in auto.scores} == {reason}
         with auto.evidence.transaction() as db:
-            assert not db.execute("SELECT * FROM quota").fetchall()
-            assert not db.execute("SELECT * FROM active").fetchall()
+            assert not db.get("quota")
+            assert not db.get("active")
     # The exact digest is already resident, so only the reserve is needed.
     monkeypatch.setattr(resources, "available_ram_bytes", lambda: 512 * MIB)
     assert auto.step() and not auto.step()
@@ -612,9 +624,11 @@ def test_dispatch_race_releases_unused_ticket_without_recording_error(rig, monke
     assert not auto.step() and auto.state == reason
     assert "/api/chat" not in service.calls
     with auto.evidence.transaction() as db:
-        assert db.execute("SELECT n FROM quota WHERE pool='local'").fetchone() == (0,)
-        assert not db.execute("SELECT * FROM active").fetchall()
-        assert db.execute("SELECT total,errors FROM evidence").fetchone() == (0, 0)
+        assert db["quota"]["local"]["count"] == 0
+        assert not db.get("active")
+        assert all(
+            not row.get("total") and not row.get("errors") for row in db["evidence"].values()
+        )
     monkeypatch.setattr(resources, "available_ram_bytes", lambda: 4096 * MIB)
     monkeypatch.setattr(auto, "_idle", lambda: True)
     assert auto.step() and not auto.step()
@@ -683,7 +697,7 @@ def test_verified_peak_and_cap_survive_restart_and_apply_across_roles(rig, monke
         for s in restarted.scores
     )
     assert all(not restarted.select(ACTOR, role, "Hello") for role in ROLES)
-    assert sentinel.encode() not in auto.evidence.path.read_bytes()
+    assert sentinel.encode() not in service.ledger.encode()
     assert sentinel not in json.dumps(auto.catalog(ACTOR))
     higher = start({**options, "maximum_runner_mib": 851, "local_daily": 0})
     assert not higher.step()
@@ -752,13 +766,11 @@ def test_only_comparable_peaks_break_parameter_ties_in_tree_and_dispatch(rig):
     assert routes(small, replace(other, model=BIG)) == [TINY, BIG]
 
 
-def test_aggregate_expiry_old_ledger_and_duplicate_deferral(tmp_path):
+def test_aggregate_expiry_missing_samples_and_duplicate_deferral():
     now = [86400.0]
-    e = Evidence(tmp_path / "old.db", "test", Settings(), lambda: now[0])
+    e = Evidence(Fixture(), ACTOR, "test", Settings(), lambda: now[0])
     _, claim = e.inspect([TINY], reserve=True)
     e.finish(claim, Grade(True, 4, 5))
-    with e.transaction() as db:
-        db.execute("DROP TABLE footprints")
     old, _ = e.inspect([TINY])
     assert old[0].total == 1 and old[0].runner_peak_bytes is None
     for i in range(12):
@@ -775,11 +787,11 @@ def test_aggregate_expiry_old_ledger_and_duplicate_deferral(tmp_path):
     e.defer(claim)
     e.defer(claim)
     with e.transaction() as db:
-        assert db.execute("SELECT n FROM quota").fetchone() == (13,)
+        assert db["quota"]["local"]["count"] == 13
     now[0] += 91 * 86400
     assert not any(s.total for s in e.inspect([TINY])[0])
     with e.transaction() as db:
-        assert not db.execute("SELECT * FROM footprints").fetchall()
+        assert not db["evidence"]
 
 
 def test_evicted_after_claim_rechecks_size_before_cold_load(rig, monkeypatch):
@@ -803,11 +815,11 @@ def test_evicted_after_claim_rechecks_size_before_cold_load(rig, monkeypatch):
     assert not auto.step() and auto.state == "ram_reserve"
     assert count == 2 and "/api/chat" not in service.calls
     with auto.evidence.transaction() as db:
-        assert db.execute("SELECT n FROM quota").fetchone() == (0,)
+        assert db["quota"]["local"]["count"] == 0
 
 
-def test_earlier_peak_protects_later_cold_load_across_branches(tmp_path):
-    evidence = Evidence(tmp_path / "state.db", "private", Settings(measure_runner_memory=True))
+def test_earlier_peak_protects_later_cold_load_across_branches():
+    evidence = Evidence(Fixture(), ACTOR, "private", Settings(measure_runner_memory=True))
     _, attempt = evidence.inspect([TINY], reserve=True)
     evidence.finish(attempt, Grade(True, 4, 3, 600 * MIB, 860 * MIB))
     scores, held = evidence.inspect([TINY], reserve=True, capacity=resources.Capacity(800 * MIB))

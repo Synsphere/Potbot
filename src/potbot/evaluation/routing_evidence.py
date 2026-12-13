@@ -1,27 +1,27 @@
 """Durable, rate-limited evidence for automatic model selection.
 
-Only aggregate counts and opaque identities go to disk. Reserve each attempt
+PostgreSQL holds aggregates and opaque identities. Reserve each attempt
 before inference. A crash consumes budget but never supplies a passing grade.
 """
 
 from __future__ import annotations
 
 import json
-import sqlite3
 import time
 from collections.abc import Callable, Iterator, Sequence
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from potbot.domain.errors import InvalidInputError
+from potbot.domain.auth import WorkspaceContext
+from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.agentic_model_bench import RoutingTargets, _wilson_lower
 from potbot.evaluation.routing_probes import LEVELS, SUITE, sample_size
 from potbot.evaluation.routing_resources import MIB, Capacity
-from potbot.tools.temporary import create_directory
+from potbot.persistence.database import Database
 
 
 @dataclass(frozen=True)
@@ -228,48 +228,61 @@ class Attempt:
 
 
 class Evidence:
+    """A locked row per workspace and principal serializes short state changes.
+
+    The row is released before any provider call. Reservations share the same
+    daily quota even across restarts, concurrent workers or a settings change.
+    """
+
     def __init__(
-        self, path: Path, scope: str, settings: Settings, clock: Callable[[], float] = time.time
+        self,
+        database: Database,
+        context: WorkspaceContext,
+        scope: str,
+        settings: Settings,
+        clock: Callable[[], float] = time.time,
     ):
-        self.path, self.scope, self.settings, self.clock = path, scope, settings, clock
+        self.database, self.context = database, context
+        self.scope, self.settings, self.clock = scope, settings, clock
 
     @contextmanager
-    def transaction(self) -> Iterator[sqlite3.Connection]:
-        create_directory(self.path.parent)
-        with closing(sqlite3.connect(self.path, timeout=3)) as db, db:
-            db.execute("PRAGMA foreign_keys=ON")
-            db.execute("BEGIN IMMEDIATE")
-            db.execute("""CREATE TABLE IF NOT EXISTS evidence (
-                id TEXT PRIMARY KEY, total INTEGER DEFAULT 0, passed INTEGER DEFAULT 0,
-                tokens INTEGER DEFAULT 0, ms INTEGER DEFAULT 0, errors INTEGER DEFAULT 0,
-                retry REAL DEFAULT 0, touched REAL NOT NULL)""")
-            db.execute("""CREATE TABLE IF NOT EXISTS footprints (
-                id TEXT PRIMARY KEY REFERENCES evidence(id) ON DELETE CASCADE,
-                loaded_samples INTEGER NOT NULL, loaded_max INTEGER,
-                runner_samples INTEGER NOT NULL, runner_peak INTEGER)""")
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS quota (pool TEXT PRIMARY KEY,day INTEGER,n INTEGER)"
+    def transaction(self) -> Iterator[dict[str, Any]]:
+        owner = (self.context.workspace_id, self.context.principal_id)
+        with self.database.transaction(self.context) as conn:
+            conn.execute(
+                """INSERT INTO automatic_routing_state (workspace_id,principal_id)
+                VALUES (%s,%s) ON CONFLICT (workspace_id,principal_id) DO NOTHING""",
+                owner,
             )
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS active (slot INTEGER PRIMARY KEY,ticket TEXT,expires REAL)"
-            )
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS confirmations (ref TEXT PRIMARY KEY,connection TEXT)"
-            )
-            yield db
+            row = conn.execute(
+                """SELECT ledger FROM automatic_routing_state
+                WHERE workspace_id=%s AND principal_id=%s FOR UPDATE""",
+                owner,
+            ).fetchone()
+            if not row or not isinstance(row["ledger"], dict):
+                raise ScopeDeniedError("Automatic routing state is unavailable")
+            state = row["ledger"]
+            before = json.dumps(state, allow_nan=False)
+            yield state
+            updated = json.dumps(state, allow_nan=False)
+            if updated != before:
+                result = conn.execute(
+                    """UPDATE automatic_routing_state SET ledger=%s::jsonb
+                    WHERE workspace_id=%s AND principal_id=%s""",
+                    (updated, *owner),
+                )
+                if result.rowcount != 1:
+                    raise ScopeDeniedError("Automatic routing state could not be saved")
 
     def confirmed(self, provider: str, connection: str) -> bool:
-        # A free-project confirmation cannot silently follow a key rotation.
         ref = self.settings.confirmed_free.get(provider)
         if not ref:
             return False
-        with self.transaction() as db:
+        # Never carry a free-project confirmation across a key rotation.
+        with self.transaction() as state:
             key = content_hash([provider, ref])
-            db.execute("INSERT OR IGNORE INTO confirmations VALUES (?,?)", (key, connection))
             return bool(
-                db.execute(
-                    "SELECT 1 FROM confirmations WHERE ref=? AND connection=?", (key, connection)
-                ).fetchone()
+                state.setdefault("confirmations", {}).setdefault(key, connection) == connection
             )
 
     def inspect(
@@ -279,22 +292,19 @@ class Evidence:
         reserve: bool = False,
         capacity: Capacity | None = None,
     ) -> tuple[list[Score], Attempt | None]:
-        now = self.clock()
         scores = []
         records: list[tuple[str, Score]] = []
         peaks: dict[str, int] = {}
         sizes: dict[str, int] = {}
         todo = []
-        with self.transaction() as db:
-            # Retire old deployments. Expired evidence requires a fresh benchmark.
-            db.execute("DELETE FROM evidence WHERE touched<?", (now - 90 * 86400,))
-            db.execute("UPDATE evidence SET errors=0 WHERE errors>=3 AND touched<?", (now - 86400,))
-            prior = dict(
-                (row[0], row[1:])
-                for row in db.execute("""SELECT id,total,passed,tokens,ms,errors,retry,
-                    coalesce(loaded_samples,0),loaded_max,coalesce(runner_samples,0),runner_peak
-                    FROM evidence LEFT JOIN footprints USING(id)""")
-            )
+        with self.transaction() as state:
+            now = self.clock()
+            prior = state.setdefault("evidence", {})
+            for key, row in list(prior.items()):
+                if row["touched"] < now - 90 * 86400:
+                    del prior[key]
+                elif row.get("errors", 0) >= 3 and row["touched"] < now - 86400:
+                    row["errors"] = 0
             for m in candidates:
                 profile = m.profile
                 if m.local and self.settings.measure_runner_memory:
@@ -319,7 +329,23 @@ class Evidence:
                                 target,
                             ]
                         )
-                        score = Score(m, role, level, target, *prior.get(key, ()))
+                        row = prior.get(key, {})
+                        score = Score(
+                            m,
+                            role,
+                            level,
+                            target,
+                            total=row.get("total", 0),
+                            passed=row.get("passed", 0),
+                            tokens=row.get("tokens", 0),
+                            elapsed_ms=row.get("elapsed_ms", 0),
+                            errors=row.get("errors", 0),
+                            retry_after=row.get("retry_after", 0),
+                            loaded_samples=row.get("loaded_samples", 0),
+                            loaded_max_bytes=row.get("loaded_max_bytes"),
+                            runner_samples=row.get("runner_samples", 0),
+                            runner_peak_bytes=row.get("runner_peak_bytes"),
+                        )
                         records.append((key, score))
                         if m.local:
                             if score.runner_peak_bytes:
@@ -354,12 +380,12 @@ class Evidence:
                     and score.retry_after <= now
                 ):
                     todo.append((key, score))
-            if not todo or db.execute("SELECT 1 FROM active WHERE expires>?", (now,)).fetchone():
+            if not todo or state.get("active", {}).get("expires", 0) > now:
                 return scores, None
             # Small batches avoid repeatedly loading different weights. Give
             # newcomers a turn before another batch of a tested deployment.
             day = int(now // 86400)
-            spent = dict(db.execute("SELECT pool,n FROM quota WHERE day=?", (day,)))
+            quota = state.setdefault("quota", {})
             for key, score in sorted(
                 todo,
                 key=lambda x: (
@@ -374,64 +400,67 @@ class Evidence:
                 limit = (
                     self.settings.local_daily if score.model.local else self.settings.hosted_daily
                 )
-                if spent.get(pool, 0) >= limit:
+                used = quota.get(pool, {})
+                count = used["count"] if used.get("day") == day else 0
+                if count >= limit:
                     continue
                 ticket = uuid4().hex
-                db.execute("INSERT OR REPLACE INTO active VALUES (1,?,?)", (ticket, now + 1200))
-                db.execute(
-                    "INSERT OR REPLACE INTO quota VALUES (?,?,?)",
-                    (pool, day, spent.get(pool, 0) + 1),
-                )
-                db.execute("INSERT OR IGNORE INTO evidence(id,touched) VALUES (?,?)", (key, now))
+                state["active"] = {"ticket": ticket, "key": key, "expires": now + 1200}
+                quota[pool] = {"day": day, "count": count + 1}
+                prior.setdefault(key, {"touched": now})
                 return scores, Attempt(key, ticket, score, day)
         return scores, None
 
+    @staticmethod
+    def _release(state: dict[str, Any], attempt: Attempt, now: float) -> bool:
+        active = state.get("active")
+        if (
+            not active
+            or active["ticket"] != attempt.ticket
+            or active["key"] != attempt.key
+            or active["expires"] <= now
+        ):
+            return False
+        del state["active"]
+        return True
+
     def defer(self, attempt: Attempt) -> None:
-        """Release exactly one unused claim. A past day never refunds today's quota."""
-        now = self.clock()
-        with self.transaction() as db:
-            if db.execute(
-                "DELETE FROM active WHERE ticket=? AND expires>?", (attempt.ticket, now)
-            ).rowcount:
+        """Release only an unused claim. Never refund a later day's quota."""
+        with self.transaction() as state:
+            now = self.clock()
+            if self._release(state, attempt, now):
                 pool = "local" if attempt.score.model.local else "hosted"
-                db.execute(
-                    "UPDATE quota SET n=n-1 WHERE pool=? AND day=? AND n>0", (pool, attempt.day)
-                )
-                db.execute("UPDATE evidence SET retry=? WHERE id=?", (now + 300, attempt.key))
+                used = state["quota"][pool]
+                if used["day"] == attempt.day and used["count"] > 0:
+                    used["count"] -= 1
+                state["evidence"][attempt.key]["retry_after"] = now + 300
 
     def finish(self, attempt: Attempt, grade: Grade | None) -> None:
-        now = self.clock()
-        with self.transaction() as db:
-            if not db.execute(
-                "DELETE FROM active WHERE ticket=? AND expires>?", (attempt.ticket, now)
-            ).rowcount:
+        with self.transaction() as state:
+            now = self.clock()
+            if not self._release(state, attempt, now):
                 return
+            row = state["evidence"][attempt.key]
+            row["touched"] = now
             if grade is None or (
                 attempt.score.maximum_runner_mib is not None and grade.runner_peak_bytes is None
             ):
-                db.execute(
-                    "UPDATE evidence SET errors=errors+1,retry=?,touched=? WHERE id=?",
-                    (now + 60 * (5**attempt.score.errors), now, attempt.key),
-                )
-            else:
-                db.execute(
-                    """UPDATE evidence SET total=total+1, passed=passed+?,
-                    tokens=tokens+?, ms=ms+?, errors=0,retry=0,touched=? WHERE id=?""",
-                    (int(grade.passed), grade.tokens, grade.elapsed_ms, now, attempt.key),
-                )
-                if attempt.score.model.local and (grade.loaded_bytes or grade.runner_peak_bytes):
-                    db.execute(
-                        """INSERT INTO footprints VALUES (?,?,?,?,?)
-                        ON CONFLICT(id) DO UPDATE SET
-                        loaded_samples=loaded_samples+excluded.loaded_samples,
-                        loaded_max=nullif(max(coalesce(loaded_max,0),coalesce(excluded.loaded_max,0)),0),
-                        runner_samples=runner_samples+excluded.runner_samples,
-                        runner_peak=nullif(max(coalesce(runner_peak,0),coalesce(excluded.runner_peak,0)),0)""",
-                        (
-                            attempt.key,
-                            int(grade.loaded_bytes is not None),
-                            grade.loaded_bytes,
-                            int(grade.runner_peak_bytes is not None),
-                            grade.runner_peak_bytes,
-                        ),
-                    )
+                errors = row.get("errors", 0)
+                row.update(errors=errors + 1, retry_after=now + 60 * (5**errors))
+                return
+            row.update(
+                total=row.get("total", 0) + 1,
+                passed=row.get("passed", 0) + int(grade.passed),
+                tokens=row.get("tokens", 0) + grade.tokens,
+                elapsed_ms=row.get("elapsed_ms", 0) + grade.elapsed_ms,
+                errors=0,
+                retry_after=0,
+            )
+            if attempt.score.model.local:
+                for count_key, peak_key, value in (
+                    ("loaded_samples", "loaded_max_bytes", grade.loaded_bytes),
+                    ("runner_samples", "runner_peak_bytes", grade.runner_peak_bytes),
+                ):
+                    if value is not None:
+                        row[count_key] = row.get(count_key, 0) + 1
+                        row[peak_key] = max(row.get(peak_key, 0), value)

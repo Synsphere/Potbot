@@ -73,7 +73,7 @@ def application(args: argparse.Namespace) -> FastAPI:
     token = credentials.resolve("secret://api/access-token")
     authenticate = DevelopmentBearerAuth({token: context})
     directory = HostedModelDirectory(database, policy, credentials)
-    automatic = AutomaticRouting(directory, context, args.provider_policy, args.reasoning_root)
+    automatic = AutomaticRouting(directory, context, args.provider_policy)
     select = automatic.select if automatic.settings.enabled else None
     gateway = hosted_gateway(database, policy, credentials)
     events = EventLogger(
