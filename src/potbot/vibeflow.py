@@ -28,7 +28,8 @@ _USAGE_NAMES = {
 
 
 def enabled() -> bool:
-    return os.environ.get("POTBOT_VIBEFLOW") != "0" and os.environ.get("VIBEFLOW_MOVES") != "0"
+    """Whether this process may publish Pondles, independent of its socket."""
+    return os.environ.get("POTBOT_VIBEFLOW") != "0"
 
 
 def _text_enabled() -> bool:
@@ -41,9 +42,6 @@ def start_vibeflow() -> None:
     Call only from native/host entrypoints, not isolated model/tool workers.
     The released VibeFlow package owns singleton election and service teardown.
     """
-    if not enabled():
-        return
-
     def start() -> None:
         try:
             moves = import_module("danceflow_vibeflow.moves")

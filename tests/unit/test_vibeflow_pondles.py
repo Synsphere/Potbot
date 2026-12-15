@@ -98,8 +98,15 @@ def test_start_named_producer(publisher, monkeypatch):
     vibeflow.start_vibeflow()
     assert calls == [{"producer": "Potbot"}]
     monkeypatch.setenv("POTBOT_VIBEFLOW", "0")
+    monkeypatch.setenv("VIBEFLOW_MOVES", "0")
     vibeflow.start_vibeflow()
-    assert len(calls) == 1
+    assert calls == [{"producer": "Potbot"}, {"producer": "Potbot"}]
+    assert not vibeflow.publish_result(**result())
+    monkeypatch.delenv("POTBOT_VIBEFLOW")
+    monkeypatch.setattr(vibeflow, "import_module", lambda _: SimpleNamespace(
+        publish_pondle=lambda **kwargs: True,
+    ))
+    assert vibeflow.publish_result(**result())
 
 
 def test_reasoning_role_and_original_completion_time(publisher):

@@ -24,8 +24,9 @@ The named-pipe/Unix-socket transport is same-account, same-OS session only.
 It does not cross the Windows/WSL or container boundary. No sandbox mounts,
 network allowances, worker privileges or control interfaces are changed. For
 headless service accounts, remote/shared installations and isolated workers,
-set `POTBOT_VIBEFLOW=0`. `VIBEFLOW_AUTOSTART=0` suppresses automatic tray launch
-while retaining local IPC. The integration is otherwise on by default.
+set `VIBEFLOW_AUTOSTART=0` to leave the tray alone while keeping the
+producer socket. `POTBOT_VIBEFLOW=0` separately suppresses Pondle
+publication, without changing producer discovery.
 
 ## Coverage
 
@@ -57,6 +58,6 @@ data repeated by a model. Known credential redaction is not a guarantee that
 all secrets are removed. The account-local SQLite archive persists in plaintext
 under the private VibeFlow history root. No response text is put in OS popups.
 Set `POTBOT_PONDLE_TEXT=0` for metadata-only monitoring, or
-`POTBOT_VIBEFLOW=0` to disable monitoring entirely. Do not use default text
+`POTBOT_VIBEFLOW=0` to suppress all Pondles while leaving the socket registered. Do not use default text
 monitoring in a multi-tenant service. No model output is interpreted as an
 instruction or executed by VibeFlow.
