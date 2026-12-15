@@ -66,6 +66,9 @@ def main() -> int:
     try:
         with _capture_interrupt() as interrupt:
             with InstanceLease("desktop") as lease:
+                from potbot.vibeflow import start_vibeflow
+
+                start_vibeflow()
                 result = _run_desktop(lease, interrupt)
             if interrupt.requested:
                 # _stop waits for the desktop lease, so release it first. Keep

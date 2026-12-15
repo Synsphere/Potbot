@@ -41,6 +41,7 @@ from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 from potbot.models.stream_redaction import StreamingRedactor
 from potbot.persistence.database import Database
 from potbot.tools.secrets import CaptureRedactor
+from potbot.vibeflow import PondleCapture, publish_result
 
 if TYPE_CHECKING:
     import httpx
@@ -450,6 +451,7 @@ class HostedInferenceGateway:
                 if local_cpu:
                     started = time.monotonic()
 
+            pondle = PondleCapture(selection["role"] == "reasoning")
             try:
                 if cancelled():
                     raise OperationCancelledError("Inference cancelled before admission.")
@@ -470,11 +472,13 @@ class HostedInferenceGateway:
                         safe = stream_redactor.feed(event.text)
                         if safe:
                             on_delta(safe)
+                            pondle.append(safe)
                     elif isinstance(event, ProviderCompleted):
                         terminal = event
                 safe = stream_redactor.feed("", final=True)
                 if safe:
                     on_delta(safe)
+                    pondle.append(safe)
                 if terminal is None:
                     failure_code = "indeterminate"
             except ProviderAPIError as error:
@@ -536,7 +540,15 @@ class HostedInferenceGateway:
             # The provider observation is committed before accounting. A crash
             # between these writes can resume settlement without re-dispatch.
             self._state(context, identity, "observed", result=result)
-            return self._finish_observed(context, identity, result)
+            settled = self._finish_observed(context, identity, result)
+            if (selection["role"] == "reasoning" and status == "completed"
+                    and terminal is not None and terminal.finish_reason == "stop"):
+                text, truncated = pondle.result()
+                publish_result(result_id=identity, provider=selection["provider"],
+                               model=selection["model"], role="reasoning", source="hosted",
+                               finish_reason=terminal.finish_reason, text=text,
+                               truncated=truncated, usage=result["usage"])
+            return settled
 
     def reconcile(
         self, context: WorkspaceContext, identity: UUID, *, actual: dict[str, int]

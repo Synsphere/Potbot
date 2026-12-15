@@ -39,6 +39,17 @@ class WorkspaceTempFactory:
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: pytest.Config) -> None:
+    # Tests never start a real account-wide tray or archive private outputs.
+    old_vibeflow = os.environ.get("POTBOT_VIBEFLOW")
+    os.environ["POTBOT_VIBEFLOW"] = "0"
+
+    def restore_vibeflow() -> None:
+        if old_vibeflow is None:
+            os.environ.pop("POTBOT_VIBEFLOW", None)
+        else:
+            os.environ["POTBOT_VIBEFLOW"] = old_vibeflow
+
+    config.add_cleanup(restore_vibeflow)
     supplied = config.option.basetemp
     configured = os.environ.get("POTBOT_TEMP_ROOT")
     checkout = Path(__file__).parent.resolve()

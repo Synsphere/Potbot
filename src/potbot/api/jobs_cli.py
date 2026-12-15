@@ -292,6 +292,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             if policy is None:
                 raise InvalidInputError("Worker requires a provider policy")
+            from potbot.vibeflow import start_vibeflow
+
+            start_vibeflow()
             with configured_job_cogs(database, context) as native_cogs:
                 runner = HostedJobRunner(
                     service,

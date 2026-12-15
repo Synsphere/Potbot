@@ -30,6 +30,7 @@ from potbot.models.providers import (
 )
 from potbot.models.providers.contracts import is_known_non_text_model
 from potbot.service_credentials import ServiceCredentials
+from potbot.vibeflow import publish_result
 
 if TYPE_CHECKING:
     from potbot.evaluation.routing_evidence import Candidate
@@ -445,6 +446,7 @@ class OpenAICompatibility:
                     )
             return key
 
+        protected = CaptureRedactor(())
         if provider != "ollama":
             key = resolve(request.selection.credential_ref)
             protected = CaptureRedactor((key,))
@@ -483,8 +485,10 @@ class OpenAICompatibility:
         output: list[str] = []
         usage: dict[str, int] = _usage(None)
         finish: str | None = None
+        reported_usage: dict[str, Any] | None = None
+        invocation_id = uuid4()
         try:
-            for event in client.stream(request, uuid4(), cancelled=cancelled):
+            for event in client.stream(request, invocation_id, cancelled=cancelled):
                 if isinstance(event, ProviderTextDelta):
                     output.append(event.text)
                     on_text(event.text)
@@ -495,7 +499,8 @@ class OpenAICompatibility:
                             status=502,
                             code="provider_error",
                         )
-                    usage = _usage(event.usage.to_dict() if event.usage else None)
+                    reported_usage = event.usage.to_dict() if event.usage else None
+                    usage = _usage(reported_usage)
                     finish = event.finish_reason
         finally:
             client.close()
@@ -519,7 +524,17 @@ class OpenAICompatibility:
             usage=usage,
             finish_reason=finish,
         )
-        return "".join(output), usage, finish
+        result_text = "".join(output)
+        # Potbot's reasoning route and explicitly reasoning-capable direct
+        # routes are Pondles; a coding route is not a reasoning result.
+        requested = options.get("model")
+        if requested == "potbot" or (
+            requested != "potbot-coding" and "reasoning" in model.get("roles", ())
+        ):
+            publish_result(result_id=invocation_id, provider=provider, model=model["model"],
+                           role="reasoning", source="interactive", finish_reason=finish,
+                           text=result_text, usage=reported_usage, redactor=protected)
+        return result_text, usage, finish
 
     def stream(
         self,

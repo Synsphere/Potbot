@@ -394,6 +394,23 @@ Hosted provider transport and discovery are supplied by the released
 storage and source-labelled model rates. See [the provider guide](docs/hosted-providers.md)
 for dependency upgrades.
 
+## VibeFlow Pondles
+
+The desktop, host API and hosted job worker start their own `Potbot-<PID>`
+authenticated Socket.IO IPC service and request the shared VibeFlow tray through
+its existing supervisor. A **Pondle** is one completed reasoning-model result,
+not a CUE, model request, error or progress message. The tray shows the model,
+completion time, reported token counts and bounded response text in a separate
+persistent history. The operating-system popup contains model metadata only.
+Model work and accounting never depend on delivery. Native checked reasoning
+results are published only when read and validated by the controller; repeated
+reads use the same result identity. No sandbox network or credential access is
+added. See [setup, coverage and privacy](docs/vibeflow-pondles.md).
+
+Requires the separately published `danceflow-vibeflow==0.3.0`. After it is
+published, regenerate and commit `uv.lock` using `uv lock`, then use the normal
+locked startup. Restart any older VibeFlow tray to receive Pondles.
+
 ## DanceFlow KeywordMoves workflow acceptance
 
 The [pinned KeywordMoves workflow acceptance guide](docs/implementation/22-danceflow-keywordmoves-workflow-acceptance.md)

@@ -32,6 +32,7 @@ from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 from potbot.models.registry import DeploymentSpec
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
 from potbot.persistence.database import Database
+from potbot.vibeflow import publish_result
 from potbot.workspace_sandbox import load_workspace_sandbox
 
 
@@ -228,6 +229,14 @@ class ModelReasoningResultReader:
                     "The retained synthesis contradicts or differs from its frozen answer check"
                 ) from None
             correctness = "verified_against_frozen_records"
+        # Native typed results cross into the controller only after their
+        # ownership, source, completion and output contract have been checked.
+        # Do not duplicate hosted Pondles, which are emitted at their gateway.
+        if native is not None:
+            publish_result(result_id=job["id"], provider="native",
+                           model=role_recipe["model"], role=role_recipe["role"],
+                           source="native_checked", finish_reason=finish, text=text,
+                           usage=usage, completed_at=job["finished_at"])
         return {
             "schema": "potbot.checked-reasoning-result/1",
             "decision_id": str(d["id"]),

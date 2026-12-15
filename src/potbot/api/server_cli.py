@@ -402,6 +402,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         import uvicorn
 
         app = application(args)
+        from potbot.vibeflow import start_vibeflow
+
+        start_vibeflow()
         uvicorn.run(
             app,
             host=args.host,
