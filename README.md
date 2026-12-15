@@ -389,6 +389,11 @@ The same arguments work with `start.bat` and `bash ./start.sh`. See
 catalogues retain media entries, while reasoning/coding jobs select text models.
 Hosted output remains unverified until admitted and checked by the coding workflow.
 
+Hosted provider transport and discovery are supplied by the released
+`FlowProviders` package from PyPI, with typed configuration, encrypted credential
+storage and source-labelled model rates. See [the provider guide](docs/hosted-providers.md)
+for dependency upgrades.
+
 ## DanceFlow KeywordMoves workflow acceptance
 
 The [pinned KeywordMoves workflow acceptance guide](docs/implementation/22-danceflow-keywordmoves-workflow-acceptance.md)

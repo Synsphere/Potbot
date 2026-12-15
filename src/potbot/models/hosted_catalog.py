@@ -12,6 +12,8 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID
 
+from flowproviders.configuration import configuration_schema
+
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import canonical_json
@@ -171,6 +173,17 @@ class HostedModelDirectory:
                 model.provider, model.model, rule.protocol if rule else None
             ).protocol
         value.update(
+            pricing=model.pricing.to_dict() if model.pricing is not None else None,
+            operator_rate_ceiling=(
+                {
+                    "model_rule": rule.model,
+                    "input_microunits_per_million": rule.input_microunits_per_million,
+                    "output_microunits_per_million": rule.output_microunits_per_million,
+                    "source": "operator_policy",
+                }
+                if rule is not None
+                else None
+            ),
             configured=configured,
             policy_allowed=rule is not None,
             roles=list(rule.roles) if rule else [],
@@ -203,6 +216,9 @@ class HostedModelDirectory:
                 {
                     "id": provider,
                     "label": _LABELS.get(provider, provider),
+                    "configuration_schema": [
+                        field.to_dict() for field in configuration_schema(provider)
+                    ],
                     "configured": configured,
                     "disclosure_allowed": self.policy.allow_prompt_disclosure,
                     "generation_enabled": bool(

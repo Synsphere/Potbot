@@ -271,6 +271,11 @@ class HostedPolicy:
         return matches[0]
 
     def authorize(self, request: ProviderRequest) -> None:
+        if request.output_spec is not None:
+            from potbot.models.reasoning_schema import ReasoningOutputSpec
+
+            if not isinstance(request.output_spec, ReasoningOutputSpec):
+                raise ScopeDeniedError("Structured output requires a trusted Potbot role schema.")
         if request.selection.provider != OLLAMA_CPU_PROVIDER and not self.allow_prompt_disclosure:
             raise ScopeDeniedError("Hosted prompt disclosure is disabled by the operator policy.")
         rule = self.rule(request.selection.provider, request.selection.model)

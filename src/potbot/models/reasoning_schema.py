@@ -6,6 +6,8 @@ import json
 from dataclasses import dataclass
 from typing import Any, Final
 
+from flowproviders.contracts import OutputSpec
+
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.reasoning_fact_check import fact_answer_schema, fact_check
@@ -74,7 +76,7 @@ def _critique(branch_ids: tuple[str, ...]) -> dict[str, Any]:
 
 
 @dataclass(frozen=True, slots=True)
-class ReasoningOutputSpec:
+class ReasoningOutputSpec(OutputSpec):
     """A small typed selector for an application-owned schema."""
 
     role: str

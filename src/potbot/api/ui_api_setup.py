@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from flowproviders.configuration import configuration_schema
 from starlette.concurrency import run_in_threadpool
 
 from potbot.domain.errors import (
@@ -174,7 +175,15 @@ class ApiSetupCredentials:
             "profile": self.credentials.store.profile,
             "storage": "native_os_credential_vault",
             "secretsExposed": False,
-            "providers": [self._state(provider) for provider in self.services],
+            "providers": [
+                {
+                    **self._state(provider),
+                    "configurationSchema": [
+                        field.to_dict() for field in configuration_schema(provider)
+                    ],
+                }
+                for provider in self.services
+            ],
         }
 
     def put(self, provider: str, key: object, *, confirm: bool, replace: bool) -> dict[str, Any]:

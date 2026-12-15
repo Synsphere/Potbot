@@ -10,6 +10,28 @@ when supplied, alongside the requested identity. It does not invent local weight
 hashes or tokenizer revisions for a remote service, and discovery never qualifies
 a model as a working coding agent.
 
+## Independent provider library
+
+The implementation lives in the independently released `FlowProviders` package
+(import `flowproviders`). Potbot installs it as a mandatory, version-pinned PyPI
+dependency and retains its previous imports as compatibility shims. No remote
+provider implementation is bundled in Potbot. The library exposes a bound
+`ModelProvider` adapter for each built-in or operator-approved compatible service,
+with model discovery, token pricing, configuration schema, stream and stop methods.
+Its encrypted-storage extra supports an injected Fernet key, while Potbot still
+uses its existing native/parent credential vault and environment overrides.
+
+Price records are advisory: xAI catalogue text prices are normalized to integer
+USD micro-units per million tokens. Other providers without verified price fields
+can use an exact-model, timestamped `PriceBook` rate card. Missing prices remain
+unknown. The directory exposes catalogue pricing separately from conservative
+operator rate ceilings; discovery never modifies the billing or disclosure policy.
+The first supported version is `0.1.0`. After publishing that version, run
+`uv lock` at the Potbot root, commit the resulting `uv.lock`, then run
+`uv sync --locked --extra providers --extra security --dev`. Keep the existing
+lock discipline; do not use an editable checkout or a Git source override in
+production. When upgrading, change the version pin and regenerate the lock.
+
 ## API surfaces
 
 | Provider key | Default text API | Catalogue API | Authentication |
