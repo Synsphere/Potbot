@@ -1,6 +1,8 @@
 """Standalone adapter contracts, pricing, secret handling and transport safety."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 from uuid import uuid4
 
@@ -26,6 +28,41 @@ from flowproviders.errors import (
     ScopeDeniedError,
 )
 from flowproviders.pricing import xai_catalog_price
+
+
+def test_isolated_worker_uses_the_same_error_and_hash_contract(tmp_path):
+    from flowproviders.errors import ErrorCode
+    from flowproviders.serialization import content_hash
+
+    from potbot.domain import errors
+    from potbot.tools.coding_sandbox import package
+
+    assert errors.InvalidInputError is InvalidInputError
+    worker = tmp_path / "worker.pyz"
+    package(worker)
+    program = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+from potbot.domain.errors import ErrorCode, InvalidInputError
+from potbot.domain.serialization import content_hash
+
+try:
+    content_hash(float("nan"))
+except InvalidInputError as exc:
+    assert exc.code == ErrorCode.INVALID_INPUT
+else:
+    raise AssertionError("worker accepted non-finite JSON")
+print(json.dumps([[c.value for c in ErrorCode], content_hash({"z": [True, None], "a": 3})]))
+"""
+    output = subprocess.check_output(
+        [sys.executable, "-I", "-S", "-B", "-c", program, str(worker)],
+        cwd=tmp_path,
+        timeout=20,
+    )
+    assert json.loads(output) == [
+        [code.value for code in ErrorCode],
+        content_hash({"z": [True, None], "a": 3}),
+    ]
 
 
 def test_provider_schemas_and_fixed_routes():

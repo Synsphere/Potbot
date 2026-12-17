@@ -96266,7 +96266,7 @@
       },
       {
         "path": ".github/workflows/ci.yml",
-        "sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
+        "sha256": "d3b9c8d6a12fd7125840f3b17bc17c64f583dd460519601e93c4b53516e3b423",
         "name": "Potbot verification",
         "state": "active",
         "scope": [
@@ -96553,7 +96553,7 @@
       },
       {
         "path": ".github/workflows/research-t05-a.yml",
-        "sha256": "54cec953728c27a3d3c05836b6b895900beb6eb8de01923ac92a9c9b2a1e55bd",
+        "sha256": "d7961964c83dbde8b9d6969bbc8cb1d757f732001480c57ac0ae60e2d87c5fee",
         "name": "T05 external and specialist research",
         "state": "defined_in_follow_on_source",
         "scope": [

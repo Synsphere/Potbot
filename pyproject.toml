@@ -71,6 +71,7 @@ allow-direct-references = true
 # may resolve differently. Scratch and generated storage are never source assets.
 exclude = [
   "/.potbot/**", "/.codex/**", "/.git", "/.git/**", "/.test-runs/**", "/.test-tmp/**",
+  "/potbot-pytest-*/**",
   "/.venv/**", "/.uv-cache/**", "/.env", "/.env.*", "/models/**",
   "/artifacts/**", "/build/**", "/dist/**", "/syn-node/**",
   "**/__pycache__/**", "**/.pytest_cache/**", "**/.mypy_cache/**",

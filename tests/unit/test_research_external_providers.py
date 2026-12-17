@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from dataclasses import replace
@@ -53,7 +54,10 @@ def test_legacy_source_catalogue_import_does_not_require_optional_http_dependenc
             "-c",
             "from potbot.research.source_policy import ResearchSourceCatalog",
         ],
-        env={"PYTHONPATH": str(source)},
+        env={
+            "PYTHONPATH": str(source),
+            **({"SystemRoot": os.environ["SystemRoot"]} if os.name == "nt" else {}),
+        },
         capture_output=True,
         text=True,
         check=False,

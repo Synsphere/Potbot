@@ -37507,11 +37507,11 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
-      "bytes": 24463,
+      "sha256": "d3b9c8d6a12fd7125840f3b17bc17c64f583dd460519601e93c4b53516e3b423",
+      "bytes": 24537,
       "kind": "narrative_text",
-      "text_sha256": "9616789382cec7068815afe963dccecbb2e87d7ec866ad86102164b286ff9c9e",
-      "characters": 24461,
+      "text_sha256": "d3b9c8d6a12fd7125840f3b17bc17c64f583dd460519601e93c4b53516e3b423",
+      "characters": 24535,
       "lines": 489,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37737,12 +37737,12 @@
     },
     {
       "path": ".github/workflows/research-t05-a.yml",
-      "sha256": "54cec953728c27a3d3c05836b6b895900beb6eb8de01923ac92a9c9b2a1e55bd",
-      "bytes": 5882,
+      "sha256": "d7961964c83dbde8b9d6969bbc8cb1d757f732001480c57ac0ae60e2d87c5fee",
+      "bytes": 6165,
       "kind": "narrative_text",
-      "text_sha256": "54cec953728c27a3d3c05836b6b895900beb6eb8de01923ac92a9c9b2a1e55bd",
-      "characters": 5882,
-      "lines": 136,
+      "text_sha256": "d7961964c83dbde8b9d6969bbc8cb1d757f732001480c57ac0ae60e2d87c5fee",
+      "characters": 6165,
+      "lines": 140,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38006,7 +38006,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "efed865fb32cde4a7e7e637d3ad4507d87115c058ebac279209ab732bb82fd72",
+  "review_sha256": "3cdf41f73030a9e0ad3b0887e4cf3a85a2cae93981704dd17b29d54be3bfce45",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
