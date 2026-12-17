@@ -192,7 +192,7 @@ def test_bounded_research_response_accepts_original_locations_above_settings_lim
     assert browser.verify(source, 6, 10, None)[1] == "🛰"
 
 
-def test_qt_selects_a_retained_quote_and_updates_only_the_review_draft(monkeypatch):
+def test_qt_selects_a_retained_quote_and_updates_only_the_review_draft(monkeypatch, request):
     monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
     pytest.importorskip("PySide6")
     from PySide6.QtCore import QTimer
@@ -200,9 +200,12 @@ def test_qt_selects_a_retained_quote_and_updates_only_the_review_draft(monkeypat
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QApplication, QComboBox, QDialog, QPlainTextEdit, QPushButton
 
+    from tests.native_qt_cleanup import dispose_qt_widgets
+
     application = QApplication.instance() or QApplication([])
     home = HomeSources()
     widget = create_checked_research_widget(client_loader=lambda: home.client)
+    request.addfinalizer(lambda: dispose_qt_widgets([widget]))
     plan = {
         "task": "Compare a known retained fact.",
         "constraints": [],
@@ -262,5 +265,4 @@ def test_qt_selects_a_retained_quote_and_updates_only_the_review_draft(monkeypat
         }
     }
     assert len(home.posted) == 1
-    widget.close()
     application.processEvents()

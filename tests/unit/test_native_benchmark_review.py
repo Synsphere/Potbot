@@ -180,14 +180,16 @@ def example_page():
     return BenchmarkPage(tuple(BenchmarkReview(**row) for row in rows["items"]), 0)
 
 
-def test_review_selects_only_the_requested_source(monkeypatch):
+def test_review_selects_only_the_requested_source(monkeypatch, request):
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     qt = pytest.importorskip("PySide6.QtWidgets")
+    from tests.native_qt_cleanup import dispose_qt_widgets
+
     app = qt.QApplication.instance() or qt.QApplication([])
     page = example_page()
     empty = benchmark_dialog(None, BenchmarkPage((), 0))
+    request.addfinalizer(lambda: dispose_qt_widgets([empty]))
     assert not empty.findChild(qt.QPushButton, "inspectBenchmarkSource").isEnabled()
-    empty.close()
     calls = []
 
     def inspect(identity):
@@ -197,6 +199,7 @@ def test_review_selects_only_the_requested_source(monkeypatch):
     widget = create_checked_research_widget(
         read=inspect, client_loader=lambda: SimpleNamespace(benchmarks=lambda: page)
     )
+    request.addfinalizer(lambda: dispose_qt_widgets([widget]))
 
     def choose(dialog):
         table = dialog.findChild(qt.QTreeWidget)
@@ -219,4 +222,3 @@ def test_review_selects_only_the_requested_source(monkeypatch):
     assert widget.benchmarks.isEnabled()
     assert "Held for review" in calls[0] and "Comparison completed" in calls[1]
     assert calls[2:] == [page.items[1].anchor_run_id]
-    widget.close()

@@ -127,30 +127,30 @@ def test_session_releases_only_its_own_qt_application(tmp_path: Path) -> None:
     pytest.importorskip("PySide6")
     project = _project(tmp_path)
     (project / "test_probe.py").write_text(
-        "from PySide6.QtWidgets import QApplication, QLabel\n"
-        "def test_window():\n"
-        "    app = QApplication.instance() or QApplication([])\n"
-        "    label = QLabel('fixture')\n"
-        "    label.deleteLater()\n"
-        "    assert app is QApplication.instance()\n",
+        "from PySide6.QtCore import QCoreApplication, QObject\n"
+        "def test_event_loop():\n"
+        "    app = QCoreApplication.instance() or QCoreApplication([])\n"
+        "    item = QObject()\n"
+        "    item.deleteLater()\n"
+        "    assert app is QCoreApplication.instance()\n",
         encoding="utf-8",
     )
     probe = """
 import pytest
-from PySide6.QtWidgets import QApplication
+from PySide6.QtCore import QCoreApplication
 
-assert QApplication.instance() is None
+assert QCoreApplication.instance() is None
 assert pytest.main(["-q", "test_probe.py"]) == 0
-assert QApplication.instance() is None
-borrowed = QApplication([])
+assert QCoreApplication.instance() is None
+borrowed = QCoreApplication([])
 assert pytest.main(["-q", "test_probe.py"]) == 0
-assert QApplication.instance() is borrowed
+assert QCoreApplication.instance() is borrowed
 borrowed.shutdown()
 """
     result = subprocess.run(
         [sys.executable, "-c", probe],
         cwd=project,
-        env={**_environment(tmp_path), "QT_QPA_PLATFORM": "offscreen"},
+        env=_environment(tmp_path),
         text=True,
         capture_output=True,
         timeout=60,
