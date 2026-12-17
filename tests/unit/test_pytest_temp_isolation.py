@@ -121,3 +121,39 @@ def test_ci_private_fixture_preserves_room_for_real_operator_socket(tmp_path: Pa
     result, output = _call(project, env)
     assert result == 0, output
     assert _base(output).parent.parent == Path("/tmp")
+
+
+def test_session_releases_only_its_own_qt_application(tmp_path: Path) -> None:
+    pytest.importorskip("PySide6")
+    project = _project(tmp_path)
+    (project / "test_probe.py").write_text(
+        "from PySide6.QtWidgets import QApplication, QLabel\n"
+        "def test_window():\n"
+        "    app = QApplication.instance() or QApplication([])\n"
+        "    label = QLabel('fixture')\n"
+        "    label.deleteLater()\n"
+        "    assert app is QApplication.instance()\n",
+        encoding="utf-8",
+    )
+    probe = """
+import pytest
+from PySide6.QtWidgets import QApplication
+
+assert QApplication.instance() is None
+assert pytest.main(["-q", "test_probe.py"]) == 0
+assert QApplication.instance() is None
+borrowed = QApplication([])
+assert pytest.main(["-q", "test_probe.py"]) == 0
+assert QApplication.instance() is borrowed
+borrowed.shutdown()
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", probe],
+        cwd=project,
+        env={**_environment(tmp_path), "QT_QPA_PLATFORM": "offscreen"},
+        text=True,
+        capture_output=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
