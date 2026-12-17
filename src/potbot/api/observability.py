@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.tools.secrets import CaptureRedactor
+from potbot.vibeflow import notify_event
 
 
 class EventLogger:
@@ -66,6 +67,11 @@ class EventLogger:
             if self._handler is not None:
                 item = logging.LogRecord("potbot.events", logging.INFO, "", 0, line, (), None)
                 self._handler.emit(item)
+        # Never pass the log record or user content to the desktop.
+        if kind == "service.started" and fields.get("component") == "worker":
+            notify_event("worker.started")
+        else:
+            notify_event(kind)
 
     def close(self) -> None:
         if self._handler is not None:

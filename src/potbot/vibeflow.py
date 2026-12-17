@@ -1,4 +1,4 @@
-"""Best-effort host-side VibeFlow Pondles; never an execution/authority channel."""
+"""Best-effort host-side VibeFlow results and event notifications."""
 
 from __future__ import annotations
 
@@ -15,8 +15,16 @@ from potbot.tools.secrets import CaptureRedactor
 
 _LOG = logging.getLogger(__name__)
 _MAX_TEXT_BYTES = 32 * 1024
-_REASONING_ROLES = frozenset(("reasoning", "hypothesis_generator", "critic", "investigator",
-                              "steering_evaluator", "synthesizer"))
+_REASONING_ROLES = frozenset(
+    (
+        "reasoning",
+        "hypothesis_generator",
+        "critic",
+        "investigator",
+        "steering_evaluator",
+        "synthesizer",
+    )
+)
 _USAGE_NAMES = {
     "input_tokens": "input_tokens",
     "output_tokens": "output_tokens",
@@ -28,7 +36,7 @@ _USAGE_NAMES = {
 
 
 def enabled() -> bool:
-    """Whether this process may publish Pondles, independent of its socket."""
+    """Whether this process may publish notifications, independent of its socket."""
     return os.environ.get("POTBOT_VIBEFLOW") != "0"
 
 
@@ -42,10 +50,13 @@ def start_vibeflow() -> None:
     Call only from native/host entrypoints, not isolated model/tool workers.
     The released VibeFlow package owns singleton election and service teardown.
     """
+
     def start() -> None:
         try:
             moves = import_module("danceflow_vibeflow.moves")
-            moves.ensure_service(producer="Potbot")
+            service = moves.ensure_service(producer="Potbot")
+            if service is None and os.environ.get("VIBEFLOW_MOVES") != "0":
+                _LOG.warning("VibeFlow producer did not start")
         except Exception as error:
             _LOG.warning("VibeFlow unavailable (%s)", type(error).__name__)
 
@@ -53,6 +64,84 @@ def start_vibeflow() -> None:
         threading.Thread(target=start, name="potbot-vibeflow-start", daemon=True).start()
     except Exception as error:
         _LOG.warning("VibeFlow startup unavailable (%s)", type(error).__name__)
+
+
+# The tray can show CUEs on the desktop. Only these literal labels and a
+# bounded count may cross that boundary, even when content logging is on.
+_NOTICES = {
+    "inference.completed": "Inference complete",
+    "inference.incomplete": "The model stopped before completing its response",
+    "inference.failed": "Inference failed",
+    "inference.cancelled": "Inference cancelled",
+    "routing.qualified": "Model passed a routing benchmark",
+    "routing.below_target": "Model fell short of its routing target",
+    "routing.unavailable": "Routing benchmark unavailable",
+    "routing.runner_limit_exceeded": "Model memory use exceeded the routing limit",
+    "routing.runner_unverified": "Model memory use could not be verified",
+    "routing.restart_required": "Routing settings changed. Restart required",
+    "embedding.completed": "Embeddings complete",
+    "reasoning.started": "Reasoning workflow started",
+    "reasoning.completed": "Reasoning workflow complete",
+    "reasoning.blocked": "Reasoning workflow blocked",
+    "reasoning.interrupted": "Reasoning workflow interrupted",
+    "reasoning.failed": "Reasoning workflow failed",
+    "reasoning.steering.responded": "Reasoning guidance evaluated",
+    "coding.review": "Changes are ready for review",
+    "coding.question": "The coding agent needs an answer",
+    "coding.paused": "Coding paused",
+    "coding.stale_source": "Coding stopped because the source changed",
+    "coding.exhausted": "Coding budget exhausted",
+    "job.claimed": "Background job started",
+    "job.succeeded": "Background job complete",
+    "job.failed": "Background job failed",
+    "job.cancelled": "Background job cancelled",
+    "job.indeterminate": "Job outcome needs reconciliation",
+    "job.heartbeat_delayed": "Job heartbeat delayed",
+    "job.heartbeat_resumed": "Job heartbeat resumed",
+    "model.install.start": "Model installation started",
+    "model.install.completed": "Model installation complete",
+    "server.ready": "API configuration loaded",
+    "worker.started": "Background worker process started",
+    "worker.database_wait": "Worker waiting for the database",
+    "worker.database_ready": "Worker database connection restored",
+    "service.restart": "Restarting a service component",
+    "service.stopped": "Service stopped",
+    "service.debugger_stopped": "Debugger stopped and needs recovery",
+    "service.operator_stop_blocked": "Operator shutdown blocked",
+    "service.worker_blocked": "Worker startup blocked",
+    "service.worker_accounting_ready": "Worker accounting ready",
+    "service.xpra_blocked": "Workspace display needs recovery",
+}
+
+
+def notify_event(kind: str, *, invocations: int | None = None) -> bool:
+    """Queue an allowlisted metadata-only CUE. True means queued, never delivered."""
+    try:
+        summary = _NOTICES.get(kind)
+        if (
+            summary is None
+            or not enabled()
+            or os.environ.get("VIBEFLOW_CUES") == "0"
+            or os.environ.get("VIBEFLOW_MOVES") == "0"
+        ):
+            return False
+        details = {}
+        if type(invocations) is int and 0 <= invocations < 2**31:
+            details["invocations"] = invocations
+        cues = import_module("danceflow_vibeflow.cues")
+        return bool(
+            cues.publish_cue(
+                producer="Potbot",
+                kind="potbot." + kind,
+                subject=kind.partition(".")[0].title(),
+                summary=summary,
+                evidence="metadata",
+                details=details,
+            )
+        )
+    except Exception as error:
+        _LOG.warning("VibeFlow notification unavailable (%s)", type(error).__name__)
+        return False
 
 
 class PondleCapture:
@@ -115,8 +204,12 @@ def publish_result(
     This function is outside Potbot's durable authority/accounting contracts.
     A missing dependency, stopped tray or full queue must not change an answer.
     """
-    if (not enabled() or role not in _REASONING_ROLES or finish_reason != "stop"
-            or os.environ.get("VIBEFLOW_PONDLES") == "0"):
+    if (
+        not enabled()
+        or role not in _REASONING_ROLES
+        or finish_reason != "stop"
+        or os.environ.get("VIBEFLOW_PONDLES") == "0"
+    ):
         return False
     try:
         if not _text_enabled() or text is None:
@@ -134,20 +227,23 @@ def publish_result(
             if completed_at.tzinfo is None:
                 completed_at = completed_at.replace(tzinfo=UTC)
             elapsed = completed_at - datetime(1970, 1, 1, tzinfo=UTC)
-            completed_ns = ((elapsed.days * 86400 + elapsed.seconds) * 10**6
-                            + elapsed.microseconds) * 1000
+            completed_ns = (
+                (elapsed.days * 86400 + elapsed.seconds) * 10**6 + elapsed.microseconds
+            ) * 1000
         pondles = import_module("danceflow_vibeflow.pondles")
-        return bool(pondles.publish_pondle(
-            result_id=UUID(str(result_id)).hex,
-            model=model,
-            provider=provider,
-            role=role,
-            source=source,
-            completed_ns=completed_ns if completed_ns is not None else time.time_ns(),
-            text=text,
-            truncated=truncated,
-            usage=_reported_usage(usage),
-        ))
+        return bool(
+            pondles.publish_pondle(
+                result_id=UUID(str(result_id)).hex,
+                model=model,
+                provider=provider,
+                role=role,
+                source=source,
+                completed_ns=completed_ns if completed_ns is not None else time.time_ns(),
+                text=text,
+                truncated=truncated,
+                usage=_reported_usage(usage),
+            )
+        )
     except Exception as error:
         # No raw provider exception, result or credentials in monitoring logs.
         _LOG.warning("Pondle publication unavailable (%s)", type(error).__name__)

@@ -389,27 +389,21 @@ The same arguments work with `start.bat` and `bash ./start.sh`. See
 catalogues retain media entries, while reasoning/coding jobs select text models.
 Hosted output remains unverified until admitted and checked by the coding workflow.
 
-Hosted provider transport and discovery are supplied by the released
-`FlowProviders` package from PyPI, with typed configuration, encrypted credential
-storage and source-labelled model rates. See [the provider guide](docs/hosted-providers.md)
-for dependency upgrades.
+Potbot uses the pinned `FlowProviders` library for hosted transport and model
+discovery. See [the provider guide](docs/hosted-providers.md) for the locked
+source and release requirements.
 
-## VibeFlow Pondles
+## VibeFlow notifications
 
-The desktop, host API and hosted job worker start their own `Potbot-<PID>`
-authenticated Socket.IO IPC service and request the shared VibeFlow tray through
-its existing supervisor. A **Pondle** is one completed reasoning-model result,
-not a CUE, model request, error or progress message. The tray shows the model,
-completion time, reported token counts and bounded response text in a separate
-persistent history. The operating-system popup contains model metadata only.
-Model work and accounting never depend on delivery. Native checked reasoning
-results are published only when read and validated by the controller; repeated
-reads use the same result identity. No sandbox network or credential access is
-added. See [setup, coverage and privacy](docs/vibeflow-pondles.md).
+Potbot starts or reuses the shared VibeFlow tray. Open **Pondles** for each
+completed reasoning result and **CUE discoveries** for the whole workflow,
+coding review requests, model qualification and service alerts. A normal
+three-pass workflow produces three results and one final completion notice.
 
-Requires the separately published `danceflow-vibeflow==0.3.0`. After it is
-published, regenerate and commit `uv.lock` using `uv lock`, then use the normal
-locked startup. Restart any older VibeFlow tray to receive Pondles.
+[Watch the two histories update](docs/implementation/media/vibeflow-workflow.webm)
+or read [setup, event coverage and privacy](docs/vibeflow-pondles.md).
+Result history can contain generated text. Set `POTBOT_PONDLE_TEXT=0`
+before startup for metadata-only monitoring.
 
 ## DanceFlow KeywordMoves workflow acceptance
 

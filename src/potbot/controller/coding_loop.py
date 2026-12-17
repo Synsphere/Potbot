@@ -45,6 +45,7 @@ from potbot.models.envelopes import strict_json
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.native_coding import NativeRoute, propose
 from potbot.tools.coding_sandbox import CodingSandbox
+from potbot.vibeflow import notify_event
 
 _Result = TypeVar("_Result")
 
@@ -348,6 +349,12 @@ class CodingLoop:
             s["usage"].append(usage)
             self.guard()
             pause = self.record("proposed", usage=usage)
+            if trial is None:
+                notify_event(
+                    "inference.completed"
+                    if usage["reason"] == "stop" and raw.strip()
+                    else "inference.incomplete"
+                )
             try:
                 if usage["reason"] != "stop" or not raw.strip():
                     raise InvalidInputError("Incomplete response. Return one short JSON action")

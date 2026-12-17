@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from types import SimpleNamespace
+from unittest.mock import patch
 from uuid import uuid4
 
 import pytest
@@ -16,14 +18,32 @@ from potbot.models.hosted_policy import HostedPolicy
 from potbot.service_credentials import ServiceCredentials
 
 
+@pytest.fixture
+def supervisor_profile(monkeypatch, tmp_path):
+    # A test supervisor must never claim the user's desktop lease or put
+    # pytest itself inside a Windows process job that lasts until exit.
+    if os.name == "nt":
+        monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+        monkeypatch.setattr("potbot.windows_process_job.contain_service_process", lambda: None)
+        monkeypatch.setattr("potbot.instance.InstanceLease.retain_until_exit", lambda self: None)
+
+
 def test_configuration_round_trip_permissions_and_validation(monkeypatch, tmp_path):
     monkeypatch.setattr(service, "project_root", lambda: tmp_path)
     policy = tmp_path / "providers.json"
     policy.write_text(json.dumps(HostedPolicy().to_dict()))
     config = service.ServiceConfig(str(uuid4()), str(uuid4()), str(policy))
-    service._atomic_configuration(config)
+    with patch.object(os, "open", wraps=os.open) as opened:
+        service._atomic_configuration(config)
     assert service.ServiceConfig.load(service.config_path()) == config
-    assert service.config_path().stat().st_mode & 0o077 == 0
+    # NTFS does not expose group/other permissions in stat(). Check the
+    # private, exclusive create request everywhere and the POSIX mode there.
+    assert any(
+        args[0].name.startswith(".config-") and args[1] & os.O_EXCL and args[2] == 0o600
+        for args, _ in opened.call_args_list
+    )
+    if os.name == "posix":
+        assert service.config_path().stat().st_mode & 0o077 == 0
     with pytest.raises(InvalidInputError):
         service.ServiceConfig(str(uuid4()), str(uuid4()), "relative/path").validate()
 
@@ -132,7 +152,7 @@ def test_model_install_and_service_status_parse_without_vault(monkeypatch, tmp_p
     ],
 )
 def test_installed_worker_waits_for_live_scoped_accounting(
-    monkeypatch, tmp_path, probe_results, worker_exits, worker_events
+    monkeypatch, tmp_path, supervisor_profile, probe_results, worker_exits, worker_events
 ):
     from potbot.tools import operator_attachment_s13, operator_cli, worker_telemetry
 
@@ -241,7 +261,9 @@ def test_systemd_user_service_only_loads_scoped_monitor_settings_when_requested(
     assert directive in service._systemd_unit(scoped_worker_launcher=True)
 
 
-def test_debugger_child_is_started_once_and_requires_explicit_recovery(monkeypatch, tmp_path):
+def test_debugger_child_is_started_once_and_requires_explicit_recovery(
+    monkeypatch, tmp_path, supervisor_profile
+):
     monkeypatch.setattr(service, "project_root", lambda: tmp_path)
     monkeypatch.setattr(service, "credential_profile", lambda: "default")
     monkeypatch.setattr(service.signal, "signal", lambda *args: None)

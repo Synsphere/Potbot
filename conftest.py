@@ -40,14 +40,17 @@ class WorkspaceTempFactory:
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: pytest.Config) -> None:
     # Tests never start a real account-wide tray or archive private outputs.
-    old_vibeflow = os.environ.get("POTBOT_VIBEFLOW")
-    os.environ["POTBOT_VIBEFLOW"] = "0"
+    # Suppressing publication alone still allows entrypoints to elect a tray.
+    previous = {name: os.environ.get(name) for name in ("POTBOT_VIBEFLOW", "VIBEFLOW_MOVES")}
+    for name in previous:
+        os.environ[name] = "0"
 
     def restore_vibeflow() -> None:
-        if old_vibeflow is None:
-            os.environ.pop("POTBOT_VIBEFLOW", None)
-        else:
-            os.environ["POTBOT_VIBEFLOW"] = old_vibeflow
+        for name, value in previous.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
     config.add_cleanup(restore_vibeflow)
     supplied = config.option.basetemp

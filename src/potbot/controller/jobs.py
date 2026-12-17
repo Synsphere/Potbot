@@ -47,6 +47,7 @@ from potbot.domain.jobs import (
 from potbot.domain.serialization import canonical_json
 from potbot.models.registry import DeploymentSpec
 from potbot.persistence.database import Database, idempotent_command
+from potbot.vibeflow import notify_event
 
 _PUBLIC_FIELDS = (
     "id",
@@ -463,15 +464,18 @@ class JobService:
             }
 
     def cancel(self, context: WorkspaceContext, job_id: UUID, key: str) -> dict[str, Any]:
+        cancelled_in_queue = False
         with self.database.transaction(context) as conn:
             _read(conn, context, job_id)
 
             def change() -> dict[str, Any]:
+                nonlocal cancelled_in_queue
                 old = _read(conn, context, job_id, lock=True)
                 if old["state"] in TERMINAL_JOB_STATES or old["cancellation_requested"]:
                     return _public(old)
                 queued = old["state"] == JobState.QUEUED
                 state = JobState.CANCELLED if queued else JobState.CANCELLING
+                cancelled_in_queue = queued
                 row = conn.execute(
                     "UPDATE jobs SET state=%s,cancellation_requested=true,"
                     "update_token=update_token+1,updated_at=clock_timestamp(),"
@@ -490,7 +494,11 @@ class JobService:
             if result.get("id") != str(job_id):
                 raise ScopeDeniedError("The cancellation result belongs to another job")
             _read(conn, context, job_id)
-            return result
+        # Running jobs are announced by the worker only once stopping is
+        # confirmed. Replaying this command never executes change() again.
+        if cancelled_in_queue:
+            notify_event("job.cancelled")
+        return result
 
     @staticmethod
     def _lease_row(conn: Any, context: WorkspaceContext, lease: JobLease) -> dict[str, Any]:

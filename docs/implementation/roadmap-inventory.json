@@ -29,12 +29,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "5fb4080f6018ecd14affa6f5bd57002bfe013cc9633f5dce99b8c75cb8738065",
-      "bytes": 38966,
+      "sha256": "864d0f9425b2bd2d229e313ded5988e62b2d0ab045ead5a65411ff07d89a3b4e",
+      "bytes": 39753,
       "kind": "narrative_text",
-      "text_sha256": "5fb4080f6018ecd14affa6f5bd57002bfe013cc9633f5dce99b8c75cb8738065",
-      "characters": 38962,
-      "lines": 637,
+      "text_sha256": "864d0f9425b2bd2d229e313ded5988e62b2d0ab045ead5a65411ff07d89a3b4e",
+      "characters": 39749,
+      "lines": 653,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -293,12 +293,12 @@
     },
     {
       "path": "docs/hosted-providers.md",
-      "sha256": "fa00868bb6efffa7e69a957c2c20b9eeba00dcd0d63d261ed20661859a227bca",
-      "bytes": 15250,
+      "sha256": "1adb09ca21d8d95c7353f5ed7d5dcb7fc1e783c7e24975b2697c82bb6cf3f507",
+      "bytes": 16782,
       "kind": "narrative_text",
-      "text_sha256": "fa00868bb6efffa7e69a957c2c20b9eeba00dcd0d63d261ed20661859a227bca",
-      "characters": 15248,
-      "lines": 249,
+      "text_sha256": "1adb09ca21d8d95c7353f5ed7d5dcb7fc1e783c7e24975b2697c82bb6cf3f507",
+      "characters": 16780,
+      "lines": 273,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -1613,6 +1613,27 @@
       "path": "docs/implementation/media/tool-use-benchmark-design.svg",
       "sha256": "f336e7972e99df81c7369953385709257a5132af7fc48acaa9e44c8acd0d9ae7",
       "bytes": 3113,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/vibeflow-cue.png",
+      "sha256": "6458cc82204005bd269a487f2b7ee91c95c7aeba4f8661a365ceb0e3edf103b4",
+      "bytes": 17546,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/vibeflow-pondles.png",
+      "sha256": "a2f63942e5700cd9ec58612189523d68750f73d9ad6eecdc170f0bb2d1c5619d",
+      "bytes": 28976,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/vibeflow-workflow.webm",
+      "sha256": "b622a91d0bf0ff2a8c0a6d8b65fdf34b7e23a48ffa9dffe3bcc99ccfefbbd027",
+      "bytes": 62889,
       "kind": "media",
       "interpretation": "asset_identity_only"
     },
@@ -3188,6 +3209,16 @@
       "text_sha256": "db0db94923efe77c545ab9ad0fcb83eba4a444b07b280e1ca541add432ece437",
       "characters": 4075,
       "lines": 155,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/vibeflow-pondles.md",
+      "sha256": "695464eeedd65c3e4b5f03611671432dc298060a57afdb7e7c4d7c71b3bc71c2",
+      "bytes": 6494,
+      "kind": "narrative_text",
+      "text_sha256": "695464eeedd65c3e4b5f03611671432dc298060a57afdb7e7c4d7c71b3bc71c2",
+      "characters": 6494,
+      "lines": 109,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37064,12 +37095,12 @@
     },
     {
       "path": "scripts/check.py",
-      "sha256": "f645039397aa5227d5785bc07c608ce0811167774f747bd30951ba73085511a6",
-      "bytes": 17986,
+      "sha256": "de08e1c850d9c8f2d8f80896e8dbdd53c0ef342af63c572aafbb2eb38edff03e",
+      "bytes": 18882,
       "kind": "narrative_text",
-      "text_sha256": "f645039397aa5227d5785bc07c608ce0811167774f747bd30951ba73085511a6",
-      "characters": 17986,
-      "lines": 396,
+      "text_sha256": "de08e1c850d9c8f2d8f80896e8dbdd53c0ef342af63c572aafbb2eb38edff03e",
+      "characters": 18882,
+      "lines": 423,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37975,7 +38006,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "3cd880fe7fefde98989a88c3849176949080defcf843ee5505973be577e86a02",
+  "review_sha256": "efed865fb32cde4a7e7e637d3ad4507d87115c058ebac279209ab732bb82fd72",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38125,21 +38156,36 @@
     },
     {
       "source": "README.md",
-      "locator": "line:371-391",
-      "sha256": "96ad153d1dfaad68b6947f9cc63ac4b79f9bcea33512fd344719df58447d3cfb",
+      "locator": "line:371-395",
+      "sha256": "b89a98309fbe9560acd5dddca9bde696649013960ab8933ffcf0c87e3a4e3fb7",
       "excerpt": "## Hosted models, API and job dashboard\n\nThe [hosted jobs guide](docs/hosted-jobs.md) covers credentials, operator policy,\ntask startup, accounting and this inc",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:392-400",
+      "locator": "line:396-407",
+      "sha256": "e68f3c7a20f43e9a1346446ac30e7dc64b34fa54cb5048917e450d366afe838d",
+      "excerpt": "## VibeFlow notifications\n\nPotbot starts or reuses the shared VibeFlow tray. Open **Pondles** for each\ncompleted reasoning result and **CUE discoveries** for th",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "README.md",
+      "locator": "line:408-416",
       "sha256": "f9d2022de0886f2ecdcf84e5e40516d96e024979eb788867c36955d4d064356c",
       "excerpt": "## DanceFlow KeywordMoves workflow acceptance\n\nThe [pinned KeywordMoves workflow acceptance guide](docs/implementation/22-danceflow-keywordmoves-workflow-accept",
       "review_families": [
@@ -38153,7 +38199,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:401-428",
+      "locator": "line:417-444",
       "sha256": "28ea5a68406567ec887ab4bdd1c37858f30910ac26eec99967a054b251c26d6b",
       "excerpt": "## Repository capture and controlled execution\n\nThe [Phase 3 guide](docs/phase-3.md) describes its original migration history and the complete\n`prepare`, `run`,",
       "review_families": [
@@ -38167,7 +38213,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:429-462",
+      "locator": "line:445-478",
       "sha256": "9688c327140530736187000f2da4c9c4cc01789f4f1aa49e0ab76a9130548057",
       "excerpt": "## Standard local vector embeddings\n\nThe reference integration uses **Qwen/Qwen3-Embedding-0.6B**, pinned to revision\n`97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3`",
       "review_families": [
@@ -38181,7 +38227,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:463-484",
+      "locator": "line:479-500",
       "sha256": "10c9775a16cb363018ded062b71dd42564189ff410d9144aacfe9c168151f9b5",
       "excerpt": "## SYN semantic catalogs and exact inventories\n\nImport public SYN snapshots, resolve scoped references, enumerate instances by\ndeclared type, and rank selected ",
       "review_families": [
@@ -38195,7 +38241,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:485-508",
+      "locator": "line:501-524",
       "sha256": "28b05a6ab181b79140a25d2968a553d6bb3c9885d8b5775b671076ba6f372449",
       "excerpt": "### Expanded hierarchy and native primitive placement\n\nThe opt-in [Potbot hierarchy](docs/type-hierarchy-and-syn-primitives.md) adds the\n80 APS 0.2 declarations",
       "review_families": [
@@ -38209,7 +38255,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:509-522",
+      "locator": "line:525-538",
       "sha256": "c135f44d97c795b7faf116038158946f2ae2fe6321dba49b9de062187114e376",
       "excerpt": "## Semantic types and release identities\n\nThe committed [vocabulary package](vocab/) supplies 45 data types, including six\nabstract families, plus entity types,",
       "review_families": [
@@ -38223,7 +38269,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:523-530",
+      "locator": "line:539-546",
       "sha256": "d383330052d8a2c31d599506dcf027476ab5741cc5b449c06a32763bb06023e6",
       "excerpt": "## Object memory implementation plan\n\nThe [per-object memory implementation plan](docs/object-memory/implementation-plan.md)\nspecifies a separate memory graph f",
       "review_families": [
@@ -38237,7 +38283,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:531-544",
+      "locator": "line:547-560",
       "sha256": "b6e2a9c05e76b61c49a7a8dc33fd6af1a3dd21ee02892d3ad0e2ff482d585d29",
       "excerpt": "## Package boundaries\n\n| Package | Responsibility |\n| --- | --- |\n| `potbot.domain` | Immutable contracts, provenance, configuration, identity, error taxonomy |",
       "review_families": [
@@ -38251,7 +38297,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:545-554",
+      "locator": "line:561-570",
       "sha256": "39865c858d7b046cd4d93a5d3853113f664f3ac62b8f905400ab8d77f54d9214",
       "excerpt": "## Reuse before implementation\n\nThe standard reasoning policy requires discovery of existing libraries, tools, and\ninternal workflows before proposing new code.",
       "review_families": [
@@ -38265,7 +38311,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:555-567",
+      "locator": "line:571-583",
       "sha256": "730b080416e9551dc00d2bf5ebf2ab7bed609895618fa82c3e9256717376f0d6",
       "excerpt": "## Live steering and evidence-ranked reasoning (R2.5/R5)\n\nThe `potbot` virtual model now evaluates queued user steering prompts at\nreasoning checkpoints and ran",
       "review_families": [
@@ -38279,7 +38325,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:568-575",
+      "locator": "line:584-591",
       "sha256": "5fa95998ef21805fb03a8636768bda09e5bfb2afec8acfd6bac63502c83be5fc",
       "excerpt": "### PostgreSQL-backed reasoning and upstream OpenAI/Gemini models\n\nThe [reasoning runtime/provider guide](docs/implementation/20-postgres-reasoning-and-model-pr",
       "review_families": [
@@ -38293,7 +38339,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:576-595",
+      "locator": "line:592-611",
       "sha256": "cd32e5febea707573895f57831105edf5ecfe8aaf31fa720ca9ef013d275556a",
       "excerpt": "## Model-role benchmarks and agentic graph monitoring\n\nPotbot includes an **opt-in**, source-reproducible benchmark runner for comparing\nsmall local models and ",
       "review_families": [
@@ -38307,7 +38353,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:596-617",
+      "locator": "line:612-633",
       "sha256": "f2da1273708cc6fb7522280c8d6764c1aebac6274b58bbc317d9d5d8721845f5",
       "excerpt": "## Atomic task planning and small specialist models (R7 foundation)\n\nPotbot also supplies a bounded atomic-operation taxonomy, non-executing recursive\nDAG valid",
       "review_families": [
@@ -38321,7 +38367,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:618-637",
+      "locator": "line:634-653",
       "sha256": "bd90755f628c0be09c13ec76abd84d62275d698f99e8d97352c2a12ce7e32d14",
       "excerpt": "## Reliable Python tests on Windows\n\nRun focused tests through `pwsh ./scripts/Invoke-Tests.ps1 <test-path> [...]`.\nThe wrapper probes create/read/atomic-rename",
       "review_families": [
@@ -112466,7 +112512,16 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:13-45",
+      "locator": "line:13-36",
+      "sha256": "0fe5d55b7fcbd96f37c74c68fe900861e6ebd96d04746803be69273e12049f35",
+      "excerpt": "## Independent provider library\n\nThe separate `FlowProviders` library (import `flowproviders`) supplies remote\ntransport. Potbot retains compatibility imports a",
+      "review_families": [
+        "models"
+      ]
+    },
+    {
+      "source": "docs/hosted-providers.md",
+      "locator": "line:37-69",
       "sha256": "169cbbc213a0676f62fd6a74fe1616cf1d706111e72ecb1a8433ab0cd4abd89d",
       "excerpt": "## API surfaces\n\n| Provider key | Default text API | Catalogue API | Authentication |\n| --- | --- | --- | --- |\n| `anthropic` | `https://api.anthropic.com/v1/me",
       "review_families": [
@@ -112475,7 +112530,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:46-102",
+      "locator": "line:70-126",
       "sha256": "09c0537c2d4bc4b3c2058b2cf5aac035257070d60888805fb8be515a561f04e9",
       "excerpt": "## Model discovery and selection\n\n`HostedProviderClient.list_models(provider)` follows bounded native catalogue\npagination and returns all models in that respon",
       "review_families": [
@@ -112484,7 +112539,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:103-126",
+      "locator": "line:127-150",
       "sha256": "467b32135399e02655c15e40f310d75464d52c6a319d4d0350a0b7ffcc70c066",
       "excerpt": "## Credentials and outbound requests\n\nThe injected resolver receives only one of these references:\n\n```text\nsecret://providers/anthropic\nsecret://providers/open",
       "review_families": [
@@ -112493,7 +112548,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:127-181",
+      "locator": "line:151-205",
       "sha256": "e16953fc8c9f6990be62089ee1a816dd25a271e3fcf24bba9f12a825340e96da",
       "excerpt": "### Connect an OpenAI-compatible service\n\nAdd a `compatible_services` array to the installed hosted provider policy. Keep\n`allow_prompt_disclosure` unchanged if",
       "review_families": [
@@ -112502,7 +112557,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:182-217",
+      "locator": "line:206-241",
       "sha256": "a0912611779ad8a5c6e9001064d0e8512ed288490b20f30e4a6a19ded46a60e5",
       "excerpt": "## Streaming and accounting\n\nThe adapter normalizes native SSE into `ProviderTextDelta` and one\n`ProviderCompleted`. It handles fragmented UTF-8, comments, mult",
       "review_families": [
@@ -112511,7 +112566,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:218-226",
+      "locator": "line:242-250",
       "sha256": "5a6be9b878122079b0e746711edc842af72518a8b29496dc9198845b8ac307b4",
       "excerpt": "## Validation scope\n\nThe automated tests use `httpx.MockTransport` and native protocol fixtures. They\nexercise all provider/protocol combinations, authenticatio",
       "review_families": [
@@ -112520,7 +112575,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:227-249",
+      "locator": "line:251-273",
       "sha256": "b464504853ceffec6e416ce229659611868f99596095a2b2767a8992d5886058",
       "excerpt": "## Primary API references\n\nChecked on 22 October 2026:\n\n- [Claude API overview](https://docs.anthropic.com/claude/reference/getting-started-with-the-api),\n  [mo",
       "review_families": [
@@ -129204,6 +129259,78 @@
       ]
     },
     {
+      "source": "docs/vibeflow-pondles.md",
+      "locator": "line:1-13",
+      "sha256": "febaff27e5d25b322b1a79c74efacd8045b525ed62982354b41abebd0db2a7c5",
+      "excerpt": "# Potbot notifications in VibeFlow\n\nA model can finish its part while Potbot is still working. In a standard\nthree-pass request, **Pondles** shows the draft, cr",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/vibeflow-pondles.md",
+      "locator": "line:14-40",
+      "sha256": "a66828e83a4319a5a8f8b3d556efd73aad7d810477ba028078205dd8cf2f8977",
+      "excerpt": "## Startup and controls\n\nUse the usual Potbot launcher with the repository lock. It installs the pinned\nVibeFlow package before startup. The desktop, API server",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/vibeflow-pondles.md",
+      "locator": "line:41-60",
+      "sha256": "85b8fd8440fc16fc71fca5199fd22ac331b699dd264a10a80be72e29133017e0",
+      "excerpt": "## Individual results\n\n![VibeFlow Pondles showing a synthetic draft, critic and synthesis with result text omitted](implementation/media/vibeflow-pondles.png)\n\n",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/vibeflow-pondles.md",
+      "locator": "line:61-81",
+      "sha256": "dbc7d9318885ddcdb60081ff414707777048fd15be868215af5d5f0479f4c6a6",
+      "excerpt": "## Workflow and operational notices\n\n![VibeFlow CUE history showing a workflow start and completion with three invocations](implementation/media/vibeflow-cue.pn",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/vibeflow-pondles.md",
+      "locator": "line:82-94",
+      "sha256": "7db60540ff17f5c44813362d2efb85ad9e47a1b385bc7c3259f7324c52ea5c04",
+      "excerpt": "## Privacy and reliability\n\nPondles include a bounded 32 KiB UTF-8 answer prefix by default. Known\ncredential redaction cannot remove every confidential detail ",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/vibeflow-pondles.md",
+      "locator": "line:95-109",
+      "sha256": "9241d3c023714f08234d2470da0c0ae3ae6d9b8bbf1688e5c2d6679580d7c743",
+      "excerpt": "## Verification\n\nRun `python -m pytest -q tests/unit/test_vibeflow_pondles.py tests/unit/test_vibeflow_notifications.py`\nwith the locked development dependencie",
+      "review_families": [
+        "events",
+        "frontend",
+        "models",
+        "reasoning"
+      ]
+    },
+    {
       "source": "docs/workspace-sandboxing.md",
       "locator": "line:1-7",
       "sha256": "5b9563b908ebb738ec8c544cb0b76b892de709611d10b9cbfaca837d0a6f8fde",
@@ -129922,7 +130049,7 @@
         {
           "path": "src/potbot/controller/jobs.py",
           "symbol": "JobService",
-          "sha256": "32e875ecdeb7359c39b091bbdf08abeceb0a23c33e5df0ea5c8790ac3e02f706",
+          "sha256": "407f77e4360eb2208395e53e5aa578fc7ce0bc0a0bc82fbde29d88cca56710ce",
           "basis": "Principal-owned queue, generation fences, immutable linked authority and original receipt replay without repeating work U04-T current-source review: Existing jobs retain immutable optional selection/binding provenance and recheck selected authority at final dispatch; legacy job lifecycle and scheduler remain the owners. U04-T follow-on: Existing persisted jobs retain immutable selected provenance and dispatch fences.",
           "symbol_sha256": "e78e0616727b67519f715988d34d62aac69139683eabe62257d60c3b4ecee33b"
         },
@@ -130009,7 +130136,7 @@
         {
           "path": "src/potbot/controller/model_reasoning_results.py",
           "symbol": "read",
-          "sha256": "a9fd3e165cee69dfb49d3ccb4d769e41c0876ee4b71595eecbe7015dac246518",
+          "sha256": "41077e61de7a6b084e74d9ca741c7119a794ad3320ddd9a209ccb76247810b2d",
           "basis": "Owner-only original checked job result, compiled input provenance, bounded native artifact/deployment report, shared role validation and retained known usage after malformed output. Explicit native/provider fixtures; no engine loading, native token settlement or live model qualification."
         },
         {
@@ -130021,7 +130148,7 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "advance",
-          "sha256": "ba2dde30657e61d96afe86944bdb072321044640f645ab6aade6938a8e1ec4d4",
+          "sha256": "bbe1f290a9b5cd86f91ef177f44d2866d393011aa997f213ea4d2caef1f06c59",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution."
         },
         {
@@ -130316,13 +130443,13 @@
         {
           "path": "tests/integration/test_routed_reasoning.py",
           "symbol": "test_routed_sql_prevents_future_allocation_and_dispatch_after_interrupt",
-          "sha256": "98b54fbafcc4e3478434b0f0658d2539fb0990a6fde6e3cce2c388b90f6e8606",
+          "sha256": "7357d5ea0efb2919502ccdd279b76ee45fa699488cd78b894e76aac6d76f75be",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. Fixtures cover capped replies, same-run retries, settled usage and recovery exhaustion."
         },
         {
           "path": "tests/integration/test_routed_reasoning.py",
           "symbol": "test_routed_reasoning_cli_requires_scope_and_resumes_checked_worker",
-          "sha256": "98b54fbafcc4e3478434b0f0658d2539fb0990a6fde6e3cce2c388b90f6e8606",
+          "sha256": "7357d5ea0efb2919502ccdd279b76ee45fa699488cd78b894e76aac6d76f75be",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. Fixtures cover capped replies, same-run retries, settled usage and recovery exhaustion."
         },
         {
@@ -130406,6 +130533,24 @@
           "sha256": "afbf6d5271d5c2166fdc6f770eecd03f31c38cb8c1e95b3f97d4425fadbca2ab",
           "symbol_sha256": "a502eecc1e576a85a40abc08794ecff8f8a797dad70ebf390939a97d5a79bdad",
           "basis": "Reads only the selected research root and its owned child requests with commit-ordered bounded cursors. T05-B/R7.1 current-source review: Preflights every configured provider wire route before run or budget admission, then reconstructs the complete admitted provider/metadata sequence for both dispatch and independent audit; PubMed IDs come only from retained ESearch bytes. Reservations include adapter interval floors and the possible second PubMed call."
+        },
+        {
+          "path": "src/potbot/vibeflow.py",
+          "symbol": "notify_event",
+          "sha256": "3b38f8de55b0e602414a2e53e2c9a767da4fa6d99f7a81b98a991fff348391b7",
+          "basis": "Only allowlisted metadata enters the local CUE queue. Queue acceptance does not establish delivery."
+        },
+        {
+          "path": "src/potbot/controller/job_runner.py",
+          "symbol": "_finish",
+          "sha256": "4877bc8884e1f88f9b13a01855bd092e0299e03b1cb59a41c04c230836d68d16",
+          "basis": "Coding milestones and terminal job notices follow successful persistence."
+        },
+        {
+          "path": "src/potbot/controller/jobs.py",
+          "symbol": "cancel",
+          "sha256": "407f77e4360eb2208395e53e5aa578fc7ce0bc0a0bc82fbde29d88cca56710ce",
+          "basis": "Queued cancellation is announced by the committing caller. A running job requires a confirmed worker outcome."
         }
       ],
       "tests": [
@@ -130441,6 +130586,12 @@
           "sha256": "efa9b31c5ad9dfd475800893833c12ec843299030be440153fd3a14050d6ab87",
           "symbol_sha256": "20e3904b94969845cfc4af7d873cf66a1d4b40ac430832cb8572dd05e8e0841f",
           "basis": "Cancellation after a send preserves the known response evidence and blocks later disclosure."
+        },
+        {
+          "path": "tests/unit/test_vibeflow_notifications.py",
+          "symbol": "test_real_vibeflow_socket_and_receiver",
+          "sha256": "5cd4676281e1f5f0999d1ddf71197e25f8e5c07990419fa642a09dae31418ff3",
+          "basis": "An isolated authenticated receiver checks three synthetic results and two workflow events."
         }
       ],
       "assessment": "The canonical execution journal and read/replay APIs exist, with core Cog provenance acceptance. Universal producer and causal-tree adoption remains a requirement, not a consequence of having an event endpoint. U04-T follow-on: joins selected results to existing immutable terminal, dispatch and complete output events under exact principal-owned jobs. T05-A follow-on: uses existing commit-ordered execution events for research roots, per-request child occurrences, resource observations and terminal outcomes.",
@@ -130846,7 +130997,7 @@
         {
           "path": "src/potbot/controller/jobs.py",
           "symbol": "_settle_cog",
-          "sha256": "32e875ecdeb7359c39b091bbdf08abeceb0a23c33e5df0ea5c8790ac3e02f706",
+          "sha256": "407f77e4360eb2208395e53e5aa578fc7ce0bc0a0bc82fbde29d88cca56710ce",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         }
       ],
@@ -130997,7 +131148,7 @@
         {
           "path": "tests/integration/test_routed_reasoning.py",
           "symbol": "test_routed_interrupt_between_job_and_hosted_dispatch_releases_unsent_hold",
-          "sha256": "98b54fbafcc4e3478434b0f0658d2539fb0990a6fde6e3cce2c388b90f6e8606",
+          "sha256": "7357d5ea0efb2919502ccdd279b76ee45fa699488cd78b894e76aac6d76f75be",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. Fixtures cover capped replies, same-run retries, settled usage and recovery exhaustion."
         },
         {
@@ -132537,7 +132688,7 @@
         {
           "path": "tests/unit/test_persistent_service.py",
           "symbol": "test_debugger_child_is_started_once_and_requires_explicit_recovery",
-          "sha256": "4d6a56f59f7f8c6d833018962e011463f9ea4f7ea875f94fd57b0455a0c657e3",
+          "sha256": "d55f3daa0fb106cb502ef28462c8ab8193f9891ac8e4b8446aa4f275ddf6ea46",
           "basis": "Source inspection of the installed debugger service and its focused tests 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The additional origin regression checks managed workbench defaults, deduplication and GUI-disabled behavior."
         },
         {
@@ -133052,7 +133203,7 @@
         {
           "path": "src/potbot/models/providers/client.py",
           "symbol": "HostedProviderClient",
-          "sha256": "39463532c694776507ccce741f52c15ebd86ae559234e9b8f131abb957290415",
+          "sha256": "7aae4856ddf592be34b767fad8a5cb82a7678f3efa40570534909cb1f9047398",
           "basis": "inspected integration owner; not whole-requirement implementation proof Registered compatible services reuse bounded catalogue discovery and a single non-streaming Chat Completions route; mocked coverage is not live qualification."
         },
         {
@@ -133062,16 +133213,16 @@
           "basis": "Selected configured provider policy/credential/prompt/budget checks without inference calls U04-T current-source review: Selected worker checks bind the exact discovery selection and execution digest, enforce canonical native ports and revalidate current selected authority before existing readiness checks."
         },
         {
-          "path": "src/potbot/models/providers/contracts.py",
-          "symbol": "ProviderRequest",
-          "sha256": "a8fd2d315e9a9c17637729034e269b0a793dcdde24a8e5e01c73c662a04ab478",
-          "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated. A compatible provider has a distinct policy identity and never takes an endpoint from a request selection."
+          "path": "src/potbot/models/hosted_policy.py",
+          "symbol": "authorize",
+          "sha256": "98a00647873d63ec1e99ecd43da34a4bb86bbdfae68e0768758b38a6df3dcefe",
+          "basis": "Potbot validates provider, protocol, local model identity and disclosure limits before dispatching the FlowProviders request."
         },
         {
-          "path": "src/potbot/models/providers/protocols.py",
-          "symbol": "request_body",
-          "sha256": "77cf9ca191e746e459ab2b96dc4676313ed627588c41935e2be44a275c1b1b3f",
-          "basis": "Inspected versioned opt-in generation controls, exact declared identities, unchanged legacy defaults and bounded no-replay evidence; runtime promotion remains separately gated."
+          "path": "src/potbot/models/providers/client.py",
+          "symbol": "_local_events",
+          "sha256": "7aae4856ddf592be34b767fad8a5cb82a7678f3efa40570534909cb1f9047398",
+          "basis": "Potbot retains the local CPU transport. FlowProviders now owns remote request serialization."
         },
         {
           "path": "src/potbot/domain/model_routing.py",
@@ -133124,7 +133275,7 @@
         {
           "path": "src/potbot/models/reasoning_schema.py",
           "symbol": "ReasoningOutputSpec",
-          "sha256": "48bc9d793c2572d7a49b8aad2719f33709d36fb96cbe322a99b3fa43a2388171",
+          "sha256": "7df75e99e7badf3b58245d6732102be161dc1e48d290ae16d82e0f3073da5c77",
           "basis": "Opt-in immutable role schema binding through the existing hosted queue with independent role validation. Exact backend wire checked offline and through the local Ollama adapter. Four completed local cases with three correct answers. Live OpenAI and managed native Syn remain separate gates."
         },
         {
@@ -133154,37 +133305,37 @@
         {
           "path": "src/potbot/models/hosted_catalog.py",
           "symbol": "HostedModelDirectory",
-          "sha256": "a4f6b71a5a3412740b3b1203b7227753be3ae88c05b610082246c214a3dfd9ac",
+          "sha256": "61fd4eb88e021931061c4db98b9796b4ef48a0119bb2bfcdc0c9217a4956f558",
           "basis": "Workspace-scoped provider discoveries feed the advisory model roster; compatible generation remains policy-gated. Digest corrected to the committed LF source bytes; no change to the qualification claim."
         },
         {
           "path": "src/potbot/models/native_coding.py",
           "symbol": "propose",
-          "sha256": "28b5a3474ed37d3fb7c6b2e94e207edcf076f6850d949ef99c538e15f7f48223",
+          "sha256": "cf980a0645eefffbbb3c90d418afa58c55737b18026b0e90728687a94595cc25",
           "basis": "A07 tests use synthetic native streams and controller fixtures. Hosted dispatch remains unqualified."
         },
         {
           "path": "src/potbot/models/providers/coding_stream.py",
           "symbol": "decode",
-          "sha256": "ad46ba5d6402d8f8c09458be4a6ec6c07d2a4c6058b0d5c452bb3f15289600f1",
+          "sha256": "2ebb25520d44d65e6666c658dcfaba3029674cdbaa988deca2c0cc1b27de7971",
           "basis": "A07 tests use synthetic native streams and controller fixtures. Hosted dispatch remains unqualified."
         },
         {
           "path": "src/potbot/api/automatic_routing.py",
           "symbol": "AutomaticRouting",
-          "sha256": "b7098095da6d4affc0e76c928234809823a64eab7cb3fc4d099c8ccc508a71b9",
+          "sha256": "4e7cd9d7bb78fd01ac3036fb5d2f482be40676616591e92fc19b52f243f66f38",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
         },
         {
           "path": "src/potbot/api/openai_compat.py",
           "symbol": "OpenAICompatibility",
-          "sha256": "2e748ff09916e0f0b7cf380b98f8e09bcf7749ed0565a0ce6d41496a9438d51a",
+          "sha256": "d04cfa91516924213d8626015194d3d17c55c4e26fa525fe4a1c00030faf2177",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
         },
         {
           "path": "src/potbot/api/server_cli.py",
           "symbol": "application",
-          "sha256": "51fd0bebf977c3b9fbae24266d477b13a9d2a43985dc842039e56599987fd22b",
+          "sha256": "ac3766bea0067cb9d4563f456179e21c450c22cb51f67fd32fd11c17d14c9d13",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
         },
         {
@@ -133192,6 +133343,12 @@
           "symbol": "Discovery",
           "sha256": "fb7b9fc445ee11f53f0914da4c1acd438c238e214afc1452d154eb5fbb0f907b",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
+        },
+        {
+          "path": "src/potbot/vibeflow.py",
+          "symbol": "publish_result",
+          "sha256": "3b38f8de55b0e602414a2e53e2c9a767da4fa6d99f7a81b98a991fff348391b7",
+          "basis": "Host-side reasoning results are bounded and use distinct result identities."
         }
       ],
       "tests": [
@@ -133324,8 +133481,20 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_newly_connected_hosted_model_and_key_replacement",
-          "sha256": "4ffce18a6c0f949eee71f8afc83c3c352f8e26c4e9024acec0ddec6393072f00",
+          "sha256": "38295041b2dd51c70fb18a0cba082fd631b99fff51898cdb68e8662a491d993f",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
+        },
+        {
+          "path": "tests/unit/test_vibeflow_pondles.py",
+          "symbol": "test_redact_bound_and_metadata_only",
+          "sha256": "db666676b3d1964da772b92bf7bd2709ecec408f56c16cc10e7635caffcadc24",
+          "basis": "Known credential redaction, bounded answer text and metadata-only publication."
+        },
+        {
+          "path": "tests/unit/test_vibeflow_notifications.py",
+          "symbol": "test_direct_results_do_not_finish_workflows",
+          "sha256": "5cd4676281e1f5f0999d1ddf71197e25f8e5c07990419fa642a09dae31418ff3",
+          "basis": "Direct reasoning and non-reasoning responses use separate notification types without spurious workflow completion."
         }
       ],
       "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts.",
@@ -133405,7 +133574,7 @@
         {
           "path": "src/potbot/controller/reasoning_investigation.py",
           "symbol": "ReasoningInvestigator",
-          "sha256": "42eee86907ba6b5a3ea1671353039059114eee125a198b541b342f9ea6002e96",
+          "sha256": "23cab6971550ad26860f6490b33d7fe69152fdc9dd00e1de4a526100eccec405",
           "symbol_sha256": "7507722cf48e565a44e174acd2af88483db0386ab2e28ef7eca5daa2c4165d9f",
           "basis": "Rebuilds undispatched stale-context prompts, preserves source generation revisions and fences model/evidence effects without automatic replay."
         },
@@ -133577,7 +133746,7 @@
         {
           "path": "src/potbot/controller/model_reasoning_results.py",
           "symbol": "native_reasoning_deployment",
-          "sha256": "a9fd3e165cee69dfb49d3ccb4d769e41c0876ee4b71595eecbe7015dac246518",
+          "sha256": "41077e61de7a6b084e74d9ca741c7119a794ad3320ddd9a209ccb76247810b2d",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -133589,7 +133758,7 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "_check_facts",
-          "sha256": "ba2dde30657e61d96afe86944bdb072321044640f645ab6aade6938a8e1ec4d4",
+          "sha256": "bbe1f290a9b5cd86f91ef177f44d2866d393011aa997f213ea4d2caef1f06c59",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution."
         },
         {
@@ -133601,7 +133770,7 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "guide",
-          "sha256": "ba2dde30657e61d96afe86944bdb072321044640f645ab6aade6938a8e1ec4d4",
+          "sha256": "bbe1f290a9b5cd86f91ef177f44d2866d393011aa997f213ea4d2caef1f06c59",
           "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution."
         },
         {
@@ -133693,13 +133862,13 @@
         {
           "path": "tests/integration/test_routed_reasoning.py",
           "symbol": "test_routed_reasoning_resumes_three_stages_and_charges_each_once",
-          "sha256": "98b54fbafcc4e3478434b0f0658d2539fb0990a6fde6e3cce2c388b90f6e8606",
+          "sha256": "7357d5ea0efb2919502ccdd279b76ee45fa699488cd78b894e76aac6d76f75be",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. Fixtures cover capped replies, same-run retries, settled usage and recovery exhaustion."
         },
         {
           "path": "tests/integration/test_routed_reasoning.py",
           "symbol": "test_unconfirmed_or_invalid_routed_reply_blocks_successors",
-          "sha256": "98b54fbafcc4e3478434b0f0658d2539fb0990a6fde6e3cce2c388b90f6e8606",
+          "sha256": "7357d5ea0efb2919502ccdd279b76ee45fa699488cd78b894e76aac6d76f75be",
           "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. Fixtures cover capped replies, same-run retries, settled usage and recovery exhaustion."
         },
         {
@@ -133743,6 +133912,12 @@
           "symbol": "test_normal_jobs_sample_and_prefer_a_model_and_recipe",
           "sha256": "2ec6d90858d9135a9e85abf56730d944d4af4f95c2487767b56bcdfc01434b43",
           "basis": "PostgreSQL queue and scripted provider exercise quality recovery and paired token comparisons."
+        },
+        {
+          "path": "tests/unit/test_vibeflow_notifications.py",
+          "symbol": "test_only_the_winning_final_stage_announces_after_commit",
+          "sha256": "5cd4676281e1f5f0999d1ddf71197e25f8e5c07990419fa642a09dae31418ff3",
+          "basis": "A stale writer or rolled-back transaction cannot publish the final workflow notice."
         }
       ],
       "assessment": "Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial. T05-B/R7.1 follow-on: Connects urgent/deferred/background components to the existing single reasoning owner with immutable source ranges, explicit predecessors, context epochs and dispatch fencing. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection. R7.4-L fences stage guidance before the checked allocation. Reviewed stage alternatives can now change on a normal run after verified comparable outcomes. The fixture exercises concurrent selection, frozen retries and a changed independent review.",
@@ -133783,7 +133958,7 @@
         {
           "path": "src/potbot/controller/coding_loop.py",
           "symbol": "CodingLoop",
-          "sha256": "8dc53db0388ad16d1a34d1dfff96cd786e3398d8beaa125667efb9e3af4863fa",
+          "sha256": "c449549c7ecc5eb14844338963f4551d0faa8da9d331d7cdf549237c26644077",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -134809,7 +134984,7 @@
         {
           "path": "src/potbot/desktop.py",
           "symbol": "_run_desktop",
-          "sha256": "52b606990cbf94a26ec9402946bc8fa43e11c03c6b25573e0767cb9c6eee0f07",
+          "sha256": "8c0db7654d45e5915153e9b3f3b67c8f1b7deea5be671092bb9b75c6264e52b5",
           "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
         }
       ],
@@ -135943,7 +136118,7 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_background_qualification_reorders_auto_and_resumes_without_duplicates",
-          "sha256": "4ffce18a6c0f949eee71f8afc83c3c352f8e26c4e9024acec0ddec6393072f00",
+          "sha256": "38295041b2dd51c70fb18a0cba082fd631b99fff51898cdb68e8662a491d993f",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Tests also exercise loss of residency, quota recovery, incomplete samples and the optional runner ceiling."
         },
         {
@@ -136554,7 +136729,7 @@
         {
           "path": "src/potbot/desktop_remote_connections.py",
           "symbol": "create_connection_panel",
-          "sha256": "df3eb2de96a7a17b0ff32a58884062f5ab60a176d0616fe7c1f14ff9b809dd2f",
+          "sha256": "b089fe524dce56ccdec7fa7dbd6034308f62c1c5c4d9c425566922dc81f51b7a",
           "basis": "Actual Qt confirmed Connect/reconnect/disconnect and saved original request recovery; private prompts stay in native Syn."
         },
         {
@@ -136718,13 +136893,13 @@
         {
           "path": "tests/unit/test_desktop_remote_connect_qt.py",
           "symbol": "test_use_runs_only_after_confirmation_and_retains_home_job_after_disconnect",
-          "sha256": "328706fbaeae30106ae0a7bfe941985ff547324d5c5d60a6a4bc8c6089b441c9",
+          "sha256": "13474e48b6c8ee056324db2180d99820d457781683cb73445e51bc90d6a5e07f",
           "basis": "Executed Windows offscreen Qt with explicitly synthetic API observations; explicit run and result inspection after disconnect."
         },
         {
           "path": "tests/unit/test_desktop_remote_connect_qt.py",
           "symbol": "test_lost_run_reply_recovers_same_request_without_an_automatic_second_run",
-          "sha256": "328706fbaeae30106ae0a7bfe941985ff547324d5c5d60a6a4bc8c6089b441c9",
+          "sha256": "13474e48b6c8ee056324db2180d99820d457781683cb73445e51bc90d6a5e07f",
           "basis": "Executed actual Qt restart recovers one original run and performs no automatic second submission."
         },
         {

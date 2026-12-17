@@ -142,12 +142,37 @@ def main() -> None:
         environment = Path(temporary) / "smoke"
         run("uv", "venv", "--python", sys.executable, str(environment))
         python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        # The installed Cog registry imports the shared provider contracts.
+        # Resolve the wheel against the same pinned runtime as the launcher.
+        requirements = Path(temporary) / "runtime.txt"
+        run(
+            "uv",
+            "export",
+            "--locked",
+            "--no-dev",
+            "--no-emit-project",
+            "--quiet",
+            "--output-file",
+            str(requirements),
+        )
+        run(
+            "uv",
+            "pip",
+            "install",
+            "--python",
+            str(python),
+            "--require-hashes",
+            "-r",
+            str(requirements),
+        )
         run("uv", "pip", "install", "--python", str(python), "--no-deps", str(wheels[0]))
+        run("uv", "pip", "check", "--python", str(python))
         run(
             str(python),
             "-I",
             "-c",
-            "import potbot; from potbot.cogs.registry import BoundCogRegistry; "
+            "import potbot, flowproviders; from danceflow_vibeflow import moves, cues, pondles; "
+            "from potbot.cogs.registry import BoundCogRegistry; "
             f"assert potbot.__version__ == {version!r}; "
             "assert len(BoundCogRegistry.debugger().installed()) == 25; "
             "assert len(BoundCogRegistry.tool_inventory().installed()) == 5; "

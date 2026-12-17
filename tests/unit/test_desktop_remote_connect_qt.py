@@ -146,14 +146,14 @@ def test_current_receipt_enables_use_and_expiry_removes_it(connect_ui):
     # Avoid an unrelated inventory fixture; this test checks native readiness propagation.
     use.refresh = lambda: None
     panel.selected = api.record["review"]
-    panel.render(api.record)
+    panel.render_connection(api.record)
     assert received[-1]["state"] == "connected" and use.connection is not None
     capture(panel, "native-remote-connect-fixture")
     expired = copy.deepcopy(api.record)
     expired["receipt"]["observedAt"] = (api.now - timedelta(seconds=31)).isoformat()
     expired["receipt"]["expiresAt"] = (api.now - timedelta(seconds=1)).isoformat()
     expired["receiptSha256"] = content_hash(expired["receipt"])
-    panel.render(expired)
+    panel.render_connection(expired)
     panel._expire()
     assert received[-1] is None and use.connection is None
     assert not use.run_button.isEnabled()

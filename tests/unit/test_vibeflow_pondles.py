@@ -17,25 +17,47 @@ def publisher(monkeypatch):
     monkeypatch.delenv("VIBEFLOW_MOVES", raising=False)
     monkeypatch.delenv("VIBEFLOW_PONDLES", raising=False)
     events = []
-    monkeypatch.setattr(vibeflow, "import_module", lambda _: SimpleNamespace(
-        publish_pondle=lambda **fields: events.append(fields) or True
-    ))
+    monkeypatch.setattr(
+        vibeflow,
+        "import_module",
+        lambda _: SimpleNamespace(publish_pondle=lambda **fields: events.append(fields) or True),
+    )
     return events
 
 
 def result(**overrides):
-    return dict(result_id=uuid4(), provider="fixture", model="reasoner", role="reasoning",
-                source="hosted", finish_reason="stop", text="Answer", completed_ns=123,
-                usage={"input_tokens": 3, "output_tokens": 4}) | overrides
+    return (
+        dict(
+            result_id=uuid4(),
+            provider="fixture",
+            model="reasoner",
+            role="reasoning",
+            source="hosted",
+            finish_reason="stop",
+            text="Answer",
+            completed_ns=123,
+            usage={"input_tokens": 3, "output_tokens": 4},
+        )
+        | overrides
+    )
 
 
 def test_publish_normal_result(publisher):
     fields = result()
     assert vibeflow.publish_result(**fields)
-    assert publisher == [{"result_id": fields["result_id"].hex, "model": "reasoner",
-                          "provider": "fixture", "role": "reasoning", "source": "hosted",
-                          "completed_ns": 123, "text": "Answer", "truncated": False,
-                          "usage": {"input_tokens": 3, "output_tokens": 4}}]
+    assert publisher == [
+        {
+            "result_id": fields["result_id"].hex,
+            "model": "reasoner",
+            "provider": "fixture",
+            "role": "reasoning",
+            "source": "hosted",
+            "completed_ns": 123,
+            "text": "Answer",
+            "truncated": False,
+            "usage": {"input_tokens": 3, "output_tokens": 4},
+        }
+    ]
 
 
 @pytest.mark.parametrize("finish", ["length", "cancelled", "failed", "unknown"])
@@ -46,8 +68,9 @@ def test_no_nonterminal_pondle(publisher, finish):
 
 def test_redact_bound_and_metadata_only(publisher, monkeypatch):
     secret = "sample-test-secret"
-    assert vibeflow.publish_result(**result(text=secret + " 🐸" * 20000,
-                                           redactor=CaptureRedactor((secret,))))
+    assert vibeflow.publish_result(
+        **result(text=secret + " 🐸" * 20000, redactor=CaptureRedactor((secret,)))
+    )
     event = publisher[0]
     assert secret not in event["text"] and event["text"].startswith("[REDACTED]")
     assert event["truncated"] and len(event["text"].encode()) <= 32768
@@ -83,9 +106,11 @@ def test_disabled_and_missing_package(publisher, monkeypatch):
 
 def test_start_named_producer(publisher, monkeypatch):
     calls = []
-    monkeypatch.setattr(vibeflow, "import_module", lambda _: SimpleNamespace(
-        ensure_service=lambda **kwargs: calls.append(kwargs)
-    ))
+    monkeypatch.setattr(
+        vibeflow,
+        "import_module",
+        lambda _: SimpleNamespace(ensure_service=lambda **kwargs: calls.append(kwargs)),
+    )
 
     class ImmediateThread:
         def __init__(self, *, target, **_):
@@ -103,14 +128,24 @@ def test_start_named_producer(publisher, monkeypatch):
     assert calls == [{"producer": "Potbot"}, {"producer": "Potbot"}]
     assert not vibeflow.publish_result(**result())
     monkeypatch.delenv("POTBOT_VIBEFLOW")
-    monkeypatch.setattr(vibeflow, "import_module", lambda _: SimpleNamespace(
-        publish_pondle=lambda **kwargs: True,
-    ))
+    monkeypatch.setattr(
+        vibeflow,
+        "import_module",
+        lambda _: SimpleNamespace(
+            publish_pondle=lambda **kwargs: True,
+        ),
+    )
     assert vibeflow.publish_result(**result())
 
 
 def test_reasoning_role_and_original_completion_time(publisher):
     assert not vibeflow.publish_result(**result(role="coding"))
-    assert vibeflow.publish_result(**result(completed_ns=None,
-        completed_at=datetime(2026, 1, 1, tzinfo=UTC), role="synthesizer", source="native_checked"))
+    assert vibeflow.publish_result(
+        **result(
+            completed_ns=None,
+            completed_at=datetime(2026, 1, 1, tzinfo=UTC),
+            role="synthesizer",
+            source="native_checked",
+        )
+    )
     assert publisher[0]["completed_ns"] == 1767225600000000000

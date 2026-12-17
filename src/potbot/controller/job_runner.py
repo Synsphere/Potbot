@@ -17,6 +17,7 @@ from potbot.domain.jobs import CHECK_JOB, CODING_JOB, COG_JOB, JobLease, lease_d
 from potbot.models.hosted_gateway import HostedAdmissionError, HostedInferenceGateway
 from potbot.persistence.database import DATABASE_INTERRUPTION_ERRORS
 from potbot.queue_telemetry import QueueTelemetry
+from potbot.vibeflow import notify_event
 
 if TYPE_CHECKING:
     from potbot.controller.home_coding import HomeCoding
@@ -70,6 +71,14 @@ class HostedJobRunner:
         try:
             result = self.jobs.finish(context, lease, state, **kwargs)
             self._telemetry.finished(result)
+            notice = "job." + state
+            if lease.job_type == CODING_JOB:
+                stage = (kwargs.get("result") or {}).get("finish_reason")
+                if state == "succeeded" and stage in ("review", "question", "paused"):
+                    notice = "coding." + stage
+                elif state == "failed" and stage in ("stale_source", "exhausted"):
+                    notice = "coding." + stage
+            notify_event(notice)
             if self.logger:
                 self.logger.emit("job.finished", run_id=str(lease.job_id), state=state)
             return result

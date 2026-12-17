@@ -33,6 +33,7 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.reasoning_fact_check import fact_check
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 from potbot.persistence.database import Database
+from potbot.vibeflow import notify_event
 
 ROLES = ("hypothesis_generator", "critic", "synthesizer")
 HISTORY_LIMIT = 20
@@ -335,7 +336,9 @@ class RoutedReasoning:
             ).fetchone()
             if created is None:
                 raise ScopeDeniedError("The running task or requested run identity is unavailable")
-            return self._view(self._read(conn, actor, run_id))
+            view = self._view(self._read(conn, actor, run_id))
+        notify_event("reasoning.started")
+        return view
 
     def guide(
         self, actor: WorkspaceContext, run_id: UUID, expected_stage: int, constraints: object
@@ -449,7 +452,7 @@ class RoutedReasoning:
 
     def _close(self, actor: WorkspaceContext, row: dict[str, Any], error: str) -> dict[str, Any]:
         with self.database.transaction(actor) as conn:
-            conn.execute(
+            update = conn.execute(
                 "UPDATE routed_reasoning_runs SET state='blocked',error_code=%s "
                 "WHERE workspace_id=%s AND principal_id=%s AND id=%s "
                 "AND state='active' AND stage_index=%s "
@@ -464,7 +467,10 @@ class RoutedReasoning:
                     _key(row["id"], row["stage_index"], retry=row["is_retry"]),
                 ),
             )
-            return self._view(self._read(conn, actor, row["id"]))
+            view = self._view(self._read(conn, actor, row["id"]))
+        if update.rowcount == 1:
+            notify_event("reasoning.blocked")
+        return view
 
     def _adopt(
         self, actor: WorkspaceContext, row: dict[str, Any], answer: dict[str, Any]
@@ -474,7 +480,7 @@ class RoutedReasoning:
         receipt = {"decision_id": answer["decision_id"], "output_sha256": answer["output_sha256"]}
         next_stage = row["stage_index"] + 1
         with self.database.transaction(actor) as conn:
-            conn.execute(
+            update = conn.execute(
                 "UPDATE routed_reasoning_runs SET results=results||%s,stage_index=%s,state=%s "
                 "WHERE workspace_id=%s AND principal_id=%s AND id=%s "
                 "AND state='active' AND stage_index=%s",
@@ -488,7 +494,12 @@ class RoutedReasoning:
                     row["stage_index"],
                 ),
             )
-            return self._view(self._read(conn, actor, row["id"]))
+            view = self._view(self._read(conn, actor, row["id"]))
+        # A concurrent caller can read the winner's completed row. Only the
+        # writer of the final stage may publish, after its transaction commits.
+        if update.rowcount == 1 and next_stage == len(ROLES):
+            notify_event("reasoning.completed")
+        return view
 
     def advance(
         self,
@@ -569,12 +580,14 @@ class RoutedReasoning:
         """Commit the run fence before asking the existing queue to cancel."""
         with self.database.transaction(actor) as conn:
             self._read(conn, actor, run_id)
-            conn.execute(
+            update = conn.execute(
                 "UPDATE routed_reasoning_runs SET state='interrupted' "
                 "WHERE workspace_id=%s AND principal_id=%s AND id=%s AND state='active'",
                 (actor.workspace_id, actor.principal_id, run_id),
             )
             row = self._read(conn, actor, run_id)
+        if update.rowcount == 1:
+            notify_event("reasoning.interrupted")
         if row["state"] == "interrupted":
             for job_id in (row["check_job_id"], row["job_id"]):
                 if job_id is not None:

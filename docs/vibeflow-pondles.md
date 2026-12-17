@@ -1,63 +1,109 @@
-# VibeFlow Pondles
+# Potbot notifications in VibeFlow
 
-A Pondle is a completed reasoning-model result. It is independent of PixelCue
-CUEs, bitmap moves and generated assets. This increment emits only
-`reasoning.result`; model start, loading, failure, coding, tool and progress
-events are not Pondles and are not published by this integration.
+A model can finish its part while Potbot is still working. In a standard
+three-pass request, **Pondles** shows the draft, critique and synthesis as
+three separate results. **Open CUE discoveries** shows the start and the final
+outcome of the entire reasoning workflow. A direct model request produces
+one result without a workflow completion.
 
-## Install and startup
+[Watch both views update over the local socket (9 seconds, silent WebM)](implementation/media/vibeflow-workflow.webm).
+In this Windows Qt recording, the workflow starts on the right. Three
+synthetic results arrive on the left. The completion appears on the right
+after synthesis. Both views show the newest record first.
 
-1. Apply and publish VibeFlow 0.3.0 from its corresponding patch and confirm
-   the tagged release succeeds. Do not overwrite the published 0.2.0 tag.
-2. Apply this Potbot patch, run `uv lock` in the repository (also resolves the
-   existing FlowProviders pin), inspect and commit `uv.lock`. Use normal locked
-   startup thereafter. No dependency installation occurs at inference time.
-3. Quit older VibeFlow trays and launch Potbot. Its native desktop, host API
-   server and hosted job worker request a `Potbot-<PID>` local IPC service
-   and the shared tray supervisor. They do not reuse RasterMoves' endpoint.
-   Independent instances use their own service and the same account tray.
-4. Open **Pondles** in the VibeFlow menu. Normal completions display a provider,
-   model, role, completion time, available token counts and the result. This is
-   a monitoring view, not an authority/qualification signal.
+## Startup and controls
 
-The named-pipe/Unix-socket transport is same-account, same-OS session only.
-It does not cross the Windows/WSL or container boundary. No sandbox mounts,
-network allowances, worker privileges or control interfaces are changed. For
-headless service accounts, remote/shared installations and isolated workers,
-set `VIBEFLOW_AUTOSTART=0` to leave the tray alone while keeping the
-producer socket. `POTBOT_VIBEFLOW=0` separately suppresses Pondle
-publication, without changing producer discovery.
+Use the usual Potbot launcher with the repository lock. It installs the pinned
+VibeFlow package before startup. The desktop, API server and hosted job worker
+each request their own authenticated `Potbot-<PID>` Socket.IO endpoint and
+ask VibeFlow to start or reuse the account's shared tray. Startup runs in
+the background. The host uses a Windows named pipe or a Unix socket.
+The process and tray must share the same account and operating system.
+There is no Windows-to-WSL or container bridge.
 
-## Coverage
+Open the VibeFlow tray menu and check **Pondle notifications** and **CUE
+notifications**. The tray can group bursts and pause popups. Check both
+history views when diagnosing a missing popup. A transport acknowledgement
+confirms receipt by the subscriber. It cannot tell whether the OS showed a
+popup or anyone saw it.
 
-- A fresh completed hosted job with role `reasoning` and normal `stop` is
-  published once, after existing observation and accounting. Its result text
-  comes from the existing credential-redacted output stream. Retries that read
-  an existing observation, incomplete replies and coding jobs are excluded.
-- The interactive API publishes normal reasoning replies from Potbot's tree or
-  fixed reasoning path, and direct reasoning-capable routes. A `potbot-coding`
-  route is excluded. Each distinct invocation gets its own UUID. The selected
-  provider credential is redacted from the returned text before export.
-- A native checked result is published when first consumed successfully by the
-  owner-checked controller reader; this does not claim new execution or native
-  backend qualification. The job UUID deduplicates later reads in the tray.
-  A first read of an existing native result can therefore appear in the history.
-- No fixture gateway, prompts, provider private reasoning traces, credentials,
-  task/workspace IDs, or operational events are published intentionally.
+Set these environment variables before launching the relevant Potbot process.
 
-Results are limited to a 32 KiB UTF-8 prefix, explicitly marked if truncated.
-Unknown usage is null, not a made-up count. Existing accounting and returned
-responses are untouched. The bounded background queue is best effort, with no
-historical replay or delivery guarantee. If the tray is not subscribed or the
-queue is full, events may be lost without disrupting model work.
+| Setting | Effect |
+| --- | --- |
+| `POTBOT_PONDLE_TEXT=0` | Keep only metadata for reasoning results. |
+| `VIBEFLOW_PONDLES=0` | Suppress individual reasoning results. |
+| `VIBEFLOW_CUES=0` | Suppress workflow and operational notices. |
+| `POTBOT_VIBEFLOW=0` | Suppress both kinds of Potbot publication while retaining endpoint startup. |
+| `VIBEFLOW_AUTOSTART=0` | Leave the tray alone and keep the producer available for subscribers. |
+| `VIBEFLOW_MOVES=0` | Disable the VibeFlow endpoint, supervision and publishing for this process. |
 
-## Privacy
+## Individual results
 
-Pondles may contain confidential generated answer text, including user/project
-data repeated by a model. Known credential redaction is not a guarantee that
-all secrets are removed. The account-local SQLite archive persists in plaintext
-under the private VibeFlow history root. No response text is put in OS popups.
-Set `POTBOT_PONDLE_TEXT=0` for metadata-only monitoring, or
-`POTBOT_VIBEFLOW=0` to suppress all Pondles while leaving the socket registered. Do not use default text
-monitoring in a multi-tenant service. No model output is interpreted as an
-instruction or executed by VibeFlow.
+![VibeFlow Pondles showing a synthetic draft, critic and synthesis with result text omitted](implementation/media/vibeflow-pondles.png)
+
+*VibeFlow 0.3.0 in an isolated Windows Qt test. Each row has its own result
+identity. The selected synthesis has no stored answer text.*
+
+- The interactive API publishes a Pondle on a normal `stop` for reasoning
+  routes. Fixed and tree workflows include the role of each invocation.
+- A hosted reasoning job publishes after fresh observation and accounting.
+  Reading a recorded observation does not send it again.
+- The controller publishes a native checked result only after validating
+  ownership, source, completion and the output contract. A first read of an
+  existing native result can appear. Later reads reuse the job identity so
+  the tray can deduplicate them.
+- Direct non-reasoning responses, hosted non-reasoning results and ordinary
+  Home coding model turns use metadata-only CUEs. An incomplete reply gets
+  a distinct notice. A finished inference does not imply a valid coding
+  proposal, a passing check or permission to apply changes.
+
+## Workflow and operational notices
+
+![VibeFlow CUE history showing a workflow start and completion with three invocations](implementation/media/vibeflow-cue.png)
+
+*The separate workflow notice includes the invocation count for interactive
+requests. The screenshot uses synthetic data from the private test tray.*
+
+| Event | When Potbot publishes |
+| --- | --- |
+| Reasoning workflow | A fixed or tree run starts, returns its final successful answer, fails or is interrupted. A branch or evidence-gathering step cannot finish the workflow. |
+| Resumable investigation | A new plan commits, or the writer commits the final stage, a block or an interrupt. Reopening a run or losing a concurrent update produces no second workflow alert. |
+| Coding | A finished job awaits review, needs an answer, pauses, runs out of budget or finds changed source. |
+| Background jobs | A worker claims or finishes a job, confirms cancellation, reports an uncertain result, or loses or regains its heartbeat. |
+| Models and routing | Installation starts or completes, embeddings finish, a measured route reaches a benchmark outcome, or routing settings require a restart. Passing a benchmark does not grant model access. |
+| Service | The API loads its configuration, worker database access changes, a component restarts, the service stops or a recovery alert occurs. |
+
+CUEs use fixed messages, with an optional numeric invocation count. They omit
+prompts, answers, exception messages, paths and task identifiers, even with
+content logging enabled. Potbot omits individual tokens, download percentages,
+background benchmark probes and routine health polls.
+
+## Privacy and reliability
+
+Pondles include a bounded 32 KiB UTF-8 answer prefix by default. Known
+credential redaction cannot remove every confidential detail a model may
+repeat. The account-local SQLite archive is plaintext. Use metadata-only
+monitoring or disable publication on a shared service. No answer text is
+sent in a desktop popup. Unknown token counts remain unknown.
+
+The two background queues are bounded and independent. Cross-channel arrival
+order can vary. A full queue, disconnected subscriber or stopped process can
+lose an event. There is no history replay for missed sends. An unavailable
+tray must never change a model answer, accounting, access control or job state.
+
+## Verification
+
+Run `python -m pytest -q tests/unit/test_vibeflow_pondles.py tests/unit/test_vibeflow_notifications.py`
+with the locked development dependencies. The socket test uses the released
+receiver, an isolated registry and a temporary archive. It exercises a
+synthetic three-pass request and verifies the stored messages without
+starting your tray. The routed reasoning integration tests require a
+disposable PostgreSQL fixture.
+
+On 17 December 2026 a local Qwen test on Windows also exercised the checkout
+against an existing VibeFlow tray. It acknowledged three metadata-only
+Pondles and the workflow start and completion. The Python 3.14 run additionally
+confirmed a direct coding-role notification. A separate offscreen test
+started a fresh Qt tray in a private registry and supplied the demonstration
+media above. These checks do not qualify other operating systems.

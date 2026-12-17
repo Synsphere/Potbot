@@ -19,6 +19,7 @@ from potbot.evaluation.routing_probes import LEVELS, ROLES, SUITE, difficulty
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.hosted_catalog import HostedModelDirectory
 from potbot.models.hosted_policy import HostedPolicy
+from potbot.vibeflow import notify_event
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
@@ -86,9 +87,12 @@ class AutomaticRouting:
 
     def _clear(self, state: str) -> None:
         with self.lock:
+            changed = self.state != state
             self.scanned = 0
             self.scores = []
             self.state = state
+        if changed and state == "configuration_changed_restart_required":
+            notify_event("routing.restart_required")
 
     def step(self) -> bool:
         """Refresh membership and perform at most one pre-reserved inference."""
@@ -155,8 +159,17 @@ class AutomaticRouting:
                 self.scanned = 0
         scores, _ = self.evidence.inspect(self.candidates, capacity=capacity)
         with self.lock:
-            if self.version == version:
-                self.scores = scores
+            if self.version != version:
+                return True
+            self.scores = scores
+        # Announce a settled change for the measured route, never each probe
+        # or a new scan of existing evidence. A pass does not grant access.
+        before = attempt.score
+        for score in scores:
+            if (score.model, score.role, score.level) == (before.model, before.role, before.level):
+                if score.status != before.status and score.status not in ("pending", "retry"):
+                    notify_event("routing." + score.status)
+                break
         return True
 
     def _run(self) -> None:
