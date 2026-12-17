@@ -41,7 +41,7 @@ from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 from potbot.models.stream_redaction import StreamingRedactor
 from potbot.persistence.database import Database
 from potbot.tools.secrets import CaptureRedactor
-from potbot.vibeflow import PondleCapture, publish_result
+from potbot.vibeflow import PondleCapture, notify_event, publish_result
 
 if TYPE_CHECKING:
     import httpx
@@ -541,13 +541,30 @@ class HostedInferenceGateway:
             # between these writes can resume settlement without re-dispatch.
             self._state(context, identity, "observed", result=result)
             settled = self._finish_observed(context, identity, result)
-            if (selection["role"] == "reasoning" and status == "completed"
-                    and terminal is not None and terminal.finish_reason == "stop"):
+            if (
+                selection["role"] == "reasoning"
+                and status == "completed"
+                and terminal is not None
+                and terminal.finish_reason == "stop"
+            ):
                 text, truncated = pondle.result()
-                publish_result(result_id=identity, provider=selection["provider"],
-                               model=selection["model"], role="reasoning", source="hosted",
-                               finish_reason=terminal.finish_reason, text=text,
-                               truncated=truncated, usage=result["usage"])
+                publish_result(
+                    result_id=identity,
+                    provider=selection["provider"],
+                    model=selection["model"],
+                    role="reasoning",
+                    source="hosted",
+                    finish_reason=terminal.finish_reason,
+                    text=text,
+                    truncated=truncated,
+                    usage=result["usage"],
+                )
+            elif status == "completed" and terminal is not None:
+                notify_event(
+                    "inference.completed"
+                    if terminal.finish_reason == "stop"
+                    else "inference.incomplete"
+                )
             return settled
 
     def reconcile(

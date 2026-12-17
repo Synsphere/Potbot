@@ -184,7 +184,22 @@ class _ExitAfterAllocation(BaseException):
     pass
 
 
-def test_routed_reasoning_resumes_three_stages_and_charges_each_once(routed, monkeypatch):
+@pytest.fixture
+def workflow_notices(monkeypatch):
+    notices = []
+    monkeypatch.setattr("potbot.controller.routed_reasoning.notify_event", notices.append)
+
+    def result(**fields):
+        notices.append("reasoning.result")
+        return True
+
+    monkeypatch.setattr("potbot.models.hosted_gateway.publish_result", result)
+    return notices
+
+
+def test_routed_reasoning_resumes_three_stages_and_charges_each_once(
+    routed, monkeypatch, workflow_notices
+):
     wire = mock.wire
     run_id = uuid4()
     controller = RoutedReasoning(routed.env.db)
@@ -251,6 +266,13 @@ def test_routed_reasoning_resumes_three_stages_and_charges_each_once(routed, mon
     assert ledger["used"]["tokens"] == 45 and ledger["used"]["calls"] == 3
     assert ledger["held"] == {}
     assert len(routed.requests) == 3
+    assert workflow_notices == [
+        "reasoning.started",
+        "reasoning.result",
+        "reasoning.result",
+        "reasoning.result",
+        "reasoning.completed",
+    ]
 
 
 @pytest.mark.parametrize("exhausted", [False, True], ids=["recovered", "second-limit"])
@@ -327,7 +349,9 @@ def test_token_limit_retries_once_with_the_same_checked_run(routed, monkeypatch,
 
 
 @pytest.mark.parametrize("lost", [False, True], ids=["invalid-role", "lost-reply"])
-def test_unconfirmed_or_invalid_routed_reply_blocks_successors(routed, monkeypatch, lost):
+def test_unconfirmed_or_invalid_routed_reply_blocks_successors(
+    routed, monkeypatch, lost, workflow_notices
+):
     wire = mock.wire
     if lost:
 
@@ -356,6 +380,11 @@ def test_unconfirmed_or_invalid_routed_reply_blocks_successors(routed, monkeypat
     assert routed.runner.run_once(routed.actor, "no-replay") is None
     assert len(routed.requests) == 1
     assert effects(routed)["usage"] == int(not lost)
+    assert workflow_notices == [
+        "reasoning.started",
+        *([] if lost else ["reasoning.result"]),
+        "reasoning.blocked",
+    ]
     with routed.env.db.transaction(routed.actor) as connection:
         reservations = connection.execute("SELECT status FROM budget_reservations").fetchall()
         decisions = connection.execute(
@@ -366,7 +395,7 @@ def test_unconfirmed_or_invalid_routed_reply_blocks_successors(routed, monkeypat
         assert reservations[0]["status"] == "indeterminate"
 
 
-def test_routed_owner_and_plan_are_pinned_and_interrupt_fences_worker(routed):
+def test_routed_owner_and_plan_are_pinned_and_interrupt_fences_worker(routed, workflow_notices):
     service = RoutedReasoning(routed.env.db)
     run_id = uuid4()
     service.start(routed.actor, run_id, routed.plan)
@@ -383,6 +412,7 @@ def test_routed_owner_and_plan_are_pinned_and_interrupt_fences_worker(routed):
     assert interrupted["state"] == "interrupted" and interrupted["stage_index"] == 0
     assert interrupted["job_id"] == queued["job_id"] and interrupted["completed"] == []
     assert _advance(routed, run_id) == interrupted == service.interrupt(routed.actor, run_id)
+    assert workflow_notices == ["reasoning.started", "reasoning.interrupted"]
     routed.runner.run_once(routed.actor, "interrupted-run")
     assert routed.runner.run_once(routed.actor, "no-extra-work") is None
     job = routed.jobs.inspect(routed.actor, UUID(queued["job_id"]))

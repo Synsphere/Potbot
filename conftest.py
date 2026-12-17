@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -37,17 +38,33 @@ class WorkspaceTempFactory:
         return path
 
 
+def _shutdown_test_application() -> None:
+    qt = sys.modules.get("PySide6.QtCore")
+    if qt is None:
+        return
+    app = qt.QCoreApplication.instance()
+    if app is None:
+        return
+    assert qt.QThread.currentThread() == app.thread()
+    assert qt.QThreadPool.globalInstance().waitForDone(6000), "Qt test workers still running"
+    qt.QCoreApplication.sendPostedEvents(None, qt.QEvent.Type.DeferredDelete)
+    app.shutdown()
+
+
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: pytest.Config) -> None:
     # Tests never start a real account-wide tray or archive private outputs.
-    old_vibeflow = os.environ.get("POTBOT_VIBEFLOW")
-    os.environ["POTBOT_VIBEFLOW"] = "0"
+    # Suppressing publication alone still allows entrypoints to elect a tray.
+    previous = {name: os.environ.get(name) for name in ("POTBOT_VIBEFLOW", "VIBEFLOW_MOVES")}
+    for name in previous:
+        os.environ[name] = "0"
 
     def restore_vibeflow() -> None:
-        if old_vibeflow is None:
-            os.environ.pop("POTBOT_VIBEFLOW", None)
-        else:
-            os.environ["POTBOT_VIBEFLOW"] = old_vibeflow
+        for name, value in previous.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
 
     config.add_cleanup(restore_vibeflow)
     supplied = config.option.basetemp
@@ -84,6 +101,12 @@ def pytest_configure(config: pytest.Config) -> None:
     cache = create_directory(Path(owner.name) / "cache" / "v" / "cache").parents[1]
     config._inicache["cache_dir"] = str(cache)
     config.add_cleanup(owner.cleanup)
+    # Qt tests share a process-wide application. Drain pending widget deletions
+    # on its owner thread before Python starts unloading native extensions.
+    # Embedded pytest runs can borrow an application's event loop.
+    qt = sys.modules.get("PySide6.QtCore")
+    if qt is None or qt.QCoreApplication.instance() is None:
+        config.add_cleanup(_shutdown_test_application)
 
 
 @pytest.fixture(scope="session")

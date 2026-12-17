@@ -112,15 +112,22 @@ def test_concurrent_claims_are_distinct_and_expired_work_is_never_replayed(app_e
             operation()
 
 
-def test_cancellation_distinguishes_queued_requested_and_confirmed_stop(app_env) -> None:
+def test_cancellation_distinguishes_queued_requested_and_confirmed_stop(
+    app_env, monkeypatch
+) -> None:
+    notices = []
+    monkeypatch.setattr("potbot.controller.jobs.notify_event", notices.append)
     service, job = create(app_env)
     queued = service.cancel(app_env.context, UUID(job["id"]), "cancel-queued")
     assert queued["state"] == "cancelled" and queued["dispatched_at"] is None
+    assert service.cancel(app_env.context, UUID(job["id"]), "cancel-queued") == queued
+    assert notices == ["job.cancelled"]
     assert service.claim(app_env.context, "worker") is None
     running = service.submit(app_env.context, request(app_env), "second")
     lease = service.claim(app_env.context, "worker")
     requested = service.cancel(app_env.context, UUID(running["id"]), "cancel-running")
     assert requested["state"] == "cancelling" and requested["finished_at"] is None
+    assert notices == ["job.cancelled"]
     assert service.cancelled(app_env.context, lease)
     with pytest.raises(OperationCancelledError):
         service.mark_dispatched(app_env.context, lease)

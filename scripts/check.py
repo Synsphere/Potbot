@@ -207,6 +207,33 @@ def main() -> int:
                     if name not in {"PYTHONPATH", "PYTHONHOME", "PYTHONUSERBASE"}
                 }
                 clean_environment["PYTHONNOUSERSITE"] = "1"
+                requirements = temp / "runtime.txt"
+                run(
+                    "wheel-requirements",
+                    [
+                        "uv",
+                        "export",
+                        "--locked",
+                        "--no-dev",
+                        "--no-emit-project",
+                        "--quiet",
+                        "--output-file",
+                        str(requirements),
+                    ],
+                )
+                run(
+                    "wheel-dependencies",
+                    [
+                        "uv",
+                        "pip",
+                        "install",
+                        "--python",
+                        str(clean_python),
+                        "--require-hashes",
+                        "-r",
+                        str(requirements),
+                    ],
+                )
                 run(
                     "wheel-install",
                     [

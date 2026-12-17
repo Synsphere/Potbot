@@ -18,11 +18,13 @@ from uuid import UUID, uuid4
 from potbot.api.observability import EventLogger
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
+from potbot.domain.errors import OperationCancelledError
 from potbot.memory.embedding_profile import QWEN_MODEL
 from potbot.models.compatible_services import is_compatible_provider
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.providers import (
     HostedProviderClient,
+    ProviderAPIError,
     ProviderCompleted,
     ProviderRequest,
     ProviderSelection,
@@ -30,7 +32,7 @@ from potbot.models.providers import (
 )
 from potbot.models.providers.contracts import is_known_non_text_model
 from potbot.service_credentials import ServiceCredentials
-from potbot.vibeflow import publish_result
+from potbot.vibeflow import notify_event, publish_result
 
 if TYPE_CHECKING:
     from potbot.evaluation.routing_evidence import Candidate
@@ -528,12 +530,24 @@ class OpenAICompatibility:
         # Potbot's reasoning route and explicitly reasoning-capable direct
         # routes are Pondles; a coding route is not a reasoning result.
         requested = options.get("model")
-        if requested == "potbot" or (
+        if finish != "stop":
+            notify_event("inference.incomplete")
+        elif requested == "potbot" or (
             requested != "potbot-coding" and "reasoning" in model.get("roles", ())
         ):
-            publish_result(result_id=invocation_id, provider=provider, model=model["model"],
-                           role="reasoning", source="interactive", finish_reason=finish,
-                           text=result_text, usage=reported_usage, redactor=protected)
+            publish_result(
+                result_id=invocation_id,
+                provider=provider,
+                model=model["model"],
+                role=options.get("_reasoning_role", "reasoning"),
+                source="interactive",
+                finish_reason=finish,
+                text=result_text,
+                usage=reported_usage,
+                redactor=protected,
+            )
+        else:
+            notify_event("inference.completed")
         return result_text, usage, finish
 
     def stream(
@@ -560,8 +574,11 @@ class OpenAICompatibility:
         final_text = ""
         finish = "stop"
         invocations = 0
+        workflow = options["model"] == "potbot"
+        if workflow:
+            notify_event("reasoning.started")
         try:
-            if options["model"] != "potbot":
+            if not workflow:
                 final_text, usage, finish = self._invoke(
                     routes[0],
                     options["system"],
@@ -628,12 +645,16 @@ class OpenAICompatibility:
                     # Constrain intermediate output, context and cumulative calls.
                     prompt = prompt[: min(self.policy.max_prompt_bytes // 2, 60000)]
                     system = system[:12000]
-                    emit = on_text if index == count - 1 else (lambda _delta: None)
+                    final = index == count - 1
+                    emit = on_text if final else (lambda _delta: None)
+                    role = (
+                        "synthesizer" if final else ("critic" if index else "hypothesis_generator")
+                    )
                     result, usage, finish = self._invoke(
                         provider,
                         system,
                         prompt,
-                        options,
+                        {**options, "_reasoning_role": role},
                         emit,
                         operation_id,
                         cancelled,
@@ -661,8 +682,20 @@ class OpenAICompatibility:
                 invocations=invocations,
                 content=final_text,
             )
-            return FinalAnswer(final_text, total, finish, routes[-1]["provider"], invocations)
-        except Exception:
+            answer = FinalAnswer(final_text, total, finish, routes[-1]["provider"], invocations)
+            if workflow:
+                notify_event(
+                    "reasoning.completed" if finish == "stop" else "reasoning.interrupted",
+                    invocations=invocations,
+                )
+            return answer
+        except Exception as error:
+            if isinstance(error, OperationCancelledError) or (
+                isinstance(error, ProviderAPIError) and error.provider_error_code == "cancelled"
+            ):
+                notify_event("reasoning.interrupted" if workflow else "inference.cancelled")
+            else:
+                notify_event("reasoning.failed" if workflow else "inference.failed")
             self.log.emit(
                 "api.failure",
                 run_id=operation_id,

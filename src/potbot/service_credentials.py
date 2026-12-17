@@ -7,7 +7,11 @@ from collections.abc import Mapping
 
 from flowproviders.configuration import (
     PROVIDER_ENVIRONMENT as PROVIDER_ENVIRONMENT,
+)
+from flowproviders.configuration import (
     provider_credential_variable as provider_credential_variable,
+)
+from flowproviders.configuration import (
     resolve_provider_secret,
 )
 

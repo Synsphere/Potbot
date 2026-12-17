@@ -4,11 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "potbot"
-version = "0.5.0.dev34"
+version = "0.5.0.dev35"
 description = "Foundation for an evidence-driven, multi-model coding agent"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["FlowProviders==0.1.0", "danceflow-vibeflow==0.3.0"]
+dependencies = [
+    "FlowProviders @ https://github.com/kieransimkin/FlowProviders/archive/4d047ae753f079b268d5cd60cfd61aac9e5dd911.tar.gz#sha256=48c9c0bbd7fab0e3a88a2c9266ffbbbaddeba5ed70d4633b1663b070287b4315",
+    "danceflow-vibeflow==0.3.0",
+]
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2,<4"]
@@ -59,11 +62,16 @@ dev = [
   "websockets>=15,<17",
 ]
 
+[tool.hatch.metadata]
+# Include the verified FlowProviders 0.1.0 source in GitHub preview requirements.
+allow-direct-references = true
+
 [tool.hatch.build]
 # Enforce release boundaries even in managed worktrees where VCS ignore discovery
 # may resolve differently. Scratch and generated storage are never source assets.
 exclude = [
   "/.potbot/**", "/.codex/**", "/.git", "/.git/**", "/.test-runs/**", "/.test-tmp/**",
+  "/potbot-pytest-*/**",
   "/.venv/**", "/.uv-cache/**", "/.env", "/.env.*", "/models/**",
   "/artifacts/**", "/build/**", "/dist/**", "/syn-node/**",
   "**/__pycache__/**", "**/.pytest_cache/**", "**/.mypy_cache/**",

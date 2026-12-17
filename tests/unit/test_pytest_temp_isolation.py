@@ -121,3 +121,39 @@ def test_ci_private_fixture_preserves_room_for_real_operator_socket(tmp_path: Pa
     result, output = _call(project, env)
     assert result == 0, output
     assert _base(output).parent.parent == Path("/tmp")
+
+
+def test_session_releases_only_its_own_qt_application(tmp_path: Path) -> None:
+    pytest.importorskip("PySide6")
+    project = _project(tmp_path)
+    (project / "test_probe.py").write_text(
+        "from PySide6.QtCore import QCoreApplication, QObject\n"
+        "def test_event_loop():\n"
+        "    app = QCoreApplication.instance() or QCoreApplication([])\n"
+        "    item = QObject()\n"
+        "    item.deleteLater()\n"
+        "    assert app is QCoreApplication.instance()\n",
+        encoding="utf-8",
+    )
+    probe = """
+import pytest
+from PySide6.QtCore import QCoreApplication
+
+assert QCoreApplication.instance() is None
+assert pytest.main(["-q", "test_probe.py"]) == 0
+assert QCoreApplication.instance() is None
+borrowed = QCoreApplication([])
+assert pytest.main(["-q", "test_probe.py"]) == 0
+assert QCoreApplication.instance() is borrowed
+borrowed.shutdown()
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", probe],
+        cwd=project,
+        env=_environment(tmp_path),
+        text=True,
+        capture_output=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

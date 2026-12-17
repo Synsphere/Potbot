@@ -242,7 +242,11 @@ def test_unsafe_duplicate_and_remote_models_do_not_enter_the_local_pool():
     assert local_candidates([tag(changed)], POLICY) == [replace(changed, granted=False)]
 
 
-def test_background_qualification_reorders_auto_and_resumes_without_duplicates(rig, tmp_path):
+def test_background_qualification_reorders_auto_and_resumes_without_duplicates(
+    rig, tmp_path, monkeypatch
+):
+    notices = []
+    monkeypatch.setattr("potbot.api.automatic_routing.notify_event", notices.append)
     service, start = rig
     auto = start()
     assert not auto.step() and not service.prompts
@@ -265,6 +269,8 @@ def test_background_qualification_reorders_auto_and_resumes_without_duplicates(r
         s["status"] == "qualified" for s in status["results"]
     )
     assert not start().step()
+    # Twelve route decisions from 144 probes, with no replay on restart.
+    assert notices == ["routing.qualified"] * 12
     assert service.key.encode() not in service.ledger.encode()
     assert b"decimal integer" not in service.ledger.encode()
     with pytest.raises(ScopeDeniedError):

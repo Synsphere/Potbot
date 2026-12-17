@@ -518,7 +518,11 @@ class ReasoningInvestigator:
                     model=model["model"],
                     prompt_hash=packet.identity,
                 )
-                selection_options = {**options, "max_output_tokens": output_limit}
+                selection_options = {
+                    **options,
+                    "max_output_tokens": output_limit,
+                    "_reasoning_role": role,
+                }
                 if role != "synthesizer" and model["provider"] in {"openai", "gemini", "ollama"}:
                     selection_options["response_format"] = "json_object"
                 ticket = None

@@ -262,18 +262,18 @@ def create_connection_panel(
                 ]
                 if rows:
                     self.selected = rows[0]["review"]
-                    self.render(rows[0])
+                    self.render_connection(rows[0])
                 elif saved:
                     self.selected = saved[0]
                     self.status.setPlainText(
                         "Original connection review recovered. Refresh status to reconcile it; no request was sent automatically."
                     )
             else:
-                self.render(value)
+                self.render_connection(value)
             self.controls()
             self.busyChanged.emit(False)
 
-        def render(self, value: dict[str, Any]) -> None:
+        def render_connection(self, value: dict[str, Any]) -> None:
             self.progress = value
             lines = [
                 "Request: " + value["requestId"],
@@ -313,7 +313,7 @@ def create_connection_panel(
                     WorkspaceContext(UUID(client.connection.workspace_id), UUID(principal)),
                 )
                 if current["state"] != self.progress["state"]:
-                    self.render(current)
+                    self.render_connection(current)
                     self.controls()
 
         def controls(self, *_args: Any) -> None:

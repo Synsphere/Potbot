@@ -28,3 +28,4 @@ artifacts/
 
 # Retained pytest scratch directories are generated local state.
 pytest-cache-files-*/
+/potbot-pytest-*/

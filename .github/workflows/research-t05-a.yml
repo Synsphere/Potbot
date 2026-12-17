@@ -75,7 +75,7 @@ jobs:
         run: |
           bash scripts/ci_prepare_ubuntu_mirror.sh
           sudo apt-get update
-          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles poppler-utils
+          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles poppler-utils libegl1 libopengl0 fonts-dejavu-core
       - name: Load the distribution Bubblewrap user-namespace profile
         shell: bash
         run: |
@@ -134,3 +134,7 @@ jobs:
       - name: Stop only this disposable database
         if: always()
         run: docker compose down --volumes --remove-orphans --timeout 10
+      - name: Record editorial assessment for this fixture run
+        if: always()
+        run: |
+          echo "Blogworthiness: FAIL. Routine research fixture replay. See the research-t05-a evidence for $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"

@@ -233,10 +233,17 @@ class ModelReasoningResultReader:
         # ownership, source, completion and output contract have been checked.
         # Do not duplicate hosted Pondles, which are emitted at their gateway.
         if native is not None:
-            publish_result(result_id=job["id"], provider="native",
-                           model=role_recipe["model"], role=role_recipe["role"],
-                           source="native_checked", finish_reason=finish, text=text,
-                           usage=usage, completed_at=job["finished_at"])
+            publish_result(
+                result_id=job["id"],
+                provider="native",
+                model=role_recipe["model"],
+                role=role_recipe["role"],
+                source="native_checked",
+                finish_reason=finish,
+                text=text,
+                usage=usage,
+                completed_at=job["finished_at"],
+            )
         return {
             "schema": "potbot.checked-reasoning-result/1",
             "decision_id": str(d["id"]),

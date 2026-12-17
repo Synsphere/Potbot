@@ -141,7 +141,7 @@ jobs:
         run: |
           bash scripts/ci_prepare_ubuntu_mirror.sh
           sudo apt-get update
-          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles poppler-utils
+          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles poppler-utils libegl1 libopengl0 fonts-dejavu-core
       - name: Load Ubuntu's Bubblewrap user-namespace profile
         shell: bash
         run: |
@@ -408,7 +408,7 @@ jobs:
         run: |
           bash scripts/ci_prepare_ubuntu_mirror.sh
           sudo apt-get update
-          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles
+          sudo apt-get install --yes bubblewrap libseccomp2 apparmor-profiles libegl1 libopengl0 fonts-dejavu-core
           potbot_userns_restriction=/proc/sys/kernel/apparmor_restrict_unprivileged_userns
           if [[ -r "$potbot_userns_restriction" ]] && [[ "$(cat "$potbot_userns_restriction")" == 1 ]]; then
             potbot_bwrap_profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
