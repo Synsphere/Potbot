@@ -38006,7 +38006,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "3cdf41f73030a9e0ad3b0887e4cf3a85a2cae93981704dd17b29d54be3bfce45",
+  "review_sha256": "7a4a98344157150a0200f9cf1340aa12658f9fc2d30e99451f81590629d074d8",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -130537,7 +130537,7 @@
         {
           "path": "src/potbot/vibeflow.py",
           "symbol": "notify_event",
-          "sha256": "3b38f8de55b0e602414a2e53e2c9a767da4fa6d99f7a81b98a991fff348391b7",
+          "sha256": "4efac6d70a3877fb14f13ea824bac82b91fbb91678aab61330cf35cf52578ecf",
           "basis": "Only allowlisted metadata enters the local CUE queue. Queue acceptance does not establish delivery."
         },
         {
@@ -130590,7 +130590,7 @@
         {
           "path": "tests/unit/test_vibeflow_notifications.py",
           "symbol": "test_real_vibeflow_socket_and_receiver",
-          "sha256": "5cd4676281e1f5f0999d1ddf71197e25f8e5c07990419fa642a09dae31418ff3",
+          "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
           "basis": "An isolated authenticated receiver checks three synthetic results and two workflow events."
         }
       ],
@@ -132250,7 +132250,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "07765cb57d5962b56feb7c79494e41df82680212342d5b18ae39eeacfb5968fe",
+          "sha256": "984178e458916f0244b7bc5434851c3eee78692a131e70535ac4ea314edb24dd",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification. Dev30 registers native research source ownership and checks the opt-in benchmark transport."
         },
         {
@@ -133347,7 +133347,7 @@
         {
           "path": "src/potbot/vibeflow.py",
           "symbol": "publish_result",
-          "sha256": "3b38f8de55b0e602414a2e53e2c9a767da4fa6d99f7a81b98a991fff348391b7",
+          "sha256": "4efac6d70a3877fb14f13ea824bac82b91fbb91678aab61330cf35cf52578ecf",
           "basis": "Host-side reasoning results are bounded and use distinct result identities."
         }
       ],
@@ -133493,7 +133493,7 @@
         {
           "path": "tests/unit/test_vibeflow_notifications.py",
           "symbol": "test_direct_results_do_not_finish_workflows",
-          "sha256": "5cd4676281e1f5f0999d1ddf71197e25f8e5c07990419fa642a09dae31418ff3",
+          "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
           "basis": "Direct reasoning and non-reasoning responses use separate notification types without spurious workflow completion."
         }
       ],
@@ -133916,7 +133916,7 @@
         {
           "path": "tests/unit/test_vibeflow_notifications.py",
           "symbol": "test_only_the_winning_final_stage_announces_after_commit",
-          "sha256": "5cd4676281e1f5f0999d1ddf71197e25f8e5c07990419fa642a09dae31418ff3",
+          "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
           "basis": "A stale writer or rolled-back transaction cannot publish the final workflow notice."
         }
       ],

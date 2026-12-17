@@ -54,6 +54,12 @@ def start_vibeflow() -> None:
     def start() -> None:
         try:
             moves = import_module("danceflow_vibeflow.moves")
+            # VibeFlow starts its ten-second IPC deadline before importing the
+            # transport. Read cold dependencies on this background thread first.
+            if os.environ.get("VIBEFLOW_MOVES") != "0":
+                import_module("aiohttp.web")
+                import_module("socketio")
+                import_module("engineio.async_drivers.aiohttp")
             service = moves.ensure_service(producer="Potbot")
             if service is None and os.environ.get("VIBEFLOW_MOVES") != "0":
                 _LOG.warning("VibeFlow producer did not start")

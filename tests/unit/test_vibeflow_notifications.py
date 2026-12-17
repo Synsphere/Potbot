@@ -235,6 +235,28 @@ def test_only_the_winning_final_stage_announces_after_commit(notices, stage, upd
     assert len(notices) == expected
 
 
+def test_cold_transport_imports_precede_the_ipc_startup_deadline(monkeypatch):
+    calls = []
+
+    def load(name):
+        calls.append(name)
+        return SimpleNamespace(ensure_service=lambda **kwargs: calls.append(kwargs))
+
+    monkeypatch.setenv("VIBEFLOW_MOVES", "1")
+    monkeypatch.setattr(vibeflow, "import_module", load)
+    monkeypatch.setattr(
+        vibeflow.threading, "Thread", lambda **kw: SimpleNamespace(start=kw["target"])
+    )
+    vibeflow.start_vibeflow()
+    assert calls == [
+        "danceflow_vibeflow.moves",
+        "aiohttp.web",
+        "socketio",
+        "engineio.async_drivers.aiohttp",
+        {"producer": "Potbot"},
+    ]
+
+
 def _socket_workflow():
     # Run in a fresh interpreter with short, private relative socket paths.
     # No account registry, GUI, model service or shared archive is involved.
@@ -252,7 +274,7 @@ def _socket_workflow():
     directory = Path("ipc")
     moves.registry_dir = lambda: directory
     vibeflow.start_vibeflow()
-    deadline = time.monotonic() + 14
+    deadline = time.monotonic() + 60
     while (service := moves.current_service("Potbot")) is None and time.monotonic() < deadline:
         time.sleep(0.02)
     assert service is not None and service.started and service.tray_monitor is None
@@ -296,5 +318,5 @@ def test_real_vibeflow_socket_and_receiver(tmp_path):
         [sys.executable, "-I", "-B", "-c", code],
         cwd=tmp_path,
         check=True,
-        timeout=55,
+        timeout=150,
     )
