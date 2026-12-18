@@ -313,10 +313,10 @@ relevant media demonstration. No production dashboard screenshot is implied.
 
 ## Shared model-download default
 
-StemLab and PixelCue enable model downloads by default in Potbot. Explicit
-`allow_downloads: false` selects offline operation. When RasterMoves is integrated,
-its adapter must use the same default and opt-out, forward the effective setting
-to its native API, and test both cases. Keep weights and model-specific caches in
-the owning project’s ignored `models/`, with operator-owned network/cache
-admission and retained checkpoint identity/licence evidence. This is a future
-RasterMoves integration requirement, not a claim that its adapter exists.
+StemLab, PixelCue and RasterMoves enable model downloads by default in Potbot.
+Explicit `allow_downloads: false` selects offline operation. RasterMoves forwards
+the inverse to its native `offline` flag; both cases are covered by tests. See
+[the RasterMoves tool and real-media evidence](rastermoves-tool.md). Keep weights
+and model-specific caches in the owning project's ignored `models/`, with
+operator-owned network/cache admission and retained checkpoint identity/licence
+evidence. An adapter's default does not grant a network or mount permission.

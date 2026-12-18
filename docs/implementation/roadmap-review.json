@@ -1804,13 +1804,13 @@
         {
           "path": "src/potbot/cogs/execution.py",
           "symbol": "execute",
-          "sha256": "f76c077b48f7aea9c9bd7ee15714f2824808d1e1c98b13c80450a5287501a399",
+          "sha256": "b90605f2cc6d0f0c8e3fb85da89174976551d340f9b5c311a9a1b023eee8d8ee",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "HostOperation",
-          "sha256": "7e0b2b562d204d6986aab2f6e784b22a9d8812621ec1fa9cf970b9e25cbbe30b",
+          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -2347,7 +2347,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "c2bcf6897fee8c577797e43d72d8511780ce9fb63eb18987c591808ebb4d9ad2",
+          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -3336,7 +3336,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "c2bcf6897fee8c577797e43d72d8511780ce9fb63eb18987c591808ebb4d9ad2",
+          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -6487,7 +6487,7 @@
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "ExecutionCogRuntime",
-          "sha256": "7e0b2b562d204d6986aab2f6e784b22a9d8812621ec1fa9cf970b9e25cbbe30b",
+          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -7421,7 +7421,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "47b4f15dd41bee7b978c46ffbfd168906e2b0d609c8d83e1fda90f6ce1afccff",
+      "sha256": "23632a8ed45c9c12b0783564a71c7ae1d3c564125d4effa5a93ac26b3ce72601",
       "families": [
         "durable",
         "evaluation",
@@ -7437,8 +7437,8 @@
       "assessment": "StemLab typed adapter source and focused tests; native sandbox installation remains operator-qualified. Other existing README boundaries are preserved. Model downloads default to enabled with an explicit offline override; deployment qualification remains separate.",
       "narrative": [
         {
-          "locator": "line:1-208",
-          "sha256": "a8d024a427155489461fe1aa1cd5852411e3e32525efb492da24b0ca5f89e45d",
+          "locator": "line:1-213",
+          "sha256": "6bf01b3689167e09d0d687f530e80de4f51a0c1cb32371203ada931d851056fe",
           "families": [
             "durable",
             "evaluation",
@@ -7452,7 +7452,7 @@
           ]
         },
         {
-          "locator": "line:209-285",
+          "locator": "line:214-290",
           "sha256": "394b8c050a40ba5cdbc86900df8b70b04e7543e6796d86b8b1bb5c1057c1c8d6",
           "families": [
             "durable",
@@ -7467,7 +7467,7 @@
           ]
         },
         {
-          "locator": "line:286-301",
+          "locator": "line:291-306",
           "sha256": "5689f55fe90f94c53113dd0b1bbda33d5657a0f6c1c93e4a556178e094a78299",
           "families": [
             "durable",
@@ -7482,7 +7482,7 @@
           ]
         },
         {
-          "locator": "line:302-320",
+          "locator": "line:307-325",
           "sha256": "4036e8789e575a45036555c7457f49d9bea65e48b66bb2118f94f4c27b4e27f0",
           "families": [
             "durable",
@@ -7497,7 +7497,7 @@
           ]
         },
         {
-          "locator": "line:321-341",
+          "locator": "line:326-346",
           "sha256": "4133870806c1292b693f0a1dc54d1b0e284520d91d8f995e4f8e1799f71e12a3",
           "families": [
             "durable",
@@ -7512,7 +7512,7 @@
           ]
         },
         {
-          "locator": "line:342-364",
+          "locator": "line:347-369",
           "sha256": "f6eb0f8ce0d9553bd770e3aa012be90acdf0ba12894b7c4f0668ac37c6dcba85",
           "families": [
             "durable",
@@ -7527,7 +7527,7 @@
           ]
         },
         {
-          "locator": "line:365-377",
+          "locator": "line:370-382",
           "sha256": "fab7a8976917a66451ea5cd7555038ba69463d2a9821c64a3d9a668f00baea42",
           "families": [
             "durable",
@@ -7542,7 +7542,7 @@
           ]
         },
         {
-          "locator": "line:378-402",
+          "locator": "line:383-407",
           "sha256": "b89a98309fbe9560acd5dddca9bde696649013960ab8933ffcf0c87e3a4e3fb7",
           "families": [
             "durable",
@@ -7557,7 +7557,7 @@
           ]
         },
         {
-          "locator": "line:403-414",
+          "locator": "line:408-419",
           "sha256": "e68f3c7a20f43e9a1346446ac30e7dc64b34fa54cb5048917e450d366afe838d",
           "families": [
             "durable",
@@ -7572,7 +7572,7 @@
           ]
         },
         {
-          "locator": "line:415-423",
+          "locator": "line:420-428",
           "sha256": "f9d2022de0886f2ecdcf84e5e40516d96e024979eb788867c36955d4d064356c",
           "families": [
             "durable",
@@ -7587,7 +7587,7 @@
           ]
         },
         {
-          "locator": "line:424-451",
+          "locator": "line:429-456",
           "sha256": "28ea5a68406567ec887ab4bdd1c37858f30910ac26eec99967a054b251c26d6b",
           "families": [
             "durable",
@@ -7602,7 +7602,7 @@
           ]
         },
         {
-          "locator": "line:452-485",
+          "locator": "line:457-490",
           "sha256": "9688c327140530736187000f2da4c9c4cc01789f4f1aa49e0ab76a9130548057",
           "families": [
             "durable",
@@ -7617,7 +7617,7 @@
           ]
         },
         {
-          "locator": "line:486-507",
+          "locator": "line:491-512",
           "sha256": "10c9775a16cb363018ded062b71dd42564189ff410d9144aacfe9c168151f9b5",
           "families": [
             "durable",
@@ -7632,7 +7632,7 @@
           ]
         },
         {
-          "locator": "line:508-531",
+          "locator": "line:513-536",
           "sha256": "28b05a6ab181b79140a25d2968a553d6bb3c9885d8b5775b671076ba6f372449",
           "families": [
             "durable",
@@ -7647,7 +7647,7 @@
           ]
         },
         {
-          "locator": "line:532-545",
+          "locator": "line:537-550",
           "sha256": "c135f44d97c795b7faf116038158946f2ae2fe6321dba49b9de062187114e376",
           "families": [
             "durable",
@@ -7662,7 +7662,7 @@
           ]
         },
         {
-          "locator": "line:546-553",
+          "locator": "line:551-558",
           "sha256": "d383330052d8a2c31d599506dcf027476ab5741cc5b449c06a32763bb06023e6",
           "families": [
             "durable",
@@ -7677,7 +7677,7 @@
           ]
         },
         {
-          "locator": "line:554-567",
+          "locator": "line:559-572",
           "sha256": "b6e2a9c05e76b61c49a7a8dc33fd6af1a3dd21ee02892d3ad0e2ff482d585d29",
           "families": [
             "durable",
@@ -7692,7 +7692,7 @@
           ]
         },
         {
-          "locator": "line:568-577",
+          "locator": "line:573-582",
           "sha256": "39865c858d7b046cd4d93a5d3853113f664f3ac62b8f905400ab8d77f54d9214",
           "families": [
             "durable",
@@ -7707,7 +7707,7 @@
           ]
         },
         {
-          "locator": "line:578-590",
+          "locator": "line:583-595",
           "sha256": "730b080416e9551dc00d2bf5ebf2ab7bed609895618fa82c3e9256717376f0d6",
           "families": [
             "durable",
@@ -7722,7 +7722,7 @@
           ]
         },
         {
-          "locator": "line:591-598",
+          "locator": "line:596-603",
           "sha256": "5fa95998ef21805fb03a8636768bda09e5bfb2afec8acfd6bac63502c83be5fc",
           "families": [
             "durable",
@@ -7737,7 +7737,7 @@
           ]
         },
         {
-          "locator": "line:599-618",
+          "locator": "line:604-623",
           "sha256": "cd32e5febea707573895f57831105edf5ecfe8aaf31fa720ca9ef013d275556a",
           "families": [
             "durable",
@@ -7752,7 +7752,7 @@
           ]
         },
         {
-          "locator": "line:619-640",
+          "locator": "line:624-645",
           "sha256": "f2da1273708cc6fb7522280c8d6764c1aebac6274b58bbc317d9d5d8721845f5",
           "families": [
             "durable",
@@ -7767,7 +7767,7 @@
           ]
         },
         {
-          "locator": "line:641-660",
+          "locator": "line:646-665",
           "sha256": "bd90755f628c0be09c13ec76abd84d62275d698f99e8d97352c2a12ce7e32d14",
           "families": [
             "durable",
@@ -84940,7 +84940,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "ef7d66ec4367495dc18515fba462e86ac5514a4be77b1b4306bec7aee46d5a84",
+      "sha256": "46a77a92e111b83242b0d010beba0f982159df983d4df77dbeea922944a55897",
       "families": [
         "tool-schema",
         "models",
@@ -85014,7 +85014,7 @@
         },
         {
           "locator": "line:314-322",
-          "sha256": "65b9fefe5e6c95593d84fc9c23412a13bc1493dfd52eb8e811c8722457123c37",
+          "sha256": "17c94db0601006e2b1c42b2e7a287e41f26c78a8362ebf2935a1b849ef1f6ae0",
           "families": [
             "tool-schema",
             "models",
@@ -87334,7 +87334,7 @@
     },
     {
       "path": "docs/stemlab.md",
-      "sha256": "b3c6e7059e96b39c906a56f7cc24d190c9ad2beda79eae9e7d97071e64ccce08",
+      "sha256": "d65b0d6a915af8ed6cc6a20b26bcb06d570cb0f00dd772c62667b49d70d8d05d",
       "families": [
         "tool-schema"
       ],
@@ -87363,6 +87363,89 @@
           ]
         }
       ]
+    },
+    {
+      "path": "docs/rastermoves-tool.md",
+      "families": [
+        "tool-schema"
+      ],
+      "disposition": "implemented_unqualified",
+      "assessment": "RasterMoves typed adapter, native operator loader and real synthetic CPU image/video acceptance; production sandbox qualification remains separate.",
+      "sha256": "cfd720e81f9843b9d0cf4281d0f61e38fe7d499207026ae1fb80b95d27a02e41",
+      "narrative": [
+        {
+          "locator": "line:1-20",
+          "sha256": "188fb02f6384e9ee74f7ab39ce6bcd41ab53b19bbe76e3653c7226c971c3e3b9",
+          "families": [
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:21-36",
+          "sha256": "8831ba50e201d0b528adea401d182f65d842cd4eb08843a700e4a145770e8ee7",
+          "families": [
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:37-66",
+          "sha256": "b3d60be15fd02f486b16483d55bb6aba553b453e62f81da3e7501f3195f4a8ad",
+          "families": [
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:67-86",
+          "sha256": "784776b670c0ab89a42546b9a599c3905c3f52e91bba0b28e4ec6a08ce9d203d",
+          "families": [
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:87-106",
+          "sha256": "0843c1ab4aef935ace2c21ea5329b2f5860fb8876b7c45beae1311958b320f7d",
+          "families": [
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:107-133",
+          "sha256": "513e9587ee568fa574eabbd03efe47515fe5c86ec4ab08017514398c5a333f17",
+          "families": [
+            "tool-schema"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/implementation/media/rastermoves-source.png",
+      "families": [
+        "tool-schema"
+      ],
+      "disposition": "implemented_unqualified",
+      "assessment": "RasterMoves typed adapter, native operator loader and real synthetic CPU image/video acceptance; production sandbox qualification remains separate.",
+      "sha256": "1359cd9edd1590e80c133ef1571c98f09319031b2eb547bc6b62c8dc14c358c7",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/media/rastermoves-output.png",
+      "families": [
+        "tool-schema"
+      ],
+      "disposition": "implemented_unqualified",
+      "assessment": "RasterMoves typed adapter, native operator loader and real synthetic CPU image/video acceptance; production sandbox qualification remains separate.",
+      "sha256": "3c4e8d8fc537c70058c3cfa4e61467e8e8f9d6e3c074ca53ca7ac7adb2eb9a06",
+      "narrative": []
+    },
+    {
+      "path": "docs/implementation/media/rastermoves-output.mp4",
+      "families": [
+        "tool-schema"
+      ],
+      "disposition": "implemented_unqualified",
+      "assessment": "RasterMoves typed adapter, native operator loader and real synthetic CPU image/video acceptance; production sandbox qualification remains separate.",
+      "sha256": "a8adec8ec9f335c2b9e1bafa356888c532ce4b7798686f078a9db982f49aa42a",
+      "narrative": []
     }
   ],
   "requirements": [
@@ -97345,6 +97428,12 @@
         "sha256": "08b5e8e7a1b553f9a25fa02c756189bf7b6f95b4202fc177048c87203c0db489",
         "scope": "Offline browser, Git worktree, and research fixture contracts.",
         "qualification_limit": "CI exercises local fixtures and makes no claims about live accounts or model quality."
+      },
+      {
+        "path": ".github/workflows/rastermoves-tool.yml",
+        "scope": "Sealed RasterMoves admission on Linux/Windows and real synthetic CPU ONNX image/video evidence",
+        "qualification_limit": "Workflow definition and local native acceptance do not qualify a deployed sandbox or pretrained model quality.",
+        "sha256": "4388d9b764900c6cd15a7d28679ed85d8ee848ef719b282fd190e5e5d24248be"
       }
     ],
     "baseline_checks": {

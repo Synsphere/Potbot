@@ -1,5 +1,10 @@
 # potbot
 
+The [RasterMoves tool](docs/rastermoves-tool.md) adds model discovery and native
+image/video upscaling, with preserved alpha, source clocks, audio and provenance.
+Model downloads default to enabled, with an explicit offline override.
+
+
 The optional [StemLab audio tool](docs/stemlab.md) adds source-hashed metadata,
 loudness, dynamics, timbre and stereo measurements through a sealed sandboxed
 Cog. It uses StemLab's native API; pitch evidence enables model downloads by
