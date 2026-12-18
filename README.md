@@ -1,5 +1,10 @@
 # potbot
 
+The optional [StemLab audio tool](docs/stemlab.md) adds source-hashed metadata,
+loudness, dynamics, timbre and stereo measurements through a sealed sandboxed
+Cog. It uses StemLab's native API with no model downloads.
+
+
 The optional [PixelCue tool](docs/pixelcue-tool.md) adds bounded local image and
 video analysis through the existing supervised tool Cog: object detection,
 whole-image categorisation, document layout and OCR, with source hashes,

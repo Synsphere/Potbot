@@ -238,6 +238,7 @@ class BoundCogRegistry:
     grpc_read_profile: bool = False
     python_profile: bool = False
     pixelcue_profile: bool = False
+    stemlab_profile: bool = False
 
     def installed(self) -> tuple[CogSignature, ...]:
         if self.browser_profile:
@@ -306,6 +307,7 @@ class BoundCogRegistry:
                 self.grpc_read_profile,
                 self.python_profile,
                 self.pixelcue_profile,
+                self.stemlab_profile,
             )
         )
         if transport_profiles > int(self.provenance_profile):
@@ -324,6 +326,7 @@ class BoundCogRegistry:
                 grpc_read=self.grpc_read_profile,
                 python_profile=self.python_profile,
                 pixelcue=self.pixelcue_profile,
+                stemlab=self.stemlab_profile,
             )
             if self.provenance_profile
             else contract_cog_snapshot()
@@ -392,6 +395,7 @@ class BoundCogRegistry:
         grpc_read: bool = False,
         python_profile: bool = False,
         pixelcue: bool = False,
+        stemlab: bool = False,
     ) -> BoundCogRegistry:
         from potbot.cogs.execution import execution_cog_snapshot
 
@@ -403,6 +407,7 @@ class BoundCogRegistry:
                 grpc_read=grpc_read,
                 python_profile=python_profile,
                 pixelcue=pixelcue,
+                stemlab=stemlab,
             ),
             provenance_profile=True,
             queue_transport_profile=queue_transport,
@@ -411,6 +416,7 @@ class BoundCogRegistry:
             grpc_read_profile=grpc_read,
             python_profile=python_profile,
             pixelcue_profile=pixelcue,
+            stemlab_profile=stemlab,
         )
 
     @classmethod
