@@ -3,7 +3,9 @@
 Potbot can install an optional PixelCue operation through the existing native
 `tool` Cog. It uses the existing supervisor, admitted Agent home, execution
 policy, work ledger, budget and result envelope. It adds no host callback,
-HTTP bridge, database, queue or default model download.
+HTTP bridge, database or queue. Model downloads are enabled by default;
+`allow_downloads: false` selects offline operation. Cache writes are declared
+as non-idempotent effects; requests cannot grant network or filesystem access.
 
 ![PixelCue to Potbot source and result contract](implementation/media/pixelcue-tool-contract.svg)
 
@@ -21,11 +23,14 @@ it is not evidence of installation or a native production run.*
    the actual installed wrapper bytes with SHA-256. The controller's own Python
    version does not select the image interpreter.
 3. Provision only selected models into the owning project's ignored `models/`.
-   Mount that reviewed directory read-only at `/models/pixelcue` using the
+   Mount that reviewed directory at `/models/pixelcue` using the
    existing model-library/image admission. Install the Tesseract engine in the
    image and retain selected language data beneath `models/ocr`. The final OCI
    image contains no model weights or language-data layers. A missing model
-   remains unavailable.
+   remains unavailable when downloads are disabled or the admitted network/cache
+   cannot supply it. Download-enabled execution requires an operator-qualified
+   writable project model cache and admitted network path; the earlier read-only
+   cache deployment only supports already-cached weights.
 4. Import/seal `execution_cog_snapshot(pixelcue=True)` and matching
    `execution_ember_bundle(..., pixelcue=True)`. The existing snapshots are
    unchanged unless this option is selected.
@@ -304,3 +309,14 @@ monitor is unavailable.
 There is no new GUI to capture. The contract visual explains the integration;
 PixelCue's annotated OCR output, actual synthetic video and JSON clocks are the
 relevant media demonstration. No production dashboard screenshot is implied.
+
+
+## Shared model-download default
+
+StemLab and PixelCue enable model downloads by default in Potbot. Explicit
+`allow_downloads: false` selects offline operation. When RasterMoves is integrated,
+its adapter must use the same default and opt-out, forward the effective setting
+to its native API, and test both cases. Keep weights and model-specific caches in
+the owning project’s ignored `models/`, with operator-owned network/cache
+admission and retained checkpoint identity/licence evidence. This is a future
+RasterMoves integration requirement, not a claim that its adapter exists.

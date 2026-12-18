@@ -119,7 +119,7 @@ def test_installed_worker_cannot_drift_or_claim_a_different_authority(change):
         operation = replace(operation, binding=replace(operation.binding, output_type_ref=REQUEST))
     else:
         operation = replace(
-            operation, binding=replace(operation.binding, effect_class="idempotent_write")
+            operation, binding=replace(operation.binding, effect_class="read_only")
         )
     with pytest.raises(ScopeDeniedError, match="exact installed worker"):
         require_pixelcue(operation)

@@ -1816,7 +1816,7 @@
         {
           "path": "src/potbot/tools/pixelcue_cog.py",
           "symbol": "install_pixelcue",
-          "sha256": "7c1af00ddecbc997b9c5e4951784ad568daba066820991875deb9f5219388ea1",
+          "sha256": "f43207ccb1953ce0ca283c8cdaf34e81c22b67fc5116cdc7ec388fea696b2dde",
           "basis": "PixelCue optional sealed profile source/test definition; portable checks do not establish installed native Syn host qualification."
         }
       ],
@@ -1830,13 +1830,13 @@
         {
           "path": "tests/unit/test_pixelcue_cog.py",
           "symbol": "test_exact_compact_output_matches_sealed_schema",
-          "sha256": "9afce53fb9882a4528ab668e1500583527a5b0e8f0ede60b59e4de1276307793",
+          "sha256": "fcef120ae7764f4bfbd004cb6278bdc78e069ba1d719e17f6b30d1e995eb1d3b",
           "basis": "PixelCue optional sealed profile source/test definition; portable checks do not establish installed native Syn host qualification."
         },
         {
           "path": "tests/unit/test_pixelcue_admission.py",
           "symbol": "test_controller_automatically_selects_and_binds_the_pixelcue_profile",
-          "sha256": "1784f71d649967d6183dbeebaf7b9aa68f6580b773e0b1848f897103b255e3a3",
+          "sha256": "410f1ca604d41b803c7f474fbc70ba00eb3cd5b2991f478f5be37e2e023662b9",
           "basis": "Real controller construction with explicit database/artifact/sandbox doubles verifies automatic profile and compiled schema admission; no production identity or native-host qualification."
         }
       ],
@@ -7421,7 +7421,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "18e51dde465d7b2a79fe4652d6fec7f12e04a0b3c5e4ebb09b11db14db0e9043",
+      "sha256": "47b4f15dd41bee7b978c46ffbfd168906e2b0d609c8d83e1fda90f6ce1afccff",
       "families": [
         "durable",
         "evaluation",
@@ -7434,11 +7434,11 @@
         "tool-schema"
       ],
       "disposition": "implemented_unqualified",
-      "assessment": "StemLab typed adapter source and focused tests; native sandbox installation remains operator-qualified. Other existing README boundaries are preserved.",
+      "assessment": "StemLab typed adapter source and focused tests; native sandbox installation remains operator-qualified. Other existing README boundaries are preserved. Model downloads default to enabled with an explicit offline override; deployment qualification remains separate.",
       "narrative": [
         {
-          "locator": "line:1-207",
-          "sha256": "8ceb9acf389c3f5a96a1497a7e851dbb06125a43211fcc56aa47acac748df789",
+          "locator": "line:1-208",
+          "sha256": "a8d024a427155489461fe1aa1cd5852411e3e32525efb492da24b0ca5f89e45d",
           "families": [
             "durable",
             "evaluation",
@@ -7452,7 +7452,7 @@
           ]
         },
         {
-          "locator": "line:208-284",
+          "locator": "line:209-285",
           "sha256": "394b8c050a40ba5cdbc86900df8b70b04e7543e6796d86b8b1bb5c1057c1c8d6",
           "families": [
             "durable",
@@ -7467,7 +7467,7 @@
           ]
         },
         {
-          "locator": "line:285-300",
+          "locator": "line:286-301",
           "sha256": "5689f55fe90f94c53113dd0b1bbda33d5657a0f6c1c93e4a556178e094a78299",
           "families": [
             "durable",
@@ -7482,7 +7482,7 @@
           ]
         },
         {
-          "locator": "line:301-319",
+          "locator": "line:302-320",
           "sha256": "4036e8789e575a45036555c7457f49d9bea65e48b66bb2118f94f4c27b4e27f0",
           "families": [
             "durable",
@@ -7497,7 +7497,7 @@
           ]
         },
         {
-          "locator": "line:320-340",
+          "locator": "line:321-341",
           "sha256": "4133870806c1292b693f0a1dc54d1b0e284520d91d8f995e4f8e1799f71e12a3",
           "families": [
             "durable",
@@ -7512,7 +7512,7 @@
           ]
         },
         {
-          "locator": "line:341-363",
+          "locator": "line:342-364",
           "sha256": "f6eb0f8ce0d9553bd770e3aa012be90acdf0ba12894b7c4f0668ac37c6dcba85",
           "families": [
             "durable",
@@ -7527,7 +7527,7 @@
           ]
         },
         {
-          "locator": "line:364-376",
+          "locator": "line:365-377",
           "sha256": "fab7a8976917a66451ea5cd7555038ba69463d2a9821c64a3d9a668f00baea42",
           "families": [
             "durable",
@@ -7542,7 +7542,7 @@
           ]
         },
         {
-          "locator": "line:377-401",
+          "locator": "line:378-402",
           "sha256": "b89a98309fbe9560acd5dddca9bde696649013960ab8933ffcf0c87e3a4e3fb7",
           "families": [
             "durable",
@@ -7557,7 +7557,7 @@
           ]
         },
         {
-          "locator": "line:402-413",
+          "locator": "line:403-414",
           "sha256": "e68f3c7a20f43e9a1346446ac30e7dc64b34fa54cb5048917e450d366afe838d",
           "families": [
             "durable",
@@ -7572,7 +7572,7 @@
           ]
         },
         {
-          "locator": "line:414-422",
+          "locator": "line:415-423",
           "sha256": "f9d2022de0886f2ecdcf84e5e40516d96e024979eb788867c36955d4d064356c",
           "families": [
             "durable",
@@ -7587,7 +7587,7 @@
           ]
         },
         {
-          "locator": "line:423-450",
+          "locator": "line:424-451",
           "sha256": "28ea5a68406567ec887ab4bdd1c37858f30910ac26eec99967a054b251c26d6b",
           "families": [
             "durable",
@@ -7602,7 +7602,7 @@
           ]
         },
         {
-          "locator": "line:451-484",
+          "locator": "line:452-485",
           "sha256": "9688c327140530736187000f2da4c9c4cc01789f4f1aa49e0ab76a9130548057",
           "families": [
             "durable",
@@ -7617,7 +7617,7 @@
           ]
         },
         {
-          "locator": "line:485-506",
+          "locator": "line:486-507",
           "sha256": "10c9775a16cb363018ded062b71dd42564189ff410d9144aacfe9c168151f9b5",
           "families": [
             "durable",
@@ -7632,7 +7632,7 @@
           ]
         },
         {
-          "locator": "line:507-530",
+          "locator": "line:508-531",
           "sha256": "28b05a6ab181b79140a25d2968a553d6bb3c9885d8b5775b671076ba6f372449",
           "families": [
             "durable",
@@ -7647,7 +7647,7 @@
           ]
         },
         {
-          "locator": "line:531-544",
+          "locator": "line:532-545",
           "sha256": "c135f44d97c795b7faf116038158946f2ae2fe6321dba49b9de062187114e376",
           "families": [
             "durable",
@@ -7662,7 +7662,7 @@
           ]
         },
         {
-          "locator": "line:545-552",
+          "locator": "line:546-553",
           "sha256": "d383330052d8a2c31d599506dcf027476ab5741cc5b449c06a32763bb06023e6",
           "families": [
             "durable",
@@ -7677,7 +7677,7 @@
           ]
         },
         {
-          "locator": "line:553-566",
+          "locator": "line:554-567",
           "sha256": "b6e2a9c05e76b61c49a7a8dc33fd6af1a3dd21ee02892d3ad0e2ff482d585d29",
           "families": [
             "durable",
@@ -7692,7 +7692,7 @@
           ]
         },
         {
-          "locator": "line:567-576",
+          "locator": "line:568-577",
           "sha256": "39865c858d7b046cd4d93a5d3853113f664f3ac62b8f905400ab8d77f54d9214",
           "families": [
             "durable",
@@ -7707,7 +7707,7 @@
           ]
         },
         {
-          "locator": "line:577-589",
+          "locator": "line:578-590",
           "sha256": "730b080416e9551dc00d2bf5ebf2ab7bed609895618fa82c3e9256717376f0d6",
           "families": [
             "durable",
@@ -7722,7 +7722,7 @@
           ]
         },
         {
-          "locator": "line:590-597",
+          "locator": "line:591-598",
           "sha256": "5fa95998ef21805fb03a8636768bda09e5bfb2afec8acfd6bac63502c83be5fc",
           "families": [
             "durable",
@@ -7737,7 +7737,7 @@
           ]
         },
         {
-          "locator": "line:598-617",
+          "locator": "line:599-618",
           "sha256": "cd32e5febea707573895f57831105edf5ecfe8aaf31fa720ca9ef013d275556a",
           "families": [
             "durable",
@@ -7752,7 +7752,7 @@
           ]
         },
         {
-          "locator": "line:618-639",
+          "locator": "line:619-640",
           "sha256": "f2da1273708cc6fb7522280c8d6764c1aebac6274b58bbc317d9d5d8721845f5",
           "families": [
             "durable",
@@ -7767,7 +7767,7 @@
           ]
         },
         {
-          "locator": "line:640-659",
+          "locator": "line:641-660",
           "sha256": "bd90755f628c0be09c13ec76abd84d62275d698f99e8d97352c2a12ce7e32d14",
           "families": [
             "durable",
@@ -84940,18 +84940,18 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
+      "sha256": "ef7d66ec4367495dc18515fba462e86ac5514a4be77b1b4306bec7aee46d5a84",
       "families": [
         "tool-schema",
         "models",
         "sandbox"
       ],
       "disposition": "reviewed_optional_profile_with_runtime_limits",
-      "assessment": "Optional PixelCue sealed ports, confined media, cached CPU models, bounded observations and existing monitored installation. Fixture/interface evidence is distinct from production native Syn/image acceptance.",
+      "assessment": "Optional PixelCue sealed ports, confined media, cached CPU models, bounded observations and existing monitored installation. Fixture/interface evidence is distinct from production native Syn/image acceptance. Model downloads default to enabled with an explicit offline override; deployment qualification remains separate.",
       "narrative": [
         {
-          "locator": "line:1-12",
-          "sha256": "676649d1660ebeb0982aebfbdbf4b2434eb329afb2eed08fec0d8e0870dfe6cd",
+          "locator": "line:1-14",
+          "sha256": "8b5cbb92c0a7a1bc51d18ca3c41dc70f9eb0f37e612a0f50f2941c084c7d2058",
           "families": [
             "tool-schema",
             "models",
@@ -84959,8 +84959,8 @@
           ]
         },
         {
-          "locator": "line:13-89",
-          "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
+          "locator": "line:15-94",
+          "sha256": "ffeb656be14cb0bcbbdf0b03a029267e94f023e1e3f94f1ac1b40028d4b3ad43",
           "families": [
             "tool-schema",
             "models",
@@ -84968,7 +84968,7 @@
           ]
         },
         {
-          "locator": "line:90-188",
+          "locator": "line:95-193",
           "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
           "families": [
             "tool-schema",
@@ -84977,7 +84977,7 @@
           ]
         },
         {
-          "locator": "line:189-232",
+          "locator": "line:194-237",
           "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
           "families": [
             "tool-schema",
@@ -84986,7 +84986,7 @@
           ]
         },
         {
-          "locator": "line:233-251",
+          "locator": "line:238-256",
           "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
           "families": [
             "tool-schema",
@@ -84995,7 +84995,7 @@
           ]
         },
         {
-          "locator": "line:252-282",
+          "locator": "line:257-287",
           "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
           "families": [
             "tool-schema",
@@ -85004,8 +85004,17 @@
           ]
         },
         {
-          "locator": "line:283-306",
-          "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
+          "locator": "line:288-313",
+          "sha256": "e9aaacfbd38ddcf7f7e210d97645b355c5cae87b7b11891c3edbf78e19dec296",
+          "families": [
+            "tool-schema",
+            "models",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:314-322",
+          "sha256": "65b9fefe5e6c95593d84fc9c23412a13bc1493dfd52eb8e811c8722457123c37",
           "families": [
             "tool-schema",
             "models",
@@ -87330,7 +87339,7 @@
         "tool-schema"
       ],
       "disposition": "implemented_unqualified",
-      "assessment": "StemLab typed adapter source and focused tests; native sandbox installation remains operator-qualified. Other existing README boundaries are preserved.",
+      "assessment": "StemLab typed adapter source and focused tests; native sandbox installation remains operator-qualified. Other existing README boundaries are preserved. Model downloads default to enabled with an explicit offline override; deployment qualification remains separate.",
       "narrative": [
         {
           "locator": "line:1-16",
