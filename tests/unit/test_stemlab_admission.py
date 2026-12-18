@@ -114,8 +114,6 @@ def test_installed_worker_cannot_drift_or_claim_a_different_authority(change):
     elif change == "output":
         operation = replace(operation, binding=replace(operation.binding, output_type_ref=REQUEST))
     else:
-        operation = replace(
-            operation, binding=replace(operation.binding, effect_class="read_only")
-        )
+        operation = replace(operation, binding=replace(operation.binding, effect_class="read_only"))
     with pytest.raises(ScopeDeniedError, match="exact installed worker"):
         require_stemlab(operation)

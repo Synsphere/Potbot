@@ -1836,7 +1836,7 @@
         {
           "path": "tests/unit/test_pixelcue_admission.py",
           "symbol": "test_controller_automatically_selects_and_binds_the_pixelcue_profile",
-          "sha256": "410f1ca604d41b803c7f474fbc70ba00eb3cd5b2991f478f5be37e2e023662b9",
+          "sha256": "715676114fe09deb203b1a277d205de0d804fd3fa2ca8e29322b7208750411b0",
           "basis": "Real controller construction with explicit database/artifact/sandbox doubles verifies automatic profile and compiled schema admission; no production identity or native-host qualification."
         }
       ],

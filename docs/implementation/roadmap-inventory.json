@@ -38057,7 +38057,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "ee751c5f1fdaf5a192e74c02f4dc26a846213dc3468583608a8e44fd80446439",
+  "review_sha256": "044d7d22702784af92ba9794f38b749e242eff78c9d0f38ed71b4975ee39e577",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -131989,7 +131989,7 @@
         {
           "path": "tests/unit/test_pixelcue_admission.py",
           "symbol": "test_controller_automatically_selects_and_binds_the_pixelcue_profile",
-          "sha256": "410f1ca604d41b803c7f474fbc70ba00eb3cd5b2991f478f5be37e2e023662b9",
+          "sha256": "715676114fe09deb203b1a277d205de0d804fd3fa2ca8e29322b7208750411b0",
           "basis": "Real controller construction with explicit database/artifact/sandbox doubles verifies automatic profile and compiled schema admission; no production identity or native-host qualification."
         }
       ],
