@@ -32,13 +32,14 @@ not a certified meter. Analysis does not approve lyrics or timing.
 
 Input must be a physical relative file inside the admitted agent home. Links,
 traversal, arbitrary host paths and extra flags are rejected. Limits are 256 MiB,
-ten minutes, one or two channels and 8–96 kHz. Output is limited to 16,000 bytes.
+ten minutes, one or two channels and 8â€“96 kHz. Output is limited to 16,000 bytes.
 The operator's existing wall-time/resource policy still applies. Sonic scratch
 is created within the admitted home and cleaned on return. The operation has
 read-only external effects; temporary analysis files are disposable.
 
 ## Install in an operator-owned sandbox
 
+Install the Potbot package (including its shared scratch helper) in the worker environment.
 Provision a reviewed StemLab runtime (qualified locally with 1.18.1) and its
 dependencies in the sandbox image. Install `src/potbot/tools/stemlab_worker.py`
 as an immutable worker script and supply a pinned executable wrapper at

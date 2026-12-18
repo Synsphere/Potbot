@@ -58,7 +58,8 @@ def _source(root: Path, relative: str) -> Path:
 
 def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> dict[str, Any]:
     import hashlib
-    import tempfile
+
+    from potbot.tools.temporary import TemporaryDirectory
 
     value = validate_request(value)
     path = _source(home, value["path"])
@@ -73,7 +74,7 @@ def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> d
         summary = None
         if value["profile"] == "sonic":
             # Scratch belongs to the admitted home, never the host temp default.
-            with tempfile.TemporaryDirectory(prefix=".stemlab-", dir=home) as scratch:
+            with TemporaryDirectory(prefix=".stemlab-", dir=home) as scratch:
                 summary = import_module("stemlab.analysis.sonic").analyze_sonic_features(
                     path, Path(scratch)
                 )
