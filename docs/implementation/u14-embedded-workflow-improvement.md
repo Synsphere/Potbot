@@ -41,6 +41,46 @@ resource ordering, admission of new reusable workflow or skill memories and
 integration into other runners remain open.
 [Operator procedure and fixture capture](r7-4-l-stage-guidance.md#use-outcomes-from-ordinary-work).
 
+### SI06 measured workflow replay
+
+The [queue test](../../tests/integration/test_ongoing_step_selection.py)
+runs ten different count tasks in the same order under three policies. Each
+attempt gets a fresh episode and goes through proposal, critique, synthesis
+and the independent factual check. The provider replies and usage reports
+are scripted. The PostgreSQL queue, prompt compiler, routing decisions,
+settlement and grading are real.
+
+| Configuration | Verified workflows | Corrections after a cue | Reported tokens across all attempts |
+| --- | ---: | ---: | ---: |
+| Fixed model without feedback | 1/10 | 0 | 450 |
+| Fixed model with feedback | 3/10 | 2 | 450 |
+| Feedback and a reviewed alternative | 6/10 | 2 | 432 |
+
+```text
+Input                  1  2  3  4  5  6  7  8  9 10
+Without feedback       ✓  ×  ×  ×  ×  ×  ×  ×  ×  ×
+Fixed with feedback    ✓  ×  ✓  ×  ✓  ×  ×  ×  ×  ×
+Adaptive               ✓  ×  ✓  ×  ✓  ×  ×  ✓  ✓  ✓
+Adaptive synthesizer   A  A  A  A  A  A  A  B  B  B
+```
+
+*Recorded replay. A tick means the whole workflow passed. A cross means
+the final answer failed despite all three generation jobs succeeding.*
+
+After failures on inputs 2 and 4, the next matching request received a
+count check reminder. Each verified correction cleared the cue. A different
+check received no cue. After failures on 6 and 7, the router tried B twice
+and selected it on a third fresh input after both trials passed.
+
+The [paired evaluator](../../src/potbot/evaluation/workflow_learning.py)
+counts all 90 generation receipts, including failures. It rejects mismatched
+inputs, reused episodes and lessons from other arms. Missing usage or a
+regression on any paired case prevents a savings claim. The 18-token
+difference comes from three scripted changes of synthesizer. This development
+test grants no live preference and measures neither hardware savings nor
+the accuracy of an installed model. The [workbench capture](../media/checked-step-history.png)
+shows how a previous verdict appears on a later task.
+
 ### Paired synthesis comparisons in normal use
 
 A graded checked run now exposes a private development case through its normal

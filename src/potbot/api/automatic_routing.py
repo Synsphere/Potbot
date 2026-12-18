@@ -14,8 +14,15 @@ from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.routing_discovery import Discovery, benchmark_capacity
-from potbot.evaluation.routing_evidence import Candidate, Evidence, Score, Settings, ranked
-from potbot.evaluation.routing_probes import LEVELS, ROLES, SUITE, difficulty
+from potbot.evaluation.routing_evidence import (
+    Candidate,
+    Evidence,
+    Score,
+    Settings,
+    ranked,
+    ranked_choices,
+)
+from potbot.evaluation.routing_probes import LEVELS, ROLES, SUITE, difficulty, sample_size
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.hosted_catalog import HostedModelDirectory
 from potbot.models.hosted_policy import HostedPolicy
@@ -23,6 +30,52 @@ from potbot.vibeflow import notify_event
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
+
+
+def _eligible(score: Score) -> bool:
+    return score.model.granted and score.status == "qualified"
+
+
+def _branch(scores: list[Score], target: int, hold: str | None) -> dict[str, Any]:
+    """Explain the last scan without resolving credentials or probing a model."""
+    choices = []
+    excluded: dict[str, int] = {}
+    for score in scores:
+        if not _eligible(score):
+            reason = (
+                "grant_required"
+                if not score.model.granted
+                else score.benchmark_hold or score.status
+            )
+            excluded[reason] = excluded.get(reason, 0) + 1
+    if not hold:
+        for score, reason in ranked_choices([s for s in scores if _eligible(s)]):
+            choices.append(
+                {
+                    "provider": score.model.provider,
+                    "model": score.model.name,
+                    "reason": reason,
+                    "passed": score.passed,
+                    "completed": score.total,
+                }
+            )
+    if not hold and not choices:
+        if not sample_size(target):
+            hold = "unattainable_target"
+        elif not scores:
+            hold = "no_evidence"
+        elif any(s.model.granted and s.status in ("pending", "retry") for s in scores):
+            hold = "insufficient_evidence"
+        else:
+            hold = "no_eligible_model"
+    return {
+        "state": hold or "available",
+        "target_percent": target,
+        "required": sample_size(target),
+        "preferred": choices[0] if choices else None,
+        "fallbacks": choices[1:],
+        "excluded": excluded,
+    }
 
 
 class AutomaticRouting:
@@ -206,27 +259,40 @@ class AutomaticRouting:
         listing = self.directory.catalog(c)
         if c == self.context:
             with self.lock:
-                routes = [s for s in self.scores if s.model.granted and s.status == "qualified"]
                 fresh = bool(self.scanned and time.monotonic() - self.scanned <= 120)
+                hold = None
+                if not fresh:
+                    if self.state in ("disabled", "configuration_changed_restart_required"):
+                        hold = self.state
+                    else:
+                        hold = "stale" if self.scanned else "awaiting_scan"
+                details = {
+                    role: {
+                        level: _branch(
+                            [s for s in self.scores if s.role == role and s.level == level],
+                            self.settings.targets.target(level),
+                            hold,
+                        )
+                        for level in LEVELS
+                    }
+                    for role in ROLES
+                }
                 listing["automatic_routing"] = {
                     "suite": SUITE,
                     "state": self.state,
                     "fresh": fresh,
+                    "decision_basis": "last_scan",
+                    "decisions": details,
                     "decision_tree": {
                         role: {
                             level: [
-                                {"provider": s.model.provider, "model": s.model.name}
-                                for s in ranked(
-                                    [
-                                        s
-                                        for s in routes
-                                        if fresh and s.level == level and s.role == role
-                                    ]
-                                )
+                                {"provider": choice["provider"], "model": choice["model"]}
+                                for choice in [branch["preferred"], *branch["fallbacks"]]
+                                if choice is not None
                             ]
-                            for level in LEVELS
+                            for level, branch in levels.items()
                         }
-                        for role in ROLES
+                        for role, levels in details.items()
                     },
                     "targets": self.settings.targets.percentages(),
                     "minimum_available_ram_mib": self.settings.minimum_available_ram_mib,
@@ -248,10 +314,7 @@ class AutomaticRouting:
             scores = [
                 s
                 for s in self.scores
-                if s.role == role
-                and (level is None or s.level == level)
-                and s.model.granted
-                and s.status == "qualified"
+                if s.role == role and (level is None or s.level == level) and _eligible(s)
             ]
         if not scores or not self._current():
             return []

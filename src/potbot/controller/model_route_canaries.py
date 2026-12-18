@@ -9,17 +9,20 @@ from uuid import UUID
 
 from potbot.controller.model_route_bindings import compile_route_request
 from potbot.controller.model_routing import ModelRoutingService
+from potbot.controller.workflow_routes import WorkflowRollout, WorkflowRoute
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.operation_workbench import parse_request
 from potbot.domain.serialization import content_hash
+from potbot.persistence.artifacts import ArtifactStore
 from potbot.persistence.database import Database
 
 
 class ModelRouteCanaries:
     """Own a sampling window. Checks, dispatch, budget and outcomes stay with jobs."""
 
-    def __init__(self, database: Database) -> None:
+    def __init__(self, database: Database, *, artifacts: ArtifactStore | None = None) -> None:
+        self.workflows = WorkflowRollout(database, artifacts)
         self.database = database
         self.routing = ModelRoutingService(database)
 
@@ -43,9 +46,12 @@ class ModelRouteCanaries:
         sample_bps: int,
         max_candidate_allocations: int,
         valid_until: datetime,
+        workflow: WorkflowRoute | None = None,
+        setup_token: str | None = None,
     ) -> dict[str, Any]:
         if (
             not all(isinstance(key, UUID) for key in (canary_id, baseline_id, candidate_id))
+            or (workflow is not None and not isinstance(workflow, WorkflowRoute))
             or baseline_id == candidate_id
             or type(sample_bps) is not int
             or not 1 <= sample_bps <= 1000
@@ -74,7 +80,9 @@ class ModelRouteCanaries:
             if row is not None:
                 if any(row[key] != value for key, value in limits.items()):
                     raise StateMismatchError("A canary window cannot be rebound or extended")
-                return dict(row)
+                return self.workflows.bind(
+                    conn, actor, dict(row), workflow, setup_token, replay=True
+                )
             row = conn.execute(
                 """INSERT INTO model_route_canaries
                 (workspace_id,id,principal_id,baseline_id,candidate_id,baseline_epoch,candidate_epoch,
@@ -98,7 +106,28 @@ class ModelRouteCanaries:
             ).fetchone()
             if row is None:
                 raise ScopeDeniedError("Both canary routes must belong to the operator")
-            return dict(row)
+            return self.workflows.bind(conn, actor, dict(row), workflow, setup_token, replay=False)
+
+    def promote(
+        self,
+        actor: WorkspaceContext,
+        canary_id: UUID,
+        *,
+        expected_binding_sha256: str,
+        setup_token: str,
+    ) -> dict[str, Any]:
+        """Record explicit, bounded preference for a fully reviewed workflow trial."""
+        with self.database.transaction(actor) as conn:
+            canary = self._read(conn, actor, canary_id)
+            return self.workflows.promote(conn, actor, canary, expected_binding_sha256, setup_token)
+
+    def inspect_workflow(self, actor: WorkspaceContext, canary_id: UUID) -> dict[str, Any]:
+        with self.database.transaction(actor) as conn:
+            canary = self._read(conn, actor, canary_id)
+            conn.execute(
+                "SELECT model_route_lock(%s,%s)", (actor.workspace_id, canary["candidate_id"])
+            )
+            return self.workflows.inspect(conn, self._read(conn, actor, canary_id))
 
     def allocate(
         self,
@@ -109,10 +138,14 @@ class ModelRouteCanaries:
         baseline_request: object,
         candidate_request: object,
         facts: object,
+        step_id: str | None = None,
     ) -> dict[str, Any]:
         if not isinstance(allocation_key, str) or not 1 <= len(allocation_key.encode()) <= 160:
             raise InvalidInputError("Canary requires a bounded allocation key")
-        digest = content_hash([baseline_request, candidate_request, facts])
+        inputs = [baseline_request, candidate_request, facts]
+        if step_id is not None:
+            inputs.append(step_id)
+        digest = content_hash(inputs)
         key_digest = hashlib.sha256(allocation_key.encode()).hexdigest()
         decision_key = f"canary/{canary_id}/{key_digest}"
         with self.database.transaction(actor) as conn:
@@ -135,11 +168,7 @@ class ModelRouteCanaries:
                 return self._view(
                     self.routing._decision(prior), prior["policy_id"] == canary["candidate_id"]
                 )
-            selected = conn.execute(
-                """SELECT model_route_canary_choice(c,%s) AS policy_id FROM model_route_canaries c
-                WHERE workspace_id=%s AND id=%s""",
-                (allocation_key, actor.workspace_id, canary_id),
-            ).fetchone()["policy_id"]
+            selected = self.workflows.select(conn, canary, allocation_key, step_id)
             recipes = {
                 row["policy_id"]: row["recipe"]
                 for row in conn.execute(
