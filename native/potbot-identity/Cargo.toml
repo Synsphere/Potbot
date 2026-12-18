@@ -2,6 +2,7 @@
 name = "potbot-identity"
 version = "0.1.0"
 edition = "2021"
+homepage = "https://kieransimkin.co.uk/danceflow/potbot/"
 rust-version = "1.90"
 description = "Native local custody and hourly Ed25519-BIP32 signing for Potbot"
 license = "MIT"
