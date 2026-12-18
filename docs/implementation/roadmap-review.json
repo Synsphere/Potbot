@@ -1804,19 +1804,19 @@
         {
           "path": "src/potbot/cogs/execution.py",
           "symbol": "execute",
-          "sha256": "b90605f2cc6d0f0c8e3fb85da89174976551d340f9b5c311a9a1b023eee8d8ee",
+          "sha256": "1756742f0d553671366d3c7d27a73332b1cf52c990bdb87923e1b466f4f00c33",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "HostOperation",
-          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
+          "sha256": "bdc79b1609d22a7a3c86be6b10d3b18dc23fe602b060bd77c1a042cd445ae432",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/tools/pixelcue_cog.py",
           "symbol": "install_pixelcue",
-          "sha256": "f43207ccb1953ce0ca283c8cdaf34e81c22b67fc5116cdc7ec388fea696b2dde",
+          "sha256": "f66323eeb9fa7e5e1651a44bdffa04f8ec084b8b4aad07bc5ff4b9bdaeaae319",
           "basis": "PixelCue optional sealed profile source/test definition; portable checks do not establish installed native Syn host qualification."
         }
       ],
@@ -2347,7 +2347,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
+          "sha256": "506d8d8fae20028059e39b9180b371730ca4c27f1e24066d9790f06d1fc22168",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -3336,7 +3336,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
+          "sha256": "506d8d8fae20028059e39b9180b371730ca4c27f1e24066d9790f06d1fc22168",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -6487,7 +6487,7 @@
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "ExecutionCogRuntime",
-          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
+          "sha256": "bdc79b1609d22a7a3c86be6b10d3b18dc23fe602b060bd77c1a042cd445ae432",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -84940,7 +84940,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
+      "sha256": "90e5e5b15c1cb6e4e2b96662476e1745e6eecf89cf95f841027279edd6dd8429",
       "families": [
         "tool-schema",
         "models",
@@ -84987,7 +84987,7 @@
         },
         {
           "locator": "line:238-256",
-          "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
+          "sha256": "77a11be75212ee443e8884bb37d041d497559c4705e646213468780664ec7402",
           "families": [
             "tool-schema",
             "models",
@@ -97443,6 +97443,12 @@
         "scope": "Sealed RasterMoves admission on Linux/Windows and real synthetic CPU ONNX image/video evidence",
         "qualification_limit": "Workflow definition and local native acceptance do not qualify a deployed sandbox or pretrained model quality.",
         "sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f"
+      },
+      {
+        "path": ".github/workflows/media-worker-image.yml",
+        "sha256": "5b18785a2136389dea1862a6607f2fd20e33f5794b9e4533ab146f0a895849a9",
+        "scope": "Signed shared media image with actual three-worker CPU acceptance",
+        "qualification_limit": "Image build acceptance does not establish host accounting, registered native cohort or live deployment."
       }
     ],
     "baseline_checks": {

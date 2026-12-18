@@ -3034,11 +3034,11 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
-      "bytes": 18232,
+      "sha256": "90e5e5b15c1cb6e4e2b96662476e1745e6eecf89cf95f841027279edd6dd8429",
+      "bytes": 18237,
       "kind": "narrative_text",
-      "text_sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
-      "characters": 18230,
+      "text_sha256": "90e5e5b15c1cb6e4e2b96662476e1745e6eecf89cf95f841027279edd6dd8429",
+      "characters": 18232,
       "lines": 330,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37657,6 +37657,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": ".github/workflows/media-worker-image.yml",
+      "sha256": "5b18785a2136389dea1862a6607f2fd20e33f5794b9e4533ab146f0a895849a9",
+      "bytes": 4440,
+      "kind": "narrative_text",
+      "text_sha256": "5b18785a2136389dea1862a6607f2fd20e33f5794b9e4533ab146f0a895849a9",
+      "characters": 4440,
+      "lines": 103,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": ".github/workflows/native-remote.yml",
       "sha256": "444a0ec56e7463dd662f66dbbb56004cb00712132cf54367a0e138142c7ce57c",
       "bytes": 10062,
@@ -38057,7 +38067,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "044d7d22702784af92ba9794f38b749e242eff78c9d0f38ed71b4975ee39e577",
+  "review_sha256": "a13735cd52e82f86e5675cee6f9019f2381d4353782ebfdea53f2a27a88bf38d",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -126653,7 +126663,7 @@
     {
       "source": "docs/pixelcue-tool.md",
       "locator": "line:238-256",
-      "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
+      "sha256": "77a11be75212ee443e8884bb37d041d497559c4705e646213468780664ec7402",
       "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
       "review_families": [
         "tool-schema",
@@ -131957,19 +131967,19 @@
         {
           "path": "src/potbot/cogs/execution.py",
           "symbol": "execute",
-          "sha256": "b90605f2cc6d0f0c8e3fb85da89174976551d340f9b5c311a9a1b023eee8d8ee",
+          "sha256": "1756742f0d553671366d3c7d27a73332b1cf52c990bdb87923e1b466f4f00c33",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "HostOperation",
-          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
+          "sha256": "bdc79b1609d22a7a3c86be6b10d3b18dc23fe602b060bd77c1a042cd445ae432",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/tools/pixelcue_cog.py",
           "symbol": "install_pixelcue",
-          "sha256": "f43207ccb1953ce0ca283c8cdaf34e81c22b67fc5116cdc7ec388fea696b2dde",
+          "sha256": "f66323eeb9fa7e5e1651a44bdffa04f8ec084b8b4aad07bc5ff4b9bdaeaae319",
           "basis": "PixelCue optional sealed profile source/test definition; portable checks do not establish installed native Syn host qualification."
         }
       ],
@@ -132500,7 +132510,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
+          "sha256": "506d8d8fae20028059e39b9180b371730ca4c27f1e24066d9790f06d1fc22168",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -133489,7 +133499,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
+          "sha256": "506d8d8fae20028059e39b9180b371730ca4c27f1e24066d9790f06d1fc22168",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -136640,7 +136650,7 @@
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "ExecutionCogRuntime",
-          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
+          "sha256": "bdc79b1609d22a7a3c86be6b10d3b18dc23fe602b060bd77c1a042cd445ae432",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {

@@ -211,7 +211,10 @@ def main() -> int:
         if len(sys.argv) != 2:
             raise ValueError("Missing installed model mount")
         models = PurePosixPath(sys.argv[1])
-        if not models.is_relative_to("/models") or ".." in models.parts:
+        if (
+            not (models.is_relative_to("/models") or models.is_relative_to("/var/ai/models"))
+            or ".." in models.parts
+        ):
             raise ValueError("PixelCue requires its installed model mount")
         raw = sys.stdin.buffer.read(WIRE_LIMIT + 1)
         if len(raw) > WIRE_LIMIT:

@@ -250,7 +250,7 @@ endpoints cannot be supplied by a request.
 
 Images use their first frame; video inspection considers at most seven sparse
 candidates, decodes at most 240 frames per seek, and retains at most five diverse
-frames. `max_edge` is 32–1024 in this Potbot profile. Larger specialist jobs can
+frames. `max_edge` is 32â€“1024 in this Potbot profile. Larger specialist jobs can
 use PixelCue's own separately admitted API. The selected adapter is reused
 across the sampled frames within one invocation.
 

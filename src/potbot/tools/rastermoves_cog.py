@@ -76,7 +76,7 @@ def install_rastermoves(
 ) -> SandboxedCogOperation:
     mount = PurePosixPath(models_dir)
     if (
-        not mount.is_relative_to("/models")
+        not (mount.is_relative_to("/models") or mount.is_relative_to("/var/ai/models"))
         or ".." in mount.parts
         or str(mount) != models_dir
         or any(ord(c) < 32 for c in models_dir)

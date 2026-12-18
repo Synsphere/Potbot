@@ -13,6 +13,7 @@ from potbot.syn_release.contracts import COMMIT, digest, document, fields
 from potbot.syn_release.mesh_endpoint import root_path
 
 SIGNERS = {
+    "media-v1": "https://github.com/Synsphere/Potbot/.github/workflows/media-worker-image.yml@refs/heads/main",
     "system-v1": "https://github.com/Synsphere/Potbot/.github/workflows/sandbox-system-image.yml@refs/heads/main",
     "pixelcue-v1": "https://github.com/Synsphere/Potbot/.github/workflows/pixelcue-worker-image.yml@refs/heads/main",
 }
@@ -46,6 +47,11 @@ class ImageSelection:
             ):
                 raise InvalidInputError(
                     "PixelCue requires a pinned image and project-local models root"
+                )
+        elif self.variant == "media-v1":
+            if self.image_digest is None or models is not None:
+                raise InvalidInputError(
+                    "Media image needs a digest and canonical staging model routes"
                 )
         elif models is not None:
             raise InvalidInputError("System image selection cannot replace the model library")

@@ -69,6 +69,7 @@ def execution_cog_snapshot(
     pixelcue: bool = False,
     stemlab: bool = False,
     rastermoves: bool = False,
+    media_tools: bool = False,
 ) -> SynSnapshot:
     from potbot.cogs.debugger import debugger_cog_snapshot
     from potbot.cogs.registry import _type, builtin_cog_snapshot
@@ -119,19 +120,19 @@ def execution_cog_snapshot(
         profiling = profile_schemas()
         wire_schemas.update(profiling)
         refs += tuple(profiling)
-    if pixelcue:
+    if pixelcue or media_tools:
         from potbot.tools.pixelcue_cog import schemas as pixelcue_schemas
 
         visual = pixelcue_schemas()
         wire_schemas.update(visual)
         refs += tuple(visual)
-    if stemlab:
+    if stemlab or media_tools:
         from potbot.tools.stemlab_cog import schemas as stemlab_schemas
 
         audio = stemlab_schemas()
         wire_schemas.update(audio)
         refs += tuple(audio)
-    if rastermoves:
+    if rastermoves or media_tools:
         from potbot.tools.rastermoves_cog import schemas as rastermoves_schemas
 
         raster = rastermoves_schemas()
@@ -192,7 +193,9 @@ def execution_cog_snapshot(
     return replace(
         base,
         source_label=(
-            "potbot-execution-rastermoves-v1"
+            "potbot-execution-media-tools-v1"
+            if media_tools
+            else "potbot-execution-rastermoves-v1"
             if rastermoves
             else "potbot-execution-stemlab-v1"
             if stemlab
@@ -228,6 +231,7 @@ def execution_ember_bundle(
     pixelcue: bool = False,
     stemlab: bool = False,
     rastermoves: bool = False,
+    media_tools: bool = False,
 ) -> EmberContractBundle:
     from potbot.cogs.tool_contracts import contract_ember_bundle
 
@@ -244,6 +248,7 @@ def execution_ember_bundle(
             pixelcue=pixelcue,
             stemlab=stemlab,
             rastermoves=rastermoves,
+            media_tools=media_tools,
         ),
         _installed=EXECUTION_COGS,
         _cog_type=WORK_COG,

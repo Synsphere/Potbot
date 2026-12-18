@@ -227,21 +227,6 @@ class ExecutionCogRuntime:
             or op.binding.input_type_ref == PIXELCUE_REQUEST
             or op.binding.output_type_ref == PIXELCUE_RESULT
         )
-        if pixelcue_operations:
-            if len(operations) != 1 or any(
-                item is not None
-                for item in (
-                    artifact_ranges,
-                    artifact_uploads,
-                    browser_service,
-                    receipts,
-                    rest_read,
-                    graphql_read,
-                    grpc_read,
-                )
-            ):
-                raise ScopeDeniedError("PixelCue requires its dedicated sealed profile")
-            require_pixelcue(pixelcue_operations[0])
         stemlab_operations = tuple(
             op
             for op in operations
@@ -249,21 +234,6 @@ class ExecutionCogRuntime:
             or op.binding.input_type_ref == STEMLAB_REQUEST
             or op.binding.output_type_ref == STEMLAB_RESULT
         )
-        if stemlab_operations:
-            if len(operations) != 1 or any(
-                item is not None
-                for item in (
-                    artifact_ranges,
-                    artifact_uploads,
-                    browser_service,
-                    receipts,
-                    rest_read,
-                    graphql_read,
-                    grpc_read,
-                )
-            ):
-                raise ScopeDeniedError("StemLab requires its dedicated sealed profile")
-            require_stemlab(stemlab_operations[0])
         rastermoves_operations = tuple(
             op
             for op in operations
@@ -271,8 +241,10 @@ class ExecutionCogRuntime:
             or op.binding.input_type_ref == RASTERMOVES_REQUEST
             or op.binding.output_type_ref == RASTERMOVES_RESULT
         )
-        if rastermoves_operations:
-            if len(operations) != 1 or any(
+        media_operations = (*pixelcue_operations, *stemlab_operations, *rastermoves_operations)
+        multiple_media = len(media_operations) > 1
+        if media_operations:
+            if len(media_operations) != len(operations) or any(
                 item is not None
                 for item in (
                     artifact_ranges,
@@ -284,8 +256,14 @@ class ExecutionCogRuntime:
                     grpc_read,
                 )
             ):
-                raise ScopeDeniedError("RasterMoves requires its dedicated sealed profile")
-            require_rastermoves(rastermoves_operations[0])
+                raise ScopeDeniedError("Media tools require a dedicated sealed profile")
+            for selected, require in (
+                (pixelcue_operations, require_pixelcue),
+                (stemlab_operations, require_stemlab),
+                (rastermoves_operations, require_rastermoves),
+            ):
+                for operation in selected:
+                    require(operation)
         profile_operations = tuple(
             op
             for op in operations
@@ -438,9 +416,10 @@ class ExecutionCogRuntime:
                 graphql_read=bool(graphql_ops),
                 grpc_read=bool(grpc_ops),
                 python_profile=bool(profile_operations),
-                pixelcue=bool(pixelcue_operations),
-                stemlab=bool(stemlab_operations),
-                rastermoves=bool(rastermoves_operations),
+                pixelcue=bool(pixelcue_operations) and not multiple_media,
+                stemlab=bool(stemlab_operations) and not multiple_media,
+                rastermoves=bool(rastermoves_operations) and not multiple_media,
+                media_tools=multiple_media,
             )
             from functools import partial
 
@@ -451,9 +430,10 @@ class ExecutionCogRuntime:
                 graphql_read=bool(graphql_ops),
                 grpc_read=bool(grpc_ops),
                 python_profile=bool(profile_operations),
-                pixelcue=bool(pixelcue_operations),
-                stemlab=bool(stemlab_operations),
-                rastermoves=bool(rastermoves_operations),
+                pixelcue=bool(pixelcue_operations) and not multiple_media,
+                stemlab=bool(stemlab_operations) and not multiple_media,
+                rastermoves=bool(rastermoves_operations) and not multiple_media,
+                media_tools=multiple_media,
             )
             self._direct_operations = {}
         with database.transaction(actor) as connection:

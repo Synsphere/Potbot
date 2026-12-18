@@ -91,10 +91,10 @@ def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> d
 
             # Caches stay in this owning workspace's models directory. Never
             # follow a model-selected or pre-existing redirected cache root.
-            cache = home / "models"
+            cache = models_dir
             if cache.is_symlink() or (hasattr(cache, "is_junction") and cache.is_junction()):
                 raise ValueError("Model cache must be a physical project directory")
-            cache.mkdir(exist_ok=True)
+            cache.mkdir(parents=True, exist_ok=True)
             output = home / ("stemlab-evidence-" + uuid4().hex)
             env = {
                 "HF_HOME": str(cache / "huggingface"),
@@ -169,7 +169,10 @@ def main() -> int:
         if len(sys.argv) != 2:
             raise ValueError("Missing installed model mount")
         models = PurePosixPath(sys.argv[1])
-        if not models.is_relative_to("/models") or ".." in models.parts:
+        if (
+            not (models.is_relative_to("/models") or models.is_relative_to("/var/ai/models"))
+            or ".." in models.parts
+        ):
             raise ValueError("StemLab requires its installed model mount")
         raw = sys.stdin.buffer.read(WIRE_LIMIT + 1)
         if len(raw) > WIRE_LIMIT:

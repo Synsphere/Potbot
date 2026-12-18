@@ -240,6 +240,7 @@ class BoundCogRegistry:
     pixelcue_profile: bool = False
     stemlab_profile: bool = False
     rastermoves_profile: bool = False
+    media_tools_profile: bool = False
 
     def installed(self) -> tuple[CogSignature, ...]:
         if self.browser_profile:
@@ -310,6 +311,7 @@ class BoundCogRegistry:
                 self.pixelcue_profile,
                 self.stemlab_profile,
                 self.rastermoves_profile,
+                self.media_tools_profile,
             )
         )
         if transport_profiles > int(self.provenance_profile):
@@ -330,6 +332,7 @@ class BoundCogRegistry:
                 pixelcue=self.pixelcue_profile,
                 stemlab=self.stemlab_profile,
                 rastermoves=self.rastermoves_profile,
+                media_tools=self.media_tools_profile,
             )
             if self.provenance_profile
             else contract_cog_snapshot()
@@ -400,6 +403,7 @@ class BoundCogRegistry:
         pixelcue: bool = False,
         stemlab: bool = False,
         rastermoves: bool = False,
+        media_tools: bool = False,
     ) -> BoundCogRegistry:
         from potbot.cogs.execution import execution_cog_snapshot
 
@@ -413,6 +417,7 @@ class BoundCogRegistry:
                 pixelcue=pixelcue,
                 stemlab=stemlab,
                 rastermoves=rastermoves,
+                media_tools=media_tools,
             ),
             provenance_profile=True,
             queue_transport_profile=queue_transport,
@@ -423,6 +428,7 @@ class BoundCogRegistry:
             pixelcue_profile=pixelcue,
             stemlab_profile=stemlab,
             rastermoves_profile=rastermoves,
+            media_tools_profile=media_tools,
         )
 
     @classmethod

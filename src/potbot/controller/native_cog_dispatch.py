@@ -578,6 +578,14 @@ def installed_cog_operations(
                         profile["profile"].removeprefix("potbot."),
                         max_wall_ms=op["max_wall_ms"],
                     ),
+                    **(
+                        {"models_dir": "/var/ai/models/pixelcue"}
+                        if all(
+                            worker.EXECUTABLE in dict(paths.tool_entrypoints)
+                            for worker in (pixelcue_worker, stemlab_worker, rastermoves_worker)
+                        )
+                        else {}
+                    ),
                 )
             )
             continue
@@ -605,6 +613,14 @@ def installed_cog_operations(
                         digest(op["repository_digest"]),
                         profile["profile"].removeprefix("potbot."),
                         max_wall_ms=op["max_wall_ms"],
+                    ),
+                    **(
+                        {"models_dir": "/var/ai/models/stemlab"}
+                        if all(
+                            worker.EXECUTABLE in dict(paths.tool_entrypoints)
+                            for worker in (pixelcue_worker, stemlab_worker, rastermoves_worker)
+                        )
+                        else {}
                     ),
                 )
             )
@@ -635,6 +651,14 @@ def installed_cog_operations(
                         digest(op["repository_digest"]),
                         profile["profile"].removeprefix("potbot."),
                         max_wall_ms=op["max_wall_ms"],
+                    ),
+                    **(
+                        {"models_dir": "/var/ai/models/rastermoves"}
+                        if all(
+                            worker.EXECUTABLE in dict(paths.tool_entrypoints)
+                            for worker in (pixelcue_worker, stemlab_worker, rastermoves_worker)
+                        )
+                        else {}
                     ),
                 )
             )

@@ -798,21 +798,25 @@ def _finalize_owned(args: argparse.Namespace) -> int:
         raise
 
     entrypoints = {}
-    if getattr(args, "image_variant", "system-v1") == "pixelcue-v1":
-        from potbot.tools.pixelcue_worker import EXECUTABLE
+    variant = getattr(args, "image_variant", "system-v1")
+    if variant in {"pixelcue-v1", "media-v1"}:
+        from potbot.tools.pixelcue_worker import EXECUTABLE as PIXELCUE
+        from potbot.tools.rastermoves_worker import EXECUTABLE as RASTERMOVES
+        from potbot.tools.stemlab_worker import EXECUTABLE as STEMLAB
 
-        executable = rootfs / Path(EXECUTABLE).relative_to("/")
-        info = executable.lstat()
-        if (
-            executable.resolve(strict=True) != executable
-            or not stat.S_ISREG(info.st_mode)
-            or info.st_uid != 0
-            or info.st_mode & 0o022
-            or not info.st_mode & 0o111
-            or not 0 < info.st_size <= 65536
-        ):
-            raise CapabilityUnavailableError("PixelCue image worker has unsafe executable pins")
-        entrypoints[EXECUTABLE] = _sha(executable)
+        for worker in (PIXELCUE,) if variant == "pixelcue-v1" else (PIXELCUE, STEMLAB, RASTERMOVES):
+            executable = rootfs / Path(worker).relative_to("/")
+            info = executable.lstat()
+            if (
+                executable.resolve(strict=True) != executable
+                or not stat.S_ISREG(info.st_mode)
+                or info.st_uid != 0
+                or info.st_mode & 0o022
+                or not info.st_mode & 0o111
+                or not 0 < info.st_size <= 65536
+            ):
+                raise CapabilityUnavailableError("Media image worker has unsafe executable pins")
+            entrypoints[worker] = _sha(executable)
     manifest = private / "operator.json"
     _write_private(
         manifest,
@@ -1482,7 +1486,7 @@ def main(argv: list[str] | None = None) -> int:
     finalize.add_argument("--image-digest", required=True)
     finalize.add_argument("--image-source", required=True)
     finalize.add_argument(
-        "--image-variant", choices=("system-v1", "pixelcue-v1"), default="system-v1"
+        "--image-variant", choices=("system-v1", "pixelcue-v1", "media-v1"), default="system-v1"
     )
     finalize.add_argument("--qualification-sha256", required=True)
     finalize.add_argument("--xpra-binary", required=True)
