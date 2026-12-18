@@ -3426,7 +3426,7 @@
         {
           "path": "src/potbot/controller/workflow_routes.py",
           "symbol": "WorkflowRollout",
-          "sha256": "6753ea4c196068a1ab816e52ad7042057dd12e815986a761b7cdcef06ebdeca0",
+          "sha256": "dc1ee1c97bf74691840c1a846de86dc7569a769afa9d0344e2cd4aa9efb30d09",
           "basis": "An operator can grant bounded preference for an exact reviewed workflow binding after a complete independent canary sample."
         }
       ],
@@ -7358,7 +7358,7 @@
         {
           "path": "src/potbot/controller/workflow_routes.py",
           "symbol": "validate_workflow_dispatch",
-          "sha256": "6753ea4c196068a1ab816e52ad7042057dd12e815986a761b7cdcef06ebdeca0",
+          "sha256": "dc1ee1c97bf74691840c1a846de86dc7569a769afa9d0344e2cd4aa9efb30d09",
           "basis": "Reopens the accepted workflow, current assessment, signed evidence and step before recording a candidate dispatch."
         }
       ],
@@ -7434,6 +7434,12 @@
           "symbol": "test_superseding_memory_fences_decision_and_fresh_allocations",
           "sha256": "2c5592e94477dabfdfa1eca219888959eb149b772e643205956872dbcea06f2c",
           "basis": "A later accepted revision blocks the original candidate while preserving the decision for recovery."
+        },
+        {
+          "path": "tests/integration/test_workflow_route_upgrade.py",
+          "symbol": "test_unrouted_dispatch_does_not_require_workflow_binding_tables",
+          "sha256": "675baac1b4c3ece9da838dcbedca58e7150f3416701646f481dda8566c546723",
+          "basis": "Runs the dispatch check as an application principal on schema 62 before workflow binding tables exist."
         }
       ],
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",

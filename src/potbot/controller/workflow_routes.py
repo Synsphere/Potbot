@@ -350,10 +350,11 @@ def validate_workflow_dispatch(
     artifacts: ArtifactStore | None,
 ) -> None:
     """Reopen signed source bytes before the durable dispatch mark. Never replay an effect."""
+    # Recovery workers can run ordinary jobs before migration 70. Only a
+    # candidate decision needs the workflow tables, which must then be readable.
     c = conn.execute(
         """SELECT c.* FROM model_route_decisions d JOIN model_route_canaries c
           ON c.workspace_id=d.workspace_id AND c.candidate_id=d.policy_id
-        JOIN workflow_route_bindings b ON b.workspace_id=c.workspace_id AND b.canary_id=c.id
         WHERE d.workspace_id=%s AND d.principal_id=%s AND d.job_id=%s""",
         (actor.workspace_id, actor.principal_id, job_id),
     ).fetchone()
@@ -362,7 +363,8 @@ def validate_workflow_dispatch(
     _lock_routes(conn, c)
     b = _binding(conn, c)
     if b is None:
-        raise StateMismatchError("Missing workflow binding")
+        # A reviewed model canary can also be created without a workflow.
+        return
     rollout = WorkflowRollout(database, artifacts)
     token = rollout.memory._token()
     contract = _checked(b, token, _window(c))["contract"]
