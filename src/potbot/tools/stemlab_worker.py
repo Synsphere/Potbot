@@ -3,7 +3,7 @@
 
 Install this file as an immutable executable in a qualified Python 3.13 image
 with StemLab. Media is relative to the admitted Agent home; models are an
-operator-selected read-only mount. Neither is selected by a model's host path.
+operator-selected mount. Neither is selected by a model's host path.
 """
 
 from __future__ import annotations
@@ -20,13 +20,19 @@ EXECUTABLE = "/usr/local/libexec/potbot-stemlab"
 OPERATION = "syn://thing/potbot-stemlab-analysis-v1"
 REQUEST = "syn://type/potbot-stemlab-request-v1"
 RESULT = "syn://type/potbot-stemlab-result-v1"
-PROFILES = ("metadata", "sonic")
+PROFILES = ("metadata", "sonic", "pitch")
 WIRE_LIMIT = 16_000
 
 
 def validate_request(value: Any) -> dict[str, Any]:
-    if not isinstance(value, dict) or set(value) != {"path", "profile"}:
+    if (
+        not isinstance(value, dict)
+        or not {"path", "profile"} <= set(value)
+        or set(value) - {"path", "profile", "allow_downloads"}
+    ):
         raise ValueError("StemLab requires path and profile")
+    if type(value.get("allow_downloads", True)) is not bool:
+        raise ValueError("allow_downloads must be boolean")
     path = value["path"]
     if (
         not isinstance(path, str)
@@ -79,6 +85,52 @@ def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> d
                     path, Path(scratch)
                 )
                 summary = {key: summary[key] for key in ("loudness", "timbre", "stereo")}
+        if value["profile"] == "pitch":
+            import os
+            from uuid import uuid4
+
+            # Caches stay in this owning workspace's models directory. Never
+            # follow a model-selected or pre-existing redirected cache root.
+            cache = home / "models"
+            if cache.is_symlink() or (hasattr(cache, "is_junction") and cache.is_junction()):
+                raise ValueError("Model cache must be a physical project directory")
+            cache.mkdir(exist_ok=True)
+            output = home / ("stemlab-evidence-" + uuid4().hex)
+            env = {
+                "HF_HOME": str(cache / "huggingface"),
+                "HUGGINGFACE_HUB_CACHE": str(cache / "huggingface" / "hub"),
+                "TORCH_HOME": str(cache / "torch"),
+                "XDG_CACHE_HOME": str(cache / "cache"),
+            }
+            previous = {key: os.environ.get(key) for key in env}
+            try:
+                os.environ.update(env)
+                evidence = import_module("stemlab.analysis.evidence")
+                report = evidence.analyze_evidence(
+                    path,
+                    output,
+                    config=evidence.EvidenceConfig(
+                        models=("swift_f0",),
+                        target="master",
+                        device="cpu",
+                        allow_downloads=value.get("allow_downloads", True),
+                        timeout_seconds=300,
+                    ),
+                    explicit_audio=True,
+                )
+                summary = {
+                    "status": report["status"],
+                    "results_path": output.name,
+                    "model": "swift_f0",
+                    "completed_count": report["completed_count"],
+                    "allow_downloads": value.get("allow_downloads", True),
+                }
+            finally:
+                for key, original in previous.items():
+                    if original is None:
+                        os.environ.pop(key, None)
+                    else:
+                        os.environ[key] = original
     digest = hashlib.sha256()
     with path.open("rb") as source:
         while block := source.read(1024**2):

@@ -2,7 +2,8 @@
 
 The optional [StemLab audio tool](docs/stemlab.md) adds source-hashed metadata,
 loudness, dynamics, timbre and stereo measurements through a sealed sandboxed
-Cog. It uses StemLab's native API with no model downloads.
+Cog. It uses StemLab's native API; pitch evidence enables model downloads by
+default, with an explicit offline option.
 
 
 The optional [PixelCue tool](docs/pixelcue-tool.md) adds bounded local image and

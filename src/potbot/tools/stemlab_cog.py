@@ -15,11 +15,12 @@ from potbot.tools.stemlab_worker import EXECUTABLE, OPERATION, PROFILES, REQUEST
 def schemas() -> dict[str, dict[str, Any]]:
     from potbot.tools.semantic_contracts import HASH, obj
 
-    return {
+    result = {
         REQUEST: obj(
             {
                 "path": {"type": "string", "minLength": 1, "maxLength": 512},
                 "profile": {"enum": list(PROFILES)},
+                "allow_downloads": {"type": "boolean", "default": True},
             }
         ),
         RESULT: obj(
@@ -34,6 +35,9 @@ def schemas() -> dict[str, dict[str, Any]]:
             }
         ),
     }
+
+    result[REQUEST]["required"] = ["path", "profile"]
+    return result
 
 
 def install_stemlab(
@@ -58,7 +62,7 @@ def install_stemlab(
             REQUEST,
             RESULT,
             content_hash({"argv": argv, "executable_sha256": checksum}),
-            "read_only",
+            "non_idempotent_write",
             policy,
         ),
         argv,

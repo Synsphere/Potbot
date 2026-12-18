@@ -1804,13 +1804,13 @@
         {
           "path": "src/potbot/cogs/execution.py",
           "symbol": "execute",
-          "sha256": "47b6c41e32eae4fdd80d02c2ca69b89a4dd8df218dc620a9261c44f332d30bfd",
+          "sha256": "f76c077b48f7aea9c9bd7ee15714f2824808d1e1c98b13c80450a5287501a399",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "HostOperation",
-          "sha256": "edad0a2198c0508a934692e5d0ed4b288950028e223bb1b2d3e0e67b4a033ea3",
+          "sha256": "7e0b2b562d204d6986aab2f6e784b22a9d8812621ec1fa9cf970b9e25cbbe30b",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -2347,7 +2347,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "c51c0e89c2049bd5f6157cd6b27f2c70fdcf99f9b7eefbccec12f90c77f945d0",
+          "sha256": "c2bcf6897fee8c577797e43d72d8511780ce9fb63eb18987c591808ebb4d9ad2",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -3336,7 +3336,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "c51c0e89c2049bd5f6157cd6b27f2c70fdcf99f9b7eefbccec12f90c77f945d0",
+          "sha256": "c2bcf6897fee8c577797e43d72d8511780ce9fb63eb18987c591808ebb4d9ad2",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -6487,7 +6487,7 @@
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "ExecutionCogRuntime",
-          "sha256": "edad0a2198c0508a934692e5d0ed4b288950028e223bb1b2d3e0e67b4a033ea3",
+          "sha256": "7e0b2b562d204d6986aab2f6e784b22a9d8812621ec1fa9cf970b9e25cbbe30b",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -7421,7 +7421,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "56e81a48f971fad67a71f31689b773d38ce3e8bf80960d749e0fb61a5831ef13",
+      "sha256": "18e51dde465d7b2a79fe4652d6fec7f12e04a0b3c5e4ebb09b11db14db0e9043",
       "families": [
         "durable",
         "evaluation",
@@ -7437,8 +7437,8 @@
       "assessment": "StemLab typed adapter source and focused tests; native sandbox installation remains operator-qualified. Other existing README boundaries are preserved.",
       "narrative": [
         {
-          "locator": "line:1-206",
-          "sha256": "052721d949f9108c1098e5e95c12cfa1aa41be2d9bc32ae751e7dae67b6cc28d",
+          "locator": "line:1-207",
+          "sha256": "8ceb9acf389c3f5a96a1497a7e851dbb06125a43211fcc56aa47acac748df789",
           "families": [
             "durable",
             "evaluation",
@@ -7452,7 +7452,7 @@
           ]
         },
         {
-          "locator": "line:207-283",
+          "locator": "line:208-284",
           "sha256": "394b8c050a40ba5cdbc86900df8b70b04e7543e6796d86b8b1bb5c1057c1c8d6",
           "families": [
             "durable",
@@ -7467,7 +7467,7 @@
           ]
         },
         {
-          "locator": "line:284-299",
+          "locator": "line:285-300",
           "sha256": "5689f55fe90f94c53113dd0b1bbda33d5657a0f6c1c93e4a556178e094a78299",
           "families": [
             "durable",
@@ -7482,7 +7482,7 @@
           ]
         },
         {
-          "locator": "line:300-318",
+          "locator": "line:301-319",
           "sha256": "4036e8789e575a45036555c7457f49d9bea65e48b66bb2118f94f4c27b4e27f0",
           "families": [
             "durable",
@@ -7497,7 +7497,7 @@
           ]
         },
         {
-          "locator": "line:319-339",
+          "locator": "line:320-340",
           "sha256": "4133870806c1292b693f0a1dc54d1b0e284520d91d8f995e4f8e1799f71e12a3",
           "families": [
             "durable",
@@ -7512,7 +7512,7 @@
           ]
         },
         {
-          "locator": "line:340-362",
+          "locator": "line:341-363",
           "sha256": "f6eb0f8ce0d9553bd770e3aa012be90acdf0ba12894b7c4f0668ac37c6dcba85",
           "families": [
             "durable",
@@ -7527,7 +7527,7 @@
           ]
         },
         {
-          "locator": "line:363-375",
+          "locator": "line:364-376",
           "sha256": "fab7a8976917a66451ea5cd7555038ba69463d2a9821c64a3d9a668f00baea42",
           "families": [
             "durable",
@@ -7542,7 +7542,7 @@
           ]
         },
         {
-          "locator": "line:376-400",
+          "locator": "line:377-401",
           "sha256": "b89a98309fbe9560acd5dddca9bde696649013960ab8933ffcf0c87e3a4e3fb7",
           "families": [
             "durable",
@@ -7557,7 +7557,7 @@
           ]
         },
         {
-          "locator": "line:401-412",
+          "locator": "line:402-413",
           "sha256": "e68f3c7a20f43e9a1346446ac30e7dc64b34fa54cb5048917e450d366afe838d",
           "families": [
             "durable",
@@ -7572,7 +7572,7 @@
           ]
         },
         {
-          "locator": "line:413-421",
+          "locator": "line:414-422",
           "sha256": "f9d2022de0886f2ecdcf84e5e40516d96e024979eb788867c36955d4d064356c",
           "families": [
             "durable",
@@ -7587,7 +7587,7 @@
           ]
         },
         {
-          "locator": "line:422-449",
+          "locator": "line:423-450",
           "sha256": "28ea5a68406567ec887ab4bdd1c37858f30910ac26eec99967a054b251c26d6b",
           "families": [
             "durable",
@@ -7602,7 +7602,7 @@
           ]
         },
         {
-          "locator": "line:450-483",
+          "locator": "line:451-484",
           "sha256": "9688c327140530736187000f2da4c9c4cc01789f4f1aa49e0ab76a9130548057",
           "families": [
             "durable",
@@ -7617,7 +7617,7 @@
           ]
         },
         {
-          "locator": "line:484-505",
+          "locator": "line:485-506",
           "sha256": "10c9775a16cb363018ded062b71dd42564189ff410d9144aacfe9c168151f9b5",
           "families": [
             "durable",
@@ -7632,7 +7632,7 @@
           ]
         },
         {
-          "locator": "line:506-529",
+          "locator": "line:507-530",
           "sha256": "28b05a6ab181b79140a25d2968a553d6bb3c9885d8b5775b671076ba6f372449",
           "families": [
             "durable",
@@ -7647,7 +7647,7 @@
           ]
         },
         {
-          "locator": "line:530-543",
+          "locator": "line:531-544",
           "sha256": "c135f44d97c795b7faf116038158946f2ae2fe6321dba49b9de062187114e376",
           "families": [
             "durable",
@@ -7662,7 +7662,7 @@
           ]
         },
         {
-          "locator": "line:544-551",
+          "locator": "line:545-552",
           "sha256": "d383330052d8a2c31d599506dcf027476ab5741cc5b449c06a32763bb06023e6",
           "families": [
             "durable",
@@ -7677,7 +7677,7 @@
           ]
         },
         {
-          "locator": "line:552-565",
+          "locator": "line:553-566",
           "sha256": "b6e2a9c05e76b61c49a7a8dc33fd6af1a3dd21ee02892d3ad0e2ff482d585d29",
           "families": [
             "durable",
@@ -7692,7 +7692,7 @@
           ]
         },
         {
-          "locator": "line:566-575",
+          "locator": "line:567-576",
           "sha256": "39865c858d7b046cd4d93a5d3853113f664f3ac62b8f905400ab8d77f54d9214",
           "families": [
             "durable",
@@ -7707,7 +7707,7 @@
           ]
         },
         {
-          "locator": "line:576-588",
+          "locator": "line:577-589",
           "sha256": "730b080416e9551dc00d2bf5ebf2ab7bed609895618fa82c3e9256717376f0d6",
           "families": [
             "durable",
@@ -7722,7 +7722,7 @@
           ]
         },
         {
-          "locator": "line:589-596",
+          "locator": "line:590-597",
           "sha256": "5fa95998ef21805fb03a8636768bda09e5bfb2afec8acfd6bac63502c83be5fc",
           "families": [
             "durable",
@@ -7737,7 +7737,7 @@
           ]
         },
         {
-          "locator": "line:597-616",
+          "locator": "line:598-617",
           "sha256": "cd32e5febea707573895f57831105edf5ecfe8aaf31fa720ca9ef013d275556a",
           "families": [
             "durable",
@@ -7752,7 +7752,7 @@
           ]
         },
         {
-          "locator": "line:617-638",
+          "locator": "line:618-639",
           "sha256": "f2da1273708cc6fb7522280c8d6764c1aebac6274b58bbc317d9d5d8721845f5",
           "families": [
             "durable",
@@ -7767,7 +7767,7 @@
           ]
         },
         {
-          "locator": "line:639-658",
+          "locator": "line:640-659",
           "sha256": "bd90755f628c0be09c13ec76abd84d62275d698f99e8d97352c2a12ce7e32d14",
           "families": [
             "durable",
@@ -87325,7 +87325,7 @@
     },
     {
       "path": "docs/stemlab.md",
-      "sha256": "0ebbcf03d272f6243e87b8d3abd6f878ff5441c831ea5f9b8953465eb662910d",
+      "sha256": "b3c6e7059e96b39c906a56f7cc24d190c9ad2beda79eae9e7d97071e64ccce08",
       "families": [
         "tool-schema"
       ],
@@ -87340,15 +87340,15 @@
           ]
         },
         {
-          "locator": "line:17-39",
-          "sha256": "f6e75113c0fa21a9e2dd850fee7f88f9e60e48d32c08965e876e6dc89c259160",
+          "locator": "line:17-38",
+          "sha256": "5ab845b9b2d684d0b18f3c2bedd86b6f30badb9fae74a19adc755ec71cd692b0",
           "families": [
             "tool-schema"
           ]
         },
         {
-          "locator": "line:40-66",
-          "sha256": "ffa6909863940f57268766683a5503535820ca1f5643a77d977b74847e0b36fd",
+          "locator": "line:39-72",
+          "sha256": "f436b90d5dc95f1fa190717c604d3daac009e98bce25426a239d4680dbcd60a8",
           "families": [
             "tool-schema"
           ]
