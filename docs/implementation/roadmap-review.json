@@ -84940,7 +84940,7 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "46a77a92e111b83242b0d010beba0f982159df983d4df77dbeea922944a55897",
+      "sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
       "families": [
         "tool-schema",
         "models",
@@ -85013,7 +85013,16 @@
           ]
         },
         {
-          "locator": "line:314-322",
+          "locator": "line:314-321",
+          "sha256": "2bf3090088fc6444fc193b2ec7df0292726018a4482cd99f13e538ddf7792681",
+          "families": [
+            "tool-schema",
+            "models",
+            "sandbox"
+          ]
+        },
+        {
+          "locator": "line:322-330",
           "sha256": "17c94db0601006e2b1c42b2e7a287e41f26c78a8362ebf2935a1b849ef1f6ae0",
           "families": [
             "tool-schema",
@@ -97265,7 +97274,7 @@
       },
       {
         "path": ".github/workflows/pixelcue-tool.yml",
-        "sha256": "7effd7ddb4dd25abcd5d6ea71ff48db4222cc85f5387ba4f0aa712f2e55ae1db",
+        "sha256": "5796ac3eb69a00bd385730c26b5d80fbab5681d3761121978502d36bce2716e9",
         "name": "PixelCue tool contracts and installed media adapter",
         "state": "active",
         "scope": [
@@ -97433,7 +97442,7 @@
         "path": ".github/workflows/rastermoves-tool.yml",
         "scope": "Sealed RasterMoves admission on Linux/Windows and real synthetic CPU ONNX image/video evidence",
         "qualification_limit": "Workflow definition and local native acceptance do not qualify a deployed sandbox or pretrained model quality.",
-        "sha256": "4388d9b764900c6cd15a7d28679ed85d8ee848ef719b282fd190e5e5d24248be"
+        "sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f"
       }
     ],
     "baseline_checks": {

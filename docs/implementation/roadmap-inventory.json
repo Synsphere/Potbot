@@ -3034,12 +3034,12 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "46a77a92e111b83242b0d010beba0f982159df983d4df77dbeea922944a55897",
-      "bytes": 17820,
+      "sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
+      "bytes": 18232,
       "kind": "narrative_text",
-      "text_sha256": "46a77a92e111b83242b0d010beba0f982159df983d4df77dbeea922944a55897",
-      "characters": 17818,
-      "lines": 322,
+      "text_sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
+      "characters": 18230,
+      "lines": 330,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37708,11 +37708,11 @@
     },
     {
       "path": ".github/workflows/pixelcue-tool.yml",
-      "sha256": "7effd7ddb4dd25abcd5d6ea71ff48db4222cc85f5387ba4f0aa712f2e55ae1db",
-      "bytes": 2928,
+      "sha256": "5796ac3eb69a00bd385730c26b5d80fbab5681d3761121978502d36bce2716e9",
+      "bytes": 2936,
       "kind": "narrative_text",
-      "text_sha256": "7effd7ddb4dd25abcd5d6ea71ff48db4222cc85f5387ba4f0aa712f2e55ae1db",
-      "characters": 2928,
+      "text_sha256": "5796ac3eb69a00bd385730c26b5d80fbab5681d3761121978502d36bce2716e9",
+      "characters": 2936,
       "lines": 75,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37738,12 +37738,12 @@
     },
     {
       "path": ".github/workflows/rastermoves-tool.yml",
-      "sha256": "4388d9b764900c6cd15a7d28679ed85d8ee848ef719b282fd190e5e5d24248be",
-      "bytes": 2438,
+      "sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f",
+      "bytes": 2972,
       "kind": "narrative_text",
-      "text_sha256": "4388d9b764900c6cd15a7d28679ed85d8ee848ef719b282fd190e5e5d24248be",
-      "characters": 2438,
-      "lines": 55,
+      "text_sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f",
+      "characters": 2972,
+      "lines": 66,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38057,7 +38057,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "4f206c711a6e5ab8bebfa6a395cef95e3a497c05c7d0543c2e6af77534236923",
+  "review_sha256": "ee751c5f1fdaf5a192e74c02f4dc26a846213dc3468583608a8e44fd80446439",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -126685,7 +126685,18 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:314-322",
+      "locator": "line:314-321",
+      "sha256": "2bf3090088fc6444fc193b2ec7df0292726018a4482cd99f13e538ddf7792681",
+      "excerpt": "## Standalone CI dependencies\n\nContract and installed-adapter CI install Potbot's declared `.[semantics]`\ndependencies before importing the shared Cog registry.",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/pixelcue-tool.md",
+      "locator": "line:322-330",
       "sha256": "17c94db0601006e2b1c42b2e7a287e41f26c78a8362ebf2935a1b849ef1f6ae0",
       "excerpt": "## Shared model-download default\n\nStemLab, PixelCue and RasterMoves enable model downloads by default in Potbot.\nExplicit `allow_downloads: false` selects offli",
       "review_families": [

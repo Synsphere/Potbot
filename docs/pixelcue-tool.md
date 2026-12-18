@@ -311,6 +311,14 @@ PixelCue's annotated OCR output, actual synthetic video and JSON clocks are the
 relevant media demonstration. No production dashboard screenshot is implied.
 
 
+## Standalone CI dependencies
+
+Contract and installed-adapter CI install Potbot's declared `.[semantics]`
+dependencies before importing the shared Cog registry. Installing only pytest
+and jsonschema omitted FlowProviders and prevented test collection. The native
+fixture explicitly requests `allow_downloads: false`; the production adapter's
+default remains enabled and both settings are covered by unit tests.
+
 ## Shared model-download default
 
 StemLab, PixelCue and RasterMoves enable model downloads by default in Potbot.
