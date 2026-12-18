@@ -211,6 +211,14 @@ class ExecutionCogRuntime:
         from potbot.tools.pixelcue_worker import RESULT as PIXELCUE_RESULT
         from potbot.tools.python_profile_cog import require_python_profile
         from potbot.tools.python_profile_worker import REQUEST as PROFILE_REQUEST
+        from potbot.tools.rastermoves_cog import require_rastermoves
+        from potbot.tools.rastermoves_worker import OPERATION as RASTERMOVES_OPERATION
+        from potbot.tools.rastermoves_worker import REQUEST as RASTERMOVES_REQUEST
+        from potbot.tools.rastermoves_worker import RESULT as RASTERMOVES_RESULT
+        from potbot.tools.stemlab_cog import require_stemlab
+        from potbot.tools.stemlab_worker import OPERATION as STEMLAB_OPERATION
+        from potbot.tools.stemlab_worker import REQUEST as STEMLAB_REQUEST
+        from potbot.tools.stemlab_worker import RESULT as STEMLAB_RESULT
 
         pixelcue_operations = tuple(
             op
@@ -219,8 +227,24 @@ class ExecutionCogRuntime:
             or op.binding.input_type_ref == PIXELCUE_REQUEST
             or op.binding.output_type_ref == PIXELCUE_RESULT
         )
-        if pixelcue_operations:
-            if len(operations) != 1 or any(
+        stemlab_operations = tuple(
+            op
+            for op in operations
+            if op.binding.operation_ref == STEMLAB_OPERATION
+            or op.binding.input_type_ref == STEMLAB_REQUEST
+            or op.binding.output_type_ref == STEMLAB_RESULT
+        )
+        rastermoves_operations = tuple(
+            op
+            for op in operations
+            if op.binding.operation_ref == RASTERMOVES_OPERATION
+            or op.binding.input_type_ref == RASTERMOVES_REQUEST
+            or op.binding.output_type_ref == RASTERMOVES_RESULT
+        )
+        media_operations = (*pixelcue_operations, *stemlab_operations, *rastermoves_operations)
+        multiple_media = len(media_operations) > 1
+        if media_operations:
+            if len(media_operations) != len(operations) or any(
                 item is not None
                 for item in (
                     artifact_ranges,
@@ -232,8 +256,14 @@ class ExecutionCogRuntime:
                     grpc_read,
                 )
             ):
-                raise ScopeDeniedError("PixelCue requires its dedicated sealed profile")
-            require_pixelcue(pixelcue_operations[0])
+                raise ScopeDeniedError("Media tools require a dedicated sealed profile")
+            for selected, require in (
+                (pixelcue_operations, require_pixelcue),
+                (stemlab_operations, require_stemlab),
+                (rastermoves_operations, require_rastermoves),
+            ):
+                for operation in selected:
+                    require(operation)
         profile_operations = tuple(
             op
             for op in operations
@@ -386,7 +416,10 @@ class ExecutionCogRuntime:
                 graphql_read=bool(graphql_ops),
                 grpc_read=bool(grpc_ops),
                 python_profile=bool(profile_operations),
-                pixelcue=bool(pixelcue_operations),
+                pixelcue=bool(pixelcue_operations) and not multiple_media,
+                stemlab=bool(stemlab_operations) and not multiple_media,
+                rastermoves=bool(rastermoves_operations) and not multiple_media,
+                media_tools=multiple_media,
             )
             from functools import partial
 
@@ -397,7 +430,10 @@ class ExecutionCogRuntime:
                 graphql_read=bool(graphql_ops),
                 grpc_read=bool(grpc_ops),
                 python_profile=bool(profile_operations),
-                pixelcue=bool(pixelcue_operations),
+                pixelcue=bool(pixelcue_operations) and not multiple_media,
+                stemlab=bool(stemlab_operations) and not multiple_media,
+                rastermoves=bool(rastermoves_operations) and not multiple_media,
+                media_tools=multiple_media,
             )
             self._direct_operations = {}
         with database.transaction(actor) as connection:

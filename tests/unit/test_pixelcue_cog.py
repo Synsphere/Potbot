@@ -84,7 +84,7 @@ def test_installation_is_pinned_and_uses_existing_tool_cog():
     policy = ExecutionPolicy("a" * 64, "b" * 64, "c" * 64, "fixture-v1")
     op = install_pixelcue("d" * 64, policy)
     assert op.binding.kind == "tool"
-    assert op.binding.effect_class == "read_only"
+    assert op.binding.effect_class == "non_idempotent_write"
     assert op.binding.input_type_ref == REQUEST
     assert op.binding.output_type_ref == RESULT
     assert op.argv == ("/usr/local/libexec/potbot-pixelcue", "/models/pixelcue")
@@ -223,3 +223,28 @@ def test_typed_worker_rejects_ambiguous_or_oversized_json(monkeypatch, payload):
     monkeypatch.setattr(worker.sys, "argv", ["worker", "/models/pixelcue"])
     monkeypatch.setattr(worker.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(payload)))
     assert worker.main() == 2
+
+
+@pytest.mark.parametrize("option, expected", [({}, True), ({"allow_downloads": False}, False)])
+def test_pixelcue_download_default_reaches_native_api(tmp_path, monkeypatch, option, expected):
+    from potbot.tools import pixelcue_worker as worker
+
+    (tmp_path / "image.png").write_bytes(b"fixture")
+    calls = []
+
+    def analyze(path, **kwargs):
+        calls.append(kwargs)
+        return report_fixture()
+
+    monkeypatch.setattr(worker, "import_module", lambda _: SimpleNamespace(analyse_media=analyze))
+    worker.execute_request(
+        request(path="image.png", **option), home=tmp_path, models_dir=tmp_path / "models"
+    )
+    assert calls[0]["allow_download"] is expected
+    assert calls[0]["models_dir"] == tmp_path / "models"
+
+
+@pytest.mark.parametrize("option", [None, 1, "false", []])
+def test_pixelcue_download_option_requires_boolean(option):
+    with pytest.raises(ValueError):
+        validate_request(request(allow_downloads=option))

@@ -63,11 +63,12 @@ def schemas() -> dict[str, dict[str, Any]]:
             "models": array(model, 4),
         }
     )
-    return {
+    result = {
         REQUEST: obj(
             {
                 "path": {"type": "string", "minLength": 1, "maxLength": 512},
                 "models": {**array({"enum": list(PROFILES)}, 4), "uniqueItems": True},
+                "allow_downloads": {"type": "boolean", "default": True},
                 "max_frames": {"type": "integer", "minimum": 1, "maximum": 5},
                 "max_edge": {"type": "integer", "minimum": 32, "maximum": 1024},
             }
@@ -101,13 +102,16 @@ def schemas() -> dict[str, dict[str, Any]]:
         ),
     }
 
+    result[REQUEST]["required"] = ["path", "models", "max_frames", "max_edge"]
+    return result
+
 
 def install_pixelcue(
     executable_sha256: str, policy: ExecutionPolicy, *, models_dir: str = "/models/pixelcue"
 ) -> SandboxedCogOperation:
     mount = PurePosixPath(models_dir)
     if (
-        not mount.is_relative_to("/models")
+        not (mount.is_relative_to("/models") or mount.is_relative_to("/var/ai/models"))
         or ".." in mount.parts
         or str(mount) != models_dir
         or any(ord(c) < 32 for c in models_dir)
@@ -124,7 +128,7 @@ def install_pixelcue(
             REQUEST,
             RESULT,
             content_hash({"argv": argv, "executable_sha256": checksum}),
-            "read_only",
+            "non_idempotent_write",
             policy,
         ),
         argv,

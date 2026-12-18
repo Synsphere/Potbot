@@ -40,7 +40,7 @@ from potbot.models.registry import DeploymentSpec
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
 from potbot.syn_release.contracts import DOCUMENT_LIMIT, document, fields
 from potbot.syn_release.mesh_endpoint import NativeMeshClient, root_path
-from potbot.tools import pixelcue_worker
+from potbot.tools import pixelcue_worker, rastermoves_worker, stemlab_worker
 from potbot.tools.agent_homes import AgentHomeRegistry
 from potbot.tools.execution_contracts import ExecutionPolicy, WorkBinding, digest, identifier
 from potbot.tools.native_model_worker import (
@@ -57,9 +57,11 @@ from potbot.tools.native_model_worker import (
 )
 from potbot.tools.operator_cli import OperatorPaths, parse_manifest
 from potbot.tools.pixelcue_cog import install_pixelcue
+from potbot.tools.rastermoves_cog import install_rastermoves
 from potbot.tools.released_syn_nodes import ReleasedSynWorkerNodeMesh
 from potbot.tools.sandbox_cog_worker import SandboxedCogExecutor, SandboxedCogOperation
 from potbot.tools.shared_workspace_isolation import SharedWorkspaceBubblewrapBackend
+from potbot.tools.stemlab_cog import install_stemlab
 from potbot.tools.supervisor import ProcessSupervisor
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 from potbot.workspace_sandbox import load_workspace_sandbox
@@ -575,6 +577,88 @@ def installed_cog_operations(
                         digest(op["repository_digest"]),
                         profile["profile"].removeprefix("potbot."),
                         max_wall_ms=op["max_wall_ms"],
+                    ),
+                    **(
+                        {"models_dir": "/var/ai/models/pixelcue"}
+                        if all(
+                            worker.EXECUTABLE in dict(paths.tool_entrypoints)
+                            for worker in (pixelcue_worker, stemlab_worker, rastermoves_worker)
+                        )
+                        else {}
+                    ),
+                )
+            )
+            continue
+        stemlab_selected = (
+            op["operation_ref"] == stemlab_worker.OPERATION
+            or op["entrypoint"] == stemlab_worker.EXECUTABLE
+            or type_identity(op["input_type_ref"]) == type_identity(stemlab_worker.REQUEST)
+            or type_identity(op["output_type_ref"]) == type_identity(stemlab_worker.RESULT)
+        )
+        if stemlab_selected:
+            if (
+                model_profile
+                or op["operation_ref"] != stemlab_worker.OPERATION
+                or op["entrypoint"] != stemlab_worker.EXECUTABLE
+                or (op["input_type_ref"], op["output_type_ref"])
+                != (stemlab_worker.REQUEST, stemlab_worker.RESULT)
+            ):
+                raise ScopeDeniedError("StemLab requires its exact sealed image worker and ports.")
+            operations.append(
+                install_stemlab(
+                    image_pin,
+                    ExecutionPolicy(
+                        fingerprint,
+                        paths.qualification_sha256,
+                        digest(op["repository_digest"]),
+                        profile["profile"].removeprefix("potbot."),
+                        max_wall_ms=op["max_wall_ms"],
+                    ),
+                    **(
+                        {"models_dir": "/var/ai/models/stemlab"}
+                        if all(
+                            worker.EXECUTABLE in dict(paths.tool_entrypoints)
+                            for worker in (pixelcue_worker, stemlab_worker, rastermoves_worker)
+                        )
+                        else {}
+                    ),
+                )
+            )
+            continue
+        rastermoves_selected = (
+            op["operation_ref"] == rastermoves_worker.OPERATION
+            or op["entrypoint"] == rastermoves_worker.EXECUTABLE
+            or type_identity(op["input_type_ref"]) == type_identity(rastermoves_worker.REQUEST)
+            or type_identity(op["output_type_ref"]) == type_identity(rastermoves_worker.RESULT)
+        )
+        if rastermoves_selected:
+            if (
+                model_profile
+                or op["operation_ref"] != rastermoves_worker.OPERATION
+                or op["entrypoint"] != rastermoves_worker.EXECUTABLE
+                or (op["input_type_ref"], op["output_type_ref"])
+                != (rastermoves_worker.REQUEST, rastermoves_worker.RESULT)
+            ):
+                raise ScopeDeniedError(
+                    "RasterMoves requires its exact sealed image worker and ports."
+                )
+            operations.append(
+                install_rastermoves(
+                    image_pin,
+                    ExecutionPolicy(
+                        fingerprint,
+                        paths.qualification_sha256,
+                        digest(op["repository_digest"]),
+                        profile["profile"].removeprefix("potbot."),
+                        max_wall_ms=op["max_wall_ms"],
+                    ),
+                    **(
+                        {"models_dir": "/var/ai/models/rastermoves"}
+                        if all(
+                            worker.EXECUTABLE in dict(paths.tool_entrypoints)
+                            for worker in (pixelcue_worker, stemlab_worker, rastermoves_worker)
+                        )
+                        else {}
                     ),
                 )
             )

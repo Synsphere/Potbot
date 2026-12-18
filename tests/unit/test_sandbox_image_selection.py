@@ -63,7 +63,7 @@ def test_selection_cannot_cross_workspace_or_supply_an_arbitrary_signer():
         ImageSelection.parse(canonical(packet), WORKSPACE)
 
 
-@pytest.mark.parametrize("variant", ["system-v1", "pixelcue-v1"])
+@pytest.mark.parametrize("variant", ["system-v1", "pixelcue-v1", "media-v1"])
 def test_registry_tag_is_fixed_by_variant_and_full_source(monkeypatch, variant):
     import json
     from types import SimpleNamespace

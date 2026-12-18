@@ -1,0 +1,4 @@
+danceflow-stemlab[evidence-pitch]==1.18.1
+swift-f0[audio]==0.3.0
+torch==2.9.1+cpu
+torchaudio==2.9.1+cpu
