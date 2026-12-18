@@ -117,3 +117,8 @@ strict = true
 [[tool.mypy.overrides]]
 module = ["psycopg", "psycopg.*", "syn_host_custody", "syn_host_custody.*", "PySide6", "PySide6.*", "dbus_next", "dbus_next.*"]
 ignore_missing_imports = true
+
+[project.urls]
+Homepage = "https://kieransimkin.co.uk/danceflow/potbot/"
+Repository = "https://github.com/Synsphere/Potbot"
+Issues = "https://github.com/Synsphere/Potbot/issues"
