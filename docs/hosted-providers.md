@@ -124,6 +124,73 @@ entries are disabled in the directory, while the generation transport additional
 blocks recognizable dedicated-media names. The cache is advisory metadata, not a
 durable qualification record or a universal classifier for future model names.
 
+## Understand an automatic choice
+
+Open **Jobs & models → Automatic routing** and select **Refresh snapshot**.
+Each row covers one role and difficulty. Read the preferred model and the
+ordered alternatives together. In the example below, both deployments met
+the simple target. The smaller model led on parameter count. For standard
+requests it missed the quality target, so the larger model became the only
+eligible choice. Complex coding still needs more evidence.
+
+![Six routing decisions in the Jobs and models dashboard. Simple reasoning prefers Spruce, standard reasoning prefers Maple and complex coding awaits more tests.](implementation/media/automatic-routing-decisions.png)
+
+*Potbot dashboard running in Qt WebEngine with synthetic models and benchmark
+scores. The names and results illustrate the decision rules.*
+
+The target is a minimum for the lower bound of a 95% Wilson interval.
+Potbot sets the test count in advance so a model can pass with one wrong answer.
+At the default 99%, 95% and 90% targets, this requires 563, 110 and 53
+distinct probes respectively. An incomplete sample cannot qualify.
+A 100% target is unattainable with finite evidence.
+
+The authenticated `GET /v1/potbot/models` response includes
+`data.automatic_routing.decisions[role][difficulty]`. Each entry reports
+the target, required count, preferred choice, fallbacks and counts by
+exclusion reason. A choice's `reason` gives the first ordering criterion
+that separates it from the next eligible model. Runner and loaded memory
+can break a local parameter tie only when every eligible peer in that
+group supplied the corresponding measurements. Use `results` for individual
+measurements and `held` for providers awaiting admission.
+
+This view describes the last scan. The refresh button reads cached results
+without running probes. After 120 seconds without a scan, a fresh read
+reports stale data and clears the choices. Dispatch still checks current
+permissions and deployment identity. Each row covers a broad role and
+difficulty, with no claim about a specific workflow or protected study.
+
+## Explain a checked reasoning run
+
+On the local **Jobs & models** dashboard, connect as the run owner. Under
+**Checked reasoning**, enter the reasoning run ID and select **Inspect choices**.
+Use the ID from the reasoning plan, since each stage has its own job ID.
+
+![Checked reasoning report with three stages. Demo Small was selected for synthesis after two passes and the first choice had two failures. Demo Preview was held.](implementation/media/reasoning-route-report.png)
+
+*Qt WebEngine capture of the dashboard using a synthetic venue-status run.
+Draft and critique each had a single configuration. Synthesis had three
+candidates, two of which were available when the plan started.*
+
+Open **Evidence and identity** to see the runtime, recipe, evaluation and
+review that applied at the start. Comparable grades count tasks that matched
+the step's selection criteria. The broader stage history counts attempts,
+adoptions and completed workflows separately. A decision based on usage
+shows both totals and the number of matched inputs. Reported tokens alone
+cannot establish a monetary saving.
+
+The same report is available through the local authenticated
+`GET /v1/ui/checked-reasoning/{run_id}/routes` endpoint or the CLI.
+
+```sh
+potbot reasoning --workspace-id "$WORKSPACE_ID" --principal-id "$PRINCIPAL_ID" routes "$RUN_ID"
+```
+
+The report uses the saved plan and omits prompts, source material and
+answers. Older runs without a snapshot show unknown choices. The fallback
+order reflects the alternatives available at plan start. Held and canary-only
+candidates appear separately. Inspection never dispatches work or changes a
+route. A later review can still block execution without changing the report.
+
 ## Credentials and outbound requests
 
 The injected resolver receives only one of these references:

@@ -36,6 +36,18 @@ DASHBOARD_HTML = """<!doctype html>
 <p class="muted">Optional JSON replaces the fields above. Use selected_models for multiple reasoning or coding models.</p>
 <textarea id="advanced" rows="8" spellcheck="false" aria-label="Complete job payload JSON"></textarea></details>
 <button type="submit" id="submit">Add to queue</button></form></section>
+<section class="card" id="routing" hidden>
+<div class="section-heading"><h2>Automatic routing</h2><button type="button" id="routes-refresh">Refresh snapshot</button></div>
+<p class="muted" id="routing-note" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Task</th><th>Target</th><th>Preferred model</th><th>Ordered fallbacks</th><th>Reason</th></tr></thead>
+<tbody id="route-choices"></tbody></table></div></section>
+<section class="card" id="step-routing" hidden>
+<h2>Checked reasoning</h2>
+<p class="muted">Inspect the choices saved when a plan started. A fallback here was available for comparison. It does not trigger a retry.</p>
+<form id="step-form"><label>Reasoning run ID<input id="step-run" required maxlength="36" autocomplete="off" spellcheck="false" placeholder="00000000-0000-0000-0000-000000000000"></label>
+<button id="step-read">Inspect choices</button></form>
+<p class="muted" id="step-note" role="status"></p>
+<div id="step-report"></div></section>
 <section class="card"><div class="section-heading"><h2>Model catalogue</h2><button id="discover">Discover selected provider's models</button></div>
 <p class="muted">Discovery lists the provider's available catalogue. Text capabilities and server policy determine which models can run reasoning or coding jobs.</p>
 <div class="table-scroll"><table><thead><tr><th>Provider</th><th>Model</th><th>Capabilities / roles</th><th>Availability</th></tr></thead><tbody id="models"></tbody></table></div></section>
@@ -43,9 +55,10 @@ DASHBOARD_HTML = """<!doctype html>
 """
 
 DASHBOARD_CSS = """
+#step-form{grid-template-columns:minmax(220px,420px) auto;align-items:end;justify-content:start}#step-note{margin:14px 0}#step-report table{min-width:760px;table-layout:fixed}#step-report th:first-child{width:13%}#step-report td,#step-report small{overflow-wrap:anywhere}#step-report small{display:block;margin:4px 0;color:#b9c9dc;font-size:12px}#step-report strong{color:#7ce6c4}#step-report td>div+div{margin-top:12px}#step-report details{border:0;padding-top:6px}#step-report summary{color:#94e5d1}@media(max-width:600px){#step-form{grid-template-columns:1fr}}
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0e1420;color:#e2e9f3;font-size:15px;line-height:1.5}
 *{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1440px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:32px}
-h1,h2,h3,p{margin-top:0}h1{font-size:28px;margin-bottom:0;font-weight:650;letter-spacing:-.03em}h2{font-size:18px;margin-bottom:16px}h3{font-size:15px}.eyebrow{font-size:11px;letter-spacing:.2em;color:#7ce6c4;margin-bottom:8px}.muted,footer{color:#98a7bb;font-size:13px}#connection{padding:7px 12px;border:1px solid #34465c;border-radius:20px;font-size:13px}main{display:grid;gap:20px;padding-top:0}.card{background:#172130;border:1px solid #2c3b50;border-radius:14px;padding:22px;min-width:0}.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.section-heading h2{margin-bottom:12px}form{display:grid;gap:16px}.connection form{grid-template-columns:minmax(180px,1fr) auto auto;align-items:end;max-width:820px}.connection .muted{margin:10px 0 0}label{display:grid;gap:6px;font-size:13px;color:#b9c9dc}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #41516a;background:#101925;color:#e2e9f3;border-radius:7px;padding:10px;min-width:0}textarea{resize:vertical;font-family:ui-monospace,monospace}button{border:1px solid #477767;background:#21483e;color:#d6fff0;border-radius:7px;padding:9px 13px;cursor:pointer;white-space:nowrap}button:hover{background:#2b6052}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7ce6c4;outline-offset:3px}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metric{background:#101925;border-radius:9px;padding:12px 18px;min-width:110px}.metric strong{display:block;font-size:24px}.metric span{text-transform:capitalize;font-size:12px;color:#a1b2c9}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th{font-weight:500;color:#98a7bb}td,th{padding:12px 9px;border-bottom:1px solid #2c3b50;vertical-align:top}td button{font:inherit;background:none;border:none;padding:0;text-decoration:underline;color:#94e5d1;max-width:180px;overflow-wrap:anywhere;white-space:normal}.pagination{display:flex;justify-content:space-between;margin-top:16px}.form-grid{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr 1fr;gap:14px}pre{background:#101925;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font-size:12px}pre:empty{display:none}.events{padding-left:20px;max-height:350px;overflow:auto;font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere}.events li{padding:8px 0;border-bottom:1px solid #2c3b50}details{border-top:1px solid #2c3b50;padding-top:12px}summary{cursor:pointer;font-size:13px}details p{margin-top:12px}#submit{justify-self:start}#notice:not(:empty){margin:12px 0 0;color:#ffd79e}footer{padding-top:0}a{color:#94e5d1}@media(max-width:980px){.columns{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){header,main,footer{padding-left:14px;padding-right:14px}.card{padding:16px}.connection form,.form-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start}h1{font-size:24px}}
+h1,h2,h3,p{margin-top:0}h1{font-size:28px;margin-bottom:0;font-weight:650;letter-spacing:-.03em}h2{font-size:18px;margin-bottom:16px}h3{font-size:15px}.eyebrow{font-size:11px;letter-spacing:.2em;color:#7ce6c4;margin-bottom:8px}.muted,footer{color:#98a7bb;font-size:13px}#connection{padding:7px 12px;border:1px solid #34465c;border-radius:20px;font-size:13px}main{display:grid;gap:20px;padding-top:0}.card{background:#172130;border:1px solid #2c3b50;border-radius:14px;padding:22px;min-width:0}.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.section-heading h2{margin-bottom:12px}form{display:grid;gap:16px}.connection form{grid-template-columns:minmax(180px,1fr) auto auto;align-items:end;max-width:820px}.connection .muted{margin:10px 0 0}label{display:grid;gap:6px;font-size:13px;color:#b9c9dc}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #41516a;background:#101925;color:#e2e9f3;border-radius:7px;padding:10px;min-width:0}textarea{resize:vertical;font-family:ui-monospace,monospace}button{border:1px solid #477767;background:#21483e;color:#d6fff0;border-radius:7px;padding:9px 13px;cursor:pointer;white-space:nowrap}button:hover{background:#2b6052}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7ce6c4;outline-offset:3px}.metrics{display:flex;gap:12px;flex-wrap:wrap}.metric{background:#101925;border-radius:9px;padding:12px 18px;min-width:110px}.metric strong{display:block;font-size:24px}.metric span{text-transform:capitalize;font-size:12px;color:#a1b2c9}.table-scroll{overflow:auto}#routing table{min-width:680px}#routing td{overflow-wrap:anywhere}#routing strong{color:#7ce6c4;font-weight:600}#routing small{display:block;color:#b9c9dc;font-size:12px;margin-top:3px}#routing td:first-child{text-transform:capitalize}#routing ol{padding-left:16px;margin:0}table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}th{font-weight:500;color:#98a7bb}td,th{padding:12px 9px;border-bottom:1px solid #2c3b50;vertical-align:top}td button{font:inherit;background:none;border:none;padding:0;text-decoration:underline;color:#94e5d1;max-width:180px;overflow-wrap:anywhere;white-space:normal}.pagination{display:flex;justify-content:space-between;margin-top:16px}.form-grid{display:grid;grid-template-columns:2fr 1fr 1.5fr 1fr 1fr;gap:14px}pre{background:#101925;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;font-size:12px}pre:empty{display:none}.events{padding-left:20px;max-height:350px;overflow:auto;font-family:ui-monospace,monospace;font-size:12px;overflow-wrap:anywhere}.events li{padding:8px 0;border-bottom:1px solid #2c3b50}details{border-top:1px solid #2c3b50;padding-top:12px}summary{cursor:pointer;font-size:13px}details p{margin-top:12px}#submit{justify-self:start}#notice:not(:empty){margin:12px 0 0;color:#ffd79e}footer{padding-top:0}a{color:#94e5d1}@media(max-width:980px){.columns{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){header,main,footer{padding-left:14px;padding-right:14px}.card{padding:16px}.connection form,.form-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start}h1{font-size:24px}}
 """
 
 DASHBOARD_JS = """'use strict';
@@ -59,15 +72,17 @@ DASHBOARD_JS = """'use strict';
   const envelope = payload => ({schema_version:1, request_id:crypto.randomUUID(), idempotency_key:crypto.randomUUID(), payload});
   const asText = value => typeof value === 'string' ? value : JSON.stringify(value);
   const node = (tag, text, className) => {const item=document.createElement(tag); if(text!==undefined)item.textContent=text; if(className)item.className=className; return item;};
-  async function api(path, options={}) {
+  async function api(path, options={}, raw=false) {
     if (!token) throw new Error('Connect to your workspace first.');
     const response = await fetch(path, {...options, cache:'no-store', headers:{'Authorization':'Bearer '+token, ...(options.body?{'Content-Type':'application/json'}:{}), ...options.headers}});
     const value = await response.json();
     if (!response.ok || value.error) throw new Error(value.error?.message || 'The request could not be completed.');
-    return value.data;
+    return raw ? value : value.data;
   }
   function disconnect() {
     connected=false; generation++; token=''; cursor=0; selected=null; eventCursor=0; pageCursor=null; nextCursor=null; pages=[]; models=[];
+    clearSteps(); $('step-run').value=''; $('step-routing').hidden=true;
+    routesView(null); $('routes-refresh').disabled=false;
     clearTimeout(reconnectTimer); clearTimeout(refreshTimer); reconnectTimer=null; refreshTimer=null;
     if(socket){const old=socket; socket=null; old.close();}
     $('token').value=''; $('connection').textContent='Disconnected'; $('jobs').replaceChildren(); $('models').replaceChildren(); $('queue').replaceChildren(); $('events').replaceChildren(); $('detail').textContent=''; $('selected-label').textContent='Select a job to inspect its state and events.'; $('cancel').disabled=true; $('next').disabled=true; $('previous').disabled=true; $('events-more').disabled=true;
@@ -129,12 +144,132 @@ DASHBOARD_JS = """'use strict';
       else if(value.type==='error')notice(value.error?.message||'The update stream is unavailable.');
     }catch(_error){notice('Received an unsupported update.');}};
     ws.onclose=event=>{if(current!==generation||!connected)return;socket=null;
-      if(event.code===1008){$('connection').textContent='Authentication or scope changed';notice('Reconnect with a valid workspace token.');return;}
+      if(event.code===1008){disconnect();$('connection').textContent='Authentication or scope changed';notice('Reconnect with a valid workspace token.');return;}
       $('connection').textContent='Reconnecting…';reconnectTimer=setTimeout(stream,2000);
     };
     ws.onerror=()=>{if(current===generation)$('connection').textContent='Connection interrupted';};
   }
+  const routeReasons = {
+    local:'Local deployment', parameters:'Parameter count', runner_peak_bytes:'Lower peak memory',
+    loaded_max_bytes:'Smaller loaded size', stored_bytes:'Stored size', tokens:'Fewer tokens',
+    elapsed_ms:'Less inference time', passed:'More correct answers', provider:'Provider name breaks tie',
+    model:'Model name breaks tie', only_eligible:'Only eligible model', tied:'Equal ranking',
+    awaiting_scan:'Waiting for scan', stale:'Scan expired', disabled:'Routing disabled',
+    insufficient_evidence:'More tests needed', no_evidence:'No results yet', no_eligible_model:'No eligible model',
+    configuration_changed_restart_required:'Configuration changed. Restart required.',
+    unattainable_target:'No finite sample can meet this target', grant_required:'grant required',
+  };
+  const reasonText = code => Object.hasOwn(routeReasons,code) ? routeReasons[code] : String(code).replaceAll('_',' ');
+  function routesView(snapshot) {
+    const rows=$('route-choices'), note=$('routing-note');
+    rows.replaceChildren(); note.textContent='';
+    $('routing').hidden=!snapshot?.decisions;
+    if(!snapshot?.decisions)return;
+    note.textContent='Snapshot at '+new Date().toLocaleTimeString()+' · '+reasonText(snapshot.state)+'. Potbot rechecks eligibility before dispatch.';
+    for(const role of ['reasoning','coding'])for(const level of ['simple','standard','complex']){
+      const branch=snapshot.decisions[role]?.[level];
+      if(!branch)continue;
+      const row=node('tr'), task=node('td',role), target=node('td',branch.target_percent+'%');
+      task.append(node('small',level));
+      if(branch.required)target.append(node('small',branch.required+' tests'));
+      const first=branch.preferred, preferred=node('td'), fallbacks=node('td'), why=node('td',reasonText(first?.reason||branch.state));
+      if(first){
+        preferred.append(node('strong',first.model),node('small',first.provider+' · '+first.passed+'/'+first.completed+' passed'));
+      }else preferred.textContent='—';
+      if(branch.fallbacks.length){
+        const list=node('ol');
+        for(const model of branch.fallbacks)list.append(node('li',model.provider+' / '+model.model));
+        fallbacks.append(list);
+      }else fallbacks.textContent='—';
+      for(const [code,count] of Object.entries(branch.excluded))why.append(node('small',count+' '+reasonText(code)));
+      row.append(task,target,preferred,fallbacks,why); rows.append(row);
+    }
+  }
+  $('routes-refresh').addEventListener('click',async()=>{
+    const current=generation;
+    $('routes-refresh').disabled=true;
+    try{
+      const data=await api('/v1/potbot/models');
+      if(current===generation)routesView(data.automatic_routing);
+    }catch(error){
+      if(current===generation){$('route-choices').replaceChildren();$('routing-note').textContent='Snapshot unavailable. Try refreshing again.';}
+    }finally{if(current===generation)$('routes-refresh').disabled=false;}
+  });
+  let stepRead=0;
+  function clearSteps(){
+    stepRead++; $('step-report').replaceChildren(); $('step-note').textContent=''; $('step-read').disabled=false;
+  }
+  function stepChoices(report){
+    if(report?.schema!=='potbot-reasoning-routes/v1'||report.basis!=='plan_start'||report.stages?.length!==3)throw new Error();
+    const names=['Draft','Critique','Synthesis'], roles=['hypothesis_generator','critic','synthesizer'];
+    const reasons={
+      single_plan:'One configuration supplied', declared_order:'First available in the plan',
+      verified_alternative:'Alternative passed the two latest checks after the first choice failed twice',
+      comparison_trial:'Comparison after two failures', repeated_input_trial:'Trial on a repeated input',
+      lower_reported_tokens:'Fewer reported tokens on matched inputs', lower_verified_cost:'Lower measured cost on matched inputs',
+      signed_protected_study:'Reviewed study', no_new_comparison:'No new comparison available',
+      unrecorded:'No decision reason recorded', no_snapshot:'No history saved for this run'
+    };
+    function profile(item){
+      const box=node('div'), grades=item.comparable_tasks, h=item.history;
+      box.append(node('strong',item.model));
+      if(grades&&(grades.passed||grades.failed))box.append(node('small',grades.passed+' passed · '+grades.failed+' failed on comparable tasks'));
+      else box.append(node('small','No comparable grades recorded'));
+      const info=node('details'); info.append(node('summary','Evidence and identity'));
+      info.append(node('small','Stage history · '+h.adopted+' of '+h.attempts+' adopted · '+h.completed_workflows+' workflows completed'));
+      info.append(node('small','Reviews · '+h.reviewed_acceptable+' acceptable · '+h.reviewed_regression+' regression · '+h.reviewed_inconclusive+' inconclusive'));
+      if(h.fact_passes+h.fact_failures)info.append(node('small','Fact checks · '+h.fact_passes+' passed · '+h.fact_failures+' failed'));
+      for(const [key,label] of [['runtime_sha256','Runtime'],['recipe_sha256','Recipe'],['evaluation_plan_sha256','Evaluation'],['policy_id','Policy'],['epoch','Epoch'],['review_id','Review']]){
+        info.append(node('small',label+' · '+(item[key]??'Unavailable')));
+      }
+      box.append(info);return box;
+    }
+    const scroll=node('div',undefined,'table-scroll'), table=node('table'), header=node('tr');
+    for(const title of ['Stage','Selected at start','Available fallbacks','Reason'])header.append(node('th',title));
+    table.append(header);
+    report.stages.forEach((stage,i)=>{
+      if(stage.role!==roles[i]||!Object.hasOwn(reasons,stage.reason))throw new Error();
+      const row=node('tr'), selected=node('td'), others=node('td'), why=node('td',reasons[stage.reason]);
+      if(stage.selected)selected.append(profile(stage.selected));else selected.textContent='Unknown';
+      if(stage.fallbacks.length)for(const option of stage.fallbacks)others.append(profile(option));
+      else others.textContent='—';
+      for(const option of stage.excluded)why.append(node('small',option.model+' · '+reasonText(option.status)));
+      const usage=stage.usage_comparison;
+      if(usage)why.append(node('small',usage.first_total+' → '+usage.selected_total+(usage.metric==='provider_tokens'?' tokens':' money microunits')+' across '+usage.matched_inputs+' matched inputs'));
+      if(stage.study_sha256){
+        why.append(node('small','Study · '+stage.study_sha256),node('small','Audit · '+stage.audit_sha256));
+        if(stage.step_scope_sha256)why.append(node('small','Step scope · '+stage.step_scope_sha256));
+      }
+      row.append(node('td',names[i]),selected,others,why);table.append(row);
+    });
+    scroll.append(table);
+    const step=report.workflow_step;
+    $('step-note').textContent=step?'Step · '+step.step_id:'No workflow revision supplied';
+    $('step-report').replaceChildren(scroll);
+    if(step){
+      const revisions=node('details');revisions.append(node('summary','Workflow and skill revisions'),node('small','Workflow · '+step.workflow_revision),node('small','Skill · '+(step.skill_revision||'Not supplied')));
+      $('step-report').append(revisions);
+    }
+  }
+  $('step-run').addEventListener('input',clearSteps);
+  $('step-form').addEventListener('submit',async event=>{
+    event.preventDefault();clearSteps();
+    const id=$('step-run').value.trim().toLowerCase(), read=stepRead;
+    if(!connected||$('step-routing').hidden)return;
+    if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)){
+      $('step-note').textContent='Enter a valid reasoning run ID.';return;
+    }
+    $('step-read').disabled=true;$('step-note').textContent='Reading saved choices…';
+    try{
+      const result=await api('/v1/ui/checked-reasoning/'+id+'/routes',{},true);
+      if(connected&&read===stepRead)stepChoices(result);
+    }catch(error){
+      if(read===stepRead)$('step-note').textContent='No report available. Check the run ID and workspace access.';
+    }finally{if(read===stepRead)$('step-read').disabled=false;}
+  });
   function catalogueView(data) {
+    $('step-routing').hidden=!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    routesView(data.automatic_routing);
     const providers=data.providers||[];
     const previous=$('provider').value;
     $('provider').replaceChildren(node('option','Select a provider'));
@@ -155,8 +290,8 @@ DASHBOARD_JS = """'use strict';
     const provider=$('provider').value;
     $('model-options').replaceChildren(...models.filter(m=>m.provider===provider&&m.text_generation!==false&&m.generation_enabled!==false).map(model=>{const option=node('option');option.value=model.model||model.id||model.canonical_model;return option;}));
   }
-  $('connect-form').addEventListener('submit',async event=>{event.preventDefault();const supplied=$('token').value;disconnect();token=supplied;
-    try{const data=await api('/v1/potbot/models');connected=true;$('token').value='';$('connection').textContent='Connecting…';catalogueView(data);await refresh();stream();}catch(error){disconnect();notice(error.message);}});
+  $('connect-form').addEventListener('submit',async event=>{event.preventDefault();const supplied=$('token').value;disconnect();token=supplied;const current=generation;
+    try{const data=await api('/v1/potbot/models');if(current!==generation)return;connected=true;$('token').value='';$('connection').textContent='Connecting…';catalogueView(data);await refresh();if(current===generation)stream();}catch(error){if(current===generation){disconnect();notice(error.message);}}});
   $('disconnect').addEventListener('click',()=>{disconnect();notice('');});
   $('refresh').addEventListener('click',refresh);
   $('state').addEventListener('change',()=>{pages=[];pageCursor=null;refresh();});

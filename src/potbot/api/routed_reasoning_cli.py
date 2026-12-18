@@ -24,6 +24,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="JSON plan with optional explicit evidence_citations selection",
     )
     commands.add_parser("inspect", help="inspect original phase and job identities")
+    routes = commands.add_parser("routes", help="explain frozen stage choices and fallbacks")
     commands.add_parser("advance", help="take one controller step through the ordinary job queue")
     commands.add_parser("result", help="read the retained completed synthesis")
     replay = commands.add_parser(
@@ -38,6 +39,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     for command in (
         start,
         replay,
+        routes,
         commands.choices["inspect"],
         commands.choices["advance"],
         commands.choices["result"],
@@ -65,6 +67,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = service.start(actor, run_id, _read_object(args.plan, maximum=32768))
         elif args.command == "inspect":
             result = service.inspect(actor, run_id)
+        elif args.command == "routes":
+            from potbot.controller.reasoning_route_report import reasoning_routes
+
+            result = reasoning_routes(database, actor, run_id)
         elif args.command == "result":
             result = service.result(actor, run_id)
         elif args.command == "benchmark-case":
@@ -90,7 +96,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         return 130
     except Exception as error:
-        read_only = args.command in {"inspect", "result", "benchmark-case"}
+        read_only = args.command in {"inspect", "routes", "result", "benchmark-case"}
         response = error_response(
             error, semantics=OperationSemantics(read_only=read_only, idempotency_key=not read_only)
         )

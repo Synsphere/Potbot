@@ -1609,7 +1609,7 @@ wheels = [
 
 [[package]]
 name = "potbot"
-version = "0.5.0.dev35"
+version = "0.5.0.dev36"
 source = { editable = "." }
 dependencies = [
     { name = "danceflow-vibeflow" },

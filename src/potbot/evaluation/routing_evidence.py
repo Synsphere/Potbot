@@ -193,7 +193,12 @@ class Score:
 
 
 def ranked(scores: Sequence[Score]) -> list[Score]:
-    """Use only complete measurements within each comparable local group."""
+    """Use the same order for dispatch and the operator's decision tree."""
+    return [score for score, _ in ranked_choices(scores)]
+
+
+def ranked_choices(scores: Sequence[Score]) -> list[tuple[Score, str]]:
+    """Report the first difference from the next choice using the whole cohort."""
 
     # The caller supplies one decision branch or an unfiltered model listing.
     # A missing measurement only affects models in the same parameter band.
@@ -210,13 +215,34 @@ def ranked(scores: Sequence[Score]) -> list[Score]:
         for s in scores
         if s.model.local and (not s.loaded_max_bytes or s.loaded_samples != s.total)
     }
-    return sorted(
-        scores,
-        key=lambda s: s.rank(
+
+    def key(s: Score) -> tuple[Any, ...]:
+        return s.rank(
             runner=s.model.local and group(s) not in no_peak,
             loaded=s.model.local and group(s) not in no_size,
-        ),
+        )
+
+    criteria = (
+        "local",
+        "parameters",
+        "runner_peak_bytes",
+        "loaded_max_bytes",
+        "stored_bytes",
+        "tokens",
+        "elapsed_ms",
+        "passed",
+        "provider",
+        "model",
     )
+    ordered = sorted(scores, key=key)
+    choices = []
+    for index, score in enumerate(ordered):
+        reason = "only_eligible" if len(ordered) == 1 else "last_eligible"
+        if index + 1 < len(ordered):
+            comparison = zip(criteria, key(score), key(ordered[index + 1]), strict=True)
+            reason = next((field for field, a, b in comparison if a != b), "tied")
+        choices.append((score, reason))
+    return choices
 
 
 @dataclass(frozen=True)
