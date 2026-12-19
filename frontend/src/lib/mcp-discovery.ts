@@ -33,6 +33,11 @@ export type McpAttempt = { id: string; bindingId: string; agentId: string; revis
 export type McpReference = { schema: typeof MCP_REFERENCE_SCHEMA; workspaceId: string; principalId: string; bindingId: string; bindingRevision: number;
   bindingSha256: string; installationSha256: string; snapshotId: string; snapshotSha256: string; entryId: string; kind: McpKind; identity: string; definitionSha256: string; expiresAt: string };
 export type McpDecision = { revision: number; digest: string; confirm: true };
+export type McpConfigurationField = { name: string; kind: "string" | "url" | "choice"; description: string; required: boolean;
+  secret: boolean; encrypted: boolean; environment_variable: string | null; secret_reference: string | null; default: string | null; choices: string[] };
+export type AvailableMcpProvider = { id: string; name: string; source: "flowproviders"; transport: "streamable_http"; endpoint: string;
+  docsUrl: string | null; notes: string; configurationSchema: McpConfigurationField[]; executable: false };
+export type AvailableMcpProviders = McpScope & { providers: AvailableMcpProvider[] };
 
 /** Reject ambiguous JSON keys before any scoped projection or journal replay. */
 export function parseMcpJSON(source: string): unknown {
@@ -147,6 +152,39 @@ export function projectMcpAttempt(value: unknown): McpAttempt | null {
 function scope(value: unknown, workspaceId: string, principalId?: string): McpScope | null {
   const r = mcpObject(value);
   return r && r.schema === MCP_DISCOVERY_SCHEMA && r.workspaceId === workspaceId && id(r.workspaceId) && id(r.principalId) && (principalId === undefined || r.principalId === principalId) ? { schema: MCP_DISCOVERY_SCHEMA, workspaceId: r.workspaceId, principalId: r.principalId } : null;
+}
+function catalogueHttps(value: unknown): value is string {
+  if (!text(value, 2048) || /[\s\\]/.test(value)) return false;
+  try { const parsed = new URL(value); return parsed.protocol === "https:" && !!parsed.hostname && !parsed.username && !parsed.password && !parsed.search && !parsed.hash && ["", "443"].includes(parsed.port); }
+  catch { return false; }
+}
+function projectMcpConfiguration(value: unknown, providerId: string): McpConfigurationField | null {
+  const r = mcpObject(value);
+  if (!r || !text(r.name, 128) || !/^[a-z][a-z0-9_]*$/.test(r.name) || !member(r.kind, ["string", "url", "choice"]) || !text(r.description, 4096, true) ||
+      typeof r.required !== "boolean" || typeof r.secret !== "boolean" || typeof r.encrypted !== "boolean" ||
+      !(r.environment_variable === null || text(r.environment_variable, 128) && /^[A-Z][A-Z0-9_]*$/.test(r.environment_variable)) ||
+      !(r.secret_reference === null || r.secret_reference === "secret://providers/" + providerId) || !(r.default === null || text(r.default, 4096, true)) ||
+      !Array.isArray(r.choices) || r.choices.length > 128 || !r.choices.every(choice => text(choice, 512)) || new Set(r.choices).size !== r.choices.length ||
+      r.secret && (!r.encrypted || r.default !== null || r.secret_reference !== "secret://providers/" + providerId)) return null;
+  return { name: r.name, kind: r.kind, description: r.description, required: r.required, secret: r.secret, encrypted: r.encrypted,
+    environment_variable: r.environment_variable, secret_reference: r.secret_reference, default: r.default, choices: [...r.choices] };
+}
+export function projectAvailableMcpProvider(value: unknown): AvailableMcpProvider | null {
+  const r = mcpObject(value);
+  if (!r || !text(r.id, 128) || !/^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$/.test(r.id) || !text(r.name, 256) || r.source !== "flowproviders" ||
+      r.transport !== "streamable_http" || !catalogueHttps(r.endpoint) || !(r.docsUrl === null || catalogueHttps(r.docsUrl)) || !text(r.notes, 8192, true) ||
+      r.executable !== false || !Array.isArray(r.configurationSchema) || r.configurationSchema.length > 64) return null;
+  const configurationSchema = r.configurationSchema.map(field => projectMcpConfiguration(field, r.id as string));
+  if (configurationSchema.some(field => field === null) || new Set(configurationSchema.map(field => field?.name)).size !== configurationSchema.length) return null;
+  return { id: r.id, name: r.name, source: "flowproviders", transport: "streamable_http", endpoint: r.endpoint, docsUrl: r.docsUrl, notes: r.notes,
+    configurationSchema: configurationSchema as McpConfigurationField[], executable: false };
+}
+export function projectAvailableMcpProviders(value: unknown, workspaceId: string, principalId?: string): AvailableMcpProviders | null {
+  const r = mcpObject(value), s = scope(value, workspaceId, principalId);
+  if (!r || !s || !Array.isArray(r.providers) || r.providers.length > 512) return null;
+  const providers = r.providers.map(projectAvailableMcpProvider);
+  if (providers.some(provider => provider === null) || new Set(providers.map(provider => provider?.id)).size !== providers.length) return null;
+  return { ...s, providers: providers as AvailableMcpProvider[] };
 }
 function page<T extends { id: string }>(value: unknown, workspaceId: string, principalId: string | undefined, project: (raw: unknown) => T | null): McpPage<T> | null {
   const r = mcpObject(value), s = scope(value, workspaceId, principalId);

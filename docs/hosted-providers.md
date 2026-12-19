@@ -25,14 +25,67 @@ USD micro-units per million tokens. Other providers without verified price field
 can use an exact-model, timestamped `PriceBook` rate card. Missing prices remain
 unknown. The directory exposes catalogue pricing separately from conservative
 operator rate ceilings; discovery never modifies the billing or disclosure policy.
-The GitHub preview pins `FlowProviders` 0.1.0 to an
-[immutable source revision](https://github.com/kieransimkin/FlowProviders/tree/4d047ae753f079b268d5cd60cfd61aac9e5dd911).
+The GitHub preview pins `FlowProviders` 0.2.0 to the reviewed
+[merged source revision](https://github.com/kieransimkin/FlowProviders/tree/d985fd3de6946fedda062004dcad731f6482a8ea).
 The wheel requirement includes the archive SHA-256 so installing outside the
 checkout resolves the same source. The normal launcher uses `uv.lock`.
 For development, run `uv sync --locked --extra providers --extra security --dev`.
 Before enabling Potbot publication to PyPI, verify a matching indexed
 FlowProviders release, switch to its exact version, remove the direct
 reference allowance and regenerate the lock.
+
+## Universal provider and access-route setup
+
+Open `/setup/apis` in the browser, or **Settings → Provider setup** in the native
+desktop, to inspect the provider catalogue from the installed FlowProviders
+package. The pinned 0.2.0 catalogue contains **135 provider profiles** and **109
+researched access offers**. These are separate records: several offers can use
+one provider, while a supported provider can have no researched free offer.
+Potbot reads the registry and configuration schemas from the library instead of
+maintaining a second provider allowlist. A missing or incompatible catalogue is
+an installation error, not a reason to silently show only the original providers.
+
+| Route | Setup behavior |
+| --- | --- |
+| Hosted API, including specialist image, audio, video and 3D services | Shows the credential and any required account/client options declared by the library. |
+| Official MCP | Shows its official endpoint, account-access guidance and credential setup. Connecting and activating it remain explicit MCP actions. |
+| Gradio demo, local runtime or compute bridge | Requires the operator's endpoint and any declared endpoint name; credentials are optional where the schema permits. Setup does not provision a server or download a model. |
+| Consumer web app or official desktop client | Keeps the access link, capabilities and entitlement guidance visible. An empty configuration schema does not offer an API-key form. |
+| Unverified, unavailable or retired offer | Retains its status and constraints so catalogue presence cannot imply working access. |
+
+Required fields are checked before saving. Secrets are stored under
+`providers.<provider-id>` and public connection options under
+`provider_options.<provider-id>` in the same operator credential profile's native
+OS vault. The public options record contains only schema-approved nonsecret
+fields. Neither record is written to a plaintext settings file. Managed Windows
+WSL installations use the existing authenticated parent-keystore connection and
+Windows DPAPI custody for both records. Setup responses never include stored
+secret values. An explicit environment credential takes precedence and is not
+automatically copied into the vault.
+
+Browsing the inventory and saving configuration make no inference request.
+Connectivity checks use only a registered metadata operation when one is
+available; a route without such an operation keeps its documented access
+guidance. Configuration completeness is distinct from successful authentication,
+account entitlement and live service availability. A saved credential never
+changes prompt-disclosure policy, model/rate rules or coding qualification.
+
+The MCP discovery workbench lists the five library MCP profiles: `recraft-mcp`,
+`meshy-mcp`, `tripo-mcp`, `leonardo-mcp` and `ideogram-mcp`, with links to their
+setup and official documentation. This available list comes from provider
+profiles, not the access-offer list. It does not automatically install, connect,
+discover tools from or activate a server. An MCP access token belongs to the
+official account flow; a REST API key or a consumer web session is not silently
+substituted for it.
+
+The existing hosted text transport still supports its five built-in identities
+and explicitly registered `compatible-*` services. Universal configuration does
+not add new identities to that transport or authorize media/tool execution.
+Additional text services use the compatible-service policy and qualification
+path below. Consumer free allowances, official MCP balances, developer API
+credits and cloud-compute grants retain their distinct scopes. The bundled
+offer descriptions are research metadata, not a live balance check or a promise
+that an API request is free.
 
 ## API surfaces
 
@@ -91,8 +144,9 @@ EvoLink's changing account catalogue supplies the model identifiers, including
 models released after this Potbot version. The implementation has no fixed list
 of supported text model names. Image, audio, video, moderation and embedding
 entries remain visible in the inventory, but their specialized generation
-endpoints are not exposed as reasoning or coding inference. This increment
-implements text reasoning/coding transports; it does not implement media jobs.
+endpoints are not exposed as reasoning or coding inference. Potbot's hosted
+reasoning/coding transport handles text; the universal setup inventory does not
+add media-job execution.
 
 Model selection also requires the operator's outbound disclosure policy and
 configured model/rate rules. Catalogue discovery alone grants no right to send a
@@ -193,7 +247,7 @@ route. A later review can still block execution without changing the report.
 
 ## Credentials and outbound requests
 
-The injected resolver receives only one of these references:
+The existing built-in hosted text transport resolves these references:
 
 ```text
 secret://providers/anthropic

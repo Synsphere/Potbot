@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { UUID } from "../../../lib/operation-workbench.ts";
 import { mcpBindingSelection } from "../../../lib/mcp-discovery-client.ts";
 import McpDiscoveryWorkbench from "./McpDiscoveryWorkbench.tsx";
+import AvailableMcpProviders from "./AvailableMcpProviders.tsx";
 import styles from "../../skills/skills.module.css";
 
 type Workspace = { id: string; name: string };
@@ -30,13 +31,13 @@ export default function McpDiscoveryPage() {
   }, []);
   const query = workspaceId ? `?workspace=${encodeURIComponent(workspaceId)}` : "";
   return <main className={styles.shell}><header className={styles.header}><a className={styles.back} href={`/discover${query}`}>← Capability discovery</a>
-    <div className={styles.eyebrow}>POTBOT / LIVE MCP CATALOGUES</div><h1>Inspect an admitted MCP installation</h1>
-    <p>Review the retained tools, resources and prompts advertised by an exact installed binding. Reconcile changes through the configured host and keep every reference tied to its current schema and expiry.</p>
+    <div className={styles.eyebrow}>POTBOT / MCP PROVIDERS AND CATALOGUES</div><h1>Browse MCP providers and installations</h1>
+    <p>Configure an available provider, then review the tools, resources and prompts advertised by an admitted installation. Reconcile changes through the configured host and keep every reference tied to its current schema and expiry.</p>
     <nav className={styles.links} aria-label="Related workspace controls"><a href={`/discover/mcp/qualification${query}`}>MCP task qualification ↗</a><a href={`/discover${query}`}>Registry discovery ↗</a><a href={`/tools${query}`}>Operations and controlled checks ↗</a><a href="/setup/operator">Operator health ↗</a></nav></header>
     <div className={styles.toolbar}><label>Workspace<select value={workspaceId} onChange={event => {
       setWorkspaceId(event.target.value); setInitialBindingId(null); setNotice(""); const url = new URL(window.location.href); url.searchParams.set("workspace", event.target.value); url.searchParams.delete("binding"); window.history.replaceState(null, "", url);
     }}><option value="" disabled>Select workspace</option>{workspaces.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label><span className={styles.help}>Bindings and retained catalogue observations belong to this workspace and authenticated principal.</span></div>
-    {notice && <p className={styles.status} role="status">{notice}</p>}{workspaceId && <McpDiscoveryWorkbench key={workspaceId} workspaceId={workspaceId} initialBindingId={initialBindingId} />}
+    {notice && <p className={styles.status} role="status">{notice}</p>}{workspaceId && <><AvailableMcpProviders key={`available:${workspaceId}`} workspaceId={workspaceId} /><section className={styles.section} aria-label="Admitted MCP installations"><McpDiscoveryWorkbench key={workspaceId} workspaceId={workspaceId} initialBindingId={initialBindingId} /></section></>}
     <footer className={styles.footer}><span>Advertised schemas describe capabilities. Existing admission and task grants govern their use.</span><a href={`/tools${query}`}>Inspect operation eligibility ↗</a></footer>
   </main>;
 }
