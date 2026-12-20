@@ -50,14 +50,56 @@ SERVICE_CREDENTIAL_NAMES = (
 _NAMES = {"postgres.application", "postgres.admin", *SERVICE_CREDENTIAL_NAMES}
 
 
-def _is_compatible_credential(name: str) -> bool:
+def _is_provider_credential(name: str) -> bool:
+    from flowproviders import get_provider
+    from flowproviders.configuration import configuration_schema
+
     from potbot.models.compatible_services import is_compatible_provider
 
-    return name.startswith("providers.") and is_compatible_provider(name.removeprefix("providers."))
+    if not name.startswith("providers."):
+        return False
+    provider = name.removeprefix("providers.")
+    if is_compatible_provider(provider):
+        return True
+    try:
+        spec = get_provider(provider)
+        return spec.id == provider and any(field.secret for field in configuration_schema(provider))
+    except InvalidInputError:
+        return False
+
+
+def _is_provider_options(name: str) -> bool:
+    from potbot.provider_routes import option_account
+
+    if not name.startswith("provider_options."):
+        return False
+    try:
+        return option_account(name.removeprefix("provider_options.")) == name
+    except InvalidInputError:
+        return False
+
+
+def service_credential_names() -> tuple[str, ...]:
+    """Include installed configurable routes without treating web logins as API keys."""
+    from flowproviders import list_providers
+    from flowproviders.configuration import configuration_schema
+
+    return tuple(
+        sorted(
+            {
+                *SERVICE_CREDENTIAL_NAMES,
+                *(
+                    "providers." + spec.id
+                    for spec in list_providers()
+                    if any(field.secret for field in configuration_schema(spec.id))
+                ),
+            }
+        )
+    )
 
 
 def _validate_service_credential(name: str) -> None:
-    if name not in SERVICE_CREDENTIAL_NAMES and not _is_compatible_credential(name):
+    if name not in SERVICE_CREDENTIAL_NAMES and not _is_provider_credential(name):
         raise InvalidInputError("Unknown service credential name.")
 
 
@@ -187,7 +229,8 @@ class CredentialStore:
             name not in _NAMES
             and not _MCP_TOKEN_NAME.fullmatch(name)
             and not _REMOTE_SSH_NAME.fullmatch(name)
-            and not _is_compatible_credential(name)
+            and not _is_provider_credential(name)
+            and not _is_provider_options(name)
         ):
             raise InvalidInputError("Unknown credential name.")
         return f"{self.profile}:{name}"
@@ -210,6 +253,7 @@ class CredentialStore:
         account = self._account(name)
         if not isinstance(value, str) or not value or len(value) > 4096 or "\x00" in value:
             raise InvalidInputError("Credential value is empty or outside the supported bound.")
+        self._check_provider_options(name, value)
         try:
             backend = self._backend()
             backend.set_password(SERVICE_NAME, account, value)
@@ -230,6 +274,7 @@ class CredentialStore:
         account = self._account(name)
         if self.get(name) is None:
             return False
+        self._check_provider_options(name)
         try:
             backend = self._backend()
             backend.delete_password(SERVICE_NAME, account)
@@ -242,6 +287,25 @@ class CredentialStore:
                 "Credential removal was not confirmed by the OS vault."
             ) from None
         return True
+
+    def _check_provider_options(self, name: str, replacement: str | None = None) -> None:
+        """CLI rotation/removal must not make a hidden credential public later."""
+        if not name.startswith("providers."):
+            return
+        provider = name.removeprefix("providers.")
+        if not _is_provider_options("provider_options." + provider):
+            return
+        from potbot.provider_routes import load_options, validate_public_secrecy
+
+        try:
+            options = load_options(provider, self)
+            previous = self.get(name)
+            secrets = tuple(value for value in (previous, replacement) if value is not None)
+            validate_public_secrecy(options, secrets)
+        except InvalidInputError:
+            raise InvalidInputError(
+                "Repair public provider configuration before changing its credential."
+            ) from None
 
     def status(self) -> dict[str, object]:
         return {
@@ -502,7 +566,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             result = {
                 "profile": store.profile,
                 "configured": {
-                    name: store.get(name) is not None for name in SERVICE_CREDENTIAL_NAMES
+                    name: store.get(name) is not None for name in service_credential_names()
                 },
             }
         elif args.command in {"api-show", "setup-show"}:

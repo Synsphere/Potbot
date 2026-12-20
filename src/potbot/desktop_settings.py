@@ -297,6 +297,10 @@ def create_settings_widget(
             self.configure_inventory.setObjectName("configureLocalInventory")
             self.configure_inventory.clicked.connect(self._open_inventory_configuration)
             inventory_layout.addWidget(self.configure_inventory)
+            self.configure_providers = QPushButton("Providers and access routes…")
+            self.configure_providers.setObjectName("configureProviderRoutes")
+            self.configure_providers.clicked.connect(self._open_provider_configuration)
+            inventory_layout.addWidget(self.configure_providers)
             self.inventory_filter = QComboBox()
             self.inventory_filter.setObjectName("inventoryFilter")
             self.inventory_filter.setAccessibleName("Inventory filter")
@@ -1042,6 +1046,27 @@ def create_settings_widget(
             self._controls()
             dialog.open()
 
+        def _open_provider_configuration(self) -> None:
+            if self._busy or self._mutating or not self._principal:
+                return
+            from potbot.desktop_provider_settings import create_provider_dialog
+
+            dialog = create_provider_dialog(self, self._client(), self._principal)
+            self.provider_configuration_dialog = dialog
+            self._mutating = True
+            self.mutationBusy.emit(True)
+            self.target.currentIndexChanged.connect(dialog.invalidate_scope)
+
+            def released(_result: int) -> None:
+                self.target.currentIndexChanged.disconnect(dialog.invalidate_scope)
+                self._mutating = False
+                self.mutationBusy.emit(False)
+                self._controls()
+
+            dialog.finished.connect(released)
+            self._controls()
+            dialog.open()
+
         def _open_inventory_configuration(self) -> None:
             if self._busy or self._mutating or not self._principal:
                 return
@@ -1169,6 +1194,7 @@ def create_settings_widget(
             self.live_configuration.setEnabled(available and not self._busy and not self._mutating)
             self.live_nodes.setEnabled(available and not self._busy and not self._mutating)
             self.remote_setup.setEnabled(available and not self._busy and not self._mutating)
+            self.configure_providers.setEnabled(available and not self._busy and not self._mutating)
             self.configure_inventory.setEnabled(
                 available
                 and not self._busy

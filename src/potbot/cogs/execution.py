@@ -67,6 +67,8 @@ def execution_cog_snapshot(
     grpc_read: bool = False,
     python_profile: bool = False,
     pixelcue: bool = False,
+    stemlab: bool = False,
+    rastermoves: bool = False,
 ) -> SynSnapshot:
     from potbot.cogs.debugger import debugger_cog_snapshot
     from potbot.cogs.registry import _type, builtin_cog_snapshot
@@ -123,6 +125,18 @@ def execution_cog_snapshot(
         visual = pixelcue_schemas()
         wire_schemas.update(visual)
         refs += tuple(visual)
+    if stemlab:
+        from potbot.tools.stemlab_cog import schemas as stemlab_schemas
+
+        audio = stemlab_schemas()
+        wire_schemas.update(audio)
+        refs += tuple(audio)
+    if rastermoves:
+        from potbot.tools.rastermoves_cog import schemas as rastermoves_schemas
+
+        raster = rastermoves_schemas()
+        wire_schemas.update(raster)
+        refs += tuple(raster)
     for ref in refs:
         types.append(
             replace(
@@ -178,7 +192,11 @@ def execution_cog_snapshot(
     return replace(
         base,
         source_label=(
-            "potbot-execution-pixelcue-v1"
+            "potbot-execution-rastermoves-v1"
+            if rastermoves
+            else "potbot-execution-stemlab-v1"
+            if stemlab
+            else "potbot-execution-pixelcue-v1"
             if pixelcue
             else "potbot-execution-queue-transport-v1"
             if queue_transport
@@ -208,6 +226,8 @@ def execution_ember_bundle(
     grpc_read: bool = False,
     python_profile: bool = False,
     pixelcue: bool = False,
+    stemlab: bool = False,
+    rastermoves: bool = False,
 ) -> EmberContractBundle:
     from potbot.cogs.tool_contracts import contract_ember_bundle
 
@@ -222,6 +242,8 @@ def execution_ember_bundle(
             grpc_read=grpc_read,
             python_profile=python_profile,
             pixelcue=pixelcue,
+            stemlab=stemlab,
+            rastermoves=rastermoves,
         ),
         _installed=EXECUTION_COGS,
         _cog_type=WORK_COG,

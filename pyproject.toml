@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "potbot"
-version = "0.5.0.dev35"
+version = "0.5.0.dev36"
 description = "Foundation for an evidence-driven, multi-model coding agent"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "FlowProviders @ https://github.com/kieransimkin/FlowProviders/archive/4d047ae753f079b268d5cd60cfd61aac9e5dd911.tar.gz#sha256=48c9c0bbd7fab0e3a88a2c9266ffbbbaddeba5ed70d4633b1663b070287b4315",
+    "FlowProviders @ https://github.com/kieransimkin/FlowProviders/archive/2590b7b6a71e90684e52629e5edafb5b00a70d5c.tar.gz#sha256=e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
     "danceflow-vibeflow==0.3.0",
 ]
 
@@ -63,7 +63,7 @@ dev = [
 ]
 
 [tool.hatch.metadata]
-# Include the verified FlowProviders 0.1.0 source in GitHub preview requirements.
+# Include the verified FlowProviders 0.2.0 source in GitHub preview requirements.
 allow-direct-references = true
 
 [tool.hatch.build]

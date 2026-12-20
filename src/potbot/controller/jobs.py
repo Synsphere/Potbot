@@ -676,6 +676,12 @@ class JobService:
                 if old["job_type"] == COG_JOB:
                     raise StateMismatchError("A native Cog dispatch cannot be repeated.")
                 return _public(old)
+            if lease.operation_check_id is not None:
+                from potbot.controller.workflow_routes import validate_workflow_dispatch
+
+                validate_workflow_dispatch(
+                    self.database, context, conn, lease.job_id, self.task_execution_artifacts
+                )
             if cog_model_deployment is not None and old["job_type"] != COG_JOB:
                 raise ScopeDeniedError("Only a native Cog can dispatch an installed model.")
             decision = None

@@ -11,9 +11,13 @@ from uuid import UUID, uuid4
 import pytest
 
 from potbot.controller.model_route_bindings import worker_admission_identity
-from potbot.controller.reasoning_step_selection import WORKFLOW_STEP
+from potbot.controller.reasoning_route_report import reasoning_routes
+from potbot.controller.reasoning_step_selection import WORKFLOW_STEP, step_scope, workload_digest
 from potbot.controller.routed_reasoning import RoutedReasoning
+from potbot.domain.errors import ScopeDeniedError
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.workflow_learning import WorkflowObservation, compare_workflows
+from potbot.models.prompt_compiler import CHECKED_STEP_FEEDBACK
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 from potbot.models.research_step import RESEARCH_EXCERPT, RESEARCH_FACTS, RESEARCH_SUBJECTS
 from tests.integration import test_hosted_gateway as provider
@@ -29,14 +33,13 @@ from tests.integration.test_routed_reasoning import (
     _worker,
     routed,
 )
-from tests.integration.test_verified_synthesis import COUNTS, _plan_for
+from tests.integration.test_verified_synthesis import COUNTS, USB, _plan_for
 
 __all__ = ["routed"]
 pytestmark = pytest.mark.postgres
 
 
-@pytest.mark.parametrize("purpose", ["quality", "usage"])
-def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, purpose):
+def _two_models(request, monkeypatch, profile=None):
     name = "fixture-alternative"
     make_policy = provider.HostedPolicy
 
@@ -45,8 +48,7 @@ def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, 
 
     monkeypatch.setattr(provider, "HostedPolicy", two_models)
     rig = request.getfixturevalue("routed")
-    service = RoutedReasoning(rig.env.db)
-    base = _plan_for(rig, COUNTS)
+    base = _plan_for(rig, COUNTS, context_profile=profile)
     step = base["stages"][2]
     original = step["policy_id"]
     alternative_id = uuid4()
@@ -74,7 +76,7 @@ def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, 
         "role": "synthesizer",
         "variant": ROLE_SCHEMA_VARIANT,
         "output_contract": "json_object_v1",
-        "context_profile": RESEARCH_SUBJECTS,
+        "context_profile": profile or RESEARCH_SUBJECTS,
     }
     rig.routing.create(
         rig.actor,
@@ -92,6 +94,14 @@ def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, 
     accept(rig)
     rig.routing.transition(rig.actor, alternative_id, expected_epoch=1, stage="shadow")
     step["fallbacks"] = [{"policy_id": str(alternative_id), "request": alt_request}]
+    return rig, base, name, alternative_id, target
+
+
+@pytest.mark.parametrize("purpose", ["quality", "usage"])
+def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, purpose):
+    rig, base, name, alternative_id, target = _two_models(request, monkeypatch)
+    service = RoutedReasoning(rig.env.db)
+    original = base["stages"][2]["policy_id"]
     workspace_step = {
         "schema": WORKFLOW_STEP,
         "workflow_revision": "a" * 64,
@@ -174,7 +184,14 @@ def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, 
                     "first_total": 30,
                     "selected_total": 18,
                 }
+            frozen = reasoning_routes(rig.env.db, rig.actor, run)
+            assert frozen["workflow_step"]["skill_revision"] == "d" * 64
+            final = frozen["stages"][2]
+            assert final["reason"] == expected_reason
+            if expected_reason == "lower_reported_tokens":
+                assert final["usage_comparison"] == selected["learning"]["usage_comparison"]
             assert complete(run)["state"] == "completed"
+            assert reasoning_routes(rig.env.db, rig.actor, run) == frozen
         assert len(rig.requests) == 15 and len(final_requests) == 5
         return
 
@@ -224,6 +241,23 @@ def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, 
         original: {"passed": 0, "failed": 2},
         str(alternative_id): {"passed": 2, "failed": 0},
     }
+    frozen = reasoning_routes(rig.env.db, rig.actor, chosen)
+    assert frozen["workflow_step"]["step_id"] == "venue-status"
+    assert "Source for task" not in json.dumps(frozen)
+    assert [stage["role"] for stage in frozen["stages"]] == list(ROLES)
+    assert [stage["selected"]["model"] for stage in frozen["stages"]] == [
+        "fixture-model",
+        "fixture-model",
+        name,
+    ]
+    last = frozen["stages"][2]
+    assert last["reason"] == "verified_alternative"
+    assert last["selected"]["runtime_sha256"] == target["runtime_identity_sha256"]
+    assert last["selected"]["comparable_tasks"] == {"passed": 2, "failed": 0}
+    assert [alt["policy_id"] for alt in last["fallbacks"]] == [original]
+    assert last["fallbacks"][0]["comparable_tasks"] == {"passed": 0, "failed": 2}
+    with pytest.raises(ScopeDeniedError):
+        reasoning_routes(rig.env.db, rig.reviewer, chosen)
     assert complete(chosen)["state"] == "completed"
     assert (
         len(rig.requests) == 15
@@ -247,7 +281,153 @@ def test_normal_jobs_sample_and_prefer_a_model_and_recipe(request, monkeypatch, 
         _queue_current_stage(rig, changed, role)
         _worker(rig, "succeeded")
         assert _advance(rig, changed)["state"] == "active"
+    before_review = reasoning_routes(rig.env.db, rig.actor, changed)
     accept(rig)
     blocked = _advance(rig, changed)
+    assert reasoning_routes(rig.env.db, rig.actor, changed) == before_review
     assert (blocked["state"], blocked["error_code"]) == ("blocked", "route_unavailable")
     assert len(rig.requests) == 17 and len(final_requests) == 5
+
+
+def test_repeated_workflow_corrections_against_matched_controls(request, monkeypatch):
+    rig, adaptive, alternative, _, _ = _two_models(request, monkeypatch, CHECKED_STEP_FEEDBACK)
+    plans = {
+        "no_memory": _plan_for(rig, COUNTS),
+        "fixed_route": _plan_for(rig, COUNTS, context_profile=CHECKED_STEP_FEEDBACK),
+        "adaptive": adaptive,
+    }
+    wire = provider.wire
+    sent = []
+
+    def response():
+        req = rig.requests[-1]
+        packet = _fixture_packet(req)
+        model = json.loads(req.content)["model"]
+        context = packet["context"]
+        if "critiques" in context:
+            check = context["answer_check"]
+            focus = context.get("checked_step_focus")
+            # First case is easy, cases 3 and 5 require a reminder. Later drift
+            # defeats even the reminded primary. Inputs never identify the arm.
+            size = check["values"].count("ready")
+            correct = model == alternative or size == 1 or (size in (3, 5) and focus == "counts")
+            counts = Counter(check["values"]) if correct else {}
+            answer = {"counts": {label: counts.get(label, 0) for label in check["labels"]}}
+            sent.append((model, focus))
+        elif "branches" in context:
+            answer = _critique(packet)
+        else:
+            answer = PROPOSALS
+        return wire((json.dumps(answer),), usage=(6 if model == alternative else 12, 3)).replace(
+            b"fixture-model", model.encode()
+        )
+
+    monkeypatch.setattr(provider, "wire", response)
+    observations = {key: [] for key in plans}
+    for arm, base in plans.items():
+        for size in range(1, 11):
+            plan = _new_task(rig, base)
+            stage = plan["stages"][2]
+            episode = stage["request"]["episode_id"]
+            for fallback in stage.get("fallbacks", []):
+                fallback["request"]["episode_id"] = episode
+            plan["answer_check"] = {
+                "kind": "counts",
+                "labels": ["ready", "held"],
+                "values": ["ready"] * size + ["held"],
+            }
+            plan["evidence"] = [{"schema": RESEARCH_FACTS, "facts": plan["answer_check"]}]
+            plan["workflow_step"] = {
+                "schema": WORKFLOW_STEP,
+                "workflow_revision": "a" * 64,
+                "skill_revision": "b" * 64,
+                "step_id": "venue-status",
+            }
+            run = uuid4()
+            service = RoutedReasoning(rig.env.db)
+            frozen = service.start(rig.actor, run, plan)
+            history = frozen["step_history"][2]
+            if arm == "adaptive" and size >= 8:
+                reason = frozen["model_choices"]["synthesizer"]["learning"]["reason"]
+                assert reason == ("comparison_trial" if size < 10 else "verified_alternative")
+            for role in ROLES:
+                queued = _queue_current_stage(rig, run, role)
+                _worker(rig, "succeeded")
+                result = _advance(rig, run)
+            model, focus = sent[-1]
+            assert model == (alternative if arm == "adaptive" and size >= 8 else "fixture-model")
+            assert focus == history["verification_focus"]
+            if size <= 6:
+                assert focus == ("counts" if arm != "no_memory" and size in (3, 5) else None)
+            passed = result["benchmark_case"]["fact_passed"]
+            assert (result["state"], result["error_code"]) == (
+                ("completed", None) if passed else ("blocked", "answer_check_failed")
+            )
+            if passed:
+                assert (
+                    service.result(rig.actor, run)["semantic_correctness"]
+                    == "verified_against_frozen_records"
+                )
+            with rig.env.db.transaction(rig.actor) as conn:
+                # Match every charge, including the unsuccessful syntheses, to
+                # actual provider reports. Estimated money is never a token count.
+                usage = conn.execute(
+                    """
+                    SELECT CASE WHEN i.result->'usage'->>'origin'='provider_reported'
+                        AND i.result->'usage'->'total_tokens'=u.amounts->'tokens'
+                        THEN u.amounts->'tokens' END AS tokens
+                    FROM hosted_invocations i JOIN budget_usage u
+                      ON u.workspace_id=i.workspace_id AND u.reservation_id=i.reservation_id
+                    WHERE u.workspace_id=%s AND u.episode_id=%s AND i.status='completed'
+                    """,
+                    (rig.actor.workspace_id, UUID(episode)),
+                ).fetchall()
+            assert len(usage) == 3 and all(row["tokens"] is not None for row in usage)
+            observations[arm].append(
+                WorkflowObservation(
+                    episode=UUID(episode),
+                    workload=workload_digest(plan),
+                    scope=content_hash([step_scope(plan, i) for i in range(3)]),
+                    decision=UUID(queued["decision_id"]),
+                    previous_failure=UUID(history["last_graded_decision"]) if focus else None,
+                    completed_stages=len(result["completed"]),
+                    verdict=passed,
+                    reported_tokens=tuple(row["tokens"] for row in usage),
+                )
+            )
+            if arm == "adaptive" and size == 2:
+                unrelated = _new_task(rig, plans["fixed_route"])
+                unrelated["stages"][2]["policy_id"] = stage["policy_id"]
+                unrelated["answer_check"] = USB
+                other = service.start(rig.actor, uuid4(), unrelated)
+                assert other["step_history"][2]["verification_focus"] is None
+
+    report = compare_workflows(**observations)
+    assert len(rig.requests) == 90 and len(sent) == 30
+    assert report["arms"] == {
+        "no_memory": {
+            "attempted": 10,
+            "verified": 1,
+            "verified_corrections": 0,
+            "reported_tokens": 450,
+        },
+        "fixed_route": {
+            "attempted": 10,
+            "verified": 3,
+            "verified_corrections": 2,
+            "reported_tokens": 450,
+        },
+        "adaptive": {
+            "attempted": 10,
+            "verified": 6,
+            "verified_corrections": 2,
+            "reported_tokens": 432,
+        },
+    }
+    for control, gains in [("no_memory", 5), ("fixed_route", 3)]:
+        assert report["adaptive_vs"][control] == {
+            "gains": gains,
+            "regressions": 0,
+            "token_delta": 18,
+            "resource_benefit": True,
+        }

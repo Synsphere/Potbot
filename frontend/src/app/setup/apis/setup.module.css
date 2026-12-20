@@ -15,7 +15,7 @@
 .card { background:#0f1b2c; border:1px solid #31465f; padding:24px; border-radius:18px; box-shadow:0 16px 40px #0003; }
 .cardHead { display:flex; justify-content:space-between; gap:18px; align-items:start; }
 .card h2 { margin:7px 0; font-size:21px; }
-.pill { white-space:nowrap; background:#203952; border:1px solid #50748e; padding:5px 9px; border-radius:20px; font-size:12px; color:#bde6fc; }
+.pill { background:#203952; border:1px solid #50748e; padding:5px 9px; border-radius:20px; font-size:12px; color:#bde6fc; }
 .subtle { color:#99aec9; font-size:13px; min-height:36px; overflow-wrap:anywhere; }
 .card label { display:block; color:#d5e2f0; margin:16px 0 7px; }
 .secretLine { display:flex; gap:6px; }
@@ -27,3 +27,23 @@
 .actions button.danger { border-color:#a06161; color:#f9c6c6; background:#342331; }
 .card button:disabled { opacity:.46; cursor:not-allowed; }
 .footer { max-width:1080px; margin:36px auto; color:#9eb3ce; font-size:13px; line-height:1.6; }
+.filters { margin-top:16px; }
+.filters label:first-child { flex:1; min-width:200px; }
+.toolbar input, .field input, .field select { box-sizing:border-box; width:100%; min-width:0; padding:11px 12px; background:#091425; color:#e8eef7; border:1px solid #526580; border-radius:9px; }
+.toolbar button, .empty button { border:1px solid #60728b; border-radius:9px; color:#e9f2fb; background:#193451; padding:11px 14px; cursor:pointer; }
+.field input:disabled, .field select:disabled { opacity:.65; }
+.field input:focus-visible, .field select:focus-visible, .toolbar input:focus-visible, .toolbar button:focus-visible, .routes summary:focus-visible, .links a:focus-visible { outline:2px solid #80d1f5; outline-offset:3px; }
+.field small { display:block; margin-top:6px; }
+.help { color:#aebfd3; font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+.notes { color:#c5d4e5; line-height:1.65; font-size:14px; }
+.capabilities { color:#9dcbe1; font-size:12px; line-height:1.6; }
+.links { display:flex; flex-wrap:wrap; gap:10px 16px; margin:14px 0; }
+.links a, .routes a { color:#8bd7f3; font-size:13px; overflow-wrap:anywhere; }
+.routes { padding:12px; border:1px solid #3a5169; border-radius:9px; margin-top:16px; }
+.routes summary { cursor:pointer; color:#c9dfed; font-size:13px; }
+.route { border-top:1px solid #31465f; padding-top:10px; margin-top:12px; }
+.route h3 { font-size:14px; margin:0 0 8px; }
+.route p { color:#adc3d8; font-size:12px; line-height:1.6; }
+.selected { border-color:#8bd7f3; box-shadow:0 0 0 1px #8bd7f3; }
+.empty { grid-column:1/-1; padding:28px; border:1px solid #3a5169; border-radius:12px; }
+@media (max-width:600px) { .toolbar { align-items:stretch; } .toolbar label, .toolbar select { min-width:0; width:100%; } .card { padding:18px; } .cardHead { flex-wrap:wrap; gap:8px; } }

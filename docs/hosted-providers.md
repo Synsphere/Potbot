@@ -25,14 +25,136 @@ USD micro-units per million tokens. Other providers without verified price field
 can use an exact-model, timestamped `PriceBook` rate card. Missing prices remain
 unknown. The directory exposes catalogue pricing separately from conservative
 operator rate ceilings; discovery never modifies the billing or disclosure policy.
-The GitHub preview pins `FlowProviders` 0.1.0 to an
-[immutable source revision](https://github.com/kieransimkin/FlowProviders/tree/4d047ae753f079b268d5cd60cfd61aac9e5dd911).
+The GitHub preview pins `FlowProviders` 0.2.0 to the reviewed
+[merged source revision](https://github.com/kieransimkin/FlowProviders/tree/2590b7b6a71e90684e52629e5edafb5b00a70d5c).
 The wheel requirement includes the archive SHA-256 so installing outside the
 checkout resolves the same source. The normal launcher uses `uv.lock`.
 For development, run `uv sync --locked --extra providers --extra security --dev`.
 Before enabling Potbot publication to PyPI, verify a matching indexed
 FlowProviders release, switch to its exact version, remove the direct
 reference allowance and regenerate the lock.
+
+## Universal provider and access-route setup
+
+Open `/setup/apis` in the browser, or **Settings → Provider setup** in the native
+desktop, to inspect the provider catalogue from the installed FlowProviders
+package. The pinned 0.2.0 catalogue contains **135 provider profiles** and **109
+researched access offers**. These are separate records: several offers can use
+one provider, while a supported provider can have no researched free offer.
+Potbot reads the registry and configuration schemas from the library instead of
+maintaining a second provider allowlist. A missing or incompatible catalogue is
+an installation error, not a reason to silently show only the original providers.
+
+| Route | Setup behavior |
+| --- | --- |
+| Hosted API, including specialist image, audio, video and 3D services | Shows the credential and any required account/client options declared by the library. |
+| Official MCP | Shows its official endpoint, account-access guidance and credential setup. Connecting and activating it remain explicit MCP actions. |
+| Gradio demo, local runtime or compute bridge | Requires the operator's endpoint and any declared endpoint name; credentials are optional where the schema permits. Setup does not provision a server or download a model. |
+| Consumer web app or official desktop client | Keeps the access link, capabilities and entitlement guidance visible. An empty configuration schema does not offer an API-key form. |
+| Unverified, unavailable or retired offer | Retains its status and constraints so catalogue presence cannot imply working access. |
+
+Required fields are checked before saving. Secrets are stored under
+`providers.<provider-id>` and public connection options under
+`provider_options.<provider-id>` in the same operator credential profile's native
+OS vault. The public options record contains only schema-approved nonsecret
+fields. Neither record is written to a plaintext settings file. Managed Windows
+WSL installations use the existing authenticated parent-keystore connection and
+Windows DPAPI custody for both records. Setup responses never include stored
+secret values. An explicit environment credential takes precedence and is not
+automatically copied into the vault.
+
+Browsing the inventory and saving configuration make no inference request.
+Connectivity checks use only a registered metadata operation when one is
+available; a route without such an operation keeps its documented access
+guidance. Configuration completeness is distinct from successful authentication,
+account entitlement and live service availability. A saved credential never
+changes prompt-disclosure policy, model/rate rules or coding qualification.
+
+The MCP discovery workbench lists the five library MCP profiles: `recraft-mcp`,
+`meshy-mcp`, `tripo-mcp`, `leonardo-mcp` and `ideogram-mcp`, with links to their
+setup and official documentation. This available list comes from provider
+profiles, not the access-offer list. It does not automatically install, connect,
+discover tools from or activate a server. An MCP access token belongs to the
+official account flow; a REST API key or a consumer web session is not silently
+substituted for it.
+
+The existing hosted text transport still supports its five built-in identities
+and explicitly registered `compatible-*` services. Universal configuration does
+not add new identities to that transport or authorize media/tool execution.
+Additional text services use the compatible-service policy and qualification
+path below. Consumer free allowances, official MCP balances, developer API
+credits and cloud-compute grants retain their distinct scopes. The bundled
+offer descriptions are research metadata, not a live balance check or a promise
+that an API request is free.
+
+## Run a native provider operation locally
+
+Use `potbot providers` in a trusted operator terminal with the same
+`POTBOT_CREDENTIAL_PROFILE` as setup. The command reads the approved destination
+and credential from that profile. It never adds model grants or agent tools.
+`catalog` reads bundled profiles. `plan` reports whether the adapter has a
+destination. Check the required fields in setup before using it. Only
+`models` and `tools` below contact the provider for discovery.
+
+```sh
+potbot providers catalog --operation image_generation
+potbot providers plan ollama-local
+potbot providers models ollama-local
+potbot providers tools recraft-mcp
+```
+
+```mermaid
+flowchart LR
+    A[Saved profile] --> B[Preview request]
+    B --> C{Approve exact request?}
+    C -->|No| D[Stop locally]
+    C -->|Yes| E[Submit once]
+    E --> F[Save result]
+    F --> G[Poll or cancel by job ID]
+    F --> H[Save selected artifact]
+```
+
+*The approval covers the selected action, profile, public configuration and
+request, including file hashes. Changing any of these requires another preview.*
+
+For example, set the Ollama endpoint in setup, use an installed model name
+from `models`, and save this UTF-8 document as `request.json`.
+
+```json
+{"operation":"chat","model":"qwen2.5-coder:1.5b","inputs":{"prompt":"What is 19 plus 23?"},"parameters":{"max_tokens":16}}
+```
+
+In PowerShell 7, review the input file and destination before the second
+command. Replace `REVIEWED_SHA256` with the approval value from the preview.
+Only proceed if disclosure, any provider charges and tool effects are acceptable.
+An offer in the catalogue cannot establish the price of a particular run.
+
+```powershell
+Get-Content -Raw request.json | potbot providers submit ollama-local
+Get-Content -Raw request.json | potbot providers submit ollama-local --approve-disclosure-and-cost REVIEWED_SHA256 > result.json
+```
+
+For native media and retrieval requests, use the provider's documented
+`operation`, `model`, `inputs` and `parameters`. Each optional `files` entry has a
+plain `filename`, a `mime_type` and inline `base64`. For Firefly, Meshy, Recraft,
+Runway and Tripo, the optional top-level `endpoint` selects a documented path
+within the operation. Firefly image editing requires one, for example
+`/v3/images/fill-async`. The provider controls the allowed paths and the origin
+stays fixed. Gradio models belong in the configured API’s native `data` array.
+For an official MCP call,
+use `tool_call` with `inputs.name` and `inputs.arguments`. Requests accept up to
+64 MiB of JSON, a 16 MiB native response and a timeout of up to 300 seconds.
+See the [native request guide](https://github.com/kieransimkin/FlowProviders/blob/2590b7b6a71e90684e52629e5edafb5b00a70d5c/docs/universal-providers.md).
+
+Keep results private. They can contain prompt material, embedded media or signed
+links. For a pending job, pipe the entire saved result into `poll`, `wait` or
+`cancel` with the same provider ID. Preview and approve each action separately.
+Save each response to a **new** file, including any handle returned after an
+error. Waiting stops after 300 seconds or 100 polls. A cancellation request
+does not establish a refund. Never repeat a submission to recover an uncertain
+job. To save an artifact, pipe a result into `potbot providers download PROVIDER
+0 output.png`. For remote media add `--allow-host` with the exact trusted CDN
+hostname. Downloads omit the provider credential and refuse existing files.
 
 ## API surfaces
 
@@ -91,8 +213,9 @@ EvoLink's changing account catalogue supplies the model identifiers, including
 models released after this Potbot version. The implementation has no fixed list
 of supported text model names. Image, audio, video, moderation and embedding
 entries remain visible in the inventory, but their specialized generation
-endpoints are not exposed as reasoning or coding inference. This increment
-implements text reasoning/coding transports; it does not implement media jobs.
+endpoints are not exposed as reasoning or coding inference. Potbot's hosted
+reasoning/coding transport handles text; the universal setup inventory does not
+add media-job execution.
 
 Model selection also requires the operator's outbound disclosure policy and
 configured model/rate rules. Catalogue discovery alone grants no right to send a
@@ -124,9 +247,76 @@ entries are disabled in the directory, while the generation transport additional
 blocks recognizable dedicated-media names. The cache is advisory metadata, not a
 durable qualification record or a universal classifier for future model names.
 
+## Understand an automatic choice
+
+Open **Jobs & models → Automatic routing** and select **Refresh snapshot**.
+Each row covers one role and difficulty. Read the preferred model and the
+ordered alternatives together. In the example below, both deployments met
+the simple target. The smaller model led on parameter count. For standard
+requests it missed the quality target, so the larger model became the only
+eligible choice. Complex coding still needs more evidence.
+
+![Six routing decisions in the Jobs and models dashboard. Simple reasoning prefers Spruce, standard reasoning prefers Maple and complex coding awaits more tests.](implementation/media/automatic-routing-decisions.png)
+
+*Potbot dashboard running in Qt WebEngine with synthetic models and benchmark
+scores. The names and results illustrate the decision rules.*
+
+The target is a minimum for the lower bound of a 95% Wilson interval.
+Potbot sets the test count in advance so a model can pass with one wrong answer.
+At the default 99%, 95% and 90% targets, this requires 563, 110 and 53
+distinct probes respectively. An incomplete sample cannot qualify.
+A 100% target is unattainable with finite evidence.
+
+The authenticated `GET /v1/potbot/models` response includes
+`data.automatic_routing.decisions[role][difficulty]`. Each entry reports
+the target, required count, preferred choice, fallbacks and counts by
+exclusion reason. A choice's `reason` gives the first ordering criterion
+that separates it from the next eligible model. Runner and loaded memory
+can break a local parameter tie only when every eligible peer in that
+group supplied the corresponding measurements. Use `results` for individual
+measurements and `held` for providers awaiting admission.
+
+This view describes the last scan. The refresh button reads cached results
+without running probes. After 120 seconds without a scan, a fresh read
+reports stale data and clears the choices. Dispatch still checks current
+permissions and deployment identity. Each row covers a broad role and
+difficulty, with no claim about a specific workflow or protected study.
+
+## Explain a checked reasoning run
+
+On the local **Jobs & models** dashboard, connect as the run owner. Under
+**Checked reasoning**, enter the reasoning run ID and select **Inspect choices**.
+Use the ID from the reasoning plan, since each stage has its own job ID.
+
+![Checked reasoning report with three stages. Demo Small was selected for synthesis after two passes and the first choice had two failures. Demo Preview was held.](implementation/media/reasoning-route-report.png)
+
+*Qt WebEngine capture of the dashboard using a synthetic venue-status run.
+Draft and critique each had a single configuration. Synthesis had three
+candidates, two of which were available when the plan started.*
+
+Open **Evidence and identity** to see the runtime, recipe, evaluation and
+review that applied at the start. Comparable grades count tasks that matched
+the step's selection criteria. The broader stage history counts attempts,
+adoptions and completed workflows separately. A decision based on usage
+shows both totals and the number of matched inputs. Reported tokens alone
+cannot establish a monetary saving.
+
+The same report is available through the local authenticated
+`GET /v1/ui/checked-reasoning/{run_id}/routes` endpoint or the CLI.
+
+```sh
+potbot reasoning --workspace-id "$WORKSPACE_ID" --principal-id "$PRINCIPAL_ID" routes "$RUN_ID"
+```
+
+The report uses the saved plan and omits prompts, source material and
+answers. Older runs without a snapshot show unknown choices. The fallback
+order reflects the alternatives available at plan start. Held and canary-only
+candidates appear separately. Inspection never dispatches work or changes a
+route. A later review can still block execution without changing the report.
+
 ## Credentials and outbound requests
 
-The injected resolver receives only one of these references:
+The existing built-in hosted text transport resolves these references:
 
 ```text
 secret://providers/anthropic

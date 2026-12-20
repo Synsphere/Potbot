@@ -4,6 +4,7 @@ import { sessionCookie } from '../src/lib/server/security.ts';
 import { mcpDiscoveryRoute } from '../src/lib/server/mcp-discovery.ts';
 import { GET, POST } from '../src/app/api/ui/mcp-discovery/[...path]/route.ts';
 import { workspaceId as w, principalId as p, bindingId, other, scope, binding, tool, resource, requested, wire, page, decision, hash } from './mcp-discovery-fixtures.mjs';
+import { availableProvider, availableProviders } from './mcp-provider-fixtures.mjs';
 
 const auth = { password: 'operator-password-very-long', signingKey: 'a'.repeat(64), publicOrigin: 'http://localhost:3100' }, cookie = sessionCookie(auth).split(';')[0];
 const env = { POTBOT_UI_PASSWORD: auth.password, POTBOT_UI_COOKIE_SECRET: auth.signingKey, POTBOT_UI_PUBLIC_ORIGIN: auth.publicOrigin,
@@ -50,6 +51,22 @@ test('MCP BFF constrains retained observations and exact decisions to scoped fix
     for (const [path, value] of [[`bindings/${bindingId}`, wire.binding], [`bindings/${bindingId}/entries`, wire.entries], ['attempts', wire.attempts], [`attempts/${requested.id}`, wire.requestedAttempt], [`bindings/${bindingId}/entries/${tool.id}/reference`, wire.reference]]) {
       globalThis.fetch = async (_url, options) => { assert.equal(options.headers['X-Potbot-Setup-Token'], undefined); return Response.json(value); };
       assert.deepEqual(await (await GET(request(), params(path))).json(), value, path);
+    }
+  });
+
+  await t.test('available providers are a passive independent catalogue with no installation or OAuth authority', async () => {
+    let calls = 0;
+    globalThis.fetch = async (url, options) => {
+      calls++; assert.equal(url, 'http://127.0.0.1:8765/v1/ui/mcp-discovery/available');
+      assert.equal(options.method, 'GET'); assert.equal(options.headers['X-Potbot-Setup-Token'], undefined);
+      return Response.json({ ...availableProviders, token: 'PRIVATE', providers: [{ ...availableProvider, accessToken: 'PRIVATE', installed: true }] });
+    };
+    const response = await GET(request(), params('available'));
+    assert.equal(response.status, 200); assert.deepEqual(await response.json(), availableProviders); assert.equal(calls, 1);
+    for (const query of ['?limit=1', '?endpoint=https://evil.example', '?provider=future-mcp']) assert.equal((await GET(request('GET', undefined, { query }), params('available'))).status, 400);
+    assert.equal((await POST(request('POST', decision), params('available'))).status, 400); assert.equal(calls, 1);
+    for (const value of [{ ...availableProviders, workspaceId: other }, { ...availableProviders, providers: [{ ...availableProvider, executable: true }] }]) {
+      globalThis.fetch = async () => Response.json(value); assert.equal((await GET(request(), params('available'))).status, 502);
     }
   });
 

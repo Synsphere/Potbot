@@ -29,12 +29,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "864d0f9425b2bd2d229e313ded5988e62b2d0ab045ead5a65411ff07d89a3b4e",
-      "bytes": 39753,
+      "sha256": "23632a8ed45c9c12b0783564a71c7ae1d3c564125d4effa5a93ac26b3ce72601",
+      "bytes": 40310,
       "kind": "narrative_text",
-      "text_sha256": "864d0f9425b2bd2d229e313ded5988e62b2d0ab045ead5a65411ff07d89a3b4e",
-      "characters": 39749,
-      "lines": 653,
+      "text_sha256": "23632a8ed45c9c12b0783564a71c7ae1d3c564125d4effa5a93ac26b3ce72601",
+      "characters": 40306,
+      "lines": 665,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -293,12 +293,12 @@
     },
     {
       "path": "docs/hosted-providers.md",
-      "sha256": "1adb09ca21d8d95c7353f5ed7d5dcb7fc1e783c7e24975b2697c82bb6cf3f507",
-      "bytes": 16782,
+      "sha256": "47fd68382ba2e661a2eeaa9ded3a5bfeae1420c97e59bdfb90e6cf8a8ee7023a",
+      "bytes": 27831,
       "kind": "narrative_text",
-      "text_sha256": "1adb09ca21d8d95c7353f5ed7d5dcb7fc1e783c7e24975b2697c82bb6cf3f507",
-      "characters": 16780,
-      "lines": 273,
+      "text_sha256": "47fd68382ba2e661a2eeaa9ded3a5bfeae1420c97e59bdfb90e6cf8a8ee7023a",
+      "characters": 27823,
+      "lines": 463,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -1350,6 +1350,13 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/implementation/media/automatic-routing-decisions.png",
+      "sha256": "ea33e076fe9890394ab2923826457b71a0550e9dd15122397828474d33a8c7c3",
+      "bytes": 86847,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
       "path": "docs/implementation/media/device-debug-control-plan.svg",
       "sha256": "8a03442b17db8213f07730c72d21c18913ff782ff67b6f17248eb7238e72fbb1",
       "bytes": 3276,
@@ -1474,6 +1481,34 @@
       "path": "docs/implementation/media/r7-3-o-prepared-workflow-facts.png",
       "sha256": "0f5345488ee51a144f5bef1b9d5b499be025f0891fbfd2f7134c4e5983a6df3d",
       "bytes": 35916,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/rastermoves-output.mp4",
+      "sha256": "a8adec8ec9f335c2b9e1bafa356888c532ce4b7798686f078a9db982f49aa42a",
+      "bytes": 26060,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/rastermoves-output.png",
+      "sha256": "3c4e8d8fc537c70058c3cfa4e61467e8e8f9d6e3c074ca53ca7ac7adb2eb9a06",
+      "bytes": 722,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/rastermoves-source.png",
+      "sha256": "1359cd9edd1590e80c133ef1571c98f09319031b2eb547bc6b62c8dc14c358c7",
+      "bytes": 353,
+      "kind": "media",
+      "interpretation": "asset_identity_only"
+    },
+    {
+      "path": "docs/implementation/media/reasoning-route-report.png",
+      "sha256": "b0ba80857e64a610cd7b7235687ce8b5697d61765bfed0ded5e0c44a984f163c",
+      "bytes": 42091,
       "kind": "media",
       "interpretation": "asset_identity_only"
     },
@@ -2026,12 +2061,12 @@
     },
     {
       "path": "docs/implementation/r7-4-m-bounded-canary.md",
-      "sha256": "41b649887c8f206ffc38cb2bc0e3aa5a3c5e9eda6ba5e13a8c548bf0188782c6",
-      "bytes": 3032,
+      "sha256": "889a3e49204cae738d526ad9a840f0dcd9827c610ed34391b88ec2cc7b0d8ba0",
+      "bytes": 6044,
       "kind": "narrative_text",
-      "text_sha256": "41b649887c8f206ffc38cb2bc0e3aa5a3c5e9eda6ba5e13a8c548bf0188782c6",
-      "characters": 3028,
-      "lines": 25,
+      "text_sha256": "889a3e49204cae738d526ad9a840f0dcd9827c610ed34391b88ec2cc7b0d8ba0",
+      "characters": 6040,
+      "lines": 54,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2486,12 +2521,12 @@
     },
     {
       "path": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "sha256": "f2cb512ed979671213218921cd791122b8137a9b49c75ef47ab67ad99e4cea94",
-      "bytes": 23835,
+      "sha256": "bc00ae782398582453044af3ad2628c5dc8a69af3f4ecf31e08b988386c76c26",
+      "bytes": 25899,
       "kind": "narrative_text",
-      "text_sha256": "f2cb512ed979671213218921cd791122b8137a9b49c75ef47ab67ad99e4cea94",
-      "characters": 23815,
-      "lines": 335,
+      "text_sha256": "bc00ae782398582453044af3ad2628c5dc8a69af3f4ecf31e08b988386c76c26",
+      "characters": 25839,
+      "lines": 375,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -3013,12 +3048,12 @@
     },
     {
       "path": "docs/pixelcue-tool.md",
-      "sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
-      "bytes": 16793,
+      "sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
+      "bytes": 18232,
       "kind": "narrative_text",
-      "text_sha256": "49dc8685d93941ab8434edc88f27080803c36e276c46ffab4467d329cf112893",
-      "characters": 16791,
-      "lines": 306,
+      "text_sha256": "732a531d6daea289c117b81f70a8a8da23a3f0e2f6fb9ab2c5316acefca50415",
+      "characters": 18230,
+      "lines": 330,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -3062,6 +3097,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/rastermoves-tool.md",
+      "sha256": "cfd720e81f9843b9d0cf4281d0f61e38fe7d499207026ae1fb80b95d27a02e41",
+      "bytes": 7009,
+      "kind": "narrative_text",
+      "text_sha256": "cfd720e81f9843b9d0cf4281d0f61e38fe7d499207026ae1fb80b95d27a02e41",
+      "characters": 7003,
+      "lines": 133,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/reasoning-policy.md",
       "sha256": "c82bb9e91acc8ddd49e6b10aa7956ca3e441909198778e376e888f923e7b833b",
       "bytes": 16330,
@@ -3079,6 +3124,16 @@
       "text_sha256": "6d95a6fd341bb9e7108f3c38842373c81f66ecd7327ab87f50a8e3ddf4e40db4",
       "characters": 17686,
       "lines": 317,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/stemlab.md",
+      "sha256": "d65b0d6a915af8ed6cc6a20b26bcb06d570cb0f00dd772c62667b49d70d8d05d",
+      "bytes": 4009,
+      "kind": "narrative_text",
+      "text_sha256": "d65b0d6a915af8ed6cc6a20b26bcb06d570cb0f00dd772c62667b49d70d8d05d",
+      "characters": 4003,
+      "lines": 72,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37667,11 +37722,11 @@
     },
     {
       "path": ".github/workflows/pixelcue-tool.yml",
-      "sha256": "7effd7ddb4dd25abcd5d6ea71ff48db4222cc85f5387ba4f0aa712f2e55ae1db",
-      "bytes": 2928,
+      "sha256": "5796ac3eb69a00bd385730c26b5d80fbab5681d3761121978502d36bce2716e9",
+      "bytes": 2936,
       "kind": "narrative_text",
-      "text_sha256": "7effd7ddb4dd25abcd5d6ea71ff48db4222cc85f5387ba4f0aa712f2e55ae1db",
-      "characters": 2928,
+      "text_sha256": "5796ac3eb69a00bd385730c26b5d80fbab5681d3761121978502d36bce2716e9",
+      "characters": 2936,
       "lines": 75,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -37693,6 +37748,16 @@
       "text_sha256": "a7bb560d114dec8abd686a2d0a7bd285e609dd92a09c26739fc91cdd441d7e32",
       "characters": 4203,
       "lines": 103,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": ".github/workflows/rastermoves-tool.yml",
+      "sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f",
+      "bytes": 2972,
+      "kind": "narrative_text",
+      "text_sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f",
+      "characters": 2972,
+      "lines": 66,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38006,7 +38071,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7a4a98344157150a0200f9cf1340aa12658f9fc2d30e99451f81590629d074d8",
+  "review_sha256": "72506cd1ff8e550a831f89d1a551cec0fc73ec490a66061006a3e23075eaad52",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38056,12 +38121,13 @@
     },
     {
       "source": "README.md",
-      "locator": "line:1-201",
-      "sha256": "5b82f46034fc41e176179710e2bb4b6237fa856bffba0cd5f403edbe8e80cc1d",
-      "excerpt": "# potbot\n\nThe optional [PixelCue tool](docs/pixelcue-tool.md) adds bounded local image and\nvideo analysis through the existing supervised tool Cog: object detec",
+      "locator": "line:1-213",
+      "sha256": "6bf01b3689167e09d0d687f530e80de4f51a0c1cb32371203ada931d851056fe",
+      "excerpt": "# potbot\n\nThe [RasterMoves tool](docs/rastermoves-tool.md) adds model discovery and native\nimage/video upscaling, with preserved alpha, source clocks, audio and",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
         "models",
@@ -38072,91 +38138,109 @@
     },
     {
       "source": "README.md",
-      "locator": "line:202-278",
+      "locator": "line:214-290",
       "sha256": "394b8c050a40ba5cdbc86900df8b70b04e7543e6796d86b8b1bb5c1057c1c8d6",
       "excerpt": "## Install and check\n\n**Just run `start.bat`, `.\\start.ps1`, or `bash ./start.sh` with no arguments.**\nThe default entry point sets up and launches the backend,",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:279-294",
+      "locator": "line:291-306",
       "sha256": "5689f55fe90f94c53113dd0b1bbda33d5657a0f6c1c93e4a556178e094a78299",
       "excerpt": "## Work with tasks\n\nProvision the application schema, a workspace, and a restricted database principal\nwith `potbot admin`. Then submit and inspect tasks throug",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:295-313",
+      "locator": "line:307-325",
       "sha256": "4036e8789e575a45036555c7457f49d9bea65e48b66bb2118f94f4c27b4e27f0",
       "excerpt": "## First verified patch\n\nThe [Phase 4 guide](docs/phase-4.md) documents the full scripted fixture, its\ncheckpoint/resume commands, exported manifest, and accept",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:314-334",
+      "locator": "line:326-346",
       "sha256": "4133870806c1292b693f0a1dc54d1b0e284520d91d8f995e4f8e1799f71e12a3",
       "excerpt": "## Model foundation\n\nThe [Phase 5 guide](docs/phase-5.md) describes model proposal admission, exact\nrecipient contexts, separately budgeted schema repair, resta",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:335-357",
+      "locator": "line:347-369",
       "sha256": "f6eb0f8ce0d9553bd770e3aa012be90acdf0ba12894b7c4f0668ac37c6dcba85",
       "excerpt": "## OpenAI-compatible client API and persistent service\n\nThe [OpenAI compatibility and persistent service guide](docs/openai-compatible-service.md)\nadds `/v1/cha",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:358-370",
+      "locator": "line:370-382",
       "sha256": "fab7a8976917a66451ea5cd7555038ba69463d2a9821c64a3d9a668f00baea42",
       "excerpt": "## Model-aware prompting and R3/R4 reasoning\n\nThe [R3/R4 integration guide](docs/implementation/18-model-prompts-r3-r4.md)\nadds a versioned, model-aware prompt ",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:371-395",
+      "locator": "line:383-407",
       "sha256": "b89a98309fbe9560acd5dddca9bde696649013960ab8933ffcf0c87e3a4e3fb7",
       "excerpt": "## Hosted models, API and job dashboard\n\nThe [hosted jobs guide](docs/hosted-jobs.md) covers credentials, operator policy,\ntask startup, accounting and this inc",
       "review_families": [
@@ -38173,210 +38257,257 @@
     },
     {
       "source": "README.md",
-      "locator": "line:396-407",
+      "locator": "line:408-419",
       "sha256": "e68f3c7a20f43e9a1346446ac30e7dc64b34fa54cb5048917e450d366afe838d",
       "excerpt": "## VibeFlow notifications\n\nPotbot starts or reuses the shared VibeFlow tray. Open **Pondles** for each\ncompleted reasoning result and **CUE discoveries** for th",
       "review_families": [
+        "durable",
+        "evaluation",
         "events",
         "frontend",
+        "identity",
         "models",
-        "reasoning"
+        "reasoning",
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:408-416",
+      "locator": "line:420-428",
       "sha256": "f9d2022de0886f2ecdcf84e5e40516d96e024979eb788867c36955d4d064356c",
       "excerpt": "## DanceFlow KeywordMoves workflow acceptance\n\nThe [pinned KeywordMoves workflow acceptance guide](docs/implementation/22-danceflow-keywordmoves-workflow-accept",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:417-444",
+      "locator": "line:429-456",
       "sha256": "28ea5a68406567ec887ab4bdd1c37858f30910ac26eec99967a054b251c26d6b",
       "excerpt": "## Repository capture and controlled execution\n\nThe [Phase 3 guide](docs/phase-3.md) describes its original migration history and the complete\n`prepare`, `run`,",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:445-478",
+      "locator": "line:457-490",
       "sha256": "9688c327140530736187000f2da4c9c4cc01789f4f1aa49e0ab76a9130548057",
       "excerpt": "## Standard local vector embeddings\n\nThe reference integration uses **Qwen/Qwen3-Embedding-0.6B**, pinned to revision\n`97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3`",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:479-500",
+      "locator": "line:491-512",
       "sha256": "10c9775a16cb363018ded062b71dd42564189ff410d9144aacfe9c168151f9b5",
       "excerpt": "## SYN semantic catalogs and exact inventories\n\nImport public SYN snapshots, resolve scoped references, enumerate instances by\ndeclared type, and rank selected ",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:501-524",
+      "locator": "line:513-536",
       "sha256": "28b05a6ab181b79140a25d2968a553d6bb3c9885d8b5775b671076ba6f372449",
       "excerpt": "### Expanded hierarchy and native primitive placement\n\nThe opt-in [Potbot hierarchy](docs/type-hierarchy-and-syn-primitives.md) adds the\n80 APS 0.2 declarations",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:525-538",
+      "locator": "line:537-550",
       "sha256": "c135f44d97c795b7faf116038158946f2ae2fe6321dba49b9de062187114e376",
       "excerpt": "## Semantic types and release identities\n\nThe committed [vocabulary package](vocab/) supplies 45 data types, including six\nabstract families, plus entity types,",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:539-546",
+      "locator": "line:551-558",
       "sha256": "d383330052d8a2c31d599506dcf027476ab5741cc5b449c06a32763bb06023e6",
       "excerpt": "## Object memory implementation plan\n\nThe [per-object memory implementation plan](docs/object-memory/implementation-plan.md)\nspecifies a separate memory graph f",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:547-560",
+      "locator": "line:559-572",
       "sha256": "b6e2a9c05e76b61c49a7a8dc33fd6af1a3dd21ee02892d3ad0e2ff482d585d29",
       "excerpt": "## Package boundaries\n\n| Package | Responsibility |\n| --- | --- |\n| `potbot.domain` | Immutable contracts, provenance, configuration, identity, error taxonomy |",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:561-570",
+      "locator": "line:573-582",
       "sha256": "39865c858d7b046cd4d93a5d3853113f664f3ac62b8f905400ab8d77f54d9214",
       "excerpt": "## Reuse before implementation\n\nThe standard reasoning policy requires discovery of existing libraries, tools, and\ninternal workflows before proposing new code.",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:571-583",
+      "locator": "line:583-595",
       "sha256": "730b080416e9551dc00d2bf5ebf2ab7bed609895618fa82c3e9256717376f0d6",
       "excerpt": "## Live steering and evidence-ranked reasoning (R2.5/R5)\n\nThe `potbot` virtual model now evaluates queued user steering prompts at\nreasoning checkpoints and ran",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:584-591",
+      "locator": "line:596-603",
       "sha256": "5fa95998ef21805fb03a8636768bda09e5bfb2afec8acfd6bac63502c83be5fc",
       "excerpt": "### PostgreSQL-backed reasoning and upstream OpenAI/Gemini models\n\nThe [reasoning runtime/provider guide](docs/implementation/20-postgres-reasoning-and-model-pr",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:592-611",
+      "locator": "line:604-623",
       "sha256": "cd32e5febea707573895f57831105edf5ecfe8aaf31fa720ca9ef013d275556a",
       "excerpt": "## Model-role benchmarks and agentic graph monitoring\n\nPotbot includes an **opt-in**, source-reproducible benchmark runner for comparing\nsmall local models and ",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:612-633",
+      "locator": "line:624-645",
       "sha256": "f2da1273708cc6fb7522280c8d6764c1aebac6274b58bbc317d9d5d8721845f5",
       "excerpt": "## Atomic task planning and small specialist models (R7 foundation)\n\nPotbot also supplies a bounded atomic-operation taxonomy, non-executing recursive\nDAG valid",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
       "source": "README.md",
-      "locator": "line:634-653",
+      "locator": "line:646-665",
       "sha256": "bd90755f628c0be09c13ec76abd84d62275d698f99e8d97352c2a12ce7e32d14",
       "excerpt": "## Reliable Python tests on Windows\n\nRun focused tests through `pwsh ./scripts/Invoke-Tests.ps1 <test-path> [...]`.\nThe wrapper probes create/read/atomic-rename",
       "review_families": [
         "durable",
         "evaluation",
+        "events",
         "frontend",
         "identity",
+        "models",
         "reasoning",
-        "research"
+        "research",
+        "tool-schema"
       ]
     },
     {
@@ -112513,7 +112644,7 @@
     {
       "source": "docs/hosted-providers.md",
       "locator": "line:13-36",
-      "sha256": "0fe5d55b7fcbd96f37c74c68fe900861e6ebd96d04746803be69273e12049f35",
+      "sha256": "390be16accb74029baee51ceade7a0f2dde6268a246f21e13907e501680b0518",
       "excerpt": "## Independent provider library\n\nThe separate `FlowProviders` library (import `flowproviders`) supplies remote\ntransport. Potbot retains compatibility imports a",
       "review_families": [
         "models"
@@ -112521,7 +112652,29 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:37-69",
+      "locator": "line:37-89",
+      "sha256": "26315c85ac50d9dab79e596d8f97beb2a48edae32a46efce17f001ed0947a1cb",
+      "excerpt": "## Universal provider and access-route setup\n\nOpen `/setup/apis` in the browser, or **Settings \u2192 Provider setup** in the native\ndesktop, to inspect the provider",
+      "review_families": [
+        "models",
+        "api",
+        "frontend"
+      ]
+    },
+    {
+      "source": "docs/hosted-providers.md",
+      "locator": "line:90-158",
+      "sha256": "e44596e1bb4d57b8dd25012179f2b349be571201b95df9c86c4ade9cbfe82f81",
+      "excerpt": "## Run a native provider operation locally\n\nUse `potbot providers` in a trusted operator terminal with the same\n`POTBOT_CREDENTIAL_PROFILE` as setup. The comman",
+      "review_families": [
+        "models",
+        "api",
+        "frontend"
+      ]
+    },
+    {
+      "source": "docs/hosted-providers.md",
+      "locator": "line:159-191",
       "sha256": "169cbbc213a0676f62fd6a74fe1616cf1d706111e72ecb1a8433ab0cd4abd89d",
       "excerpt": "## API surfaces\n\n| Provider key | Default text API | Catalogue API | Authentication |\n| --- | --- | --- | --- |\n| `anthropic` | `https://api.anthropic.com/v1/me",
       "review_families": [
@@ -112530,8 +112683,8 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:70-126",
-      "sha256": "09c0537c2d4bc4b3c2058b2cf5aac035257070d60888805fb8be515a561f04e9",
+      "locator": "line:192-249",
+      "sha256": "78ba3cea65ee25d54274f6c119b9b348699d2055c13549705a966bf2189ff822",
       "excerpt": "## Model discovery and selection\n\n`HostedProviderClient.list_models(provider)` follows bounded native catalogue\npagination and returns all models in that respon",
       "review_families": [
         "models"
@@ -112539,16 +112692,38 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:127-150",
-      "sha256": "467b32135399e02655c15e40f310d75464d52c6a319d4d0350a0b7ffcc70c066",
-      "excerpt": "## Credentials and outbound requests\n\nThe injected resolver receives only one of these references:\n\n```text\nsecret://providers/anthropic\nsecret://providers/open",
+      "locator": "line:250-284",
+      "sha256": "e940d73a3b8fdc58f229ae007a77a92d961fd0ef9be09829c9cdeac7b5cb2d5e",
+      "excerpt": "## Understand an automatic choice\n\nOpen **Jobs & models \u2192 Automatic routing** and select **Refresh snapshot**.\nEach row covers one role and difficulty. Read the",
+      "review_families": [
+        "evaluation",
+        "frontend",
+        "models"
+      ]
+    },
+    {
+      "source": "docs/hosted-providers.md",
+      "locator": "line:285-316",
+      "sha256": "bf87c9133fa8b897d458407f7e7c3ab0a404b2f83f5a6e9fdfed3e654a402306",
+      "excerpt": "## Explain a checked reasoning run\n\nOn the local **Jobs & models** dashboard, connect as the run owner. Under\n**Checked reasoning**, enter the reasoning run ID ",
+      "review_families": [
+        "api",
+        "frontend",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/hosted-providers.md",
+      "locator": "line:317-340",
+      "sha256": "8626dea19b32455b52d264dddfcdd0dac88e34abb98a3f7749974d7cc113d42e",
+      "excerpt": "## Credentials and outbound requests\n\nThe existing built-in hosted text transport resolves these references:\n\n```text\nsecret://providers/anthropic\nsecret://prov",
       "review_families": [
         "models"
       ]
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:151-205",
+      "locator": "line:341-395",
       "sha256": "e16953fc8c9f6990be62089ee1a816dd25a271e3fcf24bba9f12a825340e96da",
       "excerpt": "### Connect an OpenAI-compatible service\n\nAdd a `compatible_services` array to the installed hosted provider policy. Keep\n`allow_prompt_disclosure` unchanged if",
       "review_families": [
@@ -112557,7 +112732,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:206-241",
+      "locator": "line:396-431",
       "sha256": "a0912611779ad8a5c6e9001064d0e8512ed288490b20f30e4a6a19ded46a60e5",
       "excerpt": "## Streaming and accounting\n\nThe adapter normalizes native SSE into `ProviderTextDelta` and one\n`ProviderCompleted`. It handles fragmented UTF-8, comments, mult",
       "review_families": [
@@ -112566,7 +112741,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:242-250",
+      "locator": "line:432-440",
       "sha256": "5a6be9b878122079b0e746711edc842af72518a8b29496dc9198845b8ac307b4",
       "excerpt": "## Validation scope\n\nThe automated tests use `httpx.MockTransport` and native protocol fixtures. They\nexercise all provider/protocol combinations, authenticatio",
       "review_families": [
@@ -112575,7 +112750,7 @@
     },
     {
       "source": "docs/hosted-providers.md",
-      "locator": "line:251-273",
+      "locator": "line:441-463",
       "sha256": "b464504853ceffec6e416ce229659611868f99596095a2b2767a8992d5886058",
       "excerpt": "## Primary API references\n\nChecked on 22 October 2026:\n\n- [Claude API overview](https://docs.anthropic.com/claude/reference/getting-started-with-the-api),\n  [mo",
       "review_families": [
@@ -120289,14 +120464,22 @@
     },
     {
       "source": "docs/implementation/r7-4-m-bounded-canary.md",
-      "locator": "line:17-25",
-      "sha256": "c958de91c2c1b9fcd11b904fa72a7171d09d5a08ba9002c18113a13ca6228574",
+      "locator": "line:17-26",
+      "sha256": "b854e629db25567352e7bd310ecf35e44df221a6b537d4f1e3b729a95d3774c5",
       "excerpt": "## Start and stop a window\n\nUse `ModelRouteCanaries.start` with a fresh canary UUID, the two policy UUIDs, the sampling percentage in basis points, the absolute",
       "review_families": [
-        "evaluation",
         "models",
-        "reasoning",
-        "accounting"
+        "workflow-memory"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-4-m-bounded-canary.md",
+      "locator": "line:27-54",
+      "sha256": "0792f92bbc0e32911c72bec8dbb984938d66344bb2e3868e22f8e289e99e9f2b",
+      "excerpt": "## Bind a rollout to a verified workflow step\n\nMigration 70 adds an optional workflow binding. Start with the accepted revision and its [applicability assessmen",
+      "review_families": [
+        "models",
+        "workflow-memory"
       ]
     },
     {
@@ -124190,7 +124373,17 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:44-55",
+      "locator": "line:44-83",
+      "sha256": "bf87959c823b4cb95defc482ff4f52186afd081bb10136b36812fdae084c2041",
+      "excerpt": "### SI06 measured workflow replay\n\nThe [queue test](../../tests/integration/test_ongoing_step_selection.py)\nruns ten different count tasks in the same order und",
+      "review_families": [
+        "evaluation",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/implementation/u14-embedded-workflow-improvement.md",
+      "locator": "line:84-95",
       "sha256": "6cb1872dff18efa2578e0b72670daa146d700cee2e689b23f46ce96bc14478cc",
       "excerpt": "### Paired synthesis comparisons in normal use\n\nA graded checked run now exposes a private development case through its normal\nstatus, CLI and operator API. The",
       "review_families": [
@@ -124200,7 +124393,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:56-90",
+      "locator": "line:96-130",
       "sha256": "cb5d7c444d72e0f8a109640f805fd9b5a0e6d8dfbc07feabb6e99633f9899f53",
       "excerpt": "### Count and filter before source judgment\n\nSI01 and SI03 now cover two research steps in the ordinary prompt compiler.\nA tagged evidence record supplies compl",
       "review_families": [
@@ -124211,7 +124404,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:91-121",
+      "locator": "line:131-161",
       "sha256": "61bb0a18dd6de3d65f65dafc05d3e1bfe35cb549eaa4e40f00b7262f69a597ae",
       "excerpt": "## Required behavior during ordinary use\n\n1. At normal task planning, retrieve applicable admitted workflows, skills and\n   lessons. Compile a bounded context p",
       "review_families": [
@@ -124222,7 +124415,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:122-156",
+      "locator": "line:162-196",
       "sha256": "21340850d344f684239f78564ddeb5e5558fa69198705d045a0bad4996622503",
       "excerpt": "## One shared workflow contract, tailored presentations\n\nNormalize frequently used workflows and skills into the existing versioned\nworkflow/skill records. Pres",
       "review_families": [
@@ -124233,7 +124426,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:157-198",
+      "locator": "line:197-238",
       "sha256": "d5f484579ba070088d0c55afcc014f431e16bade6f1ea11fba5933f5f41a0d61",
       "excerpt": "## Evidence-based preferences for every skill and workflow step\n\nExtend the existing model-role evaluation and routing records with a preference\nprojection keye",
       "review_families": [
@@ -124244,7 +124437,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:199-231",
+      "locator": "line:239-271",
       "sha256": "822acfbb884ef75e378f2cd2487f5a3fd3c139ac9402515abe49c8219c661bf5",
       "excerpt": "## Integration with reasoning and admitted memory\n\n| Existing owner | Required connection and retained invariant |\n| --- | --- |\n| [R7.1/R7.2 reasoning and atom",
       "review_families": [
@@ -124254,7 +124447,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:232-266",
+      "locator": "line:272-306",
       "sha256": "63635a99dd0d6322e78a65ffb74538c15d2db627f59481f5f00fb65a5b616808",
       "excerpt": "## Embedded benchmarking and analysis\n\nObservational telemetry from ordinary use identifies candidates and problems;\nit does not prove a causal gain. Use compat",
       "review_families": [
@@ -124263,7 +124456,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:267-302",
+      "locator": "line:307-342",
       "sha256": "7ef36a820422f21012254e4e654d43330042b989b30d873b44d6209ffa902166",
       "excerpt": "## Admission, resource limits and normal job scheduling\n\nNormal run finalizers emit deduplicated improvement observations into existing\njobs/outbox records. Exi",
       "review_families": [
@@ -124273,7 +124466,7 @@
     },
     {
       "source": "docs/implementation/u14-embedded-workflow-improvement.md",
-      "locator": "line:303-335",
+      "locator": "line:343-375",
       "sha256": "33e76f61a307f742d86c3ab2c4224fbc28ca3ecebfd589444af4fc6b30250c56",
       "excerpt": "## Implementation sequence and acceptance\n\nThe SI identifiers below are a local crosswalk within U14-L; they do not\nrenumber R7, B00\u2013B10, P, MG or the 48 canoni",
       "review_families": [
@@ -126491,8 +126684,8 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:1-12",
-      "sha256": "676649d1660ebeb0982aebfbdbf4b2434eb329afb2eed08fec0d8e0870dfe6cd",
+      "locator": "line:1-14",
+      "sha256": "8b5cbb92c0a7a1bc51d18ca3c41dc70f9eb0f37e612a0f50f2941c084c7d2058",
       "excerpt": "# PixelCue image and video tool\n\nPotbot can install an optional PixelCue operation through the existing native\n`tool` Cog. It uses the existing supervisor, admi",
       "review_families": [
         "tool-schema",
@@ -126502,8 +126695,8 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:13-89",
-      "sha256": "a4ea242f61a99af12a7ed00da71cb6dfb02fd4308608e29eab010e133817d141",
+      "locator": "line:15-94",
+      "sha256": "ffeb656be14cb0bcbbdf0b03a029267e94f023e1e3f94f1ac1b40028d4b3ad43",
       "excerpt": "## Install with the existing operator boundary\n\n1. Build/review a qualified Linux worker image with Python 3.13 and PixelCue's\n   media-analysis API. Potbot's c",
       "review_families": [
         "tool-schema",
@@ -126513,7 +126706,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:90-188",
+      "locator": "line:95-193",
       "sha256": "ef873cf830bf641d3f5f661a3b8f0de7b7d4ab41c6be774c9116969c86be18db",
       "excerpt": "## Production job registration\n\nThe default workspace name is `Potbot`. `potbot admin workspace-create`\nuses that name when `--name` is omitted; an explicit nam",
       "review_families": [
@@ -126524,7 +126717,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:189-232",
+      "locator": "line:194-237",
       "sha256": "80c5a89f6bc7033a83b2e061c2afb0e36b9d2248f2f27bc0c992754f1fc76b70",
       "excerpt": "## Retained native image selection\n\nThe WSL core reads an administrator-owned selection from\n`/etc/potbot/workspaces/<workspace UUID without hyphens>/sandbox-im",
       "review_families": [
@@ -126535,7 +126728,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:233-251",
+      "locator": "line:238-256",
       "sha256": "5ba1d56c9c55a5ccd41ca5d60574f1a52a4990ff5833989e0996bb7cd2abda98",
       "excerpt": "## Agent request\n\n```json\n{\"path\":\"media/clip.mp4\",\"models\":[\"rtdetr\",\"ocr\"],\"max_frames\":3,\"max_edge\":768}\n```\n\nAll four fields are explicit. `models: []` requ",
       "review_families": [
@@ -126546,7 +126739,7 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:252-282",
+      "locator": "line:257-287",
       "sha256": "35a4c754ca176528118aaae54cd30d1c04ac96fe9f4a62ad1f502e051423a8de",
       "excerpt": "## Result and interpretation\n\n`coverage.exhaustive` describes source-frame selection. A single-frame image\ncan have complete frame selection; sparse video sampl",
       "review_families": [
@@ -126557,9 +126750,31 @@
     },
     {
       "source": "docs/pixelcue-tool.md",
-      "locator": "line:283-306",
-      "sha256": "a2d0c442c761827f6203eafe88efef1d16d63c64f23e9931b4e1d71cbc15e907",
+      "locator": "line:288-313",
+      "sha256": "e9aaacfbd38ddcf7f7e210d97645b355c5cae87b7b11891c3edbf78e19dec296",
       "excerpt": "## Verify without a database or pretrained downloads\n\n```sh\npython -m pytest -q tests/unit/test_pixelcue_cog.py tests/unit/test_pixelcue_admission.py\n```\n\nThe t",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/pixelcue-tool.md",
+      "locator": "line:314-321",
+      "sha256": "2bf3090088fc6444fc193b2ec7df0292726018a4482cd99f13e538ddf7792681",
+      "excerpt": "## Standalone CI dependencies\n\nContract and installed-adapter CI install Potbot's declared `.[semantics]`\ndependencies before importing the shared Cog registry.",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/pixelcue-tool.md",
+      "locator": "line:322-330",
+      "sha256": "17c94db0601006e2b1c42b2e7a287e41f26c78a8362ebf2935a1b849ef1f6ae0",
+      "excerpt": "## Shared model-download default\n\nStemLab, PixelCue and RasterMoves enable model downloads by default in Potbot.\nExplicit `allow_downloads: false` selects offli",
       "review_families": [
         "tool-schema",
         "models",
@@ -127975,6 +128190,60 @@
       ]
     },
     {
+      "source": "docs/rastermoves-tool.md",
+      "locator": "line:1-20",
+      "sha256": "188fb02f6384e9ee74f7ab39ce6bcd41ab53b19bbe76e3653c7226c971c3e3b9",
+      "excerpt": "# RasterMoves native tool\n\nPotbot exposes RasterMoves through the same admitted, supervised tool Cog as\nStemLab and PixelCue. It discovers native model manifest",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/rastermoves-tool.md",
+      "locator": "line:21-36",
+      "sha256": "8831ba50e201d0b528adea401d182f65d842cd4eb08843a700e4a145770e8ee7",
+      "excerpt": "## Discover models\n\nOperation: `syn://thing/potbot-rastermoves-v1`. Input type:\n`syn://type/potbot-rastermoves-request-v1`. Output type:\n`syn://type/potbot-rast",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/rastermoves-tool.md",
+      "locator": "line:37-66",
+      "sha256": "b3d60be15fd02f486b16483d55bb6aba553b453e62f81da3e7501f3195f4a8ad",
+      "excerpt": "## Upscale a still image\n\n```json\n{\"action\":\"upscale_image\",\"path\":\"media/artwork.png\",\"output\":\"media/artwork-2x.png\",\"model\":\"4x-realesr-general-x4v3\",\"scale\"",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/rastermoves-tool.md",
+      "locator": "line:67-86",
+      "sha256": "784776b670c0ab89a42546b9a599c3905c3f52e91bba0b28e4ec6a08ce9d203d",
+      "excerpt": "## Upscale a short video\n\n```json\n{\"action\":\"upscale_video\",\"path\":\"media/source.mp4\",\"output\":\"media/source-2x.mp4\",\"model\":\"4x-realesr-general-x4v3\",\"scale\":2",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/rastermoves-tool.md",
+      "locator": "line:87-106",
+      "sha256": "0843c1ab4aef935ace2c21ea5329b2f5860fb8876b7c45beae1311958b320f7d",
+      "excerpt": "## Native acceptance evidence\n\nThese images were produced by the actual RasterMoves 0.8.0/ONNX Runtime route\nusing an authored 282-byte, CC0 nearest-neighbour t",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/rastermoves-tool.md",
+      "locator": "line:107-133",
+      "sha256": "513e9587ee568fa574eabbd03efe47515fe5c86ec4ab08017514398c5a333f17",
+      "excerpt": "## Operator installation and tests\n\nInstall the reviewed `rastermoves[onnx,video]==0.8.0` worker libraries alongside\nPotbot's shared scratch helper in a support",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
       "source": "docs/reasoning-policy.md",
       "locator": "line:1-14",
       "sha256": "68d6e362bb3b954546a96dcf190cb99eca296d71141a44b3ca34804374d88fdd",
@@ -128145,6 +128414,33 @@
         "recovery",
         "models",
         "downloads"
+      ]
+    },
+    {
+      "source": "docs/stemlab.md",
+      "locator": "line:1-16",
+      "sha256": "405be20cfdf489595a70922839897797685bdf4fe79145287f1565daf2cac0f7",
+      "excerpt": "# StemLab built-in audio tool\n\nPotbot includes a typed StemLab adapter using the existing supervised tool Cog,\nnative operator manifest and execution receipts. ",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/stemlab.md",
+      "locator": "line:17-38",
+      "sha256": "5ab845b9b2d684d0b18f3c2bedd86b6f30badb9fae74a19adc755ec71cd692b0",
+      "excerpt": "## Invocation\n\nThe operation is `syn://thing/potbot-stemlab-analysis-v1`, with input\n`syn://type/potbot-stemlab-request-v1` and output\n`syn://type/potbot-stemla",
+      "review_families": [
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/stemlab.md",
+      "locator": "line:39-72",
+      "sha256": "f436b90d5dc95f1fa190717c604d3daac009e98bce25426a239d4680dbcd60a8",
+      "excerpt": "## Install in an operator-owned sandbox\n\nInstall the Potbot package (including its shared scratch helper) in the worker environment.\nInstall the Potbot package ",
+      "review_families": [
+        "tool-schema"
       ]
     },
     {
@@ -129987,7 +130283,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "2b06c5d0db3a15649fc1319ad878431db4d93a5dc91f2c4dfff0ff3b679d8643",
+          "sha256": "2e2de26c5fdf0be4cf17114691d9bcecb4477f248eabe5cba09a9e912504d745",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact. Migration 67 adds a bounded checked-reasoning retry while keeping earlier migration checksums."
         }
       ],
@@ -130049,7 +130345,7 @@
         {
           "path": "src/potbot/controller/jobs.py",
           "symbol": "JobService",
-          "sha256": "407f77e4360eb2208395e53e5aa578fc7ce0bc0a0bc82fbde29d88cca56710ce",
+          "sha256": "c027bf164570667d1bc0bbe69e63999dd8b3440c0d78bb6434126c623b3acf6c",
           "basis": "Principal-owned queue, generation fences, immutable linked authority and original receipt replay without repeating work U04-T current-source review: Existing jobs retain immutable optional selection/binding provenance and recheck selected authority at final dispatch; legacy job lifecycle and scheduler remain the owners. U04-T follow-on: Existing persisted jobs retain immutable selected provenance and dispatch fences.",
           "symbol_sha256": "e78e0616727b67519f715988d34d62aac69139683eabe62257d60c3b4ecee33b"
         },
@@ -130070,7 +130366,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "2b06c5d0db3a15649fc1319ad878431db4d93a5dc91f2c4dfff0ff3b679d8643",
+          "sha256": "2e2de26c5fdf0be4cf17114691d9bcecb4477f248eabe5cba09a9e912504d745",
           "basis": "Migration42 adds scoped discovery evidence, not a duplicate skill/tool installation registry or worker scheduler. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-M follow-on: Additive migration 43 retains binding/attempt signatures, immutable snapshots/events, owner RLS and current attempt/snapshot references. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-Q follow-on: Migration 44 adds qualification owners without rewriting existing migration identities. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-S follow-on: Additive migration 45 registers task discovery state without rewriting older migration identities. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. U04-T follow-on: Registers additive migration 46 without rewriting prior application migrations. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-A follow-on: Registers additive migration 47 without rewriting earlier application migrations. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact. Migration 67 adds a bounded checked-reasoning retry while keeping earlier migration checksums."
         },
         {
@@ -130160,7 +130456,7 @@
         {
           "path": "src/potbot/api/ui_checked_reasoning.py",
           "symbol": "register_checked_reasoning_routes",
-          "sha256": "f1e10bd2e2603a6a107458922efcb9c116dff2456fdece451ca5282b6e323d73",
+          "sha256": "ca21f27a404dc015b66844a97fb4438d51bf331512610525d25b2739ecc5f704",
           "basis": "An authenticated local operator can inspect, advance and interrupt a durable checked run. Selected settled research citations are bound to the run at creation. Fixture-backed controller, frontend and database checks preserve original usage and prevent replay. Protected rollout and installed signed native qualification remain open. History requires the expected principal, bounds its query and returns only owned run metadata."
         }
       ],
@@ -130549,7 +130845,7 @@
         {
           "path": "src/potbot/controller/jobs.py",
           "symbol": "cancel",
-          "sha256": "407f77e4360eb2208395e53e5aa578fc7ce0bc0a0bc82fbde29d88cca56710ce",
+          "sha256": "c027bf164570667d1bc0bbe69e63999dd8b3440c0d78bb6434126c623b3acf6c",
           "basis": "Queued cancellation is announced by the committing caller. A running job requires a confirmed worker outcome."
         }
       ],
@@ -130997,7 +131293,7 @@
         {
           "path": "src/potbot/controller/jobs.py",
           "symbol": "_settle_cog",
-          "sha256": "407f77e4360eb2208395e53e5aa578fc7ce0bc0a0bc82fbde29d88cca56710ce",
+          "sha256": "c027bf164570667d1bc0bbe69e63999dd8b3440c0d78bb6434126c623b3acf6c",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         }
       ],
@@ -131737,19 +132033,19 @@
         {
           "path": "src/potbot/cogs/execution.py",
           "symbol": "execute",
-          "sha256": "360f1bfd9bdc69346d5d0711ce8e617e1039fc39ee4b2e24bd07a1c8a4de10df",
+          "sha256": "b90605f2cc6d0f0c8e3fb85da89174976551d340f9b5c311a9a1b023eee8d8ee",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "HostOperation",
-          "sha256": "521fc81c5083cf1d8292ff3bd41994fa9f854637331ca0e130a9504aaa4a6780",
+          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/tools/pixelcue_cog.py",
           "symbol": "install_pixelcue",
-          "sha256": "7c1af00ddecbc997b9c5e4951784ad568daba066820991875deb9f5219388ea1",
+          "sha256": "f43207ccb1953ce0ca283c8cdaf34e81c22b67fc5116cdc7ec388fea696b2dde",
           "basis": "PixelCue optional sealed profile source/test definition; portable checks do not establish installed native Syn host qualification."
         }
       ],
@@ -131763,13 +132059,13 @@
         {
           "path": "tests/unit/test_pixelcue_cog.py",
           "symbol": "test_exact_compact_output_matches_sealed_schema",
-          "sha256": "9afce53fb9882a4528ab668e1500583527a5b0e8f0ede60b59e4de1276307793",
+          "sha256": "fcef120ae7764f4bfbd004cb6278bdc78e069ba1d719e17f6b30d1e995eb1d3b",
           "basis": "PixelCue optional sealed profile source/test definition; portable checks do not establish installed native Syn host qualification."
         },
         {
           "path": "tests/unit/test_pixelcue_admission.py",
           "symbol": "test_controller_automatically_selects_and_binds_the_pixelcue_profile",
-          "sha256": "1784f71d649967d6183dbeebaf7b9aa68f6580b773e0b1848f897103b255e3a3",
+          "sha256": "715676114fe09deb203b1a277d205de0d804fd3fa2ca8e29322b7208750411b0",
           "basis": "Real controller construction with explicit database/artifact/sandbox doubles verifies automatic profile and compiled schema admission; no production identity or native-host qualification."
         }
       ],
@@ -132168,6 +132464,12 @@
           "sha256": "86b27f0eea9a8ae8ecb63ce2f841d07d738741388c552735fd2d4db68ec73f40",
           "symbol_sha256": "ff5e225d45912bd5c08f47960ea777682108cadcbe70db6c40fd5f59013bd4b4",
           "basis": "Exposes a bounded reasoning_interrupted error without claiming remote effects were cancelled."
+        },
+        {
+          "path": "src/potbot/api/routed_reasoning_cli.py",
+          "symbol": "main",
+          "sha256": "62683d5cd5252070fc10e3ad3780752c93c0d83af8ff9c0054e7b2274ec59638",
+          "basis": "The routes subcommand reads historical stage choices without a setup token or job mutation."
         }
       ],
       "tests": [
@@ -132250,7 +132552,7 @@
         {
           "path": "src/potbot/tools/inventory.py",
           "symbol": "build_inventory",
-          "sha256": "984178e458916f0244b7bc5434851c3eee78692a131e70535ac4ea314edb24dd",
+          "sha256": "f01aaeb0482e962d145ba869ed9c0f38879aa2018fe07cf92ec4cd7efeadab71",
           "basis": "inspected integration owner; not whole-requirement implementation proof Explicitly retains the desktop inventory presenter and existing instance, Windows service/job and WSL database owners; unknown source still fails closed. 29 November reconciliation retains all current main owners and the desktop inventory owner; source identity does not qualify execution. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. RW04 explicitly classifies its native remote control modules under their existing tool owners; general source inventory remains exhaustive. CFG04 explicitly retains the native inventory configuration presenter and managed-service inventory selector under the existing entrypoint owner. The committed-path regression passes without a default owner or runtime qualification. Dev30 registers native research source ownership and checks the opt-in benchmark transport."
         },
         {
@@ -132280,7 +132582,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
+          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -132938,7 +133240,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "2b06c5d0db3a15649fc1319ad878431db4d93a5dc91f2c4dfff0ff3b679d8643",
+          "sha256": "2e2de26c5fdf0be4cf17114691d9bcecb4477f248eabe5cba09a9e912504d745",
           "basis": "Migration41 extends the existing S11/S12 table and immutable audit instead of introducing another installed-tool or scheduler authority. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact. Migration 67 adds a bounded checked-reasoning retry while keeping earlier migration checksums."
         }
       ],
@@ -133269,7 +133571,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "425e7d264232a89e59f3abd20760b58aa7c4e505ca61d416e0943c827c245b98",
+          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -133287,7 +133589,7 @@
         {
           "path": "src/potbot/controller/model_route_canaries.py",
           "symbol": "ModelRouteCanaries",
-          "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
+          "sha256": "926702be301eca3e441483406f2f0ca6c9f2e295f75ea5bd566ea2b28faf7a11",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
         },
         {
@@ -133323,7 +133625,7 @@
         {
           "path": "src/potbot/api/automatic_routing.py",
           "symbol": "AutomaticRouting",
-          "sha256": "4e7cd9d7bb78fd01ac3036fb5d2f482be40676616591e92fc19b52f243f66f38",
+          "sha256": "a45b0612336fc9ef4567c9930c52721c5b4daeb26c19a36b6c7406615ddbd824",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
         },
         {
@@ -133349,6 +133651,18 @@
           "symbol": "publish_result",
           "sha256": "4efac6d70a3877fb14f13ea824bac82b91fbb91678aab61330cf35cf52578ecf",
           "basis": "Host-side reasoning results are bounded and use distinct result identities."
+        },
+        {
+          "path": "src/potbot/controller/workflow_routes.py",
+          "symbol": "WorkflowRollout",
+          "sha256": "dc1ee1c97bf74691840c1a846de86dc7569a769afa9d0344e2cd4aa9efb30d09",
+          "basis": "An operator can grant bounded preference for an exact reviewed workflow binding after a complete independent canary sample."
+        },
+        {
+          "path": "src/potbot/models/provider_cli.py",
+          "symbol": "_execute",
+          "sha256": "4281889215bb0599f44e695e3c12e3c8d6e25268d772fa9ede9ae41a246e6ab7",
+          "basis": "Operator native request, job and artifact path with isolated protocol tests. Hosted accounts remain unqualified."
         }
       ],
       "tests": [
@@ -133481,7 +133795,7 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_newly_connected_hosted_model_and_key_replacement",
-          "sha256": "38295041b2dd51c70fb18a0cba082fd631b99fff51898cdb68e8662a491d993f",
+          "sha256": "f1b12a218a2c29d5d70b03038eb157029658f505248bdb3afb98dede0d2273df",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants."
         },
         {
@@ -133495,9 +133809,21 @@
           "symbol": "test_direct_results_do_not_finish_workflows",
           "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
           "basis": "Direct reasoning and non-reasoning responses use separate notification types without spurious workflow completion."
+        },
+        {
+          "path": "tests/integration/test_workflow_routes.py",
+          "symbol": "test_promotion_requires_a_full_reviewed_trial_and_survives_restart_without_rearming",
+          "sha256": "2c5592e94477dabfdfa1eca219888959eb149b772e643205956872dbcea06f2c",
+          "basis": "Checks atomic promotion, concurrent caps, receipt replay, terminal rollback and the last dispatch boundary."
+        },
+        {
+          "path": "tests/unit/test_provider_cli.py",
+          "symbol": "test_job_resume_cancel_and_download_use_distinct_permissions",
+          "sha256": "b5afb47ef8772a61c1f81bd4b6be616d99b3a0912b5edca29e0dae2660d59fdc",
+          "basis": "Operator native request, job and artifact path with isolated protocol tests. Hosted accounts remain unqualified."
         }
       ],
-      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts.",
+      "assessment": "Model catalogs, typed generation/invocation, provider adapters and budget boundaries exist. Listed/default/tiny/hosted models remain distinct from measured host-qualified deployments; no paid or weight-loading calls occur in this audit. U04-E checks selected hosted policy/disclosure/credential/budget admission in the configured worker and revalidates before launching through the existing hosted gateway. Optional native OpenAI reasoning effort is fingerprinted and protocol-bounded; omitting it preserves legacy request identities and grants no new operation authority. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. The opt-in local CPU transport binds the registered model manifest and preserves ordinary checked job receipts. Native provider operations use the operator profile and request-specific approval. They grant no agent routing privileges.",
       "support_scope": "Provider and model protocol definitions and deterministic fixture evidence, not all five default model quality/capacity qualification. Eligibility does not call a provider or establish actual model quality/capacity.",
       "remaining": [
         "Qualify actual tokenizer/template/model revision, low-VRAM capacity and cost/latency",
@@ -133776,7 +134102,7 @@
         {
           "path": "src/potbot/controller/model_route_canaries.py",
           "symbol": "ModelRouteCanaries",
-          "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
+          "sha256": "926702be301eca3e441483406f2f0ca6c9f2e295f75ea5bd566ea2b28faf7a11",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
         },
         {
@@ -133784,6 +134110,12 @@
           "symbol": "choose_configuration",
           "sha256": "f86123fa95b0613a7dcecaf94b8c0dbb0ca25f02e598f9d5c2e2db6a771e5a63",
           "basis": "Evidence-scoped selection among independently admitted ordinary stage routes. Stage learning reads the effective decision and excludes retry-only usage from resource comparisons."
+        },
+        {
+          "path": "src/potbot/controller/reasoning_route_report.py",
+          "symbol": "reasoning_routes",
+          "sha256": "dfef479f8447fbffb7b68de5f428b3440ba3e1497a6ae9dbede899798123844c",
+          "basis": "One scoped read explains the stage identities, available alternatives and selection evidence at plan start."
         }
       ],
       "tests": [
@@ -133910,7 +134242,7 @@
         {
           "path": "tests/integration/test_ongoing_step_selection.py",
           "symbol": "test_normal_jobs_sample_and_prefer_a_model_and_recipe",
-          "sha256": "2ec6d90858d9135a9e85abf56730d944d4af4f95c2487767b56bcdfc01434b43",
+          "sha256": "68d57bec0638bf6e79c8d6c5e8ec3f428b95337e501865a7a82abe0719255270",
           "basis": "PostgreSQL queue and scripted provider exercise quality recovery and paired token comparisons."
         },
         {
@@ -133918,6 +134250,18 @@
           "symbol": "test_only_the_winning_final_stage_announces_after_commit",
           "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
           "basis": "A stale writer or rolled-back transaction cannot publish the final workflow notice."
+        },
+        {
+          "path": "tests/unit/test_reasoning_route_report.py",
+          "symbol": "test_owned_stage_choices_preserve_declared_order_and_withhold_raw_data",
+          "sha256": "508d98d2a8722c6c5ff58b169b2c5a8c4e1ba904ca233f111f696351d804bb89",
+          "basis": "Retains operator order and separates held or canary-only options without reproducing the raw decision."
+        },
+        {
+          "path": "tests/integration/test_ongoing_step_selection.py",
+          "symbol": "test_repeated_workflow_corrections_against_matched_controls",
+          "sha256": "68d57bec0638bf6e79c8d6c5e8ec3f428b95337e501865a7a82abe0719255270",
+          "basis": "Exercises two cue corrections, sustained drift, two independently graded model trials and a new selection through normal checked jobs."
         }
       ],
       "assessment": "Bounded R6 reasoning, PostgreSQL checkpoints/steering and R6.1 task accounting exist. Shared ensemble selection, independent candidates, full temporal scheduling and safe cross-branch composition remain partial. T05-B/R7.1 follow-on: Connects urgent/deferred/background components to the existing single reasoning owner with immutable source ranges, explicit predecessors, context epochs and dispatch fencing. R7.4-F adds typed native result reading and shared reasoning-role validation after original completion/accounting. Engine installation, native token/outcome accounting, production dispatch adapter, protected holdouts and canaries remain open. R7.4-G adds an opt-in sealed model worker, durable reported token settlement, native outcome review and an explicit controller adapter for checked reasoning. Managed signed worker acceptance, temporal investigator integration, protected holdouts and canaries retain separate gates. R7.4-H adds a restartable hypothesis, critique and synthesis sequence with one task revision, authenticated checks, verified predecessor receipts and a final dispatch fence. Interactive steering integration, live native qualification and promotion remain open. R7.4-I adds opt-in schema-constrained decoding with an exact retained digest and independent role validation. Factual accuracy, managed worker qualification and rollout remain separate gates. R7.4-J adds independent verification of final minimum-cost choices and counts. R7.4-K adds owned checked reasoning controls and exact citation selection. R7.4-L fences stage guidance before the checked allocation. Reviewed stage alternatives can now change on a normal run after verified comparable outcomes. The fixture exercises concurrent selection, frozen retries and a changed independent review.",
@@ -134598,7 +134942,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "2b06c5d0db3a15649fc1319ad878431db4d93a5dc91f2c4dfff0ff3b679d8643",
+          "sha256": "2e2de26c5fdf0be4cf17114691d9bcecb4477f248eabe5cba09a9e912504d745",
           "basis": "Additive migration40 extends the existing skill authority and preserves previous checksums and genuine authored sessions U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact. Migration 67 adds a bounded checked-reasoning retry while keeping earlier migration checksums."
         },
         {
@@ -134908,7 +135252,7 @@
         {
           "path": "src/potbot/api/ui_mcp_discovery.py",
           "symbol": "register_mcp_discovery_routes",
-          "sha256": "179529d302bc5a6d0f034fb73eda4c036d2d9a85221eb53b98e750a9739cd8dd",
+          "sha256": "ba4725a1a702e09b6309e52139850ad247a34fa5ed39c2dc0f2037d08e3494fb",
           "symbol_sha256": "cfda6d0864b162aebd5d306ca0fe9ba5618acef7a9a42ce30c4321443115016e",
           "basis": "Authenticated fixed retained reads and exact current controls expose no native claim, profile path or provider-process launch. U04-M follow-on: Authenticated fixed retained reads and exact current controls expose no native claim, profile path or provider-process launch."
         },
@@ -134986,6 +135330,12 @@
           "symbol": "_run_desktop",
           "sha256": "8c0db7654d45e5915153e9b3f3b67c8f1b7deea5be671092bb9b75c6264e52b5",
           "basis": "Native workspace shell uses independently dockable Qt panels, explicit Window menu controls, and a versioned local layout; no new execution authority."
+        },
+        {
+          "path": "src/potbot/api/ui_checked_reasoning.py",
+          "symbol": "register_checked_reasoning_routes",
+          "sha256": "ca21f27a404dc015b66844a97fb4438d51bf331512610525d25b2739ecc5f704",
+          "basis": "The local operator route serves the frozen report through the existing workspace and principal checks."
         }
       ],
       "tests": [
@@ -135079,14 +135429,14 @@
         {
           "path": "tests/unit/test_ui_mcp_discovery.py",
           "symbol": "test_mutations_require_matching_scope_origin_and_independent_authority",
-          "sha256": "9869c92bfdd66a0b1a51461ce186e19f4a4c5aed7ad0df3e6cf1e1af1d2b13a8",
+          "sha256": "54ce56cf323435ed3e0750371f85827a3b7e1fb2c61da845394cbe50cea3a1e0",
           "symbol_sha256": "acdca551010fb2026056bd923bfa59973aaff3f64c75fe3d5d296c0e2e1ba48f",
           "basis": "Current authenticated scope, exact Origin and independent setup capability are separately required. U04-M follow-on: Current authenticated scope, exact Origin and independent setup capability are separately required."
         },
         {
           "path": "tests/unit/test_ui_mcp_discovery.py",
           "symbol": "test_native_or_provider_operations_are_not_http_controls",
-          "sha256": "9869c92bfdd66a0b1a51461ce186e19f4a4c5aed7ad0df3e6cf1e1af1d2b13a8",
+          "sha256": "54ce56cf323435ed3e0750371f85827a3b7e1fb2c61da845394cbe50cea3a1e0",
           "symbol_sha256": "ca3b8f7ce1f7b639e654b1fd14fdd5c710ed40d49fa6e15ab83cb93dde205589",
           "basis": "HTTP cannot launch native/provider work or accept commands/profile paths as decisions. U04-M follow-on: HTTP cannot launch native/provider work or accept commands/profile paths as decisions."
         },
@@ -135213,6 +135563,18 @@
           "symbol": "test_native_desktop_navigation_opens_qt_panels_without_a_browser",
           "sha256": "681282f0a3c81321f0381514425074b05ffdd71017a55dffcdd7094e5fa1877b",
           "basis": "Offscreen native Qt exercises the actual menu actions, floating panes, close and reopen, layout persistence and reset."
+        },
+        {
+          "path": "tests/unit/test_automatic_routing.py",
+          "symbol": "test_operator_choices_explain_snapshot_and_preserve_scope",
+          "sha256": "f1b12a218a2c29d5d70b03038eb157029658f505248bdb3afb98dede0d2273df",
+          "basis": "Snapshot projection test covers eligible alternatives, holds, expiry, disabled routing and credential-free reads."
+        },
+        {
+          "path": "tests/unit/test_reasoning_route_report.py",
+          "symbol": "test_private_http_and_cli_read_the_same_report_without_advancing",
+          "sha256": "508d98d2a8722c6c5ff58b169b2c5a8c4e1ba904ca233f111f696351d804bb89",
+          "basis": "The API and CLI return identical saved evidence and reject access outside the run owner scope."
         }
       ],
       "assessment": "Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. U04-E adds the complete operation form/check/launch/monitor/cancel/result workflow, retained uncertain-mutation identities and scoped late-response fences. U04-A adds a complete /skills acquisition/review/install/activation/resource/update/rollback/disable/revoke workshop with scoped durable mutation recovery. U04-X follow-on: adds the complete /setup/tools source/review/build/test/promotion/repin/postflight/rollback/recovery workflow, preserving legacy tested approvals and exact scoped uncertain-request journals. U04-D follow-on: adds /discover search, source/publisher decisions, exact review and bounded host-measurement monitoring with stable scoped uncertain-request recovery. Handoff links select the exact existing package or tool operation and do not automatically install, activate or execute it. U04-M follow-on: adds /discover/mcp for current binding review, tools/resources/templates/prompts inspection, exact reference copy, explicit queued reconciliation, monitoring and enable/disable/revoke/cancel decisions with scoped uncertain-response recovery. U04-Q follow-on: adds /discover/mcp/qualification for scoped suite/case review, exact request/control/cancel decisions, bounded GET monitoring, explicit identical-request recovery and current versus historical task report inspection. U04-S follow-on: adds /discover/tasks for explicit context review, typed constraints, lexical/pending hybrid requests, explained shortlists/exclusions, progressive inspection and exact reviewed selections/cancellation. U04-T follow-on: adds a selection-bound /tools workbench with explicit check then launch, exact job resume, independent verification, fixed BFF routes and stable-key recovery. T05-A follow-on: adds /research from task/need creation through reviewed action and disclosure admission, exact run resume, source inspection, citation verification and historical comparison readback. T05-B/R7.1 follow-on: Displays all specialist source metadata and lineage under the existing research workflow, accepts the actual PostgreSQL/HTTP fixture, and retains the safe reasoning graph projection for interrupted runs. CFG01 follow-on adds /settings, seven revisioned preference controls, workspace-scoped inventories and swarm request review while retaining the active Home context. CFG02 adds native Qt settings, preferences, model/tool inventories and swarm grant review directly over existing APIs, independent of Next.js.",
@@ -135431,7 +135793,7 @@
         {
           "path": "src/potbot/controller/model_route_canaries.py",
           "symbol": "ModelRouteCanaries",
-          "sha256": "559403ece8388d2e9dce138b69822ddf18b2d8d7fd21569c1ac34ba0ec7e53a5",
+          "sha256": "926702be301eca3e441483406f2f0ca6c9f2e295f75ea5bd566ea2b28faf7a11",
           "basis": "The independently reviewed route pair uses ordinary compiled checks, dispatch, budget and outcomes. The durable candidate cap and rollback are exercised in disposable PostgreSQL with a provider fixture. This evidence does not qualify candidate model quality or authorize promotion."
         },
         {
@@ -135653,7 +136015,7 @@
         {
           "path": "src/potbot/evaluation/routing_evidence.py",
           "symbol": "Evidence",
-          "sha256": "b6f6ffba0b35f90992b4ad5dee8fffe593a57cea6a7f14c21e26aa30e74037f3",
+          "sha256": "36645c74035cc46e4b8f9fe64b51f9e332065704b29240701f08afc19a3cfc61",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Migration 69 scopes benchmark aggregates, daily budgets, leases and free-project bindings to the workspace and authenticated principal."
         },
         {
@@ -135667,6 +136029,12 @@
           "symbol": "RunnerObservation",
           "sha256": "525446803d6a82c45e244ac76f61839f6ad5a6bcec0429e5e0366427b6f1cfb8",
           "basis": "CPU benchmarks check available RAM before a claim, a cold load and a prompt. Auto can compare complete loaded-size and verified runner lifetime peaks within a parameter band. These observations leave whole-host and device high-water measurements unqualified."
+        },
+        {
+          "path": "src/potbot/evaluation/workflow_learning.py",
+          "symbol": "compare_workflows",
+          "sha256": "6319137e302e9db7603ce1c542176738514ba1b1fdbedb557ed0e4c9f8e362ad",
+          "basis": "Matches fresh episodes across feedback and routing controls, counts failed work and vetoes resource wins with paired regressions."
         }
       ],
       "tests": [
@@ -136118,7 +136486,7 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_background_qualification_reorders_auto_and_resumes_without_duplicates",
-          "sha256": "38295041b2dd51c70fb18a0cba082fd631b99fff51898cdb68e8662a491d993f",
+          "sha256": "f1b12a218a2c29d5d70b03038eb157029658f505248bdb3afb98dede0d2273df",
           "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Tests also exercise loss of residency, quota recovery, incomplete samples and the optional runner ceiling."
         },
         {
@@ -136126,6 +136494,12 @@
           "symbol": "test_concurrent_claims_restart_and_workspace_isolation",
           "sha256": "ad0a65df9e0d2c3185271d915f8c8e38430abf947b74c6bb8bd9a14262f9dce4",
           "basis": "Two concurrent claimants share a PostgreSQL quota and an exclusive lease. The test checks receipt replay, persistence and visibility through separate restricted workspace logins."
+        },
+        {
+          "path": "tests/unit/test_workflow_learning.py",
+          "symbol": "test_all_stages_and_failures_count_but_regressions_veto_savings",
+          "sha256": "228f2d93c4d1955f0d45aa982491aab27d618b7646030d4b21b120f2992215e8",
+          "basis": "Offsetting quality gains cannot hide a regression on another case."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification. Two local CPU development cases exercised process observations and a settled turn-limit failure. Difficulty thresholds and query selection replay have synthetic coverage.",
@@ -136168,7 +136542,7 @@
         {
           "path": "src/potbot/persistence/schema.py",
           "symbol": "application_migrations",
-          "sha256": "2b06c5d0db3a15649fc1319ad878431db4d93a5dc91f2c4dfff0ff3b679d8643",
+          "sha256": "2e2de26c5fdf0be4cf17114691d9bcecb4477f248eabe5cba09a9e912504d745",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Migration 39 appends owned operation jobs and immutable check/run bindings; earlier checksums and U00/runtime qualification scope are retained. U04-A current-source review: Migration40 extends the existing registry while previous migration checksums and the historical qualification boundary remain intact. U04-X current-source review: Additive migration41 extends the existing S11/S12 owner; previous migration identities and the historical audit boundary are retained. U04-D current-source review: Additive migration42 retains private discovery observations, immutable snapshots/events and signed decisions; previous migrations and the historical audit boundary are unchanged. U04-M current-source review: Migration43 adds scoped signed MCP observations and immutable snapshots/events while all earlier migration identities and historical qualification boundaries remain retained. U04-Q current-source review: Additive migration 44 registers principal-scoped signed qualification suites/attempts, immutable reports/events and current report references; earlier migration identities are preserved. U04-S current-source review: Additive migration 45 registers task-bound signed discovery searches, immutable results/selections and event heads with workspace/principal isolation; earlier migration identities remain preserved. U04-T current-source review: Additive migration 46 attaches immutable optional selection provenance to existing jobs while preserving all earlier migration identities and legacy null fields. T05-A current-source review: Adds migration 47 for the external mode of existing research runs, retaining previous migration identities, local queue rows and existing task/budget/artifact/event owners. T05-B/R7.1 current-source review: Registers additive migration 48 without changing migrations 1-47 or historical application lineage. 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. RW01 current-source review: application_migrations only appends migration 50; revisions 1-49 and existing sandbox registration are unchanged. Native records remain registered/planned/unqualified; the isolated PostgreSQL gate passed at d0548e1e88cde7b03e68d3ea10e14608ded03a54. No earlier family or live-host qualification disposition is promoted. RW03 current-source review: existing contracts remain covered while the native SSH/Prepare path is added. RW04 appends migration 61 for protected native connection/inventory observations; earlier migrations and the existing family contracts remain intact. Migration 67 adds a bounded checked-reasoning retry while keeping earlier migration checksums."
         },
         {
@@ -136420,7 +136794,7 @@
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "ExecutionCogRuntime",
-          "sha256": "521fc81c5083cf1d8292ff3bd41994fa9f854637331ca0e130a9504aaa4a6780",
+          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -137104,7 +137478,7 @@
         {
           "path": "src/potbot/desktop_settings.py",
           "symbol": "create_settings_widget",
-          "sha256": "dc96e328fc2f725ac0d0c8a4e8e1e1c479799a9338c8801be43ac320537ca5fc",
+          "sha256": "db7501e6dc8d9b7e95e14e85769be6e70246908a7baaebb790d2e62ee3782313",
           "basis": "Native metadata filters, readable details and a resizable selection pane over the existing API. RW02 current-source review: native planning extends the existing client/workbench while retaining prior settings and control boundaries. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification."
         },
         {
@@ -137221,6 +137595,12 @@
           "symbol": "_supervise_owned",
           "sha256": "e3613ede055b6cd7a4d5cb939c815641153e5ce91a3661eab997c6fb3a79cbad",
           "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
+        },
+        {
+          "path": "src/potbot/controller/workflow_routes.py",
+          "symbol": "validate_workflow_dispatch",
+          "sha256": "dc1ee1c97bf74691840c1a846de86dc7569a769afa9d0344e2cd4aa9efb30d09",
+          "basis": "Reopens the accepted workflow, current assessment, signed evidence and step before recording a candidate dispatch."
         }
       ],
       "tests": [
@@ -137283,6 +137663,24 @@
           "symbol": "test_supervised_revalidation_resumes_after_schema_and_vault_recover",
           "sha256": "b7380a8a77363fb08aa0404faef0dcb91d86210c7fad4d4351de1c285914f9d5",
           "basis": "The service launches a real child on disposable PostgreSQL. The worker waits through schema and authority recovery and completes the original job once. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required. Schema-recovery fixture selects the named published revalidation boundary and verifies the complete appended tail; production migration checksums are unchanged. Exact-head PostgreSQL execution remains required."
+        },
+        {
+          "path": "tests/integration/test_workflow_routes.py",
+          "symbol": "test_reverted_pin_cannot_revive_prechecked_candidate",
+          "sha256": "2c5592e94477dabfdfa1eca219888959eb149b772e643205956872dbcea06f2c",
+          "basis": "An unrelated change remains usable. Reverting a changed target cannot revive pending or future candidate work."
+        },
+        {
+          "path": "tests/integration/test_workflow_routes.py",
+          "symbol": "test_superseding_memory_fences_decision_and_fresh_allocations",
+          "sha256": "2c5592e94477dabfdfa1eca219888959eb149b772e643205956872dbcea06f2c",
+          "basis": "A later accepted revision blocks the original candidate while preserving the decision for recovery."
+        },
+        {
+          "path": "tests/integration/test_workflow_route_upgrade.py",
+          "symbol": "test_unrouted_dispatch_does_not_require_workflow_binding_tables",
+          "sha256": "675baac1b4c3ece9da838dcbedca58e7150f3416701646f481dda8566c546723",
+          "basis": "Runs the dispatch check as an application principal on schema 62 before workflow binding tables exist."
         }
       ],
       "assessment": "The workflow-memory increment binds private canonical Ember candidates to sealed snapshot subjects. It rechecks independent owned workflow evidence before an authenticated approval can advance the accepted head and append a private outbox notice. An immutable rejection or predecessor conflict preserves the existing head. Approved corrections retain independent valid and recorded time. Historical reads preserve earlier knowledge and report unknown validity. Current-workflow applicability adds versioned evidence, exact assessment identity and targeted revalidation. A scoped worker consumes durable revalidation with native custody and generation fencing. Opt-in user-service supervision starts and restarts the same scoped worker, which waits before claiming through migration or authority outages.",

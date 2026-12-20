@@ -66,3 +66,29 @@ class ServiceCredentials:
             return True
         except CapabilityUnavailableError:
             return False
+
+    def provider_options(self, provider: str) -> dict[str, str]:
+        """Resolve validated public route options from the same native profile."""
+        from potbot.provider_routes import load_options
+
+        return load_options(provider, self.store)
+
+    def resolve_route_secret(self, reference: str) -> str | None:
+        """Universal routes may omit a credential only when their schema permits it."""
+        from flowproviders import get_provider
+
+        if not isinstance(reference, str) or not reference.startswith("secret://providers/"):
+            raise InvalidInputError("Unknown provider route credential reference.")
+        provider = reference.removeprefix("secret://providers/")
+        spec = get_provider(provider)
+        if spec.id != provider:
+            raise InvalidInputError("Use the canonical provider route credential reference.")
+        if (
+            spec.auth_optional
+            and not self.environment.get(provider_credential_variable(provider))
+            and self.store.get("providers." + provider) is None
+        ):
+            return None
+        # A locked vault or malformed supplied token remains an error. It must
+        # not silently downgrade an authenticated connection to anonymous use.
+        return self.resolve(reference)

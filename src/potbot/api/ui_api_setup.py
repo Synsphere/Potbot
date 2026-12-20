@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING, Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from flowproviders.configuration import configuration_schema
+from flowproviders import UniversalProviderClient
 from starlette.concurrency import run_in_threadpool
 
 from potbot.domain.errors import (
@@ -30,27 +30,14 @@ from potbot.domain.errors import (
     StateMismatchError,
 )
 from potbot.models.compatible_services import CompatibleService
-from potbot.models.providers import HostedProviderClient, ProviderAPIError
-from potbot.service_credentials import (
-    PROVIDER_ENVIRONMENT,
-    ServiceCredentials,
-    provider_credential_variable,
-)
+from potbot.models.providers import PROVIDERS, HostedProviderClient, ProviderAPIError
+from potbot.provider_routes import ProviderRoutes, option_account, validate_public_secrecy
+from potbot.service_credentials import ServiceCredentials
 
 if TYPE_CHECKING:
     from potbot.domain.auth import WorkspaceContext
     from potbot.persistence.database import Database
 
-# Exact allowlist: user-supplied values never become vault account names,
-# URLs, environment variable names, or arbitrary external endpoints.
-_PROVIDER_LABELS = {
-    "openai": "OpenAI",
-    "anthropic": "Anthropic (Claude)",
-    "gemini": "Google Gemini",
-    "xai": "xAI (Grok)",
-    "evolink": "EvoLink",
-}
-_PROVIDER_NAMES = tuple(name for name in _PROVIDER_LABELS if name in PROVIDER_ENVIRONMENT)
 _SETUP_ACCOUNT = "api.setup_token"
 _MAX_KEY_BYTES = 4096
 _HEADERS = {
@@ -81,12 +68,17 @@ def _valid_setup_token(value: object) -> bool:
 
 
 def _test_models(credentials: ServiceCredentials, provider: str) -> int:
-    """Metadata-only HTTPS GET; never call a paid/generative POST endpoint."""
-    client = HostedProviderClient(credentials.resolve)
-    try:
-        return len(client.list_models(provider))
-    finally:
-        client.close()
+    """Metadata GET only, with exact catalog destinations and persisted options."""
+    if provider in PROVIDERS:
+        client = HostedProviderClient(credentials.resolve)
+        try:
+            return len(client.list_models(provider))
+        finally:
+            client.close()
+    with UniversalProviderClient(
+        credentials.resolve_route_secret, options={provider: credentials.provider_options(provider)}
+    ) as universal:
+        return len(universal.list_models(provider))
 
 
 class ApiSetupCredentials:
@@ -108,7 +100,9 @@ class ApiSetupCredentials:
         self.credentials = credentials
         self.changed = changed
         self.probe = probe
-        self.services = (*_PROVIDER_NAMES, *(entry.id for entry in compatible_services))
+        self.routes = ProviderRoutes(compatible_services)
+        self.services = self.routes.ids
+        self._hosted = {*PROVIDERS, *(entry.id for entry in compatible_services)}
         self._mutation_lock = threading.RLock()
         self._test_lock = threading.Lock()
 
@@ -126,47 +120,101 @@ class ApiSetupCredentials:
 
     def _state(self, provider: str) -> dict[str, Any]:
         name = self.provider(provider)
-        variable = provider_credential_variable(name)
-        override = self.credentials.environment.get(variable)
-        if override is not None and override != "":
-            try:
-                _valid_key(override)
-            except InvalidInputError:
-                status = "invalid_environment"
-            else:
-                status = "configured"
-            return {
-                "id": name,
-                "label": _PROVIDER_LABELS.get(name, name),
-                "configured": status == "configured",
-                "status": status,
-                "source": "environment",
-                "editable": False,
-                "environmentVariable": variable,
-            }
-        try:
-            stored = self.credentials.store.get("providers." + name)
+        metadata = self.routes.metadata(name)
+        fields = self.routes.fields(name)
+        secret = next((field for field in fields if field.secret), None)
+        if not fields:
+            access = metadata["access"]
             status = (
-                "configured"
-                if stored is not None and _valid_key_safe(stored)
-                else ("invalid_vault" if stored is not None else "missing")
+                "retired"
+                if access == "retired"
+                else ("unavailable" if access in {"unavailable", "unverified"} else "external")
             )
+            return {
+                **metadata,
+                "configured": False,
+                "status": status,
+                "source": None,
+                "editable": False,
+                "credentialConfigured": False,
+                "credentialEditable": False,
+                "configurationEditable": False,
+                "configuration": {},
+            }
+        variable = metadata["environmentVariable"]
+        override = self.credentials.environment.get(variable) if variable else None
+        source = None
+        credential_value = None
+        credential_editable = secret is not None
+        if override is not None and override != "":
+            credential_value = override
+            status = "configured" if _valid_key_safe(override) else "invalid_environment"
+            source = "environment"
+            credential_editable = False
+        else:
+            try:
+                stored = self.credentials.store.get("providers." + name) if secret else None
+                credential_value = stored
+                status = (
+                    "configured"
+                    if stored is not None and _valid_key_safe(stored)
+                    else "invalid_vault"
+                    if stored is not None
+                    else "missing"
+                )
+                if stored is not None:
+                    source = "native_vault"
+            except CapabilityUnavailableError:
+                status = "vault_unavailable"
+                credential_editable = False
+        credential_configured = status == "configured"
+        public_fields = tuple(field for field in fields if not field.secret)
+        configuration_editable = bool(public_fields) and name not in self.routes.compatible
+        try:
+            options = self.routes.options(name, self.credentials.store)
+            validate_public_secrecy(options, (credential_value,) if credential_value else ())
+        except InvalidInputError:
+            options = {}
+            status = "invalid_configuration"
         except CapabilityUnavailableError:
+            options = {}
             status = "vault_unavailable"
+            configuration_editable = False
+        options_complete = all(
+            not field.required or options.get(field.name) for field in public_fields
+        )
+        credential_complete = credential_configured or secret is None or not secret.required
+        valid = status not in {
+            "invalid_environment",
+            "invalid_vault",
+            "vault_unavailable",
+            "invalid_configuration",
+        }
+        configured = bool(valid and options_complete and credential_complete)
+        if configured:
+            status = "configured" if credential_configured else "ready"
+        elif valid and credential_complete and not options_complete:
+            status = "configuration_required"
         return {
-            "id": name,
-            "label": _PROVIDER_LABELS.get(name, name),
-            "configured": status == "configured",
+            **metadata,
+            "configured": configured,
             "status": status,
-            "source": "native_vault" if status in {"configured", "invalid_vault"} else None,
-            "editable": status != "vault_unavailable",
-            "environmentVariable": variable,
+            "source": source,
+            "editable": credential_editable or configuration_editable,
+            "credentialConfigured": credential_configured,
+            "credentialEditable": credential_editable,
+            "configurationEditable": configuration_editable,
+            "configuration": options,
         }
 
     def provider(self, value: str) -> str:
-        if value not in self.services:
-            raise InvalidInputError("Unsupported hosted API provider")
-        return value
+        return self.routes.provider(value)
+
+    def _changed(self, provider: str) -> None:
+        # Only the admitted text directory owns a hosted model cache. Universal
+        # routes are not silently promoted to text providers by saving a key.
+        if self.changed is not None and provider in self._hosted:
+            self.changed(provider)
 
     def catalog(self) -> dict[str, Any]:
         return {
@@ -175,35 +223,50 @@ class ApiSetupCredentials:
             "profile": self.credentials.store.profile,
             "storage": "native_os_credential_vault",
             "secretsExposed": False,
-            "providers": [
-                {
-                    **self._state(provider),
-                    "configurationSchema": [
-                        field.to_dict() for field in configuration_schema(provider)
-                    ],
-                }
-                for provider in self.services
-            ],
+            "providers": [self._state(provider) for provider in self.services],
         }
 
     def put(self, provider: str, key: object, *, confirm: bool, replace: bool) -> dict[str, Any]:
+        """Backward-compatible credential-only request from older clients."""
+        return self.configure(provider, {"api_key": key}, confirm=confirm, replace=replace)
+
+    def configure(
+        self, provider: str, values: object, *, confirm: bool, replace: bool
+    ) -> dict[str, Any]:
         name = self.provider(provider)
         if confirm is not True or type(replace) is not bool:
             raise InvalidInputError("Explicit API credential confirmation required")
-        value = _valid_key(key)
+        fields = {field.name: field for field in self.routes.fields(name)}
+        if not fields or not isinstance(values, dict) or not values or set(values) - fields.keys():
+            raise InvalidInputError("Use the provider's declared configuration fields.")
+        secret_value = _valid_key(values["api_key"]) if "api_key" in values else None
         with self._mutation_lock:
             state = self._state(name)
             if not state["editable"]:
                 raise StateMismatchError("Environment override or vault prevents editing")
-            if state["configured"] and not replace:
-                raise StateMismatchError("Credential exists; explicitly approve rotation")
-            if state["status"] == "invalid_vault" and not replace:
-                raise StateMismatchError(
-                    "Replacing an invalid vault credential requires confirmation"
+            if secret_value is not None:
+                if not state["credentialEditable"]:
+                    raise StateMismatchError(
+                        "Environment override or vault prevents credential editing"
+                    )
+                if state["source"] == "native_vault" and not replace:
+                    raise StateMismatchError("Credential exists; explicitly approve rotation")
+            public = {key: value for key, value in values.items() if not fields[key].secret}
+            options = self.routes.validated_options(name, {**state["configuration"], **public})
+            secrets = [secret_value] if secret_value is not None else []
+            if state["credentialConfigured"]:
+                secrets.append(self.credentials.resolve(f"secret://providers/{name}"))
+            validate_public_secrecy(options, tuple(secrets))
+            if public and name not in self.routes.compatible and not state["configurationEditable"]:
+                raise StateMismatchError("Provider public configuration is not editable")
+            # Validate required values and destinations before either vault write.
+            if public and name not in self.routes.compatible:
+                self.credentials.store.set(
+                    option_account(name), json.dumps(options, separators=(",", ":"))
                 )
-            self.credentials.store.set("providers." + name, value)
-            if self.changed is not None:
-                self.changed(name)
+            if secret_value is not None:
+                self.credentials.store.set("providers." + name, secret_value)
+                self._changed(name)
             return self._state(name)
 
     def delete(self, provider: str, *, confirm: bool) -> dict[str, Any]:
@@ -212,11 +275,15 @@ class ApiSetupCredentials:
             raise InvalidInputError("Explicit API credential deletion confirmation required")
         with self._mutation_lock:
             state = self._state(name)
-            if not state["editable"]:
+            if not state["credentialEditable"]:
                 raise StateMismatchError("Environment override or vault prevents editing")
+            if state["status"] == "invalid_configuration":
+                raise StateMismatchError(
+                    "Repair public configuration before removing the credential"
+                )
             deleted = self.credentials.store.delete("providers." + name)
-            if deleted and self.changed is not None:
-                self.changed(name)
+            if deleted:
+                self._changed(name)
             return {**self._state(name), "deleted": deleted}
 
     def test(
@@ -224,6 +291,8 @@ class ApiSetupCredentials:
     ) -> dict[str, Any]:
         name = self.provider(provider)
         state = self._state(name)
+        if not state["modelDiscoverySupported"]:
+            return {"id": name, "verified": False, "status": "unsupported"}
         if not state["configured"]:
             return {"id": name, "verified": False, "status": "not_configured"}
         # Only one outbound probe per service process at a time. Deployment
@@ -232,12 +301,20 @@ class ApiSetupCredentials:
             raise StateMismatchError("A provider connectivity test is already running")
         try:
             try:
-                result = discover() if discover else None
-                models = (
-                    len(result["models"])
-                    if result is not None
-                    else self.probe(self.credentials, name)
-                )
+                result = discover() if discover and name in self._hosted else None
+                if result is not None:
+                    models = len(result["models"])
+                elif name in self.routes.compatible and self.probe is _test_models:
+                    client = HostedProviderClient(
+                        self.credentials.resolve,
+                        compatible_service=self.routes.compatible.__getitem__,
+                    )
+                    try:
+                        models = len(client.list_models(name))
+                    finally:
+                        client.close()
+                else:
+                    models = self.probe(self.credentials, name)
                 if type(models) is not int or not 0 <= models <= 10000:
                     raise ValueError("Invalid metadata probe count")
             except ProviderAPIError as error:
@@ -271,7 +348,7 @@ def _valid_key_safe(value: object) -> bool:
         return False
 
 
-async def _document(request: Request, *, max_bytes: int = 6144) -> dict[str, Any]:
+async def _document(request: Request, *, max_bytes: int = 12288) -> dict[str, Any]:
     if request.headers.get("content-type", "").split(";", 1)[0] != "application/json":
         raise InvalidInputError("Expected application/json")
     try:
@@ -357,11 +434,12 @@ def register_api_setup_routes(
         actor(request, mutating=True)
         name = service.provider(provider)
         body = await _document(request)
-        if set(body) != {"key", "confirm", "replace"}:
+        if set(body) not in ({"key", "confirm", "replace"}, {"values", "confirm", "replace"}):
             raise InvalidInputError("Unexpected API credential fields")
+        values = body["values"] if "values" in body else {"api_key": body["key"]}
         return response(
             await run_in_threadpool(
-                service.put, name, body["key"], confirm=body["confirm"], replace=body["replace"]
+                service.configure, name, values, confirm=body["confirm"], replace=body["replace"]
             )
         )
 

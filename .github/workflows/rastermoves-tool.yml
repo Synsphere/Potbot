@@ -1,0 +1,66 @@
+name: RasterMoves native tool
+
+on:
+  push:
+    paths: ['src/potbot/tools/rastermoves*', 'src/potbot/cogs/**', 'src/potbot/controller/execution_cogs.py', 'src/potbot/controller/native_cog_dispatch.py', 'src/potbot/tools/operator_cli.py', 'src/potbot/tools/semantic_contracts.py', 'tests/**/test*rastermoves*', '.github/workflows/rastermoves-tool.yml']
+  pull_request:
+    paths: ['src/potbot/tools/rastermoves*', 'src/potbot/cogs/**', 'src/potbot/controller/execution_cogs.py', 'src/potbot/controller/native_cog_dispatch.py', 'src/potbot/tools/operator_cli.py', 'src/potbot/tools/semantic_contracts.py', 'tests/**/test*rastermoves*', '.github/workflows/rastermoves-tool.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      UV_PYTHON: '3.12'
+      POTBOT_VIBEFLOW: '0'
+      VIBEFLOW_MOVES: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: '0.12.23'
+      - run: uv sync --locked --group dev --extra semantics
+      - run: uv run --locked python -m pytest -q tests/unit/test_rastermoves_worker.py tests/unit/test_rastermoves_admission.py tests/unit/test_native_rastermoves_installation.py
+
+      - name: Record completion assessment
+        if: always()
+        shell: bash
+        run: |
+          echo 'Blogworthiness: FAIL. Routine contract replay; evidence is this CI job. Integration story is tracked separately.' >> "$GITHUB_STEP_SUMMARY"
+
+  native-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UV_PYTHON: '3.12'
+      VIBEFLOW_AUTOSTART: '0'
+      VIBEFLOW_MOVES: '0'
+      POTBOT_RASTERMOVES_EVIDENCE_DIR: artifacts/rastermoves
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9
+        with:
+          version: '0.12.23'
+      - run: uv sync --locked --group dev --extra semantics
+      - name: Install released CPU worker libraries; no pretrained weights
+        run: uv pip install 'rastermoves[onnx,video]==0.8.0'
+      - name: Real ONNX image and timestamp/audio video acceptance
+        run: .venv/bin/python -m pytest -q tests/integration/test_rastermoves_media.py --junitxml=artifacts/rastermoves/results.xml
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: rastermoves-native-media
+          path: artifacts/rastermoves/
+          if-no-files-found: error
+
+      - name: Record completion assessment
+        if: always()
+        run: |
+          echo 'Blogworthiness: FAIL. Routine replay of the authored native fixture; evidence is this job and its media/JUnit artifact. Sandbox qualification is separate.' >> "$GITHUB_STEP_SUMMARY"

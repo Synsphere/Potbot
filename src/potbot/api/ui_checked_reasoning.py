@@ -12,6 +12,7 @@ from starlette.concurrency import run_in_threadpool
 
 from potbot.api.ui_operation_workbench import _body, _integer, _query
 from potbot.controller.home_benchmark_review import benchmark_reviews
+from potbot.controller.reasoning_route_report import reasoning_routes
 from potbot.controller.routed_reasoning import HISTORY_LIMIT, ROLES, RoutedReasoning
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
@@ -102,6 +103,13 @@ def register_checked_reasoning_routes(
     @app.get(_RUN)
     async def inspect(request: Request, run_id: str) -> JSONResponse:
         value = await run_in_threadpool(service.inspect, run_actor(request), canonical_uuid(run_id))
+        return JSONResponse(value, headers=_HEADERS)
+
+    @app.get(_RUN + "/routes")
+    async def routes(request: Request, run_id: str) -> JSONResponse:
+        value = await run_in_threadpool(
+            reasoning_routes, database, run_actor(request), canonical_uuid(run_id)
+        )
         return JSONResponse(value, headers=_HEADERS)
 
     @app.get(_RUN + "/result")

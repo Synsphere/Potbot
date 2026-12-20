@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from contextlib import contextmanager
 from uuid import uuid4
 
@@ -50,9 +51,9 @@ class Credentials:
 
     def resolve(self, reference):
         name = reference.removeprefix("secret://providers/")
-        from potbot.service_credentials import PROVIDER_ENVIRONMENT
+        from potbot.service_credentials import provider_credential_variable
 
-        return self.environment.get(PROVIDER_ENVIRONMENT[name]) or self.store.get(
+        return self.environment.get(provider_credential_variable(name)) or self.store.get(
             "providers." + name
         )
 
@@ -93,7 +94,9 @@ def headers(*, admin=True, origin=True, workspace=True):
     return value
 
 
-def test_setup_catalog_is_status_only_and_all_five_builtin_providers():
+def test_setup_catalog_is_status_only_and_matches_installed_provider_routes():
+    from flowproviders import list_providers
+
     client, _service, credentials, calls = setup_app()
     credentials.store.set("providers.openai", "vault-secret-123")
     res = client.get("/v1/ui/setup/apis", headers=headers())
@@ -101,13 +104,7 @@ def test_setup_catalog_is_status_only_and_all_five_builtin_providers():
     data = res.json()
     assert data["schema"] == "potbot-api-setup/v1"
     assert data["secretsExposed"] is False
-    assert {p["id"] for p in data["providers"]} == {
-        "openai",
-        "anthropic",
-        "gemini",
-        "xai",
-        "evolink",
-    }
+    assert {p["id"] for p in data["providers"]} == {p.id for p in list_providers()}
     openai = next(p for p in data["providers"] if p["id"] == "openai")
     assert openai["configured"] and openai["source"] == "native_vault"
     assert "vault-secret-123" not in res.text and SETUP not in res.text
@@ -140,6 +137,8 @@ def test_user_workspace_bearer_does_not_grant_vault_read_write_or_delete():
 
 
 def test_managed_workbench_origins_admit_inventory_and_save_but_still_require_setup(tmp_path):
+    from flowproviders import list_providers
+
     from potbot.service import ServiceConfig, _api_allowed_origins
 
     config = ServiceConfig(
@@ -150,7 +149,8 @@ def test_managed_workbench_origins_admit_inventory_and_save_but_still_require_se
     payload = {"key": "fixture-key", "confirm": True, "replace": False}
     for origin in ("http://localhost:3100", "http://127.0.0.1:3100"):
         inventory = client.get(endpoint, headers={**headers(), "origin": origin})
-        assert inventory.status_code == 200 and len(inventory.json()["providers"]) == 5
+        assert inventory.status_code == 200
+        assert len(inventory.json()["providers"]) == len(list_providers())
         assert (
             client.put(
                 endpoint + "/openai",
@@ -317,3 +317,218 @@ def test_put_payload_size_is_bounded_with_no_partial_write():
     )
     assert res.status_code >= 400
     assert credentials.store.get("providers.openai") is None
+
+
+@pytest.mark.parametrize("provider", ["groq", "recraft-mcp"])
+def test_new_route_values_save_native_credentials_without_exposing_or_probing_them(provider):
+    from potbot.service_credentials import provider_credential_variable
+
+    client, service, credentials, calls = setup_app()
+    service.probe = lambda *_: pytest.fail("Saving a credential must not contact its provider")
+    secret = "dynamic-route-credential-canary"
+    saved = client.put(
+        "/v1/ui/setup/apis/" + provider,
+        headers=headers(),
+        json={"values": {"api_key": secret}, "confirm": True, "replace": False},
+    )
+    assert saved.status_code == 200
+    state = saved.json()
+    assert state["id"] == provider and state["configured"] and state["credentialConfigured"]
+    assert state["source"] == "native_vault"
+    assert state["environmentVariable"] == provider_credential_variable(provider)
+    assert not state["reasoningSupported"]
+    if provider.endswith("-mcp"):
+        assert state["credentialLabel"] == "OAuth access token"
+        assert not state["modelDiscoverySupported"]
+    assert credentials.store.get("providers." + provider) == secret
+    inventory = client.get("/v1/ui/setup/apis", headers=headers())
+    assert inventory.status_code == 200
+    assert secret not in saved.text and secret not in inventory.text
+    assert SETUP not in saved.text and SETUP not in inventory.text
+    assert saved.headers["cache-control"] == "private, no-store"
+    assert calls
+
+
+def test_cloudflare_http_configuration_persists_and_option_only_edit_preserves_token():
+    client, _, credentials, _ = setup_app()
+    endpoint = "/v1/ui/setup/apis/cloudflare"
+    secret = "cloudflare-credential-canary"
+    saved = client.put(
+        endpoint,
+        headers=headers(),
+        json={
+            "values": {"api_key": secret, "account_id": "account_first"},
+            "confirm": True,
+            "replace": False,
+        },
+    )
+    assert saved.status_code == 200 and saved.json()["configured"]
+    assert saved.json()["configuration"] == {"account_id": "account_first"}
+    updated = client.put(
+        endpoint,
+        headers=headers(),
+        json={"values": {"account_id": "account_second"}, "confirm": True, "replace": False},
+    )
+    assert updated.status_code == 200 and updated.json()["configured"]
+    assert updated.json()["configuration"] == {"account_id": "account_second"}
+    assert credentials.store.get("providers.cloudflare") == secret
+    assert json.loads(credentials.store.get("provider_options.cloudflare")) == {
+        "account_id": "account_second"
+    }
+    assert secret not in saved.text and secret not in updated.text
+    assert secret not in credentials.store.get("provider_options.cloudflare")
+
+
+def test_http_environment_token_allows_options_and_blocks_combined_credential_replacement():
+    client, _, credentials, _ = setup_app()
+    endpoint = "/v1/ui/setup/apis/cloudflare"
+    secret = "environment-token-credential-canary"
+    credentials.environment["CLOUDFLARE_API_TOKEN"] = secret
+    state = next(
+        provider
+        for provider in client.get("/v1/ui/setup/apis", headers=headers()).json()["providers"]
+        if provider["id"] == "cloudflare"
+    )
+    assert state["status"] == "configuration_required"
+    assert state["configurationEditable"] and not state["credentialEditable"]
+    options = client.put(
+        endpoint,
+        headers=headers(),
+        json={"values": {"account_id": "account_kept"}, "confirm": True, "replace": False},
+    )
+    assert options.status_code == 200 and options.json()["configured"]
+    assert options.json()["source"] == "environment"
+    rejected = client.put(
+        endpoint,
+        headers=headers(),
+        json={
+            "values": {"api_key": "replacement-token-canary", "account_id": "account_changed"},
+            "confirm": True,
+            "replace": True,
+        },
+    )
+    assert rejected.status_code == 403
+    assert credentials.store.get("providers.cloudflare") is None
+    assert json.loads(credentials.store.get("provider_options.cloudflare")) == {
+        "account_id": "account_kept"
+    }
+    assert credentials.environment["CLOUDFLARE_API_TOKEN"] == secret
+    assert secret not in options.text and secret not in rejected.text
+    assert "replacement-token-canary" not in rejected.text
+
+
+@pytest.mark.parametrize(
+    "request_headers",
+    [
+        headers(admin=False),
+        headers(workspace=False),
+        headers(origin=False),
+        {**headers(), "origin": "https://foreign.example"},
+        {**headers(), "sec-fetch-site": "cross-site"},
+    ],
+)
+def test_values_configuration_requires_workspace_setup_and_same_origin_before_writes(
+    request_headers,
+):
+    client, _, credentials, _ = setup_app()
+    rejected = client.put(
+        "/v1/ui/setup/apis/cloudflare",
+        headers=request_headers,
+        json={
+            "values": {"api_key": "rejected-credential-canary", "account_id": "account_rejected"},
+            "confirm": True,
+            "replace": False,
+        },
+    )
+    assert rejected.status_code == 403
+    assert credentials.store.items == {"api.setup_token": SETUP}
+    assert "rejected-credential-canary" not in rejected.text
+
+
+def test_external_route_remains_visible_without_a_credential_mutation_surface():
+    client, _, credentials, _ = setup_app()
+    state = next(
+        provider
+        for provider in client.get("/v1/ui/setup/apis", headers=headers()).json()["providers"]
+        if provider["id"] == "chatgpt"
+    )
+    assert state["status"] == "external" and not state["editable"]
+    assert state["configurationSchema"] == []
+    saved = client.put(
+        "/v1/ui/setup/apis/chatgpt",
+        headers=headers(),
+        json={"values": {"api_key": "consumer-token-canary"}, "confirm": True, "replace": False},
+    )
+    deleted = client.request(
+        "DELETE", "/v1/ui/setup/apis/chatgpt", headers=headers(), json={"confirm": True}
+    )
+    assert saved.status_code == deleted.status_code == 403
+    assert credentials.store.items == {"api.setup_token": SETUP}
+    assert "consumer-token-canary" not in saved.text
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        '"api_key":"first-canary","api_key":"second-canary","account_id":"account"',
+        '"api_key":"first-canary","account_id":"first","account_id":"second"',
+    ],
+)
+def test_duplicate_nested_values_are_rejected_before_either_vault_write(values):
+    client, _, credentials, _ = setup_app()
+    document = '{"values":{' + values + '},"confirm":true,"replace":false}'
+    rejected = client.put(
+        "/v1/ui/setup/apis/cloudflare",
+        headers={**headers(), "content-type": "application/json"},
+        content=document.encode(),
+    )
+    assert rejected.status_code == 403
+    assert credentials.store.items == {"api.setup_token": SETUP}
+    assert "first-canary" not in rejected.text and "second-canary" not in rejected.text
+
+
+def test_endpoint_query_credentials_are_rejected_before_saving_token_or_options():
+    client, _, credentials, _ = setup_app()
+    secret = "endpoint-credential-canary"
+    rejected = client.put(
+        "/v1/ui/setup/apis/ollama-local",
+        headers=headers(),
+        json={
+            "values": {
+                "api_key": secret,
+                "endpoint_url": "https://host.example/api?token=" + secret,
+            },
+            "confirm": True,
+            "replace": False,
+        },
+    )
+    assert rejected.status_code == 403
+    assert credentials.store.items == {"api.setup_token": SETUP}
+    assert secret not in rejected.text and "host.example" not in rejected.text
+
+
+@pytest.mark.parametrize("chunked", [False, True])
+def test_combined_configuration_body_limit_applies_before_service_or_vault_writes(chunked):
+    client, service, credentials, _ = setup_app()
+    service.configure = lambda *_args, **_kwargs: pytest.fail(
+        "Oversized bodies must stop at HTTP parsing"
+    )
+    raw = json.dumps(
+        {
+            "values": {
+                "api_key": "a" * 4096,
+                "endpoint_url": "https://host.example/" + "b" * 4096,
+                "api_name": "c" * 4096,
+            },
+            "confirm": True,
+            "replace": False,
+        }
+    ).encode()
+    assert len(raw) > 12288
+    rejected = client.put(
+        "/v1/ui/setup/apis/ollama-local",
+        headers={**headers(), "content-type": "application/json"},
+        content=iter((raw[:4096], raw[4096:8192], raw[8192:])) if chunked else raw,
+    )
+    assert rejected.status_code == 403
+    assert credentials.store.items == {"api.setup_token": SETUP}

@@ -733,6 +733,119 @@ def test_strict_missing_evidence_never_grants_route_or_reuses_advisory_grades(ri
     assert not strict.select(ACTOR, incomplete.role, "Hello")
 
 
+def test_operator_choices_explain_snapshot_and_preserve_scope(rig, monkeypatch):
+    service, start = rig
+    auto = start()
+
+    def report():
+        return auto.catalog(ACTOR)["automatic_routing"]
+
+    assert report()["decisions"]["coding"]["standard"]["state"] == "awaiting_scan"
+    assert not auto.step()
+    assert report()["decisions"]["coding"]["standard"]["state"] == "no_evidence"
+    small = Score(TINY, "coding", "simple", 60, 12, 12)
+    peer = replace(small, model=BIG)
+    large = replace(BIG, parameters=10_000_000_000, name="larger")
+    ungranted = replace(small, model=replace(TINY, name="blocked", granted=False))
+    pending = replace(small, level="standard", total=1, passed=1)
+    failed = replace(peer, level="complex", passed=0)
+    auto.scores = [replace(peer, model=large), peer, ungranted, small, pending, failed]
+    calls = service.calls.copy()
+    monkeypatch.setattr(
+        auto.discovery, "current", lambda _: pytest.fail("catalog probed credentials")
+    )
+    summary = report()
+    choices = summary["decisions"]["coding"]
+    assert summary["decision_basis"] == "last_scan"
+    assert choices["simple"] == {
+        "state": "available",
+        "required": 12,
+        "target_percent": 60,
+        "preferred": {
+            "provider": "ollama",
+            "model": TINY.name,
+            "passed": 12,
+            "completed": 12,
+            "reason": "parameters",
+        },
+        "fallbacks": [
+            {
+                "provider": "ollama",
+                "model": BIG.name,
+                "passed": 12,
+                "completed": 12,
+                "reason": "parameters",
+            },
+            {
+                "provider": "ollama",
+                "model": "larger",
+                "passed": 12,
+                "completed": 12,
+                "reason": "last_eligible",
+            },
+        ],
+        "excluded": {"grant_required": 1},
+    }
+    assert choices["standard"]["state"] == "insufficient_evidence"
+    assert choices["standard"]["excluded"] == {"pending": 1}
+    assert choices["complex"]["state"] == "no_eligible_model"
+    assert choices["complex"]["excluded"] == {"below_target": 1}
+    assert summary["decisions"]["reasoning"]["simple"]["preferred"] is None
+    assert PIN not in json.dumps(summary)
+    assert service.calls == calls and not service.prompts
+    auto.scanned -= 121
+    stale = report()
+    expired = stale["decisions"]["coding"]["simple"]
+    assert expired["state"] == "stale" and expired["preferred"] is None
+    assert not expired["fallbacks"] and not stale["decision_tree"]["coding"]["simple"]
+    auto.invalidate("gemini")
+    assert report()["decisions"]["coding"]["simple"]["state"] == "awaiting_scan"
+    disabled = start({"enabled": False})
+    assert (
+        disabled.catalog(ACTOR)["automatic_routing"]["decisions"]["coding"]["simple"]["state"]
+        == "disabled"
+    )
+
+
+def test_operator_choices_explain_targets_and_incomplete_memory(rig):
+    _, start = rig
+    auto = start({"targets": {"simple": 60, "standard": 95, "complex": 100}})
+    assert not auto.step()
+    a = Score(
+        TINY,
+        "reasoning",
+        "simple",
+        60,
+        12,
+        12,
+        runner_samples=12,
+        runner_peak_bytes=200,
+        loaded_samples=12,
+        loaded_max_bytes=90,
+    )
+    b = replace(
+        a,
+        model=replace(BIG, parameters=TINY.parameters),
+        runner_peak_bytes=100,
+        loaded_max_bytes=100,
+    )
+
+    def decide(*scores):
+        auto.scores = list(scores)
+        return auto.catalog(ACTOR)["automatic_routing"]["decisions"]["reasoning"]
+
+    choice = decide(a, b)
+    assert choice["simple"]["preferred"]["reason"] == "runner_peak_bytes"
+    assert choice["simple"]["preferred"]["model"] == BIG.name
+    assert choice["standard"]["required"] == sample_size(95)
+    assert choice["complex"]["state"] == "unattainable_target"
+    other = replace(a, model=replace(TINY, name="third"), runner_samples=11, loaded_max_bytes=300)
+    branch = decide(a, b, other)["simple"]
+    assert branch["preferred"]["model"] == TINY.name
+    assert branch["preferred"]["reason"] == "loaded_max_bytes"
+    assert decide(a)["simple"]["preferred"]["reason"] == "only_eligible"
+
+
 def test_only_comparable_peaks_break_parameter_ties_in_tree_and_dispatch(rig):
     service, start = rig
     service.tags = [tag(TINY)]

@@ -111,6 +111,21 @@ def register_mcp_discovery_routes(
     def reply(value: dict[str, Any]) -> JSONResponse:
         return JSONResponse(value, headers=_HEADERS)
 
+    @app.get("/v1/ui/mcp-discovery/available")
+    async def available(request: Request) -> JSONResponse:
+        context = actor(request)
+        query(request, set())
+        from potbot.tools.mcp_provider_catalog import available_mcp_providers
+
+        return reply(
+            {
+                "schema": "potbot-mcp-discovery/v1",
+                "workspaceId": str(context.workspace_id),
+                "principalId": str(context.principal_id),
+                "providers": await run_in_threadpool(available_mcp_providers),
+            }
+        )
+
     @app.get("/v1/ui/mcp-discovery/bindings")
     async def bindings(request: Request) -> JSONResponse:
         context = actor(request)

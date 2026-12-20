@@ -1,6 +1,6 @@
 /** Fixed retained-catalogue routes. Browser requests never supply endpoints or native commands. */
 import { UUID, MCP_KINDS, MAX_MCP_REQUEST, MAX_MCP_RESPONSE, parseMcpJSON, validateMcpMutation, projectMcpMutation,
-  projectMcpBindings, projectMcpBindingEnvelope, projectMcpEntries, projectMcpAttempts, projectMcpAttemptEnvelope, projectMcpReferenceEnvelope } from "../mcp-discovery.ts";
+  projectMcpBindings, projectMcpBindingEnvelope, projectMcpEntries, projectMcpAttempts, projectMcpAttemptEnvelope, projectMcpReferenceEnvelope, projectAvailableMcpProviders } from "../mcp-discovery.ts";
 import { potbotConfigForRequest, upstream, upstreamFailure } from "./potbot.ts";
 import { requireOperator, safeError, validOrigin } from "./security.ts";
 
@@ -21,12 +21,13 @@ export async function mcpDiscoveryRoute(request: Request, path: string[]): Promi
   const mutation = request.method === "POST";
   if ((mutation || request.headers.has("origin")) && !validOrigin(request, operator)) return safeError("Untrusted MCP discovery origin.", 403);
   if (!Array.isArray(path) || !path.every(part => typeof part === "string") || !["GET", "POST"].includes(request.method)) return safeError("Unsupported MCP discovery route.", 400);
+  const available = !mutation && path.length === 1 && path[0] === "available";
   const list = !mutation && path.length === 1 && ["bindings", "attempts"].includes(path[0]);
   const detail = !mutation && path.length === 2 && ["bindings", "attempts"].includes(path[0]) && UUID.test(path[1]);
   const entries = !mutation && path.length === 3 && path[0] === "bindings" && UUID.test(path[1]) && path[2] === "entries";
   const reference = !mutation && path.length === 5 && path[0] === "bindings" && UUID.test(path[1]) && path[2] === "entries" && UUID.test(path[3]) && path[4] === "reference";
   const action = mutation && path.length === 3 && UUID.test(path[1]) && (path[0] === "bindings" && ["enable", "disable", "revoke", "reconcile"].includes(path[2]) || path[0] === "attempts" && path[2] === "cancel");
-  if (!list && !detail && !entries && !reference && !action) return safeError("Unsupported MCP discovery route.", 400);
+  if (!available && !list && !detail && !entries && !reference && !action) return safeError("Unsupported MCP discovery route.", 400);
   const config = potbotConfigForRequest(request); if (!config) return safeError("Workspace MCP discovery backend unavailable.", 503);
   const query = new URL(request.url).searchParams, forwarded = new URLSearchParams();
   const allowed = list || entries ? ["limit", "after", ...(entries ? ["kind", "q"] : path[0] === "attempts" ? ["bindingId"] : [])] : [];
@@ -54,7 +55,7 @@ export async function mcpDiscoveryRoute(request: Request, path: string[]): Promi
       return upstreamFailure(response);
     }
     const raw = await mcpJSON(response, MAX_MCP_RESPONSE);
-    const result = mutation ? projectMcpMutation(raw, config.workspaceId, path, body) : reference ? projectMcpReferenceEnvelope(raw, config.workspaceId, path[1], path[3]) :
+    const result = available ? projectAvailableMcpProviders(raw, config.workspaceId) : mutation ? projectMcpMutation(raw, config.workspaceId, path, body) : reference ? projectMcpReferenceEnvelope(raw, config.workspaceId, path[1], path[3]) :
       entries ? projectMcpEntries(raw, config.workspaceId, path[1]) : detail ? path[0] === "bindings" ? projectMcpBindingEnvelope(raw, config.workspaceId, path[1]) : projectMcpAttemptEnvelope(raw, config.workspaceId, path[1]) :
         path[0] === "bindings" ? projectMcpBindings(raw, config.workspaceId) : projectMcpAttempts(raw, config.workspaceId, undefined, query.get("bindingId") ?? undefined);
     if (!result) return safeError("The MCP discovery service returned an invalid scoped response.", 502);

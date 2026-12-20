@@ -110,6 +110,43 @@ def test_retained_reads_need_no_setup_and_call_only_the_named_read_owner(api, pa
     assert api.token not in response.text
 
 
+def test_available_provider_profiles_need_no_setup_or_installed_binding_owner(api, monkeypatch):
+    from potbot.tools import mcp_provider_catalog
+
+    providers = [{"id": "future-mcp", "executable": False}]
+    monkeypatch.setattr(mcp_provider_catalog, "available_mcp_providers", lambda: providers)
+    response = api.client(setup=False).get(
+        BASE + "/available", headers={"Authorization": "Bearer ordinary"}
+    )
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == "private, no-store"
+    assert response.json() == {
+        "schema": "potbot-mcp-discovery/v1",
+        "workspaceId": str(api.context.workspace_id),
+        "principalId": str(api.context.principal_id),
+        "providers": providers,
+    }
+    assert not api.calls
+
+
+@pytest.mark.parametrize(
+    "headers,query,status",
+    [
+        ({}, "", 404),
+        ({"Authorization": "Bearer foreign"}, "", 404),
+        ({"Authorization": "Bearer ordinary", "Origin": "https://attacker.example"}, "", 404),
+        ({"Authorization": "Bearer ordinary"}, "?endpoint=https://attacker.example/mcp", 400),
+        ({"Authorization": "Bearer ordinary"}, "?limit=1", 400),
+    ],
+)
+def test_available_profiles_keep_the_existing_scope_and_fixed_route_boundary(
+    api, headers, query, status
+):
+    response = api.client().get(BASE + "/available" + query, headers=headers)
+    assert response.status_code == status
+    assert not api.calls
+
+
 @pytest.mark.parametrize(
     "action,owner",
     [

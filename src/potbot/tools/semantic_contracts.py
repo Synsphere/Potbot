@@ -266,7 +266,9 @@ class ToolSemanticCatalog:
         from potbot.tools.pixelcue_cog import schemas as pixelcue_schemas
         from potbot.tools.python_profile_cog import schemas as profile_schemas
         from potbot.tools.queue_transport import schemas as queue_schemas
+        from potbot.tools.rastermoves_cog import schemas as rastermoves_schemas
         from potbot.tools.rest_cog import schemas as rest_schemas
+        from potbot.tools.stemlab_cog import schemas as stemlab_schemas
 
         definitions = schemas()
         definitions.update(
@@ -280,6 +282,8 @@ class ToolSemanticCatalog:
                     **queue_schemas(),
                     **profile_schemas(),
                     **pixelcue_schemas(),
+                    **stemlab_schemas(),
+                    **rastermoves_schemas(),
                     **rest_schemas(),
                     **rest_schemas(graphql=True),
                     **rest_schemas(grpc=True),
@@ -360,6 +364,28 @@ class ToolSemanticCatalog:
             except ValueError as error:
                 raise InvalidInputError(
                     "PixelCue request exceeds its confined analysis scope"
+                ) from error
+
+        from potbot.tools.stemlab_worker import REQUEST as STEMLAB_REQUEST
+        from potbot.tools.stemlab_worker import validate_request as validate_stemlab_request
+
+        if ref == STEMLAB_REQUEST:
+            try:
+                validate_stemlab_request(value.value)
+            except ValueError as error:
+                raise InvalidInputError(
+                    "StemLab request exceeds its confined analysis scope"
+                ) from error
+
+        from potbot.tools.rastermoves_worker import REQUEST as RASTERMOVES_REQUEST
+        from potbot.tools.rastermoves_worker import validate_request as validate_rastermoves_request
+
+        if ref == RASTERMOVES_REQUEST:
+            try:
+                validate_rastermoves_request(value.value)
+            except ValueError as error:
+                raise InvalidInputError(
+                    "RasterMoves request exceeds its confined analysis scope"
                 ) from error
 
         if ref in {REQUEST, RESULT}:

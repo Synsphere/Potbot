@@ -1,64 +1,14 @@
 /** Server-only API setup bridge; never send the setup capability to a browser. */
 import { potbotConfigForRequest, upstream } from "./potbot.ts";
 import { boundedJSON, requireOperator, safeError, validOrigin } from "./security.ts";
+import { projectApiSetup, projectSetupProvider, validProviderId } from "../provider-setup.ts";
+export { projectApiSetup, projectSetupProvider } from "../provider-setup.ts";
+export type { ApiSetup, ProviderSetup } from "../provider-setup.ts";
 
-const PROVIDERS = new Set(["openai", "anthropic", "gemini", "xai", "evolink"]);
-const STATES = new Set(["configured", "missing", "invalid_environment", "invalid_vault", "vault_unavailable"]);
-const SOURCES = new Set(["native_vault", "environment", null]);
-const RESULTS = new Set(["reachable", "not_configured", "authentication_rejected", "rate_limited", "provider_unavailable"]);
-
-export type ProviderSetup = {
-  id: string; label: string; configured: boolean; status: string;
-  source: "native_vault" | "environment" | null; editable: boolean; environmentVariable: string;
-};
-export type ApiSetup = { schema: "potbot-api-setup/v1"; workspaceId: string;
-  scope: "operator_credential_profile"; storage: "native_os_credential_vault";
-  profile: string; secretsExposed: false; providers: ProviderSetup[] };
-
-const ENV: Record<string, string> = {
-  openai: "OPENAI_API_KEY", anthropic: "ANTHROPIC_API_KEY",
-  gemini: "GEMINI_API_KEY", xai: "XAI_API_KEY", evolink: "EVOLINK_API_KEY",
-};
-
-const COMPATIBLE = /^compatible-[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?![\s\S])/;
-function environmentVariable(id: string): string | null {
-  if (PROVIDERS.has(id)) return ENV[id];
-  return id.length <= 48 && COMPATIBLE.test(id) ?
-    `POTBOT_${id.toUpperCase().replaceAll("-", "_")}_API_KEY` : null;
-}
+const RESULTS = new Set(["reachable", "not_configured", "authentication_rejected", "rate_limited", "provider_unavailable", "unsupported"]);
 
 function object(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
-}
-
-/** Pure, allowlisted schema projection. Discard all unknown fields. */
-export function projectSetupProvider(value: unknown): ProviderSetup | null {
-  const p = object(value);
-  if (!p || typeof p.id !== "string" || !environmentVariable(p.id) ||
-      typeof p.label !== "string" || p.label.length < 1 || p.label.length > 100 ||
-      typeof p.configured !== "boolean" || typeof p.editable !== "boolean" ||
-      !STATES.has(p.status as string) || !SOURCES.has(p.source as null) ||
-      p.environmentVariable !== environmentVariable(p.id)) return null;
-  return {
-    id: p.id, label: p.label, configured: p.configured,
-    status: p.status as string, source: p.source as ProviderSetup["source"],
-    editable: p.editable, environmentVariable: p.environmentVariable as string,
-  };
-}
-export function projectApiSetup(value: unknown, workspaceId: string): ApiSetup | null {
-  const s = object(value);
-  if (!s || s.schema !== "potbot-api-setup/v1" ||
-      s.scope !== "operator_credential_profile" || s.storage !== "native_os_credential_vault" ||
-      s.secretsExposed !== false || typeof s.profile !== "string" || s.profile.length > 64 ||
-      !Array.isArray(s.providers) || s.providers.length < 5 || s.providers.length > 21) return null;
-  const providers = s.providers.map(projectSetupProvider);
-  const ids = new Set(providers.map(p => p?.id));
-  if (providers.some(p => p === null) || ids.size !== providers.length ||
-      [...PROVIDERS].some(id => !ids.has(id)))
-    return null;
-  return { schema: "potbot-api-setup/v1", workspaceId,
-    scope: "operator_credential_profile", storage: "native_os_credential_vault",
-    profile: s.profile, secretsExposed: false, providers: providers as ProviderSetup[] };
 }
 
 export function setupCapability(env: NodeJS.ProcessEnv = process.env): string | null {
@@ -68,8 +18,22 @@ export function setupCapability(env: NodeJS.ProcessEnv = process.env): string | 
 }
 
 async function boundedResponse(upstreamResponse: Response): Promise<unknown> {
-  const bytes = await upstreamResponse.arrayBuffer();
-  if (bytes.byteLength > 16384) throw new Error("API setup status exceeded limit");
+  const reader = upstreamResponse.body?.getReader();
+  if (!reader) throw new Error("Missing API setup response");
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > 1048576) { await reader.cancel(); throw new Error("API setup status exceeded limit"); }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
   return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
 }
 
@@ -88,23 +52,31 @@ export async function apiSetupRequest(
   if (!config) return safeError("Workspace backend not configured.", 503);
   const setup = setupCapability();
   if (!setup) return safeError("Operator API setup has not been provisioned.", 503);
-  if (provider !== undefined && !environmentVariable(provider))
+  if (provider !== undefined && !validProviderId(provider))
     return safeError("Unknown API provider.", 400);
   const path = "/v1/ui/setup/apis" + (provider ? `/${provider}` : "") + (method === "POST" ? "/test" : "");
   let body: string | undefined;
   if (method !== "GET") {
     let raw: unknown;
-    try { raw = await boundedJSON(request, 6144); }
+    try { raw = await boundedJSON(request, 65536); }
     catch { return safeError("Invalid credential setup request.", 400); }
     const item = object(raw);
     if (!item) return safeError("Invalid API setup request.", 400);
     if (method === "PUT") {
-      if (Object.keys(item).sort().join(",") !== "confirm,key,replace" ||
-          item.confirm !== true || typeof item.replace !== "boolean" ||
-          typeof item.key !== "string" || item.key.length < 1 || item.key.length > 4096 ||
-          !/^[!-~]+$/.test(item.key))
-        return safeError("Valid API key and explicit confirmation required.", 400);
-      body = JSON.stringify({ key: item.key, confirm: true, replace: item.replace });
+      const shape = Object.keys(item).sort().join(",");
+      if (item.confirm !== true || typeof item.replace !== "boolean")
+        return safeError("Explicit provider configuration confirmation required.", 400);
+      if (shape === "confirm,key,replace") {
+        if (typeof item.key !== "string" || !/^[!-~]{1,4096}$/.test(item.key))
+          return safeError("A valid provider credential is required.", 400);
+        body = JSON.stringify({ key: item.key, confirm: true, replace: item.replace });
+      } else if (shape === "confirm,replace,values") {
+        const values = object(item.values);
+        if (!values || Object.keys(values).length > 32 || Object.entries(values).some(([name, value]) =>
+          !/^[a-z][a-z0-9_]{0,79}$/.test(name) || typeof value !== "string" || value.length > 4096 || /[\x00-\x1f\x7f]/.test(value)))
+          return safeError("Invalid provider configuration fields.", 400);
+        body = JSON.stringify({ values, confirm: true, replace: item.replace });
+      } else return safeError("Invalid provider configuration request.", 400);
     } else if (Object.keys(item).join(",") !== "confirm" || item.confirm !== true) {
       return safeError("Explicit provider operation confirmation required.", 400);
     } else body = '{"confirm":true}';

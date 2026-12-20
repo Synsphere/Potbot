@@ -1,10 +1,22 @@
 # potbot
 
+The [RasterMoves tool](docs/rastermoves-tool.md) adds model discovery and native
+image/video upscaling, with preserved alpha, source clocks, audio and provenance.
+Model downloads default to enabled, with an explicit offline override.
+
+
+The optional [StemLab audio tool](docs/stemlab.md) adds source-hashed metadata,
+loudness, dynamics, timbre and stereo measurements through a sealed sandboxed
+Cog. It uses StemLab's native API; pitch evidence enables model downloads by
+default, with an explicit offline option.
+
+
 The optional [PixelCue tool](docs/pixelcue-tool.md) adds bounded local image and
 video analysis through the existing supervised tool Cog: object detection,
 whole-image categorisation, document layout and OCR, with source hashes,
 decoded frame times, model status and explicit result truncation. Its sealed
-profile is opt-in, uses cached models and preserves native installation and
+profile is opt-in, enables model downloads by default with an offline override,
+and preserves native installation and
 host-qualification gates.
 
 An evidence-driven, multi-model coding agent, built in stages from the architecture
