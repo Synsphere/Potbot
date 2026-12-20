@@ -26,7 +26,7 @@ can use an exact-model, timestamped `PriceBook` rate card. Missing prices remain
 unknown. The directory exposes catalogue pricing separately from conservative
 operator rate ceilings; discovery never modifies the billing or disclosure policy.
 The GitHub preview pins `FlowProviders` 0.2.0 to the reviewed
-[merged source revision](https://github.com/kieransimkin/FlowProviders/tree/d985fd3de6946fedda062004dcad731f6482a8ea).
+[merged source revision](https://github.com/kieransimkin/FlowProviders/tree/2590b7b6a71e90684e52629e5edafb5b00a70d5c).
 The wheel requirement includes the archive SHA-256 so installing outside the
 checkout resolves the same source. The normal launcher uses `uv.lock`.
 For development, run `uv sync --locked --extra providers --extra security --dev`.
@@ -86,6 +86,70 @@ path below. Consumer free allowances, official MCP balances, developer API
 credits and cloud-compute grants retain their distinct scopes. The bundled
 offer descriptions are research metadata, not a live balance check or a promise
 that an API request is free.
+
+## Run a native provider operation locally
+
+Use `potbot providers` in a trusted operator terminal with the same
+`POTBOT_CREDENTIAL_PROFILE` as setup. The command reads the approved destination
+and credential from that profile. It never adds model grants or agent tools.
+`catalog` reads bundled profiles. `plan` reports whether the adapter has a
+destination. Check the required fields in setup before using it. Only
+`models` and `tools` below contact the provider for discovery.
+
+```sh
+potbot providers catalog --operation image_generation
+potbot providers plan ollama-local
+potbot providers models ollama-local
+potbot providers tools recraft-mcp
+```
+
+```mermaid
+flowchart LR
+    A[Saved profile] --> B[Preview request]
+    B --> C{Approve exact request?}
+    C -->|No| D[Stop locally]
+    C -->|Yes| E[Submit once]
+    E --> F[Save result]
+    F --> G[Poll or cancel by job ID]
+    F --> H[Save selected artifact]
+```
+
+*The approval covers the selected action, profile, public configuration and
+request, including file hashes. Changing any of these requires another preview.*
+
+For example, set the Ollama endpoint in setup, use an installed model name
+from `models`, and save this UTF-8 document as `request.json`.
+
+```json
+{"operation":"chat","model":"qwen2.5-coder:1.5b","inputs":{"prompt":"What is 19 plus 23?"},"parameters":{"max_tokens":16}}
+```
+
+In PowerShell 7, review the input file and destination before the second
+command. Replace `REVIEWED_SHA256` with the approval value from the preview.
+Only proceed if disclosure, any provider charges and tool effects are acceptable.
+An offer in the catalogue cannot establish the price of a particular run.
+
+```powershell
+Get-Content -Raw request.json | potbot providers submit ollama-local
+Get-Content -Raw request.json | potbot providers submit ollama-local --approve-disclosure-and-cost REVIEWED_SHA256 > result.json
+```
+
+For native media and retrieval requests, use the provider's documented
+`operation`, `model`, `inputs` and `parameters`. Each optional `files` entry has a
+plain `filename`, a `mime_type` and inline `base64`. For an official MCP call,
+use `tool_call` with `inputs.name` and `inputs.arguments`. Requests accept up to
+64 MiB of JSON, a 16 MiB native response and a timeout of up to 300 seconds.
+See the [native request guide](https://github.com/kieransimkin/FlowProviders/blob/2590b7b6a71e90684e52629e5edafb5b00a70d5c/docs/universal-providers.md).
+
+Keep results private. They can contain prompt material, embedded media or signed
+links. For a pending job, pipe the entire saved result into `poll`, `wait` or
+`cancel` with the same provider ID. Preview and approve each action separately.
+Save each response to a **new** file, including any handle returned after an
+error. Waiting stops after 300 seconds or 100 polls. A cancellation request
+does not establish a refund. Never repeat a submission to recover an uncertain
+job. To save an artifact, pipe a result into `potbot providers download PROVIDER
+0 output.png`. For remote media add `--allow-host` with the exact trusted CDN
+hostname. Downloads omit the provider credential and refuse existing files.
 
 ## API surfaces
 

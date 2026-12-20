@@ -3,7 +3,7 @@
 
 Install this file as an immutable executable in a qualified Python 3.13 image
 with PixelCue. Media is relative to the admitted Agent home; models are an
-operator-selected read-only mount. Neither is selected by a model's host path.
+operator-selected model-cache mount. Neither is selected by a model's host path.
 """
 
 from __future__ import annotations
@@ -26,8 +26,13 @@ WIRE_LIMIT = 16_000
 
 
 def validate_request(value: Any) -> dict[str, Any]:
-    if not isinstance(value, dict) or set(value) != {"path", "models", "max_frames", "max_edge"}:
+    if not isinstance(value, dict) or (
+        not {"path", "models", "max_frames", "max_edge"} <= set(value)
+        or set(value) - {"path", "models", "max_frames", "max_edge", "allow_downloads"}
+    ):
         raise ValueError("PixelCue request fields differ from the installed schema")
+    if type(value.get("allow_downloads", True)) is not bool:
+        raise ValueError("allow_downloads must be boolean")
     path, models = value["path"], value["models"]
     if (
         not isinstance(path, str)
@@ -180,13 +185,13 @@ def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> d
     path = _source(home, value["path"])
     analyse_media = import_module("pixelcue.media_analysis").analyse_media
 
-    # No hosted endpoint, download flag, device override, checkpoint path, or scan.
+    # Downloads default to enabled; the operator still owns network and cache admission.
     with contextlib.redirect_stdout(sys.stderr):
         report = analyse_media(
             path,
             models=value["models"],
             models_dir=models_dir,
-            allow_download=False,
+            allow_download=value.get("allow_downloads", True),
             device="cpu",
             max_frames=value["max_frames"],
             max_edge=value["max_edge"],

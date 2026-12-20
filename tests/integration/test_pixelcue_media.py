@@ -29,7 +29,13 @@ WORKER = Path(__file__).resolve().parents[2] / "src/potbot/tools/pixelcue_worker
 
 
 def invoke(home, filename, models):
-    value = {"path": filename, "models": models, "max_frames": 3, "max_edge": 640}
+    value = {
+        "path": filename,
+        "models": models,
+        "max_frames": 3,
+        "max_edge": 640,
+        "allow_downloads": False,
+    }
     request = {
         "schema_version": 1,
         "operation_ref": OPERATION,

@@ -90,6 +90,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.tools.patch_cli import main as patch_main
 
         return patch_main(args[1:])
+    if args and args[0] == "providers":
+        from potbot.models.provider_cli import main as provider_main
+
+        return provider_main(args[1:])
     if args and args[0] == "models":
         from potbot.models.cli import main as models_main
 
@@ -170,6 +174,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command")
+    commands.add_parser(
+        "providers", help="inspect and use operator-approved native provider routes"
+    )
     commands.add_parser("info", help="show implemented capabilities as JSON")
     commands.add_parser("fixture", help="create, check, repair, and clean up real Git fixtures")
     commands.add_parser("db", help="manage isolated PostgreSQL integration-test schemas")
