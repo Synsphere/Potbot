@@ -118,8 +118,26 @@ def _execute(args: argparse.Namespace, credentials: ServiceCredentials) -> int:
     )
     request = None
     job = None
+    endpoint = None
     if action == "submit":
-        request = _request(provider, _document())
+        body = _document()
+        if "endpoint" in body:
+            endpoint = body.pop("endpoint")
+            if (
+                provider not in {"firefly", "meshy", "recraft", "runway", "tripo"}
+                or not isinstance(endpoint, str)
+                or not endpoint.startswith("/")
+                or len(endpoint) > 128
+                or any(
+                    part in {"", ".", ".."} or not part.replace("-", "").replace("_", "").isalnum()
+                    for part in endpoint[1:].split("/")
+                )
+            ):
+                raise InvalidInputError("Choose a documented media endpoint.")
+            # The native codec checks its exact operation-specific allowlist
+            # before credential resolution. Never accept an origin override.
+            options = {**options, "endpoint": endpoint}
+        request = _request(provider, body)
         if request.operation not in spec.operations:
             raise InvalidInputError("Unsupported operation.")
     elif action in {"poll", "wait", "cancel", "download"}:
@@ -148,7 +166,14 @@ def _execute(args: argparse.Namespace, credentials: ServiceCredentials) -> int:
     if request or job:
         target = request or job
         assert target is not None
-        digest = content_hash({"action": action, "binding": binding, "request": target.to_dict()})
+        digest = content_hash(
+            {
+                "action": action,
+                "binding": binding,
+                "endpoint": endpoint,
+                "request": target.to_dict(),
+            }
+        )
         if args.approve_disclosure_and_cost is None:
             _emit(
                 {
@@ -156,6 +181,7 @@ def _execute(args: argparse.Namespace, credentials: ServiceCredentials) -> int:
                     "action": action,
                     "provider": provider,
                     "operation": target.operation,
+                    "endpoint": endpoint,
                     "model": target.model,
                     "approval": digest,
                     "cost": "unknown",

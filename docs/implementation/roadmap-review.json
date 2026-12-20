@@ -3432,7 +3432,7 @@
         {
           "path": "src/potbot/models/provider_cli.py",
           "symbol": "_execute",
-          "sha256": "cd08bd0b62734e23ca454ac7da3cf94152bb1221d64639f47433b381b70913ad",
+          "sha256": "4281889215bb0599f44e695e3c12e3c8d6e25268d772fa9ede9ae41a246e6ab7",
           "basis": "Operator native request, job and artifact path with isolated protocol tests. Hosted accounts remain unqualified."
         }
       ],
@@ -3590,7 +3590,7 @@
         {
           "path": "tests/unit/test_provider_cli.py",
           "symbol": "test_job_resume_cancel_and_download_use_distinct_permissions",
-          "sha256": "f0aff80df4864cc87794934c75a14ff4d14d67c27c620a571fa1ef4780046bbd",
+          "sha256": "b5afb47ef8772a61c1f81bd4b6be616d99b3a0912b5edca29e0dae2660d59fdc",
           "basis": "Operator native request, job and artifact path with isolated protocol tests. Hosted accounts remain unqualified."
         }
       ],
@@ -68154,7 +68154,7 @@
     },
     {
       "path": "docs/hosted-providers.md",
-      "sha256": "f5068318800f6544ed8a247e6e7e24eb32af1c3eb63d4d2986dc62434590704f",
+      "sha256": "47fd68382ba2e661a2eeaa9ded3a5bfeae1420c97e59bdfb90e6cf8a8ee7023a",
       "families": [
         "api",
         "evaluation",
@@ -68189,8 +68189,8 @@
           ]
         },
         {
-          "locator": "line:90-153",
-          "sha256": "1688924c758ae92e07692753639b6ccc4bbf0d3b6cec092a8c8d2dbc7915f4c3",
+          "locator": "line:90-158",
+          "sha256": "e44596e1bb4d57b8dd25012179f2b349be571201b95df9c86c4ade9cbfe82f81",
           "families": [
             "models",
             "api",
@@ -68198,21 +68198,21 @@
           ]
         },
         {
-          "locator": "line:154-186",
+          "locator": "line:159-191",
           "sha256": "169cbbc213a0676f62fd6a74fe1616cf1d706111e72ecb1a8433ab0cd4abd89d",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:187-244",
+          "locator": "line:192-249",
           "sha256": "78ba3cea65ee25d54274f6c119b9b348699d2055c13549705a966bf2189ff822",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:245-279",
+          "locator": "line:250-284",
           "sha256": "e940d73a3b8fdc58f229ae007a77a92d961fd0ef9be09829c9cdeac7b5cb2d5e",
           "families": [
             "evaluation",
@@ -68221,7 +68221,7 @@
           ]
         },
         {
-          "locator": "line:280-311",
+          "locator": "line:285-316",
           "sha256": "bf87c9133fa8b897d458407f7e7c3ab0a404b2f83f5a6e9fdfed3e654a402306",
           "families": [
             "api",
@@ -68230,35 +68230,35 @@
           ]
         },
         {
-          "locator": "line:312-335",
+          "locator": "line:317-340",
           "sha256": "8626dea19b32455b52d264dddfcdd0dac88e34abb98a3f7749974d7cc113d42e",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:336-390",
+          "locator": "line:341-395",
           "sha256": "e16953fc8c9f6990be62089ee1a816dd25a271e3fcf24bba9f12a825340e96da",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:391-426",
+          "locator": "line:396-431",
           "sha256": "a0912611779ad8a5c6e9001064d0e8512ed288490b20f30e4a6a19ded46a60e5",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:427-435",
+          "locator": "line:432-440",
           "sha256": "5a6be9b878122079b0e746711edc842af72518a8b29496dc9198845b8ac307b4",
           "families": [
             "models"
           ]
         },
         {
-          "locator": "line:436-458",
+          "locator": "line:441-463",
           "sha256": "b464504853ceffec6e416ce229659611868f99596095a2b2767a8992d5886058",
           "families": [
             "models"

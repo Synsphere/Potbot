@@ -136,7 +136,12 @@ Get-Content -Raw request.json | potbot providers submit ollama-local --approve-d
 
 For native media and retrieval requests, use the provider's documented
 `operation`, `model`, `inputs` and `parameters`. Each optional `files` entry has a
-plain `filename`, a `mime_type` and inline `base64`. For an official MCP call,
+plain `filename`, a `mime_type` and inline `base64`. For Firefly, Meshy, Recraft,
+Runway and Tripo, the optional top-level `endpoint` selects a documented path
+within the operation. Firefly image editing requires one, for example
+`/v3/images/fill-async`. The provider controls the allowed paths and the origin
+stays fixed. Gradio models belong in the configured API’s native `data` array.
+For an official MCP call,
 use `tool_call` with `inputs.name` and `inputs.arguments`. Requests accept up to
 64 MiB of JSON, a 16 MiB native response and a timeout of up to 300 seconds.
 See the [native request guide](https://github.com/kieransimkin/FlowProviders/blob/2590b7b6a71e90684e52629e5edafb5b00a70d5c/docs/universal-providers.md).

@@ -255,3 +255,38 @@ def test_invalid_requests_never_touch_transport_or_key(command, body):
     invoke, _, store, _ = command
     invoke("submit", "groq", body=body, code=2)
     assert store.reads == []
+
+
+def test_media_endpoint_is_approved_separately_from_the_native_payload(command):
+    invoke, queue, store, setup = command
+    setup.configure(
+        "firefly", {"api_key": "test-secret", "client_id": "client"}, confirm=True, replace=False
+    )
+    args = ["submit", "firefly"]
+    body = {
+        "operation": "image_edit",
+        "endpoint": "/v3/images/fill-async",
+        "inputs": {"prompt": "tree"},
+    }
+    preview = invoke(*args, body=body)
+    assert preview["endpoint"] == body["endpoint"]
+    invoke(
+        *args,
+        body={**body, "endpoint": "/v3/images/expand-async"},
+        approval=preview["approval"],
+        code=2,
+    )
+    invoke(*args, body={**body, "endpoint": "https://elsewhere.example"}, code=2)
+    invalid = {**body, "endpoint": "/unregistered"}
+    signature = invoke(*args, body=invalid)["approval"]
+    store.reads.clear()
+    invoke(*args, body=invalid, approval=signature, code=2)
+    assert "providers.firefly" not in store.reads
+
+    def respond(req):
+        assert req.url.path == body["endpoint"] and req.headers["x-api-key"] == "client"
+        assert json.loads(req.content) == body["inputs"]
+        return httpx.Response(429, json={})
+
+    queue.append(respond)
+    invoke(*args, body=body, approval=preview["approval"], code=2)
