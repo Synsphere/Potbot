@@ -1035,6 +1035,15 @@ def main(
         help="Write the built-in synthetic workflow cases without network calls.",
     )
     public_workflow.add_argument("--output", required=True, type=Path)
+    matched = command.add_parser(
+        "compare-public-workflow-runs",
+        help="Compare exact matched public synthetic receipt cases; never start a benchmark.",
+    )
+    matched.add_argument("--schema", required=True, choices=("samba-ollama-v1",))
+    matched.add_argument("--left-run", required=True, type=Path)
+    matched.add_argument("--left-model", required=True)
+    matched.add_argument("--right-run", required=True, type=Path)
+    matched.add_argument("--right-model", required=True)
     monitor = command.add_parser("monitor")
     monitor.add_argument("--history-dir", required=True, type=Path)
     monitor.add_argument("--output", required=True, type=Path)
@@ -1078,6 +1087,17 @@ def main(
                         "network_started": False,
                         "qualified": False,
                     }
+                )
+            )
+            return 0
+        if args.command == "compare-public-workflow-runs":
+            from potbot.evaluation.public_workflow_diagnostics import compare_public_workflow_runs
+
+            print(
+                canonical_json(
+                    compare_public_workflow_runs(
+                        args.left_run, args.left_model, args.right_run, args.right_model
+                    )
                 )
             )
             return 0

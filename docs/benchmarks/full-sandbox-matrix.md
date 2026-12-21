@@ -193,3 +193,28 @@ This is a development benchmark, not held-out qualification or evidence that a l
 workflow succeeded. Use `generic` for a conventional native benchmark; its message
 wrappers differ from the original standalone endpoint screen, so compare those runs
 separately. Preparation and preflight do not change model routing or authorize inference.
+
+### Read-only matched diagnostics
+
+Compare two model lanes from the Samba-backed CPU workflow receipt format, including
+a live partial run, without calling the model endpoint:
+
+    python scripts/benchmark_agentic_models.py compare-public-workflow-runs --schema samba-ollama-v1 --left-run run-folder --left-model qwen3.5:4b --right-run run-folder --right-model granite4:micro
+
+Pass separate run directories to compare different runs of the identical frozen
+public corpus. Each directory supplies plan.json and append-only results.jsonl.
+The command snapshots both selected lanes, checks corpus, manifest, case index,
+and model/case duplicates, and ignores only an unterminated final append. A
+missing results file on a valid plan is all missing, not 157 failed cases.
+
+Compare returned responses on the same cases, not raw totals for partial runs.
+Correctness pairs include valid wrong, invalid final answers, and truncations as
+non-correct. Transport errors, other execution errors, and never-attempted cases
+are reported separately and not counted as two graded replies. Only observed
+cold/warm latencies and CPU residency are reported. Settings and manifest pins
+are recorded for interpretation, not proof of equivalent deployments.
+
+This schema explicitly covers the public synthetic Samba Ollama receipt layout;
+it does not guess from other JSONL formats or read prompt/response payloads, service
+policy, models, or network state. It is development diagnostics, not routing
+qualification.
