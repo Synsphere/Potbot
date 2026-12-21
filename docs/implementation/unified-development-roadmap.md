@@ -288,7 +288,7 @@ For the named monitoring chat, Wave 1 specifically includes the reconciliation's
 
 ### Wave 2 — Tools, plugins, transport and browser (U04–U05, U11–U12)
 
-Complete existing T01–T04 milestones, typed Cog contracts, debugger, discovery, concurrency, artifact-range/upload transport and MCP/HTTP egress. Add versioned plugin manifests, capability approval, typed hooks and quarantine/rollback. Qualify IBM/DanceFlow/WordPress integrations against pinned APIs. Complete browser control with operator-mediated permissions. **Exit:** adversarial plugin, transport interruption, browser isolation and tool-specialist gates.
+Complete existing T01–T04 milestones, typed Cog contracts, debugger, discovery, concurrency, artifact-range/upload transport and MCP/HTTP egress. Add versioned plugin manifests, capability approval, typed hooks and quarantine/rollback. Qualify IBM/DanceFlow/WordPress integrations against pinned APIs. Complete browser control with operator-mediated permissions. **Exit:** adversarial plugin, transport interruption, browser isolation and tool-specialist gates. The [Rust and GPUI Linux sandbox qualification](rust-gpui-linux-sandbox-qualification.md) spans U02, U04 and U16. It drives project creation, Rust development and debugging, native playback and verified artifact handoff through Potbot.
 
 ### Wave 3 — Intelligence and memory (U07–U10)
 

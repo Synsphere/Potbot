@@ -2120,6 +2120,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "sha256": "e47d4f176cf93284864fa49f90b52ba1aaa4f1acfbe2e613fc470192b69845d6",
+      "bytes": 9597,
+      "kind": "narrative_text",
+      "text_sha256": "e47d4f176cf93284864fa49f90b52ba1aaa4f1acfbe2e613fc470192b69845d6",
+      "characters": 9593,
+      "lines": 126,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/implementation/rw01-native-remote-workspace-foundation.md",
       "sha256": "d8b26f144b1d08151b026aa93ea912a2527d8aa2d4184a7ce9c22553f99ba61b",
       "bytes": 7799,
@@ -2531,11 +2541,11 @@
     },
     {
       "path": "docs/implementation/unified-development-roadmap.md",
-      "sha256": "9fc4e24cd729368096c9c969355e5b8b29852e83268325e9578994acc091521d",
-      "bytes": 75208,
+      "sha256": "95e8d7bc71c03e421caf5fc5d8e73dedfa6ee5ec05ee229d0dfd1f07401bbc73",
+      "bytes": 75444,
       "kind": "narrative_text",
-      "text_sha256": "9fc4e24cd729368096c9c969355e5b8b29852e83268325e9578994acc091521d",
-      "characters": 75034,
+      "text_sha256": "95e8d7bc71c03e421caf5fc5d8e73dedfa6ee5ec05ee229d0dfd1f07401bbc73",
+      "characters": 75270,
       "lines": 961,
       "interpretation": "source_content_not_runtime_evidence"
     },
@@ -35923,7 +35933,7 @@
       "title": "CI, release and deployment qualification",
       "locator": "line:273",
       "source_claim": "requirements_only",
-      "requirement_sha256": "768a28979b199c9f615a65546453136753f462d35b18c4bbca066721d7901269",
+      "requirement_sha256": "30395577917b1bc2917859d75685daf0c1c3fbdc9f4dafbc2d8af1ef34c46b8a",
       "unified_owners": [
         "U16"
       ],
@@ -35948,7 +35958,7 @@
         "U06",
         "U16"
       ],
-      "assessment": "Requirement: CI, release and deployment qualification. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. November17 S12, T01.4 and installed-profiler workflow source changes retain the same independent full-CI and production-host qualification boundary. Dev30 inventories the offline benchmark workflows under existing release verification. The appended Home coding profile and native execution boundary remain subject to independent runtime gates. A05 offline context tests leave deployment qualification open. A06 cold restart fixtures cover controller recovery. Live restart and deployment checks remain separate. A07 exercises four native coding protocols with offline fixtures and an opt-in route. A08 checks comparison and review gates in offline fixtures. A09 compares replay outcomes with and without scoped skill recipes. R7.3 connects authenticated reviewer decisions to A08 through offline fixtures. R7.3 verifies deployment measurement capture with synthetic CPU server responses. R7.3 tests frozen per-task resource limits offline."
+      "assessment": "Requirement: CI, release and deployment qualification. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. November17 S12, T01.4 and installed-profiler workflow source changes retain the same independent full-CI and production-host qualification boundary. Dev30 inventories the offline benchmark workflows under existing release verification. The appended Home coding profile and native execution boundary remain subject to independent runtime gates. A05 offline context tests leave deployment qualification open. A06 cold restart fixtures cover controller recovery. Live restart and deployment checks remain separate. A07 exercises four native coding protocols with offline fixtures and an opt-in route. A08 checks comparison and review gates in offline fixtures. A09 compares replay outcomes with and without scoped skill recipes. R7.3 connects authenticated reviewer decisions to A08 through offline fixtures. R7.3 verifies deployment measurement capture with synthetic CPU server responses. R7.3 tests frozen per-task resource limits offline. The following roadmap narrative adds planned Linux Rust/GPUI acceptance under U02, U04 and U16."
     },
     {
       "key": "worker-gates:G1",
@@ -38071,7 +38081,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "72506cd1ff8e550a831f89d1a551cec0fc73ec490a66061006a3e23075eaad52",
+  "review_sha256": "a2c0fbdb832688803cf0ad4cff9383fbfded91dc1e2bcb1d25b477276950d972",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -120923,6 +120933,51 @@
       ]
     },
     {
+      "source": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "locator": "line:1-24",
+      "sha256": "307ec22808bfecc91fc3643b9899d733e53a36d841f38142a3039114f72eb0b8",
+      "excerpt": "# Rust and GPUI Linux sandbox qualification\n\n**Status: planned.** This is an end-to-end qualification of Potbot's development\nworkflow. Give Potbot an empty pro",
+      "review_families": [
+        "rust-development-qualification"
+      ]
+    },
+    {
+      "source": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "locator": "line:25-52",
+      "sha256": "284b6394d9583c2abdda47c62d917702f1ad153b0beffc38f37d7966c80101cf",
+      "excerpt": "## 1. Provision an empty project and qualify the workers\n\n- Through Potbot's normal project entry point, register a new isolated workspace,\n  initialize its pri",
+      "review_families": [
+        "rust-development-qualification"
+      ]
+    },
+    {
+      "source": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "locator": "line:53-90",
+      "sha256": "443e120d8cc22997bb5470c62ecacc4d077a47e6ac7929e56f728d057e340b66",
+      "excerpt": "## 2. Add Rust tools and reusable development workflows\n\nRegister typed request and result contracts in the built-in tool catalogue and\ndispatch through the exi",
+      "review_families": [
+        "rust-development-qualification"
+      ]
+    },
+    {
+      "source": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "locator": "line:91-111",
+      "sha256": "9da1c81b76c2484f515c00a35107f263df98f63016db0c9cb8981229794bbfab",
+      "excerpt": "## 3. Generate the MP3 player and repair a known defect\n\nBuild a single-window GPUI app with a file picker, track name, play/pause,\nelapsed time and duration, s",
+      "review_families": [
+        "rust-development-qualification"
+      ]
+    },
+    {
+      "source": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "locator": "line:112-126",
+      "sha256": "874d85966cbf509ccf504860c8d93dd9c16fe00ffc7656095f67d1c21be07f7d",
+      "excerpt": "## 4. Acceptance and handoff\n\n| Gate | Evidence required |\n| --- | --- |\n| New project to runnable app | Workspace and empty baseline IDs, generated diff, pinne",
+      "review_families": [
+        "rust-development-qualification"
+      ]
+    },
+    {
       "source": "docs/implementation/rw01-native-remote-workspace-foundation.md",
       "locator": "line:1-19",
       "sha256": "a4701abdb8d2e6bab30d59726faf2ff9b5d3dffd97b4a00a46cc29afc620b4f3",
@@ -124606,7 +124661,7 @@
     {
       "source": "docs/implementation/unified-development-roadmap.md",
       "locator": "line:289-292",
-      "sha256": "ee0b5d377f44b86a968882f762dcddf5486951504484fae6f57bbdc4b5d897cf",
+      "sha256": "1e709ce68bad2a5599bee19f48b579270d77a617068a10f143cafd4157b67bea",
       "excerpt": "### Wave 2 \u2014 Tools, plugins, transport and browser (U04\u2013U05, U11\u2013U12)\n\nComplete existing T01\u2013T04 milestones, typed Cog contracts, debugger, discovery, concurren",
       "review_families": [
         "audit",
@@ -124616,6 +124671,7 @@
         "identity",
         "reasoning",
         "research",
+        "rust-development-qualification",
         "syn-release"
       ]
     },
@@ -137690,6 +137746,24 @@
         "Finish general object-memory identity, applicability, deletion and recall"
       ],
       "next_action": "Extend the existing PostgreSQL candidate lifecycle through the remaining owner identity, applicability and deletion contracts before connecting retrieval and projection."
+    },
+    {
+      "id": "rust-development-qualification",
+      "owners": [
+        "U02",
+        "U04",
+        "U16"
+      ],
+      "status": "planned",
+      "code": [],
+      "tests": [],
+      "assessment": "A new Rust and GPUI Linux MP3 player exercises the full Potbot development and repair workflow from an empty project.",
+      "support_scope": "Built-in Rust tools and discoverable workflows, Linux guest isolation, native debugging and playback, and independently verified artifact handoff.",
+      "remaining": [
+        "Qualify the isolated Linux worker and install the typed Rust tool and debugger bindings.",
+        "Run the generation and repair workflows from an empty project and verify the native build, playback, recovery and artifacts independently."
+      ],
+      "next_action": "Implement controller-owned project bootstrap and the Rust tool bindings, then qualify the Linux worker and complete the end-to-end scenario."
     }
   ]
 }

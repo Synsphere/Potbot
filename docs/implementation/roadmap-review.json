@@ -7461,6 +7461,24 @@
         "Finish general object-memory identity, applicability, deletion and recall"
       ],
       "next_action": "Extend the existing PostgreSQL candidate lifecycle through the remaining owner identity, applicability and deletion contracts before connecting retrieval and projection."
+    },
+    {
+      "id": "rust-development-qualification",
+      "owners": [
+        "U02",
+        "U04",
+        "U16"
+      ],
+      "status": "planned",
+      "code": [],
+      "tests": [],
+      "assessment": "A new Rust and GPUI Linux MP3 player exercises the full Potbot development and repair workflow from an empty project.",
+      "support_scope": "Built-in Rust tools and discoverable workflows, Linux guest isolation, native debugging and playback, and independently verified artifact handoff.",
+      "remaining": [
+        "Qualify the isolated Linux worker and install the typed Rust tool and debugger bindings.",
+        "Run the generation and repair workflows from an empty project and verify the native build, playback, recovery and artifacts independently."
+      ],
+      "next_action": "Implement controller-owned project bootstrap and the Rust tool bindings, then qualify the Linux worker and complete the end-to-end scenario."
     }
   ],
   "sources": [
@@ -78227,7 +78245,7 @@
     },
     {
       "path": "docs/implementation/unified-development-roadmap.md",
-      "sha256": "9fc4e24cd729368096c9c969355e5b8b29852e83268325e9578994acc091521d",
+      "sha256": "95e8d7bc71c03e421caf5fc5d8e73dedfa6ee5ec05ee229d0dfd1f07401bbc73",
       "families": [
         "accounting",
         "api",
@@ -78243,12 +78261,13 @@
         "prompt",
         "reasoning",
         "research",
+        "rust-development-qualification",
         "sandbox",
         "syn-release",
         "tool-schema"
       ],
       "disposition": "reviewed_follow_on_with_explicit_runtime_limits",
-      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Dev30 links the frozen benchmark prototype and current workflow improvement plan. A01 through A04 add workspace-scoped coding to Home. A05 through A09 retain separate recovery, evaluation and promotion gates. A05 implements bounded receipt history in source. A06 recovery and installed runtime checks remain open. A06 adds receipt reconciliation, bounded search and status monitoring in source. Live service and CI readers still require host integration. A07 maps native calls to approved packets and matched results in offline fixtures. Live hosted integration remains open. A08 adds paired coding evaluations and advisory promotion. Host qualification remains open. A09 checks research and browser recipe reuse in offline skill replays. Live qualification remains open. R7.3 provides optional signed releases and verdicts for A08 coding studies. R7.3 separates initial and subsequent coding steps by model residency and retains deployment counters. R7.3 compares job costs and bounds per-task increases before advisory review. R7.3 measures local coding jobs including failed attempts. R7.4 compares the smallest eligible models and replays selector decisions with configurable targets by query difficulty.",
+      "assessment": "Adds the scoped T05-A milestone while preserving historical statuses, global next U01-A and explicit deployed-runtime qualification limits. T05-B/R7.1 follow-on: Records the current delivery order through T05-B/R7.1 to R7.2 while preserving the historical U00 baseline, canonical stage identities and explicit runtime qualification limits. Current-source review retains historical qualification limits and the separately recorded R7.2/R7.3/native Windows rollout gates. R7.3-D current source records A-D as implemented in the PR review stack, preserves historical headings, and directs remaining R7.3 work to protected independent gold and actual deployment measurements before R7.4 promotion. R7.3-E adds the frozen candidate/blind-review workflow to the current delivery overview while retaining independent gold, installed runtime and promotion gates. R7.3-F adds frozen experiment admission and full-cohort accounting while preserving independent gold, resource and routing gates. R7.4-A is a nonexecuting offline shadow-evaluation increment; runtime qualification, actual shadow/canary operation and promotion remain separate. 11 December planning review: U13 tracks Python Qt workbench parity with the web client and shared installed-service acceptance. This entry records planned work. Dev30 links the frozen benchmark prototype and current workflow improvement plan. A01 through A04 add workspace-scoped coding to Home. A05 through A09 retain separate recovery, evaluation and promotion gates. A05 implements bounded receipt history in source. A06 recovery and installed runtime checks remain open. A06 adds receipt reconciliation, bounded search and status monitoring in source. Live service and CI readers still require host integration. A07 maps native calls to approved packets and matched results in offline fixtures. Live hosted integration remains open. A08 adds paired coding evaluations and advisory promotion. Host qualification remains open. A09 checks research and browser recipe reuse in offline skill replays. Live qualification remains open. R7.3 provides optional signed releases and verdicts for A08 coding studies. R7.3 separates initial and subsequent coding steps by model residency and retains deployment counters. R7.3 compares job costs and bounds per-task increases before advisory review. R7.3 measures local coding jobs including failed attempts. R7.4 compares the smallest eligible models and replays selector decisions with configurable targets by query difficulty. Wave 2 now links the planned Rust and GPUI development qualification under U02, U04 and U16.",
       "narrative": [
         {
           "locator": "line:1-46",
@@ -78372,7 +78391,7 @@
         },
         {
           "locator": "line:289-292",
-          "sha256": "ee0b5d377f44b86a968882f762dcddf5486951504484fae6f57bbdc4b5d897cf",
+          "sha256": "1e709ce68bad2a5599bee19f48b579270d77a617068a10f143cafd4157b67bea",
           "excerpt": "### Wave 2 \u2014 Tools, plugins, transport and browser (U04\u2013U05, U11\u2013U12)\n\nComplete existing T01\u2013T04 milestones, typed Cog contracts, debugger, discovery, concurren",
           "families": [
             "audit",
@@ -78382,6 +78401,7 @@
             "identity",
             "reasoning",
             "research",
+            "rust-development-qualification",
             "syn-release"
           ]
         },
@@ -87623,6 +87643,52 @@
       "assessment": "RasterMoves typed adapter, native operator loader and real synthetic CPU image/video acceptance; production sandbox qualification remains separate.",
       "sha256": "a8adec8ec9f335c2b9e1bafa356888c532ce4b7798686f078a9db982f49aa42a",
       "narrative": []
+    },
+    {
+      "path": "docs/implementation/rust-gpui-linux-sandbox-qualification.md",
+      "sha256": "e47d4f176cf93284864fa49f90b52ba1aaa4f1acfbe2e613fc470192b69845d6",
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "families": [
+        "rust-development-qualification"
+      ],
+      "assessment": "This plan defines entry points, work packages, recovery cases and independent acceptance. Linux desktop/audio isolation and Rust application qualification remain planned.",
+      "narrative": [
+        {
+          "locator": "line:1-24",
+          "sha256": "307ec22808bfecc91fc3643b9899d733e53a36d841f38142a3039114f72eb0b8",
+          "families": [
+            "rust-development-qualification"
+          ]
+        },
+        {
+          "locator": "line:25-52",
+          "sha256": "284b6394d9583c2abdda47c62d917702f1ad153b0beffc38f37d7966c80101cf",
+          "families": [
+            "rust-development-qualification"
+          ]
+        },
+        {
+          "locator": "line:53-90",
+          "sha256": "443e120d8cc22997bb5470c62ecacc4d077a47e6ac7929e56f728d057e340b66",
+          "families": [
+            "rust-development-qualification"
+          ]
+        },
+        {
+          "locator": "line:91-111",
+          "sha256": "9da1c81b76c2484f515c00a35107f263df98f63016db0c9cb8981229794bbfab",
+          "families": [
+            "rust-development-qualification"
+          ]
+        },
+        {
+          "locator": "line:112-126",
+          "sha256": "874d85966cbf509ccf504860c8d93dd9c16fe00ffc7656095f67d1c21be07f7d",
+          "families": [
+            "rust-development-qualification"
+          ]
+        }
+      ]
     }
   ],
   "requirements": [
@@ -94977,12 +95043,12 @@
     },
     {
       "key": "unified:U16",
-      "requirement_sha256": "768a28979b199c9f615a65546453136753f462d35b18c4bbca066721d7901269",
+      "requirement_sha256": "30395577917b1bc2917859d75685daf0c1c3fbdc9f4dafbc2d8af1ef34c46b8a",
       "families": [
         "recovery"
       ],
       "status": "partial",
-      "assessment": "Requirement: CI, release and deployment qualification. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. November17 S12, T01.4 and installed-profiler workflow source changes retain the same independent full-CI and production-host qualification boundary. Dev30 inventories the offline benchmark workflows under existing release verification. The appended Home coding profile and native execution boundary remain subject to independent runtime gates. A05 offline context tests leave deployment qualification open. A06 cold restart fixtures cover controller recovery. Live restart and deployment checks remain separate. A07 exercises four native coding protocols with offline fixtures and an opt-in route. A08 checks comparison and review gates in offline fixtures. A09 compares replay outcomes with and without scoped skill recipes. R7.3 connects authenticated reviewer decisions to A08 through offline fixtures. R7.3 verifies deployment measurement capture with synthetic CPU server responses. R7.3 tests frozen per-task resource limits offline.",
+      "assessment": "Requirement: CI, release and deployment qualification. Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. November17 S12, T01.4 and installed-profiler workflow source changes retain the same independent full-CI and production-host qualification boundary. Dev30 inventories the offline benchmark workflows under existing release verification. The appended Home coding profile and native execution boundary remain subject to independent runtime gates. A05 offline context tests leave deployment qualification open. A06 cold restart fixtures cover controller recovery. Live restart and deployment checks remain separate. A07 exercises four native coding protocols with offline fixtures and an opt-in route. A08 checks comparison and review gates in offline fixtures. A09 compares replay outcomes with and without scoped skill recipes. R7.3 connects authenticated reviewer decisions to A08 through offline fixtures. R7.3 verifies deployment measurement capture with synthetic CPU server responses. R7.3 tests frozen per-task resource limits offline. The following roadmap narrative adds planned Linux Rust/GPUI acceptance under U02, U04 and U16.",
       "next_action": "For U16 (CI, release and deployment qualification): Retain exact release source/manifest and immutable assets; collect real migration/restore/endurance evidence before baseline certification."
     },
     {
