@@ -18,6 +18,7 @@ from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import canonical_json
 from potbot.models.compatible_services import is_compatible_provider
+from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.profiles import default_model_profiles
 from potbot.models.providers import (
@@ -254,8 +255,33 @@ class HostedModelDirectory:
                 )
                 for model in sorted(records.values(), key=lambda model: model.model)
             )
+        variants = [
+            {
+                "canonical_model": rule.model,
+                "provider": "ollama",
+                "runner_device": (rule.ollama_runner or DEFAULT_OLLAMA_RUNNER).device,
+                "variant": rule.local_variant.public_view(rule.ollama_manifest_sha256),
+                "verification": "operator_configured_verify_on_use",
+            }
+            for rule in self.policy.rules
+            if rule.local_variant is not None and rule.ollama_manifest_sha256 is not None
+        ]
+        for entry in variants:
+            rule = self._rules[("ollama", entry["canonical_model"])]
+            models.append({
+                **entry,
+                "model": rule.model,
+                "label": rule.model,
+                "protocol": rule.protocol,
+                "roles": list(rule.roles),
+                "source": "operator_policy",
+                "text_generation": True,
+                "generation_enabled": True,
+                "qualified": False,
+                "ollama_manifest_sha256": rule.ollama_manifest_sha256,
+            })
         return {
-            "local_models": [profile.to_dict() for profile in default_model_profiles()],
+            "local_models": [*(profile.to_dict() for profile in default_model_profiles()), *variants],
             "providers": providers,
             "models": models,
             "policy_fingerprint": self.policy.fingerprint,

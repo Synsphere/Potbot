@@ -17,6 +17,10 @@ model-selected research probe. A correct next-operation answer does not
 establish that the operation ran. Live providers and production admission
 remain separate qualification work.
 
+The [local model qualification results](local-model-qualification-results.md)
+track a separate 21 December Windows-host experiment: frozen synthetic workflow
+scores, an independent holdout, and the native difficulty gate.
+
 ## Runtime and files
 
 The 24 November 2026 run uses official

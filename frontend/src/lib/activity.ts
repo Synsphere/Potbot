@@ -5,6 +5,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATE = new Set(["queued", "running", "cancelling", "succeeded", "failed", "cancelled", "indeterminate"]);
 const NAME = /^[A-Za-z][A-Za-z0-9_.:-]{0,95}$/;
 const MODEL = /^[A-Za-z0-9][A-Za-z0-9_.\/:@+\-]{0,249}$/;
+const LOCAL_TAG = /^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*){0,3}(?::[A-Za-z0-9][A-Za-z0-9._-]*)?$/;
+const SHA256 = /^[a-f0-9]{64}$/;
 const MAX_EVENTS = 100;
 
 export type JobSummary = { id: string; taskId: string; type: string; state: string;
@@ -13,9 +15,11 @@ export type JobSummary = { id: string; taskId: string; type: string; state: stri
 export type ActivityEvent = { sequence: number; jobId: string; type: string; recordedAt: string | null };
 export type ActivityPage = { jobs: JobSummary[]; events: ActivityEvent[]; cursor: number;
   hasMore: boolean; gap: boolean; transferTelemetry: false; installTelemetry: false };
+export type LocalVariantListing = { kind: "checkpoint" | "lora"; backend: "ollama"; baseModel: string;
+  identitySha256: string; runnerDevice: "cpu" | "gpu" };
 export type ModelListing = { id: string; role: string; qualified: boolean; configured: boolean;
   responseProtocol: string | null; provider?: string; generationEnabled?: boolean;
-  textGeneration?: boolean | null };
+  textGeneration?: boolean | null; localVariant?: LocalVariantListing };
 
 function object(value: unknown): Record<string, unknown> | null {
   return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
@@ -81,18 +85,52 @@ export function projectJobEvents(value: unknown, after: number): Pick<ActivityPa
   return { events, cursor, gap, hasMore: doc.has_more };
 }
 
+function localVariant(model: Record<string, unknown>): LocalVariantListing | null {
+  const variant = object(model.variant);
+  const id = model.canonical_model;
+  if (!variant || model.provider !== "ollama" || model.verification !== "operator_configured_verify_on_use" ||
+      (model.runner_device !== "cpu" && model.runner_device !== "gpu") ||
+      (variant.kind !== "checkpoint" && variant.kind !== "lora") || variant.backend !== "ollama" ||
+      typeof id !== "string" || id.length > 250 || !LOCAL_TAG.test(id) ||
+      typeof variant.base_model !== "string" || variant.base_model.length > 250 ||
+      !LOCAL_TAG.test(variant.base_model) || variant.base_model.toLowerCase() === id.toLowerCase() ||
+      typeof variant.identity_sha256 !== "string" || !SHA256.test(variant.identity_sha256) ||
+      ![variant.base_manifest_sha256, variant.artifact_sha256, variant.deployment_manifest_sha256]
+        .every(hash => typeof hash === "string" && SHA256.test(hash))) return null;
+  return { kind: variant.kind, backend: "ollama", baseModel: variant.base_model,
+    identitySha256: variant.identity_sha256, runnerDevice: model.runner_device };
+}
+
 export function projectModels(value: unknown): ModelListing[] | null {
   const doc = unwrap(value);
   const profiles = doc?.local_models ?? doc?.local;
   if (!Array.isArray(profiles) || profiles.length > 120) return null;
   const result: ModelListing[] = [];
+  const variants: ModelListing[] = [];
   for (const item of profiles) {
     const model = object(item);
-    if (!model || typeof model.canonical_model !== "string" || !MODEL.test(model.canonical_model)) return null;
+    if (!model) return null;
+    if (Object.hasOwn(model, "variant")) {
+      const projected = localVariant(model);
+      if (projected && typeof model.canonical_model === "string")
+        variants.push({ id: model.canonical_model, role: "Operator-configured local variant",
+        qualified: false, configured: true, responseProtocol: null, localVariant: projected });
+      continue;
+    }
+    if (typeof model.canonical_model !== "string" || !MODEL.test(model.canonical_model)) return null;
     const role = bounded(model.role, 48) ?? "unspecified";
     result.push({ id: model.canonical_model, role,
       qualified: model.qualified === true, configured: model.deployment_configured === true,
       responseProtocol: bounded(model.response_protocol, 80) });
+  }
+  // Preserve existing rows even if an optional variant is duplicated or malformed.
+  const aliases = new Set(result.map(model => model.id.toLowerCase()));
+  for (const item of variants) {
+    const alias = item.id.toLowerCase();
+    if (!aliases.has(alias)) {
+      aliases.add(alias);
+      result.push(item);
+    }
   }
   const hosted = doc?.models;
   if (hosted === undefined) return result;

@@ -58,11 +58,18 @@ test('Activity and model routes are authenticated, scoped and refuse raw backend
     assert.equal((await jobsRoute(request('/api/ui/activity?workspace_id=other',{headers:{cookie}}))).status,400);
   });
   await t.test('read-only model catalogue distinguishes qualified from installed', async () => {
+    const digest='b'.repeat(64);
     globalThis.fetch = async (url) => {
       assert.equal(new URL(url).pathname,'/v1/potbot/models');
       return Response.json(wrap({local:[{
         canonical_model:'Qwen/Qwen3-0.6B', role:'reasoning', qualified:false,
         deployment_configured:false, private_path:'/mnt/private', access_token:'hidden',
+      },{
+        canonical_model:'qwen-custom:local', provider:'ollama', runner_device:'cpu',
+        verification:'operator_configured_verify_on_use',
+        variant:{kind:'checkpoint',backend:'ollama',base_model:'qwen:base',identity_sha256:digest,
+          base_manifest_sha256:digest,artifact_sha256:digest,deployment_manifest_sha256:digest,
+          base_manifest_path:'Z:/PRIVATE/manifest'}
       }], models: [{ provider: 'compatible-team', model: 'vendor/available', roles: ['reasoning'],
         configured:true, text_generation:null, generation_enabled:true, protocol:'chat_completions',
         raw_url:'https://private.example/v1', secret:'PRIVATE' }]}));
@@ -74,10 +81,14 @@ test('Activity and model routes are authenticated, scoped and refuse raw backend
     assert.equal(body.installTelemetry,false);
     assert.deepEqual(body.models,[{ id:'Qwen/Qwen3-0.6B', role:'reasoning',
       qualified:false, configured:false, responseProtocol:null }, {
+      id:'qwen-custom:local', role:'Operator-configured local variant', qualified:false, configured:true,
+      responseProtocol:null, localVariant:{kind:'checkpoint',backend:'ollama',baseModel:'qwen:base',
+        identitySha256:digest,runnerDevice:'cpu'} }, {
       id:'compatible-team/vendor/available', role:'reasoning', provider:'compatible-team', qualified:false,
       configured:true, textGeneration:null, generationEnabled:true, responseProtocol:'chat_completions' }]);
     assert.ok(!JSON.stringify(body).includes('/mnt/private'));
     assert.ok(!JSON.stringify(body).includes('private.example'));
+    assert.ok(!JSON.stringify(body).includes('Z:/PRIVATE/manifest'));
     assert.equal((await modelsRoute(request('/api/ui/models?provider=other',{headers:{cookie}}))).status,400);
   });
 });

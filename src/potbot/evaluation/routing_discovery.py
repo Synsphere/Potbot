@@ -16,7 +16,7 @@ from typing import Any
 from uuid import uuid4
 
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import InvalidInputError, ScopeDeniedError
+from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.routing_evidence import Candidate, Evidence, Grade, Score
 from potbot.evaluation.routing_probes import ROLES, probe
@@ -126,6 +126,15 @@ def _local_profile(runner: LocalOllamaRunner) -> str:
     )
 
 
+def _candidate_profile(
+    runner: LocalOllamaRunner, rule: RateRule | None, digest: str
+) -> str:
+    profile = _local_profile(runner)
+    if rule is not None and rule.local_variant is not None:
+        return content_hash(["ollama-variant-v1", profile, rule.local_variant.public_view(digest)])
+    return profile
+
+
 def local_candidates(
     rows: list[dict[str, Any]],
     policy: HostedPolicy,
@@ -160,6 +169,13 @@ def local_candidates(
         granted = rule is not None and rule.ollama_manifest_sha256 == digest
         if runner != DEFAULT_OLLAMA_RUNNER and not granted:
             continue
+        if rule is not None and rule.local_variant is not None:
+            if not granted:
+                continue
+            try:
+                policy.verify_local_variant(name, digest)
+            except StateMismatchError:
+                continue
         roles = rule.roles if rule and granted else ROLES
         results.append(
             Candidate(
@@ -170,7 +186,7 @@ def local_candidates(
                 _parameters(row),
                 size,
                 granted,
-                profile=_local_profile(runner),
+                profile=_candidate_profile(runner, rule, digest),
             )
         )
     return results
@@ -283,9 +299,11 @@ class Discovery:
                 if not m.granted:
                     return not m.profile
                 rule = self.policy.rule(m.provider, m.name)
+                self.policy.verify_local_variant(m.name, m.revision)
                 return (
                     rule.ollama_manifest_sha256 == m.revision
-                    and _local_profile(rule.ollama_runner or DEFAULT_OLLAMA_RUNNER) == m.profile
+                    and _candidate_profile(rule.ollama_runner or DEFAULT_OLLAMA_RUNNER, rule, m.revision)
+                    == m.profile
                 )
             return (
                 self.directory.credentials.configured(m.provider)

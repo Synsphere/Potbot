@@ -33,7 +33,9 @@ from flowproviders.client import (
 from flowproviders.client import (
     _sse as _sse,
 )
-from flowproviders.contracts import ProviderEvent, ProviderRequest
+from flowproviders.contracts import ProviderAPIError, ProviderEvent, ProviderRequest
+
+from potbot.domain.errors import DomainError
 
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers.ollama_cpu import check_ollama_model, ollama_cpu_events
@@ -46,12 +48,24 @@ class HostedProviderClient(RemoteProviderClient):
         self,
         *args: Any,
         local_runner: Callable[[str], LocalOllamaRunner] | None = None,
+        verify_local_variant: Callable[[str, str | None], None] | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)
         self._local_runner = local_runner or (lambda _model: DEFAULT_OLLAMA_RUNNER)
 
+        self._verify_local_variant = verify_local_variant
+
+    def _check_variant(self, request: ProviderRequest) -> None:
+        if self._verify_local_variant is None:
+            return
+        try:
+            self._verify_local_variant(request.selection.model, request.ollama_manifest_sha256)
+        except DomainError as error:
+            raise ProviderAPIError("unverified_local_model_variant", dispatched=False) from error
+
     def _check_local_model(self, request: ProviderRequest) -> None:
+        self._check_variant(request)
         check_ollama_model(
             self._client, request, runner=self._local_runner(request.selection.model)
         )
@@ -65,11 +79,18 @@ class HostedProviderClient(RemoteProviderClient):
         before_load: Callable[[], None] | None = None,
         on_deployment: Callable[[dict[str, Any], bool], None] | None = None,
     ) -> Iterator[ProviderEvent]:
+        self._check_variant(request)
+
+        def guard_dispatch() -> None:
+            self._check_variant(request)
+            if before_dispatch is not None:
+                before_dispatch()
+
         return ollama_cpu_events(
             self._client,
             request,
             cancelled,
-            before_dispatch=before_dispatch,
+            before_dispatch=guard_dispatch,
             before_load=before_load,
             on_deployment=on_deployment,
             runner=self._local_runner(request.selection.model),

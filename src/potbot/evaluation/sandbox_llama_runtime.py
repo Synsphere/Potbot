@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
+from potbot.evaluation.specialist_lora import SpecialistLora
 from potbot.tools.isolation import _seccomp_fd
 from potbot.tools.sandbox_environment import launcher_environment
 
@@ -82,6 +83,7 @@ class SandboxLlamaServer:
         log: Path,
         alias: str,
         settings: LlamaSandboxSettings,
+        adapter: SpecialistLora | None = None,
     ) -> None:
         if os.name != "posix" or not Path("/dev/dxg").is_char_device():
             raise CapabilityUnavailableError("This benchmark requires the WSL CUDA device")
@@ -98,6 +100,11 @@ class SandboxLlamaServer:
             raise InvalidInputError("Writable IPC and read-only inputs must be disjoint")
         if not alias or len(alias) > 100 or any(v in alias for v in ("/", "\0", "\n")):
             raise InvalidInputError("Invalid model alias")
+        if adapter is not None:
+            if ipc.is_relative_to(adapter.path) or adapter.path.is_relative_to(ipc):
+                raise InvalidInputError("Writable IPC and specialist adapter must be disjoint")
+            adapter.verify_file(model)
+        self.adapter = adapter
         ipc.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.runtime, self.executable, self.model = runtime, executable, model
         self.ipc, self.log, self.alias, self.settings = ipc, log, alias, settings
@@ -175,6 +182,8 @@ class SandboxLlamaServer:
             "--seccomp",
             str(descriptor),
         ]
+        if self.adapter is not None:
+            args.extend(("--ro-bind", str(self.adapter.path), "/models/adapter.gguf"))
         for key, value in environment.items():
             args.extend(("--setenv", key, value))
         args.extend(("--", *command))
@@ -197,6 +206,10 @@ for name,path in (('model_readonly','/models/model.gguf'),('runtime_readonly','/
     try:
         descriptor=os.open(path,os.O_WRONLY|os.O_CREAT,0o600);os.close(descriptor);result[name]=False
     except OSError as error: result[name]=error.errno in (errno.EROFS,errno.EACCES,errno.EPERM)
+if Path('/models/adapter.gguf').exists():
+    try:
+        descriptor=os.open('/models/adapter.gguf',os.O_WRONLY);os.close(descriptor);result['adapter_readonly']=False
+    except OSError as error: result['adapter_readonly']=error.errno in (errno.EROFS,errno.EACCES,errno.EPERM)
 cuda=ctypes.CDLL('libcuda.so.1');result['cuda_init']=cuda.cuInit(0);count=ctypes.c_int();result['cuda_count_status']=cuda.cuDeviceGetCount(ctypes.byref(count));result['cuda_devices']=count.value
 print(json.dumps(result))
 """
@@ -231,6 +244,7 @@ print(json.dumps(result))
                     "runtime_readonly",
                 )
             )
+            and (self.adapter is None or result.get("adapter_readonly") is True)
             and result["Seccomp"] == "2"
             and result["NoNewPrivs"] == "1"
             and int(result["CapEff"], 16) == 0
@@ -245,7 +259,7 @@ print(json.dumps(result))
             )
         return result
 
-    def start(self, *, timeout: float = 600) -> dict[str, Any]:
+    def _command(self) -> list[str]:
         settings = self.settings
         command = [
             "/runtime/" + str(self.executable.relative_to(self.runtime)),
@@ -296,7 +310,12 @@ print(json.dumps(result))
             command.append("--no-repack")
         if settings.load_mode != "auto":
             command.extend(("--load-mode", settings.load_mode))
-        args, descriptor = self._launch(command)
+        if self.adapter is not None:
+            command.extend(("--lora-scaled", f"/models/adapter.gguf:{self.adapter.scale}"))
+        return command
+
+    def start(self, *, timeout: float = 600) -> dict[str, Any]:
+        args, descriptor = self._launch(self._command())
         self._log_stream = self.log.open("xb")
         started = time.monotonic()
         try:
@@ -329,6 +348,7 @@ print(json.dumps(result))
                         "ready_seconds": round(time.monotonic() - started, 3),
                         "argv": args,
                         "properties": properties,
+                        **({"specialist": self.verify_loaded_adapter()} if self.adapter else {}),
                     }
             except (OSError, TimeoutError):
                 pass
@@ -337,9 +357,31 @@ print(json.dumps(result))
             "Sandbox model server exceeded its bounded startup deadline"
         )
 
+    def verify_loaded_adapter(self) -> dict[str, Any]:
+        assert self.adapter is not None
+        items = self._request_json("GET", "/lora-adapters", None, timeout=5)
+        if (
+            not isinstance(items, list)
+            or len(items) != 1
+            or not isinstance(item := items[0], dict)
+            or type(item.get("id")) is not int
+            or item["id"] != 0
+            or item.get("path") != "/models/adapter.gguf"
+            or type(item.get("scale")) not in (int, float)
+            or not abs(item["scale"] - self.adapter.scale_milli / 1000) <= 1e-6
+        ):
+            raise CapabilityUnavailableError("Specialist adapter load or active scale not verified")
+        return {"identity_sha256": self.adapter.identity, **self.adapter.evidence()}
+
     def request(
         self, method: str, path: str, payload: Any = None, *, timeout: float = 90
     ) -> dict[str, Any]:
+        document = self._request_json(method, path, payload, timeout=timeout)
+        if not isinstance(document, dict):
+            raise CapabilityUnavailableError("Sandbox inference did not return an object")
+        return document
+
+    def _request_json(self, method: str, path: str, payload: Any, *, timeout: float) -> Any:
         connection = _UnixConnection(self.socket_path, timeout)
         encoded = None if payload is None else json.dumps(payload, allow_nan=False).encode()
         try:
@@ -355,10 +397,7 @@ print(json.dumps(result))
                     f"Sandbox inference returned HTTP {response.status}: "
                     + raw[-500:].decode(errors="replace")
                 )
-            document = json.loads(raw)
-            if not isinstance(document, dict):
-                raise CapabilityUnavailableError("Sandbox inference did not return an object")
-            return document
+            return json.loads(raw)
         finally:
             connection.close()
 

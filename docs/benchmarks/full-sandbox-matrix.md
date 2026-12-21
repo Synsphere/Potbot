@@ -233,3 +233,31 @@ It contains only fictional text fixtures and does not invoke actual tools.
 Keep its identity and scores separate from the 157-case results. It is
 public and development-only, not a sealed qualification holdout or a routing
 promotion signal. Omit the flag to export the original frozen suite unchanged.
+
+### Benchmark a pinned local GGUF specialist
+
+Full specialist GGUF checkpoints use the existing pinned llama.cpp weights fields.
+For a single LoRA on the native isolated local campaign, add this to a **new** model
+entry with a distinct model ID/name. Keep the base entry separate for comparison.
+
+    "lora": {
+      "path": "/absolute/local/specialist.gguf",
+      "bytes": 123456,
+      "sha256": "<adapter SHA-256, lowercase hex>",
+      "base_sha256": "<same SHA-256 as weights_sha256>",
+      "scale_milli": 750
+    }
+
+Check the exact base and adapter files without starting the server:
+
+    python -m potbot.evaluation.local_campaign --plan candidate-plan.json --check-specialist-inputs
+
+Set the adapted entry's `identity_sha256` to the reported composite pin **before**
+starting a fresh campaign with `--run-id`. The composite binds base, adapter and
+scale and is recorded in runtime and scoring evidence. Never edit an already
+pinned campaign. The adapter mounts read-only and the server must confirm
+it's active at the exact scale before the first generation. This requires
+llama.cpp with `--lora-scaled` and the read-only `GET /lora-adapters` endpoint.
+It does not install, download, train or dynamically reconfigure adapters.
+Other backends, production model routing, user tools and automatic model
+promotion are outside this support.

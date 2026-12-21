@@ -58,3 +58,28 @@ test('active and completed job filters return only authoritative states', () => 
   assert.deepEqual(filterJobs(jobs,'','finished').map(x=>x.id),['b','c']);
   assert.deepEqual(filterJobs(jobs,'THINK','all').map(x=>x.id),['a']);
 });
+
+
+test('configured checkpoint and LoRA aliases are displayed but never promoted or exposed as paths', () => {
+  const digest='a'.repeat(64);
+  const row={canonical_model:'qwen-custom:legal',provider:'ollama',runner_device:'gpu',
+    verification:'operator_configured_verify_on_use',qualified:true,
+    variant:{kind:'lora',backend:'ollama',base_model:'repo/qwen:base',identity_sha256:digest,
+      base_manifest_sha256:digest,artifact_sha256:digest,deployment_manifest_sha256:digest,
+      deployment_manifest_path:'Z:/PRIVATE/derived'}};
+  const available=projectModels(wrap({local_models:[
+    {canonical_model:'stock:latest',role:'reasoning'}, row,
+    {...row,canonical_model:'qwen-custom:checkpoint',variant:{...row.variant,kind:'checkpoint'}},
+    {...row,canonical_model:'forged:path',variant:{...row.variant,base_model:'Z:/PRIVATE/base'}},
+    {...row,canonical_model:'STOCK:latest'},
+    {...row,canonical_model:'../malformed'},
+    {...row,canonical_model:'forged:digest',variant:{...row.variant,artifact_sha256:'unknown'}},
+  ]}));
+  assert.deepEqual(available.map(model=>model.id),['stock:latest','qwen-custom:legal','qwen-custom:checkpoint']);
+  assert.deepEqual(available[1].localVariant,{kind:'lora',backend:'ollama',baseModel:'repo/qwen:base',
+    identitySha256:digest,runnerDevice:'gpu'});
+  assert.equal(available[1].configured,true);
+  assert.equal(available[1].qualified,false);
+  assert.equal(available[2].localVariant.kind,'checkpoint');
+  assert.doesNotMatch(JSON.stringify(available),/PRIVATE|manifest_path/);
+});

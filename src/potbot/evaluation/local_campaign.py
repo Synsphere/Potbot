@@ -28,6 +28,7 @@ from potbot.evaluation.model_judge_runner import run_model_judge
 from potbot.evaluation.python_app_replay import python_app_session
 from potbot.evaluation.sandbox_llama_runtime import LlamaSandboxSettings, SandboxLlamaServer
 from potbot.evaluation.sandbox_vllm_runtime import SandboxVllmServer
+from potbot.evaluation.specialist_lora import SpecialistLora
 from potbot.evaluation.steering_runner import run_steering_model
 from potbot.evaluation.workflow_replay import workflow_session
 
@@ -42,6 +43,40 @@ def sha256(path: str | Path) -> str:
         while block := stream.read(8 * 1024**2):
             digest.update(block)
     return digest.hexdigest()
+
+
+def pinned_specialist(model: dict[str, Any]) -> SpecialistLora | None:
+    adapter = SpecialistLora.for_model(model)
+    if adapter is not None and model.get("identity_sha256") != adapter.identity:
+        raise StateMismatchError("Specialist target must use its composite model identity")
+    return adapter
+
+
+def inspect_specialist_inputs(plan_path: Path) -> dict[str, Any]:
+    """Verify configured specialist inputs offline and emit copyable identity pins."""
+    plan = load(plan_path)
+    models: list[dict[str, Any]] = []
+    for entry in plan["models"]:
+        adapter = SpecialistLora.for_model(entry)
+        if adapter is None:
+            continue
+        base = Path(entry["weights_path"])
+        if (
+            not base.is_absolute()
+            or base.resolve() != base
+            or not base.is_file()
+            or base.stat().st_size != entry["weights_bytes"]
+            or sha256(base) != adapter.base_sha256
+        ):
+            raise StateMismatchError("Specialist base checkpoint differs from the pin")
+        adapter.verify_file(base)
+        models.append({
+            "id": entry["id"],
+            "identity_sha256": adapter.identity,
+            "configured_identity_matches": entry.get("identity_sha256") == adapter.identity,
+            **adapter.evidence(),
+        })
+    return {"models": models, "network_started": False, "qualified": False}
 
 
 def verify_episode(
@@ -236,6 +271,11 @@ def campaign(
     import fcntl
 
     plan = load(plan_path)
+    for model in plan["models"]:
+        pinned_specialist(model)
+    ids = [model["id"] for model in plan["models"]]
+    if len(ids) != len(set(ids)):
+        raise StateMismatchError("Campaign model IDs must be distinct")
     root = Path(plan["root"])
     source = Path(plan["source"])
     output = Path(plan["output"])
@@ -374,6 +414,7 @@ def campaign(
                     key: str(value) if isinstance(value, Path) else value
                     for key, value in overrides.items()
                 }
+            adapter = pinned_specialist(model)
             if model["runtime"] == "llama.cpp":
                 weights = Path(overrides.get("weights_path", model["weights_path"]))
                 info = weights.stat()
@@ -405,9 +446,13 @@ def campaign(
                     log=launch / "server.log",
                     alias=model["name"],
                     settings=settings,
+                    adapter=adapter,
                 )
                 alias = model["name"]
                 revision = "sha256:" + model["weights_sha256"]
+                if adapter is not None:
+                    revision = "specialist-sha256:" + adapter.identity
+                    row["specialist"] = adapter.evidence()
                 save_json(launch / "isolation.json", server.qualify())
                 save_json(
                     launch / "startup.json",
@@ -729,8 +774,16 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
-    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--run-id")
+    parser.add_argument("--check-specialist-inputs", action="store_true")
     args = parser.parse_args(argv)
+    if args.check_specialist_inputs:
+        if args.run_id is not None:
+            parser.error("offline input check does not accept a run ID")
+        print(json.dumps(inspect_specialist_inputs(args.plan), sort_keys=True))
+        return 0
+    if args.run_id is None:
+        parser.error("--run-id is required for execution")
     return campaign(args.plan, args.run_id)
 
 

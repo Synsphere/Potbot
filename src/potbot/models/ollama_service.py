@@ -82,6 +82,7 @@ def verified_binary(root: Path, policy_path: Path) -> Path:
             or entry.get("local_manifest_sha256") != _digest(manifest)
         ):
             raise ValueError("Model pin mismatch")
+        policy.verify_local_variant(name, rule.ollama_manifest_sha256)
     binary = _file(root, home / "runtime/ollama" / BUILD / "app/ollama.exe")
     if _digest(binary) != BINARY_SHA256:
         raise ValueError("Binary pin mismatch")

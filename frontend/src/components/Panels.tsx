@@ -330,11 +330,17 @@ export function InstallationsPanel() {
       and recently discovered provider catalogues; being listed does not authorize generation.</p>
     <ul className="activity-jobs" aria-label="Available model catalogue profiles">
       {models.map(model => <li className="activity-job" key={model.id}>
-        <strong>{model.id}</strong><small>{model.role} · {model.responseProtocol || "Protocol unspecified"}</small>
+        <strong>{model.id}</strong>{model.localVariant ? <>
+          <small>{model.localVariant.kind === "lora" ? "LoRA adapter" : "Checkpoint"} · Ollama {model.localVariant.runnerDevice.toUpperCase()}</small>
+          <span className="subtle">Base: {model.localVariant.baseModel} · Operator-configured; verified on use, not independently qualified.</span>
+          <details><summary>Variant identity</summary>
+            <code style={{ overflowWrap: "anywhere" }}>{model.localVariant.identitySha256}</code>
+          </details>
+        </> : <><small>{model.role} · {model.responseProtocol || "Protocol unspecified"}</small>
         <span className="subtle">{model.qualified ? "Qualified profile reported" : "Not qualified"} · {model.provider ?
           (model.generationEnabled ? "Policy permits generation" : "Generation unavailable") :
           (model.configured ? "Deployment configured" : "No deployment configured")}
-          {model.textGeneration === null ? " · Text capability unverified" : model.textGeneration === false ? " · Not a text model" : ""}</span>
+          {model.textGeneration === null ? " · Text capability unverified" : model.textGeneration === false ? " · Not a text model" : ""}</span></>}
       </li>)}
     </ul>
     {models.length === 0 && <p className="muted-note">No model profiles reported by this workspace yet.</p>}

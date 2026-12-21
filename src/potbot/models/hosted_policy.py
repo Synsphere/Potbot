@@ -20,6 +20,7 @@ from potbot.models.compatible_services import (
     CompatibleService,
     is_compatible_provider,
 )
+from potbot.models.local_variants import LocalVariant, explicit_native_tag
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers import ProviderRequest, ProviderSelection, ProviderUsage
 from potbot.models.providers.contracts import (
@@ -50,6 +51,7 @@ class RateRule:
     protocol: str | None = None
     ollama_manifest_sha256: str | None = None
     ollama_runner: LocalOllamaRunner | None = None
+    local_variant: LocalVariant | None = None
 
     def __post_init__(self) -> None:
         if self.provider == OLLAMA_CPU_PROVIDER:
@@ -76,6 +78,14 @@ class RateRule:
                 raise InvalidInputError("Invalid local Ollama runner.")
         elif self.ollama_manifest_sha256 is not None or self.ollama_runner is not None:
             raise InvalidInputError("Ollama runner and manifest pins require an Ollama rule.")
+        if self.local_variant is not None and (
+            self.provider != OLLAMA_CPU_PROVIDER
+            or not isinstance(self.local_variant, LocalVariant)
+            or not explicit_native_tag(self.model)
+            or self.model.casefold() == self.local_variant.base_model.casefold()
+            or self.ollama_manifest_sha256 == self.local_variant.base_manifest_sha256
+        ):
+            raise InvalidInputError("A local variant needs a distinct pinned Ollama deployment tag")
         if is_compatible_provider(self.provider) and self.model == "*":
             raise InvalidInputError("Compatible service generation requires an exact model rule.")
 
@@ -92,7 +102,7 @@ class RateRule:
             or not required <= value.keys()
             or set(value)
             - required
-            - {"roles", "protocol", "ollama_manifest_sha256", "ollama_runner"}
+            - {"roles", "protocol", "ollama_manifest_sha256", "ollama_runner", "local_variant"}
         ):
             raise InvalidInputError("Provider rate rule has unsupported fields.")
         provider = provider_name(value["provider"])
@@ -127,6 +137,7 @@ class RateRule:
             LocalOllamaRunner.from_dict(value["ollama_runner"])
             if "ollama_runner" in value
             else None,
+            LocalVariant.from_dict(value["local_variant"]) if "local_variant" in value else None,
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -137,6 +148,7 @@ class RateRule:
             "output_microunits_per_million": self.output_microunits_per_million,
             "roles": list(self.roles),
             "protocol": self.protocol,
+            **({"local_variant": self.local_variant.to_dict()} if self.local_variant else {}),
             **(
                 {"ollama_manifest_sha256": self.ollama_manifest_sha256}
                 if self.ollama_manifest_sha256 is not None
@@ -167,6 +179,7 @@ class RateRule:
 class _TransportOptions(TypedDict, total=False):
     compatible_service: Callable[[str], CompatibleService]
     local_runner: Callable[[str], LocalOllamaRunner]
+    verify_local_variant: Callable[[str, str | None], None]
 
 
 @dataclass(frozen=True, slots=True)
@@ -222,12 +235,21 @@ class HostedPolicy:
     def local_runner(self, model: str) -> LocalOllamaRunner:
         return self.rule(OLLAMA_CPU_PROVIDER, model).ollama_runner or DEFAULT_OLLAMA_RUNNER
 
+    def verify_local_variant(self, model: str, manifest: str | None) -> None:
+        rule = self.rule(OLLAMA_CPU_PROVIDER, model)
+        if rule.local_variant is not None:
+            if manifest is None or manifest != rule.ollama_manifest_sha256:
+                raise ScopeDeniedError("Local specialist deployment pin differs from policy")
+            rule.local_variant.verify(manifest)
+
     def transport_options(self) -> _TransportOptions:
         options: _TransportOptions = {}
         if self.compatible_services:
             options["compatible_service"] = self.compatible_service
         if any(rule.ollama_runner is not None for rule in self.rules):
             options["local_runner"] = self.local_runner
+        if any(rule.local_variant is not None for rule in self.rules):
+            options["verify_local_variant"] = self.verify_local_variant
         return options
 
     @classmethod
@@ -324,6 +346,8 @@ class HostedPolicy:
         rule = self.rule(request.selection.provider, request.selection.model)
         if request.ollama_manifest_sha256 != rule.ollama_manifest_sha256:
             raise ScopeDeniedError("The local model pin differs from the operator policy.")
+        if rule.local_variant is not None:
+            self.verify_local_variant(request.selection.model, request.ollama_manifest_sha256)
         expected = ProviderSelection(
             request.selection.provider, request.selection.model, rule.protocol
         )

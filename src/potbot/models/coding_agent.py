@@ -18,7 +18,6 @@ from potbot.evaluation.agentic_ollama_process import (
 )
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.providers.contracts import (
-    OLLAMA_CPU_ORIGIN,
     OLLAMA_CPU_PROVIDER,
     ProviderAPIError,
     ProviderCompleted,
@@ -170,6 +169,7 @@ def generate(
         ollama_manifest_sha256=binding["pin"],
     )
     policy.authorize(request)
+    runner = policy.local_runner(model)
     begin = time.monotonic()
     text = ""
     measurements: dict[str, Any] = {}
@@ -181,10 +181,15 @@ def generate(
     def observe_runner() -> None:
         nonlocal before, probe_seconds
         started = time.monotonic()
-        before = snapshot_ollama_process(OLLAMA_CPU_ORIGIN, with_runner=True)
+        before = snapshot_ollama_process(runner.origin, with_runner=True)
         probe_seconds = time.monotonic() - started
         if cancelled():
             raise ProviderAPIError("cancelled", dispatched=False)
+
+    def guard_dispatch() -> None:
+        policy.verify_local_variant(model, binding["pin"])
+        if measure_process:
+            observe_runner()
 
     def retain(sample: dict[str, Any], preloaded: bool) -> None:
         measurements.update(deployment=sample, preloaded=preloaded)
@@ -194,8 +199,9 @@ def generate(
             client,
             request,
             cancelled,
-            before_dispatch=observe_runner if measure_process else None,
+            before_dispatch=guard_dispatch,
             on_deployment=retain if trial is not None else None,
+            runner=runner,
         ):
             if isinstance(event, ProviderTextDelta):
                 text += event.text
@@ -204,7 +210,7 @@ def generate(
                 inference_ms = int(1000 * (time.monotonic() - begin - probe_seconds))
                 if before is not None and "deployment" in measurements:
                     process = finish_ollama_process_memory(
-                        OLLAMA_CPU_ORIGIN, binding["pin"], before
+                        runner.origin, binding["pin"], before
                     )
                     if (
                         process is not None

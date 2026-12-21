@@ -55,6 +55,7 @@ DASHBOARD_HTML = """<!doctype html>
 """
 
 DASHBOARD_CSS = """
+#models small{display:block;margin-top:4px}#models .variant-identity{margin-top:4px;padding-top:4px}#models .variant-identity code{display:block;overflow-wrap:anywhere;max-width:36ch}
 #step-form{grid-template-columns:minmax(220px,420px) auto;align-items:end;justify-content:start}#step-note{margin:14px 0}#step-report table{min-width:760px;table-layout:fixed}#step-report th:first-child{width:13%}#step-report td,#step-report small{overflow-wrap:anywhere}#step-report small{display:block;margin:4px 0;color:#b9c9dc;font-size:12px}#step-report strong{color:#7ce6c4}#step-report td>div+div{margin-top:12px}#step-report details{border:0;padding-top:6px}#step-report summary{color:#94e5d1}@media(max-width:600px){#step-form{grid-template-columns:1fr}}
 :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0e1420;color:#e2e9f3;font-size:15px;line-height:1.5}
 *{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1440px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:32px}
@@ -267,6 +268,19 @@ DASHBOARD_JS = """'use strict';
       if(read===stepRead)$('step-note').textContent='No report available. Check the run ID and workspace access.';
     }finally{if(read===stepRead)$('step-read').disabled=false;}
   });
+  function localVariant(local) {
+    const variant=local.variant, id=local.canonical_model;
+    const tag=new RegExp('^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*){0,3}(?::[A-Za-z0-9][A-Za-z0-9._-]*)?$');
+    const digest=/^[a-f0-9]{64}$/;
+    if(!variant||local.provider!=='ollama'||local.verification!=='operator_configured_verify_on_use'||
+        !['cpu','gpu'].includes(local.runner_device)||!['checkpoint','lora'].includes(variant.kind)||
+        variant.backend!=='ollama'||typeof id!=='string'||id.length>250||!tag.test(id)||
+        typeof variant.base_model!=='string'||variant.base_model.length>250||!tag.test(variant.base_model)||
+        variant.base_model.toLowerCase()===id.toLowerCase()||
+        ![variant.base_manifest_sha256,variant.artifact_sha256,variant.deployment_manifest_sha256,variant.identity_sha256]
+          .every(value=>typeof value==='string'&&digest.test(value)))return null;
+    return {kind:variant.kind,base:variant.base_model,identity:variant.identity_sha256,runner:local.runner_device};
+  }
   function catalogueView(data) {
     $('step-routing').hidden=!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
     routesView(data.automatic_routing);
@@ -277,12 +291,30 @@ DASHBOARD_JS = """'use strict';
     for(const provider of providers){const option=node('option',provider.label||provider.id);option.value=provider.id;if(provider.configured===false)option.textContent+=' · not configured';$('provider').append(option);}
     if(providers.some(p=>p.id===previous))$('provider').value=previous;
     models=[...(data.models||[])];
-    for(const local of data.local_models||data.local||[])models.push({...local,provider:'local',model:local.canonical_model});
+    const locals=(data.local_models||data.local||[]).filter(local=>local&&typeof local==='object');
+    const aliases=new Set(locals.filter(local=>!Object.hasOwn(local,'variant')&&typeof local.canonical_model==='string')
+                                 .map(local=>local.canonical_model.toLowerCase()));
+    for(const local of locals){
+      if(!Object.hasOwn(local,'variant')){models.push({...local,provider:'local',model:local.canonical_model});continue;}
+      const variant=localVariant(local);
+      if(!variant||aliases.has(local.canonical_model.toLowerCase()))continue;
+      aliases.add(local.canonical_model.toLowerCase());
+      models.push({provider:'local',model:local.canonical_model,localVariant:variant});
+    }
     modelsView();
   }
   function modelsView() {
     $('models').replaceChildren(...models.map(model=>{
-      const row=node('tr'),local=model.provider==='local';
+      const row=node('tr'),local=model.provider==='local',variant=model.localVariant;
+      if(local&&variant){
+        const identity=node('details',undefined,'variant-identity');
+        identity.append(node('summary','Variant identity'),node('code',variant.identity));
+        const capability=node('td',variant.kind==='lora'?'LoRA adapter':'Checkpoint');
+        capability.append(node('small','Base: '+variant.base),identity);
+        row.append(node('td','Ollama '+variant.runner.toUpperCase()),node('td',model.model),capability,
+                   node('td','Operator-configured; verified on use, not independently qualified.'));
+        return row;
+      }
       const capability=model.text_generation===false?'non-text model':model.text_generation===true?'text generation':local?asText(model.roles||model.role||'local profile'):'text capability unverified';
       const eligibility=model.qualified===true?'qualified':local?'local profile; qualification required':model.text_generation===false?'unavailable for text jobs':model.generation_enabled===false?'not enabled by configuration':model.text_generation!==true?'capability verification required':'enabled; qualification required';
       row.append(node('td',model.provider||'—'),node('td',model.model||model.id||model.canonical_model||'—'),node('td',capability),node('td',eligibility));return row;

@@ -197,6 +197,8 @@ def run_model(
     generator = None
     profiles = selected_research_profiles(plan)
     try:
+        if "lora" in model:
+            raise StateMismatchError("This workflow only supports unadapted checkpoints")
         require_checkpoint(plan)
         if model.get("current_manifest_path"):
             manifest = Path(model["current_manifest_path"])

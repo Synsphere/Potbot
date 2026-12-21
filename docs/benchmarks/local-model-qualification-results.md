@@ -1,0 +1,132 @@
+# Local model qualification results
+
+Evidence snapshot: 21 December 2026, 13:14 UTC. **Development evidence only.**
+The public workflow benchmark, its independent holdout, and the native
+routing qualification use different task sets and answer different questions.
+No specialist, provider, or route was promoted based on these results.
+
+## Frozen public workflow benchmark
+
+The frozen synthetic suite contains 157 cases, scored against task-specific
+answer contracts. Tool selection means choosing the expected operation, not
+running it. Research and coding-related cases are simulations, not live web
+or repository execution. Deployment and generation limits vary; compare
+measured configurations, not underlying model weights in isolation.
+
+The primary table compares the exact same 156 case IDs for all three rows.
+GPT-OSS returned no classifiable answer for one interrupted judging case;
+it is excluded from every row here, not counted as wrong or replayed.
+
+| Local deployment | Single-step /42 | Workflow /19 | Steering /48 | Research /16 | Tool selection /12 | Answer judgment /19 | Total /156 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GPT-OSS 20B, one CUDA layer | 42 | 15 | 41 | 13 | 11 | 11 | 133 |
+| Gemma 4 E4B, CPU | 33 | 13 | 33 | 12 | 12 | 14 | 117 |
+| Qwen3.5 4B, CPU | 33 | 12 | 32 | 13 | 12 | 9 | 111 |
+
+The three CPU receipts below completed all 157 cases and used the same
+recorded generation options: native JSON, 2,048 context tokens, 256 output
+tokens, two CPU threads, seed 839, temperature zero, no GPU layers and
+thinking disabled. All responses were valid, with no truncation or leaked
+thinking. The installed Gemma profile is labelled “text-offload”, but this
+run explicitly requested CPU and every response reported zero VRAM.
+
+| CPU deployment | Single-step /42 | Workflow /19 | Steering /48 | Research /16 | Tool selection /12 | Answer judgment /20 | Total /157 | Warm median (155 observations) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gemma 4 E4B | 33 | 13 | 33 | 12 | 12 | 15 | 118 | 2.516 s |
+| Qwen3.5 4B | 33 | 12 | 32 | 13 | 12 | 9 | 111 | 3.390 s |
+| Qwen3.5 2B (run 28) | 17 | 8 | 33 | 12 | 12 | 8 | 90 | 2.281 s |
+
+Against Qwen3.5 4B, E4B had 18 exclusive successes vs 11 for 4B;
+Qwen3.5 2B had seven vs 28 for 4B. The 2B run matched the 4B's
+12/12 tool-selection result at lower observed warm latency, but gave up
+substantial single-step and workflow accuracy. That makes it a candidate
+for another narrowly bounded tool-selection test, not a general replacement.
+GPT-OSS used one CUDA layer, a 384-token output budget, and the same
+recorded context length, seed, thread count and temperature. Its 133/156
+result led on single-step, workflow and steering in the exact common set;
+E4B led on answer judgment. Neither result is a difficulty-gate pass.
+
+### Partial local and secondary remote results
+
+| Partial deployment | Scored | Exact-ID comparisons on its scored subset | Limit |
+|---|---:|---|---|
+| Qwen3.5 35B-A3B, mixed CPU/GPU | 43/55 | GPT-OSS 47/55; E4B 44/55; Qwen3.5 4B 40/55 | Host-memory guard stopped the run; two interrupted cases were not replayed. |
+| Gemma 4 26B-A4B IT QAT Q4_0, mixed CPU/GPU | 4/6 | Qwen3.5 4B 5/6; GPT-OSS and E4B 4/6 each | Runtime guard stopped the run; six CUDA layers and CPU experts were configured. |
+
+Qwen 35B results by category: single-step 9/10, workflow 7/9, steering 7/9,
+research 8/9, tool selection 9/9, judging 3/9. Gemma 26B returned one scored
+case per category, succeeding at single-step, steering, tool selection and
+judging. These are subset observations, not full-suite rankings. Neither
+partial deployment had invalid or truncated answers among the scored rows.
+
+Secondary AI Horde observations, on the 156 IDs shared with GPT-OSS:
+Apertus 8B scored 101/156 and Llama 3.2 3B scored 84/156. Llama scored
+12/19 in judging versus GPT-OSS's 11/19 and E4B's 14/19. Qwen3-Coder-Next
+scored 6/8 among completed replies, with two transport failures excluded
+from the scored denominator. Availability, runtime, and data-disclosure
+rules differ from local deployments; these are not local routing candidates.
+
+## Independent steering and answer-judgment holdout
+
+This is a separate 16-case synthetic holdout (eight steering, eight
+answer-judgment); it is not pooled with the frozen benchmark above.
+
+| CPU deployment | Steering /8 | Judgment /8 | Total /16 |
+|---|---:|---:|---:|
+| Qwen3.5 4B | 6 | 5 | 11 |
+| Granite4 Tiny-H | 4 | 2 | 6 |
+| Granite4 Micro | 2 | 1 | 3 |
+
+GPT-OSS, E4B and Qwen3.5 2B have no verified score in this holdout snapshot.
+In particular, the E4B judgment result in the frozen suite is not an
+independently replicated holdout win.
+
+## Separate native difficulty gate
+
+The native routing report uses exact task grading and a 95% Wilson
+lower-bound gate, not the aggregate percentages above. Its fixed horizons
+are 563 Simple, 110 Standard and 53 Complex cases **per branch**. The
+narrow qualification task families (four recurring forms per branch) limit
+what the statistics establish.
+
+| Branch | Simple: 99% floor | Standard: 95% floor | Complex: 90% floor |
+|---|---|---|---|
+| Reasoning | Gemma 4 E4B offload: 563/563; lower bound 99.32%, offline pass | No offline pass recorded | No offline pass recorded |
+| Coding | Gemma 4 E4B offload: 562/563; lower bound 99.00%, offline pass | No offline pass recorded | No offline pass recorded |
+
+The native run was not complete. The provider policy was unchanged at
+readback, and no results were imported into the live routing ledger. An
+offline pass for Simple is not a promotion, permission grant, or Standard
+or Complex fallback qualification.
+
+## Refreshing after a specialist run
+
+The next pinned specialist experiment had no scored result at this snapshot.
+Keep each base/adapter pair and execution profile separate. Record the
+checkpoint/adapter identities, runtime and generation options, transport
+failures, ambiguous attempts, and whether the run finished. Compare against
+the same base deployment on shared case IDs, then use an independent holdout
+for any behavioral claim. Native promotion still needs its own branch
+evidence and review.
+
+From the repository root, export the frozen fixture with
+`python scripts/benchmark_agentic_models.py prepare-public-workflow-suite --output PATH`.
+Use `--corpus steering-judging-heldout-v1` to export the independent holdout.
+The frozen source digest is
+`1a9b20e523ff34e3bf97225294dde597ddb0ab6046e6968f04c6501eb0bdfec4`.
+
+For compatible frozen-suite receipts, run the read-only exact-ID comparator
+(no inference or network calls):
+
+```sh
+python scripts/benchmark_agentic_models.py compare-public-workflow-runs \
+  --schema samba-ollama-v1 \
+  --left-run LEFT_DIR --left-model LEFT_MODEL \
+  --right-run RIGHT_DIR --right-model RIGHT_MODEL
+```
+
+For mixed/legacy receipt formats, verify the recorded frozen plan's digest
+and join completed responses on exact case IDs before comparing. Never
+manufacture scores for missing or ambiguous attempts or alter receipts to
+fit an input schema. Keep private receipts and raw payloads outside the
+repository.

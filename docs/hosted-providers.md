@@ -296,6 +296,47 @@ ranking for standard and complex work. If the preferred deployment does
 not qualify, existing eligible fallbacks retain their usual ordering.
 Reload the service after changing this operator file.
 
+## Register a local checkpoint or LoRA variant
+
+Create or import the derivative into the registered Ollama runner first, under
+a distinct, exact local tag. Keep the original base tag available. Potbot does
+not download, train, merge, import or apply an adapter at inference time. An
+operator inspects the local registry and adds a separate zero-fee exact model
+rule to the existing policy for each imported tag, for example:
+
+```json
+{
+  "provider": "ollama",
+  "model": "my-model:legal-lora",
+  "roles": ["reasoning"],
+  "input_microunits_per_million": 0,
+  "output_microunits_per_million": 0,
+  "ollama_manifest_sha256": "<derived tag manifest SHA-256>",
+  "local_variant": {
+    "kind": "lora",
+    "base_model": "my-model:base",
+    "base_manifest_sha256": "<base tag manifest SHA-256>",
+    "artifact_sha256": "<exact adapter layer SHA-256>",
+    "base_manifest_path": "<absolute canonical path to the installed base registry manifest>",
+    "deployment_manifest_path": "<absolute canonical path to the installed derived registry manifest>"
+  }
+}
+```
+
+Replace every digest placeholder with 64 lowercase hex digits. For a
+`checkpoint`, pin the distinct full model layer in `artifact_sha256`. For a
+`lora`, pin the one adapter layer; the derived tag retains the base model
+layer. Manifest paths identify the named tags in the operator's local Ollama
+registry. Keep this configuration on the service host, not in a task payload,
+and reload the policy when changing it. The default CPU runner and explicit
+registered GPU runner use the same native binding rules below.
+
+The catalogue shows variant type, base model, runner and deployment identity
+digest, not registry paths. It reports operator configuration, **not**
+installation or qualification. Potbot checks the pins before using the route;
+a missing or changed variant is not a request to use the stock tag instead.
+Base-model qualification scores do not make the derived model qualified.
+
 ## Admit a separate live Ollama runner
 
 Each exact Ollama model rule can optionally set
