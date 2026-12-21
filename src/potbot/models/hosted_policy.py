@@ -20,6 +20,7 @@ from potbot.models.compatible_services import (
     CompatibleService,
     is_compatible_provider,
 )
+from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers import ProviderRequest, ProviderSelection, ProviderUsage
 from potbot.models.providers.contracts import (
     OLLAMA_CPU_PROVIDER,
@@ -48,6 +49,7 @@ class RateRule:
     roles: tuple[str, ...] = ("reasoning", "coding")
     protocol: str | None = None
     ollama_manifest_sha256: str | None = None
+    ollama_runner: LocalOllamaRunner | None = None
 
     def __post_init__(self) -> None:
         if self.provider == OLLAMA_CPU_PROVIDER:
@@ -68,8 +70,12 @@ class RateRule:
                 raise InvalidInputError(
                     "An Ollama rule requires an exact model manifest, explicit roles and zero fees."
                 )
-        elif self.ollama_manifest_sha256 is not None:
-            raise InvalidInputError("The Ollama manifest pin is only valid for an Ollama rule.")
+            if self.ollama_runner is not None and not isinstance(
+                self.ollama_runner, LocalOllamaRunner
+            ):
+                raise InvalidInputError("Invalid local Ollama runner.")
+        elif self.ollama_manifest_sha256 is not None or self.ollama_runner is not None:
+            raise InvalidInputError("Ollama runner and manifest pins require an Ollama rule.")
         if is_compatible_provider(self.provider) and self.model == "*":
             raise InvalidInputError("Compatible service generation requires an exact model rule.")
 
@@ -84,7 +90,9 @@ class RateRule:
         if (
             not isinstance(value, dict)
             or not required <= value.keys()
-            or set(value) - required - {"roles", "protocol", "ollama_manifest_sha256"}
+            or set(value)
+            - required
+            - {"roles", "protocol", "ollama_manifest_sha256", "ollama_runner"}
         ):
             raise InvalidInputError("Provider rate rule has unsupported fields.")
         provider = provider_name(value["provider"])
@@ -116,6 +124,9 @@ class RateRule:
             tuple(roles),
             protocol,
             value.get("ollama_manifest_sha256"),
+            LocalOllamaRunner.from_dict(value["ollama_runner"])
+            if "ollama_runner" in value
+            else None,
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -129,6 +140,11 @@ class RateRule:
             **(
                 {"ollama_manifest_sha256": self.ollama_manifest_sha256}
                 if self.ollama_manifest_sha256 is not None
+                else {}
+            ),
+            **(
+                {"ollama_runner": self.ollama_runner.to_dict()}
+                if self.ollama_runner is not None
                 else {}
             ),
         }
@@ -150,6 +166,7 @@ class RateRule:
 
 class _TransportOptions(TypedDict, total=False):
     compatible_service: Callable[[str], CompatibleService]
+    local_runner: Callable[[str], LocalOllamaRunner]
 
 
 @dataclass(frozen=True, slots=True)
@@ -163,6 +180,11 @@ class HostedPolicy:
     compatible_services: tuple[CompatibleService, ...] = ()
 
     def __post_init__(self) -> None:
+        runners = {rule.ollama_runner for rule in self.rules if rule.ollama_runner is not None}
+        if len(runners) > 8 or len({runner.port for runner in runners}) != len(runners):
+            raise InvalidInputError(
+                "Use at most eight consistent loopback Ollama runner declarations."
+            )
         ids = {service.id for service in self.compatible_services}
         if (
             len(ids) != len(self.compatible_services)
@@ -184,8 +206,29 @@ class HostedPolicy:
             "This OpenAI-compatible service is not registered in operator policy."
         )
 
+    def local_runners(self) -> tuple[LocalOllamaRunner, ...]:
+        return (
+            DEFAULT_OLLAMA_RUNNER,
+            *sorted(
+                {
+                    rule.ollama_runner
+                    for rule in self.rules
+                    if rule.ollama_runner and rule.ollama_runner != DEFAULT_OLLAMA_RUNNER
+                },
+                key=lambda runner: runner.port,
+            ),
+        )
+
+    def local_runner(self, model: str) -> LocalOllamaRunner:
+        return self.rule(OLLAMA_CPU_PROVIDER, model).ollama_runner or DEFAULT_OLLAMA_RUNNER
+
     def transport_options(self) -> _TransportOptions:
-        return {"compatible_service": self.compatible_service} if self.compatible_services else {}
+        options: _TransportOptions = {}
+        if self.compatible_services:
+            options["compatible_service"] = self.compatible_service
+        if any(rule.ollama_runner is not None for rule in self.rules):
+            options["local_runner"] = self.local_runner
+        return options
 
     @classmethod
     def from_dict(cls, value: object) -> HostedPolicy:

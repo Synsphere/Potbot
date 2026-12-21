@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import json
+import re
 import threading
 import time
 from collections.abc import AsyncIterator
@@ -11,7 +13,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import ScopeDeniedError
+from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.routing_discovery import Discovery, benchmark_capacity
 from potbot.evaluation.routing_evidence import (
@@ -19,13 +21,13 @@ from potbot.evaluation.routing_evidence import (
     Evidence,
     Score,
     Settings,
-    ranked,
     ranked_choices,
 )
 from potbot.evaluation.routing_probes import LEVELS, ROLES, SUITE, difficulty, sample_size
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.hosted_catalog import HostedModelDirectory
 from potbot.models.hosted_policy import HostedPolicy
+from potbot.models.providers.contracts import model_name
 from potbot.vibeflow import notify_event
 
 if TYPE_CHECKING:
@@ -36,7 +38,58 @@ def _eligible(score: Score) -> bool:
     return score.model.granted and score.status == "qualified"
 
 
-def _branch(scores: list[Score], target: int, hold: str | None) -> dict[str, Any]:
+_Preference = tuple[str, str]  # Exact Ollama tag and manifest SHA-256.
+
+
+def read_simple_local_preferences(path: Path) -> dict[str, _Preference]:
+    """Read optional ranking preferences, not provider authorization or evidence."""
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(4097)
+        if len(raw) > 4096:
+            raise ValueError
+        data = json.loads(raw)
+        if (
+            type(data) is not dict
+            or set(data) != {"schema_version", "branches"}
+            or type(data["schema_version"]) is not int
+            or data["schema_version"] != 1
+        ):
+            raise ValueError
+        entries = data["branches"]
+        if type(entries) is not dict or set(entries) - {"reasoning", "coding"}:
+            raise ValueError
+        result = {}
+        for role, entry in entries.items():
+            if type(entry) is not dict or set(entry) != {"model", "manifest_sha256"}:
+                raise ValueError
+            tag = model_name(entry["model"])
+            digest = entry["manifest_sha256"]
+            if not isinstance(digest, str) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+                raise ValueError
+            result[role] = (tag, digest)
+        return result
+    except FileNotFoundError:
+        return {}
+    except (OSError, InvalidInputError, TypeError, ValueError, RecursionError):
+        raise InvalidInputError("Invalid simple-local-preference.json settings") from None
+
+
+def _choices(scores: list[Score], preference: _Preference | None) -> list[tuple[Score, str]]:
+    eligible = ranked_choices([score for score in scores if _eligible(score)])
+    if preference:
+        for i, (score, _) in enumerate(eligible):
+            m = score.model
+            if score.level == "simple" and m.local and (m.name, m.revision) == preference:
+                eligible.pop(i)
+                eligible.insert(0, (score, "operator_preferred"))
+                break
+    return eligible
+
+
+def _branch(
+    scores: list[Score], target: int, hold: str | None, preference: _Preference | None = None
+) -> dict[str, Any]:
     """Explain the last scan without resolving credentials or probing a model."""
     choices = []
     excluded: dict[str, int] = {}
@@ -49,7 +102,7 @@ def _branch(scores: list[Score], target: int, hold: str | None) -> dict[str, Any
             )
             excluded[reason] = excluded.get(reason, 0) + 1
     if not hold:
-        for score, reason in ranked_choices([s for s in scores if _eligible(s)]):
+        for score, reason in _choices(scores, preference):
             choices.append(
                 {
                     "provider": score.model.provider,
@@ -75,6 +128,19 @@ def _branch(scores: list[Score], target: int, hold: str | None) -> dict[str, Any
         "preferred": choices[0] if choices else None,
         "fallbacks": choices[1:],
         "excluded": excluded,
+        **(
+            {
+                "configured_preference": {
+                    "provider": "ollama",
+                    "model": preference[0],
+                    "state": "eligible"
+                    if choices and choices[0]["reason"] == "operator_preferred"
+                    else "awaiting_qualified_deployment",
+                }
+            }
+            if preference
+            else {}
+        ),
     }
 
 
@@ -90,6 +156,8 @@ class AutomaticRouting:
         self.directory, self.context, self.policy_path = directory, context, policy_path
         self.settings_path = policy_path.with_name("automatic-routing.json")
         self.settings = Settings.read(self.settings_path)
+        self.preference_path = policy_path.with_name("simple-local-preference.json")
+        self.preferences = read_simple_local_preferences(self.preference_path)
         # An unrelated provider grant must not re-run every installed model.
         policy = directory.policy
         scope = content_hash(
@@ -124,6 +192,7 @@ class AutomaticRouting:
         return (
             HostedPolicy.read(self.policy_path).fingerprint == self.directory.policy.fingerprint
             and Settings.read(self.settings_path) == self.settings
+            and read_simple_local_preferences(self.preference_path) == self.preferences
         )
 
     def _idle(self) -> bool:
@@ -166,7 +235,7 @@ class AutomaticRouting:
                 self.scanned = time.monotonic()
         idle = self._idle()
         capacity = (
-            benchmark_capacity(self.settings.minimum_available_ram_mib)
+            benchmark_capacity(self.settings.minimum_available_ram_mib, self.directory.policy)
             if idle and any(m.local for m in self.candidates)
             else None
         )
@@ -272,6 +341,7 @@ class AutomaticRouting:
                             [s for s in self.scores if s.role == role and s.level == level],
                             self.settings.targets.target(level),
                             hold,
+                            self.preferences.get(role) if level == "simple" else None,
                         )
                         for level in LEVELS
                     }
@@ -319,7 +389,8 @@ class AutomaticRouting:
         if not scores or not self._current():
             return []
         result = []
-        for s in ranked(scores):
+        preference = self.preferences.get(role) if level == "simple" else None
+        for s, _ in _choices(scores, preference):
             if s.model not in result and self.discovery.current(s.model):
                 result.append(s.model)
         return result

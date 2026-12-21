@@ -35,14 +35,26 @@ from flowproviders.client import (
 )
 from flowproviders.contracts import ProviderEvent, ProviderRequest
 
+from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers.ollama_cpu import check_ollama_model, ollama_cpu_events
 
 
 class HostedProviderClient(RemoteProviderClient):
-    """Preserve the pinned local CPU route and its Potbot telemetry hooks."""
+    """Use Potbot's pinned local runners and delegate hosted protocols."""
+
+    def __init__(
+        self,
+        *args: Any,
+        local_runner: Callable[[str], LocalOllamaRunner] | None = None,
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(*args, **kwargs)
+        self._local_runner = local_runner or (lambda _model: DEFAULT_OLLAMA_RUNNER)
 
     def _check_local_model(self, request: ProviderRequest) -> None:
-        check_ollama_model(self._client, request)
+        check_ollama_model(
+            self._client, request, runner=self._local_runner(request.selection.model)
+        )
 
     def _local_events(
         self,
@@ -60,4 +72,5 @@ class HostedProviderClient(RemoteProviderClient):
             before_dispatch=before_dispatch,
             before_load=before_load,
             on_deployment=on_deployment,
+            runner=self._local_runner(request.selection.model),
         )

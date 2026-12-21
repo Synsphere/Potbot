@@ -72,7 +72,10 @@ class HostedInferenceGateway:
     def check_generation_access(self, request: ProviderRequest) -> None:
         if request.selection.provider == OLLAMA_CPU_PROVIDER:
             client = HostedProviderClient(
-                self.secret_resolver, http_client=self.http_client, authorize=self.policy.authorize
+                self.secret_resolver,
+                http_client=self.http_client,
+                authorize=self.policy.authorize,
+                **self.policy.transport_options(),
             )
             try:
                 client.check_local_model(request)

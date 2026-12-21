@@ -320,8 +320,8 @@ class Evidence:
     ) -> tuple[list[Score], Attempt | None]:
         scores = []
         records: list[tuple[str, Score]] = []
-        peaks: dict[str, int] = {}
-        sizes: dict[str, int] = {}
+        peaks: dict[tuple[str, str], int] = {}
+        sizes: dict[tuple[str, str], int] = {}
         todo = []
         with self.transaction() as state:
             now = self.clock()
@@ -375,23 +375,28 @@ class Evidence:
                         records.append((key, score))
                         if m.local:
                             if score.runner_peak_bytes:
-                                peaks[m.revision] = max(
-                                    peaks.get(m.revision, 0), score.runner_peak_bytes
+                                peaks[m.revision, m.profile] = max(
+                                    peaks.get((m.revision, m.profile), 0), score.runner_peak_bytes
                                 )
                             if score.loaded_max_bytes:
-                                sizes[m.revision] = max(
-                                    sizes.get(m.revision, 0), score.loaded_max_bytes
+                                sizes[m.revision, m.profile] = max(
+                                    sizes.get((m.revision, m.profile), 0), score.loaded_max_bytes
                                 )
             for key, score in records:
                 m = score.model
                 if m.local:
                     cold = (
-                        max(m.size or 0, sizes.get(m.revision, 0), peaks.get(m.revision, 0)) or None
+                        max(
+                            m.size or 0,
+                            sizes.get((m.revision, m.profile), 0),
+                            peaks.get((m.revision, m.profile), 0),
+                        )
+                        or None
                     )
                     score = replace(
                         score,
                         maximum_runner_mib=self.settings.maximum_runner_mib,
-                        deployment_peak_bytes=peaks.get(m.revision),
+                        deployment_peak_bytes=peaks.get((m.revision, m.profile)),
                         cold_bytes=cold,
                     )
                     if capacity is not None and score.status in ("pending", "retry"):

@@ -14,6 +14,31 @@ from uuid import UUID
 from potbot.domain.execution import ToolDefinition, ToolRegistry
 
 
+def _cargo_tools() -> tuple[ToolDefinition, ...]:
+    """Expose operations only with Cargo installed in the Linux system runtime."""
+    cargo = Path("/usr/bin/cargo")
+    if sys.platform != "linux" or not cargo.is_file():
+        return ()
+
+    operations = (
+        ("inspect.rust", "inspect", ("metadata", "--format-version", "1"), False),
+        ("check.rust", "compile", ("check", "--message-format=json"), True),
+        ("compile.rust", "compile", ("build", "--message-format=json"), True),
+        ("test.rust", "test", ("test", "--message-format=json"), True),
+    )
+    return tuple(
+        ToolDefinition(
+            name,
+            capability,
+            (str(cargo), *arguments, "--frozen"),
+            mutates=mutates,
+            timeout_ms=300_000,
+            environment=(("CARGO_TARGET_DIR", "target"),),
+        )
+        for name, capability, arguments, mutates in operations
+    )
+
+
 def default_tools() -> ToolRegistry:
     python = sys.executable
     return ToolRegistry(
@@ -38,6 +63,7 @@ def default_tools() -> ToolRegistry:
                 "test",
                 (python, "-I", "-B", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"),
             ),
+            *_cargo_tools(),
         )
     )
 

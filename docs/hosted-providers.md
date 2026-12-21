@@ -282,6 +282,43 @@ reports stale data and clears the choices. Dispatch still checks current
 permissions and deployment identity. Each row covers a broad role and
 difficulty, with no claim about a specific workflow or protected study.
 
+## Prefer an already-qualified local model for simple work
+
+An optional `simple-local-preference.json` next to the active provider policy
+can prefer an exact Ollama model and manifest for either simple reasoning or
+simple coding. Its format is
+`{"schema_version":1,"branches":{"reasoning":{"model":"MODEL_TAG","manifest_sha256":"64_LOWERCASE_HEX"}}}`.
+Use `coding` for the other branch. This is only a ranking preference after
+local deployment, role grant, exact manifest, fresh discovery, and native
+branch evidence checks. It does not grant access, activate a different
+runner, change thresholds, reuse offline benchmark records, or affect normal
+ranking for standard and complex work. If the preferred deployment does
+not qualify, existing eligible fallbacks retain their usual ordering.
+Reload the service after changing this operator file.
+
+## Admit a separate live Ollama runner
+
+Each exact Ollama model rule can optionally set
+`"ollama_runner":{"port":11434,"device":"gpu"}`. Potbot constructs the endpoint
+on literal IPv4 loopback; a job cannot provide a host, port, URL or GPU option.
+Omitting the field preserves the dedicated CPU listener at 11438. Another
+registered port may be a local runner whose weights are on shared storage.
+A rule chooses one runner per exact model tag. Rebinding it creates a different
+benchmark evidence identity; previous branch scores do not transfer.
+
+Potbot checks the pinned manifest and rejects cloud-backed Ollama tags.
+An explicitly GPU-backed model must already be resident on its selected
+runner with positive VRAM use; Potbot checks again before returning a result.
+No automatic model load, CPU fallback or runner failover is performed for the
+GPU binding. An unavailable, cold or wrong-device runner remains a hold;
+other attachments can still be discovered. The operator still needs to grant
+the exact model roles and gather native routing evidence for that binding.
+
+This does not start runners or infer their identity by port alone. An
+OpenAI-compatible vLLM or llama.cpp service is a separate provider binding
+under the policy below, not an Ollama registry. Offline or smoke-test-only
+deployments are not automatically imported into the live roster.
+
 ## Explain a checked reasoning run
 
 On the local **Jobs & models** dashboard, connect as the run owner. Under

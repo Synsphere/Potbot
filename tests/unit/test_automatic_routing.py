@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 from contextlib import nullcontext
 from dataclasses import replace
 from threading import Event
@@ -961,3 +962,214 @@ def test_linux_available_reads_memavailable_and_preserves_unknown(monkeypatch):
         assert resources.available_ram_bytes() == 7000 * 1024
         patch.setattr(resources.Path, "read_text", lambda *a, **kw: "MemTotal: 5000 kB\n")
         assert resources.available_ram_bytes() is None
+
+
+def test_simple_preference_needs_live_exact_qualification_and_preserves_harder_order(rig, tmp_path):
+    _, start = rig
+    (tmp_path / "simple-local-preference.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "branches": {
+                    role: {"model": BIG.name, "manifest_sha256": BIG.revision} for role in ROLES
+                },
+            }
+        )
+    )
+    auto = start()
+    n = sample_size(60)
+    exact = Score(BIG, "reasoning", "simple", 60, n, n)
+    small = Score(TINY, "reasoning", "simple", 60, n, n)
+    auto.scanned = time.monotonic()
+    for candidate in (
+        replace(exact, total=n - 1, passed=n - 1),
+        replace(exact, model=replace(BIG, granted=False)),
+        replace(exact, model=replace(BIG, revision="c" * 64)),
+        replace(exact, model=replace(BIG, provider="gemini")),
+    ):
+        auto.scores = [small, candidate]
+        branch = auto.catalog(ACTOR)["automatic_routing"]["decisions"]["reasoning"]["simple"]
+        assert branch["preferred"]["model"] == TINY.name
+        assert branch["configured_preference"]["state"] == "awaiting_qualified_deployment"
+        assert auto.select(ACTOR, "reasoning", "Add two numbers")[0] == TINY
+    auto.scores = [
+        small,
+        exact,
+        replace(small, level="standard"),
+        replace(exact, level="standard"),
+        replace(small, role="coding"),
+        replace(exact, role="coding"),
+    ]
+    branches = auto.catalog(ACTOR)["automatic_routing"]["decisions"]
+    assert branches["reasoning"]["simple"]["preferred"]["reason"] == "operator_preferred"
+    assert branches["coding"]["simple"]["preferred"]["model"] == BIG.name
+    assert branches["reasoning"]["standard"]["preferred"]["model"] == TINY.name
+    assert auto.select(ACTOR, "reasoning", "Add two numbers") == [BIG, TINY]
+    assert auto.select(ACTOR, "coding", "Add two numbers") == [BIG, TINY]
+    assert auto.select(ACTOR, "reasoning", "Compare numbers") == [TINY, BIG]
+    assert auto.select(ACTOR, "reasoning", None) == [TINY, BIG]
+    (tmp_path / "simple-local-preference.json").unlink()
+    assert auto.select(ACTOR, "reasoning", "Add two numbers") == []
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {
+            "schema_version": 1,
+            "branches": {"standard": {"model": "tiny:latest", "manifest_sha256": PIN}},
+        },
+        {
+            "schema_version": 1,
+            "branches": {"reasoning": {"model": "tiny:latest", "manifest_sha256": "unverified"}},
+        },
+    ],
+)
+def test_rejects_unscoped_or_unpinned_preferences(rig, tmp_path, bad):
+    _, start = rig
+    (tmp_path / "simple-local-preference.json").write_text(json.dumps(bad))
+    with pytest.raises(InvalidInputError, match="simple-local-preference"):
+        start()
+
+
+@pytest.mark.parametrize("port", [11434, 11439, 28119])
+def test_operator_bound_gpu_runner_is_loopback_and_requires_residency(port):
+    from potbot.models.ollama_runner import LocalOllamaRunner
+    from potbot.models.providers import HostedProviderClient, ProviderCompleted
+
+    runner = LocalOllamaRunner(port, "gpu")
+    rule = replace(LOCAL, model=BIG.name, ollama_manifest_sha256=BIG.revision, ollama_runner=runner)
+    policy = HostedPolicy.from_dict(HostedPolicy(False, (LOCAL, rule)).to_dict())
+    assert policy.local_runner(TINY.name).port == 11438
+    assert policy.local_runner(BIG.name) == runner
+    request, _, _ = policy.request(
+        {"provider": "ollama", "model": BIG.name, "role": "reasoning"},
+        {"prompt": "Add two and two.", "max_output_tokens": 8},
+    )
+    mode = "ready"
+    sends = []
+
+    def handler(wire):
+        assert str(wire.url).startswith(f"http://127.0.0.1:{port}/api/")
+        assert "Authorization" not in wire.headers
+        sends.append((wire.method, wire.url.path))
+        entry = tag(BIG)
+        if wire.url.path == "/api/tags":
+            if mode == "remote":
+                entry["remote_host"] = "https://untrusted.invalid"
+            return httpx.Response(200, json={"models": [entry]})
+        if wire.url.path == "/api/ps":
+            entry["size_vram"] = (
+                0
+                if mode in ("cpu", "drops") and (mode == "cpu" or ("POST", "/api/chat") in sends)
+                else 1024
+            )
+            return httpx.Response(200, json={"models": [] if mode == "cold" else [entry]})
+        assert wire.method == "POST" and wire.url.path == "/api/chat"
+        body = json.loads(wire.content)
+        assert "num_gpu" not in body["options"]
+        assert body["messages"] == [{"role": "user", "content": "Add two and two."}]
+        return httpx.Response(
+            200,
+            json={
+                "model": BIG.name,
+                "done": True,
+                "done_reason": "stop",
+                "message": {"role": "assistant", "content": "4"},
+                "prompt_eval_count": 6,
+                "eval_count": 1,
+            },
+        )
+
+    def no_secrets(_):
+        pytest.fail("A loopback runner must not resolve any secret")
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as transport:
+        client = HostedProviderClient(
+            no_secrets,
+            http_client=transport,
+            authorize=policy.authorize,
+            **policy.transport_options(),
+        )
+        assert isinstance(list(client.stream(request, uuid4()))[-1], ProviderCompleted)
+        for mode, expected in (
+            ("cpu", "unverified_gpu_residency"),
+            ("cold", "gpu_model_not_preloaded"),
+            ("remote", "unverified_local_model_identity"),
+            ("drops", "unverified_gpu_residency"),
+        ):
+            sends.clear()
+            with pytest.raises(ProviderAPIError) as exc:
+                list(client.stream(request, uuid4()))
+            assert exc.value.provider_error_code == expected
+            assert (("POST", "/api/chat") in sends) == (mode == "drops")
+
+
+def test_automatic_router_discovers_bound_runners_without_reusing_cpu_scores(rig, monkeypatch):
+    from potbot.evaluation import routing_discovery as discovery
+    from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
+
+    _, start = rig
+    local = LocalOllamaRunner(11434, "gpu")
+    shared = LocalOllamaRunner(11439, "gpu")
+    another = replace(BIG, name="shared:latest", revision="c" * 64)
+    policy = HostedPolicy(
+        False,
+        (
+            LOCAL,
+            replace(
+                LOCAL, model=BIG.name, ollama_manifest_sha256=BIG.revision, ollama_runner=local
+            ),
+            replace(
+                LOCAL,
+                model=another.name,
+                ollama_manifest_sha256=another.revision,
+                ollama_runner=shared,
+            ),
+        ),
+    )
+    resident = True
+
+    def inventory(*, resident=False, runner=DEFAULT_OLLAMA_RUNNER):
+        rows = {
+            DEFAULT_OLLAMA_RUNNER: [tag(TINY), tag(BIG)],
+            local: [tag(BIG)],
+            shared: [tag(another)],
+        }[runner]
+        if resident:
+            for row in rows:
+                row["size_vram"] = 1024 if runner.device == "gpu" else 0
+            if runner == shared and not readiness[0]:
+                return []
+        return rows
+
+    readiness = [resident]
+    monkeypatch.setattr(discovery, "local_inventory", inventory)
+    auto = start(policy=policy)
+    candidates, _ = auto.discovery.scan()
+    assert [x.name for x in candidates] == [TINY.name, BIG.name, another.name]
+    assert not candidates[0].profile and len({x.profile for x in candidates}) == 3
+    assert all(auto.discovery.current(x) for x in candidates)
+    assert not auto.discovery.current(replace(candidates[1], profile=""))
+    readiness[0] = False
+    new, held = auto.discovery.scan()
+    assert [x.name for x in new] == [TINY.name, BIG.name]
+    assert held["ollama:11439"] == "gpu_model_not_preloaded"
+    assert discovery.benchmark_capacity(512, policy).resident == frozenset(
+        ((TINY.name, TINY.revision), (BIG.name, BIG.revision))
+    )
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        {"port": 11438, "device": "gpu"},
+        {"port": True, "device": "cpu"},
+        {"port": 11434, "device": "gpu", "host": "example.invalid"},
+    ],
+)
+def test_runner_config_cannot_change_host_or_cpu_binding(raw):
+    data = HostedPolicy(False, (LOCAL,)).to_dict()
+    data["rules"][0]["ollama_runner"] = raw
+    with pytest.raises(InvalidInputError):
+        HostedPolicy.from_dict(data)

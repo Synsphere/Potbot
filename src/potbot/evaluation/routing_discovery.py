@@ -28,6 +28,7 @@ from potbot.evaluation.routing_resources import (
 )
 from potbot.models.hosted_catalog import HostedModelDirectory
 from potbot.models.hosted_policy import HostedPolicy, RateRule
+from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers import (
     HostedProviderClient,
     ProviderCompleted,
@@ -39,7 +40,9 @@ from potbot.models.providers.ollama_cpu import _json
 from potbot.models.providers.protocols import GeminiRepairRequest
 
 
-def local_inventory(*, resident: bool = False) -> list[dict[str, Any]]:
+def local_inventory(
+    *, resident: bool = False, runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER
+) -> list[dict[str, Any]]:
     import httpx
 
     with httpx.Client(trust_env=False, follow_redirects=False) as client:
@@ -51,31 +54,57 @@ def local_inventory(*, resident: bool = False) -> list[dict[str, Any]]:
             lambda: False,
             maximum=256 * 1024,
             dispatched=False,
+            runner=runner,
         ).get("models")
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise InvalidInputError("Invalid local inventory")
     return rows
 
 
-def benchmark_capacity(reserve_mib: int) -> Capacity | None:
-    if not reserve_mib:
-        return None
-    # A failed residency read gets no credit for weights already in memory.
-    try:
-        rows = local_inventory(resident=True)
-    except Exception:
-        rows = []
+def _resident(runner: LocalOllamaRunner) -> frozenset[tuple[str, str]]:
+    rows = (
+        local_inventory(resident=True)
+        if runner == DEFAULT_OLLAMA_RUNNER
+        else local_inventory(resident=True, runner=runner)
+    )
     counts = Counter(row.get("name") for row in rows if isinstance(row.get("name"), str))
-    resident = frozenset(
+    return frozenset(
         (row["name"], row["digest"].removeprefix("sha256:"))
         for row in rows
         if isinstance(row.get("name"), str)
         and counts[row["name"]] == 1
         and isinstance(row.get("digest"), str)
         and type(row.get("size_vram")) is int
-        and row["size_vram"] == 0
+        and (row["size_vram"] == 0 if runner.device == "cpu" else row["size_vram"] > 0)
+        and not row.get("remote_host")
+        and not row.get("remote_model")
     )
-    return Capacity(spare_ram(reserve_mib), resident)
+
+
+def benchmark_capacity(reserve_mib: int, policy: HostedPolicy | None = None) -> Capacity | None:
+    if not reserve_mib:
+        return None
+    assignments = (
+        {
+            r.model: (r.ollama_runner or DEFAULT_OLLAMA_RUNNER)
+            for r in policy.rules
+            if r.provider == "ollama"
+        }
+        if policy
+        else {}
+    )
+    resident = set()
+    for runner in policy.local_runners() if policy else (DEFAULT_OLLAMA_RUNNER,):
+        try:
+            resident.update(
+                (tag, digest)
+                for tag, digest in _resident(runner)
+                if assignments.get(tag, DEFAULT_OLLAMA_RUNNER) == runner
+            )
+        except Exception:
+            # A failed residency read gets no credit for weights in memory.
+            pass
+    return Capacity(spare_ram(reserve_mib), frozenset(resident))
 
 
 def _parameters(row: dict[str, Any]) -> int | None:
@@ -89,7 +118,20 @@ def _parameters(row: dict[str, Any]) -> int | None:
     return None
 
 
-def local_candidates(rows: list[dict[str, Any]], policy: HostedPolicy) -> list[Candidate]:
+def _local_profile(runner: LocalOllamaRunner) -> str:
+    return (
+        ""
+        if runner == DEFAULT_OLLAMA_RUNNER
+        else content_hash(["ollama-loopback-v1", runner.to_dict()])
+    )
+
+
+def local_candidates(
+    rows: list[dict[str, Any]],
+    policy: HostedPolicy,
+    *,
+    runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER,
+) -> list[Candidate]:
     counts = Counter(row.get("name") for row in rows if isinstance(row.get("name"), str))
     results = []
     for row in rows:
@@ -112,9 +154,25 @@ def local_candidates(rows: list[dict[str, Any]], policy: HostedPolicy) -> list[C
         ):
             continue
         rule = next((r for r in policy.rules if r.provider == "ollama" and r.model == name), None)
+        binding = rule.ollama_runner if rule else None
+        if (binding or DEFAULT_OLLAMA_RUNNER) != runner:
+            continue
         granted = rule is not None and rule.ollama_manifest_sha256 == digest
+        if runner != DEFAULT_OLLAMA_RUNNER and not granted:
+            continue
         roles = rule.roles if rule and granted else ROLES
-        results.append(Candidate("ollama", name, digest, roles, _parameters(row), size, granted))
+        results.append(
+            Candidate(
+                "ollama",
+                name,
+                digest,
+                roles,
+                _parameters(row),
+                size,
+                granted,
+                profile=_local_profile(runner),
+            )
+        )
     return results
 
 
@@ -142,10 +200,24 @@ class Discovery:
         listing = self.directory.catalog(self.context)
         held: dict[str, str] = {}
         candidates = []
-        try:
-            candidates.extend(local_candidates(local_inventory(), self.policy))
-        except Exception:
-            held["ollama"] = "inventory_unavailable"
+        for runner in self.policy.local_runners():
+            key = "ollama" if runner == DEFAULT_OLLAMA_RUNNER else f"ollama:{runner.port}"
+            try:
+                rows = (
+                    local_inventory()
+                    if runner == DEFAULT_OLLAMA_RUNNER
+                    else local_inventory(runner=runner)
+                )
+                local = local_candidates(rows, self.policy, runner=runner)
+                if runner.device == "gpu":
+                    resident = _resident(runner)
+                    ready = [item for item in local if (item.name, item.revision) in resident]
+                    if len(ready) != len(local):
+                        held[key] = "gpu_model_not_preloaded"
+                    local = ready
+                candidates.extend(local)
+            except Exception:
+                held[key] = "inventory_unavailable"
         for item in listing["providers"]:
             provider = item["id"]
             if not item["configured"]:
@@ -207,7 +279,15 @@ class Discovery:
 
     def current(self, m: Candidate) -> bool:
         try:
-            return m.local or (
+            if m.local:
+                if not m.granted:
+                    return not m.profile
+                rule = self.policy.rule(m.provider, m.name)
+                return (
+                    rule.ollama_manifest_sha256 == m.revision
+                    and _local_profile(rule.ollama_runner or DEFAULT_OLLAMA_RUNNER) == m.profile
+                )
+            return (
                 self.directory.credentials.configured(m.provider)
                 and self._connection_id(m.provider) == m.revision
             )
