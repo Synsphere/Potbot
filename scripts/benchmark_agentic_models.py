@@ -1035,6 +1035,12 @@ def main(
         help="Write the built-in synthetic workflow cases without network calls.",
     )
     public_workflow.add_argument("--output", required=True, type=Path)
+    public_workflow.add_argument(
+        "--corpus",
+        choices=("frozen-v1", "steering-judging-heldout-v1"),
+        default="frozen-v1",
+        help="Select a public development-only corpus (default: frozen 157-case suite).",
+    )
     matched = command.add_parser(
         "compare-public-workflow-runs",
         help="Compare exact matched public synthetic receipt cases; never start a benchmark.",
@@ -1065,7 +1071,19 @@ def main(
                 prepare_public_workflow_suite,
             )
 
-            public_suite = prepare_public_workflow_suite()
+            if args.corpus == "steering-judging-heldout-v1":
+                from potbot.evaluation.public_steering_judging_holdout import (
+                    SOURCE_CASES_SHA256 as heldout_digest,
+                )
+                from potbot.evaluation.public_steering_judging_holdout import (
+                    prepare_heldout_suite,
+                )
+
+                public_suite = prepare_heldout_suite()
+                source_cases_digest = heldout_digest
+            else:
+                public_suite = prepare_public_workflow_suite()
+                source_cases_digest = SOURCE_CASES_SHA256
             _private_write(
                 args.output,
                 canonical_json(
@@ -1082,7 +1100,7 @@ def main(
                     {
                         "suite_id": public_suite.id,
                         "suite_sha256": public_suite.identity,
-                        "source_cases_sha256": SOURCE_CASES_SHA256,
+                        "source_cases_sha256": source_cases_digest,
                         "cases": len(public_suite.cases),
                         "network_started": False,
                         "qualified": False,

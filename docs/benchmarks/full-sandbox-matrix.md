@@ -218,3 +218,18 @@ This schema explicitly covers the public synthetic Samba Ollama receipt layout;
 it does not guess from other JSONL formats or read prompt/response payloads, service
 policy, models, or network state. It is development diagnostics, not routing
 qualification.
+
+### Public steering and response-judging held-out diagnostic
+
+Export the distinct opt-in 16-case corpus without network calls:
+
+    python scripts/benchmark_agentic_models.py prepare-public-workflow-suite --corpus steering-judging-heldout-v1 --output public-steering-judging-heldout.json
+
+This checked-in set is independent of the frozen 157-case corpus. It covers
+eight steering cases and eight response-judging cases. Steering asks for both
+the next action and its basis; judging allows either, both, or neither
+candidate and asks for the decisive criterion. Both use exact JSON scoring.
+It contains only fictional text fixtures and does not invoke actual tools.
+Keep its identity and scores separate from the 157-case results. It is
+public and development-only, not a sealed qualification holdout or a routing
+promotion signal. Omit the flag to export the original frozen suite unchanged.
