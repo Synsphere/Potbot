@@ -99,9 +99,82 @@ readback, and no results were imported into the live routing ledger. An
 offline pass for Simple is not a promotion, permission grant, or Standard
 or Complex fallback qualification.
 
+## Completed specialist tests
+
+Specialist receipts refreshed on 21 December 2026 at 14:40 UTC. These
+results are offline development evidence; no route, capability grant, or
+production ledger changed.
+
+### Rubric judging with answer order reversed (run 31)
+
+Twenty synthetic rubric cases were each presented twice, with the answer
+order reversed the second time. Both deployments completed the same 40
+requests, without truncation. They used two CPU threads, a 2,048-token
+context and a 384-token output budget, with zero GPU layers. Gemma used
+the installed local runner; Prometheus 2 7B Q4_K_M used native llama.cpp.
+This is a new rubric workload, not the independent 16-case holdout above.
+
+| CPU deployment | Order A/B /20 | Order B/A /20 | Correct /40 | Contract-valid /40 | Both orders correct /20 pairs |
+|---|---:|---:|---:|---:|---:|
+| Gemma 4 E4B | 20 | 20 | 40 | 40 | 20 |
+| Prometheus 2 7B Q4_K_M | 11 | 14 | 25 | 25 | 9 |
+
+All 25 accepted Prometheus verdicts were correct. The other 15 completed
+responses did not produce an accepted verdict; they were not incorrect
+accepted verdicts or transport failures. Seven source pairs passed in
+only one ordering and four passed in neither. Gemma reached the ceiling,
+so the next judging test needs harder independent cases with close
+alternatives, stronger distractors, and reversed order. Report
+contract acceptance, verdict correctness, and both-order success
+separately so a strict parser failure is not mistaken for a judgment
+error. This one protocol does not establish either model's general judging
+ability.
+
+### Published MIF adapter versus its unadapted control (run 32)
+
+The same installed Qwen3.5 4B GGUF file was hash-verified for both arms.
+The published MIF PEFT artifact was converted offline with pinned
+llama.cpp build b12977 (commit `1579b0254`); conversion and native startup
+both reported 256 adapter tensors. The adapted arm recorded the adapter
+active at scale 1.0; the control recorded it inactive. Both arms used the
+same Windows x86-64 runtime and CPU-only placement (0 of 33 layers
+offloaded), with two CPU threads, a 2,048-token context, a 256-token output
+budget, seed 839, temperature zero, and reasoning disabled. The publisher's
+exact training-base revision was not established. This measures the
+adapter on the tested GGUF base, not a recreation of the publisher's
+training setup.
+
+| Frozen category | Matched cases | Unadapted correct | MIF-adapted correct |
+|---|---:|---:|---:|
+| Single-step | 42 | 37 | 35 |
+| Workflow | 19 | 12 | 12 |
+| Steering | 48 | 32 | 33 |
+| Research | 16 | 13 | 12 |
+| Tool selection | 12 | 12 | 12 |
+| Answer judgment | 20 | 9 | 8 |
+| **Total** | **157** | **115** | **112** |
+
+The native CPU arms returned 157 contract-valid replies each, with no
+truncation or ambiguous dispatches. The unadapted control alone got
+seven cases right; the adapted arm alone got four right. Steering gained
+one net success, but single-step, research and judging regressed. This
+test does not support replacing the unadapted control or importing
+qualification evidence into live routing. Its native control is not the
+different Qwen3.5 4B deployment in the earlier baseline table.
+
+## Bolt E4B output protocol
+
+Neither standalone CPU screen produced a usable model comparison. The first
+profile returned two valid final answers from twelve prompts. A distinct
+profile explicitly disabled template thinking and tried eight previously
+untouched prompts; only two produced valid final answers and six returned
+thinking output under the no-thinking contract. No request was replayed.
+These are protocol findings, not accuracy estimates or production gates.
+The corrected profile stopped at its screen. Do not pool the two profiles
+with one another or with a capability leaderboard.
+
 ## Refreshing after a specialist run
 
-The next pinned specialist experiment had no scored result at this snapshot.
 Keep each base/adapter pair and execution profile separate. Record the
 checkpoint/adapter identities, runtime and generation options, transport
 failures, ambiguous attempts, and whether the run finished. Compare against
