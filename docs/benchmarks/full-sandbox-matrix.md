@@ -172,3 +172,24 @@ qualify a production route, live external provider, browser UI, image/audio
 capability or a general-purpose autonomous developer. This CLI/API experiment
 has no new graphical interface to capture; the diagram explains the design and
 actual receipts supply execution evidence. No screenshot or video is claimed.
+
+## Public synthetic workflow benchmark
+
+Export the built-in development suite without model calls, credentials, or input files:
+
+```powershell
+python scripts/benchmark_agentic_models.py prepare-public-workflow-suite --output public-workflows.json
+python scripts/benchmark_agentic_models.py preflight --suite public-workflows.json --models models.json --variants generic
+```
+
+The export refuses to overwrite an existing file. The receipt distinguishes the frozen
+source case digest from the native suite identity. The 157 exact-answer fixtures are
+interleaved across workflow (19), atomic operations (42), tool selection (12), research
+(16), queue steering (48), and response judging (20). They are fictional, public-safe
+text replays. They do not execute tools, send messages, read private data, or open files
+from model prompts. Answer keys stay in the local suite, outside the compiled model input.
+
+This is a development benchmark, not held-out qualification or evidence that a live
+workflow succeeded. Use `generic` for a conventional native benchmark; its message
+wrappers differ from the original standalone endpoint screen, so compare those runs
+separately. Preparation and preflight do not change model routing or authorize inference.

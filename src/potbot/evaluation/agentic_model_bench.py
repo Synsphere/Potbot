@@ -108,6 +108,7 @@ JUDGE_TASK_PREFIX = (
 _MAX_OUTPUT_CHARS = 65536
 _JSON_CODE_BLOCK = re.compile(r"```json[ \t]*\r?\n(.*?)\r?\n```", re.DOTALL)
 _JSON_PAYLOAD_GRADER = "json_subset_payload"
+_JSON_EXACT_GRADER = "json_exact"
 _ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/@-]*\Z")
 
 
@@ -205,7 +206,12 @@ class RoleCase:
     role: Role
     task: str
     grader: Literal[
-        "json_subset", "json_subset_payload", "json_shape", "exact_text", "checked_facts_v1"
+        "json_subset",
+        "json_subset_payload",
+        "json_exact",
+        "json_shape",
+        "exact_text",
+        "checked_facts_v1",
     ]
     expected: Any
     split: Literal["development", "holdout"] = "holdout"
@@ -219,7 +225,14 @@ class RoleCase:
             or not isinstance(self.task, str)
             or not 1 <= len(self.task) <= 16000
             or self.grader
-            not in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape", "exact_text", FACT_GRADER}
+            not in {
+                "json_subset",
+                _JSON_PAYLOAD_GRADER,
+                _JSON_EXACT_GRADER,
+                "json_shape",
+                "exact_text",
+                FACT_GRADER,
+            }
             or self.split not in {"development", "holdout"}
             or self.context is not None
             and not isinstance(self.context, dict)
@@ -227,9 +240,12 @@ class RoleCase:
             raise InvalidInputError("invalid bounded benchmark case")
         if self.grader == FACT_GRADER:
             case_facts(self)
-        if self.grader in {"json_subset", _JSON_PAYLOAD_GRADER, "json_shape"} and not isinstance(
-            self.expected, (dict, list)
-        ):
+        if self.grader in {
+            "json_subset",
+            _JSON_PAYLOAD_GRADER,
+            _JSON_EXACT_GRADER,
+            "json_shape",
+        } and not isinstance(self.expected, (dict, list)):
             raise InvalidInputError("json rubric requires an object or list")
         if self.grader == "exact_text" and not isinstance(self.expected, str):
             raise InvalidInputError("exact rubric requires text")
@@ -425,6 +441,9 @@ def rubric_score(case: RoleCase, output: str, *, variant: str | None = None) -> 
     if case.grader == "exact_text":
         return float(output.strip().casefold() == case.expected.strip().casefold())
     try:
+        if case.grader == _JSON_EXACT_GRADER:
+            answer = json.loads(output, object_pairs_hook=_unique_json_fields)
+            return float(canonical_json(answer) == canonical_json(case.expected))
         if case.grader == _JSON_PAYLOAD_GRADER:
             block = _JSON_CODE_BLOCK.fullmatch(output.strip())
             payload = block[1] if block else output

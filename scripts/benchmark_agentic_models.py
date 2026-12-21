@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Opt-in agentic role/prompt matrix benchmark (no downloads or paid calls by default).
 
+Prepare:   python scripts/benchmark_agentic_models.py prepare-public-workflow-suite --output ...
 Preflight: python scripts/benchmark_agentic_models.py preflight --suite ... --models ...
 Run:       python scripts/benchmark_agentic_models.py run --suite ... --models ... --output-dir ...
 Monitor:   python scripts/benchmark_agentic_models.py monitor --history-dir ... --output ...
@@ -1029,6 +1030,11 @@ def main(
     compare.add_argument("--repeat", type=int, default=1)
     compare.add_argument("--minimum-cases", type=int, default=12)
     compare.add_argument("--output", required=True, type=Path)
+    public_workflow = command.add_parser(
+        "prepare-public-workflow-suite",
+        help="Write the built-in synthetic workflow cases without network calls.",
+    )
+    public_workflow.add_argument("--output", required=True, type=Path)
     monitor = command.add_parser("monitor")
     monitor.add_argument("--history-dir", required=True, type=Path)
     monitor.add_argument("--output", required=True, type=Path)
@@ -1043,6 +1049,38 @@ def main(
             raise InvalidInputError("A supervised benchmark must use its frozen primary matrix")
         if hasattr(args, "holdout_release"):
             _check_holdout_paths(args)
+        if args.command == "prepare-public-workflow-suite":
+            from potbot.evaluation.agentic_model_bench import vars_case
+            from potbot.evaluation.public_workflow_cases import (
+                SOURCE_CASES_SHA256,
+                prepare_public_workflow_suite,
+            )
+
+            public_suite = prepare_public_workflow_suite()
+            _private_write(
+                args.output,
+                canonical_json(
+                    {
+                        "id": public_suite.id,
+                        "schema_version": public_suite.schema_version,
+                        "cases": [vars_case(case) for case in public_suite.cases],
+                    }
+                )
+                + "\n",
+            )
+            print(
+                canonical_json(
+                    {
+                        "suite_id": public_suite.id,
+                        "suite_sha256": public_suite.identity,
+                        "source_cases_sha256": SOURCE_CASES_SHA256,
+                        "cases": len(public_suite.cases),
+                        "network_started": False,
+                        "qualified": False,
+                    }
+                )
+            )
+            return 0
         if args.command == "export-hosted-models":
             from potbot.evaluation.hosted_benchmark_roster import benchmark_roster
             from potbot.models.providers.contracts import ProviderAPIError
