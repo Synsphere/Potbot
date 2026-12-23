@@ -29,6 +29,7 @@ from potbot.models.model_io_adapters import (
     adapt_input,
     adapt_output,
     compatible,
+    contract_from_shape,
 )
 from potbot.models.prompt_compiler import CompiledPrompt
 
@@ -36,13 +37,7 @@ SUITE = "model-io-adapter-probes-v1"
 
 
 def contract_for_probe(case: Probe) -> AnswerContract:
-    """Derive only field names/types, never reference values."""
-    if case.structured is None:
-        return AnswerContract("integer")
-    types = {int: "integer", str: "string", bool: "boolean"}
-    return AnswerContract(
-        "object", tuple((k, types[type(v)]) for k, v in sorted(case.structured.items()))
-    )
+    return contract_from_shape(case.structured)
 
 
 def document_extraction_case(level: str, index: int) -> Probe:

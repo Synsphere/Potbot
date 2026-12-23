@@ -471,6 +471,7 @@ class AutomaticRouting:
     ) -> list[LiveFork]:
         """Use exact composite evidence even if its members lack solo qualification."""
         from potbot.domain.model_specialization import NODE_SPECIALIZATION
+        from potbot.models.model_io_adapters import graph_profile_supported
 
         if context != self.context:
             raise ScopeDeniedError("Composite model selection is workspace scoped")
@@ -503,6 +504,8 @@ class AutomaticRouting:
             capacity = None
             for index, member in enumerate((*recipe.branches, recipe.adjudicator)):
                 member_role = "adjudication" if index == len(recipe.branches) else specialization
+                if not graph_profile_supported(member.io_profile, role):
+                    break
                 candidate = matching_member(
                     context,
                     candidates,

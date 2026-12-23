@@ -101,3 +101,37 @@ def test_adapter_benchmark_preserves_strict_and_adapted_scores_with_resume(tmp_p
     assert len(set(calls)) == 12 and not r["meets_adapter_probe_target"]
     with pytest.raises(StateMismatchError):
         run_adapter(replace(p, profile="raw-v1"), tmp_path, generate)
+
+
+def test_live_graph_adapter_preserves_contract_and_rejects_repair():
+    from potbot.models.model_io_adapters import (
+        adapt_graph_input,
+        adapt_graph_output,
+        graph_profile_supported,
+    )
+
+    system, user = adapt_graph_input(
+        "lfm25-schema-v1",
+        "LFM2.5-350M",
+        "Original scope",
+        "Task and prior data",
+        "hypothesis_generator",
+        {},
+    )
+    assert "Original scope" in system and '"hypotheses"' in system and "Task and prior data" in user
+    raw = '\x60\x60\x60json\n{"hypotheses":[{"hypothesis":"h","assumptions":[],"questions":[]}]}\n\x60\x60\x60'
+    canonical = adapt_graph_output(
+        "lfm25-schema-v1", "hypothesis_generator", raw, finish_reason="stop"
+    )
+    assert json.loads(canonical)["hypotheses"][0]["hypothesis"] == "h"
+    assert (
+        adapt_graph_output(
+            "lfm25-schema-v1", "hypothesis_generator", "This is JSON: " + raw, finish_reason="stop"
+        )
+        is None
+    )
+    assert (
+        adapt_graph_output("lfm25-schema-v1", "hypothesis_generator", raw, finish_reason="length")
+        is None
+    )
+    assert not graph_profile_supported("lfm-extract-schema-v1", "synthesizer")

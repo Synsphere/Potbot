@@ -157,6 +157,8 @@ def test_multiway_qualification_and_execution(tmp_path, width):
     old = asdict(base)
     old.pop("additional_branches")
     old.pop("adjudication_profile")
+    for member in ("left", "right", "adjudicator"):
+        old[member].pop("io_profile")
     assert base.digest == content_hash(
         {
             "protocol": "potbot-two-model-adjudication/v1",

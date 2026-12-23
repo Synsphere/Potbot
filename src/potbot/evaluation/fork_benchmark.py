@@ -36,6 +36,13 @@ from potbot.evaluation.agentic_model_bench import Generation, ModelTarget, Routi
 from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.benchmark_journal import save_json
 from potbot.evaluation.routing_probes import LEVELS, SUITE, Probe, probe, sample_size
+from potbot.models.model_io_adapters import (
+    TEXT_ADAPTERS,
+    adapt_input,
+    adapt_output,
+    compatible,
+    contract_from_shape,
+)
 from potbot.models.prompt_compiler import CompiledPrompt, profile_for_model
 
 BENCHMARK_PROTOCOL = "potbot-fork-probes/v1"
@@ -44,7 +51,7 @@ SYSTEM = (
 )
 
 
-def _model(target: ModelTarget) -> ForkModel:
+def _model(target: ModelTarget, io_profile: str = "raw-v1") -> ForkModel:
     # Target ID and role list are labels; aliases for the same deployment
     # must not become two independent branches.
     runtime = {
@@ -63,8 +70,10 @@ def _model(target: ModelTarget) -> ForkModel:
                 **runtime,
                 "max_output_tokens": target.max_output_tokens,
                 "protocol": BENCHMARK_PROTOCOL,
+                **({"io_profile": io_profile} if io_profile != "raw-v1" else {}),
             }
         ),
+        io_profile,
     )
 
 
@@ -75,6 +84,7 @@ class ForkBenchmarkPlan:
     targets: tuple[ModelTarget, ...]
     split: str = "qualification"
     adjudication_profile: str = "json_packet"
+    io_profiles: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if (
@@ -91,11 +101,25 @@ class ForkBenchmarkPlan:
             raise InvalidInputError("Matched fork comparisons require identical output bounds")
         if any(t.backend == "deterministic" for t in self.targets):
             raise InvalidInputError("Reference solvers must not enter the model benchmark")
+        if not isinstance(self.io_profiles, (tuple, list)):
+            raise InvalidInputError("Invalid I/O profile list")
+        object.__setattr__(self, "io_profiles", tuple(self.io_profiles))
+        if self.io_profiles and len(self.io_profiles) != len(self.targets):
+            raise InvalidInputError("Every fork model needs exactly one I/O adapter")
+        if any(
+            p not in TEXT_ADAPTERS or not compatible(p, t.model)
+            for t, p in zip(self.targets, self.profiles, strict=True)
+        ):
+            raise InvalidInputError("Fork model and I/O profile mismatch")
         _ = self.recipe  # Validate distinct branch identities up front.
 
     @property
+    def profiles(self) -> tuple[str, ...]:
+        return self.io_profiles or ("raw-v1",) * len(self.targets)
+
+    @property
     def recipe(self) -> ForkRecipe:
-        members = tuple(_model(t) for t in self.targets)
+        members = tuple(_model(t, p) for t, p in zip(self.targets, self.profiles, strict=True))
         a, b, j = members[0], members[1], members[-1]
         return ForkRecipe(
             a,
@@ -135,7 +159,8 @@ class ForkBenchmarkPlan:
         if (
             not isinstance(data, dict)
             or not {"role", "difficulty", "targets"} <= set(data)
-            or set(data) - {"role", "difficulty", "targets", "split", "adjudication_profile"}
+            or set(data)
+            - {"role", "difficulty", "targets", "split", "adjudication_profile", "io_profiles"}
             or not isinstance(data["targets"], list)
             or not 3 <= len(data["targets"]) <= 11
         ):
@@ -147,6 +172,7 @@ class ForkBenchmarkPlan:
             members,
             data.get("split", "qualification"),
             data.get("adjudication_profile", "json_packet"),
+            tuple(data.get("io_profiles", [])),
         )
 
 
@@ -159,6 +185,22 @@ def _packet(target: ModelTarget, prompt: str, system: str) -> CompiledPrompt:
         profile_for_model(target.model),
         BENCHMARK_PROTOCOL,
         content_hash([target.model, system, prompt]),
+    )
+
+
+def _adapted_packet(
+    target: ModelTarget, profile: str, prompt: str, system: str, case: Probe
+) -> CompiledPrompt:
+    wire = adapt_input(profile, target.model, system, prompt, contract_from_shape(case.structured))
+    return _packet(target, wire.user, wire.system)
+
+
+def _normalized(receipt: dict[str, Any], profile: str, case: Probe) -> str | None:
+    if not receipt.get("confirmed"):
+        return None
+    g = receipt["generation"]
+    return adapt_output(
+        profile, g["text"], contract_from_shape(case.structured), finish_reason=g["finish_reason"]
     )
 
 
@@ -244,6 +286,11 @@ def _run(
         "cases": frozen,
         "live_graph_contract": False,
         "execution_pin": execution_pin,
+        **(
+            {"io_profiles": list(plan.profiles)}
+            if any(p != "raw-v1" for p in plan.profiles)
+            else {}
+        ),
     }
     manifest_path = directory / "manifest.json"
     journal = directory / "journal.jsonl"
@@ -294,6 +341,13 @@ def _run(
             dispatched.add(cid)
             receipts: dict[str, Any] = {}
             slots = fork_slots(len(plan.targets) - 1)
+            profiles = dict(
+                zip(
+                    (*slots, "adjudicator_alone", "joined"),
+                    (*plan.profiles, plan.profiles[-1]),
+                    strict=True,
+                )
+            )
             gate = Barrier(len(slots), timeout=30)
 
             def call(
@@ -303,12 +357,14 @@ def _run(
                 system: str,
                 parallel: bool = False,
                 gate: Barrier = gate,
+                profiles: dict[str, str] = profiles,
+                case: Probe = case,
             ) -> dict[str, Any]:
                 if parallel:
                     gate.wait()
                 started = time.monotonic()
                 try:
-                    packet = _packet(target, prompt, system)
+                    packet = _adapted_packet(target, profiles[slot], prompt, system, case)
                     gen = generate(target, packet)
                     ended = time.monotonic()
                     confirmed = _terminal(target, gen)
@@ -348,16 +404,11 @@ def _run(
                 receipts["adjudicator_alone"] = call(
                     "adjudicator_alone", judge, case.prompt, SYSTEM
                 )
+                answers = {k: _normalized(receipts[k], profiles[k], case) for k in slots}
                 if receipts["adjudicator_alone"]["confirmed"] and all(
-                    r["generation"]["finish_reason"] == "stop"
-                    and _valid(case, r["generation"]["text"])
-                    for r in branch_receipts
+                    answer is not None and _valid(case, answer) for answer in answers.values()
                 ):
-                    packet = adjudication_packet(
-                        case.prompt,
-                        {k: receipts[k]["generation"]["text"] for k in slots},
-                        plan.adjudication_profile,
-                    )
+                    packet = adjudication_packet(case.prompt, answers, plan.adjudication_profile)
                     receipts["joined"] = call(
                         "joined", judge, packet, SYSTEM + "\n\n" + plan.recipe.instructions
                     )
@@ -395,6 +446,8 @@ def _report(
     grades = []
     slots = fork_slots(len(plan.targets) - 1)
     all_slots = (*slots, "adjudicator_alone", "joined")
+    profiles = dict(zip(all_slots, (*plan.profiles, plan.profiles[-1]), strict=True))
+    raw_scores = dict.fromkeys(all_slots, 0)
     for cid, row in terminal.items():
         case = cases[cid]
         receipts = row["receipts"]
@@ -419,13 +472,15 @@ def _report(
                 if slot == "joined":
                     expected_prompt = adjudication_packet(
                         case.prompt,
-                        {k: receipts[k]["generation"]["text"] for k in slots},
+                        {k: _normalized(receipts[k], profiles[k], case) for k in slots},
                         plan.adjudication_profile,
                     )
                     expected_system += "\n\n" + plan.recipe.instructions
                 if (
                     receipt.get("prompt_sha256")
-                    != _packet(targets[slot], expected_prompt, expected_system).identity
+                    != _adapted_packet(
+                        targets[slot], profiles[slot], expected_prompt, expected_system, case
+                    ).identity
                 ):
                     raise StateMismatchError("Retained fork invocation prompt identity differs")
                 raw = dict(receipt["generation"])
@@ -442,14 +497,19 @@ def _report(
         if row["overlap_s"] != overlap:
             raise StateMismatchError("Retained branch overlap differs from timestamps")
 
-        def score(slot: str, receipts: dict[str, Any] = receipts, case: Probe = case) -> bool:
+        for slot in all_slots:
             receipt = receipts.get(slot, {})
             gen = receipt.get("generation", {})
-            return bool(
+            if (
                 receipt.get("confirmed")
                 and gen.get("finish_reason") == "stop"
                 and case.accepts(gen["text"])
-            )
+            ):
+                raw_scores[slot] += 1
+
+        def score(slot: str, receipts: dict[str, Any] = receipts, case: Probe = case) -> bool:
+            normalized = _normalized(receipts.get(slot, {}), profiles[slot], case)
+            return normalized is not None and case.accepts(normalized)
 
         grades.append(
             ForkCaseGrade(
@@ -505,6 +565,8 @@ def _report(
         "median_branch_overlap_ms": statistics.median(overlaps) if overlaps else None,
         "median_composite_elapsed_ms": statistics.median(durations) if durations else None,
         "observed_usage": totals,
+        "raw_scores": raw_scores,
+        "io_profiles": list(plan.profiles),
         "last_scored_at": max((r["observed_at"] for r in terminal.values()), default=None),
         "recipe": plan.recipe.to_dict(),
         "suite_sha256": suite_sha,

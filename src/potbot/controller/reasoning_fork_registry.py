@@ -41,19 +41,21 @@ def configuration(
     specialization: str,
     options: Mapping[str, Any],
     max_output_tokens: int,
+    io_profile: str = "raw-v1",
 ) -> str:
-    return content_hash(
-        {
-            "schema": "potbot-fork-configuration/v1",
-            "profile": candidate.profile,
-            "rule": policy.rule(candidate.provider, candidate.name, specialization).to_dict(),
-            "policy": policy.fingerprint,
-            "temperature": options.get("temperature"),
-            "top_p": options.get("top_p"),
-            "response_format": "text",
-            "max_output_tokens": max_output_tokens,
-        }
-    )
+    value = {
+        "schema": "potbot-fork-configuration/v1",
+        "profile": candidate.profile,
+        "rule": policy.rule(candidate.provider, candidate.name, specialization).to_dict(),
+        "policy": policy.fingerprint,
+        "temperature": options.get("temperature"),
+        "top_p": options.get("top_p"),
+        "response_format": "text",
+        "max_output_tokens": max_output_tokens,
+    }
+    if io_profile != "raw-v1":
+        value["io_profile"] = io_profile
+    return content_hash(value)
 
 
 @dataclass(frozen=True)
@@ -173,7 +175,9 @@ def matching_member(
             and candidate.granted
             and specialization in candidate.roles
             and route_runtime_identity(context, candidate) == member.runtime_sha256
-            and configuration(candidate, policy, specialization, options, max_output_tokens)
+            and configuration(
+                candidate, policy, specialization, options, max_output_tokens, member.io_profile
+            )
             == member.configuration_sha256
         ):
             return candidate

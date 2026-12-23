@@ -326,3 +326,108 @@ def unique_score_winner(scores: Sequence[float]) -> int | None:
     greatest = max(scores)
     matches = [i for i, s in enumerate(scores) if s == greatest]
     return matches[0] if len(matches) == 1 else None
+
+
+def contract_from_shape(shape: dict[str, Any] | None) -> AnswerContract:
+    """Make a schema from names/types only, not the task's reference values."""
+    if shape is None:
+        return AnswerContract("integer")
+    types = {v: k for k, v in SCHEMA_TYPES.items()}
+    try:
+        return AnswerContract(
+            "object", tuple((k, types[type(v)]) for k, v in sorted(shape.items()))
+        )
+    except KeyError as exc:
+        raise InvalidInputError("Unsupported probe shape") from exc
+
+
+def graph_profile_supported(profile: str, role: str) -> bool:
+    return (
+        profile in TEXT_ADAPTERS
+        and role
+        in {"hypothesis_generator", "critic", "investigator", "steering_evaluator", "synthesizer"}
+        and not (profile == "lfm-extract-schema-v1" and role == "synthesizer")
+    )
+
+
+def _graph_schema(role: str, context: dict[str, Any]) -> dict[str, Any] | None:
+    from potbot.models.reasoning_schema import ReasoningOutputSpec
+
+    if role == "synthesizer":
+        return None
+    if role == "hypothesis_generator":
+        return ReasoningOutputSpec(role).schema()
+    if role == "critic":
+        return ReasoningOutputSpec(
+            role, tuple(row["node_id"] for row in context["branches"])
+        ).schema()
+    if role == "investigator":
+        fields = {"queries": {"type": "array", "items": {"type": "string"}, "maxItems": 3}}
+    elif role == "steering_evaluator":
+        fields = {
+            "decision": {
+                "type": "string",
+                "enum": ["spawn_hypothesis", "reopen_branch", "no_change", "needs_clarification"],
+            },
+            "explanation": {"type": "string"},
+            "branch_id": {"type": ["string", "null"]},
+            "hypothesis": {"type": ["string", "null"]},
+        }
+    else:
+        raise InvalidInputError("Unknown graph answer contract")
+    return {
+        "type": "object",
+        "properties": fields,
+        "required": list(fields),
+        "additionalProperties": False,
+    }
+
+
+def adapt_graph_input(
+    profile: str, model: str, system: str, task: str, role: str, context: dict[str, Any]
+) -> tuple[str, str]:
+    """Preserve all original constraints; specialize only the wire representation."""
+    if not compatible(profile, model) or not graph_profile_supported(profile, role):
+        raise InvalidInputError("Unsupported exact graph I/O profile")
+    if profile == "raw-v1":
+        return system, task
+    schema = _graph_schema(role, context)
+    if schema is None:
+        return (
+            system,
+            task + "\nReturn only the final user-facing answer, without a copy of the task.",
+        )
+    if profile in {"lfm25-schema-v1", "lfm-extract-schema-v1"}:
+        return (
+            system
+            + "\nReturn one JSON object matching this exact schema:\n"
+            + canonical_json(schema),
+            task + "\nReturn only that JSON object, not the schema or the input packet.",
+        )
+    return (
+        system,
+        task + "\nReturn exactly the JSON object specified by the original system instructions.",
+    )
+
+
+def adapt_graph_output(profile: str, role: str, raw: str, *, finish_reason: str) -> str | None:
+    """Only canonicalize a complete literal object; existing role validator remains authoritative."""
+    if (
+        not graph_profile_supported(profile, role)
+        or finish_reason != "stop"
+        or not isinstance(raw, str)
+        or len(raw.encode()) > 32768
+    ):
+        return None
+    if profile == "raw-v1" or role == "synthesizer":
+        return raw
+    from potbot.models.native_results import strict_object
+
+    text = raw.strip()
+    match = _FENCE.fullmatch(text)
+    if match:
+        text = match.group(1).strip()
+    try:
+        return canonical_json(strict_object(text, maximum=32768))
+    except InvalidInputError:
+        return None

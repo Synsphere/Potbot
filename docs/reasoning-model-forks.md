@@ -266,3 +266,24 @@ template/runtime and decoding settings with any adapted result. A screen is
 not qualification, and a normalized probe pass is not yet a live graph
 permission. Model-specific prompt layout, sampling and output contract are
 separate experimental axes; do not retroactively alter historical scores.
+
+### Model-specific profiles inside forks
+
+A benchmark plan may include an ordered `io_profiles` array with exactly
+one profile per branch, followed by the adjudicator's profile. For example,
+a two-branch plan can select `["qwen2-coder-native-v1",
+"lfm25-schema-v1", "raw-v1"]`. Portfolio roster members may specify
+`io_profile` individually; screening and qualification preserve it.
+Omitting profiles preserves the legacy raw request and recipe identity.
+
+Non-raw profiles are bound to the exact member configuration and recipe
+approval. Switching profiles requires new evidence and approval; a raw
+qualification does not authorize an adapted deployment. Each live call
+reserves and hashes its actual adapted input, and records raw/adapted
+response hashes. The original graph output validator still determines
+whether a branch result may enter the join. The benchmark retains original
+generation receipts, scores raw and adapted outputs separately, and verifies
+the wire-request hashes when reconstructing evidence. Native classifier
+contracts are not treated as generative fork profiles; schema-only extractors
+cannot be used for free-text synthesis. These profiles do not provide missing
+backend capabilities or automatically promote any model.

@@ -23,15 +23,22 @@ from potbot.evaluation.agentic_model_bench import ModelTarget, RoutingTargets, _
 from potbot.evaluation.benchmark_journal import save_json
 from potbot.evaluation.fork_benchmark import ForkBenchmarkPlan, _model, _report
 from potbot.evaluation.routing_probes import LEVELS
+from potbot.models.model_io_adapters import TEXT_ADAPTERS, compatible
 
 
 @dataclass(frozen=True)
 class RosterMember:
     target: ModelTarget
     specializations: tuple[str, ...]
+    io_profile: str = "raw-v1"
 
     def __post_init__(self) -> None:
-        if not self.specializations or set(self.specializations) - set(MODEL_ROLES):
+        if (
+            not self.specializations
+            or set(self.specializations) - set(MODEL_ROLES)
+            or self.io_profile not in TEXT_ADAPTERS
+            or not compatible(self.io_profile, self.target.model)
+        ):
             raise InvalidInputError("Roster target needs explicit supported specializations")
 
 
@@ -61,6 +68,7 @@ def read_evidence(directory: Path) -> RunEvidence:
         targets,
         manifest.get("split", "qualification"),
         raw.get("adjudication_profile", "json_packet"),
+        tuple(manifest.get("io_profiles", [])),
     )
     cases = dict(plan.cases)
     frozen = [
@@ -96,8 +104,8 @@ def read_evidence(directory: Path) -> RunEvidence:
     return RunEvidence(plan, directory, _report(plan, cases, suite, requested, terminal))
 
 
-def _role_model_key(model: ModelTarget) -> str:
-    return _model(model).configuration_sha256
+def _role_model_key(model: ModelTarget, io_profile: str = "raw-v1") -> str:
+    return _model(model, io_profile).configuration_sha256
 
 
 def _plan_dict(plan: ForkBenchmarkPlan) -> dict[str, Any]:
@@ -133,8 +141,15 @@ def plan_portfolio(
         or set(levels) - set(LEVELS)
     ):
         raise InvalidInputError("Portfolio roster, roles and bounded next-plan count required")
-    if len({_role_model_key(m.target) for m in members}) != len(members):
-        raise InvalidInputError("Duplicate model deployment/configuration in roster")
+    if len({_role_model_key(m.target, m.io_profile) for m in members}) != len(members) or len(
+        {m.target.id for m in members}
+    ) != len(members):
+        raise InvalidInputError("Duplicate model deployment/configuration or roster ID")
+    profiles_by_id = {m.target.id: m.io_profile for m in members}
+
+    def key_for(model: ModelTarget) -> str:
+        return _role_model_key(model, profiles_by_id[model.id])
+
     groups = []
     suggestions = []
     for role, level in itertools.product(roles, levels):
@@ -149,9 +164,11 @@ def plan_portfolio(
                 or je.plan.split != "screen"
             ):
                 continue
-            for target, slot in zip(je.plan.targets, _solo_slots(je.plan), strict=True):
+            for target, slot, profile in zip(
+                je.plan.targets, _solo_slots(je.plan), je.plan.profiles, strict=True
+            ):
                 if len(je.grades) == 12 and je.report["observed_usage"][slot]["confirmed"] == 12:
-                    key = _role_model_key(target)
+                    key = _role_model_key(target, profile)
                     score = sum(_grade(g, slot) for g in je.grades)
                     judge_scores[key] = min(judge_scores.get(key, score), score)
         relevant = [e for e in evidence if (e.plan.role, e.plan.difficulty) == (role, level)]
@@ -172,8 +189,10 @@ def plan_portfolio(
         conflicting: set[str] = set()
         # Do not cherry-pick between repeated stochastic results; exclude conflicts.
         for e in sorted(completed_screens, key=lambda e: str(e.directory)):
-            for t, slot in zip(e.plan.targets, _solo_slots(e.plan), strict=True):
-                key = _role_model_key(t)
+            for t, slot, profile in zip(
+                e.plan.targets, _solo_slots(e.plan), e.plan.profiles, strict=True
+            ):
+                key = _role_model_key(t, profile)
                 observed = {g.case_id: _grade(g, slot) for g in e.grades}
                 if key in solos and solos[key] != observed:
                     conflicting.add(key)
@@ -185,13 +204,15 @@ def plan_portfolio(
         for e in relevant:
             if e.plan.split != "qualification" or not e.complete:
                 continue
-            for t, slot in zip(e.plan.targets, _solo_slots(e.plan), strict=True):
+            for t, slot, profile in zip(
+                e.plan.targets, _solo_slots(e.plan), e.plan.profiles, strict=True
+            ):
                 n = len(e.grades)
                 passed = sum(_grade(g, slot) for g in e.grades)
                 if n != len(e.plan.cases) or e.report["observed_usage"][slot]["confirmed"] != n:
                     continue
                 lower = _wilson_lower(passed, n)
-                key = _role_model_key(t)
+                key = _role_model_key(t, profile)
                 # A later contradictory run never upgrades qualification by cherry-picking.
                 previous = solo_passes.get(key)
                 if previous is None or lower < previous["lower_bound"]:
@@ -243,7 +264,12 @@ def plan_portfolio(
             )
             if gain > 0:
                 p = ForkBenchmarkPlan(
-                    role, level, e.plan.targets, "qualification", e.plan.adjudication_profile
+                    role,
+                    level,
+                    e.plan.targets,
+                    "qualification",
+                    e.plan.adjudication_profile,
+                    e.plan.io_profiles,
                 )
                 choices.append(((3, gain, scores["joined"]), p, "confirmed_screen_gain"))
         # Seek independent strengths. The union is an oracle upper-bound heuristic,
@@ -254,7 +280,7 @@ def plan_portfolio(
             # This bounds the search instead of enumerating millions of composites.
             for seed in candidates:
                 group_members = [seed]
-                covered = {cid for cid, v in solos.get(_role_model_key(seed), {}).items() if v}
+                covered = {cid for cid, v in solos.get(key_for(seed), {}).items() if v}
                 while len(group_members) < min(max_branches, len(candidates)):
                     remaining = [m for m in candidates if m not in group_members]
                     next_member = max(
@@ -262,28 +288,36 @@ def plan_portfolio(
                         key=lambda m: (
                             sum(
                                 v and cid not in covered
-                                for cid, v in solos.get(_role_model_key(m), {}).items()
+                                for cid, v in solos.get(key_for(m), {}).items()
                             ),
-                            _role_model_key(m),
+                            key_for(m),
                         ),
                     )
                     group_members.append(next_member)
                     covered.update(
-                        cid for cid, v in solos.get(_role_model_key(next_member), {}).items() if v
+                        cid for cid, v in solos.get(key_for(next_member), {}).items() if v
                     )
                     if len(group_members) >= 3:
-                        selected = tuple(sorted(group_members, key=_role_model_key))
+                        selected = tuple(sorted(group_members, key=key_for))
                         if selected not in branch_sets:
                             branch_sets.append(selected)
         for branch_set in branch_sets:
             for j in judges:
                 try:
-                    p = ForkBenchmarkPlan(role, level, (*branch_set, j), "screen")
+                    targets = (*branch_set, j)
+                    p = ForkBenchmarkPlan(
+                        role,
+                        level,
+                        targets,
+                        "screen",
+                        "json_packet",
+                        tuple(profiles_by_id[t.id] for t in targets),
+                    )
                 except InvalidInputError:
                     continue
                 if (p.recipe.digest, "screen") in tried:
                     continue
-                keys = [_role_model_key(t) for t in p.targets]
+                keys = [key_for(t) for t in p.targets]
                 uncovered = len(set(keys) - set(solos))
                 if all(k in solos for k in keys):
                     vectors = [solos[k] for k in keys]
@@ -341,7 +375,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.error("Roster is too large")
     roster = json.loads(raw)
     members = [
-        RosterMember(ModelTarget.from_dict(r["target"]), tuple(r["specializations"]))
+        RosterMember(
+            ModelTarget.from_dict(r["target"]),
+            tuple(r["specializations"]),
+            r.get("io_profile", "raw-v1"),
+        )
         for r in roster["models"]
     ]
     evidence = []

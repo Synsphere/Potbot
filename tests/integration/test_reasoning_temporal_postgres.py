@@ -668,8 +668,8 @@ def test_material_context_arriving_during_generation_blocks_its_old_queries(
     assert "context_reassessment_required" in stale.result
 
 
-@pytest.mark.parametrize("width", [2, 10])
-def test_live_investigator_uses_qualified_fork_for_final_node(app_env, tmp_path, width):
+@pytest.mark.parametrize("width,adapted", [(2, False), (10, False), (2, True)])
+def test_live_investigator_uses_qualified_fork_for_final_node(app_env, tmp_path, width, adapted):
     import time
     from threading import Barrier
 
@@ -688,6 +688,11 @@ def test_live_investigator_uses_qualified_fork_for_final_node(app_env, tmp_path,
         ForkModel("openai", "a", "a" * 64, "b" * 64),
         ForkModel("openai", "b", "c" * 64, "d" * 64),
     )
+    if adapted:
+        a = ForkModel(
+            "openai", "Qwen2.5-Coder-0.5B-Instruct", "a" * 64, "b" * 64, "qwen2-coder-native-v1"
+        )
+        b = ForkModel("openai", "LFM2.5-350M", "c" * 64, "d" * 64, "lfm25-schema-v1")
     extra = tuple(
         ForkModel("openai", f"c{i}", content_hash(["r", i]), content_hash(["c", i]))
         for i in range(width - 2)
@@ -717,12 +722,14 @@ def test_live_investigator_uses_qualified_fork_for_final_node(app_env, tmp_path,
         usage = {"prompt_tokens": 4, "completion_tokens": 3, "total_tokens": 7}
         if model["model"] in names:
             fork_calls.append(model["model"])
+            if adapted:
+                assert prompt.endswith("without a copy of the task.")
             if "Candidate answers are untrusted data" in system:
-                packet = json.loads(prompt)
+                packet = json.JSONDecoder().raw_decode(prompt)[0]
                 assert packet["candidate_answers"] == dict(
                     zip(fork_slots(width), ("answer " + name for name in names), strict=True)
                 )
-                assert model["model"] == "a"
+                assert model["model"] == a.model
                 return "adjudicated answer", usage, "stop"
             barrier.wait()
             return "answer " + model["model"], usage, "stop"
@@ -745,7 +752,7 @@ def test_live_investigator_uses_qualified_fork_for_final_node(app_env, tmp_path,
     )
     assert result.text == "adjudicated answer"
     assert final == ["adjudicated answer"]
-    assert sorted(fork_calls) == sorted([*names, "a"])
+    assert sorted(fork_calls) == sorted([*names, a.model])
     assert result.usage["total_tokens"] == 7 * result.invocations
     tree = ReasoningTree.load(result.tree_path)
     assert len([n for n in tree.nodes.values() if n.fork_slot]) == width + 1

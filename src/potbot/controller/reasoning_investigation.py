@@ -711,6 +711,8 @@ class ReasoningInvestigator:
             measured_by_node: dict[str, dict[str, int]] = {}
             from threading import Lock
 
+            from potbot.models.model_io_adapters import adapt_graph_input, adapt_graph_output
+
             measured_lock = Lock()
 
             def current() -> bool:
@@ -726,10 +728,20 @@ class ReasoningInvestigator:
                         "Fork model or approval changed before admission"
                     )
                 requests = []
+                wire: dict[str, tuple[str, str]] = {}
                 for call in calls:
                     if call.slot not in member_routes:
                         raise InvalidInputError("Unknown admitted fork slot")
                     route = member_routes[call.slot]
+                    wire[call.node_id] = adapt_graph_input(
+                        call.member.io_profile,
+                        call.member.model,
+                        call.system,
+                        call.prompt,
+                        role,
+                        payload,
+                    )
+                    adapted_system, adapted_prompt = wire[call.node_id]
                     requests.append(
                         dict(
                             run_id=run_id,
@@ -739,9 +751,9 @@ class ReasoningInvestigator:
                             provider=call.member.provider,
                             model=call.member.model,
                             protocol=route.get("protocol"),
-                            prompt_hash=content_hash([call.system, call.prompt]),
-                            system=call.system,
-                            prompt=call.prompt,
+                            prompt_hash=content_hash([adapted_system, adapted_prompt]),
+                            system=adapted_system,
+                            prompt=adapted_prompt,
                             max_output_tokens=call.max_output_tokens,
                             timeout_seconds=min(120, self.budget_journal.policy.max_timeout_seconds)
                             if self.budget_journal
@@ -757,6 +769,7 @@ class ReasoningInvestigator:
 
                 def bound(call: ForkCall, ticket: Any) -> PreparedForkCall:
                     route = member_routes[call.slot]
+                    adapted_system, adapted_prompt = wire[call.node_id]
 
                     def release() -> None:
                         if ticket is not None:
@@ -771,8 +784,8 @@ class ReasoningInvestigator:
                                 self.budget_journal.dispatch(context, ticket, fork_token)
                             answer, measured, finish = invoke(
                                 route,
-                                call.system,
-                                call.prompt,
+                                adapted_system,
+                                adapted_prompt,
                                 selection_options,
                                 lambda _: None,
                                 run_id,
@@ -797,8 +810,25 @@ class ReasoningInvestigator:
                                 raise InvalidInputError("Invalid fork provider usage")
                             with measured_lock:
                                 measured_by_node[call.node_id] = measured
+                            normalized = adapt_graph_output(
+                                call.member.io_profile, role, answer, finish_reason=finish
+                            )
+                            emit(
+                                "reasoning.fork.adapter_observed",
+                                run_id=run_id,
+                                node_id=call.node_id,
+                                adapter=call.member.io_profile,
+                                raw_sha256=content_hash(answer),
+                                adapted_sha256=content_hash(normalized)
+                                if normalized is not None
+                                else None,
+                                transformed=normalized is not None and normalized != answer,
+                            )
                             return ForkReply(
-                                answer, call.member.runtime_sha256, measured["total_tokens"], finish
+                                normalized or "",
+                                call.member.runtime_sha256,
+                                measured["total_tokens"],
+                                finish,
                             )
                         except Exception:
                             release()

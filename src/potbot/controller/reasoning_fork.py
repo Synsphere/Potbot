@@ -22,6 +22,7 @@ from potbot.domain.operation_workbench import operation_id
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_model_bench import RoutingTargets, _wilson_lower
 from potbot.evaluation.routing_probes import sample_size
+from potbot.models.model_io_adapters import TEXT_ADAPTERS, compatible
 
 FORK_PROTOCOL = "potbot-two-model-adjudication/v1"
 ADJUDICATOR_INSTRUCTIONS = (
@@ -57,6 +58,7 @@ class ForkModel:
     model: str
     runtime_sha256: str
     configuration_sha256: str
+    io_profile: str = "raw-v1"
 
     def __post_init__(self) -> None:
         if any(
@@ -66,10 +68,18 @@ class ForkModel:
             raise InvalidInputError("A fork model needs its exact provider and model")
         operation_id(self.runtime_sha256)
         operation_id(self.configuration_sha256)
+        if self.io_profile not in TEXT_ADAPTERS or not compatible(self.io_profile, self.model):
+            raise InvalidInputError("Fork model I/O profile incompatible with its exact model")
+
+    def to_dict(self) -> dict[str, object]:
+        value = asdict(self)
+        if self.io_profile == "raw-v1":
+            value.pop("io_profile")
+        return value
 
     @property
     def identity(self) -> str:
-        return content_hash(asdict(self))
+        return content_hash(self.to_dict())
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,12 +131,17 @@ class ForkRecipe:
 
     def to_dict(self) -> dict[str, object]:
         result = asdict(self)
+        result.update(
+            left=self.left.to_dict(),
+            right=self.right.to_dict(),
+            adjudicator=self.adjudicator.to_dict(),
+        )
         if self.adjudication_profile == "json_packet":
             result.pop("adjudication_profile")
         if not self.additional_branches:
             result.pop("additional_branches")
         else:
-            result["additional_branches"] = [asdict(b) for b in self.additional_branches]
+            result["additional_branches"] = [b.to_dict() for b in self.additional_branches]
         return result
 
     @property

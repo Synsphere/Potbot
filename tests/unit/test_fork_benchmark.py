@@ -179,3 +179,46 @@ def test_ten_way_benchmark_records_every_solo_and_true_overlap(tmp_path):
     assert report["screen_scores"]["joined"] == 2
     run_fork_benchmark(p, tmp_path, generate, max_new_cases=1)
     assert len(calls) == 36
+
+
+def test_each_branch_can_use_different_frozen_io_profile(tmp_path):
+    base = plan()
+    a = replace(base.targets[0], id="q", model="Qwen2.5-Coder-0.5B-Instruct")
+    b = replace(base.targets[1], id="l", model="LFM2.5-350M")
+    p = replace(
+        base,
+        targets=(a, b, a),
+        io_profiles=("qwen2-coder-native-v1", "lfm25-schema-v1", "qwen2-coder-native-v1"),
+        split="screen",
+    )
+    assert p.recipe.digest != replace(p, io_profiles=()).recipe.digest
+    assert p.recipe.left.io_profile == "qwen2-coder-native-v1"
+    case = p.cases[0][1]
+    gate = Barrier(2, timeout=5)
+
+    def generate(target, packet):
+        joined = '"candidate_answers"' in packet.user
+        if joined:
+            task, _ = json.JSONDecoder().raw_decode(packet.user)
+            assert task["candidate_answers"] == {
+                "left": str(case.expected),
+                "right": str(case.expected),
+            }
+            text = str(case.expected)
+        elif target == b:
+            assert "additionalProperties" in packet.system
+            text = json.dumps({"answer": case.expected})
+        else:
+            text = str(case.expected) + ".0"
+        if not joined and current_thread().name.startswith("ThreadPoolExecutor"):
+            gate.wait()
+        return Generation(text, 3, 5, 1, 0, target.model, finish_reason="stop")
+
+    report = run_fork_benchmark(p, tmp_path, generate, max_new_cases=1)
+    assert report["screen_scores"]["joined"] == 1
+    assert report["screen_scores"]["left"] == report["screen_scores"]["right"] == 1
+    assert report["raw_scores"]["left"] == report["raw_scores"]["right"] == 0
+    assert report["io_profiles"] == list(p.profiles)
+    from potbot.evaluation.fork_portfolio import read_evidence
+
+    assert read_evidence(tmp_path).plan.recipe.digest == p.recipe.digest
