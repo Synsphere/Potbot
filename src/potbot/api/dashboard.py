@@ -176,6 +176,7 @@ DASHBOARD_JS = """'use strict';
       const first=branch.preferred, preferred=node('td'), fallbacks=node('td'), why=node('td',reasonText(first?.reason||branch.state));
       if(first){
         preferred.append(node('strong',first.model),node('small',first.provider+' · '+first.passed+'/'+first.completed+' passed'));
+        if(first.quality_evidence)preferred.append(node('small','Portable quality: '+first.quality_evidence.source_passed+'/'+first.quality_evidence.source_total+' source; '+first.quality_evidence.paired_cases+' paired'));
       }else preferred.textContent='—';
       if(branch.fallbacks.length){
         const list=node('ol');

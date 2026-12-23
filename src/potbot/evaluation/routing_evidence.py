@@ -7,6 +7,7 @@ before inference. A crash consumes budget but never supplies a passing grade.
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
@@ -19,6 +20,7 @@ from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.agentic_model_bench import RoutingTargets, _wilson_lower
+from potbot.evaluation.routing_portable_receipts import PortableQuality
 from potbot.evaluation.routing_probes import LEVELS, SUITE, sample_size
 from potbot.evaluation.routing_resources import MIB, Capacity
 from potbot.persistence.database import Database
@@ -32,6 +34,7 @@ class Settings:
     confirmed_free: dict[str, str] = field(default_factory=dict)
     enabled: bool = True
     specialized_routing: bool = False
+    portable_quality_trust: dict[str, str] = field(default_factory=dict)
     minimum_available_ram_mib: int = 512
     measure_runner_memory: bool = False
     maximum_runner_mib: int | None = None
@@ -50,6 +53,15 @@ class Settings:
             if (
                 type(s.enabled) is not bool
                 or type(s.specialized_routing) is not bool
+                or not isinstance(s.portable_quality_trust, dict)
+                or len(s.portable_quality_trust) > 32
+                or any(
+                    not isinstance(k, str)
+                    or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\.json", k)
+                    or not isinstance(v, str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", v)
+                    for k, v in s.portable_quality_trust.items()
+                )
                 or type(s.measure_runner_memory) is not bool
                 or type(s.minimum_available_ram_mib) is not int
                 or not 0 <= s.minimum_available_ram_mib <= 2**31
@@ -127,6 +139,20 @@ class Score:
     deployment_peak_bytes: int | None = None
     benchmark_hold: str | None = None
     cold_bytes: int | None = None
+    portable_quality: PortableQuality | None = None
+
+    @property
+    def uses_portable(self) -> bool:
+        return (
+            self.portable_quality is not None
+            and self.model.granted
+            and self.total < sample_size(self.target)
+            and self.passed == self.total
+            and self.errors == 0
+            and self.maximum_runner_mib is None
+            and self.portable_quality.lower_95 >= self.target / 100
+            and self.portable_quality.expires_at > time.time()
+        )
 
     @property
     def status(self) -> str:
@@ -149,6 +175,8 @@ class Score:
             )
         if _wilson_lower(self.passed + n - self.total, n) < self.target / 100:
             return "below_target"
+        if self.uses_portable:
+            return "qualified"
         return "retry" if self.errors else "pending"
 
     def rank(self, *, runner: bool = False, loaded: bool = False) -> tuple[Any, ...]:
@@ -160,8 +188,8 @@ class Score:
             self.runner_peak_bytes if runner else None,
             self.loaded_max_bytes if loaded else None,
             self.model.size or float("inf"),
-            self.tokens,
-            self.elapsed_ms,
+            float("inf") if self.uses_portable and not self.total else self.tokens,
+            float("inf") if self.uses_portable and not self.total else self.elapsed_ms,
             -self.passed,
             self.model.provider,
             self.model.name,
@@ -191,6 +219,11 @@ class Score:
             "tokens": self.tokens,
             "elapsed_ms": self.elapsed_ms,
             "lower_95": _wilson_lower(self.passed, self.total) if self.total else None,
+            **(
+                {"quality_evidence": self.portable_quality.view()}
+                if self.uses_portable and self.portable_quality is not None
+                else {}
+            ),
         }
 
 
@@ -319,6 +352,7 @@ class Evidence:
         *,
         reserve: bool = False,
         capacity: Capacity | None = None,
+        portable: dict[tuple[Candidate, str, str], PortableQuality] | None = None,
     ) -> tuple[list[Score], Attempt | None]:
         scores = []
         records: list[tuple[str, Score]] = []
@@ -405,6 +439,14 @@ class Evidence:
                         score = replace(
                             score, benchmark_hold=capacity.hold(m.name, m.revision, cold)
                         )
+                if (
+                    portable
+                    and self.settings.specialized_routing
+                    and not (m.local and self.settings.measure_runner_memory)
+                ):
+                    score = replace(
+                        score, portable_quality=portable.get((m, score.role, score.level))
+                    )
                 scores.append(score)
                 if (
                     reserve

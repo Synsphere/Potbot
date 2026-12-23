@@ -24,6 +24,10 @@ from potbot.evaluation.routing_evidence import (
     Settings,
     ranked_choices,
 )
+from potbot.evaluation.routing_portable_receipts import (
+    load_portable_quality,
+    route_runtime_identity,
+)
 from potbot.evaluation.routing_probes import LEVELS, SUITE, difficulty, sample_size
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.hosted_catalog import HostedModelDirectory
@@ -111,6 +115,11 @@ def _branch(
                     "reason": reason,
                     "passed": score.passed,
                     "completed": score.total,
+                    **(
+                        {"quality_evidence": score.portable_quality.view()}
+                        if score.uses_portable and score.portable_quality is not None
+                        else {}
+                    ),
                 }
             )
     if not hold and not choices:
@@ -240,12 +249,25 @@ class AutomaticRouting:
             if idle and any(m.local for m in self.candidates)
             else None
         )
+        portable, portable_held = load_portable_quality(
+            self.policy_path.with_name("portable-quality"),
+            self.context,
+            self.candidates,
+            self.settings,
+        )
         scores, attempt = self.evidence.inspect(
-            self.candidates, reserve=idle and not self.stop.is_set(), capacity=capacity
+            self.candidates,
+            reserve=idle and not self.stop.is_set(),
+            capacity=capacity,
+            portable=portable,
         )
         with self.lock:
             if version == self.version:
                 self.scores = scores
+                self.held = {
+                    **{k: v for k, v in self.held.items() if not k.startswith("portable:")},
+                    **portable_held,
+                }
                 self.state = "benchmarking" if attempt else ("watching" if idle else "busy")
         if not attempt:
             return False
@@ -280,7 +302,7 @@ class AutomaticRouting:
         if grade is None:
             with self.lock:
                 self.scanned = 0
-        scores, _ = self.evidence.inspect(self.candidates, capacity=capacity)
+        scores, _ = self.evidence.inspect(self.candidates, capacity=capacity, portable=portable)
         with self.lock:
             if self.version != version:
                 return True
@@ -372,7 +394,10 @@ class AutomaticRouting:
                     "measure_runner_memory": self.settings.measure_runner_memory,
                     "maximum_runner_mib": self.settings.maximum_runner_mib,
                     "held": dict(self.held),
-                    "results": [s.view() for s in self.scores],
+                    "results": [
+                        {**s.view(), "runtime_sha256": route_runtime_identity(c, s.model)}
+                        for s in self.scores
+                    ],
                 }
         return listing
 
@@ -406,6 +431,19 @@ class AutomaticRouting:
             else None
         )
         for s, _ in _choices(scores, preference):
+            if not _eligible(s):
+                continue
+            if s.uses_portable:
+                if s.portable_quality is None or not s.portable_quality.current():
+                    continue
+                if s.model.local:
+                    capacity = benchmark_capacity(
+                        self.settings.minimum_available_ram_mib, self.directory.policy
+                    )
+                    if capacity is not None and capacity.hold(
+                        s.model.name, s.model.revision, s.cold_bytes
+                    ):
+                        continue
             if s.model not in result and (
                 self.discovery.current(s.model, live=True)
                 if self.settings.specialized_routing
