@@ -12,6 +12,12 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from potbot.controller.reasoning_fork_registry import (
+    LiveFork,
+    fork_contract,
+    matching_member,
+    read_forks,
+)
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.model_specialization import MODEL_ROLES, ModelRequirement
@@ -168,6 +174,8 @@ class AutomaticRouting:
         self.settings = Settings.read(self.settings_path)
         self.preference_path = policy_path.with_name("simple-local-preference.json")
         self.preferences = read_simple_local_preferences(self.preference_path)
+        self.forks_path = policy_path.with_name("model-forks.json")
+        self.forks = read_forks(self.forks_path)
         # An unrelated provider grant must not re-run every installed model.
         policy = directory.policy
         scope = content_hash(
@@ -203,6 +211,7 @@ class AutomaticRouting:
             HostedPolicy.read(self.policy_path).fingerprint == self.directory.policy.fingerprint
             and Settings.read(self.settings_path) == self.settings
             and read_simple_local_preferences(self.preference_path) == self.preferences
+            and read_forks(self.forks_path) == self.forks
         )
 
     def _idle(self) -> bool:
@@ -451,6 +460,100 @@ class AutomaticRouting:
             ):
                 result.append(s.model)
         return result
+
+    def select_forks(
+        self,
+        context: WorkspaceContext,
+        role: str,
+        query: str,
+        options: dict[str, Any],
+        output_bound: int,
+    ) -> list[LiveFork]:
+        """Use exact composite evidence even if its members lack solo qualification."""
+        from potbot.domain.model_specialization import NODE_SPECIALIZATION
+
+        if context != self.context:
+            raise ScopeDeniedError("Composite model selection is workspace scoped")
+        specialization = NODE_SPECIALIZATION.get(role)
+        if specialization is None or not self.settings.specialized_routing or not self.forks:
+            return []
+        with self.lock:
+            if not self.scanned or time.monotonic() - self.scanned > 120:
+                return []
+            candidates = list(self.candidates)
+        if not self._current():
+            return []
+        policy = self.directory.policy
+        chosen = []
+        level = difficulty(query)
+        for approved in self.forks:
+            recipe = approved.recipe
+            if (
+                not approved.current(context)
+                or recipe.specialization != specialization
+                or recipe.difficulty != level
+                or approved.qualification.lower_bound < self.settings.targets.target(level) / 100
+                or recipe.answer_contract_sha256 != fork_contract(role)
+                or recipe.max_output_tokens > output_bound
+            ):
+                continue
+            routes = []
+            weight = 0
+            required_cold: dict[tuple[str, str], int] = {}
+            capacity = None
+            for member in (recipe.left, recipe.right, recipe.adjudicator):
+                candidate = matching_member(
+                    context,
+                    candidates,
+                    member,
+                    policy,
+                    specialization,
+                    options,
+                    recipe.max_output_tokens,
+                )
+                if candidate is None or not self.discovery.current(candidate, live=True):
+                    break
+                rule = policy.rule(candidate.provider, candidate.name, specialization)
+                if (
+                    rule.input_microunits_per_million
+                    or rule.output_microunits_per_million
+                    or (not candidate.local and not policy.allow_prompt_disclosure)
+                ):
+                    break
+                if candidate.local:
+                    capacity = capacity or benchmark_capacity(
+                        max(1024, self.settings.minimum_available_ram_mib), policy
+                    )
+                    if capacity is None or capacity.hold(
+                        candidate.name, candidate.revision, candidate.size
+                    ):
+                        break
+                    identity = (candidate.name, candidate.revision)
+                    if identity not in capacity.resident:
+                        assert candidate.size is not None
+                        required_cold[identity] = candidate.size
+                    if (
+                        capacity.spare_bytes is None
+                        or sum(required_cold.values()) > capacity.spare_bytes
+                    ):
+                        break
+                weight += candidate.size or candidate.parameters or 2**60
+                route = {
+                    "provider": candidate.provider,
+                    "model": candidate.name,
+                    "protocol": rule.protocol,
+                    "roles": [specialization],
+                }
+                if candidate.local:
+                    route["ollama_manifest_sha256"] = candidate.revision
+                else:
+                    route["_benchmark_connection"] = candidate.revision
+                routes.append(route)
+            if len(routes) == 3:
+                chosen.append(
+                    (weight, recipe.digest, LiveFork(approved, (routes[0], routes[1], routes[2])))
+                )
+        return [entry[2] for entry in sorted(chosen, key=lambda entry: entry[:2])][:8]
 
     def select_atomic(
         self,

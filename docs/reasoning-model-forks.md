@@ -37,8 +37,49 @@ A separately authenticated approval must bind the full evidence digest, suite
 and recipe to the intended workload. Small replay or development screens are
 not production qualifications.
 
-This migration and controller primitive do not automatically enroll recipes
-in the live model router or alter the existing single-model fallback policy.
-A subsequent integration must bind the approved recipe registry and the
-existing provider/worker admission and budget journal to this interface
-before enabling automatic graph-node selection in production.
+## Live graph selection
+
+Enable the existing specialized routing and tree reasoning mode. Place an
+operator-approved `model-forks.json` alongside the provider policy. The
+registry is deliberately separate from model output and the untrusted
+benchmark worker. It is read at startup and rechecked before use; changes
+invalidate the loaded configuration until restart. No approved file means
+no automatic composites.
+
+Schema version 1 uses `{"schema_version":1,"approvals":[...]}`. Each approval
+contains:
+
+- `recipe`: the serialized ForkRecipe (including left, right and adjudicator).
+- `suite_sha256`, `expected_case_ids`, `grades`: the complete frozen paired
+  evaluator evidence, with one ForkCaseGrade per case.
+- `evidence_sha256`: the exact digest recalculated by qualify_fork.
+- `workspace_id`, `principal_id`, `expires_at` (UTC Unix seconds).
+
+The operator reviews the full evidence and writes the trusted registry entry;
+a model cannot authorize its own output. The loader recomputes statistics,
+rejects incomplete or non-improving evidence, and considers the current
+operator's target. Use `fork_contract(node_role)` for the exact generic
+reasoning-node contract, `route_runtime_identity(context, candidate)` for
+the scoped model runtime, and `configuration(candidate, policy, specialization,
+options, max_output_tokens)` for the actual execution settings. A native
+specialist benchmark using a different input or answer contract is not
+automatically transferable.
+
+The same node-specific difficulty estimator and specialization mapping as
+the single-model router select composites only when qualified singles are
+unavailable or return confirmed invalid answers. The cheapest available
+composites by aggregate model footprint are tried first. Another recipe is
+permitted only after every call in the failed recipe has a confirmed
+terminal response; uncertain transport outcomes stop the run. Current live
+runtime/variant, grants, connection, sampling settings, free inference policy,
+and local combined cold-model capacity are rechecked before each admission.
+Individual constituent models need not pass the solo threshold: composite
+qualification is separate, but each still needs its own provider grant.
+
+Task-bound requests reserve both parallel branch budget tickets in one
+transaction before either can dispatch. The adjudicator is separately
+admitted and all three provider usage observations are retained. Interactive
+free-only requests retain the graph token bound and each provider's policy
+checks. Final output streams only the adjudicated validated answer, never
+either intermediate candidate. No live production recipe is installed by
+this patch.

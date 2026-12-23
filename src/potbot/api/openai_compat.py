@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
 
 from potbot.api.observability import EventLogger
+from potbot.controller.reasoning_fork_registry import LiveFork
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, OperationCancelledError, ScopeDeniedError
@@ -249,6 +250,8 @@ class OpenAICompatibility:
         specialized_routing: bool = False,
         embedding_encoder: Callable[[tuple[str, ...]], Any] | None = None,
         reasoning_investigator: ReasoningInvestigator | None = None,
+        select_forks: Callable[[WorkspaceContext, str, str, dict[str, Any], int], list[LiveFork]]
+        | None = None,
     ) -> None:
         if not 1 <= max_potbot_calls <= 3:
             raise ValueError("potbot reasoning calls must be bounded")
@@ -260,6 +263,7 @@ class OpenAICompatibility:
         self.max_potbot_calls = max_potbot_calls
         self.embedding_encoder = embedding_encoder
         self.reasoning_investigator = reasoning_investigator
+        self.select_forks = select_forks
 
     @staticmethod
     def _embedding_installed() -> bool:
@@ -434,6 +438,7 @@ class OpenAICompatibility:
         records: list[dict[str, Any]] | None = None,
         *,
         local_only: bool | None = None,
+        allow_empty: bool = False,
     ) -> list[dict[str, Any]]:
         """Fresh qualified, granted candidates; prefer local without hiding hosted options."""
         if self.select is None:
@@ -482,7 +487,7 @@ class OpenAICompatibility:
                     )
             if len(routes) >= 8:
                 break
-        if not routes:
+        if not routes and not allow_empty:
             raise CompatibilityError(
                 f"No qualified available {role} candidate for this workload.",
                 status=503,
@@ -684,9 +689,25 @@ class OpenAICompatibility:
         operation_id: str,
         cancelled: Callable[[], bool] | None = None,
     ) -> FinalAnswer:
-        routes = self._route(
-            context, options["model"], options["system"] + "\n" + options["prompt"]
+        workflow = options["model"] == "potbot"
+        select_forks = self.select_forks
+        fork_enabled = bool(
+            workflow
+            and self.specialized_routing
+            and self.reasoning_investigator is not None
+            and self.select_forks is not None
         )
+        try:
+            routes = self._route(
+                context, options["model"], options["system"] + "\n" + options["prompt"]
+            )
+        except CompatibilityError as exc:
+            if not fork_enabled or exc.code != "model_unavailable":
+                raise
+            # Seed only the investigator's graph metadata. The node selector
+            # never invokes this unqualified record as an implicit fallback.
+            routes = self._eligible(context) or [{"provider": "potbot", "model": "fork-only"}]
+
         self.log.emit(
             "api.query",
             run_id=operation_id,
@@ -750,9 +771,23 @@ class OpenAICompatibility:
                             options["prompt"]
                             + "\n"
                             + json.dumps(payload, ensure_ascii=False, sort_keys=True),
+                            allow_empty=fork_enabled,
                         )
                     )
                     if self.specialized_routing
+                    else None,
+                    route_forks=(
+                        lambda role, payload, bound: select_forks(
+                            context,
+                            role,
+                            options["prompt"]
+                            + "\n"
+                            + json.dumps(payload, ensure_ascii=False, sort_keys=True),
+                            options,
+                            bound,
+                        )
+                    )
+                    if fork_enabled and select_forks is not None
                     else None,
                 )
                 final_text, total, finish = run.text, run.usage, run.finish_reason

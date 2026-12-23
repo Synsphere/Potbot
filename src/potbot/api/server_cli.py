@@ -104,6 +104,7 @@ def application(args: argparse.Namespace) -> FastAPI:
         reasoning_investigator=investigator,
         select=select,
         specialized_routing=automatic.settings.specialized_routing,
+        select_forks=automatic.select_forks if automatic.forks else None,
     )
     events.emit(
         "server.ready",

@@ -245,6 +245,10 @@ class PreparedForkCall:
     release_not_started: Callable[[], None]
 
 
+class CompletedInvalidFork(StateMismatchError):
+    """Every dispatched request has a confirmed terminal receipt, but the output is invalid."""
+
+
 class ReasoningForkExecutor:
     """Run a qualified fork on the ordinary fenced reasoning graph.
 
@@ -377,15 +381,16 @@ class ReasoningForkExecutor:
 
         replies: list[str | None] = []
         failed = False
+        uncertain = False
 
         def settle(
             node: ReasoningNode, identity: UUID, call: ForkCall, result: ForkReply | BaseException
         ) -> str | None:
-            nonlocal failed
+            nonlocal failed, uncertain
             if isinstance(result, BaseException):
                 self.store.finish_dispatch(actor, run_id, token, identity, outcome="indeterminate")
                 tree.confirm_indeterminate(node.id, "fork transport outcome uncertain")
-                failed = True
+                failed = uncertain = True
                 return None
             if (
                 not isinstance(result, ForkReply)
@@ -397,7 +402,7 @@ class ReasoningForkExecutor:
                 tree.confirm_indeterminate(
                     node.id, "fork receipt did not match admitted runtime or budget"
                 )
-                failed = True
+                failed = uncertain = True
                 return None
             self.store.finish_dispatch(actor, run_id, token, identity, outcome="completed")
             text = result.text if isinstance(result.text, str) else ""
@@ -433,6 +438,8 @@ class ReasoningForkExecutor:
                 replies.append(settle(node, identity, call, result))
         if failed or (cancelled and cancelled()):
             tree.reject(join.id, "both validated branch replies required")
+            if failed and not uncertain and not (cancelled and cancelled()):
+                raise CompletedInvalidFork("Confirmed fork branch returned an invalid answer")
             raise StateMismatchError("Fork could not safely adjudicate")
         packet = canonical_json(
             {"task": task, "candidate_answers": {"left": replies[0], "right": replies[1]}}
@@ -473,5 +480,7 @@ class ReasoningForkExecutor:
             result = e
         reply = settle(join, identity, call, result)
         if reply is None or failed or (cancelled and cancelled()):
+            if failed and not uncertain and not (cancelled and cancelled()):
+                raise CompletedInvalidFork("Confirmed adjudicator returned an invalid answer")
             raise StateMismatchError("Adjudication failed or was cancelled")
         return reply

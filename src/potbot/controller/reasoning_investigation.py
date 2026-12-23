@@ -20,6 +20,14 @@ from uuid import UUID
 
 from potbot.controller.reasoning_budget import ReasoningBudgetJournal
 from potbot.controller.reasoning_evaluation import parse_critiques, rank_branches
+from potbot.controller.reasoning_fork import (
+    CompletedInvalidFork,
+    ForkCall,
+    ForkReply,
+    PreparedForkCall,
+    ReasoningForkExecutor,
+)
+from potbot.controller.reasoning_fork_registry import LiveFork
 from potbot.controller.reasoning_runtime import (
     PostgresReasoningStore,
     PostgresSteeringInbox,
@@ -348,6 +356,7 @@ class ReasoningInvestigator:
         emit: Callable[..., None],
         cancelled: Callable[[], bool] | None = None,
         route_node: Callable[[str, dict[str, Any]], list[dict[str, Any]]] | None = None,
+        route_forks: Callable[[str, dict[str, Any], int], list[LiveFork]] | None = None,
     ) -> InvestigationResult:
         """Close a failed interactive run rather than accepting orphan steering."""
         try:
@@ -363,6 +372,7 @@ class ReasoningInvestigator:
                 emit=emit,
                 cancelled=cancelled,
                 route_node=route_node,
+                route_forks=route_forks,
             )
         except Exception:
             if isinstance(run_id, str) and re.fullmatch(r"[a-f0-9]{32}", run_id):
@@ -394,6 +404,7 @@ class ReasoningInvestigator:
         emit: Callable[..., None],
         cancelled: Callable[[], bool] | None = None,
         route_node: Callable[[str, dict[str, Any]], list[dict[str, Any]]] | None = None,
+        route_forks: Callable[[str, dict[str, Any], int], list[LiveFork]] | None = None,
     ) -> InvestigationResult:
         from potbot.domain.errors import CapabilityUnavailableError
 
@@ -655,6 +666,187 @@ class ReasoningInvestigator:
                 return output
             raise ReasoningContextChanged("background context changed repeatedly before dispatch")
 
+        def model_fork(
+            deployment: LiveFork,
+            role: ReasoningRole,
+            payload: dict[str, Any],
+            parent: str | None,
+            final: bool,
+        ) -> str:
+            nonlocal invocations, last_model_revision, last_model
+            if state_store is None or lease_token is None or route_forks is None:
+                raise CapabilityUnavailableError(
+                    "A qualified fork requires durable graph ownership"
+                )
+            fork_token = lease_token
+            fork_selector = route_forks
+            stopped()
+            if temporal is not None:
+                temporal.background()
+                stopped()
+            approval = deployment.approval
+            recipe = approval.recipe
+            allowance = min(8192, max(1024, self.token_budget // 4))
+            packet = compile_reasoning_prompt(
+                model="potbot/fork",
+                role=role,
+                task=task,
+                constraints=tuple(system[i : i + 2000] for i in range(0, len(system), 2000)),
+                context={**payload, **temporal.prompt_context()} if temporal else payload,
+                variant="generic",
+            )
+            selection_options = {
+                **options,
+                "max_output_tokens": recipe.max_output_tokens,
+                "_reasoning_role": role,
+                "response_format": "text",
+            }
+            member_routes = dict(zip(("left", "right", "join"), deployment.routes, strict=True))
+            measured_by_node: dict[str, dict[str, int]] = {}
+            from threading import Lock
+
+            measured_lock = Lock()
+
+            def current() -> bool:
+                return approval.current(context) and any(
+                    candidate == deployment
+                    for candidate in fork_selector(role, payload, recipe.max_output_tokens)
+                )
+
+            def prepare(calls: tuple[ForkCall, ...]) -> tuple[PreparedForkCall, ...]:
+                stopped()
+                if not current():
+                    raise CapabilityUnavailableError(
+                        "Fork model or approval changed before admission"
+                    )
+                requests = []
+                for call in calls:
+                    if call.slot not in member_routes:
+                        raise InvalidInputError("Unknown admitted fork slot")
+                    route = member_routes[call.slot]
+                    requests.append(
+                        dict(
+                            run_id=run_id,
+                            node_id=call.node_id,
+                            lease_token=fork_token,
+                            episode_id=episode_id,
+                            provider=call.member.provider,
+                            model=call.member.model,
+                            protocol=route.get("protocol"),
+                            prompt_hash=content_hash([call.system, call.prompt]),
+                            system=call.system,
+                            prompt=call.prompt,
+                            max_output_tokens=call.max_output_tokens,
+                            timeout_seconds=min(120, self.budget_journal.policy.max_timeout_seconds)
+                            if self.budget_journal
+                            else 120,
+                            role=recipe.specialization,
+                        )
+                    )
+                tickets = (
+                    self.budget_journal.prepare_batch(context, tuple(requests))
+                    if episode_id is not None and self.budget_journal is not None
+                    else (None,) * len(calls)
+                )
+
+                def bound(call: ForkCall, ticket: Any) -> PreparedForkCall:
+                    route = member_routes[call.slot]
+
+                    def release() -> None:
+                        if ticket is not None:
+                            assert self.budget_journal is not None
+                            self.budget_journal.uncertain(context, ticket)
+
+                    def send() -> ForkReply:
+                        started_at = time.monotonic()
+                        try:
+                            if ticket is not None:
+                                assert self.budget_journal is not None
+                                self.budget_journal.dispatch(context, ticket, fork_token)
+                            answer, measured, finish = invoke(
+                                route,
+                                call.system,
+                                call.prompt,
+                                selection_options,
+                                lambda _: None,
+                                run_id,
+                                cancellation_requested,
+                            )
+                            if ticket is not None:
+                                assert self.budget_journal is not None
+                                self.budget_journal.observe(
+                                    context,
+                                    ticket,
+                                    measured,
+                                    elapsed_ms=int((time.monotonic() - started_at) * 1000),
+                                    rate_provider=call.member.provider,
+                                    rate_model=call.member.model,
+                                    role=recipe.specialization,
+                                )
+                            if any(
+                                type(measured.get(k)) is not int or measured[k] < 0 for k in usage
+                            ):
+                                raise InvalidInputError("Invalid fork provider usage")
+                            with measured_lock:
+                                measured_by_node[call.node_id] = measured
+                            return ForkReply(
+                                answer, call.member.runtime_sha256, measured["total_tokens"], finish
+                            )
+                        except Exception:
+                            release()
+                            raise
+
+                    return PreparedForkCall(call, send, release)
+
+                return tuple(
+                    bound(call, ticket) for call, ticket in zip(calls, tickets, strict=True)
+                )
+
+            from potbot.controller.reasoning_result_contracts import validate_reasoning_output
+
+            def validate(text: str) -> bool:
+                validate_reasoning_output(role, text, payload, strict_steering=False)
+                return True
+
+            executor = ReasoningForkExecutor(
+                state_store,
+                prepare=prepare,
+                approve=lambda r, q: r == recipe and q == approval.qualification and current(),
+                validate=validate,
+            )
+            try:
+                answer = executor.execute(
+                    actor=context,
+                    run_id=run_id,
+                    token=fork_token,
+                    tree=tree,
+                    recipe=recipe,
+                    qualification=approval.qualification,
+                    task=packet.user,
+                    system=packet.system,
+                    allowance=allowance,
+                    parent_id=parent,
+                    cancelled=cancellation_requested,
+                )
+            finally:
+                for measured in measured_by_node.values():
+                    invocations += 1
+                    for key in usage:
+                        usage[key] += measured[key]
+            stopped()
+            last_model_revision = tree.revision
+            last_model = deployment.routes[2]
+            if final:
+                on_text(answer)
+            emit(
+                "reasoning.fork.completed",
+                run_id=run_id,
+                role=role,
+                recipe_sha256=recipe.digest,
+                models=[member.model for member in (recipe.left, recipe.right, recipe.adjudicator)],
+            )
+            return answer
+
         def model_call(
             model: dict[str, Any],
             role: ReasoningRole,
@@ -665,7 +857,7 @@ class ReasoningInvestigator:
             # Reclassify the current node and its current context. The selector
             # returns only scoped, available, qualified alternatives in rank order.
             candidates = route_node(role, payload) if route_node else [model]
-            if not candidates:
+            if not candidates and route_forks is None:
                 raise CapabilityUnavailableError("No qualified model for this reasoning node")
             for candidate in candidates[:8]:
                 stopped()
@@ -681,6 +873,23 @@ class ReasoningInvestigator:
                     )
                     if route_node is None:
                         raise
+            if route_forks is not None:
+                bound = min(
+                    options["max_output_tokens"],
+                    2048,
+                    min(8192, max(1024, self.token_budget // 4)) // 2,
+                )
+                for fork in route_forks(role, payload, bound):
+                    # Only confirmed invalid replies may advance to another approved recipe.
+                    try:
+                        return model_fork(fork, role, payload, parent, final)
+                    except CompletedInvalidFork:
+                        emit(
+                            "reasoning.fork.invalid_answer",
+                            run_id=run_id,
+                            role=role,
+                            recipe_sha256=fork.approval.recipe.digest,
+                        )
             raise InvalidInputError("No qualified candidate satisfied the node output contract")
 
         def steering_actor() -> Any:

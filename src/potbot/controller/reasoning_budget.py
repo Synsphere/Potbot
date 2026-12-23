@@ -9,6 +9,7 @@ A terminal observation survives crashes between receipt and settlement.
 from __future__ import annotations
 
 import time
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any
 from uuid import NAMESPACE_URL, UUID, uuid5
@@ -60,6 +61,8 @@ class ReasoningBudgetJournal:
         prompt: str,
         max_output_tokens: int,
         timeout_seconds: float,
+        role: str = "reasoning",
+        _connection: Any = None,
     ) -> ReasoningBudgetTicket:
         if not isinstance(episode_id, UUID) or not isinstance(lease_token, UUID):
             raise InvalidInputError("Reasoning budget requires task and live run identities")
@@ -73,7 +76,7 @@ class ReasoningBudgetJournal:
             or any(c not in "0123456789abcdef" for c in prompt_hash)
         ):
             raise InvalidInputError("Reasoning prompt requires immutable SHA256 identity")
-        rule = self.policy.rule(provider, model, "reasoning")
+        rule = self.policy.rule(provider, model, role)
         request = ProviderRequest(
             ProviderSelection(provider, model, protocol),
             prompt=prompt,
@@ -99,7 +102,9 @@ class ReasoningBudgetJournal:
         key = f"reasoning:{run_id}:{node_id}"
         # Reserve and journal within a single transaction. Any pre-dispatch
         # validation or receipt failure rolls the resource reservation back.
-        with self.database.transaction(context) as conn:
+        with (
+            self.database.transaction(context) if _connection is None else nullcontext(_connection)
+        ) as conn:
             run = conn.execute(
                 "SELECT state,lease_token,lease_until FROM reasoning_runtime_runs "
                 "WHERE workspace_id=%s AND id=%s FOR UPDATE",
@@ -143,6 +148,20 @@ class ReasoningBudgetJournal:
             identity, reservation_id, run_id, node_id, episode_id, time.monotonic()
         )
 
+    def prepare_batch(
+        self, context: WorkspaceContext, requests: tuple[dict[str, Any], ...]
+    ) -> tuple[ReasoningBudgetTicket, ...]:
+        """Reserve every member of a fork in one transaction or none."""
+        if not 1 <= len(requests) <= 2:
+            raise InvalidInputError("Invalid reasoning admission batch")
+        identities = {(r.get("run_id"), r.get("node_id")) for r in requests}
+        if len(identities) != len(requests) or any(
+            len({r.get(k) for r in requests}) != 1 for k in ("run_id", "episode_id", "lease_token")
+        ):
+            raise InvalidInputError("Batch requires distinct claims in one run")
+        with self.database.transaction(context) as conn:
+            return tuple(self.prepare(context, _connection=conn, **r) for r in requests)
+
     def dispatch(
         self, context: WorkspaceContext, ticket: ReasoningBudgetTicket, lease_token: UUID
     ) -> None:
@@ -179,6 +198,7 @@ class ReasoningBudgetJournal:
         elapsed_ms: int,
         rate_provider: str,
         rate_model: str,
+        role: str = "reasoning",
     ) -> None:
         """Journal the terminal provider observation before settling the budget."""
         from psycopg.types.json import Jsonb
@@ -199,7 +219,7 @@ class ReasoningBudgetJournal:
             "calls": 1,
             "tokens": usage["total_tokens"],
             "inference_ms": elapsed_ms,
-            "money_microunits": self.policy.rule(rate_provider, rate_model, "reasoning").charge(
+            "money_microunits": self.policy.rule(rate_provider, rate_model, role).charge(
                 usage["prompt_tokens"],
                 usage["completion_tokens"],
                 total_tokens=usage["total_tokens"],
