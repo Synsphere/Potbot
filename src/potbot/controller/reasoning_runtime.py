@@ -102,7 +102,7 @@ class PostgresReasoningStore:
         with self.database.transaction(context) as conn:
             row = _record(
                 conn.execute(
-                    "SELECT state,lease_token,event_cursor,interrupt_requested FROM reasoning_runtime_runs "
+                    "SELECT state,lease_token,event_cursor,interrupt_requested,active_dispatch_id FROM reasoning_runtime_runs "
                     "WHERE workspace_id=%s AND id=%s FOR UPDATE",
                     (context.workspace_id, _run_id(run_id)),
                 ).fetchone()
@@ -116,6 +116,8 @@ class PostgresReasoningStore:
                 raise StateMismatchError("reasoning lease expired or was superseded")
             if status == "completed" and row["interrupt_requested"]:
                 raise ReasoningDispatchInterrupted("interrupted reasoning cannot publish success")
+            if status == "completed" and row["active_dispatch_id"] is not None:
+                raise StateMismatchError("reasoning completion requires all dispatch observations")
             cursor = row["event_cursor"]
             if cursor > len(events):
                 raise StateMismatchError("reasoning events cannot be truncated")
@@ -210,8 +212,43 @@ class PostgresReasoningStore:
             if run["active_dispatch_id"] is not None:
                 raise StateMismatchError("previous reasoning invocation requires reconciliation")
             nodes = run["snapshot"].get("nodes", ())
-            if not any(n.get("id") == str(node) and n.get("state") == "running" for n in nodes):
+            claimed = next(
+                (n for n in nodes if n.get("id") == str(node) and n.get("state") == "running"), None
+            )
+            if claimed is None:
                 raise StateMismatchError("reasoning dispatch requires an exact checkpointed claim")
+            if claimed.get("fork_slot") in {"left", "right"}:
+                raise StateMismatchError("fork branches must enter the parallel group atomically")
+            if claimed.get("fork_slot") == "join":
+                predecessors = claimed.get("depends_on") or []
+                group = claimed.get("fork_id")
+                by_id = {n.get("id"): n for n in nodes}
+                if (
+                    kind != "model"
+                    or len(predecessors) != 2
+                    or len(set(predecessors)) != 2
+                    or not group
+                    or any(
+                        by_id.get(p, {}).get("state") != "completed"
+                        or by_id[p].get("fork_id") != group
+                        or by_id[p].get("recipe_sha256") != claimed.get("recipe_sha256")
+                        or by_id[p].get("revision") != claimed.get("revision")
+                        for p in predecessors
+                    )
+                ):
+                    raise StateMismatchError(
+                        "adjudication requires both checkpointed completed branches"
+                    )
+                receipts = conn.execute(
+                    "SELECT node_id,status FROM reasoning_runtime_dispatches WHERE workspace_id=%s AND run_id=%s AND fork_id=%s",
+                    (context.workspace_id, _run_id(run_id), UUID(group)),
+                ).fetchall()
+                if (
+                    len(receipts) != 2
+                    or {str(r["node_id"]) for r in receipts} != set(predecessors)
+                    or any(r["status"] != "completed" for r in receipts)
+                ):
+                    raise StateMismatchError("adjudication requires both confirmed fork dispatches")
             conn.execute(
                 "INSERT INTO reasoning_runtime_dispatches "
                 "(workspace_id,run_id,id,node_id,lease_token,kind,context_epoch,status) "
@@ -223,6 +260,81 @@ class PostgresReasoningStore:
                 (identity, context.workspace_id, _run_id(run_id)),
             )
         return identity
+
+    def begin_model_fork(
+        self,
+        context: WorkspaceContext,
+        run_id: str,
+        token: UUID,
+        *,
+        node_ids: tuple[str, str],
+        fork_id: str,
+        context_epoch: int,
+    ) -> tuple[UUID, UUID]:
+        """Commit both possible model dispatch receipts before any worker starts."""
+        try:
+            group = UUID(fork_id)
+            nodes = tuple(UUID(v) for v in node_ids)
+        except (ValueError, TypeError, AttributeError):
+            raise InvalidInputError("invalid model fork identity") from None
+        if (
+            len(nodes) != 2
+            or nodes[0] == nodes[1]
+            or type(context_epoch) is not int
+            or context_epoch < 0
+        ):
+            raise InvalidInputError("a model fork requires two distinct claims")
+        ids = (uuid4(), uuid4())
+        with self.database.transaction(context) as conn:
+            run = _locked_run(conn, context, run_id, token)
+            if run["interrupt_requested"]:
+                raise ReasoningDispatchInterrupted("user interrupt fenced model fork")
+            if run["context_epoch"] != context_epoch:
+                raise ReasoningContextChanged("new context requires a fresh fork")
+            if run["active_dispatch_id"] is not None:
+                raise StateMismatchError("previous reasoning invocation requires reconciliation")
+            snapshot = {n.get("id"): n for n in run["snapshot"].get("nodes", ())}
+            left, right = (snapshot.get(str(n)) for n in nodes)
+            if (
+                not left
+                or not right
+                or left.get("state") != "running"
+                or right.get("state") != "running"
+                or left.get("fork_id") != fork_id
+                or right.get("fork_id") != fork_id
+                or (left.get("fork_slot"), right.get("fork_slot")) != ("left", "right")
+                or not left.get("recipe_sha256")
+                or left.get("recipe_sha256") != right.get("recipe_sha256")
+                or left.get("parent_id") != right.get("parent_id")
+                or left.get("revision") != run["snapshot"].get("revision")
+                or right.get("revision") != run["snapshot"].get("revision")
+                or not left.get("model_id")
+                or left.get("model_id") == right.get("model_id")
+            ):
+                raise StateMismatchError("fork requires two checkpointed sibling model claims")
+            if conn.execute(
+                "SELECT 1 FROM reasoning_runtime_dispatches WHERE workspace_id=%s AND run_id=%s AND fork_id=%s",
+                (context.workspace_id, _run_id(run_id), group),
+            ).fetchone():
+                raise StateMismatchError("fork dispatch group cannot be replayed")
+            for identity, node in zip(ids, nodes, strict=True):
+                conn.execute(
+                    "INSERT INTO reasoning_runtime_dispatches (workspace_id,run_id,id,node_id,lease_token,kind,context_epoch,status,fork_id) VALUES (%s,%s,%s,%s,%s,'model',%s,'dispatched',%s)",
+                    (
+                        context.workspace_id,
+                        _run_id(run_id),
+                        identity,
+                        node,
+                        token,
+                        context_epoch,
+                        group,
+                    ),
+                )
+            conn.execute(
+                "UPDATE reasoning_runtime_runs SET active_dispatch_id=%s WHERE workspace_id=%s AND id=%s",
+                (ids[0], context.workspace_id, _run_id(run_id)),
+            )
+        return ids
 
     def finish_dispatch(
         self,
@@ -249,7 +361,7 @@ class PostgresReasoningStore:
             )
             row = _record(
                 conn.execute(
-                    "SELECT status,lease_token FROM reasoning_runtime_dispatches "
+                    "SELECT status,lease_token,fork_id FROM reasoning_runtime_dispatches "
                     "WHERE workspace_id=%s AND run_id=%s AND id=%s FOR UPDATE",
                     (context.workspace_id, _run_id(run_id), identity),
                 ).fetchone()
@@ -265,11 +377,23 @@ class PostgresReasoningStore:
                 "WHERE workspace_id=%s AND run_id=%s AND id=%s",
                 (outcome, context.workspace_id, _run_id(run_id), identity),
             )
-            conn.execute(
-                "UPDATE reasoning_runtime_runs SET active_dispatch_id=NULL "
-                "WHERE workspace_id=%s AND id=%s AND active_dispatch_id=%s",
-                (context.workspace_id, _run_id(run_id), identity),
-            )
+            if row["fork_id"] is None:
+                conn.execute(
+                    "UPDATE reasoning_runtime_runs SET active_dispatch_id=NULL "
+                    "WHERE workspace_id=%s AND id=%s AND active_dispatch_id=%s",
+                    (context.workspace_id, _run_id(run_id), identity),
+                )
+            else:
+                # Keep the first group's causal predecessor visible until BOTH
+                # branch observations are terminal, independent of finish order.
+                conn.execute(
+                    "UPDATE reasoning_runtime_runs r SET active_dispatch_id=NULL "
+                    "WHERE r.workspace_id=%s AND r.id=%s AND EXISTS (SELECT 1 FROM reasoning_runtime_dispatches a "
+                    "WHERE a.workspace_id=r.workspace_id AND a.run_id=r.id AND a.id=r.active_dispatch_id AND a.fork_id=%s) "
+                    "AND NOT EXISTS (SELECT 1 FROM reasoning_runtime_dispatches d WHERE d.workspace_id=r.workspace_id "
+                    "AND d.run_id=r.id AND d.fork_id=%s AND d.status='dispatched')",
+                    (context.workspace_id, _run_id(run_id), row["fork_id"], row["fork_id"]),
+                )
 
     def events(
         self, context: WorkspaceContext, run_id: str, *, after: int = 0, limit: int = 100
@@ -506,11 +630,22 @@ class PostgresSteeringInbox:
                 return "ready" if run["checkpoint"] >= predecessor["number"] else "waiting"
             row = _record(
                 conn.execute(
-                    "SELECT status FROM reasoning_runtime_dispatches "
+                    "SELECT status,fork_id FROM reasoning_runtime_dispatches "
                     "WHERE workspace_id=%s AND run_id=%s AND id=%s",
                     (context.workspace_id, _run_id(run_id), UUID(predecessor["id"])),
                 ).fetchone()
             )
+            if row["fork_id"] is not None:
+                grouped = conn.execute(
+                    "SELECT status FROM reasoning_runtime_dispatches WHERE workspace_id=%s AND run_id=%s AND fork_id=%s",
+                    (context.workspace_id, _run_id(run_id), row["fork_id"]),
+                ).fetchall()
+                statuses = [r["status"] for r in grouped]
+                if run["state"] != "running" or len(statuses) != 2:
+                    return "blocked"
+                if "dispatched" in statuses:
+                    return "waiting"
+                return "ready" if all(s == "completed" for s in statuses) else "blocked"
         if run["state"] != "running":
             return "blocked"
         return {"completed": "ready", "dispatched": "waiting"}.get(row["status"], "blocked")
@@ -569,13 +704,22 @@ class PostgresSteeringInbox:
                     )
                 if predecessor["kind"] == "dispatch":
                     previous = conn.execute(
-                        "SELECT status FROM reasoning_runtime_dispatches WHERE workspace_id=%s AND run_id=%s AND id=%s",
+                        "SELECT status,fork_id FROM reasoning_runtime_dispatches WHERE workspace_id=%s AND run_id=%s AND id=%s",
                         (context.workspace_id, _run_id(run_id), UUID(predecessor["id"])),
                     ).fetchone()
                     if previous is None or previous["status"] != "completed":
                         raise StateMismatchError(
                             "deferred predecessor has not completed successfully"
                         )
+                    if previous["fork_id"] is not None:
+                        grouped = conn.execute(
+                            "SELECT status FROM reasoning_runtime_dispatches WHERE workspace_id=%s AND run_id=%s AND fork_id=%s",
+                            (context.workspace_id, _run_id(run_id), previous["fork_id"]),
+                        ).fetchall()
+                        if len(grouped) != 2 or any(r["status"] != "completed" for r in grouped):
+                            raise StateMismatchError(
+                                "deferred predecessor fork is not fully confirmed"
+                            )
                 elif (
                     predecessor["kind"] != "checkpoint" or run["checkpoint"] < predecessor["number"]
                 ):

@@ -38,6 +38,10 @@ class ReasoningNode:
     prompt_hash: str | None = None
     role: str | None = None
     assessment: dict[str, Any] | None = None
+    depends_on: list[str] = field(default_factory=list)
+    fork_id: str | None = None
+    fork_slot: str | None = None
+    recipe_sha256: str | None = None
 
 
 class ReasoningTree:
@@ -184,6 +188,64 @@ class ReasoningTree:
         self.save()
         return node
 
+    def add_model_fork(
+        self,
+        recipe_sha256: str,
+        model_ids: tuple[str, str, str],
+        *,
+        parent_id: str | None = None,
+        allowances: tuple[int, int, int],
+    ) -> tuple[ReasoningNode, ReasoningNode, ReasoningNode]:
+        """Atomically add parallel siblings and their dependent adjudicator."""
+        if (
+            self.run_status != "running"
+            or not isinstance(recipe_sha256, str)
+            or len(recipe_sha256) != 64
+            or any(c not in "0123456789abcdef" for c in recipe_sha256)
+            or len(model_ids) != 3
+            or model_ids[0] == model_ids[1]
+            or any(not isinstance(m, str) or not m.strip() or len(m) > 1024 for m in model_ids)
+            or len(allowances) != 3
+            or any(type(n) is not int or n < 1 for n in allowances)
+            or len(self.nodes) + 3 > self.max_nodes
+            or self.depth(parent_id) >= self.max_depth
+        ):
+            raise InvalidInputError("invalid bounded model fork")
+        reserved = sum(n.max_tokens for n in self.nodes.values() if n.state == "running")
+        if self.spent_tokens + reserved + sum(allowances) > self.token_budget:
+            raise InvalidInputError("fork cannot reserve all three token allowances")
+        fork_id = str(uuid4())
+        left, right, join = tuple(
+            ReasoningNode(
+                str(uuid4()),
+                parent_id,
+                f"model-fork:{slot}",
+                self.revision,
+                model_id=model,
+                max_tokens=allowance,
+                role="model_fork",
+                fork_id=fork_id,
+                fork_slot=slot,
+                recipe_sha256=recipe_sha256,
+            )
+            for slot, model, allowance in zip(
+                ("left", "right", "join"), model_ids, allowances, strict=True
+            )
+        )
+        join.depends_on = [left.id, right.id]
+        cursor = len(self.events)
+        for node in (left, right, join):
+            self.nodes[node.id] = node
+            self._event("node.created", node.id)
+        try:
+            self.save()
+        except Exception:
+            for node in (left, right, join):
+                self.nodes.pop(node.id, None)
+            del self.events[cursor:]
+            raise
+        return left, right, join
+
     def claim(self, node_id: str | None = None) -> ReasoningNode | None:
         if self.run_status != "running":
             return None
@@ -193,6 +255,12 @@ class ReasoningTree:
             if (
                 node.state == "pending"
                 and (node_id is None or node_id == node.id)
+                and all(
+                    dep in self.nodes
+                    and self.nodes[dep].state == "completed"
+                    and self.nodes[dep].revision == self.revision
+                    for dep in node.depends_on
+                )
                 and self.spent_tokens + reserved + node.max_tokens <= self.token_budget
             ):
                 node.state = "running"
@@ -320,6 +388,16 @@ class ReasoningTree:
         node.claim_token = None
         node.rejection_reason = reason
         self._event("node.not_started", node_id)
+        self.save()
+
+    def confirm_indeterminate(self, node_id: str, reason: str) -> None:
+        """Retain uncertainty without allowing a dependent join or replay."""
+        node = self.nodes[node_id]
+        if node.state != "running":
+            raise InvalidInputError("reasoning node is not claimed")
+        node.state = "indeterminate"
+        node.rejection_reason = reason
+        self._event("node.indeterminate", node_id)
         self.save()
 
     def interrupt(self) -> None:
