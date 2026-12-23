@@ -31,6 +31,7 @@ class Settings:
     hosted_daily: int = 48
     confirmed_free: dict[str, str] = field(default_factory=dict)
     enabled: bool = True
+    specialized_routing: bool = False
     minimum_available_ram_mib: int = 512
     measure_runner_memory: bool = False
     maximum_runner_mib: int | None = None
@@ -48,6 +49,7 @@ class Settings:
             s = cls(targets=RoutingTargets(**raw.pop("targets", {})), **raw)
             if (
                 type(s.enabled) is not bool
+                or type(s.specialized_routing) is not bool
                 or type(s.measure_runner_memory) is not bool
                 or type(s.minimum_available_ram_mib) is not int
                 or not 0 <= s.minimum_available_ram_mib <= 2**31

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.routing_discovery import Discovery, benchmark_capacity
 from potbot.evaluation.routing_evidence import (
@@ -23,7 +24,7 @@ from potbot.evaluation.routing_evidence import (
     Settings,
     ranked_choices,
 )
-from potbot.evaluation.routing_probes import LEVELS, ROLES, SUITE, difficulty, sample_size
+from potbot.evaluation.routing_probes import LEVELS, SUITE, difficulty, sample_size
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.hosted_catalog import HostedModelDirectory
 from potbot.models.hosted_policy import HostedPolicy
@@ -341,11 +342,13 @@ class AutomaticRouting:
                             [s for s in self.scores if s.role == role and s.level == level],
                             self.settings.targets.target(level),
                             hold,
-                            self.preferences.get(role) if level == "simple" else None,
+                            self.preferences.get(role)
+                            if level == "simple" and not self.settings.specialized_routing
+                            else None,
                         )
                         for level in LEVELS
                     }
-                    for role in ROLES
+                    for role in MODEL_ROLES
                 }
                 listing["automatic_routing"] = {
                     "suite": SUITE,
@@ -389,8 +392,16 @@ class AutomaticRouting:
         if not scores or not self._current():
             return []
         result = []
-        preference = self.preferences.get(role) if level == "simple" else None
+        preference = (
+            self.preferences.get(role)
+            if level == "simple" and not self.settings.specialized_routing
+            else None
+        )
         for s, _ in _choices(scores, preference):
-            if s.model not in result and self.discovery.current(s.model):
+            if s.model not in result and (
+                self.discovery.current(s.model, live=True)
+                if self.settings.specialized_routing
+                else self.discovery.current(s.model)
+            ):
                 result.append(s.model)
         return result

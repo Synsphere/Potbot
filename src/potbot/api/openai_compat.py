@@ -18,10 +18,17 @@ from uuid import UUID, uuid4
 from potbot.api.observability import EventLogger
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import OperationCancelledError
+from potbot.domain.errors import InvalidInputError, OperationCancelledError, ScopeDeniedError
+from potbot.domain.model_specialization import (
+    MODEL_ROLES,
+    NODE_SPECIALIZATION,
+    virtual_model,
+    virtual_role,
+)
 from potbot.memory.embedding_profile import QWEN_MODEL
 from potbot.models.compatible_services import is_compatible_provider
 from potbot.models.hosted_policy import HostedPolicy
+from potbot.models.native_results import strict_object
 from potbot.models.providers import (
     HostedProviderClient,
     ProviderAPIError,
@@ -239,6 +246,7 @@ class OpenAICompatibility:
         select: Callable[[WorkspaceContext, str, str | None], list[Candidate]] | None = None,
         client_factory: Callable[..., Any] = HostedProviderClient,
         max_potbot_calls: int = 3,
+        specialized_routing: bool = False,
         embedding_encoder: Callable[[tuple[str, ...]], Any] | None = None,
         reasoning_investigator: ReasoningInvestigator | None = None,
     ) -> None:
@@ -246,6 +254,7 @@ class OpenAICompatibility:
             raise ValueError("potbot reasoning calls must be bounded")
         self.catalog, self.policy, self.credentials = catalog, policy, credentials
         self.select = select
+        self.specialized_routing = specialized_routing and select is not None
         self.log = log or EventLogger()
         self.client_factory = client_factory
         self.max_potbot_calls = max_potbot_calls
@@ -335,6 +344,12 @@ class OpenAICompatibility:
             entries.append(
                 {"id": "potbot-coding", "object": "model", "created": 0, "owned_by": "potbot"}
             )
+        if self.specialized_routing:
+            entries.extend(
+                {"id": virtual_model(role), "object": "model", "created": 0, "owned_by": "potbot"}
+                for role in MODEL_ROLES
+                if role not in {"reasoning", "coding"}
+            )
         entries.extend(
             {
                 "id": f"{record['provider']}/{record['model']}",
@@ -363,6 +378,9 @@ class OpenAICompatibility:
         self, context: WorkspaceContext, model: str, query: str | None = None
     ) -> list[dict[str, Any]]:
         records = self._eligible(context)
+        role = virtual_role(model)
+        if self.specialized_routing and role is not None:
+            return self._specialist_routes(context, role, query, records)
         if model == "potbot" or (model == "potbot-coding" and self.select is not None):
             role = "coding" if model == "potbot-coding" else "reasoning"
             choices = [r for r in records if role in r.get("roles", [])]
@@ -406,6 +424,114 @@ class OpenAICompatibility:
                 return [record]
         raise CompatibilityError(
             "The requested model is unavailable or disallowed.", status=404, code="model_not_found"
+        )
+
+    def _specialist_routes(
+        self,
+        context: WorkspaceContext,
+        role: str,
+        query: str | None,
+        records: list[dict[str, Any]] | None = None,
+        *,
+        local_only: bool | None = None,
+    ) -> list[dict[str, Any]]:
+        """Fresh qualified, granted candidates; prefer local without hiding hosted options."""
+        if self.select is None:
+            raise CompatibilityError(
+                "Specialist routing unavailable", status=503, code="model_unavailable"
+            )
+        records = self._eligible(context) if records is None else records
+        routes: list[dict[str, Any]] = []
+        for candidate in self.select(context, role, query):
+            if not candidate.granted or role not in candidate.roles:
+                continue
+            if local_only is True and not candidate.local:
+                continue
+            try:
+                rule = self.policy.rule(candidate.provider, candidate.name, role)
+            except ScopeDeniedError:
+                continue
+            # Automatic fallback has no authority for surprise charges.
+            if rule.input_microunits_per_million or rule.output_microunits_per_million:
+                continue
+            if candidate.local:
+                if rule.ollama_manifest_sha256 != candidate.revision:
+                    continue
+                routes.append(
+                    {
+                        "provider": "ollama",
+                        "model": candidate.name,
+                        "protocol": rule.protocol,
+                        "ollama_manifest_sha256": candidate.revision,
+                        "roles": [role],
+                    }
+                )
+            elif self.policy.allow_prompt_disclosure:
+                record = next(
+                    (
+                        r
+                        for r in records
+                        if (r["provider"], r["model"]) == (candidate.provider, candidate.name)
+                        and role in r.get("roles", [])
+                    ),
+                    None,
+                )
+                if record is not None:
+                    routes.append(
+                        {**record, "roles": [role], "_benchmark_connection": candidate.revision}
+                    )
+            if len(routes) >= 8:
+                break
+        if not routes:
+            raise CompatibilityError(
+                f"No qualified available {role} candidate for this workload.",
+                status=503,
+                code="model_unavailable",
+            )
+        return routes
+
+    def _validated_candidates(
+        self,
+        routes: list[dict[str, Any]],
+        system: str,
+        prompt: str,
+        options: dict[str, Any],
+        on_text: Callable[[str], None],
+        operation_id: str,
+        cancelled: Callable[[], bool] | None,
+    ) -> tuple[str, dict[str, int], str, int, str]:
+        """Buffer automatic answers and fall back only after a known terminal response."""
+        total = _usage(None)
+        for index, route in enumerate(routes[:8], 1):
+            if cancelled is not None and cancelled():
+                raise OperationCancelledError("Automatic inference cancelled")
+            # Return codes from _invoke are known completions. Exceptions may
+            # hide a sent invocation and must never cause a blind retry.
+            text, usage, finish = self._invoke(
+                route, system, prompt, options, lambda _: None, operation_id, cancelled
+            )
+            for key in total:
+                total[key] += usage[key]
+            valid = finish == "stop" and bool(text.strip())
+            if valid and options.get("response_format") == "json_object":
+                try:
+                    strict_object(text, maximum=32768)
+                except InvalidInputError:
+                    valid = False
+            if valid:
+                on_text(text)
+                return text, total, finish, index, route["provider"]
+            self.log.emit(
+                "routing.answer_rejected",
+                run_id=operation_id,
+                model=route["model"],
+                provider=route["provider"],
+                reason="invalid_completed_output",
+            )
+        raise CompatibilityError(
+            "All eligible candidates returned incomplete or invalid answers.",
+            status=502,
+            code="provider_error",
         )
 
     def _invoke(
@@ -574,11 +700,26 @@ class OpenAICompatibility:
         final_text = ""
         finish = "stop"
         invocations = 0
+        final_provider = routes[-1]["provider"]
         workflow = options["model"] == "potbot"
         if workflow:
             notify_event("reasoning.started")
         try:
-            if not workflow:
+            if (
+                not workflow
+                and self.specialized_routing
+                and virtual_role(options["model"]) is not None
+            ):
+                final_text, total, finish, invocations, final_provider = self._validated_candidates(
+                    routes,
+                    options["system"],
+                    options["prompt"],
+                    options,
+                    on_text,
+                    operation_id,
+                    cancelled,
+                )
+            elif not workflow:
                 final_text, usage, finish = self._invoke(
                     routes[0],
                     options["system"],
@@ -602,8 +743,20 @@ class OpenAICompatibility:
                     on_text=on_text,
                     emit=self.log.emit,
                     cancelled=cancelled,
+                    route_node=(
+                        lambda node_role, payload: self._specialist_routes(
+                            context,
+                            NODE_SPECIALIZATION[node_role],
+                            options["prompt"]
+                            + "\n"
+                            + json.dumps(payload, ensure_ascii=False, sort_keys=True),
+                        )
+                    )
+                    if self.specialized_routing
+                    else None,
                 )
                 final_text, total, finish = run.text, run.usage, run.finish_reason
+                final_provider = run.provider
                 invocations = run.invocations
                 self.log.emit(
                     "reasoning.tree.completed",
@@ -650,16 +803,33 @@ class OpenAICompatibility:
                     role = (
                         "synthesizer" if final else ("critic" if index else "hypothesis_generator")
                     )
-                    result, usage, finish = self._invoke(
-                        provider,
-                        system,
-                        prompt,
-                        {**options, "_reasoning_role": role},
-                        emit,
-                        operation_id,
-                        cancelled,
-                    )
-                    invocations += 1
+                    if self.specialized_routing:
+                        stage_routes = self._specialist_routes(
+                            context, NODE_SPECIALIZATION[role], prompt
+                        )
+                        result, usage, finish, attempts, final_provider = (
+                            self._validated_candidates(
+                                stage_routes,
+                                system,
+                                prompt,
+                                {**options, "_reasoning_role": role},
+                                emit,
+                                operation_id,
+                                cancelled,
+                            )
+                        )
+                        invocations += attempts
+                    else:
+                        result, usage, finish = self._invoke(
+                            provider,
+                            system,
+                            prompt,
+                            {**options, "_reasoning_role": role},
+                            emit,
+                            operation_id,
+                            cancelled,
+                        )
+                        invocations += 1
                     outputs.append(result[:18000])
                     final_text = result
                     for name in total:
@@ -682,7 +852,7 @@ class OpenAICompatibility:
                 invocations=invocations,
                 content=final_text,
             )
-            answer = FinalAnswer(final_text, total, finish, routes[-1]["provider"], invocations)
+            answer = FinalAnswer(final_text, total, finish, final_provider, invocations)
             if workflow:
                 notify_event(
                     "reasoning.completed" if finish == "stop" else "reasoning.interrupted",

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, TypedDict
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import content_hash
 from potbot.models.compatible_services import (
     MAX_COMPATIBLE_SERVICES,
@@ -61,13 +62,9 @@ class RateRule:
                 or not re.fullmatch(r"[0-9a-f]{64}", self.ollama_manifest_sha256)
                 or self.input_microunits_per_million != 0
                 or self.output_microunits_per_million != 0
-                or self.roles
-                not in {
-                    ("reasoning",),
-                    ("coding",),
-                    ("reasoning", "coding"),
-                    ("coding", "reasoning"),
-                }
+                or not self.roles
+                or any(role not in MODEL_ROLES for role in self.roles)
+                or len(set(self.roles)) != len(self.roles)
             ):
                 raise InvalidInputError(
                     "An Ollama rule requires an exact model manifest, explicit roles and zero fees."
@@ -115,12 +112,12 @@ class RateRule:
         if (
             not isinstance(roles, list)
             or not roles
-            or any(
-                not isinstance(role, str) or role not in {"reasoning", "coding"} for role in roles
-            )
+            or any(not isinstance(role, str) or role not in MODEL_ROLES for role in roles)
             or len(set(roles)) != len(roles)
         ):
-            raise InvalidInputError("Provider roles must be distinct reasoning/coding identities.")
+            raise InvalidInputError(
+                "Provider roles must be distinct supported workload identities."
+            )
         protocol = value.get("protocol")
         if protocol is not None and (
             not isinstance(protocol, str) or protocol not in allowed_protocols(provider)

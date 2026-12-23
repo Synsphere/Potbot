@@ -29,7 +29,7 @@ from potbot.controller.reasoning_runtime import (
 from potbot.controller.reasoning_steering import SteeringInbox
 from potbot.controller.reasoning_temporal import TemporalSteeringController
 from potbot.controller.reasoning_tree import ReasoningTree
-from potbot.domain.errors import InvalidInputError
+from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import content_hash
 from potbot.models.prompt_compiler import ReasoningRole, compile_reasoning_prompt
 from potbot.tools.temporary import create_directory
@@ -347,6 +347,7 @@ class ReasoningInvestigator:
         on_text: Callable[[str], None],
         emit: Callable[..., None],
         cancelled: Callable[[], bool] | None = None,
+        route_node: Callable[[str, dict[str, Any]], list[dict[str, Any]]] | None = None,
     ) -> InvestigationResult:
         """Close a failed interactive run rather than accepting orphan steering."""
         try:
@@ -361,6 +362,7 @@ class ReasoningInvestigator:
                 on_text=on_text,
                 emit=emit,
                 cancelled=cancelled,
+                route_node=route_node,
             )
         except Exception:
             if isinstance(run_id, str) and re.fullmatch(r"[a-f0-9]{32}", run_id):
@@ -391,6 +393,7 @@ class ReasoningInvestigator:
         on_text: Callable[[str], None],
         emit: Callable[..., None],
         cancelled: Callable[[], bool] | None = None,
+        route_node: Callable[[str, dict[str, Any]], list[dict[str, Any]]] | None = None,
     ) -> InvestigationResult:
         from potbot.domain.errors import CapabilityUnavailableError
 
@@ -452,6 +455,7 @@ class ReasoningInvestigator:
         hypotheses: list[tuple[Hypothesis, str]] = []
         hypothesis_revisions: dict[str, int] = {}
         last_model_revision = 0
+        last_model = models[0]
         seen: set[str] = set()
         # Distinct providers first, deterministic model fallback if only one exists.
         preferred: list[dict[str, Any]] = []
@@ -475,14 +479,17 @@ class ReasoningInvestigator:
                 or (temporal is not None and temporal.interrupted())
             )
 
-        def model_call(
+        class CompletedInvalidAnswer(InvalidInputError):
+            pass
+
+        def model_call_once(
             model: dict[str, Any],
             role: ReasoningRole,
             payload: dict[str, Any],
             parent: str | None,
             final: bool = False,
         ) -> str:
-            nonlocal invocations, last_model_revision
+            nonlocal invocations, last_model_revision, last_model
             # A raced context update can rebuild an undispatched prompt. It
             # can never cause a sent or uncertain invocation to be replayed.
             for _recompile in range(4):
@@ -637,9 +644,44 @@ class ReasoningInvestigator:
                 # original accounting and completion evidence are retained.
                 from potbot.controller.reasoning_result_contracts import validate_reasoning_output
 
-                validate_reasoning_output(role, output, payload, strict_steering=False)
+                try:
+                    validate_reasoning_output(role, output, payload, strict_steering=False)
+                except (InvalidInputError, StateMismatchError) as exc:
+                    if tree.nodes[node.id].state != "completed":
+                        raise
+                    tree.reject(node.id, "completed response failed output contract")
+                    raise CompletedInvalidAnswer(str(exc)) from exc
+                last_model = model
                 return output
             raise ReasoningContextChanged("background context changed repeatedly before dispatch")
+
+        def model_call(
+            model: dict[str, Any],
+            role: ReasoningRole,
+            payload: dict[str, Any],
+            parent: str | None,
+            final: bool = False,
+        ) -> str:
+            # Reclassify the current node and its current context. The selector
+            # returns only scoped, available, qualified alternatives in rank order.
+            candidates = route_node(role, payload) if route_node else [model]
+            if not candidates:
+                raise CapabilityUnavailableError("No qualified model for this reasoning node")
+            for candidate in candidates[:8]:
+                stopped()
+                try:
+                    return model_call_once(candidate, role, payload, parent, final)
+                except CompletedInvalidAnswer:
+                    emit(
+                        "reasoning.node.invalid_answer",
+                        run_id=run_id,
+                        role=role,
+                        model=candidate["model"],
+                        provider=candidate["provider"],
+                    )
+                    if route_node is None:
+                        raise
+            raise InvalidInputError("No qualified candidate satisfied the node output contract")
 
         def steering_actor() -> Any:
             return (
@@ -798,7 +840,10 @@ class ReasoningInvestigator:
                                 and hypothesis_revisions.get(previous.hypothesis, 0)
                                 < last_model_revision
                             ):
-                                hypotheses[index] = (item, f"{model['provider']}/{model['model']}")
+                                hypotheses[index] = (
+                                    item,
+                                    f"{last_model['provider']}/{last_model['model']}",
+                                )
                                 hypothesis_revisions[item.hypothesis] = last_model_revision
                                 break
                     emit(
@@ -814,7 +859,7 @@ class ReasoningInvestigator:
                 )
                 if len(hypotheses) >= initial_cap:
                     break
-                hypotheses.append((item, f"{model['provider']}/{model['model']}"))
+                hypotheses.append((item, f"{last_model['provider']}/{last_model['model']}"))
                 hypothesis_revisions[item.hypothesis] = last_model_revision
 
         drain_steering()
@@ -1082,7 +1127,9 @@ class ReasoningInvestigator:
                     if normalized in seen or added >= available:
                         continue
                     seen.add(normalized)
-                    hypotheses.append((hypothesis, f"{model['provider']}/{model['model']}"))
+                    hypotheses.append(
+                        (hypothesis, f"{last_model['provider']}/{last_model['model']}")
+                    )
                     hypothesis_revisions[hypothesis.hypothesis] = last_model_revision
                     lineage[hypothesis.hypothesis] = parent
                     added += 1
@@ -1137,7 +1184,7 @@ class ReasoningInvestigator:
             answer,
             usage,
             "stop",
-            synthesis_model["provider"],
+            last_model["provider"],
             invocations,
             tree_path,
             "executed" if tool_calls else "unavailable",

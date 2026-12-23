@@ -126,9 +126,7 @@ def _local_profile(runner: LocalOllamaRunner) -> str:
     )
 
 
-def _candidate_profile(
-    runner: LocalOllamaRunner, rule: RateRule | None, digest: str
-) -> str:
+def _candidate_profile(runner: LocalOllamaRunner, rule: RateRule | None, digest: str) -> str:
     profile = _local_profile(runner)
     if rule is not None and rule.local_variant is not None:
         return content_hash(["ollama-variant-v1", profile, rule.local_variant.public_view(digest)])
@@ -293,16 +291,28 @@ class Discovery:
                 held[provider] = "catalog_unavailable"
         return candidates, held
 
-    def current(self, m: Candidate) -> bool:
+    def current(self, m: Candidate, *, live: bool = False) -> bool:
         try:
             if m.local:
                 if not m.granted:
                     return not m.profile
                 rule = self.policy.rule(m.provider, m.name)
                 self.policy.verify_local_variant(m.name, m.revision)
+                if live:
+                    runner = rule.ollama_runner or DEFAULT_OLLAMA_RUNNER
+                    rows = local_inventory(runner=runner)
+                    if not any(
+                        item.name == m.name and item.revision == m.revision
+                        for item in local_candidates(rows, self.policy, runner=runner)
+                    ):
+                        return False
+                    if runner.device == "gpu" and (m.name, m.revision) not in _resident(runner):
+                        return False
                 return (
                     rule.ollama_manifest_sha256 == m.revision
-                    and _candidate_profile(rule.ollama_runner or DEFAULT_OLLAMA_RUNNER, rule, m.revision)
+                    and _candidate_profile(
+                        rule.ollama_runner or DEFAULT_OLLAMA_RUNNER, rule, m.revision
+                    )
                     == m.profile
                 )
             return (

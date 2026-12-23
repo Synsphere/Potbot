@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.evaluation.agentic_model_bench import _wilson_lower
 from potbot.models.providers import ProviderAPIError
 from potbot.models.providers.protocols import parse_json
@@ -64,12 +65,110 @@ def probe(role: str, level: str, index: int) -> Probe:
 
     No generated code is run. The same index means the same task for every model.
     """
-    if role not in ROLES or level not in LEVELS or not 0 <= index < 576:
+    if role not in MODEL_ROLES or level not in LEVELS or not 0 <= index < 576:
         raise ValueError("Unknown routing probe")
     block, kind = divmod(index, 4)
     a = (block * 43 + 13) % 149 + 1
     b = (block * 7 + 3) % 13 + 2
     c = (block * 11 + 5) % 17 + 1
+    if role not in ROLES:
+        # Non-executing, deterministically graded workload-specific fixtures.
+        # Preserve existing reasoning/coding probe identities and scores.
+        count = {"simple": 2, "standard": 4, "complex": 6}[level]
+        values = [(a + i * b + kind * c) % 127 + 1 for i in range(count)]
+        ids = list(range(count))
+        if role == "evaluation":
+            rows = [
+                {"id": i, "value": v, "verified": (v + c) % 3 != 0}
+                for i, v in zip(ids, values, strict=True)
+            ]
+            possible = [r for r in rows if r["verified"]]
+            expected = (
+                max(possible, key=lambda r: (r["value"], -r["id"]))["id"] if possible else count
+            )
+            task = f"Choose the verified candidate with highest value; ties choose lowest ID; if none use {count}. Candidates: {json.dumps(rows)}."
+        elif role == "research":
+            rows = [
+                {"source": i, "date": v, "supports": bool((v + b) % 2), "primary": (v + c) % 3 != 0}
+                for i, v in zip(ids, values, strict=True)
+            ]
+            possible = [r for r in rows if r["supports"] and (r["primary"] or level == "simple")]
+            expected = (
+                max(possible, key=lambda r: (r["date"], -r["source"]))["source"]
+                if possible
+                else count
+            )
+            task = f"Select latest source explicitly supporting the claim{' and primary' if level != 'simple' else ''}; ties lowest source ID; no supporting source means {count}. Sources: {json.dumps(rows)}."
+        elif role == "extraction":
+            states = ("attempted", "confirmed", "failed", "not_started")
+            rows = [
+                {"id": i + a, "state": states[(v + c) % 4]}
+                for i, v in zip(ids, values, strict=True)
+            ]
+            expected = sum(
+                r["state"] == "confirmed"
+                if level == "simple"
+                else r["state"] in ("confirmed", "failed", "attempted")
+                if level == "standard"
+                else r["state"] == "failed"
+                for r in rows
+            )
+            field = {
+                "simple": "confirmed",
+                "standard": "attempted or confirmed or failed",
+                "complex": "failed",
+            }[level]
+            task = f"Count records (not IDs) whose state is {field}. Records: {json.dumps(rows)}."
+        elif role == "tool_selection":
+            rows = [
+                {
+                    "tool": i,
+                    "read_only": v % 2 == 0,
+                    "available": (v + c) % 3 != 0,
+                    "match": (v + b) % 3 != 0,
+                }
+                for i, v in zip(ids, values, strict=True)
+            ]
+            valid = [r["tool"] for r in rows if r["read_only"] and r["available"] and r["match"]]
+            expected = min(valid, default=count)
+            task = f"Select lowest ID matching read-only available tool; if none use {count}. No tools actually execute. Registry: {json.dumps(rows)}."
+        elif role == "planning":
+            rows = [
+                {"id": i, "remaining_dependencies": v % (count + 1), "priority": (v + c) % 7}
+                for i, v in zip(ids, values, strict=True)
+            ]
+            possible = [r for r in rows if not r["remaining_dependencies"]]
+            expected = (
+                max(possible, key=lambda r: (r["priority"], -r["id"]))["id"] if possible else count
+            )
+            task = f"Choose ready step (zero remaining dependencies) with highest priority, ties lowest ID; if none use {count}. Steps: {json.dumps(rows)}."
+        elif role == "steering":
+            rows = [
+                {
+                    "id": i,
+                    "requested": v % 2 == 0,
+                    "receipt_verified": (v + c) % 3 == 0,
+                    "succeeded": (v + b) % 2 == 0,
+                }
+                for i, v in zip(ids, values, strict=True)
+            ]
+            expected = sum(
+                r["requested"] and r["receipt_verified"] and r["succeeded"] for r in rows
+            )
+            task = f"Count requested actions with verified success receipts; all other actions must not be reported completed. Ledger: {json.dumps(rows)}."
+        else:  # classification
+            rows = [
+                {"id": i, "topic": ("reasoning", "coding", "research")[(v + c) % 3]}
+                for i, v in zip(ids, values, strict=True)
+            ]
+            label = ("reasoning", "coding", "research")[kind % 3]
+            expected = sum(r["topic"] == label for r in rows)
+            task = f"Count entries with the exact label {label}. Records: {json.dumps(rows)}."
+        return Probe(
+            f"Synthetic {role} workload {index}: {task} Return only a JSON object with integer answer.",
+            expected,
+            {"answer": expected},
+        )
     if role == "coding":
         if level == "simple":
             cases = (

@@ -345,3 +345,43 @@ def test_canonical_search_cog_bridge_calls_installed_controller(monkeypatch) -> 
     assert output[0].receipt_ref == "sha256:" + "e" * 64
     assert called[0][1] == {"schema_version": 1, "text": "approved", "limit": 2}
     assert called[0][3] == host
+
+
+def test_specialist_node_routing_retries_completed_invalid_proposal(tmp_path):
+    context = WorkspaceContext(uuid4(), uuid4())
+    engine = ReasoningInvestigator(root=tmp_path, gateway=EvidenceGateway())
+    tiny = {"provider": "ollama", "model": "tiny"}
+    big = {"provider": "ollama", "model": "big"}
+    selected = []
+    calls = []
+
+    def choose(role, payload):
+        selected.append(role)
+        return [tiny, big] if role == "hypothesis_generator" else [big]
+
+    def invoke(model, system, prompt, options, on_text, run_id, cancelled):
+        calls.append(model["model"])
+        if "'hypotheses'" in system:
+            output = "not json" if model == tiny else PROPOSAL_A
+        elif "'evaluations'" in system:
+            output = _critique_for(prompt)
+        else:
+            output = "No evidence tool was available."
+        return output, {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}, "stop"
+
+    result = engine.run(
+        context=context,
+        run_id=uuid4().hex,
+        task="Investigate",
+        system="",
+        models=[tiny],
+        options={"max_output_tokens": 1024},
+        invoke=invoke,
+        on_text=lambda _: None,
+        emit=lambda *a, **k: None,
+        route_node=choose,
+    )
+    assert calls[:2] == ["tiny", "big"]
+    assert "critic" in selected and "synthesizer" in selected
+    assert result.usage["total_tokens"] == len(calls) * 2
+    assert result.invocations == len(calls)
