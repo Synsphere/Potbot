@@ -163,6 +163,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.api.routed_reasoning_cli import main as routed_reasoning_main
 
         return routed_reasoning_main(args[1:])
+    if args and args[0] == "qualification-queue":
+        from potbot.evaluation.qualification_queue import main as queue_main
+
+        return queue_main(args[1:])
     if args and args[0] == "offline-qualifications":
         from potbot.evaluation.offline_model_qualifications import main as qualification_main
 
@@ -224,6 +228,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser("research", help="run configured research and verify cited source evidence")
     commands.add_parser("atomic-graphs", help="inspect and run checked atomic DAG scheduling")
     commands.add_parser("reasoning", help="run and recover checked reasoning investigations")
+    commands.add_parser(
+        "qualification-queue", help="prepare and advance bounded qualification trials"
+    )
     commands.add_parser(
         "offline-qualifications", help="inspect retained offline model qualifications"
     )

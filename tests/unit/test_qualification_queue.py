@@ -1,0 +1,173 @@
+import json
+import unittest
+from dataclasses import replace
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from potbot.domain.errors import InvalidInputError, StateMismatchError
+from potbot.domain.serialization import canonical_json
+from potbot.evaluation.adjudicator_benchmark import AdjudicatorPlan, run_adjudicator
+from potbot.evaluation.agentic_model_bench import Generation, ModelTarget
+from potbot.evaluation.model_adapter_benchmark import AdapterPlan, run_adapter
+from potbot.evaluation.offline_model_qualifications import load_catalogue
+from potbot.evaluation.qualification_queue import Trial, prepare_queue
+
+
+def target(name="qwen3.5:2b", port=8771):
+    return ModelTarget(
+        name.replace(":", "-"),
+        name,
+        "loopback_openai",
+        ("synthesis", "coding", "judge"),
+        "test-pinned",
+        base_url=f"http://127.0.0.1:{port}/v1",
+        tier="small",
+    )
+
+
+class QualificationQueueTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.catalogue = load_catalogue()
+
+    def test_gaps_and_specialist_priority(self):
+        trials = [
+            Trial(target(), "reasoning", "simple"),
+            Trial(target(), "coding", "standard"),
+            Trial(target(), "tool_selection", "simple"),
+            Trial(target(), "extraction", "simple", fixture="document_extraction"),
+            Trial(target(), "adjudication", "standard", width=10),
+        ]
+        report = prepare_queue(trials, self.root, catalogue=self.catalogue)
+        self.assertEqual(
+            [e["role"] for e in report["entries"]],
+            ["extraction", "tool_selection", "adjudication", "coding", "reasoning"],
+        )
+        self.assertEqual(report["next"]["stage"], "screen")
+        judge = next(e for e in report["entries"] if e["role"] == "adjudication")
+        self.assertEqual(judge["command"], "adjudicator-benchmark")
+        self.assertEqual(json.loads(Path(judge["plan"]).read_text())["width"], 10)
+        self.assertFalse(judge["live_graph_qualified"])
+
+    def test_active_or_held_lane_does_not_launch_another_trial(self):
+        a = Trial(target(), "extraction", "simple")
+        b = Trial(target(), "tool_selection", "simple")
+        c = Trial(target(port=8772), "coding", "simple")
+        prepare_queue([a, b, c], self.root, catalogue=[])
+        folder = self.root / a.identity / "screen"
+        folder.mkdir()
+        (folder / "active.lock").touch()
+        report = prepare_queue([a, b, c], self.root, catalogue=[])
+        self.assertEqual(report["entries"][0]["status"], "active_or_unreconciled")
+        self.assertEqual(report["next"]["role"], "coding")
+
+    def test_regrades_journal_not_forged_cached_report(self):
+        t = Trial(target(), "reasoning", "simple")
+        first = prepare_queue([t], self.root, catalogue=[])
+        entry = first["next"]
+        plan = t.plan("screen")
+        self.assertIsInstance(plan, AdapterPlan)
+        cases = dict(plan.cases)
+
+        def generate(model, packet):
+            case = next(c for c in cases.values() if c.prompt == packet.user)
+            ans = (
+                canonical_json(case.structured)
+                if case.structured is not None
+                else str(case.expected)
+            )
+            return Generation(ans, 1, 10, 1, returned_model=model.model, finish_reason="stop")
+
+        screen_dir = Path(entry["output"])
+        run_adapter(plan, screen_dir, generate)
+        (screen_dir / "report.json").write_text('{"adapted_passed": 0, "remaining": 0}')
+        advanced = prepare_queue([t], self.root, catalogue=[])
+        job = advanced["next"]
+        self.assertEqual(job["screen_passed"], 12)
+        self.assertEqual(job["stage"], "qualification")
+        self.assertEqual(json.loads(Path(job["plan"]).read_text())["split"], "qualification")
+        self.assertFalse(job["live_graph_qualified"])
+
+    def test_false_screen_never_advances_and_tampering_rejected(self):
+        t = Trial(target(), "reasoning", "simple")
+        report = prepare_queue([t], self.root, catalogue=[])
+        plan = t.plan("screen")
+        self.assertIsInstance(plan, AdapterPlan)
+
+        def generate(model, packet):
+            return Generation("invalid", 1, 10, 1, returned_model=model.model, finish_reason="stop")
+
+        path = Path(report["next"]["output"])
+        run_adapter(plan, path, generate)
+        (path / "report.json").write_text('{"adapted_passed":12,"remaining":0}')
+        checked = prepare_queue([t], self.root, catalogue=[])
+        self.assertIsNone(checked["next"])
+        self.assertEqual(checked["entries"][0]["status"], "screen_below_gate")
+        manifest = path / "manifest.json"
+        doc = json.loads(manifest.read_text())
+        doc["suite_sha256"] = "0" * 64
+        manifest.write_text(json.dumps(doc))
+        with self.assertRaises(StateMismatchError):
+            prepare_queue([t], self.root, catalogue=[])
+
+    def test_adjudication_screen_regraded_with_exact_width(self):
+        t = Trial(target(), "adjudication", "simple", width=10)
+        job = prepare_queue([t], self.root, catalogue=[])["next"]
+        plan = t.plan("screen")
+        self.assertIsInstance(plan, AdjudicatorPlan)
+        cases = iter(plan.cases)
+
+        def generate(model, packet):
+            c = next(cases)
+            q = c.question
+            ans = canonical_json(q.structured) if q.structured is not None else str(q.expected)
+            return Generation(ans, 1, 10, 1, returned_model=model.model, finish_reason="stop")
+
+        run_adjudicator(plan, Path(job["output"]), generate)
+        result = prepare_queue([t], self.root, catalogue=[])
+        self.assertIsNotNone(result["next"], result["entries"])
+        self.assertEqual(result["next"]["screen_passed"], 12)
+        self.assertEqual(json.loads(Path(result["next"]["plan"]).read_text())["width"], 10)
+        self.assertEqual(result["next"]["stage"], "qualification")
+
+    def test_alias_does_not_duplicate_same_runtime(self):
+        a = Trial(target(), "reasoning", "simple")
+        b = Trial(replace(a.target, id="alias"), "reasoning", "simple")
+        with self.assertRaises(InvalidInputError):
+            prepare_queue([a, b], self.root, catalogue=[])
+
+    def test_qualifying_schema_uses_same_execution_pin(self):
+        t = Trial(target(), "reasoning", "simple")
+        e = prepare_queue([t], self.root, catalogue=[])["next"]
+        plan = t.plan("screen")
+        self.assertIsInstance(plan, AdapterPlan)
+        cases = dict(plan.cases)
+
+        def generate(model, packet):
+            c = next(c for c in cases.values() if c.prompt == packet.user)
+            text = canonical_json(c.structured) if c.structured is not None else str(c.expected)
+            return Generation(text, 1, 10, 1, returned_model=model.model, finish_reason="stop")
+
+        run_adapter(plan, Path(e["output"]), generate, execution_pin="screen-pin")
+        qual = prepare_queue([t], self.root, catalogue=[])["next"]
+        self.assertEqual(qual["screen_execution_pin"], "screen-pin")
+        qp = t.plan("qualification")
+        self.assertIsInstance(qp, AdapterPlan)
+        run_adapter(
+            qp,
+            Path(qual["output"]),
+            lambda model, packet: Generation(
+                "invalid", 1, 1, 1, returned_model=model.model, finish_reason="stop"
+            ),
+            max_new_cases=1,
+            execution_pin="changed",
+        )
+        with self.assertRaises(StateMismatchError):
+            prepare_queue([t], self.root, catalogue=[])
+
+    def test_duplicate_rejected(self):
+        t = Trial(target(), "reasoning", "simple")
+        with self.assertRaises(InvalidInputError):
+            prepare_queue([t, t], self.root, catalogue=[])
