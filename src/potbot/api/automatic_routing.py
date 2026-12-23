@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
-from potbot.domain.model_specialization import MODEL_ROLES
+from potbot.domain.model_specialization import MODEL_ROLES, ModelRequirement
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.routing_discovery import Discovery, benchmark_capacity
 from potbot.evaluation.routing_evidence import (
@@ -376,11 +376,19 @@ class AutomaticRouting:
                 }
         return listing
 
-    def select(self, c: WorkspaceContext, role: str, query: str | None) -> list[Candidate]:
+    def select(
+        self, c: WorkspaceContext, role: str, query: str | None, level: str | None = None
+    ) -> list[Candidate]:
         """Restrict Auto to live deployments with role-specific passing evidence."""
         if c != self.context:
             raise ScopeDeniedError("Automatic model selection is workspace scoped")
-        level = difficulty(query) if query is not None else None
+        if role not in MODEL_ROLES:
+            raise InvalidInputError("Unknown routing specialization")
+        if level is not None:
+            resolved = ModelRequirement(role, level).difficulty
+            level = None if resolved == "auto" else resolved
+        if level is None and query is not None:
+            level = difficulty(query)
         with self.lock:
             if not self.scanned or time.monotonic() - self.scanned > 120:
                 return []
@@ -406,7 +414,13 @@ class AutomaticRouting:
                 result.append(s.model)
         return result
 
-    def select_atomic(self, c: WorkspaceContext, kind: str, query: str) -> list[Candidate]:
+    def select_atomic(
+        self,
+        c: WorkspaceContext,
+        kind: str,
+        query: str,
+        requirement: ModelRequirement | None = None,
+    ) -> list[Candidate]:
         """Qualified shortlist for a typed atomic model step; grants no tool authority."""
         from potbot.controller.atomic_tasks import atomic_specialization
 
@@ -414,5 +428,13 @@ class AutomaticRouting:
         if c != self.context:
             raise ScopeDeniedError("Automatic model selection is workspace scoped")
         if role is None:
+            if requirement is not None:
+                raise InvalidInputError(
+                    "Deterministic or admitted-tool leaves cannot request model routing"
+                )
             return []
-        return self.select(c, role, query)
+        if requirement is None:
+            return self.select(c, role, query)
+        requested = requirement.resolved(role)
+        assert requested.specialization is not None
+        return self.select(c, requested.specialization, query, requested.difficulty)

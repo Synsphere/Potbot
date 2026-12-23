@@ -69,6 +69,11 @@ def step_scope(plan: dict[str, Any], phase: int) -> dict[str, Any]:
         if workflow or (check and phase == 2)
         else content_hash(plan["task"]),
         "role": stage["role"],
+        **(
+            {"model_requirement": stage["model_requirement"]}
+            if "model_requirement" in stage
+            else {}
+        ),
         "check_kind": check,
         "research_kinds": kinds,
         "constraints_sha256": content_hash(plan["constraints"]),

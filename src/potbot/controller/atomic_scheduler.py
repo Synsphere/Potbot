@@ -143,6 +143,7 @@ class AtomicAdmissionPlanner:
                 or proposal.task_id in self._admitted
             ):
                 raise InvalidInputError("unknown, duplicate or previously admitted leaf")
+            self.graph.leaf_requirement(proposal.task_id, binding.operation.name)
             check_cog_input(binding.signature, proposal.value)
             from potbot.domain.serialization import canonical_json
 

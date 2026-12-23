@@ -192,6 +192,7 @@ def application_migrations(*, lineage: str = "main") -> tuple[SchemaMigration, .
         (69, "automatic_routing_schema"),
         (70, "workflow_route_schema"),
         (71, "specialist_role_schema"),
+        (72, "step_model_requirements_schema"),
     ):
         module = import_module(f"potbot.persistence.{module_name}")
         migrations.append(

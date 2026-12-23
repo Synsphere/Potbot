@@ -178,7 +178,9 @@ def _stage(
     by_id = {item["policy_id"]: item for item in profiles}
     options = choice["candidates"]
     _require(choice["selected_policy_id"] == policy and isinstance(options, list))
-    _require(2 <= len(options) == len(by_id) == len(profiles))
+    _require(
+        (1 if "model_requirement" in choice else 2) <= len(options) == len(by_id) == len(profiles)
+    )
     eligible: list[dict[str, Any]] = []
     # The history SQL sorts alternatives by policy ID. Only the original
     # shortlist retains the operator's order, including a displaced primary.
@@ -205,13 +207,27 @@ def _stage(
     else:
         stage["reason"] = "unrecorded"
     if stage["reason"] == "qualified_specialization":
-        from potbot.domain.model_specialization import node_roles
+        from potbot.domain.model_specialization import ModelRequirement, node_roles
         from potbot.evaluation.routing_probes import LEVELS
 
         qualified = choice.get("qualification")
         _require(isinstance(qualified, dict))
         _require(set(qualified) == {"specialization", "difficulty", "ordered_policy_ids"})
-        _require(qualified["specialization"] == node_roles(role)[0])
+        requirement = (
+            ModelRequirement.parse(choice["model_requirement"])
+            if "model_requirement" in choice
+            else None
+        )
+        _require(
+            qualified["specialization"]
+            == (requirement.specialization if requirement is not None else node_roles(role)[0])
+        )
+        if requirement is not None:
+            _require(
+                requirement.difficulty == "auto"
+                or qualified["difficulty"] == requirement.difficulty
+            )
+            stage["model_requirement"] = requirement.to_dict()
         _require(qualified["difficulty"] in LEVELS)
         order = qualified["ordered_policy_ids"]
         _require(isinstance(order, list) and 1 <= len(order) <= len(eligible))

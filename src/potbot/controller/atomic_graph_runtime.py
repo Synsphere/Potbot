@@ -91,6 +91,11 @@ class AtomicGraphService:
                 "dependencies": list(n.depends_on),
                 "state": n.state,
                 "operation": n.operation,
+                **(
+                    {"model_requirement": n.model_requirement.to_dict()}
+                    if n.model_requirement is not None
+                    else {}
+                ),
             }
             for n in planner.graph.nodes.values()
         ]

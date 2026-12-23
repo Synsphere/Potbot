@@ -40,7 +40,7 @@ def register_checked_reasoning_routes(
     workspace_id: UUID,
     authorize_setup: Callable[[str | None], None],
     *,
-    qualify: Callable[[WorkspaceContext, str, str], list[Candidate]] | None = None,
+    qualify: Callable[..., list[Candidate]] | None = None,
 ) -> None:
     service = RoutedReasoning(database, qualify=qualify)
 

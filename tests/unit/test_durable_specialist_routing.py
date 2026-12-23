@@ -83,7 +83,7 @@ def test_cross_provider_alternative_cannot_change_workload():
 
 
 def test_new_migration_keeps_old_role_and_existing_effective_key_fence():
-    migration = application_migrations()[-1]
+    migration = next(m for m in application_migrations() if m.version == 71)
     assert migration.version == 71
     sql = migration.statements[0]
     assert "ordered_role='critic' AND p.manifest->>'role'='evaluation'" in sql

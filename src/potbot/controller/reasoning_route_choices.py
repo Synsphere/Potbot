@@ -18,7 +18,7 @@ from potbot.controller.reasoning_step_selection import (
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.model_routing import bind_route_request
-from potbot.domain.model_specialization import node_roles
+from potbot.domain.model_specialization import stage_requirement, stage_specializations
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.routing_evidence import Candidate
@@ -77,8 +77,8 @@ def split_route_choices(plan: object) -> tuple[object, dict[str, list[dict[str, 
             if spec.job_type == "model.generate" and (
                 len(spec.selected_models) != 1
                 or len(primary.selected_models) != 1
-                or spec.selected_models[0]["role"] not in node_roles(stage["role"])
-                or primary.selected_models[0]["role"] not in node_roles(stage["role"])
+                or spec.selected_models[0]["role"] not in stage_specializations(stage)
+                or primary.selected_models[0]["role"] not in stage_specializations(stage)
                 or spec.input != primary.input
             ):
                 raise InvalidInputError(
@@ -209,7 +209,7 @@ def select_stage_routes(
     plan: dict[str, Any],
     choices: dict[str, list[dict[str, Any]]],
     *,
-    qualify: Callable[[WorkspaceContext, str, str], list[Candidate]] | None = None,
+    qualify: Callable[..., list[Candidate]] | None = None,
 ) -> dict[str, Any]:
     """Select once from the caller's ordered admitted policies. Later fences still apply."""
     from potbot.controller.model_route_bindings import compile_route_request
@@ -218,9 +218,19 @@ def select_stage_routes(
     facts = {k: plan[k] for k in ("task", "constraints", "evidence")} | {"context": {}}
     for phase, stage in enumerate(plan["stages"]):
         role = stage["role"]
-        if role not in choices:
+        requirement = stage_requirement(stage)
+        if role not in choices and requirement is None:
             continue
-        options = [{"policy_id": stage["policy_id"], "request": stage["request"]}, *choices[role]]
+        if requirement is not None and (
+            qualify is None or stage["request"]["job_type"] != "model.generate"
+        ):
+            raise StateMismatchError(
+                "Explicit step requirements need enabled qualified model generation"
+            )
+        options = [
+            {"policy_id": stage["policy_id"], "request": stage["request"]},
+            *choices.get(role, []),
+        ]
         rows = conn.execute(
             "SELECT p.id,p.epoch,p.manifest,p.manifest_sha256,p.reviewer_id,p.stage,r.recipe,"
             "active.id AS review_id,v.evidence_sha256 AS review_evidence_sha256,"
@@ -242,7 +252,7 @@ def select_stage_routes(
         for option in options:
             row = policies[option["policy_id"]]
             manifest, recipe = row["manifest"], row["recipe"]
-            if manifest["role"] not in node_roles(role) or recipe["role"] != role:
+            if manifest["role"] not in stage_specializations(stage) or recipe["role"] != role:
                 raise StateMismatchError("A stage alternative has a different reasoning role")
             scopes.add(
                 (
@@ -296,7 +306,7 @@ def select_stage_routes(
         selection: dict[str, Any] = {"candidates": candidates}
         scope = step_scope(plan, phase)
         if qualify is not None and stage["request"]["job_type"] == "model.generate":
-            specialization = node_roles(role)[0]
+            specialization = stage_specializations(stage)[0]
             query = canonical_json(
                 {
                     "role": role,
@@ -305,7 +315,16 @@ def select_stage_routes(
                     "evidence": plan["evidence"],
                 }
             )
-            ranked = qualify(actor, specialization, query)
+            level = (
+                difficulty(query)
+                if requirement is None or requirement.difficulty == "auto"
+                else requirement.difficulty
+            )
+            ranked = (
+                qualify(actor, specialization, query)
+                if requirement is None
+                else qualify(actor, specialization, query, level)
+            )
             ordered = qualified_policy_order(options, eligible_ids, ranked, specialization)
             if not ordered:
                 raise StateMismatchError(
@@ -316,9 +335,11 @@ def select_stage_routes(
             selected_id = ordered[0]
             selection["qualification"] = {
                 "specialization": specialization,
-                "difficulty": difficulty(query),
+                "difficulty": level,
                 "ordered_policy_ids": ordered,
             }
+            if requirement is not None:
+                selection["model_requirement"] = requirement.to_dict()
             grades = recent_grades(
                 conn, actor, UUID(stage["request"]["episode_id"]), phase, scope, eligible_ids
             )

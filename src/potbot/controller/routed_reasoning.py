@@ -29,7 +29,7 @@ from potbot.domain.errors import (
     StateMismatchError,
 )
 from potbot.domain.model_routing import bind_route_request
-from potbot.domain.model_specialization import node_roles
+from potbot.domain.model_specialization import stage_requirement, stage_specializations
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.routing_evidence import Candidate
@@ -82,10 +82,15 @@ def _plan(value: object) -> tuple[dict[str, Any], UUID, dict[str, Any] | None]:
     for role, stage in zip(ROLES, stages, strict=True):
         if (
             not isinstance(stage, dict)
-            or set(stage) != {"role", "policy_id", "request"}
+            or not {"role", "policy_id", "request"}
+            <= set(stage)
+            <= {"role", "policy_id", "request", "model_requirement"}
             or stage["role"] != role
         ):
             raise InvalidInputError("Stage differs from its declared reasoning role")
+        required = stage_requirement(stage)
+        if required is not None:
+            stage["model_requirement"] = required.to_dict()
         policies.add(canonical_uuid(stage["policy_id"]))
         spec = parse_request(stage["request"])
         stage["request"] = spec.to_dict()
@@ -107,7 +112,7 @@ class RoutedReasoning:
         database: Database,
         *,
         research: ResearchWorkbench | None = None,
-        qualify: Callable[[WorkspaceContext, str, str], list[Candidate]] | None = None,
+        qualify: Callable[..., list[Candidate]] | None = None,
     ) -> None:
         if research is not None and research.database is not database:
             raise ScopeDeniedError("Citation reader belongs to a different database")
@@ -254,7 +259,8 @@ class RoutedReasoning:
             raise InvalidInputError("Routed reasoning requires a run UUID")
         submitted, choices, choice_hash = split_route_choices(plan)
         selected, episode_id, citations = _plan(submitted)
-        if "workflow_step" in selected and choice_hash is None:
+        explicit = any("model_requirement" in stage for stage in selected["stages"])
+        if ("workflow_step" in selected or explicit) and choice_hash is None:
             choice_hash = content_hash(plan)
         with self.database.transaction(actor) as conn:
             # Serialize repeated starts even before a row exists. The task and
@@ -296,7 +302,7 @@ class RoutedReasoning:
                 ]
 
             selection = None
-            if choices or "workflow_step" in selected:
+            if choices or "workflow_step" in selected or explicit:
                 selection = {
                     "request_sha256": choice_hash,
                     "stages": select_stage_routes(
@@ -317,7 +323,7 @@ class RoutedReasoning:
                         actor.workspace_id,
                         actor.principal_id,
                         stage["policy_id"],
-                        list(node_roles(stage["role"])),
+                        list(stage_specializations(stage)),
                     ),
                 ).fetchone()
                 if policy is None:

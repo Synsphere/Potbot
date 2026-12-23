@@ -6,10 +6,11 @@ be admitted as executable leaves. This module performs no I/O or tool dispatch.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from potbot.domain.errors import InvalidInputError
+from potbot.domain.model_specialization import ModelRequirement
 
 ExecutionClass = Literal["deterministic", "admitted_cog", "model_classifier", "reasoning"]
 
@@ -111,6 +112,7 @@ class TaskNode:
     operation: str | None = None
     depends_on: tuple[str, ...] = ()
     state: Literal["needs_decomposition", "ready", "blocked"] = "needs_decomposition"
+    model_requirement: ModelRequirement | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,6 +157,8 @@ class TaskGraph:
         self,
         task_id: str,
         children: tuple[tuple[str, str, tuple[str, ...]], ...],
+        *,
+        model_requirements: dict[str, ModelRequirement] | None = None,
     ) -> None:
         """Replace one unplanned node with multiple smaller owned sub-tasks.
 
@@ -168,6 +172,11 @@ class TaskGraph:
             raise InvalidInputError("decomposition reached its depth or branching limit")
         if len(self.nodes) + len(children) > self.max_nodes:
             raise InvalidInputError("graph node bound exceeded")
+        requirements = model_requirements if model_requirements is not None else {}
+        if not isinstance(requirements, dict) or any(
+            not isinstance(v, ModelRequirement) for v in requirements.values()
+        ):
+            raise InvalidInputError("Atomic model requirements must be typed")
         known = set(self.nodes)
         proposed: dict[str, TaskNode] = {}
         for name, description, dependencies in children:
@@ -187,8 +196,15 @@ class TaskGraph:
             ):
                 raise InvalidInputError("invalid or duplicate decomposition node")
             proposed[name] = TaskNode(
-                name, description, parent.task_id, parent.depth + 1, depends_on=dependencies
+                name,
+                description,
+                parent.task_id,
+                parent.depth + 1,
+                depends_on=dependencies,
+                model_requirement=requirements.get(name),
             )
+        if not set(requirements) <= set(proposed):
+            raise InvalidInputError("Atomic model requirement must name a proposed child")
         allowed = known | set(proposed)
         for node in proposed.values():
             if node.task_id in node.depends_on or len(set(node.depends_on)) != len(node.depends_on):
@@ -221,7 +237,33 @@ class TaskGraph:
             parent.parent_id,
             parent.depth,
             state="blocked",
+            model_requirement=parent.model_requirement,
         )
+
+    def set_model_requirement(self, task_id: str, requirement: ModelRequirement) -> None:
+        """An owner can declare a model requirement only before admission."""
+        node = self.nodes.get(task_id)
+        if (
+            node is None
+            or node.state != "needs_decomposition"
+            or node.operation
+            or not isinstance(requirement, ModelRequirement)
+        ):
+            raise InvalidInputError("Model requirements can only change before leaf admission")
+        self.nodes[task_id] = replace(node, model_requirement=requirement)
+
+    def leaf_requirement(self, task_id: str, operation: str) -> ModelRequirement | None:
+        node = self.nodes.get(task_id)
+        if node is None:
+            raise InvalidInputError("Unknown atomic leaf")
+        if node.model_requirement is None:
+            return None
+        default = atomic_specialization(operation)
+        if default is None:
+            raise InvalidInputError(
+                "Deterministic or admitted-tool leaves cannot request model routing"
+            )
+        return node.model_requirement.resolved(default)
 
     def admit_leaf(
         self,
@@ -249,6 +291,7 @@ class TaskGraph:
             operation.name,
             node.depends_on,
             "ready",
+            self.leaf_requirement(task_id, operation.name),
         )
 
     def unresolved(self) -> tuple[str, ...]:

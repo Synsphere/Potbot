@@ -1173,3 +1173,17 @@ def test_runner_config_cannot_change_host_or_cpu_binding(raw):
     data["rules"][0]["ollama_runner"] = raw
     with pytest.raises(InvalidInputError):
         HostedPolicy.from_dict(data)
+
+
+def test_explicit_difficulty_overrides_prompt_estimate(rig, monkeypatch):
+    service, start = rig
+    router = start()
+    router.scanned = time.monotonic()
+    router.scores = [
+        Score(TINY, "reasoning", "simple", 60, total=sample_size(60), passed=sample_size(60)),
+        Score(BIG, "reasoning", "complex", 60, total=sample_size(60), passed=sample_size(60)),
+    ]
+    monkeypatch.setattr(router, "_current", lambda: True)
+    monkeypatch.setattr(router.discovery, "current", lambda model, **kw: True)
+    assert router.select(ACTOR, "reasoning", "short") == [TINY]
+    assert router.select(ACTOR, "reasoning", "short", "difficult") == [BIG]
