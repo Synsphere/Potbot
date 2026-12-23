@@ -7,6 +7,7 @@ qualification is claimed.
 import json
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from dataclasses import replace
 from threading import Barrier
 from uuid import UUID, uuid4
 
@@ -20,6 +21,8 @@ from potbot.controller.operation_workbench import OperationWorkbench
 from potbot.controller.routed_reasoning import RoutedReasoning
 from potbot.domain.errors import RevisionConflictError, ScopeDeniedError, StateMismatchError
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.routing_evidence import Candidate
+from potbot.models.hosted_policy import RateRule
 from scripts import benchmark_home_rechecks
 from tests.integration import test_hosted_gateway as mock
 from tests.integration.test_model_route_bindings import accept
@@ -44,6 +47,15 @@ def routed(app_env):
     value = hosted(app_env)
     try:
         value.env = app_env
+        # Keep both synthetic model grants in the same immutable fixture policy.
+        value.policy = replace(
+            value.policy,
+            rules=(
+                *value.policy.rules,
+                RateRule("openai", "fixture-backup", 1000000, 2000000, protocol="chat_completions"),
+            ),
+        )
+        value.gateway.policy = value.policy
         value.routing = ModelRoutingService(app_env.db)
         value.review_service = ModelRoutingService(app_env.other_db)
         value.reviewer = peer(app_env)
@@ -52,6 +64,11 @@ def routed(app_env):
             connection.execute(
                 "INSERT INTO model_catalog(workspace_id,id,canonical_model,role)"
                 " VALUES(%s,%s,'fixture-model','reasoning')",
+                (value.actor.workspace_id, uuid4()),
+            )
+            connection.execute(
+                "INSERT INTO model_catalog(workspace_id,id,canonical_model,role)"
+                " VALUES(%s,%s,'fixture-backup','reasoning')",
                 (value.actor.workspace_id, uuid4()),
             )
         operation_id = next(
@@ -563,3 +580,108 @@ def test_routed_reasoning_cli_requires_scope_and_resumes_checked_worker(
     assert len(token_reads) == 2
     assert routed.runner.run_once(routed.actor, "after-cli-interruption") is None
     assert routed.requests == [] and effects(routed)["reservations"] == 0
+
+
+@pytest.mark.parametrize("lost", [False, True])
+def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
+    routed, monkeypatch, lost
+):
+    first, backup = ("fixture-model", "fixture-backup")
+    plan = deepcopy(routed.plan)
+    initial = plan["stages"][0]
+    request = deepcopy(initial["request"])
+    request["selected_models"][0]["model"] = backup
+    catalogue = OperationWorkbench(routed.env.db).catalogue.list(routed.actor)["items"]
+    operation = next(item["id"] for item in catalogue if item["reference"] == "model:" + backup)
+    baseline = {
+        "operation_id": operation,
+        "runtime_identity_sha256": "a" * 64,
+        "executor": {
+            "job_type": "model.generate",
+            "selected_models": request["selected_models"],
+            "input": {},
+        },
+    }
+    baseline["runtime_identity_sha256"] = worker_admission_identity(
+        baseline, {"policySha256": routed.policy.fingerprint}
+    )
+    recipe = {
+        "schema": "potbot-route-prompt-recipe/v1",
+        "model": backup,
+        "role": ROLES[0],
+        "variant": "model_role",
+        "output_contract": "json_object_v1",
+    }
+    routed.policy_id = uuid4()
+    routed.routing.create(
+        routed.actor,
+        routed.policy_id,
+        reviewer_id=routed.reviewer.principal_id,
+        role="reasoning",
+        atomic_kind=ROLES[0],
+        baseline=baseline,
+        candidate={**baseline, "runtime_identity_sha256": "b" * 64},
+        prompt_contract_sha256=content_hash(recipe),
+        evaluation_plan_sha256="e" * 64,
+    )
+    routed.routing.configure_prompt(routed.actor, routed.policy_id, recipe)
+    accept(routed)
+    routed.routing.transition(routed.actor, routed.policy_id, expected_epoch=1, stage="shadow")
+    initial["fallbacks"] = [{"policy_id": str(routed.policy_id), "request": request}]
+    candidates = [
+        Candidate("openai", first, "a" * 64, ("reasoning",)),
+        Candidate("openai", backup, "b" * 64, ("reasoning",)),
+    ]
+
+    def select(*_):
+        return candidates
+
+    service = RoutedReasoning(routed.env.db, qualify=select)
+    run = uuid4()
+    service.start(routed.actor, run, plan)
+
+    def advance():
+        # Reconstruct the controller on every turn, to prove durable selection.
+        return RoutedReasoning(routed.env.db, qualify=select).advance(
+            routed.actor, run, setup_token=TOKEN
+        )
+
+    wire = mock.wire
+    if lost:
+
+        def lose(req):
+            raise httpx.ReadError("Synthetic lost response", request=req)
+
+        routed.callbacks.before_response = lose
+    else:
+
+        def response():
+            if len(routed.requests) == 1:
+                return wire(("{broken",))
+            return wire((json.dumps(PROPOSALS),)).replace(b"fixture-model", b"fixture-backup")
+
+        monkeypatch.setattr(mock, "wire", response)
+
+    first_allocated = advance()
+    _worker(routed, "succeeded")
+    advance()
+    _worker(routed, "indeterminate" if lost else "succeeded")
+    next_state = advance()
+    if lost:
+        assert next_state["state"] == "blocked"
+        assert len(routed.requests) == 1
+        assert effects(routed)["usage"] == 0
+        return
+    assert next_state["state"] == "active" and next_state["stage_index"] == 0
+    assert next_state["active_policy_id"] == str(routed.policy_id)
+    assert next_state["decision_id"] != first_allocated["decision_id"]
+    assert advance() == next_state
+    _worker(routed, "succeeded")
+    advance()
+    _worker(routed, "succeeded")
+    adopted = advance()
+    assert adopted["stage_index"] == 1
+    assert adopted["completed"][0]["decision_id"] == next_state["decision_id"]
+    assert effects(routed)["usage"] == 2 and len(routed.requests) == 2
+    with routed.env.db.transaction(routed.actor) as conn:
+        assert conn.execute("SELECT count(*) AS n FROM model_route_decisions").fetchone()["n"] == 2

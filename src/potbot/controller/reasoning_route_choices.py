@@ -22,6 +22,7 @@ from potbot.domain.model_specialization import stage_requirement, stage_speciali
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.routing_evidence import Candidate
+from potbot.evaluation.routing_portable_receipts import route_runtime_identity
 from potbot.evaluation.routing_probes import difficulty
 from potbot.models.prompt_compiler import CHECKED_FACTS_PREPARED
 from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
@@ -333,6 +334,38 @@ def select_stage_routes(
             # Lightweight-first by benchmark order. The immutable plan retains the
             # selected review and ordinary runtime validation; no retry authority.
             selected_id = ordered[0]
+            # Bind each named candidate to the exact qualifying runtime, not merely its tag.
+            runtime_pins = {}
+            for option in options:
+                pid = option["policy_id"]
+                if pid not in ordered:
+                    continue
+                model = option["request"]["selected_models"][0]
+                matches = {
+                    route_runtime_identity(actor, item)
+                    for item in ranked
+                    if item.granted
+                    and specialization in item.roles
+                    and (item.provider, item.name) == (model["provider"], model["model"])
+                }
+                if len(matches) != 1:
+                    raise StateMismatchError("Qualified stage runtime is ambiguous")
+                runtime_pins[pid] = matches.pop()
+            selection["runtime_pins"] = runtime_pins
+            # Only plain model-only siblings with the same prompt/context contract
+            # can be repeated after confirmed invalid output.
+            first_recipe = policies[selected_id]["recipe"]
+            if not first_recipe.get("context_profile") and not first_recipe.get("protected_study"):
+                selection["fallback_requests"] = [
+                    option
+                    for pid in ordered[1:]
+                    for option in options
+                    if option["policy_id"] == pid
+                    and not policies[pid]["recipe"].get("context_profile")
+                    and not policies[pid]["recipe"].get("protected_study")
+                    and policies[pid]["recipe"]["variant"] == first_recipe["variant"]
+                    and runtime_pins[pid] != runtime_pins[selected_id]
+                ]
             selection["qualification"] = {
                 "specialization": specialization,
                 "difficulty": level,

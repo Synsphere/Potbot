@@ -143,7 +143,7 @@ def test_atomic_selector_passes_explicit_role_and_difficulty_not_inferred():
 
 
 def test_new_stage_guard_retains_existing_execution_fence():
-    migration = application_migrations()[-1]
+    migration = next(m for m in application_migrations() if m.version == 72)
     assert migration.version == 72
     sql = migration.statements[0]
     assert "model_requirement" in sql and "specialization" in sql

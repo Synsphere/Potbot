@@ -9,7 +9,10 @@ from typing import Any
 from uuid import UUID
 
 from potbot.controller.checked_reasoning import CheckedReasoning
-from potbot.controller.model_reasoning_results import ReasoningFactCheckError
+from potbot.controller.model_reasoning_results import (
+    InvalidCompletedReasoningOutput,
+    ReasoningFactCheckError,
+)
 from potbot.controller.model_route_bindings import compile_route_request
 from potbot.controller.reasoning_route_choices import select_stage_routes, split_route_choices
 from potbot.controller.reasoning_step_selection import workflow_identity
@@ -33,6 +36,7 @@ from potbot.domain.model_specialization import stage_requirement, stage_speciali
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.routing_evidence import Candidate
+from potbot.evaluation.routing_portable_receipts import route_runtime_identity
 from potbot.models.reasoning_fact_check import fact_check
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 from potbot.persistence.database import Database
@@ -128,7 +132,8 @@ class RoutedReasoning:
         if not isinstance(run_id, UUID):
             raise InvalidInputError("Routed reasoning requires a run UUID")
         row = conn.execute(
-            "SELECT r.*, d.id AS decision_id,d.check_job_id,d.job_id,"
+            "SELECT r.*,routed_reasoning_effective_stage(r,r.stage_index) AS effective_stage,"
+            "d.id AS decision_id,d.check_job_id,d.job_id,"
             "(d.allocation_key LIKE '%%:retry') IS TRUE AS is_retry,"
             "routed_reasoning_output_limited(d) AS output_limited,"
             "g.constraints AS operator_constraints,"
@@ -137,10 +142,10 @@ class RoutedReasoning:
             "ON e.workspace_id=r.workspace_id AND e.id=r.episode_id "
             "LEFT JOIN model_route_decisions d ON d.workspace_id=r.workspace_id "
             "AND d.principal_id=r.principal_id "
-            "AND d.policy_id::text=(r.plan->'stages'->r.stage_index->>'policy_id') "
+            "AND d.policy_id::text=(routed_reasoning_effective_stage(r,r.stage_index)->>'policy_id') "
             "AND d.allocation_key=routed_reasoning_effective_key("
             "r.workspace_id,r.principal_id,r.id,r.stage_index,"
-            "r.plan->'stages'->r.stage_index->>'policy_id') "
+            "routed_reasoning_effective_stage(r,r.stage_index)->>'policy_id') "
             "LEFT JOIN routed_reasoning_guidance g ON g.workspace_id=r.workspace_id "
             "AND g.principal_id=r.principal_id AND g.run_id=r.id AND g.stage_index=r.stage_index "
             "WHERE r.workspace_id=%s AND r.principal_id=%s AND r.id=%s"
@@ -174,6 +179,11 @@ class RoutedReasoning:
             "job_id": str(row["job_id"]) if row["job_id"] else None,
             "error_code": row["error_code"],
             "completed": row["results"],
+            **(
+                {"active_policy_id": row["effective_stage"]["policy_id"]}
+                if row.get("effective_stage")
+                else {}
+            ),
             **({"token_limit": token_limit} if token_limit is not None else {}),
             **(
                 {
@@ -187,7 +197,12 @@ class RoutedReasoning:
                 else {}
             ),
             **(
-                {"model_choices": row["route_choices"]["stages"]}
+                {
+                    "model_choices": {
+                        role: {k: v for k, v in choice.items() if k != "fallback_requests"}
+                        for role, choice in row["route_choices"]["stages"].items()
+                    }
+                }
                 if row.get("route_choices")
                 else {}
             ),
@@ -442,6 +457,73 @@ class RoutedReasoning:
             context["output_limit_retry"] = True
         return _facts(row["plan"], context)
 
+    @staticmethod
+    def _stage(row: dict[str, Any]) -> dict[str, Any]:
+        return row.get("effective_stage") or row["plan"]["stages"][row["stage_index"]]
+
+    @staticmethod
+    def _choice(row: dict[str, Any]) -> dict[str, Any]:
+        return ((row.get("route_choices") or {}).get("stages") or {}).get(
+            ROLES[row["stage_index"]], {}
+        )
+
+    def _runtime_current(
+        self, actor: WorkspaceContext, row: dict[str, Any], stage: dict[str, Any]
+    ) -> bool:
+        choice = self._choice(row)
+        qualification = choice.get("qualification")
+        if not qualification:
+            return True
+        pins = choice.get("runtime_pins", {})
+        pin = pins.get(stage["policy_id"])
+        if self.qualify is None or pin is None:
+            return False
+        facts = self._next_facts(actor, row)
+        query = canonical_json({"role": stage["role"], **facts})
+        role, level = qualification["specialization"], qualification["difficulty"]
+        selected = stage["request"]["selected_models"][0]
+        return any(
+            candidate.granted
+            and role in candidate.roles
+            and (candidate.provider, candidate.name) == (selected["provider"], selected["model"])
+            and route_runtime_identity(actor, candidate) == pin
+            for candidate in self.qualify(actor, role, query, level)
+        )
+
+    def _try_fallback(
+        self, actor: WorkspaceContext, row: dict[str, Any], setup_token: str
+    ) -> dict[str, Any] | None:
+        # A DB guard independently requires a settled, confirmed model-only
+        # predecessor. Never use this path for a lost response or tool job.
+        choice = self._choice(row)
+        order = (choice.get("qualification") or {}).get("ordered_policy_ids", [])
+        current = self._stage(row)
+        if current["policy_id"] not in order:
+            return None
+        remaining = order[order.index(current["policy_id"]) + 1 :]
+        if not remaining or not choice.get("fallback_requests") or row.get("decision_id") is None:
+            return None
+        with self.database.transaction(actor) as conn:
+            confirmation = conn.execute(
+                "SELECT routed_reasoning_cascade_confirmed(d) AS confirmed "
+                "FROM model_route_decisions d WHERE workspace_id=%s AND principal_id=%s AND id=%s",
+                (actor.workspace_id, actor.principal_id, row["decision_id"]),
+            ).fetchone()
+        if not confirmation or confirmation["confirmed"] is not True:
+            return None
+        options = {item["policy_id"]: item for item in choice.get("fallback_requests", [])}
+        for policy in remaining:
+            if policy not in options or choice["runtime_pins"].get(policy) == choice[
+                "runtime_pins"
+            ].get(current["policy_id"]):
+                continue
+            stage = {**current, **options[policy]}
+            if not self._runtime_current(actor, row, stage):
+                continue
+            self._begin(actor, row, setup_token, retry=False, stage=stage)
+            return self.inspect(actor, row["id"])
+        return None
+
     def _begin(
         self,
         actor: WorkspaceContext,
@@ -449,16 +531,20 @@ class RoutedReasoning:
         setup_token: str,
         *,
         retry: bool,
+        stage: dict[str, Any] | None = None,
     ) -> None:
         stage_index = row["stage_index"]
-        stage = row["plan"]["stages"][stage_index]
+        stage = stage or self._stage(row)
+        if not self._runtime_current(actor, row, stage):
+            raise StateMismatchError("The qualifying runtime is no longer current")
+
         self.checked.begin(
             actor,
             UUID(stage["policy_id"]),
             _key(row["id"], stage_index, retry=retry),
             role=stage["role"],
             request=stage["request"],
-            facts=self._next_facts(actor, row, retry=retry),
+            facts=self._next_facts(actor, {**row, "is_retry": retry}, retry=retry),
             setup_token=setup_token,
         )
 
@@ -480,7 +566,8 @@ class RoutedReasoning:
                 "WHERE workspace_id=%s AND principal_id=%s AND id=%s "
                 "AND state='active' AND stage_index=%s "
                 "AND routed_reasoning_effective_key(workspace_id,principal_id,id,stage_index,"
-                "plan->'stages'->stage_index->>'policy_id')=%s",
+                "routed_reasoning_effective_stage(routed_reasoning_runs,stage_index)->>'policy_id')=%s "
+                "AND routed_reasoning_effective_stage(routed_reasoning_runs,stage_index)->>'policy_id'=%s",
                 (
                     error,
                     actor.workspace_id,
@@ -488,6 +575,7 @@ class RoutedReasoning:
                     row["id"],
                     row["stage_index"],
                     _key(row["id"], row["stage_index"], retry=row["is_retry"]),
+                    self._stage(row)["policy_id"],
                 ),
             )
             view = self._view(self._read(conn, actor, row["id"]))
@@ -552,13 +640,27 @@ class RoutedReasoning:
                 self._begin(actor, row, setup_token, retry=row["is_retry"])
             elif status["state"] == "checked" and decision_id is not None:
                 self._check_facts(actor, row, decision_id)
+                if not self._runtime_current(actor, row, self._stage(row)):
+                    return self._close(actor, row, "route_unavailable")
                 self.checked.launch(actor, decision_id, setup_token=setup_token)
             elif status["state"] == "succeeded" and decision_id is not None:
                 try:
                     self._check_facts(actor, row, decision_id)
                     answer = self.checked.result(actor, decision_id)
                 except ReasoningFactCheckError:
-                    return self._close(actor, row, "answer_check_failed")
+                    fallback = self._try_fallback(actor, row, setup_token)
+                    return (
+                        fallback
+                        if fallback is not None
+                        else self._close(actor, row, "answer_check_failed")
+                    )
+                except InvalidCompletedReasoningOutput:
+                    fallback = self._try_fallback(actor, row, setup_token)
+                    return (
+                        fallback
+                        if fallback is not None
+                        else self._close(actor, row, "invalid_result")
+                    )
                 except (InvalidInputError, StateMismatchError, ScopeDeniedError):
                     return self._close(actor, row, "invalid_result")
                 return self._adopt(actor, row, answer)
@@ -572,6 +674,9 @@ class RoutedReasoning:
                     ):
                         return self._view(current)
                     if current["output_limited"]:
+                        fallback = self._try_fallback(actor, current, setup_token)
+                        if fallback is not None:
+                            return fallback
                         if current["is_retry"]:
                             return self._view(current)
                         self._begin(actor, current, setup_token, retry=True)

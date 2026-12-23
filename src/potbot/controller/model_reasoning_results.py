@@ -87,6 +87,10 @@ def native_reasoning_deployment(
     return spec
 
 
+class InvalidCompletedReasoningOutput(InvalidInputError):
+    """A confirmed, provenance-checked model reply failed its role contract."""
+
+
 class ReasoningFactCheckError(StateMismatchError):
     """The retained structured synthesis did not match the frozen facts."""
 
@@ -172,6 +176,10 @@ class ModelReasoningResultReader:
                     "SELECT COALESCE(string_agg(data->>'text','' ORDER BY sequence),'') AS text FROM job_events WHERE workspace_id=%s AND job_id=%s AND event_type='job.output'",
                     (actor.workspace_id, job["id"]),
                 ).fetchone()["text"]
+                if len(text.encode("utf-8")) != job["output_bytes"]:
+                    raise StateMismatchError(
+                        "Original model output bytes differ from the job receipt"
+                    )
                 try:
                     usage = ProviderUsage(**observed["usage"]).to_dict()
                 except (TypeError, KeyError):
@@ -219,7 +227,13 @@ class ModelReasoningResultReader:
                 raise StateMismatchError("Native model completion was interrupted")
         role_recipe = recipe["recipe"]
         context = compiled["facts"]["context"]
-        parsed_role = validate_reasoning_output(role_recipe["role"], text, context)
+        try:
+            parsed_role = validate_reasoning_output(role_recipe["role"], text, context)
+        except (InvalidInputError, StateMismatchError):
+            # Only reached after all transport, input and usage checks above.
+            raise InvalidCompletedReasoningOutput(
+                "The confirmed model reply violates its frozen role contract"
+            ) from None
         correctness = "not_evaluated"
         if role_recipe["role"] == "synthesizer" and role_recipe["variant"] == ROLE_SCHEMA_VARIANT:
             try:

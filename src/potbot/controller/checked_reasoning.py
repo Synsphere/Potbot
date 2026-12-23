@@ -9,6 +9,7 @@ from potbot.controller.model_routing import ModelRoutingService
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.jobs import ACTIVE_JOB_STATES, JobState
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.persistence.database import Database
 
 
@@ -23,11 +24,11 @@ class CheckedReasoning:
     def _recipe_role(self, actor: WorkspaceContext, policy_id: UUID) -> str:
         with self.database.transaction(actor) as conn:
             row = conn.execute(
-                "SELECT r.recipe->>'role' AS role FROM model_route_prompt_recipes r "
+                "SELECT r.recipe->>'role' AS role,p.manifest->>'role' AS specialization FROM model_route_prompt_recipes r "
                 "JOIN model_route_policies p ON p.workspace_id=r.workspace_id AND p.id=r.policy_id "
                 "WHERE p.workspace_id=%s AND p.id=%s AND p.principal_id=%s "
-                "AND p.manifest->>'role'='reasoning'",
-                (actor.workspace_id, policy_id, actor.principal_id),
+                "AND p.manifest->>'role'=ANY(%s::text[])",
+                (actor.workspace_id, policy_id, actor.principal_id, list(MODEL_ROLES)),
             ).fetchone()
         if row is None:
             raise ScopeDeniedError("An owned compiled reasoning policy is required")

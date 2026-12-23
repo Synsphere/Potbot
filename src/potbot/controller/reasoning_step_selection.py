@@ -117,13 +117,13 @@ def recent_grades(
     grades: dict[str, list[TaskGrade]] = {p: [] for p in policies}
     rows = conn.execute(
         """WITH recent AS MATERIALIZED (
-            SELECT h.id,h.plan,h.route_choices->'workflow_step' AS workflow_step,h.episode_id,h.contract_revision_id,h.results,h.fact_verdict,h.state,h.updated_at
+            SELECT h.id,h.plan,h.route_choices->'workflow_step' AS workflow_step,h.episode_id,h.contract_revision_id,h.results,h.fact_verdict,h.state,h.updated_at, routed_reasoning_effective_stage(h,%s)->>'policy_id' AS effective_policy
             FROM routed_reasoning_runs h JOIN episodes e ON e.workspace_id=h.workspace_id AND e.id=h.episode_id
             JOIN episodes task ON task.workspace_id=e.workspace_id AND task.repository_id=e.repository_id AND task.id=%s
             WHERE h.workspace_id=%s AND h.principal_id=%s
             AND (h.episode_id<>task.id OR %s)
             AND h.state IN ('completed','blocked','interrupted')
-            AND h.plan->'stages'->%s->>'policy_id'=ANY(%s::text[])
+            AND routed_reasoning_effective_stage(h,%s)->>'policy_id'=ANY(%s::text[])
             ORDER BY h.updated_at DESC,h.id DESC LIMIT 32
         ) SELECT h.plan,h.workflow_step,h.episode_id,d.id AS decision_id,d.policy_id,c.facts,
             CASE WHEN u.origin IN ('measured','provider_reported') THEN u.amounts->'money_microunits' END AS cost,
@@ -138,7 +138,7 @@ def recent_grades(
                      AND h.results->%s->>'decision_id'=d.id::text THEN true END AS passed
         FROM recent h JOIN model_route_decisions d ON d.workspace_id=%s AND d.principal_id=%s
             AND d.episode_id=h.episode_id AND d.contract_revision_id=h.contract_revision_id
-            AND d.policy_id=(h.plan->'stages'->%s->>'policy_id')::uuid
+            AND d.policy_id=h.effective_policy::uuid
             AND d.allocation_key=routed_reasoning_effective_key(
                 d.workspace_id,d.principal_id,h.id,%s::int,d.policy_id::text)
         JOIN model_route_policies p ON p.workspace_id=d.workspace_id AND p.id=d.policy_id
@@ -157,6 +157,7 @@ def recent_grades(
         WHERE c.facts IS NOT NULL AND NOT (c.facts->'context' ? 'operator_constraints')
         ORDER BY COALESCE(v.created_at,h.updated_at) DESC,d.id DESC""",
         (
+            phase,
             episode_id,
             actor.workspace_id,
             actor.principal_id,
@@ -167,7 +168,6 @@ def recent_grades(
             phase,
             actor.workspace_id,
             actor.principal_id,
-            phase,
             phase,
         ),
     ).fetchall()
@@ -380,7 +380,11 @@ def verify_selection_pin(conn: Any, actor: WorkspaceContext, decision: dict[str,
         )
         if (
             matched is None
-            or choice["selected_policy_id"] != matched["policy_id"]
+            or (
+                choice["selected_policy_id"] != matched["policy_id"]
+                and matched["policy_id"]
+                not in {item["policy_id"] for item in choice.get("fallback_requests", [])}
+            )
             or matched["epoch"] != decision["epoch"]
             or matched["review_id"] != str(decision["review_id"])
         ):
