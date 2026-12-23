@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from potbot.evaluation.offline_model_qualifications import (
     SCHEMA,
+    coverage,
     load_catalogue,
     validate_catalogue,
 )
@@ -79,3 +80,29 @@ class OfflineQualificationsTests(unittest.TestCase):
         row["live_route_eligible"] = True
         with self.assertRaises(ValueError):
             validate_catalogue({"schema": SCHEMA, "entries": [row]})
+
+    def test_coverage_reports_every_gap_and_narrow_scope(self):
+        matrix = coverage(self.records)
+        self.assertEqual(matrix["cell_count"], 30)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 4)
+        self.assertEqual(matrix["gaps"], 26)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 7, "standard": 10, "complex": 9})
+        cell = next(
+            c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
+        )
+        self.assertEqual(cell["status"], "scoped_offline_qualification")
+        self.assertEqual(
+            cell["qualifications"][0]["specialization"], "binary document/claim factual support"
+        )
+        self.assertEqual(cell["live_admission"], "separate_required")
+        self.assertEqual(coverage([])["gaps"], 30)
+
+    def test_multiple_candidates_do_not_inflate_covered_cells(self):
+        second = copy.deepcopy(self.records[0])
+        second["model"] = "another-pinned-model"
+        matrix = coverage([*self.records, second])
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 4)
+        cell = next(
+            c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
+        )
+        self.assertEqual(len(cell["qualifications"]), 2)

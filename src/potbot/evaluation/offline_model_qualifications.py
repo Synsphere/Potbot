@@ -15,6 +15,8 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
+from potbot.domain.model_specialization import MODEL_ROLES
+
 SCHEMA = "potbot-offline-qualification-catalogue-v1"
 POLICY = {"simple": (563, 0.99), "standard": (110, 0.95), "complex": (53, 0.90)}
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
@@ -160,10 +162,69 @@ def load_catalogue(path: Path | None = None) -> list[dict[str, Any]]:
     return validate_catalogue(json.loads(raw, object_pairs_hook=_unique))
 
 
+def coverage(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Enumerate every specialization/difficulty, including absent deployments.
+
+    A narrow qualification counts as evidence for that cell but never as an
+    unrestricted role grant. No availability or routing checks are performed.
+    """
+    cells = []
+    for role in MODEL_ROLES:
+        for difficulty, (horizon, target) in POLICY.items():
+            matches = [
+                row for row in rows if row["role"] == role and row["difficulty"] == difficulty
+            ]
+            qualifications = [
+                {
+                    "model": row["model"],
+                    "artifact": row["artifact"],
+                    "specialization": row["specialization"],
+                    "scope": row["scope"],
+                    "passed": row["passed"],
+                    "case_count": row["case_count"],
+                    "lower_95": row["wilson_lower_95"],
+                    "evidence_sha256": row["evidence_sha256"],
+                }
+                for row in matches
+            ]
+            cells.append(
+                {
+                    "role": role,
+                    "difficulty": difficulty,
+                    "horizon": horizon,
+                    "target": target,
+                    "status": "scoped_offline_qualification" if qualifications else "gap",
+                    "qualifications": qualifications,
+                    "deployment_availability": "not_checked",
+                    "live_admission": "separate_required",
+                }
+            )
+    unmapped = [
+        {"model": row["model"], "role": row["role"], "difficulty": row["difficulty"]}
+        for row in rows
+        if row["role"] not in MODEL_ROLES
+    ]
+    return {
+        "cells": cells,
+        "cell_count": len(cells),
+        "cells_with_scoped_qualification": sum(c["status"] != "gap" for c in cells),
+        "gaps": sum(c["status"] == "gap" for c in cells),
+        "gaps_by_difficulty": {
+            level: sum(c["status"] == "gap" and c["difficulty"] == level for c in cells)
+            for level in POLICY
+        },
+        "unmapped_qualifications": unmapped,
+        "note": "Offline evidence of a scoped contract is not a broad role grant.",
+    }
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="potbot offline-qualifications", description=__doc__)
     parser.add_argument(
         "--catalogue", type=Path, help="Read a separately maintained audit catalogue"
+    )
+    parser.add_argument(
+        "--coverage", action="store_true", help="List all role/difficulty cells and gaps"
     )
     args = parser.parse_args(argv)
     try:
@@ -177,6 +238,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "deployment_availability": "not_checked",
                 "live_admission": "separate_required",
                 "entries": rows,
+                **({"coverage": coverage(rows)} if args.coverage else {}),
             },
             sort_keys=True,
         )

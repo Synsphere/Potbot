@@ -32,3 +32,10 @@ the router must still perform its normal exact-runtime, scope, policy and
 resource admission checks; use the existing independent portable-quality
 receipt path for a different runner. Uninstalling a model does not delete its
 offline qualification.
+
+Run `potbot offline-qualifications --coverage` to see all role/difficulty
+cells, fixed sample requirements, exact scoped candidates and gaps. Multiple
+qualified configurations in one cell are retained individually. A narrow
+factual-support qualification is visible in the evaluation cell without
+implying general evaluation or adjudication approval. An absent cell is a
+qualification gap, not an assertion that no existing model is capable of it.
