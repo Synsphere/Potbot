@@ -31,3 +31,15 @@ Migration 73 adds effective-stage and confirmed-receipt guards. Apply it
 through the normal migration process before running upgraded checked jobs.
 The new PostgreSQL integration tests use only a synthetic transport fixture;
 they require the dedicated disposable integration database.
+
+## Forward repair and independent database verification
+
+Migration 74 replaces two generated PL/pgSQL guards without altering the
+checksums of migrations 72 or 73. The stage requirement projection must be
+parenthesized before subtracting JSON keys; the cascade's local stage variable
+must not collide with `model_route_policies.stage`. Both problems were detected
+by executing migrations and synthetic model jobs against an actual PostgreSQL
+17.12 instance. The targeted acceptance tests include a prefix-73-to-74 upgrade
+and valid/invalid checked model replies, including a lost response that must
+never be sent again. A dedicated CI job runs these tests against the repository's
+pinned disposable PostgreSQL/pgvector fixture on every relevant change.

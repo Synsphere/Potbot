@@ -1,0 +1,235 @@
+diff --git a/src/potbot/persistence/checked_cascade_repair_schema.py b/src/potbot/persistence/checked_cascade_repair_schema.py
+new file mode 100644
+--- /dev/null
++++ b/src/potbot/persistence/checked_cascade_repair_schema.py
+@@ -0,0 +1,41 @@
++"""74. Repair checked-route SQL guards without rewriting migration history."""
++
++from potbot.persistence.checked_model_cascade_schema import MIGRATION_STATEMENTS as previous
++
++WORKSPACE_TABLES: tuple[str, ...] = ()
++APPEND_ONLY_TABLES: tuple[str, ...] = ()
++
++
++def _guard() -> str:
++    original = next(
++        s
++        for s in previous
++        if s.startswith("CREATE OR REPLACE FUNCTION routed_reasoning_run_write(")
++    )
++    old = "planned_stage->'model_requirement' - ARRAY['specialization','difficulty']"
++    if original.count(old) != 1:
++        raise ValueError("Unexpected stage requirement JSON guard")
++    return original.replace(
++        old, "(planned_stage->'model_requirement') - ARRAY['specialization','difficulty']", 1
++    )
++
++
++def _decision_guard() -> str:
++    original = next(
++        s
++        for s in previous
++        if s.startswith("CREATE OR REPLACE FUNCTION routed_reasoning_decision_current(")
++    )
++    if original.count("stage jsonb;") != 1:
++        raise ValueError("Unexpected checked cascade stage declaration")
++    # The model_route_policies table also has a column named stage.
++    # Use an unambiguous PL/pgSQL variable in the entire cascaded guard.
++    return (
++        original.replace("stage jsonb;", "current_stage jsonb;")
++        .replace("stage:=", "current_stage:=")
++        .replace("stage->", "current_stage->")
++        .replace("stage||alternative", "current_stage||alternative")
++    )
++
++
++MIGRATION_STATEMENTS = (_guard(), _decision_guard())
+diff --git a/src/potbot/persistence/schema.py b/src/potbot/persistence/schema.py
+--- a/src/potbot/persistence/schema.py
++++ b/src/potbot/persistence/schema.py
+@@ -194,6 +194,7 @@
+         (71, "specialist_role_schema"),
+         (72, "step_model_requirements_schema"),
+         (73, "checked_model_cascade_schema"),
++        (74, "checked_cascade_repair_schema"),
+     ):
+         module = import_module(f"potbot.persistence.{module_name}")
+         migrations.append(
+diff --git a/tests/unit/test_checked_model_cascade.py b/tests/unit/test_checked_model_cascade.py
+--- a/tests/unit/test_checked_model_cascade.py
++++ b/tests/unit/test_checked_model_cascade.py
+@@ -155,8 +155,8 @@
+ 
+ 
+ def test_migration_preserves_receipt_fences_and_uses_effective_policy():
+-    sql = "\\n".join(application_migrations()[-1].statements)
+-    assert application_migrations()[-1].version == 73
++    migration = next(m for m in application_migrations() if m.version == 73)
++    sql = "\n".join(migration.statements)
+     for guard in (
+         "routed_reasoning_effective_stage",
+         "routed_reasoning_cascade_confirmed",
+@@ -171,3 +171,27 @@
+         "routed_reasoning_history_snapshot",
+     ):
+         assert guard in sql
++
++
++def test_forward_repair_keeps_original_migration_immutable():
++    migrations = application_migrations()
++    old = next(m for m in migrations if m.version == 73)
++    new = next(m for m in migrations if m.version == 74)
++    original = next(
++        s
++        for s in old.statements
++        if s.startswith("CREATE OR REPLACE FUNCTION routed_reasoning_run_write(")
++    )
++    assert new.statements[:1] == (
++        original.replace(
++            "planned_stage->'model_requirement' - ARRAY['specialization','difficulty']",
++            "(planned_stage->'model_requirement') - ARRAY['specialization','difficulty']",
++            1,
++        ),
++    )
++
++    decision = new.statements[1]
++    assert "current_stage jsonb;" in decision
++    assert "b.id::text=current_stage->>'policy_id'" in decision
++    assert "current_stage:=current_stage||alternative" in decision
++    assert "routed_reasoning_cascade_confirmed(prior_attempt)" in decision
+diff --git a/tests/integration/test_routed_reasoning.py b/tests/integration/test_routed_reasoning.py
+--- a/tests/integration/test_routed_reasoning.py
++++ b/tests/integration/test_routed_reasoning.py
+@@ -628,6 +628,7 @@
+     accept(routed)
+     routed.routing.transition(routed.actor, routed.policy_id, expected_epoch=1, stage="shadow")
+     initial["fallbacks"] = [{"policy_id": str(routed.policy_id), "request": request}]
++    initial["model_requirement"] = {"specialization": "reasoning", "difficulty": "easy"}
+     candidates = [
+         Candidate("openai", first, "a" * 64, ("reasoning",)),
+         Candidate("openai", backup, "b" * 64, ("reasoning",)),
+diff --git a/tests/integration/test_checked_cascade_migration.py b/tests/integration/test_checked_cascade_migration.py
+new file mode 100644
+--- /dev/null
++++ b/tests/integration/test_checked_cascade_migration.py
+@@ -0,0 +1,35 @@
++"""Real PostgreSQL migration of an already-applied cascade ledger."""
++
++import pytest
++
++from potbot.persistence.database import admin_connection, migrate
++from potbot.persistence.schema import application_migrations
++
++pytestmark = pytest.mark.postgres
++
++
++def test_forward_upgrade_replaces_guards_without_editing_prior_ledger(app_env):
++    revisions = application_migrations()
++    prefix = tuple(m for m in revisions if m.version <= 73)
++    schema = "cascade_upgrade"
++    assert migrate(app_env.admin_dsn, schema, prefix) == tuple(range(1, 74))
++    with admin_connection(app_env.admin_dsn, schema) as conn:
++        old = conn.execute(
++            "SELECT version,checksum FROM schema_migrations ORDER BY version"
++        ).fetchall()
++    assert migrate(app_env.admin_dsn, schema, revisions) == tuple(m.version for m in revisions)
++    with admin_connection(app_env.admin_dsn, schema) as conn:
++        new = conn.execute(
++            "SELECT version,checksum FROM schema_migrations ORDER BY version"
++        ).fetchall()
++        functions = conn.execute(
++            "SELECT pg_get_functiondef(p.oid) AS definition FROM pg_proc p "
++            "JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname=%s "
++            "AND p.proname IN ('routed_reasoning_decision_current','routed_reasoning_run_write')",
++            (schema,),
++        ).fetchall()
++    assert new[:73] == old
++    assert new[73]["version"] == 74
++    definitions = "\n".join(row["definition"] for row in functions)
++    assert "(planned_stage->'model_requirement') - ARRAY" in definitions
++    assert "b.id::text=current_stage->>'policy_id'" in definitions
+diff --git a/docs/checked-model-cascade.md b/docs/checked-model-cascade.md
+--- a/docs/checked-model-cascade.md
++++ b/docs/checked-model-cascade.md
+@@ -31,3 +31,15 @@
+ through the normal migration process before running upgraded checked jobs.
+ The new PostgreSQL integration tests use only a synthetic transport fixture;
+ they require the dedicated disposable integration database.
++
++## Forward repair and independent database verification
++
++Migration 74 replaces two generated PL/pgSQL guards without altering the
++checksums of migrations 72 or 73. The stage requirement projection must be
++parenthesized before subtracting JSON keys; the cascade's local stage variable
++must not collide with `model_route_policies.stage`. Both problems were detected
++by executing migrations and synthetic model jobs against an actual PostgreSQL
++17.12 instance. The targeted acceptance tests include a prefix-73-to-74 upgrade
++and valid/invalid checked model replies, including a lost response that must
++never be sent again. A dedicated CI job runs these tests against the repository's
++pinned disposable PostgreSQL/pgvector fixture on every relevant change.
+diff --git a/.github/workflows/checked-model-cascade.yml b/.github/workflows/checked-model-cascade.yml
+new file mode 100644
+--- /dev/null
++++ b/.github/workflows/checked-model-cascade.yml
+@@ -0,0 +1,61 @@
++name: Checked model cascade database verification
++on:
++  push:
++    paths:
++      - 'src/potbot/controller/*reasoning*.py'
++      - 'src/potbot/controller/reasoning_route_choices.py'
++      - 'src/potbot/persistence/**'
++      - 'src/potbot/evaluation/routing*.py'
++      - 'src/potbot/domain/model_specialization.py'
++      - 'src/potbot/api/automatic_routing.py'
++      - 'tests/integration/test_routed_reasoning.py'
++      - 'tests/integration/test_checked_cascade_migration.py'
++      - 'tests/unit/test_checked_model_cascade.py'
++      - 'tests/unit/test_step_model_requirements.py'
++      - 'compose.yaml'
++      - 'pyproject.toml'
++      - 'uv.lock'
++      - '.github/workflows/checked-model-cascade.yml'
++  pull_request:
++  workflow_dispatch:
++permissions:
++  contents: read
++jobs:
++  checked-cascade:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 15
++    env:
++      UV_PYTHON: '3.12'
++      POTBOT_TEST_DSN: postgresql://potbot_test:potbot_test_only@127.0.0.1:55432/potbot_test
++      COMPOSE_PROJECT_NAME: potbot-cascade-${{ github.run_id }}-${{ github.run_attempt }}
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
++        with:
++          version: '0.12.23'
++          python-version: '3.12'
++          enable-cache: true
++      - name: Install locked verification dependencies
++        run: uv sync --locked --extra postgres --extra semantics --extra credentials --extra providers --extra web --extra security --dev
++      - name: Start disposable database
++        run: docker compose up --detach --wait --wait-timeout 90
++      - name: Exercise real migration, stage dispatch, cancellation and fallback guards
++        run: >-
++          uv run --locked python -m pytest -q
++          tests/unit/test_checked_model_cascade.py
++          tests/unit/test_step_model_requirements.py
++          tests/integration/test_routed_reasoning.py
++          tests/integration/test_checked_cascade_migration.py
++          --junitxml=artifacts/checked-model-cascade.xml
++      - if: always()
++        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
++        with:
++          name: checked-model-cascade
++          path: artifacts/checked-model-cascade.xml
++          if-no-files-found: warn
++          retention-days: 14
++      - name: Stop only this job's disposable fixture
++        if: always()
++        run: docker compose down --volumes --remove-orphans --timeout 10

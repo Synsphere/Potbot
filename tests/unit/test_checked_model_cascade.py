@@ -155,8 +155,8 @@ def test_checked_controller_admits_owned_specialist_recipe_without_reasoning_onl
 
 
 def test_migration_preserves_receipt_fences_and_uses_effective_policy():
-    sql = "\\n".join(application_migrations()[-1].statements)
-    assert application_migrations()[-1].version == 73
+    migration = next(m for m in application_migrations() if m.version == 73)
+    sql = "\n".join(migration.statements)
     for guard in (
         "routed_reasoning_effective_stage",
         "routed_reasoning_cascade_confirmed",
@@ -171,3 +171,27 @@ def test_migration_preserves_receipt_fences_and_uses_effective_policy():
         "routed_reasoning_history_snapshot",
     ):
         assert guard in sql
+
+
+def test_forward_repair_keeps_original_migration_immutable():
+    migrations = application_migrations()
+    old = next(m for m in migrations if m.version == 73)
+    new = next(m for m in migrations if m.version == 74)
+    original = next(
+        s
+        for s in old.statements
+        if s.startswith("CREATE OR REPLACE FUNCTION routed_reasoning_run_write(")
+    )
+    assert new.statements[:1] == (
+        original.replace(
+            "planned_stage->'model_requirement' - ARRAY['specialization','difficulty']",
+            "(planned_stage->'model_requirement') - ARRAY['specialization','difficulty']",
+            1,
+        ),
+    )
+
+    decision = new.statements[1]
+    assert "current_stage jsonb;" in decision
+    assert "b.id::text=current_stage->>'policy_id'" in decision
+    assert "current_stage:=current_stage||alternative" in decision
+    assert "routed_reasoning_cascade_confirmed(prior_attempt)" in decision

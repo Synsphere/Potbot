@@ -628,6 +628,7 @@ def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
     accept(routed)
     routed.routing.transition(routed.actor, routed.policy_id, expected_epoch=1, stage="shadow")
     initial["fallbacks"] = [{"policy_id": str(routed.policy_id), "request": request}]
+    initial["model_requirement"] = {"specialization": "reasoning", "difficulty": "easy"}
     candidates = [
         Candidate("openai", first, "a" * 64, ("reasoning",)),
         Candidate("openai", backup, "b" * 64, ("reasoning",)),
