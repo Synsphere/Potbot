@@ -127,3 +127,48 @@ the *synthetic probe contract* meets accuracy requirements, not a production
 graph qualification: the probe contract and deployment identity are distinct
 from the live graph's exact approved contract. A third model may perform
 worse than the best individual; preserve those negative results too.
+
+## Adjudication is a separate model specialization
+
+The joining model is not simply a general answer evaluator. The
+`adjudication` specialization tests independently resolving a synthetic
+task from its original evidence plus two candidate answers. Correct
+answers can occur in either position; the candidates can also disagree
+while both wrong, or agree on the same wrong answer. Confident candidate
+claims and attempted instruction overrides are untrusted data.
+The output is the independently correct answer, not a choice of candidate.
+All three existing difficulty horizons apply. The ordinary model roster,
+role policy, query classifier, and automatic benchmark loop now recognize
+`adjudication`; old role probe identities are unchanged.
+
+A production composite needs an exact live qualification and an independently
+qualified adjudicator at the requested difficulty, with its own explicit
+provider role grant. For its configuration identity, call
+`configuration(candidate, policy, "adjudication", options, output_bound)`,
+not the branch specialization. Even when the same runtime joins and branches,
+the joining invocation has different workload approval and is separately
+accounted. Existing composite receipts remain historical; old recipes that
+do not meet this new join grant and evidence cannot become active by accident.
+
+## Plan the portfolio and cover gaps
+
+Set `"split":"screen"` in a fork benchmark plan to use the last 12 synthetic
+probes, disjoint from every full native qualification horizon. A screen
+cannot qualify a recipe. Compare candidate sets and select only promising
+recipes for a fresh qualification horizon.
+
+Run `potbot fork-portfolio --roster roster.json --runs runs --output next-plans`
+to generate a bounded set of next plans across specialization and difficulty,
+and a machine-readable coverage report. The roster contains
+`{"models":[{"target": <ModelTarget>, "specializations":["reasoning","adjudication"]}, ...]}`
+and optional `roles` and `difficulties` filters. The planner regrades the
+underlying benchmark journals, never trusts a score file by itself, excludes
+conflicting repeated screen grades from candidate ranking, and prioritizes
+uncovered categories. Joining candidates must be declared for adjudication;
+their separate adjudication-screen scores help rank the next combination.
+A recipe with measured positive screen improvement advances to its disjoint
+qualification cohort. An oracle union of two correct-answer vectors is used
+only to prioritize experiments, never as a model or approval. Existing
+partial campaigns are reported for resume without scheduling duplicate work.
+The report distinguishes solo and composite synthetic qualification from
+production graph authorization.

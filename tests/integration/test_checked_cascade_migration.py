@@ -8,7 +8,7 @@ from potbot.persistence.schema import application_migrations
 pytestmark = pytest.mark.postgres
 
 
-@pytest.mark.parametrize("through", [73, 74])
+@pytest.mark.parametrize("through", [73, 74, 76])
 def test_forward_upgrade_replaces_guards_without_editing_prior_ledger(app_env, through):
     revisions = application_migrations()
     prefix = tuple(m for m in revisions if m.version <= through)
@@ -36,3 +36,4 @@ def test_forward_upgrade_replaces_guards_without_editing_prior_ledger(app_env, t
     assert "(planned_stage->'model_requirement') - ARRAY" in definitions
     assert "b.id::text=current_stage->>'policy_id'" in definitions
     assert "routed_reasoning_cascade_undispatched(prior_attempt)" in definitions
+    assert "'adjudication'" in definitions

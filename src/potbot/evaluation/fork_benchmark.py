@@ -71,9 +71,15 @@ class ForkBenchmarkPlan:
     role: str
     difficulty: str
     targets: tuple[ModelTarget, ModelTarget, ModelTarget]
+    split: str = "qualification"
 
     def __post_init__(self) -> None:
-        if self.role not in MODEL_ROLES or self.difficulty not in LEVELS or len(self.targets) != 3:
+        if (
+            self.role not in MODEL_ROLES
+            or self.difficulty not in LEVELS
+            or len(self.targets) != 3
+            or self.split not in {"screen", "qualification"}
+        ):
             raise InvalidInputError(
                 "Fork benchmark requires one specialization, tier and three roles"
             )
@@ -105,9 +111,11 @@ class ForkBenchmarkPlan:
 
     @property
     def cases(self) -> list[tuple[str, Probe]]:
+        horizon = sample_size(RoutingTargets().target(self.difficulty))
+        indices = range(576 - 12, 576) if self.split == "screen" else range(horizon)
         return [
             (f"{self.role}-{self.difficulty}-{i:04d}", probe(self.role, self.difficulty, i))
-            for i in range(sample_size(RoutingTargets().target(self.difficulty)))
+            for i in indices
         ]
 
     @classmethod
@@ -119,12 +127,13 @@ class ForkBenchmarkPlan:
         data = json.loads(raw)
         if (
             not isinstance(data, dict)
-            or set(data) != {"role", "difficulty", "targets"}
+            or not {"role", "difficulty", "targets"} <= set(data)
+            or set(data) - {"role", "difficulty", "targets", "split"}
             or len(data["targets"]) != 3
         ):
             raise InvalidInputError("Invalid fork benchmark plan")
         a, b, j = (ModelTarget.from_dict(t) for t in data["targets"])
-        return cls(data["role"], data["difficulty"], (a, b, j))
+        return cls(data["role"], data["difficulty"], (a, b, j), data.get("split", "qualification"))
 
 
 def _packet(target: ModelTarget, prompt: str, system: str) -> CompiledPrompt:
@@ -213,6 +222,7 @@ def _run(
     suite_sha = content_hash(frozen)
     manifest = {
         "protocol": BENCHMARK_PROTOCOL,
+        "split": plan.split,
         "recipe": asdict(plan.recipe),
         "recipe_sha256": plan.recipe.digest,
         "targets": json.loads(canonical_json([asdict(t) for t in plan.targets])),
@@ -224,7 +234,9 @@ def _run(
     manifest_path = directory / "manifest.json"
     journal = directory / "journal.jsonl"
     if manifest_path.exists():
-        if json.loads(manifest_path.read_text(encoding="utf-8")) != manifest:
+        retained = json.loads(manifest_path.read_text(encoding="utf-8"))
+        retained.setdefault("split", "qualification")
+        if retained != manifest:
             raise StateMismatchError("Frozen fork plan changed")
     else:
         if journal.exists():
@@ -432,8 +444,12 @@ def _report(
                 len(receipts) == 4 and all(r["confirmed"] for r in receipts.values()),
             )
         )
-    qualification = qualify_fork(
-        plan.recipe, suite_sha256=suite_sha, expected_case_ids=list(cases), grades=grades
+    qualification = (
+        qualify_fork(
+            plan.recipe, suite_sha256=suite_sha, expected_case_ids=list(cases), grades=grades
+        )
+        if plan.split == "qualification"
+        else None
     )
     totals = {}
     for slot in ("left", "right", "adjudicator_alone", "joined"):
@@ -474,8 +490,15 @@ def _report(
         "suite_sha256": suite_sha,
         "expected_case_ids": list(cases),
         "grades": [asdict(g) for g in grades],
-        "qualification": asdict(qualification),
-        "meets_probe_target": qualification.qualified,
+        "split": plan.split,
+        "qualification": asdict(qualification) if qualification is not None else None,
+        "screen_scores": {
+            slot: sum(getattr(g, slot) for g in grades)
+            for slot in ("left", "right", "adjudicator_alone", "joined")
+        }
+        if plan.split == "screen"
+        else None,
+        "meets_probe_target": bool(qualification and qualification.qualified),
         "live_graph_qualified": False,
         "held_cases": sorted(
             (dispatched - terminal.keys())
@@ -503,7 +526,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     plan = ForkBenchmarkPlan.load(args.plan)
     if args.status_only:
         manifest = json.loads((args.output / "manifest.json").read_text(encoding="utf-8"))
-        if manifest.get("recipe_sha256") != plan.recipe.digest:
+        if (
+            manifest.get("recipe_sha256") != plan.recipe.digest
+            or manifest.get("split", "qualification") != plan.split
+        ):
             parser.error("Status plan does not match retained recipe")
         progress = args.output / "progress.json"
         if not progress.is_file():
@@ -523,11 +549,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     from potbot.service_credentials import ServiceCredentials
 
     policy = HostedPolicy.read(args.provider_policy) if args.provider_policy else None
-    for target in plan.targets:
+    for index, target in enumerate(plan.targets):
         if target.backend == "hosted":
             if policy is None or target.provider is None:
                 parser.error("Hosted fork requires explicit provider policy")
-            rule = policy.rule(target.provider, target.model, plan.role)
+            rule = policy.rule(
+                target.provider, target.model, "adjudication" if index == 2 else plan.role
+            )
             if rule.input_microunits_per_million or rule.output_microunits_per_million:
                 parser.error("Automatic fork benchmarking is free-only")
 

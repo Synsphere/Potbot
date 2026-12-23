@@ -740,7 +740,7 @@ class ReasoningInvestigator:
                             timeout_seconds=min(120, self.budget_journal.policy.max_timeout_seconds)
                             if self.budget_journal
                             else 120,
-                            role=recipe.specialization,
+                            role="adjudication" if call.slot == "join" else recipe.specialization,
                         )
                     )
                 tickets = (
@@ -781,7 +781,9 @@ class ReasoningInvestigator:
                                     elapsed_ms=int((time.monotonic() - started_at) * 1000),
                                     rate_provider=call.member.provider,
                                     rate_model=call.member.model,
-                                    role=recipe.specialization,
+                                    role="adjudication"
+                                    if call.slot == "join"
+                                    else recipe.specialization,
                                 )
                             if any(
                                 type(measured.get(k)) is not int or measured[k] < 0 for k in usage

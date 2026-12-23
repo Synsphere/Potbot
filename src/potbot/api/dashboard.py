@@ -29,7 +29,7 @@ DASHBOARD_HTML = """<!doctype html>
 <label>Task episode ID<input id="episode" required placeholder="00000000-0000-0000-0000-000000000000"></label>
 <label>Provider<select id="provider" required><option value="">Select a provider</option></select></label>
 <label>Model ID<input id="model" list="model-options" required placeholder="Exact provider model ID"><datalist id="model-options"></datalist></label>
-<label>Role<select id="role"><option value="reasoning">Reasoning</option><option value="coding">Coding</option><option value="evaluation">Evaluation</option><option value="research">Research</option><option value="extraction">Extraction</option><option value="planning">Planning</option><option value="steering">Steering</option><option value="tool_selection">Tool selection</option><option value="classification">Classification</option></select></label>
+<label>Role<select id="role"><option value="reasoning">Reasoning</option><option value="coding">Coding</option><option value="evaluation">Evaluation</option><option value="research">Research</option><option value="extraction">Extraction</option><option value="planning">Planning</option><option value="steering">Steering</option><option value="tool_selection">Tool selection</option><option value="classification">Classification</option><option value="adjudication">Adjudication</option></select></label>
 <label>Maximum output tokens<input id="output-limit" type="number" min="1" max="131072" value="2048" required></label>
 </div><label>Prompt<textarea id="prompt" rows="5" required></textarea></label>
 <details><summary>Advanced: submit a complete job payload</summary>

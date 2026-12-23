@@ -501,19 +501,28 @@ class AutomaticRouting:
             weight = 0
             required_cold: dict[tuple[str, str], int] = {}
             capacity = None
-            for member in (recipe.left, recipe.right, recipe.adjudicator):
+            for index, member in enumerate((recipe.left, recipe.right, recipe.adjudicator)):
+                member_role = "adjudication" if index == 2 else specialization
                 candidate = matching_member(
                     context,
                     candidates,
                     member,
                     policy,
-                    specialization,
+                    member_role,
                     options,
                     recipe.max_output_tokens,
                 )
                 if candidate is None or not self.discovery.current(candidate, live=True):
                     break
-                rule = policy.rule(candidate.provider, candidate.name, specialization)
+                if member_role == "adjudication" and recipe.difficulty not in LEVELS:
+                    break
+                # Independent adjudication evidence is required in addition to
+                # the exact composite's matched qualification.
+                if member_role == "adjudication" and candidate not in self.select(
+                    context, "adjudication", query, recipe.difficulty
+                ):
+                    break
+                rule = policy.rule(candidate.provider, candidate.name, member_role)
                 if (
                     rule.input_microunits_per_million
                     or rule.output_microunits_per_million
@@ -542,7 +551,7 @@ class AutomaticRouting:
                     "provider": candidate.provider,
                     "model": candidate.name,
                     "protocol": rule.protocol,
-                    "roles": [specialization],
+                    "roles": [member_role],
                 }
                 if candidate.local:
                     route["ollama_manifest_sha256"] = candidate.revision

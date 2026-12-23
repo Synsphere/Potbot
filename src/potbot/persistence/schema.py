@@ -197,6 +197,7 @@ def application_migrations(*, lineage: str = "main") -> tuple[SchemaMigration, .
         (74, "checked_cascade_repair_schema"),
         (75, "checked_cascade_predispatch_schema"),
         (76, "reasoning_parallel_fork_schema"),
+        (77, "adjudication_role_schema"),
     ):
         module = import_module(f"potbot.persistence.{module_name}")
         migrations.append(

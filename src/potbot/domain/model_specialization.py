@@ -16,6 +16,7 @@ SPECIALIST_ROLES = (
     "steering",
     "tool_selection",
     "classification",
+    "adjudication",
 )
 MODEL_ROLES = (*BASE_ROLES, *SPECIALIST_ROLES)
 

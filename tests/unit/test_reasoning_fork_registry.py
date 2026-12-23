@@ -12,7 +12,7 @@ from potbot.controller.reasoning_fork import ForkCaseGrade, ForkModel, ForkRecip
 from potbot.controller.reasoning_fork_registry import configuration, fork_contract, read_forks
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError
-from potbot.evaluation.routing_evidence import Candidate, Settings
+from potbot.evaluation.routing_evidence import Candidate, Score, Settings
 from potbot.evaluation.routing_portable_receipts import route_runtime_identity
 from potbot.evaluation.routing_probes import sample_size
 from potbot.models.hosted_policy import HostedPolicy, RateRule
@@ -21,9 +21,12 @@ from potbot.models.hosted_policy import HostedPolicy, RateRule
 def test_registry_exact_approval_and_selection(tmp_path):
     ctx = WorkspaceContext(uuid4(), uuid4())
     role = "reasoning"
-    candidates = [Candidate("openai", name, "a" * 64, (role,), profile=name) for name in ("a", "b")]
+    candidates = [
+        Candidate("openai", name, "a" * 64, (role, "adjudication"), profile=name)
+        for name in ("a", "b")
+    ]
     policy = HostedPolicy(
-        True, tuple(RateRule("openai", c.name, 0, 0, (role,)) for c in candidates)
+        True, tuple(RateRule("openai", c.name, 0, 0, (role, "adjudication")) for c in candidates)
     )
     options = {"temperature": 0.0, "top_p": 1.0}
     models = [
@@ -35,8 +38,12 @@ def test_registry_exact_approval_and_selection(tmp_path):
         )
         for c in candidates
     ]
+    judge = replace(
+        models[0],
+        configuration_sha256=configuration(candidates[0], policy, "adjudication", options, 32),
+    )
     recipe = ForkRecipe(
-        models[0], models[1], models[0], role, "simple", fork_contract("hypothesis_generator"), 32
+        models[0], models[1], judge, role, "simple", fork_contract("hypothesis_generator"), 32
     )
     ids = [str(i) for i in range(sample_size(99))]
     grades = [ForkCaseGrade(i, i != "0", i != "1", i != "0", True, True, True) for i in ids]
@@ -71,8 +78,20 @@ def test_registry_exact_approval_and_selection(tmp_path):
     route._current = lambda: True
     route.directory = SimpleNamespace(policy=policy)
     route.discovery = SimpleNamespace(current=lambda *_, **__: True)
+    assert not route.select_forks(ctx, "hypothesis_generator", "small question", options, 32)
+    route.scores = [
+        Score(
+            candidates[0],
+            "adjudication",
+            "simple",
+            99,
+            total=sample_size(99),
+            passed=sample_size(99),
+        )
+    ]
     chosen = route.select_forks(ctx, "hypothesis_generator", "small question", options, 32)
     assert len(chosen) == 1
+    assert chosen[0].routes[2]["roles"] == ["adjudication"]
     assert [r["model"] for r in chosen[0].routes] == ["a", "b", "a"]
     assert not route.select_forks(
         ctx, "hypothesis_generator", "small question", {"temperature": 1.0, "top_p": 1.0}, 32
