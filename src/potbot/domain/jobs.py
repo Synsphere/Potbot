@@ -12,6 +12,7 @@ from typing import Any
 from uuid import UUID
 
 from potbot.domain.errors import InvalidInputError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json
 
 MAX_JOB_INPUT_BYTES = 1024 * 1024
@@ -90,8 +91,10 @@ def selected_models(value: object) -> list[dict[str, str]]:
         if not isinstance(model, str) or not _MODEL.fullmatch(model):
             raise InvalidInputError("Model identity must be a bounded model identifier.")
         role = selection["role"]
-        if not isinstance(role, str) or role not in {"reasoning", "coding"}:
-            raise InvalidInputError("A selected model must have a reasoning or coding role.")
+        if not isinstance(role, str) or role not in MODEL_ROLES:
+            raise InvalidInputError(
+                "A selected model must have a supported workload specialization."
+            )
         item = {"provider": provider, "model": model, "role": role}
         if item in result:
             raise InvalidInputError("Model selections must be distinct.")

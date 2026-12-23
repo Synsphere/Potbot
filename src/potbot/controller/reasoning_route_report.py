@@ -17,6 +17,7 @@ from potbot.persistence.database import Database
 _HASH = re.compile("[0-9a-f]{64}")
 _REASONS = {
     "declared_order",
+    "qualified_specialization",
     "no_new_comparison",
     "comparison_trial",
     "verified_alternative",
@@ -110,7 +111,8 @@ def _evidence(
     _require(total <= 32)
     first = eligible[0]["comparable_tasks"]
     chosen = selected["comparable_tasks"]
-    _require((selected is eligible[0]) == (reason in {"declared_order", "no_new_comparison"}))
+    if reason != "qualified_specialization":
+        _require((selected is eligible[0]) == (reason in {"declared_order", "no_new_comparison"}))
     result: dict[str, Any] = {"reason": reason}
     if reason in {"comparison_trial", "verified_alternative", "no_new_comparison"}:
         _require(first["failed"] >= 2)
@@ -202,6 +204,27 @@ def _stage(
         stage.update(_evidence(choice["learning"], eligible, selected, role, workflow))
     else:
         stage["reason"] = "unrecorded"
+    if stage["reason"] == "qualified_specialization":
+        from potbot.domain.model_specialization import node_roles
+        from potbot.evaluation.routing_probes import LEVELS
+
+        qualified = choice.get("qualification")
+        _require(isinstance(qualified, dict))
+        _require(set(qualified) == {"specialization", "difficulty", "ordered_policy_ids"})
+        _require(qualified["specialization"] == node_roles(role)[0])
+        _require(qualified["difficulty"] in LEVELS)
+        order = qualified["ordered_policy_ids"]
+        _require(isinstance(order, list) and 1 <= len(order) <= len(eligible))
+        _require(all(isinstance(p, str) for p in order) and len(order) == len(set(order)))
+        qualified_by_id = {item["policy_id"]: item for item in eligible}
+        _require(order[0] == policy and set(order) <= set(qualified_by_id))
+        stage["qualification"] = qualified
+        stage["fallbacks"] = [qualified_by_id[p] for p in order[1:]]
+        stage["excluded"].extend(
+            {**item, "status": "not_qualified"}
+            for item in eligible
+            if item["policy_id"] not in order
+        )
     return stage
 
 

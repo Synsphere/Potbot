@@ -405,3 +405,14 @@ class AutomaticRouting:
             ):
                 result.append(s.model)
         return result
+
+    def select_atomic(self, c: WorkspaceContext, kind: str, query: str) -> list[Candidate]:
+        """Qualified shortlist for a typed atomic model step; grants no tool authority."""
+        from potbot.controller.atomic_tasks import atomic_specialization
+
+        role = atomic_specialization(kind)
+        if c != self.context:
+            raise ScopeDeniedError("Automatic model selection is workspace scoped")
+        if role is None:
+            return []
+        return self.select(c, role, query)

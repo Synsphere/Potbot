@@ -10,6 +10,7 @@ from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.persistence.database import Database
 
@@ -87,7 +88,7 @@ class DeploymentSpec:
             not isinstance(self.roles, tuple)
             or not self.roles
             or any(not isinstance(role, str) for role in self.roles)
-            or set(self.roles) - {"reasoning", "coding"}
+            or set(self.roles) - set(MODEL_ROLES)
             or len(set(self.roles)) != len(self.roles)
         ):
             raise InvalidInputError("deployment roles must be explicit and unique")
@@ -150,6 +151,19 @@ class DeploymentSpec:
             "resource_profile": json.loads(self.resource_profile_json),
             "cancellation": self.cancellation,
         }
+
+    @property
+    def model_configuration_fingerprint(self) -> str:
+        """Quality identity across runners, not an attestation of equivalent outputs.
+
+        The exact weight digest must represent the effective weights including any
+        adapter. Backend behaviour still needs separate compatibility evidence.
+        Never reuse memory usage or dispatch grants from this fingerprint.
+        """
+        fields = self.to_dict()
+        for key in ("backend", "backend_version", "resource_profile", "cancellation"):
+            del fields[key]
+        return content_hash({"schema": "potbot-model-configuration/v1", "configuration": fields})
 
     @property
     def fingerprint(self) -> str:

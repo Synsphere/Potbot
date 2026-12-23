@@ -44,6 +44,7 @@ from potbot.domain.jobs import (
     result_metadata,
     safe_integer,
 )
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json
 from potbot.models.registry import DeploymentSpec
 from potbot.persistence.database import Database, idempotent_command
@@ -859,7 +860,7 @@ class JobService:
         if (provider is None) != (model is None):
             raise InvalidInputError("Output tagging requires both provider and model.")
         if role is not None and (
-            provider is None or not isinstance(role, str) or role not in {"reasoning", "coding"}
+            provider is None or not isinstance(role, str) or role not in MODEL_ROLES
         ):
             raise InvalidInputError("An output role requires a selected provider and model.")
         with self.database.transaction(context) as conn:

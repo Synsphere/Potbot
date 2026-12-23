@@ -17,6 +17,7 @@ from potbot.controller.routed_reasoning import HISTORY_LIMIT, ROLES, RoutedReaso
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.operation_workbench import canonical_uuid
+from potbot.evaluation.routing_evidence import Candidate
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
@@ -38,8 +39,10 @@ def register_checked_reasoning_routes(
     allowed_origins: tuple[str, ...],
     workspace_id: UUID,
     authorize_setup: Callable[[str | None], None],
+    *,
+    qualify: Callable[[WorkspaceContext, str, str], list[Candidate]] | None = None,
 ) -> None:
-    service = RoutedReasoning(database)
+    service = RoutedReasoning(database, qualify=qualify)
 
     def actor(
         request: Request,

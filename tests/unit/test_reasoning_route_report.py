@@ -302,3 +302,18 @@ def test_private_http_and_cli_read_the_same_report_without_advancing(monkeypatch
     store.row = None
     assert routed_reasoning_cli.main(argv) == 1
     assert "private field" not in capsys.readouterr().out
+
+
+def test_specialist_qualification_report_keeps_only_qualified_fallbacks():
+    row = _row(status="available")
+    choice = row["route_choices"]["stages"]["synthesizer"]
+    choice["learning"]["reason"] = "qualified_specialization"
+    choice["qualification"] = {
+        "specialization": "reasoning",
+        "difficulty": "complex",
+        "ordered_policy_ids": [choice["selected_policy_id"], choice["candidates"][2]["policy_id"]],
+    }
+    final = _read(row)["stages"][2]
+    assert final["reason"] == "qualified_specialization"
+    assert [p["model"] for p in final["fallbacks"]] == ["Demo Preview"]
+    assert final["excluded"][0]["status"] == "not_qualified"

@@ -17,6 +17,7 @@ from potbot.controller.operation_workbench import OperationWorkbench
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.model_routing import bind_route_request, route_target
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.operation_workbench import operation_id, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.persistence.database import Database
@@ -55,7 +56,7 @@ class ModelRoutingService:
         if reviewer_id == context.principal_id:
             raise ScopeDeniedError("A route owner cannot independently accept its baseline")
         if (
-            role not in {"reasoning", "coding"}
+            role not in MODEL_ROLES
             or not isinstance(atomic_kind, str)
             or not 1 <= len(atomic_kind) <= 64
         ):

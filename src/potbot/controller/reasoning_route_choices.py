@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from functools import partial
 from typing import Any
 from uuid import UUID
@@ -17,8 +18,11 @@ from potbot.controller.reasoning_step_selection import (
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.model_routing import bind_route_request
+from potbot.domain.model_specialization import node_roles
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.evaluation.routing_evidence import Candidate
+from potbot.evaluation.routing_probes import difficulty
 from potbot.models.prompt_compiler import CHECKED_FACTS_PREPARED
 from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 from potbot.models.providers.ollama_cpu import DEFAULT_SEED, DEFAULT_TEMPERATURE
@@ -73,11 +77,12 @@ def split_route_choices(plan: object) -> tuple[object, dict[str, list[dict[str, 
             if spec.job_type == "model.generate" and (
                 len(spec.selected_models) != 1
                 or len(primary.selected_models) != 1
-                or spec.selected_models[0]["provider"] != primary.selected_models[0]["provider"]
+                or spec.selected_models[0]["role"] not in node_roles(stage["role"])
+                or primary.selected_models[0]["role"] not in node_roles(stage["role"])
                 or spec.input != primary.input
             ):
                 raise InvalidInputError(
-                    "Hosted fallbacks must keep the provider and request limits"
+                    "Hosted alternatives must keep the stage role and request limits"
                 )
             if spec.job_type == "cog.execute" and (
                 spec.input.get("type_ref") != primary.input.get("type_ref")
@@ -167,11 +172,44 @@ def protected_study_choice(
     return None
 
 
+def qualified_policy_order(
+    options: list[dict[str, Any]],
+    eligible: list[str],
+    ranked: list[Candidate],
+    specialization: str,
+) -> list[str]:
+    """Intersect fresh benchmark candidates with independently reviewed exact policies.
+
+    No generated candidate is granted authority, and the regular checked
+    request, policy, resource and disclosure fences still run before dispatch.
+    """
+    identities = {}
+    for option in options:
+        request = option["request"]
+        if request["job_type"] != "model.generate" or option["policy_id"] not in eligible:
+            continue
+        selected = request["selected_models"][0]
+        if selected["role"] != specialization:
+            continue
+        key = (selected["provider"], selected["model"])
+        identities.setdefault(key, []).append(option["policy_id"])
+    return list(
+        dict.fromkeys(
+            policy
+            for candidate in ranked
+            if candidate.granted and specialization in candidate.roles
+            for policy in identities.get((candidate.provider, candidate.name), [])
+        )
+    )
+
+
 def select_stage_routes(
     conn: Any,
     actor: WorkspaceContext,
     plan: dict[str, Any],
     choices: dict[str, list[dict[str, Any]]],
+    *,
+    qualify: Callable[[WorkspaceContext, str, str], list[Candidate]] | None = None,
 ) -> dict[str, Any]:
     """Select once from the caller's ordered admitted policies. Later fences still apply."""
     from potbot.controller.model_route_bindings import compile_route_request
@@ -204,7 +242,7 @@ def select_stage_routes(
         for option in options:
             row = policies[option["policy_id"]]
             manifest, recipe = row["manifest"], row["recipe"]
-            if manifest["role"] != "reasoning" or recipe["role"] != role:
+            if manifest["role"] not in node_roles(role) or recipe["role"] != role:
                 raise StateMismatchError("A stage alternative has a different reasoning role")
             scopes.add(
                 (
@@ -226,6 +264,7 @@ def select_stage_routes(
                 {
                     "policy_id": option["policy_id"],
                     "model": recipe["model"],
+                    "specialization": manifest["role"],
                     "epoch": row["epoch"],
                     **(
                         {"context_profile": recipe["context_profile"]}
@@ -256,6 +295,49 @@ def select_stage_routes(
             )
         selection: dict[str, Any] = {"candidates": candidates}
         scope = step_scope(plan, phase)
+        if qualify is not None and stage["request"]["job_type"] == "model.generate":
+            specialization = node_roles(role)[0]
+            query = canonical_json(
+                {
+                    "role": role,
+                    "task": plan["task"],
+                    "constraints": plan["constraints"],
+                    "evidence": plan["evidence"],
+                }
+            )
+            ranked = qualify(actor, specialization, query)
+            ordered = qualified_policy_order(options, eligible_ids, ranked, specialization)
+            if not ordered:
+                raise StateMismatchError(
+                    "No currently qualified, independently reviewed specialist alternative"
+                )
+            # Lightweight-first by benchmark order. The immutable plan retains the
+            # selected review and ordinary runtime validation; no retry authority.
+            selected_id = ordered[0]
+            selection["qualification"] = {
+                "specialization": specialization,
+                "difficulty": difficulty(query),
+                "ordered_policy_ids": ordered,
+            }
+            grades = recent_grades(
+                conn, actor, UUID(stage["request"]["episode_id"]), phase, scope, eligible_ids
+            )
+            selection["learning"] = {
+                "scope": scope,
+                "reason": "qualified_specialization",
+                "sample_window": 32,
+                "tasks": {
+                    p: {
+                        "passed": sum(g.passed for g in rows),
+                        "failed": sum(not g.passed for g in rows),
+                    }
+                    for p, rows in grades.items()
+                },
+            }
+            stage.update(next(option for option in options if option["policy_id"] == selected_id))
+            selection["selected_policy_id"] = selected_id
+            decisions[role] = selection
+            continue
         episode_id = UUID(stage["request"]["episode_id"])
         grades = recent_grades(conn, actor, episode_id, phase, scope, eligible_ids)
         selected_id, selection["learning"] = choose_configuration(

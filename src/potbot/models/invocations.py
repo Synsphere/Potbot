@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, OperationTimeoutError, ScopeDeniedError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.persistence.database import Database
 
@@ -48,7 +49,7 @@ class GenerateRequest:
         ):
             raise InvalidInputError("invalid generation identity")
         if (
-            self.role not in {"reasoning", "coding"}
+            self.role not in MODEL_ROLES
             or not isinstance(self.response_schema, str)
             or not self.response_schema
         ):

@@ -29,11 +29,11 @@ DASHBOARD_HTML = """<!doctype html>
 <label>Task episode ID<input id="episode" required placeholder="00000000-0000-0000-0000-000000000000"></label>
 <label>Provider<select id="provider" required><option value="">Select a provider</option></select></label>
 <label>Model ID<input id="model" list="model-options" required placeholder="Exact provider model ID"><datalist id="model-options"></datalist></label>
-<label>Role<select id="role"><option value="reasoning">Reasoning</option><option value="coding">Coding</option></select></label>
+<label>Role<select id="role"><option value="reasoning">Reasoning</option><option value="coding">Coding</option><option value="evaluation">Evaluation</option><option value="research">Research</option><option value="extraction">Extraction</option><option value="planning">Planning</option><option value="steering">Steering</option><option value="tool_selection">Tool selection</option><option value="classification">Classification</option></select></label>
 <label>Maximum output tokens<input id="output-limit" type="number" min="1" max="131072" value="2048" required></label>
 </div><label>Prompt<textarea id="prompt" rows="5" required></textarea></label>
 <details><summary>Advanced: submit a complete job payload</summary>
-<p class="muted">Optional JSON replaces the fields above. Use selected_models for multiple reasoning or coding models.</p>
+<p class="muted">Optional JSON replaces the fields above. Use selected_models for multiple explicitly granted models.</p>
 <textarea id="advanced" rows="8" spellcheck="false" aria-label="Complete job payload JSON"></textarea></details>
 <button type="submit" id="submit">Add to queue</button></form></section>
 <section class="card" id="routing" hidden>
@@ -49,7 +49,7 @@ DASHBOARD_HTML = """<!doctype html>
 <p class="muted" id="step-note" role="status"></p>
 <div id="step-report"></div></section>
 <section class="card"><div class="section-heading"><h2>Model catalogue</h2><button id="discover">Discover selected provider's models</button></div>
-<p class="muted">Discovery lists the provider's available catalogue. Text capabilities and server policy determine which models can run reasoning or coding jobs.</p>
+<p class="muted">Discovery lists the provider's available catalogue. Text capabilities and server policy determine which models can run specialized model jobs.</p>
 <div class="table-scroll"><table><thead><tr><th>Provider</th><th>Model</th><th>Capabilities / roles</th><th>Availability</th></tr></thead><tbody id="models"></tbody></table></div></section>
 </main><footer>Potbot · Durable jobs · <a href="/openapi.json">REST API schema</a></footer></body></html>
 """
@@ -167,7 +167,7 @@ DASHBOARD_JS = """'use strict';
     $('routing').hidden=!snapshot?.decisions;
     if(!snapshot?.decisions)return;
     note.textContent='Snapshot at '+new Date().toLocaleTimeString()+' · '+reasonText(snapshot.state)+'. Potbot rechecks eligibility before dispatch.';
-    for(const role of ['reasoning','coding'])for(const level of ['simple','standard','complex']){
+    for(const role of Object.keys(snapshot.decisions))for(const level of ['simple','standard','complex']){
       const branch=snapshot.decisions[role]?.[level];
       if(!branch)continue;
       const row=node('tr'), task=node('td',role), target=node('td',branch.target_percent+'%');
@@ -204,7 +204,7 @@ DASHBOARD_JS = """'use strict';
     if(report?.schema!=='potbot-reasoning-routes/v1'||report.basis!=='plan_start'||report.stages?.length!==3)throw new Error();
     const names=['Draft','Critique','Synthesis'], roles=['hypothesis_generator','critic','synthesizer'];
     const reasons={
-      single_plan:'One configuration supplied', declared_order:'First available in the plan',
+      single_plan:'One configuration supplied', declared_order:'First available in the plan', qualified_specialization:'First qualified model for specialization and difficulty',
       verified_alternative:'Alternative passed the two latest checks after the first choice failed twice',
       comparison_trial:'Comparison after two failures', repeated_input_trial:'Trial on a repeated input',
       lower_reported_tokens:'Fewer reported tokens on matched inputs', lower_verified_cost:'Lower measured cost on matched inputs',

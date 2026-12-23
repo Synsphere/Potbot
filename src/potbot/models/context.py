@@ -22,6 +22,7 @@ from potbot.controller.tasks import json_record, lock_episode
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.coding import coding_path, within_scope
 from potbot.domain.errors import ContextOverflowError, InvalidInputError, StateMismatchError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.domain.syn import parse_type_ref
 from potbot.models.invocations import InvocationStore, PacketSource
@@ -578,7 +579,7 @@ class ContextPacketService:
         source_paths: tuple[str, ...] = (),
         repair_of: UUID | None = None,
     ) -> dict[str, Any]:
-        if role not in {"reasoning", "coding"} or not isinstance(spec, DeploymentSpec):
+        if role not in MODEL_ROLES or not isinstance(spec, DeploymentSpec):
             raise InvalidInputError("Context recipient requires an exact role and deployment.")
         _check_recipient(spec, renderer, role, response_schema, output_limit)
         if repair_of is not None and not isinstance(repair_of, UUID):

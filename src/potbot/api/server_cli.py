@@ -233,6 +233,9 @@ def application(args: argparse.Namespace) -> FastAPI:
             settings.allowed_origins,
             context.workspace_id,
             setup_authorizer,
+            qualify=automatic.select
+            if automatic.settings.specialized_routing and automatic.settings.enabled
+            else None,
         )
         register_tool_upgrade_routes(
             app,

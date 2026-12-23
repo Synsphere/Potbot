@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from datetime import UTC
 from typing import Any
 from uuid import UUID
@@ -28,8 +29,10 @@ from potbot.domain.errors import (
     StateMismatchError,
 )
 from potbot.domain.model_routing import bind_route_request
+from potbot.domain.model_specialization import node_roles
 from potbot.domain.operation_workbench import canonical_uuid, parse_request
 from potbot.domain.serialization import canonical_json, content_hash
+from potbot.evaluation.routing_evidence import Candidate
 from potbot.models.reasoning_fact_check import fact_check
 from potbot.models.reasoning_schema import ROLE_SCHEMA_VARIANT
 from potbot.persistence.database import Database
@@ -99,10 +102,17 @@ def _facts(plan: dict[str, Any], context: dict[str, Any]) -> dict[str, Any]:
 class RoutedReasoning:
     """A finite, resumable hypothesis, critique and synthesis sequence."""
 
-    def __init__(self, database: Database, *, research: ResearchWorkbench | None = None) -> None:
+    def __init__(
+        self,
+        database: Database,
+        *,
+        research: ResearchWorkbench | None = None,
+        qualify: Callable[[WorkspaceContext, str, str], list[Candidate]] | None = None,
+    ) -> None:
         if research is not None and research.database is not database:
             raise ScopeDeniedError("Citation reader belongs to a different database")
         self.database = database
+        self.qualify = qualify
         self.checked = CheckedReasoning(database)
         self.research = ResearchEvidence(research or ResearchWorkbench(database))
 
@@ -289,7 +299,9 @@ class RoutedReasoning:
             if choices or "workflow_step" in selected:
                 selection = {
                     "request_sha256": choice_hash,
-                    "stages": select_stage_routes(conn, actor, selected, choices),
+                    "stages": select_stage_routes(
+                        conn, actor, selected, choices, qualify=self.qualify
+                    ),
                 }
                 if "workflow_step" in selected:
                     # Routing metadata is frozen with the original request digest, outside model input.
@@ -300,8 +312,13 @@ class RoutedReasoning:
                     "JOIN model_route_prompt_recipes r "
                     "ON r.workspace_id=p.workspace_id AND r.policy_id=p.id "
                     "WHERE p.workspace_id=%s AND p.principal_id=%s AND p.id=%s "
-                    "AND p.manifest->>'role'='reasoning'",
-                    (actor.workspace_id, actor.principal_id, stage["policy_id"]),
+                    "AND p.manifest->>'role'=ANY(%s::text[])",
+                    (
+                        actor.workspace_id,
+                        actor.principal_id,
+                        stage["policy_id"],
+                        list(node_roles(stage["role"])),
+                    ),
                 ).fetchone()
                 if policy is None:
                     raise ScopeDeniedError("Each stage requires an owned compiled reasoning policy")

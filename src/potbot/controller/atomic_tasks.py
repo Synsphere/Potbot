@@ -70,6 +70,38 @@ ATOMIC_KINDS: tuple[AtomicKind, ...] = (
 )
 
 
+_ATOMIC_MODEL_SPECIALIZATIONS = {
+    "classify_steering": "steering",
+    "classify_task_intent": "classification",
+    "classify_task_priority": "classification",
+    "classify_atomicity": "planning",
+    "select_known_operation": "tool_selection",
+    "identify_missing_input": "planning",
+    "identify_dependency": "planning",
+    "choose_executor": "tool_selection",
+    "classify_failure": "classification",
+    "check_test_coverage": "evaluation",
+    "inspect_diff": "coding",
+    "propose_code_patch": "coding",
+    "review_patch": "coding",
+    "rank_source_relevance": "research",
+    "classify_evidence_type": "classification",
+    "classify_hypothesis": "reasoning",
+    "check_assumption": "evaluation",
+    "compare_two_answers": "evaluation",
+    "judge_result_quality": "evaluation",
+    "detect_contradiction": "evaluation",
+    "suggest_prompt_variant": "planning",
+}
+
+
+def atomic_specialization(kind: str) -> str | None:
+    """Resolve a controller-known atomic task, never turn a Cog into inference."""
+    if kind not in {item.name for item in ATOMIC_KINDS}:
+        raise InvalidInputError("Unknown atomic task kind")
+    return _ATOMIC_MODEL_SPECIALIZATIONS.get(kind)
+
+
 @dataclass(frozen=True, slots=True)
 class TaskNode:
     task_id: str
