@@ -23,7 +23,10 @@ class DB:
         yield self
 
     def execute(self, sql, params):
-        assert "routed_reasoning_cascade_confirmed" in sql
+        assert (
+            "routed_reasoning_cascade_confirmed" in sql
+            or "routed_reasoning_cascade_undispatched" in sql
+        )
         return SimpleNamespace(fetchone=lambda: {"confirmed": self.confirmed})
 
 
@@ -195,3 +198,37 @@ def test_forward_repair_keeps_original_migration_immutable():
     assert "b.id::text=current_stage->>'policy_id'" in decision
     assert "current_stage:=current_stage||alternative" in decision
     assert "routed_reasoning_cascade_confirmed(prior_attempt)" in decision
+
+
+def test_predispatch_without_decision_can_choose_only_a_frozen_later_runtime():
+    a, row, c, (_, second, _), ids = scenario()
+    row["decision_id"] = None
+    c.qualify = lambda *_: [second]
+    c.database = None  # No inference or predecessor allocation to inspect.
+    seen = []
+    c._begin = lambda _actor, _row, _token, **kw: seen.append(kw)
+    c.inspect = lambda *_: {"state": "active"}
+    assert c._try_fallback(a, row, "test") is None
+    assert c._try_fallback(a, row, "test", predispatch=True) == {"state": "active"}
+    assert seen[0]["stage"]["policy_id"] == ids[1]
+
+
+def test_predispatch_rejects_unconfirmed_absence_of_external_dispatch():
+    a, row, c, _, _ = scenario(False)
+    c._begin = lambda *_a, **_kw: pytest.fail("Unproven zero dispatch")
+    assert c._try_fallback(a, row, "test", predispatch=True) is None
+
+
+def test_predispatch_migration_keeps_existing_confirmed_receipt_and_requires_no_hosted_requests():
+    migration = next(m for m in application_migrations() if m.version == 75)
+    sql = "\n".join(migration.statements)
+    for guard in (
+        "routed_reasoning_cascade_confirmed(prior_attempt)",
+        "routed_reasoning_cascade_undispatched(prior_attempt)",
+        "j.dispatched_at IS NULL",
+        "j.state='failed'",
+        "NOT j.cancellation_requested",
+        "FROM hosted_requests h",
+        "routed_reasoning_task_current",
+    ):
+        assert guard in sql

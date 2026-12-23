@@ -136,6 +136,14 @@ class RoutedReasoning:
             "d.id AS decision_id,d.check_job_id,d.job_id,"
             "(d.allocation_key LIKE '%%:retry') IS TRUE AS is_retry,"
             "routed_reasoning_output_limited(d) AS output_limited,"
+            "(SELECT COALESCE(jsonb_agg(jsonb_build_object("
+            "'stage_index',split_part(a.allocation_key,':',3)::int,'policy_id',a.policy_id,"
+            "'decision_id',a.id,'check_state',c.state,'job_state',j.state,"
+            "'dispatched',j.dispatched_at IS NOT NULL) ORDER BY a.created_at,a.id),'[]'::jsonb) "
+            "FROM model_route_decisions a LEFT JOIN jobs c ON c.workspace_id=a.workspace_id "
+            "AND c.id=a.check_job_id LEFT JOIN jobs j ON j.workspace_id=a.workspace_id AND j.id=a.job_id "
+            "WHERE a.workspace_id=r.workspace_id AND a.principal_id=r.principal_id "
+            "AND a.allocation_key ~ ('^rrun-v1:'||r.id::text||':[0-2](:retry)?$')) AS route_attempts,"
             "g.constraints AS operator_constraints,"
             "(e.status='running' AND e.active_contract_id=r.contract_revision_id) AS current_contract "
             "FROM routed_reasoning_runs r JOIN episodes e "
@@ -179,6 +187,7 @@ class RoutedReasoning:
             "job_id": str(row["job_id"]) if row["job_id"] else None,
             "error_code": row["error_code"],
             "completed": row["results"],
+            **({"route_attempts": row["route_attempts"]} if row.get("route_attempts") else {}),
             **(
                 {"active_policy_id": row["effective_stage"]["policy_id"]}
                 if row.get("effective_stage")
@@ -491,26 +500,40 @@ class RoutedReasoning:
         )
 
     def _try_fallback(
-        self, actor: WorkspaceContext, row: dict[str, Any], setup_token: str
+        self,
+        actor: WorkspaceContext,
+        row: dict[str, Any],
+        setup_token: str,
+        *,
+        predispatch: bool = False,
     ) -> dict[str, Any] | None:
-        # A DB guard independently requires a settled, confirmed model-only
-        # predecessor. Never use this path for a lost response or tool job.
+        # PostgreSQL independently checks the predecessor and fences old allocations.
+        # Missing/unsent work is distinct from an uncertain external response.
         choice = self._choice(row)
         order = (choice.get("qualification") or {}).get("ordered_policy_ids", [])
         current = self._stage(row)
         if current["policy_id"] not in order:
             return None
         remaining = order[order.index(current["policy_id"]) + 1 :]
-        if not remaining or not choice.get("fallback_requests") or row.get("decision_id") is None:
+        if not remaining or not choice.get("fallback_requests"):
             return None
-        with self.database.transaction(actor) as conn:
-            confirmation = conn.execute(
-                "SELECT routed_reasoning_cascade_confirmed(d) AS confirmed "
-                "FROM model_route_decisions d WHERE workspace_id=%s AND principal_id=%s AND id=%s",
-                (actor.workspace_id, actor.principal_id, row["decision_id"]),
-            ).fetchone()
-        if not confirmation or confirmation["confirmed"] is not True:
-            return None
+        if row.get("decision_id") is None:
+            if not predispatch:
+                return None
+        else:
+            predicate = (
+                "routed_reasoning_cascade_undispatched"
+                if predispatch
+                else "routed_reasoning_cascade_confirmed"
+            )
+            with self.database.transaction(actor) as conn:
+                confirmation = conn.execute(
+                    f"SELECT {predicate}(d) AS confirmed "
+                    "FROM model_route_decisions d WHERE workspace_id=%s AND principal_id=%s AND id=%s",
+                    (actor.workspace_id, actor.principal_id, row["decision_id"]),
+                ).fetchone()
+            if not confirmation or confirmation["confirmed"] is not True:
+                return None
         options = {item["policy_id"]: item for item in choice.get("fallback_requests", [])}
         for policy in remaining:
             if policy not in options or choice["runtime_pins"].get(policy) == choice[
@@ -637,11 +660,23 @@ class RoutedReasoning:
             decision_id = row["decision_id"]
             status = self.checked.status(actor, decision_id) if decision_id else None
             if status is None or status["state"] == "allocated":
+                if not self._runtime_current(actor, row, self._stage(row)):
+                    fallback = self._try_fallback(actor, row, setup_token, predispatch=True)
+                    return (
+                        fallback
+                        if fallback is not None
+                        else self._close(actor, row, "route_unavailable")
+                    )
                 self._begin(actor, row, setup_token, retry=row["is_retry"])
             elif status["state"] == "checked" and decision_id is not None:
                 self._check_facts(actor, row, decision_id)
                 if not self._runtime_current(actor, row, self._stage(row)):
-                    return self._close(actor, row, "route_unavailable")
+                    fallback = self._try_fallback(actor, row, setup_token, predispatch=True)
+                    return (
+                        fallback
+                        if fallback is not None
+                        else self._close(actor, row, "route_unavailable")
+                    )
                 self.checked.launch(actor, decision_id, setup_token=setup_token)
             elif status["state"] == "succeeded" and decision_id is not None:
                 try:
@@ -681,6 +716,10 @@ class RoutedReasoning:
                             return self._view(current)
                         self._begin(actor, current, setup_token, retry=True)
                         return self.inspect(actor, run_id)
+                if status["state"] in {"failed", "blocked", "check_failed"}:
+                    fallback = self._try_fallback(actor, row, setup_token, predispatch=True)
+                    if fallback is not None:
+                        return fallback
                 return self._close(actor, row, _BLOCKED[status["state"]])
         except (InvalidInputError, RevisionConflictError, ScopeDeniedError, StateMismatchError):
             # Reconcile a concurrent advance or interrupt against durable state.

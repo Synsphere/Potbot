@@ -43,3 +43,22 @@ by executing migrations and synthetic model jobs against an actual PostgreSQL
 and valid/invalid checked model replies, including a lost response that must
 never be sent again. A dedicated CI job runs these tests against the repository's
 pinned disposable PostgreSQL/pgvector fixture on every relevant change.
+
+## Pre-dispatch failover (migration 75)
+
+If a planned model loses qualification or availability before dispatch, the
+controller may choose a later distinct, frozen, still-qualified model instead
+of blocking the workflow. PostgreSQL allows an absent original allocation, a
+terminal internal check with no model job, or an explicitly failed model job
+with no dispatch marker, no output, and no hosted request record. A pending
+check must settle first. Active, cancelled, or indeterminate model jobs are not
+eligible, nor are failed jobs with any hosted request; the existing settled
+completion guard still applies to confirmed invalid output. The ordinary run
+lock prevents the superseded model from being launched later. Original request
+limits, task tier, ownership, independent review and runtime pins remain in force.
+
+The run view now exposes a bounded `route_attempts` history (stage, policy,
+decision, check/job states and dispatch flag), without prompts or generated
+content. An unavailable model skipped before allocation has no attempt or
+charge; a completed internal check or failed unsent job retains its decision.
+The original ordered shortlist remains in `model_choices`.

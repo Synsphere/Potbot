@@ -582,9 +582,20 @@ def test_routed_reasoning_cli_requires_scope_and_resumes_checked_worker(
     assert routed.requests == [] and effects(routed)["reservations"] == 0
 
 
-@pytest.mark.parametrize("lost", [False, True])
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "invalid",
+        "lost",
+        "before_allocation",
+        "after_check",
+        "all_unavailable",
+        "pending_check",
+        "unsent_job",
+    ],
+)
 def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
-    routed, monkeypatch, lost
+    routed, monkeypatch, mode
 ):
     first, backup = ("fixture-model", "fixture-backup")
     plan = deepcopy(routed.plan)
@@ -648,6 +659,14 @@ def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
         )
 
     wire = mock.wire
+    lost = mode == "lost"
+    before_dispatch = mode in {
+        "before_allocation",
+        "after_check",
+        "all_unavailable",
+        "pending_check",
+        "unsent_job",
+    }
     if lost:
 
         def lose(req):
@@ -657,17 +676,51 @@ def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
     else:
 
         def response():
-            if len(routed.requests) == 1:
+            if not before_dispatch and len(routed.requests) == 1:
                 return wire(("{broken",))
             return wire((json.dumps(PROPOSALS),)).replace(b"fixture-model", b"fixture-backup")
 
         monkeypatch.setattr(mock, "wire", response)
 
-    first_allocated = advance()
-    _worker(routed, "succeeded")
-    advance()
-    _worker(routed, "indeterminate" if lost else "succeeded")
-    next_state = advance()
+    first_allocated = None
+    if mode in {"before_allocation", "all_unavailable"}:
+        del candidates[: 1 if mode == "before_allocation" else 2]
+        next_state = advance()
+        if mode == "all_unavailable":
+            assert next_state["state"] == "blocked" and not next_state.get("route_attempts")
+            assert effects(routed)["usage"] == 0 and not routed.requests
+            return
+    else:
+        first_allocated = advance()
+        if mode == "pending_check":
+            del candidates[:1]
+            assert advance()["decision_id"] == first_allocated["decision_id"]
+            with pytest.raises(RevisionConflictError):
+                routed.routing.allocate_prompted(
+                    routed.actor,
+                    routed.policy_id,
+                    f"rrun-v1:{run}:0",
+                    request,
+                    {
+                        "task": plan["task"],
+                        "constraints": plan["constraints"],
+                        "evidence": plan["evidence"],
+                        "context": {},
+                    },
+                )
+        _worker(routed, "succeeded")
+        if mode == "after_check":
+            del candidates[:1]
+        if mode not in {"after_check", "pending_check"}:
+            advance()
+            if mode == "unsent_job":
+                routed.gateway.policy = replace(routed.policy, max_output_tokens=4096)
+                failed = _worker(routed, "failed")
+                assert failed["dispatched_at"] is None
+                routed.gateway.policy = routed.policy
+            else:
+                _worker(routed, "indeterminate" if lost else "succeeded")
+        next_state = advance()
     if lost:
         assert next_state["state"] == "blocked"
         assert len(routed.requests) == 1
@@ -675,7 +728,30 @@ def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
         return
     assert next_state["state"] == "active" and next_state["stage_index"] == 0
     assert next_state["active_policy_id"] == str(routed.policy_id)
-    assert next_state["decision_id"] != first_allocated["decision_id"]
+    if first_allocated:
+        assert next_state["decision_id"] != first_allocated["decision_id"]
+        if before_dispatch and mode != "unsent_job":
+            with pytest.raises((RevisionConflictError, StateMismatchError, ScopeDeniedError)):
+                service.checked.launch(
+                    routed.actor, UUID(first_allocated["decision_id"]), setup_token=TOKEN
+                )
+    if mode == "before_allocation":
+        with pytest.raises(RevisionConflictError):
+            routed.routing.allocate_prompted(
+                routed.actor,
+                UUID(initial["policy_id"]),
+                f"rrun-v1:{run}:0",
+                initial["request"],
+                {
+                    "task": plan["task"],
+                    "constraints": plan["constraints"],
+                    "evidence": plan["evidence"],
+                    "context": {},
+                },
+            )
+    if before_dispatch:
+        assert not routed.requests and effects(routed)["usage"] == 0
+        assert not any(a["dispatched"] for a in next_state["route_attempts"])
     assert advance() == next_state
     _worker(routed, "succeeded")
     advance()
@@ -683,6 +759,9 @@ def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
     adopted = advance()
     assert adopted["stage_index"] == 1
     assert adopted["completed"][0]["decision_id"] == next_state["decision_id"]
-    assert effects(routed)["usage"] == 2 and len(routed.requests) == 2
+    assert effects(routed)["usage"] == len(routed.requests) == (1 if before_dispatch else 2)
     with routed.env.db.transaction(routed.actor) as conn:
-        assert conn.execute("SELECT count(*) AS n FROM model_route_decisions").fetchone()["n"] == 2
+        assert conn.execute("SELECT count(*) AS n FROM model_route_decisions").fetchone()["n"] == (
+            1 if mode == "before_allocation" else 2
+        )
+    assert sum(a["dispatched"] for a in adopted["route_attempts"]) == (1 if before_dispatch else 2)
