@@ -163,6 +163,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.api.routed_reasoning_cli import main as routed_reasoning_main
 
         return routed_reasoning_main(args[1:])
+    if args and args[0] == "fork-benchmark":
+        from potbot.evaluation.fork_benchmark import main as fork_benchmark_main
+
+        return fork_benchmark_main(args[1:])
     if args and args[0] == "route-drift":
         from potbot.api.model_route_drift_cli import main as route_drift_main
 
@@ -200,6 +204,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser("research", help="run configured research and verify cited source evidence")
     commands.add_parser("atomic-graphs", help="inspect and run checked atomic DAG scheduling")
     commands.add_parser("reasoning", help="run and recover checked reasoning investigations")
+    commands.add_parser("fork-benchmark", help="benchmark matched concurrent composite models")
     commands.add_parser("route-drift", help="compare retained model-route evidence over time")
     commands.add_parser(
         "tool-acquisition", help="review, build, qualify and release executable tools"

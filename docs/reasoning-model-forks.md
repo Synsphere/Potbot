@@ -83,3 +83,47 @@ free-only requests retain the graph token bound and each provider's policy
 checks. Final output streams only the adjudicated validated answer, never
 either intermediate candidate. No live production recipe is installed by
 this patch.
+
+## Repeatable synthetic pair benchmark
+
+Use the separate, non-executing benchmark CLI with a JSON plan:
+```json
+{
+  "role": "reasoning",
+  "difficulty": "standard",
+  "targets": [
+    {"id":"left","model":"small-a","backend":"loopback_openai","roles":["synthesis"],"revision":"exact-a-revision","base_url":"http://127.0.0.1:8000/v1","max_output_tokens":64},
+    {"id":"right","model":"small-b","backend":"loopback_openai","roles":["synthesis"],"revision":"exact-b-revision","base_url":"http://127.0.0.1:8001/v1","max_output_tokens":64},
+    {"id":"judge","model":"small-a","backend":"loopback_openai","roles":["synthesis"],"revision":"exact-a-revision","base_url":"http://127.0.0.1:8000/v1","max_output_tokens":64}
+  ]
+}
+```
+The target entries use existing benchmark model manifest semantics. The
+left and right models must be distinct; a reused judge is allowed. Hosted
+targets must have an explicit, free, role-granted provider policy.
+Loopback endpoints must be explicit; only the existing supported benchmark
+transports are called. Reserve sufficient physical memory for both
+concurrent models before launching a local run.
+
+```sh
+potbot fork-benchmark --plan fork-plan.json --output runs/fork-001 --confirm-inference
+potbot fork-benchmark --plan fork-plan.json --output runs/fork-001 --status-only
+```
+
+A full run uses 563, 110 or 53 cases for simple, standard or complex
+respectively. `--max-new-cases N` checkpoints a bounded number of new cases
+without shortening the required horizon. Resuming the same frozen plan
+skips every previously dispatched case; ambiguous cases remain held rather
+than silently replayed. The journal retains raw synthetic responses, model
+labels, usage, and measured overlap; `progress.json` is refreshed as cases
+finish, with the last scored timestamp. An abandoned `active.lock` requires
+operator verification that no writer remains before manual recovery.
+
+This compares all three individuals and the combined result on identical
+role-specific synthetic reference answers. A completed length-limited reply
+does not score as valid. The report contains paired grades, aggregate
+usage/latency and confidence thresholds. Its `meets_probe_target` is whether
+the *synthetic probe contract* meets accuracy requirements, not a production
+graph qualification: the probe contract and deployment identity are distinct
+from the live graph's exact approved contract. A third model may perform
+worse than the best individual; preserve those negative results too.

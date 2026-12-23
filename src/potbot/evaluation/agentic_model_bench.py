@@ -578,6 +578,7 @@ class Generation:
     returned_model: str | None = None
     origin: str = "measured"
     ollama_deployment: OllamaDeploymentSample | None = None
+    finish_reason: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

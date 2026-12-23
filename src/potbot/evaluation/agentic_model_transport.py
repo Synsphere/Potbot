@@ -177,6 +177,7 @@ class BenchmarkTransport:
                 billed_microunits=charged,
                 returned_model=completed.model,
                 origin="openai-cheap-v1-" + completed.finish_reason if profile else "measured",
+                finish_reason=completed.finish_reason,
             )
         assert target.base_url is not None
         base = validate_loopback_url(target.base_url)
@@ -265,4 +266,5 @@ class BenchmarkTransport:
             billed_microunits=None,
             returned_model=body.get("model"),
             origin=CHECKED_TRANSPORT if isinstance(prompt, CheckedPrompt) else "measured",
+            finish_reason=choice.get("finish_reason") if isinstance(choice, dict) else None,
         )

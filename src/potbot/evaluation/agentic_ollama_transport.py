@@ -292,6 +292,7 @@ def generate_ollama(
             reply["model"],
             "ollama-native-v1-" + reply["done_reason"],
             ollama_deployment=deployment,
+            finish_reason=reply["done_reason"],
         )
     finally:
         if own_client:
