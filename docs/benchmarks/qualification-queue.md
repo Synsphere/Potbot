@@ -67,3 +67,12 @@ Local batches additionally require a configurable available-RAM admission check
 `--min-available-ram-mib`). This is a batch-level guard in addition to,
 not a replacement for, the runner's own per-case and GPU guards. Use an owned,
 idle benchmark endpoint and retain deployment-specific CPU/GPU controls.
+
+For a native Ollama target, set a trial's `"device": "cpu"` explicitly when
+the benchmark must not consume GPU resources. The queue then uses the separately
+versioned explicit CPU transport: every call requests zero GPU layers and two
+CPU threads and checks exact model residency with zero VRAM before and after
+generation. Foreign or GPU residency fails closed; an uncertain request is held.
+The device selection and transport profile pin distinguish these trials from
+the original automatic-device benchmark. Omitted device remains `"auto"` for
+backwards compatibility; do not use it when reserving GPU memory for another job.

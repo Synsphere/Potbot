@@ -62,12 +62,17 @@ class Trial:
     fixture: str = "routing"
     width: int = 3
     join_profile: str = "delimited_v1"
+    device: Literal["auto", "cpu"] = "auto"
 
     def __post_init__(self) -> None:
         if self.role not in MODEL_ROLES or self.difficulty not in POLICY:
             raise InvalidInputError("Unknown qualification queue cell")
         if self.role == "adjudication" and self.fixture != "routing":
             raise InvalidInputError("Adjudicator uses its independent frozen fixture")
+        if self.device not in {"auto", "cpu"} or (
+            self.device == "cpu" and self.target.backend != "loopback_ollama_v1"
+        ):
+            raise InvalidInputError("Explicit CPU device requires native Ollama target")
         self.plan("screen")
 
     def plan(self, split: Literal["screen", "qualification"]) -> Plan:
@@ -82,7 +87,8 @@ class Trial:
     @property
     def identity(self) -> str:
         # Use the same identity as the screen runner, rejecting redundant aliases.
-        return self.plan("screen").identity
+        identity = self.plan("screen").identity
+        return identity if self.device == "auto" else content_hash([identity, self.device])
 
     @property
     def configuration_id(self) -> str:
@@ -96,6 +102,7 @@ class Trial:
                 "difficulty": self.difficulty,
                 "io_profile": self.io_profile,
                 "fixture": self.fixture,
+                "device": self.device,
                 "join": [self.width, self.join_profile] if self.role == "adjudication" else None,
             }
         )
@@ -117,7 +124,16 @@ class Trial:
             not isinstance(row, dict)
             or not {"target", "role", "difficulty"} <= set(row)
             or set(row)
-            - {"target", "role", "difficulty", "io_profile", "fixture", "width", "join_profile"}
+            - {
+                "target",
+                "role",
+                "difficulty",
+                "io_profile",
+                "fixture",
+                "width",
+                "join_profile",
+                "device",
+            }
         ):
             raise InvalidInputError("Malformed qualification queue trial")
         return cls(**{**row, "target": ModelTarget.from_dict(row["target"])})
@@ -156,7 +172,13 @@ def _no_inference(_: ModelTarget, __: CompiledPrompt) -> Generation:
     raise StateMismatchError("Qualification queue audit must never dispatch inference")
 
 
-def _audit(plan: Plan, folder: Path) -> dict[str, Any] | None:
+def _cpu_pin() -> str:
+    from potbot.evaluation.agentic_ollama_transport import transport_profile
+
+    return content_hash(transport_profile(cpu_only=True))
+
+
+def _audit(plan: Plan, folder: Path, expected_pin: str | None = None) -> dict[str, Any] | None:
     if (folder / "active.lock").exists():
         return {"active": True}
     manifest = folder / "manifest.json"
@@ -170,6 +192,8 @@ def _audit(plan: Plan, folder: Path) -> dict[str, Any] | None:
         raise StateMismatchError("Qualification manifest exceeds bound")
     document = json.loads(manifest.read_text(encoding="utf-8"))
     pin = document.get("execution_pin")
+    if expected_pin is not None and pin != expected_pin:
+        raise StateMismatchError("Recorded explicit CPU execution profile differs")
     if isinstance(plan, AdjudicatorPlan):
         return run_adjudicator(
             plan, folder, _no_inference, execution_pin=pin, can_start=lambda: False
@@ -222,11 +246,13 @@ def prepare_queue(
         screen_dir = folder / "screen"
         screen_file = folder / "screen.json"
         _write_plan(screen_plan, screen_file)
-        screen = _audit(screen_plan, screen_dir)
+        expected_pin = _cpu_pin() if trial.device == "cpu" else None
+        screen = _audit(screen_plan, screen_dir, expected_pin)
         entry = {
             "trial_id": trial.identity,
             "model": trial.target.model,
             "backend": trial.target.backend,
+            "device": trial.device,
             "role": trial.role,
             "difficulty": trial.difficulty,
             "io_profile": trial.io_profile,
@@ -272,7 +298,7 @@ def prepare_queue(
                             "Qualification execution pin differs from its screen"
                         )
                     entry["screen_execution_pin"] = screen_pin
-                    qual = _audit(qual_plan, qual_dir)
+                    qual = _audit(qual_plan, qual_dir, expected_pin)
                     entry.update(
                         stage="qualification",
                         status="pending",
@@ -385,6 +411,52 @@ def main(argv: Sequence[str] | None = None) -> int:
                     json.dumps({"state": "waiting_for_local_memory", "trial_id": job["trial_id"]})
                 )
                 return 0
+        if job["device"] == "cpu":
+            if args.provider_policy:
+                parser.error("Local explicit-CPU queue cannot use hosted provider policy")
+            from potbot.evaluation.agentic_ollama_transport import (
+                generate_ollama,
+            )
+            from potbot.evaluation.routing_resources import spare_ram
+
+            pin = _cpu_pin()
+            if job["stage"] == "qualification" and job["screen_execution_pin"] != pin:
+                raise StateMismatchError("Explicit CPU qualification differs from its screen")
+            folder = Path(job["output"])
+            manifest_path = folder / "manifest.json"
+            if (
+                manifest_path.exists()
+                and json.loads(manifest_path.read_text())["execution_pin"] != pin
+            ):
+                raise StateMismatchError("Explicit CPU runtime differs from recorded manifest")
+
+            def generate(target: ModelTarget, packet: CompiledPrompt) -> Generation:
+                return generate_ollama(target, packet, cpu_only=True)
+
+            def can_start() -> bool:
+                free = spare_ram(args.min_available_ram_mib)
+                return free is not None and free >= 0
+
+            if job["command"] == "adjudicator-benchmark":
+                run_adjudicator(
+                    AdjudicatorPlan.load(Path(job["plan"])),
+                    folder,
+                    generate,
+                    max_new_cases=args.max_new_cases,
+                    execution_pin=pin,
+                    can_start=can_start,
+                )
+            else:
+                run_adapter(
+                    AdapterPlan.load(Path(job["plan"])),
+                    folder,
+                    generate,
+                    max_new_cases=args.max_new_cases,
+                    execution_pin=pin,
+                    can_start=can_start,
+                )
+            prepare_queue(trials, args.output, catalogue=catalogue)
+            return 0
         if job["stage"] == "qualification":
             from potbot.models.hosted_policy import HostedPolicy
 

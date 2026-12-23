@@ -64,6 +64,7 @@ def transport_profile(
     qwen_workflow: bool = False,
     qwen_workflow_review: bool = False,
     qwen_workflow_review_prepared: bool = False,
+    cpu_only: bool = False,
 ) -> dict[str, Any]:
     """Fresh detached identity; imports and plan preparation never contact a model."""
     profile: dict[str, Any] = {
@@ -80,6 +81,13 @@ def transport_profile(
         "automatic_retry": False,
         "manifest_before_and_residency_after": True,
     }
+    if cpu_only:
+        profile.update(
+            schema="potbot.ollama-benchmark/2-explicit-cpu",
+            num_gpu=0,
+            num_thread=2,
+            verify_zero_vram=True,
+        )
     if qwen_atomic:
         profile["variant_override"] = qwen_atomic_profile()
     if qwen_workflow or qwen_workflow_review or qwen_workflow_review_prepared:
@@ -159,6 +167,7 @@ def generate_ollama(
     http_client: Any = None,
     *,
     measure_process_memory: bool = False,
+    cpu_only: bool = False,
 ) -> Generation:
     import httpx
 
@@ -172,7 +181,7 @@ def generate_ollama(
     if target.backend != BACKEND or target.base_url is None:
         raise InvalidInputError("Not a versioned native Ollama benchmark target")
     base, digest = validate_ollama_url(target.base_url), expected_manifest(target.revision)
-    profile = transport_profile()
+    profile = transport_profile(cpu_only=cpu_only)
     format_fields: dict[str, Any] = {}
     if isinstance(prompt, IntegerRepairPrompt):
         if prompt.model != target.model or "coding" not in target.roles:
@@ -221,6 +230,8 @@ def generate_ollama(
                 "num_predict": target.max_output_tokens,
             },
         }
+    if cpu_only:
+        body["options"].update(num_gpu=0, num_thread=2)
     listener = snapshot_ollama_process(base) if measure_process_memory else None
     started = time.monotonic()
     deadline = started + profile["timeout_seconds"]
@@ -238,6 +249,18 @@ def generate_ollama(
         )
         if len(matched) != 1 or matched[0].get("digest") != digest:
             raise InvalidInputError("Installed Ollama manifest differs from the frozen target")
+        if cpu_only:
+            before = _json(client, "GET", base + "/ps", deadline)
+            current = before.get("models") if isinstance(before, dict) else None
+            if not isinstance(current, list) or any(
+                not isinstance(r, dict)
+                or r.get("name") != target.model
+                or r.get("digest") != digest
+                or type(r.get("size_vram")) is not int
+                or r["size_vram"] != 0
+                for r in current
+            ):
+                raise InvalidInputError("Explicit CPU runner has foreign or GPU residency")
         reply = _json(client, "POST", base + "/chat", deadline, body)
         message = reply.get("message") if isinstance(reply, dict) else None
         if (
@@ -256,6 +279,8 @@ def generate_ollama(
         ):
             raise InvalidInputError("Ollama completion is unresolved or violates its profile")
         # A returned model mismatch must reach the ordinary runner's stop fence.
+        if cpu_only and reply["model"] != target.model:
+            raise InvalidInputError("Explicit CPU returned a different model")
         deployment = None
         completed_at = time.monotonic()
         if reply["model"] == target.model:
@@ -270,6 +295,13 @@ def generate_ollama(
             )
             if len(loaded) != 1 or loaded[0].get("digest") != digest:
                 raise InvalidInputError("Loaded Ollama manifest differs from the frozen target")
+            if cpu_only and (
+                not isinstance(rows, list)
+                or len(rows) != 1
+                or type(loaded[0].get("size_vram")) is not int
+                or loaded[0]["size_vram"] != 0
+            ):
+                raise InvalidInputError("Explicit CPU zero-VRAM residency could not be verified")
             if workflow_request is not None and (
                 type(loaded[0].get("size_vram")) is not int or loaded[0]["size_vram"] != 0
             ):
@@ -290,7 +322,7 @@ def generate_ollama(
             reply["eval_count"],
             None,
             reply["model"],
-            "ollama-native-v1-" + reply["done_reason"],
+            ("ollama-native-cpu-v2-" if cpu_only else "ollama-native-v1-") + reply["done_reason"],
             ollama_deployment=deployment,
             finish_reason=reply["done_reason"],
         )
