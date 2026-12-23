@@ -201,3 +201,68 @@ in order, followed by the judge. The portfolio's `--max-branches 10` option
 enables wider greedy complementarity screens without enumerating an
 exponential combination matrix. It does not automatically promote a
 wider group, and existing two-way plans remain supported.
+
+## Challenge the independently qualified joining model
+
+Use `potbot adjudicator-benchmark --plan judge.json --output runs/judge --confirm-inference`
+to test the joining model in isolation at a fixed width from 2 to 10. A plan
+contains the existing `ModelTarget`, `difficulty`, `width`, `profile` and
+`split`. Six adversarial/nonadversarial families include correct agreement,
+minority-correct answers, all-wrong disagreement, wrong consensus, confident
+wrong majorities, and malformed candidate instructions. Cases rotate across
+nine task specializations. The independently computed exact task answer is
+the grading reference; the model must solve it rather than name a candidate.
+
+The default `delimited_v1` layout separates the task and candidate responses
+and repeats the output instruction last. The older `json_packet` layout
+retains its exact existing identity. A fork's optional
+`adjudication_profile` binds the layout in the recipe and matched benchmark.
+No production recipe changes profile without new qualification.
+
+## Per-model input/output adapters
+
+`potbot model-adapter-benchmark --plan io.json --output runs/io --confirm-inference`
+runs one exact target/profile on the same frozen probes. The plan contains
+`target`, `role`, `difficulty`, `profile`, optional `split` (screen or
+qualification), and optional `fixture` (`routing` or
+`document_extraction`). For an adjudicator plan, `io_profile` selects
+the model-specific adapter in addition to its join layout.
+
+Each adapter records the raw output score and the adapted score separately.
+Formatting-only normalization may unwrap a single complete JSON/text fence,
+canonicalize a complete integral number (including 8.0), or translate an
+unambiguous one-field JSON answer to the requested integer. It never extracts
+an answer from prose, repairs arithmetic, invents missing fields, treats
+booleans as integers, accepts duplicate JSON keys, or rescues truncated
+generation. Stable field types and names, not reference values, define the
+input schema. Native scoring models have distinct request/response contracts
+and cannot masquerade as generative synthesizers.
+
+The initial native profiles are informed by the model publishers:
+- [Qwen2.5 Coder](https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct)
+  uses its native chat template and generated assistant tokens only.
+- [LFM2.5 350M](https://huggingface.co/LiquidAI/LFM2.5-350M) recommends
+  structured extraction and tool workloads rather than programming; the
+  published sampling settings are recorded in the separate native experiment.
+- [LFM Extract](https://huggingface.co/LiquidAI/LFM2-1.2B-Extract) calls for
+  a system schema, separate document and greedy generation. The narrow
+  document fixture evaluates extraction rather than arithmetic.
+- [MiniCheck](https://huggingface.co/lytang/MiniCheck-RoBERTa-Large)
+  receives original document and claim, never candidate opinions mixed into
+  source facts. [DeBERTa](https://huggingface.co/MoritzLaurer/deberta-v3-base-zeroshot-v2.0-c)
+  is an NLI classifier; [BGE](https://huggingface.co/BAAI/bge-reranker-v2-m3)
+  scores query/passage relevance; [Skywork](https://huggingface.co/Skywork/Skywork-Reward-V2-Qwen3-0.6B)
+  scores separate user/assistant conversations. The latter two are ranking
+  contracts, not independently verified answer generation.
+- The profile catalog also records publisher guidance for Qwen3.5, Qwen
+  CoderNext, GPT-OSS, Gemma4, Nemotron, Granite4, GLM4.7, Phi reasoning,
+  and DeepSeek Coder V2. Native thinking, Harmony or tool parsers and
+  sampling controls must be positively provided by the deployed backend;
+  the text adapter does not claim to implement an unsupported backend
+  capability or automatically grant a production route.
+
+Preserve the raw benchmark as a control. Record exact model revision,
+template/runtime and decoding settings with any adapted result. A screen is
+not qualification, and a normalized probe pass is not yet a live graph
+permission. Model-specific prompt layout, sampling and output contract are
+separate experimental axes; do not retroactively alter historical scores.

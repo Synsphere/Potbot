@@ -163,6 +163,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         from potbot.api.routed_reasoning_cli import main as routed_reasoning_main
 
         return routed_reasoning_main(args[1:])
+    if args and args[0] == "model-adapter-benchmark":
+        from potbot.evaluation.model_adapter_benchmark import main as model_adapter_benchmark_main
+
+        return model_adapter_benchmark_main(args[1:])
+    if args and args[0] == "adjudicator-benchmark":
+        from potbot.evaluation.adjudicator_benchmark import main as adjudicator_benchmark_main
+
+        return adjudicator_benchmark_main(args[1:])
     if args and args[0] == "fork-portfolio":
         from potbot.evaluation.fork_portfolio import main as fork_portfolio_main
 
@@ -208,6 +216,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     commands.add_parser("research", help="run configured research and verify cited source evidence")
     commands.add_parser("atomic-graphs", help="inspect and run checked atomic DAG scheduling")
     commands.add_parser("reasoning", help="run and recover checked reasoning investigations")
+    commands.add_parser(
+        "model-adapter-benchmark", help="compare explicit model I/O adapter contracts"
+    )
+    commands.add_parser(
+        "adjudicator-benchmark", help="benchmark independent joining models at a fixed fork width"
+    )
     commands.add_parser(
         "fork-portfolio", help="plan complementary model fork trials and show coverage"
     )

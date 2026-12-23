@@ -30,12 +30,15 @@ def test_matched_real_overlap_full_horizon_resume(tmp_path):
     cases = {case.prompt: case for _, case in p.cases}
     miss_a, miss_b, miss_j = list(cases)[:3]
     calls = []
+    gates = {prompt: Barrier(2, timeout=5) for prompt in cases}
 
     def generate(target, packet):
         joined = "candidate_answers" in packet.user
         prompt = json.loads(packet.user)["task"] if joined else packet.user
         question = cases[prompt]
         calls.append((target.id, prompt, joined))
+        if not joined and current_thread().name.startswith("ThreadPoolExecutor"):
+            gates[prompt].wait()
         time.sleep(0.003)
         answer = question.expected
         if not joined and (

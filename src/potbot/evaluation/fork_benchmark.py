@@ -21,9 +21,11 @@ from threading import Barrier
 from typing import Any
 
 from potbot.controller.reasoning_fork import (
+    ADJUDICATION_PROFILES,
     ForkCaseGrade,
     ForkModel,
     ForkRecipe,
+    adjudication_packet,
     qualify_fork,
 )
 from potbot.controller.reasoning_tree import fork_slots
@@ -72,6 +74,7 @@ class ForkBenchmarkPlan:
     difficulty: str
     targets: tuple[ModelTarget, ...]
     split: str = "qualification"
+    adjudication_profile: str = "json_packet"
 
     def __post_init__(self) -> None:
         if (
@@ -79,6 +82,7 @@ class ForkBenchmarkPlan:
             or self.difficulty not in LEVELS
             or not 3 <= len(self.targets) <= 11
             or self.split not in {"screen", "qualification"}
+            or self.adjudication_profile not in ADJUDICATION_PROFILES
         ):
             raise InvalidInputError(
                 "Fork benchmark requires one specialization, tier, 2–10 branches and a judge"
@@ -109,6 +113,7 @@ class ForkBenchmarkPlan:
             ),
             self.targets[0].max_output_tokens,
             members[2:-1],
+            self.adjudication_profile,
         )
 
     @property
@@ -130,13 +135,19 @@ class ForkBenchmarkPlan:
         if (
             not isinstance(data, dict)
             or not {"role", "difficulty", "targets"} <= set(data)
-            or set(data) - {"role", "difficulty", "targets", "split"}
+            or set(data) - {"role", "difficulty", "targets", "split", "adjudication_profile"}
             or not isinstance(data["targets"], list)
             or not 3 <= len(data["targets"]) <= 11
         ):
             raise InvalidInputError("Invalid fork benchmark plan")
         members = tuple(ModelTarget.from_dict(t) for t in data["targets"])
-        return cls(data["role"], data["difficulty"], members, data.get("split", "qualification"))
+        return cls(
+            data["role"],
+            data["difficulty"],
+            members,
+            data.get("split", "qualification"),
+            data.get("adjudication_profile", "json_packet"),
+        )
 
 
 def _packet(target: ModelTarget, prompt: str, system: str) -> CompiledPrompt:
@@ -342,13 +353,10 @@ def _run(
                     and _valid(case, r["generation"]["text"])
                     for r in branch_receipts
                 ):
-                    packet = canonical_json(
-                        {
-                            "task": case.prompt,
-                            "candidate_answers": {
-                                k: receipts[k]["generation"]["text"] for k in slots
-                            },
-                        }
+                    packet = adjudication_packet(
+                        case.prompt,
+                        {k: receipts[k]["generation"]["text"] for k in slots},
+                        plan.adjudication_profile,
                     )
                     receipts["joined"] = call(
                         "joined", judge, packet, SYSTEM + "\n\n" + plan.recipe.instructions
@@ -409,13 +417,10 @@ def _report(
             if receipt["confirmed"]:
                 expected_prompt, expected_system = case.prompt, SYSTEM
                 if slot == "joined":
-                    expected_prompt = canonical_json(
-                        {
-                            "task": case.prompt,
-                            "candidate_answers": {
-                                k: receipts[k]["generation"]["text"] for k in slots
-                            },
-                        }
+                    expected_prompt = adjudication_packet(
+                        case.prompt,
+                        {k: receipts[k]["generation"]["text"] for k in slots},
+                        plan.adjudication_profile,
                     )
                     expected_system += "\n\n" + plan.recipe.instructions
                 if (

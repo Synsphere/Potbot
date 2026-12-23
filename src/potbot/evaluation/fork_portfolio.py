@@ -56,7 +56,11 @@ def read_evidence(directory: Path) -> RunEvidence:
     raw = manifest["recipe"]
     targets = tuple(ModelTarget.from_dict(t) for t in manifest["targets"])
     plan = ForkBenchmarkPlan(
-        raw["specialization"], raw["difficulty"], targets, manifest.get("split", "qualification")
+        raw["specialization"],
+        raw["difficulty"],
+        targets,
+        manifest.get("split", "qualification"),
+        raw.get("adjudication_profile", "json_packet"),
     )
     cases = dict(plan.cases)
     frozen = [
@@ -238,7 +242,9 @@ def plan_portfolio(
                 scores["left"], scores["right"], scores["adjudicator_alone"]
             )
             if gain > 0:
-                p = ForkBenchmarkPlan(role, level, e.plan.targets, "qualification")
+                p = ForkBenchmarkPlan(
+                    role, level, e.plan.targets, "qualification", e.plan.adjudication_profile
+                )
                 choices.append(((3, gain, scores["joined"]), p, "confirmed_screen_gain"))
         # Seek independent strengths. The union is an oracle upper-bound heuristic,
         # not an accuracy claim or an approved fallback.

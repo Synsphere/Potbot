@@ -156,6 +156,7 @@ def test_multiway_qualification_and_execution(tmp_path, width):
     # Historical two-way evidence retains its exact original identity.
     old = asdict(base)
     old.pop("additional_branches")
+    old.pop("adjudication_profile")
     assert base.digest == content_hash(
         {
             "protocol": "potbot-two-model-adjudication/v1",
