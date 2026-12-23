@@ -21,12 +21,12 @@ from threading import Barrier
 from typing import Any
 
 from potbot.controller.reasoning_fork import (
-    ADJUDICATOR_INSTRUCTIONS,
     ForkCaseGrade,
     ForkModel,
     ForkRecipe,
     qualify_fork,
 )
+from potbot.controller.reasoning_tree import fork_slots
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json, content_hash
@@ -70,18 +70,18 @@ def _model(target: ModelTarget) -> ForkModel:
 class ForkBenchmarkPlan:
     role: str
     difficulty: str
-    targets: tuple[ModelTarget, ModelTarget, ModelTarget]
+    targets: tuple[ModelTarget, ...]
     split: str = "qualification"
 
     def __post_init__(self) -> None:
         if (
             self.role not in MODEL_ROLES
             or self.difficulty not in LEVELS
-            or len(self.targets) != 3
+            or not 3 <= len(self.targets) <= 11
             or self.split not in {"screen", "qualification"}
         ):
             raise InvalidInputError(
-                "Fork benchmark requires one specialization, tier and three roles"
+                "Fork benchmark requires one specialization, tier, 2–10 branches and a judge"
             )
         if len({t.max_output_tokens for t in self.targets}) != 1:
             raise InvalidInputError("Matched fork comparisons require identical output bounds")
@@ -91,7 +91,8 @@ class ForkBenchmarkPlan:
 
     @property
     def recipe(self) -> ForkRecipe:
-        a, b, j = (_model(t) for t in self.targets)
+        members = tuple(_model(t) for t in self.targets)
+        a, b, j = members[0], members[1], members[-1]
         return ForkRecipe(
             a,
             b,
@@ -107,6 +108,7 @@ class ForkBenchmarkPlan:
                 }
             ),
             self.targets[0].max_output_tokens,
+            members[2:-1],
         )
 
     @property
@@ -129,11 +131,12 @@ class ForkBenchmarkPlan:
             not isinstance(data, dict)
             or not {"role", "difficulty", "targets"} <= set(data)
             or set(data) - {"role", "difficulty", "targets", "split"}
-            or len(data["targets"]) != 3
+            or not isinstance(data["targets"], list)
+            or not 3 <= len(data["targets"]) <= 11
         ):
             raise InvalidInputError("Invalid fork benchmark plan")
-        a, b, j = (ModelTarget.from_dict(t) for t in data["targets"])
-        return cls(data["role"], data["difficulty"], (a, b, j), data.get("split", "qualification"))
+        members = tuple(ModelTarget.from_dict(t) for t in data["targets"])
+        return cls(data["role"], data["difficulty"], members, data.get("split", "qualification"))
 
 
 def _packet(target: ModelTarget, prompt: str, system: str) -> CompiledPrompt:
@@ -223,7 +226,7 @@ def _run(
     manifest = {
         "protocol": BENCHMARK_PROTOCOL,
         "split": plan.split,
-        "recipe": asdict(plan.recipe),
+        "recipe": plan.recipe.to_dict(),
         "recipe_sha256": plan.recipe.digest,
         "targets": json.loads(canonical_json([asdict(t) for t in plan.targets])),
         "suite_sha256": suite_sha,
@@ -279,7 +282,8 @@ def _run(
             append({"phase": "dispatched", **common})
             dispatched.add(cid)
             receipts: dict[str, Any] = {}
-            gate = Barrier(2, timeout=30)
+            slots = fork_slots(len(plan.targets) - 1)
+            gate = Barrier(len(slots), timeout=30)
 
             def call(
                 slot: str,
@@ -314,33 +318,40 @@ def _run(
                         "error": type(exc).__name__,
                     }
 
-            a, b, j = plan.targets
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                fa = pool.submit(call, "left", a, case.prompt, SYSTEM, True)
-                fb = pool.submit(call, "right", b, case.prompt, SYSTEM, True)
-                receipts["left"], receipts["right"] = fa.result(), fb.result()
-            left, right = receipts["left"], receipts["right"]
+            judge = plan.targets[-1]
+            with ThreadPoolExecutor(max_workers=len(slots)) as pool:
+                futures = [
+                    pool.submit(call, slot, target, case.prompt, SYSTEM, True)
+                    for slot, target in zip(slots, plan.targets[:-1], strict=True)
+                ]
+                receipts.update(
+                    (slot, future.result()) for slot, future in zip(slots, futures, strict=True)
+                )
+            branch_receipts = [receipts[k] for k in slots]
             overlap = max(
-                0.0, min(left["ended"], right["ended"]) - max(left["started"], right["started"])
+                0.0,
+                min(r["ended"] for r in branch_receipts)
+                - max(r["started"] for r in branch_receipts),
             )
-            if left["confirmed"] and right["confirmed"]:
-                receipts["adjudicator_alone"] = call("adjudicator_alone", j, case.prompt, SYSTEM)
+            if all(r["confirmed"] for r in branch_receipts):
+                receipts["adjudicator_alone"] = call(
+                    "adjudicator_alone", judge, case.prompt, SYSTEM
+                )
                 if receipts["adjudicator_alone"]["confirmed"] and all(
                     r["generation"]["finish_reason"] == "stop"
                     and _valid(case, r["generation"]["text"])
-                    for r in (left, right)
+                    for r in branch_receipts
                 ):
                     packet = canonical_json(
                         {
                             "task": case.prompt,
                             "candidate_answers": {
-                                "left": left["generation"]["text"],
-                                "right": right["generation"]["text"],
+                                k: receipts[k]["generation"]["text"] for k in slots
                             },
                         }
                     )
                     receipts["joined"] = call(
-                        "joined", j, packet, SYSTEM + "\n\n" + ADJUDICATOR_INSTRUCTIONS
+                        "joined", judge, packet, SYSTEM + "\n\n" + plan.recipe.instructions
                     )
             row = {
                 "phase": "terminal",
@@ -374,19 +385,21 @@ def _report(
     terminal: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
     grades = []
+    slots = fork_slots(len(plan.targets) - 1)
+    all_slots = (*slots, "adjudicator_alone", "joined")
     for cid, row in terminal.items():
         case = cases[cid]
         receipts = row["receipts"]
         targets = dict(
             zip(
-                ("left", "right", "adjudicator_alone", "joined"),
-                (plan.targets[0], plan.targets[1], plan.targets[2], plan.targets[2]),
+                all_slots,
+                (*plan.targets, plan.targets[-1]),
                 strict=True,
             )
         )
         if (
             not isinstance(receipts, dict)
-            or not {"left", "right"} <= set(receipts)
+            or not set(slots) <= set(receipts)
             or set(receipts) - set(targets)
         ):
             raise StateMismatchError("Malformed retained fork receipts")
@@ -400,12 +413,11 @@ def _report(
                         {
                             "task": case.prompt,
                             "candidate_answers": {
-                                "left": receipts["left"]["generation"]["text"],
-                                "right": receipts["right"]["generation"]["text"],
+                                k: receipts[k]["generation"]["text"] for k in slots
                             },
                         }
                     )
-                    expected_system += "\n\n" + ADJUDICATOR_INSTRUCTIONS
+                    expected_system += "\n\n" + plan.recipe.instructions
                 if (
                     receipt.get("prompt_sha256")
                     != _packet(targets[slot], expected_prompt, expected_system).identity
@@ -417,9 +429,10 @@ def _report(
                 raw["ollama_deployment"] = None
                 if not _terminal(targets[slot], Generation(**raw)):
                     raise StateMismatchError("Retained receipt failed identity or usage validation")
-        left, right = receipts["left"], receipts["right"]
+        branch_receipts = [receipts[k] for k in slots]
         overlap = max(
-            0.0, min(left["ended"], right["ended"]) - max(left["started"], right["started"])
+            0.0,
+            min(r["ended"] for r in branch_receipts) - max(r["started"] for r in branch_receipts),
         )
         if row["overlap_s"] != overlap:
             raise StateMismatchError("Retained branch overlap differs from timestamps")
@@ -441,7 +454,8 @@ def _report(
                 score("adjudicator_alone"),
                 score("joined"),
                 row["overlap_s"] > 0,
-                len(receipts) == 4 and all(r["confirmed"] for r in receipts.values()),
+                len(receipts) == len(all_slots) and all(r["confirmed"] for r in receipts.values()),
+                tuple(score(slot) for slot in slots[2:]),
             )
         )
     qualification = (
@@ -452,7 +466,7 @@ def _report(
         else None
     )
     totals = {}
-    for slot in ("left", "right", "adjudicator_alone", "joined"):
+    for slot in all_slots:
         observed = [
             row["receipts"][slot]["generation"]
             for row in terminal.values()
@@ -467,14 +481,15 @@ def _report(
     combined = [
         r
         for r in terminal.values()
-        if len(r["receipts"]) == 4 and all(x["confirmed"] for x in r["receipts"].values())
+        if len(r["receipts"]) == len(all_slots)
+        and all(x["confirmed"] for x in r["receipts"].values())
     ]
     overlaps = [r["overlap_s"] * 1000 for r in combined]
     # The stand-alone adjudicator control is not part of the composite's live latency.
     durations = [
         (
-            max(r["receipts"][slot]["ended"] for slot in ("left", "right"))
-            - min(r["receipts"][slot]["started"] for slot in ("left", "right"))
+            max(r["receipts"][slot]["ended"] for slot in slots)
+            - min(r["receipts"][slot]["started"] for slot in slots)
             + r["receipts"]["joined"]["ended"]
             - r["receipts"]["joined"]["started"]
         )
@@ -486,15 +501,22 @@ def _report(
         "median_composite_elapsed_ms": statistics.median(durations) if durations else None,
         "observed_usage": totals,
         "last_scored_at": max((r["observed_at"] for r in terminal.values()), default=None),
-        "recipe": asdict(plan.recipe),
+        "recipe": plan.recipe.to_dict(),
         "suite_sha256": suite_sha,
         "expected_case_ids": list(cases),
-        "grades": [asdict(g) for g in grades],
+        "grades": [g.to_dict() for g in grades],
         "split": plan.split,
         "qualification": asdict(qualification) if qualification is not None else None,
         "screen_scores": {
-            slot: sum(getattr(g, slot) for g in grades)
-            for slot in ("left", "right", "adjudicator_alone", "joined")
+            slot: sum(
+                (
+                    getattr(g, slot)
+                    if slot in ("left", "right", "adjudicator_alone", "joined")
+                    else g.extra[slots.index(slot) - 2]
+                )
+                for g in grades
+            )
+            for slot in all_slots
         }
         if plan.split == "screen"
         else None,
@@ -554,7 +576,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             if policy is None or target.provider is None:
                 parser.error("Hosted fork requires explicit provider policy")
             rule = policy.rule(
-                target.provider, target.model, "adjudication" if index == 2 else plan.role
+                target.provider,
+                target.model,
+                "adjudication" if index == len(plan.targets) - 1 else plan.role,
             )
             if rule.input_microunits_per_million or rule.output_microunits_per_million:
                 parser.error("Automatic fork benchmarking is free-only")

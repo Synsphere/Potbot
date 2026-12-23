@@ -152,7 +152,7 @@ class ReasoningBudgetJournal:
         self, context: WorkspaceContext, requests: tuple[dict[str, Any], ...]
     ) -> tuple[ReasoningBudgetTicket, ...]:
         """Reserve every member of a fork in one transaction or none."""
-        if not 1 <= len(requests) <= 2:
+        if not 1 <= len(requests) <= 10:
             raise InvalidInputError("Invalid reasoning admission batch")
         identities = {(r.get("run_id"), r.get("node_id")) for r in requests}
         if len(identities) != len(requests) or any(

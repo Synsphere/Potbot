@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.controller.reasoning_fork import ForkCaseGrade
+from potbot.controller.reasoning_tree import fork_slots
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import content_hash
@@ -53,9 +54,9 @@ def read_evidence(directory: Path) -> RunEvidence:
     """Regenerate grades from journal receipts, not the saved score summary."""
     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
     raw = manifest["recipe"]
-    a, b, j = (ModelTarget.from_dict(t) for t in manifest["targets"])
+    targets = tuple(ModelTarget.from_dict(t) for t in manifest["targets"])
     plan = ForkBenchmarkPlan(
-        raw["specialization"], raw["difficulty"], (a, b, j), manifest.get("split", "qualification")
+        raw["specialization"], raw["difficulty"], targets, manifest.get("split", "qualification")
     )
     cases = dict(plan.cases)
     frozen = [
@@ -99,6 +100,16 @@ def _plan_dict(plan: ForkBenchmarkPlan) -> dict[str, Any]:
     return json.loads(json.dumps(asdict(plan)))
 
 
+def _solo_slots(plan: ForkBenchmarkPlan) -> tuple[str, ...]:
+    return (*fork_slots(len(plan.targets) - 1), "adjudicator_alone")
+
+
+def _grade(g: ForkCaseGrade, slot: str) -> bool:
+    if slot in ("left", "right", "adjudicator_alone", "joined"):
+        return bool(getattr(g, slot))
+    return g.extra[int(slot.removeprefix("branch_")) - 3]
+
+
 def plan_portfolio(
     members: Sequence[RosterMember],
     evidence: Sequence[RunEvidence],
@@ -106,9 +117,11 @@ def plan_portfolio(
     roles: Sequence[str] = MODEL_ROLES,
     levels: Sequence[str] = LEVELS,
     max_next: int = 12,
+    max_branches: int = 2,
 ) -> dict[str, Any]:
     if (
         not 1 <= max_next <= 256
+        or not 2 <= max_branches <= 10
         or not 2 <= len(members) <= 16
         or not roles
         or not levels
@@ -132,12 +145,10 @@ def plan_portfolio(
                 or je.plan.split != "screen"
             ):
                 continue
-            for target, slot in zip(
-                je.plan.targets, ("left", "right", "adjudicator_alone"), strict=True
-            ):
+            for target, slot in zip(je.plan.targets, _solo_slots(je.plan), strict=True):
                 if len(je.grades) == 12 and je.report["observed_usage"][slot]["confirmed"] == 12:
                     key = _role_model_key(target)
-                    score = sum(getattr(g, slot) for g in je.grades)
+                    score = sum(_grade(g, slot) for g in je.grades)
                     judge_scores[key] = min(judge_scores.get(key, score), score)
         relevant = [e for e in evidence if (e.plan.role, e.plan.difficulty) == (role, level)]
         completed_screens = [
@@ -157,9 +168,9 @@ def plan_portfolio(
         conflicting: set[str] = set()
         # Do not cherry-pick between repeated stochastic results; exclude conflicts.
         for e in sorted(completed_screens, key=lambda e: str(e.directory)):
-            for t, slot in zip(e.plan.targets, ("left", "right", "adjudicator_alone"), strict=True):
+            for t, slot in zip(e.plan.targets, _solo_slots(e.plan), strict=True):
                 key = _role_model_key(t)
-                observed = {g.case_id: getattr(g, slot) for g in e.grades}
+                observed = {g.case_id: _grade(g, slot) for g in e.grades}
                 if key in solos and solos[key] != observed:
                     conflicting.add(key)
                 else:
@@ -170,9 +181,9 @@ def plan_portfolio(
         for e in relevant:
             if e.plan.split != "qualification" or not e.complete:
                 continue
-            for t, slot in zip(e.plan.targets, ("left", "right", "adjudicator_alone"), strict=True):
+            for t, slot in zip(e.plan.targets, _solo_slots(e.plan), strict=True):
                 n = len(e.grades)
-                passed = sum(getattr(g, slot) for g in e.grades)
+                passed = sum(_grade(g, slot) for g in e.grades)
                 if n != len(e.plan.cases) or e.report["observed_usage"][slot]["confirmed"] != n:
                     continue
                 lower = _wilson_lower(passed, n)
@@ -231,10 +242,37 @@ def plan_portfolio(
                 choices.append(((3, gain, scores["joined"]), p, "confirmed_screen_gain"))
         # Seek independent strengths. The union is an oracle upper-bound heuristic,
         # not an accuracy claim or an approved fallback.
-        for a, b in itertools.combinations(candidates, 2):
+        branch_sets = list(itertools.combinations(candidates, 2))
+        if max_branches > 2:
+            # Seed from each candidate and greedily add complementary covered cases.
+            # This bounds the search instead of enumerating millions of composites.
+            for seed in candidates:
+                group_members = [seed]
+                covered = {cid for cid, v in solos.get(_role_model_key(seed), {}).items() if v}
+                while len(group_members) < min(max_branches, len(candidates)):
+                    remaining = [m for m in candidates if m not in group_members]
+                    next_member = max(
+                        remaining,
+                        key=lambda m: (
+                            sum(
+                                v and cid not in covered
+                                for cid, v in solos.get(_role_model_key(m), {}).items()
+                            ),
+                            _role_model_key(m),
+                        ),
+                    )
+                    group_members.append(next_member)
+                    covered.update(
+                        cid for cid, v in solos.get(_role_model_key(next_member), {}).items() if v
+                    )
+                    if len(group_members) >= 3:
+                        selected = tuple(sorted(group_members, key=_role_model_key))
+                        if selected not in branch_sets:
+                            branch_sets.append(selected)
+        for branch_set in branch_sets:
             for j in judges:
                 try:
-                    p = ForkBenchmarkPlan(role, level, (a, b, j), "screen")
+                    p = ForkBenchmarkPlan(role, level, (*branch_set, j), "screen")
                 except InvalidInputError:
                     continue
                 if (p.recipe.digest, "screen") in tried:
@@ -242,16 +280,17 @@ def plan_portfolio(
                 keys = [_role_model_key(t) for t in p.targets]
                 uncovered = len(set(keys) - set(solos))
                 if all(k in solos for k in keys):
-                    x, y, z = (solos[k] for k in keys)
-                    if not (set(x) == set(y) == set(z)):
+                    vectors = [solos[k] for k in keys]
+                    if any(set(v) != set(vectors[0]) for v in vectors):
                         continue
-                    union = sum(x[c] or y[c] for c in x)
-                    gain = union - max(sum(x.values()), sum(y.values()), sum(z.values()))
+                    union = sum(any(v[c] for v in vectors[:-1]) for c in vectors[0])
+                    gain = union - max(sum(v.values()) for v in vectors)
+                    z = vectors[-1]
                     choices.append(((1, gain, sum(z.values())), p, "oracle_complementarity_screen"))
                 else:
                     choices.append(
                         (
-                            (2, uncovered, judge_scores.get(keys[2], 0), len(set(keys))),
+                            (2, uncovered, judge_scores.get(keys[-1], 0), len(set(keys))),
                             p,
                             "cover_unmeasured_specialists",
                         )
@@ -288,6 +327,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-next", type=int, default=12)
+    parser.add_argument("--max-branches", type=int, default=2)
     args = parser.parse_args(argv)
     with args.roster.open("rb") as f:
         raw = f.read(262145)
@@ -312,6 +352,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         roles=roster.get("roles", MODEL_ROLES),
         levels=roster.get("difficulties", LEVELS),
         max_next=args.max_next,
+        max_branches=args.max_branches,
     )
     report["unreadable_runs"] = warnings
     args.output.mkdir(parents=True, exist_ok=True)

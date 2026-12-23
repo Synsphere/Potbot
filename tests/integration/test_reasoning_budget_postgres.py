@@ -197,3 +197,40 @@ def test_two_reservations_are_atomic_on_second_admission_failure(app_env):
     assert len(tickets) == 2
     for t in tickets:
         journal.uncertain(app_env.context, t)
+
+
+def test_multiway_budget_concurrency_limit_rolls_back_all_reservations(app_env):
+    from potbot.domain.errors import BudgetUnavailableError
+
+    task_id = _task(app_env)
+    store = PostgresReasoningStore(app_env.db)
+    run_id = uuid4().hex
+    token = store.start(app_env.context, run_id)
+    journal = _journal(app_env)
+    common = dict(
+        run_id=run_id,
+        lease_token=token,
+        episode_id=task_id,
+        provider="openai",
+        model="reasoner-test",
+        protocol="responses",
+        prompt_hash="e" * 64,
+        system="System",
+        prompt="Task",
+        max_output_tokens=16,
+        timeout_seconds=20,
+    )
+    # This task has three concurrent call slots, so even four branches must
+    # fail atomically instead of partly reserving the first three.
+    with pytest.raises(BudgetUnavailableError):
+        journal.prepare_batch(
+            app_env.context, tuple(dict(common, node_id=str(uuid4())) for _ in range(4))
+        )
+    with app_env.db.transaction(app_env.context) as conn:
+        assert (
+            conn.execute(
+                "SELECT count(*) AS count FROM reasoning_budget_invocations WHERE workspace_id=%s AND run_id=%s",
+                (app_env.context.workspace_id, UUID(hex=run_id)),
+            ).fetchone()["count"]
+            == 0
+        )

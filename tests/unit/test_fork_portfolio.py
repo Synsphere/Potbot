@@ -1,6 +1,7 @@
 import json
 import time
 from dataclasses import replace
+from threading import Barrier, current_thread
 
 from potbot.evaluation.agentic_model_bench import Generation, ModelTarget
 from potbot.evaluation.fork_benchmark import ForkBenchmarkPlan, run_fork_benchmark
@@ -30,6 +31,7 @@ def test_screen_is_disjoint_and_portfolio_advances_only_actual_gain(tmp_path):
     assert set(dict(p.cases)).isdisjoint(dict(full.cases))
     lookup = {c.prompt: c for _, c in p.cases}
     miss = list(lookup)[:2]
+    gates = {prompt: Barrier(2, timeout=5) for prompt in lookup}
 
     def generate(target, packet):
         joined = "candidate_answers" in packet.user
@@ -40,6 +42,8 @@ def test_screen_is_disjoint_and_portfolio_advances_only_actual_gain(tmp_path):
             or (target == b and question.prompt == miss[1])
         ):
             n += 1
+        if not joined and current_thread().name.startswith("ThreadPoolExecutor"):
+            gates[question.prompt].wait()
         time.sleep(0.003)
         text = json.dumps({"answer": n}) if question.structured else str(n)
         return Generation(text, 3, 4, 1, 0, target.model, finish_reason="stop")
@@ -88,3 +92,17 @@ def test_adjudication_benchmark_requires_correct_answer_not_winner():
             assert (case.expected in supplied) == (i < 2)
             assert case.accepts(json.dumps({"answer": case.expected}))
             assert not case.accepts('{"choice":"left"}')
+
+
+def test_portfolio_can_propose_ten_branches_without_exhaustive_matrix():
+    a, _ = roster()
+    members = [
+        replace(a, target=replace(a.target, id=f"m{i}", model=f"m{i}", revision=f"rev{i}"))
+        for i in range(10)
+    ]
+    portfolio = plan_portfolio(
+        members, [], roles=("reasoning",), levels=("standard",), max_branches=10
+    )
+    plan = portfolio["next_plans"][0]["plan"]
+    assert len(plan["targets"]) == 11
+    assert len({t["model"] for t in plan["targets"][:-1]}) == 10

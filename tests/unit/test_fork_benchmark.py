@@ -1,6 +1,7 @@
 import json
 import time
 from dataclasses import replace
+from threading import Barrier, current_thread
 
 import pytest
 
@@ -137,3 +138,41 @@ def test_loopback_transport_proves_finished_reply_and_cli_status(tmp_path, capsy
     plan_path.write_text(json.dumps(asdict(p)))
     assert main(["--plan", str(plan_path), "--output", str(tmp_path / "run"), "--status-only"]) == 0
     assert json.loads(capsys.readouterr().out)["remaining"] == 52
+
+
+def test_ten_way_benchmark_records_every_solo_and_true_overlap(tmp_path):
+    base = plan()
+    targets = tuple(
+        replace(base.targets[0], id=f"model{i}", model=f"model{i}", revision=f"rev{i}")
+        for i in range(10)
+    )
+    p = replace(base, targets=(*targets, targets[0]), split="screen")
+    cases = {case.prompt: case for _, case in p.cases}
+    calls = []
+    gates = {prompt: Barrier(10, timeout=5) for prompt in cases}
+
+    def generate(target, packet):
+        joined = "candidate_answers" in packet.user
+        prompt = json.loads(packet.user)["task"] if joined else packet.user
+        if joined:
+            assert len(json.loads(packet.user)["candidate_answers"]) == 10
+        case = cases[prompt]
+        calls.append(target.model)
+        if not joined and current_thread().name.startswith("ThreadPoolExecutor"):
+            gates[prompt].wait()
+        time.sleep(0.005)
+        answer = (
+            case.expected
+            if joined
+            else case.expected + (int(target.model.removeprefix("model")) % 2)
+        )
+        text = json.dumps({"answer": answer}) if case.structured else str(answer)
+        return Generation(text, 5, 4, 1, 0, target.model, finish_reason="stop")
+
+    report = run_fork_benchmark(p, tmp_path, generate, max_new_cases=2)
+    assert len(calls) == 24
+    assert all(len(g["extra"]) == 8 and g["branches_overlapped"] for g in report["grades"])
+    assert report["screen_scores"]["branch_10"] == 0
+    assert report["screen_scores"]["joined"] == 2
+    run_fork_benchmark(p, tmp_path, generate, max_new_cases=1)
+    assert len(calls) == 36

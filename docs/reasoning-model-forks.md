@@ -1,17 +1,17 @@
 # Qualified model forks
 
 A model-fork recipe is an exact, versioned composite for one specialization
-and difficulty. It has two distinct branch model runtimes and an independently
+and difficulty. It has two to ten distinct parallel branch model runtimes and an independently
 selected adjudicator (which may reuse a branch model). Provider, model,
 runtime identity, configuration identity, answer contract, output bound and
 adjudication instructions are part of its recipe hash.
 
-The new controller primitive `ReasoningForkExecutor` creates two sibling model
-nodes, admits both calls as a batch, persists both dispatch receipts in the
+The new controller primitive `ReasoningForkExecutor` creates two to ten sibling model
+nodes, admits all calls as a batch, persists all dispatch receipts in the
 same PostgreSQL transaction, and starts their provider calls concurrently.
 A third dependent node sees the original question and both answers. It must
 resolve the answer itself, not vote blindly or treat either answer as an
-instruction. Both branches must have confirmed valid responses before it
+instruction. Every branch must have a confirmed valid response before it
 can be dispatched. The graph coordinator remains single-writer; the provider
 calls run concurrently, not database snapshot writers.
 
@@ -19,19 +19,19 @@ An adapter must be supplied by trusted controller code. It must atomically
 reserve and authorize the two branch calls, enforce provider/runtime and
 data-disclosure grants, and settle each provider receipt with its original usage.
 There is no grant inferred from benchmark accuracy. Unknown dispatch outcomes
-are retained, never retried automatically, and prevent the join. The two
-dispatches form one causal predecessor for deferred steering. The adjudicator
+are retained, never retried automatically, and prevent the join. The entire
+dispatch group forms one causal predecessor for deferred steering. The adjudicator
 requires its own independent admission and receipt.
 
 ## Qualification
 
 Freeze a full native horizon for the relevant specialization and difficulty
-before running, with independent objective ground truth. Evaluate each exact
+before running, with independent objective ground truth. Evaluate every exact
 branch alone, the adjudicator alone, and the full composite on the same cases.
 Record real branch overlap and identity/receipt confirmation per case.
 `qualify_fork` rejects duplicate/foreign cases, unconfirmed dispatches,
-partial horizons and combinations that do not strictly improve on all three
-individual baselines. It additionally requires the existing Wilson 95% lower
+partial horizons and combinations that do not strictly improve on every
+individual baseline. It additionally requires the existing Wilson 95% lower
 confidence bound to meet the tier target (99%, 95%, 90%).
 A separately authenticated approval must bind the full evidence digest, suite
 and recipe to the intended workload. Small replay or development screens are
@@ -76,9 +76,9 @@ and local combined cold-model capacity are rechecked before each admission.
 Individual constituent models need not pass the solo threshold: composite
 qualification is separate, but each still needs its own provider grant.
 
-Task-bound requests reserve both parallel branch budget tickets in one
+Task-bound requests reserve all parallel branch budget tickets in one
 transaction before either can dispatch. The adjudicator is separately
-admitted and all three provider usage observations are retained. Interactive
+admitted and all branch and adjudicator usage observations are retained. Interactive
 free-only requests retain the graph token bound and each provider's policy
 checks. Final output streams only the adjudicated validated answer, never
 either intermediate candidate. No live production recipe is installed by
@@ -99,7 +99,7 @@ Use the separate, non-executing benchmark CLI with a JSON plan:
 }
 ```
 The target entries use existing benchmark model manifest semantics. The
-left and right models must be distinct; a reused judge is allowed. Hosted
+branch models must be distinct; a reused judge is allowed. Hosted
 targets must have an explicit, free, role-granted provider policy.
 Loopback endpoints must be explicit; only the existing supported benchmark
 transports are called. Reserve sufficient physical memory for both
@@ -119,7 +119,7 @@ labels, usage, and measured overlap; `progress.json` is refreshed as cases
 finish, with the last scored timestamp. An abandoned `active.lock` requires
 operator verification that no writer remains before manual recovery.
 
-This compares all three individuals and the combined result on identical
+This compares all individual branches, the adjudicator alone, and the combined result on identical
 role-specific synthetic reference answers. A completed length-limited reply
 does not score as valid. The report contains paired grades, aggregate
 usage/latency and confidence thresholds. Its `meets_probe_target` is whether
@@ -172,3 +172,32 @@ only to prioritize experiments, never as a model or approval. Existing
 partial campaigns are reported for resume without scheduling duplicate work.
 The report distinguishes solo and composite synthetic qualification from
 production graph authorization.
+
+## Multi-way model splits (2–10)
+
+Every fork recipe may now specify zero to eight `additional_branches` after
+the preserved left/right fields. The bound is ten independent branch runtimes
+plus one joining model. The existing two-way recipe/evidence hashes and
+historical receipts are unchanged. Wider recipes have a distinct protocol
+identity that binds every ordered branch and the all-answers instructions.
+
+The graph persists all sibling claims and every possible dispatch in one
+transaction, uses a concurrency barrier to submit all branch calls, and
+holds the causal predecessor until every receipt is terminal. The join is
+not dispatched unless all required branches completed with valid answers.
+A single missing, uncertain or rejected reply prevents a premature join.
+The task ledger admits all branch reservations together or rolls all back;
+the task's existing token, call, concurrency and memory limits still apply.
+Larger splits are skipped when the remaining node or token budget cannot
+admit them. No alternate recipe is replayed after an uncertain call.
+The benchmark records each extra branch's correct-answer indicator and
+usage; a composite must outperform **every** branch and the independent
+adjudicator baseline on its complete matched cohort. Branch overlap is
+the intersection of all request intervals; physical backend kernel
+parallelism may differ from overlapping provider requests.
+
+For the CLI, provide 3–11 entries in `targets`: 2–10 distinct branches
+in order, followed by the judge. The portfolio's `--max-branches 10` option
+enables wider greedy complementarity screens without enumerating an
+exponential combination matrix. It does not automatically promote a
+wider group, and existing two-way plans remain supported.

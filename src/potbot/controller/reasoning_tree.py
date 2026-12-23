@@ -22,6 +22,12 @@ NodeState = Literal["pending", "running", "completed", "rejected", "pruned", "in
 SteeringDecision = Literal["spawn_hypothesis", "reopen_branch", "no_change", "needs_clarification"]
 
 
+def fork_slots(count: int) -> tuple[str, ...]:
+    if type(count) is not int or not 2 <= count <= 10:
+        raise InvalidInputError("A model fork requires 2–10 branches")
+    return ("left", "right", *(f"branch_{n}" for n in range(3, count + 1)))
+
+
 @dataclass
 class ReasoningNode:
     id: str
@@ -191,23 +197,23 @@ class ReasoningTree:
     def add_model_fork(
         self,
         recipe_sha256: str,
-        model_ids: tuple[str, str, str],
+        model_ids: tuple[str, ...],
         *,
         parent_id: str | None = None,
-        allowances: tuple[int, int, int],
-    ) -> tuple[ReasoningNode, ReasoningNode, ReasoningNode]:
+        allowances: tuple[int, ...],
+    ) -> tuple[ReasoningNode, ...]:
         """Atomically add parallel siblings and their dependent adjudicator."""
         if (
             self.run_status != "running"
             or not isinstance(recipe_sha256, str)
             or len(recipe_sha256) != 64
             or any(c not in "0123456789abcdef" for c in recipe_sha256)
-            or len(model_ids) != 3
-            or model_ids[0] == model_ids[1]
+            or not 3 <= len(model_ids) <= 11
             or any(not isinstance(m, str) or not m.strip() or len(m) > 1024 for m in model_ids)
-            or len(allowances) != 3
+            or len(set(model_ids[:-1])) != len(model_ids) - 1
+            or len(allowances) != len(model_ids)
             or any(type(n) is not int or n < 1 for n in allowances)
-            or len(self.nodes) + 3 > self.max_nodes
+            or len(self.nodes) + len(model_ids) > self.max_nodes
             or self.depth(parent_id) >= self.max_depth
         ):
             raise InvalidInputError("invalid bounded model fork")
@@ -215,7 +221,7 @@ class ReasoningTree:
         if self.spent_tokens + reserved + sum(allowances) > self.token_budget:
             raise InvalidInputError("fork cannot reserve all three token allowances")
         fork_id = str(uuid4())
-        left, right, join = tuple(
+        nodes = tuple(
             ReasoningNode(
                 str(uuid4()),
                 parent_id,
@@ -229,22 +235,23 @@ class ReasoningTree:
                 recipe_sha256=recipe_sha256,
             )
             for slot, model, allowance in zip(
-                ("left", "right", "join"), model_ids, allowances, strict=True
+                (*fork_slots(len(model_ids) - 1), "join"), model_ids, allowances, strict=True
             )
         )
-        join.depends_on = [left.id, right.id]
+        join = nodes[-1]
+        join.depends_on = [node.id for node in nodes[:-1]]
         cursor = len(self.events)
-        for node in (left, right, join):
+        for node in nodes:
             self.nodes[node.id] = node
             self._event("node.created", node.id)
         try:
             self.save()
         except Exception:
-            for node in (left, right, join):
+            for node in nodes:
                 self.nodes.pop(node.id, None)
             del self.events[cursor:]
             raise
-        return left, right, join
+        return nodes
 
     def claim(self, node_id: str | None = None) -> ReasoningNode | None:
         if self.run_status != "running":

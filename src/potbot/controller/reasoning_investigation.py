@@ -36,7 +36,7 @@ from potbot.controller.reasoning_runtime import (
 )
 from potbot.controller.reasoning_steering import SteeringInbox
 from potbot.controller.reasoning_temporal import TemporalSteeringController
-from potbot.controller.reasoning_tree import ReasoningTree
+from potbot.controller.reasoning_tree import ReasoningTree, fork_slots
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import content_hash
 from potbot.models.prompt_compiler import ReasoningRole, compile_reasoning_prompt
@@ -686,7 +686,11 @@ class ReasoningInvestigator:
                 stopped()
             approval = deployment.approval
             recipe = approval.recipe
-            allowance = min(8192, max(1024, self.token_budget // 4))
+            allowance = min(
+                8192,
+                max(1024, self.token_budget // 4),
+                (tree.token_budget - tree.spent_tokens) // (len(recipe.branches) + 1),
+            )
             packet = compile_reasoning_prompt(
                 model="potbot/fork",
                 role=role,
@@ -701,7 +705,9 @@ class ReasoningInvestigator:
                 "_reasoning_role": role,
                 "response_format": "text",
             }
-            member_routes = dict(zip(("left", "right", "join"), deployment.routes, strict=True))
+            member_routes = dict(
+                zip((*fork_slots(len(recipe.branches)), "join"), deployment.routes, strict=True)
+            )
             measured_by_node: dict[str, dict[str, int]] = {}
             from threading import Lock
 
@@ -837,7 +843,7 @@ class ReasoningInvestigator:
                         usage[key] += measured[key]
             stopped()
             last_model_revision = tree.revision
-            last_model = deployment.routes[2]
+            last_model = deployment.routes[-1]
             if final:
                 on_text(answer)
             emit(
@@ -845,7 +851,7 @@ class ReasoningInvestigator:
                 run_id=run_id,
                 role=role,
                 recipe_sha256=recipe.digest,
-                models=[member.model for member in (recipe.left, recipe.right, recipe.adjudicator)],
+                models=[member.model for member in (*recipe.branches, recipe.adjudicator)],
             )
             return answer
 
@@ -882,6 +888,13 @@ class ReasoningInvestigator:
                     min(8192, max(1024, self.token_budget // 4)) // 2,
                 )
                 for fork in route_forks(role, payload, bound):
+                    count = len(fork.approval.recipe.branches) + 1
+                    if (
+                        len(tree.nodes) + count > tree.max_nodes
+                        or (tree.token_budget - tree.spent_tokens) // count
+                        < fork.approval.recipe.max_output_tokens
+                    ):
+                        continue
                     # Only confirmed invalid replies may advance to another approved recipe.
                     try:
                         return model_fork(fork, role, payload, parent, final)

@@ -76,7 +76,7 @@ class ApprovedFork:
 @dataclass(frozen=True)
 class LiveFork:
     approval: ApprovedFork
-    routes: tuple[dict[str, Any], dict[str, Any], dict[str, Any]]
+    routes: tuple[dict[str, Any], ...]
 
 
 def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -124,6 +124,10 @@ def read_forks(path: Path) -> tuple[ApprovedFork, ...]:
             values = dict(entry["recipe"])
             for key in ("left", "right", "adjudicator"):
                 values[key] = ForkModel(**values[key])
+            extras = values.get("additional_branches", [])
+            if not isinstance(extras, (list, tuple)):
+                raise ValueError
+            values["additional_branches"] = tuple(ForkModel(**m) for m in extras)
             recipe = ForkRecipe(**values)
             qualification = qualify_fork(
                 recipe,

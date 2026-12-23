@@ -141,3 +141,103 @@ def test_requires_exact_approved_recipe(tmp_path):
             allowance=32,
         )
     assert not tree.nodes
+
+
+@pytest.mark.parametrize("width", [3, 10])
+def test_multiway_qualification_and_execution(tmp_path, width):
+    import json
+    from dataclasses import asdict
+
+    from potbot.controller.reasoning_fork import ADJUDICATOR_INSTRUCTIONS
+    from potbot.controller.reasoning_tree import fork_slots
+    from potbot.domain.serialization import content_hash
+
+    base = recipe_for()
+    # Historical two-way evidence retains its exact original identity.
+    old = asdict(base)
+    old.pop("additional_branches")
+    assert base.digest == content_hash(
+        {
+            "protocol": "potbot-two-model-adjudication/v1",
+            "adjudication_instruction": ADJUDICATOR_INSTRUCTIONS,
+            **old,
+        }
+    )
+    extra = tuple(
+        ForkModel("local", f"extra{i}", content_hash(["runtime", i]), content_hash(["config", i]))
+        for i in range(width - 2)
+    )
+    recipe = replace(base, additional_branches=extra)
+    ids = [str(i) for i in range(sample_size(90))]
+    grades = [
+        ForkCaseGrade(
+            i, i != "0", i != "1", i != "2", True, True, True, tuple(i != "3" for _ in extra)
+        )
+        for i in ids
+    ]
+    q = qualify_fork(recipe, suite_sha256="f" * 64, expected_case_ids=ids, grades=grades)
+    assert q.qualified and len(q.extra_scores) == width - 2
+    assert not replace(q, extra_scores=(q.joined,) + q.extra_scores[1:]).qualified
+    with pytest.raises(InvalidInputError):
+        qualify_fork(
+            recipe,
+            suite_sha256="f" * 64,
+            expected_case_ids=ids,
+            grades=[replace(grades[0], extra=())],
+        )
+    with pytest.raises(InvalidInputError):
+        replace(base, additional_branches=(base.left,))
+
+    class MultiStore:
+        def __init__(self):
+            self.finished = []
+
+        def begin_model_fork(self, *args, node_ids, **kwargs):
+            assert len(node_ids) == width
+            return tuple(uuid4() for _ in node_ids)
+
+        def finish_dispatch(self, *args, outcome):
+            self.finished.append(outcome)
+
+        def begin_dispatch(self, *args, **kwargs):
+            assert self.finished == ["completed"] * width
+            return uuid4()
+
+    store = MultiStore()
+    tree = ReasoningTree(tmp_path / "multi.json")
+    gate = Barrier(width, timeout=5)
+    slots = fork_slots(width)
+
+    def prepare(calls):
+        def send(c):
+            if c.slot != "join":
+                gate.wait()
+                reply = c.slot
+            else:
+                assert json.loads(c.prompt)["candidate_answers"] == {slot: slot for slot in slots}
+                assert "all candidate answers" in c.system
+                reply = "answer"
+            return ForkReply(reply, c.member.runtime_sha256, 3, "stop")
+
+        return tuple(PreparedForkCall(c, lambda c=c: send(c), lambda: None) for c in calls)
+
+    executor = ReasoningForkExecutor(
+        store, prepare=prepare, approve=lambda *a: True, validate=lambda _: True
+    )
+    assert (
+        executor.execute(
+            actor=None,
+            run_id="run",
+            token=uuid4(),
+            tree=tree,
+            recipe=recipe,
+            qualification=q,
+            task="query",
+            system="answer",
+            allowance=32,
+        )
+        == "answer"
+    )
+    assert len(tree.nodes) == width + 1
+    assert tree.spent_tokens == 3 * (width + 1)
+    assert store.finished == ["completed"] * (width + 1)

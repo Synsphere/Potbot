@@ -14,7 +14,7 @@ from threading import Barrier
 from uuid import UUID
 
 from potbot.controller.reasoning_runtime import PostgresReasoningStore
-from potbot.controller.reasoning_tree import ReasoningNode, ReasoningTree
+from potbot.controller.reasoning_tree import ReasoningNode, ReasoningTree, fork_slots
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.model_specialization import MODEL_ROLES, ModelRequirement
@@ -62,14 +62,20 @@ class ForkRecipe:
     difficulty: str
     answer_contract_sha256: str
     max_output_tokens: int
+    additional_branches: tuple[ForkModel, ...] = ()
 
     def __post_init__(self) -> None:
-        if not all(isinstance(m, ForkModel) for m in (self.left, self.right, self.adjudicator)):
-            raise InvalidInputError("Fork requires three exact model roles")
         if (
-            self.left.configuration_sha256 == self.right.configuration_sha256
-            or self.left.runtime_sha256 == self.right.runtime_sha256
+            not isinstance(self.additional_branches, (tuple, list))
+            or len(self.additional_branches) > 8
         ):
+            raise InvalidInputError("A fork permits at most ten parallel branch models")
+        object.__setattr__(self, "additional_branches", tuple(self.additional_branches))
+        if not all(isinstance(m, ForkModel) for m in (*self.branches, self.adjudicator)):
+            raise InvalidInputError("Fork requires exact model roles")
+        if len({m.configuration_sha256 for m in self.branches}) != len(self.branches) or len(
+            {m.runtime_sha256 for m in self.branches}
+        ) != len(self.branches):
             raise InvalidInputError("Fork branches must be distinct model configurations")
         req = ModelRequirement(self.specialization, self.difficulty)
         if req.specialization not in MODEL_ROLES or req.difficulty == "auto":
@@ -80,12 +86,34 @@ class ForkRecipe:
             raise InvalidInputError("Fork output bound is invalid")
 
     @property
+    def branches(self) -> tuple[ForkModel, ...]:
+        return (self.left, self.right, *self.additional_branches)
+
+    @property
+    def instructions(self) -> str:
+        return (
+            ADJUDICATOR_INSTRUCTIONS
+            if not self.additional_branches
+            else ADJUDICATOR_INSTRUCTIONS.replace("both candidate answers", "all candidate answers")
+        )
+
+    def to_dict(self) -> dict[str, object]:
+        result = asdict(self)
+        if not self.additional_branches:
+            result.pop("additional_branches")
+        else:
+            result["additional_branches"] = [asdict(b) for b in self.additional_branches]
+        return result
+
+    @property
     def digest(self) -> str:
         return content_hash(
             {
-                "protocol": FORK_PROTOCOL,
-                "adjudication_instruction": ADJUDICATOR_INSTRUCTIONS,
-                **asdict(self),
+                "protocol": FORK_PROTOCOL
+                if not self.additional_branches
+                else "potbot-multi-model-adjudication/v2",
+                "adjudication_instruction": self.instructions,
+                **self.to_dict(),
             }
         )
 
@@ -99,8 +127,16 @@ class ForkCaseGrade:
     joined: bool
     branches_overlapped: bool
     all_receipts_confirmed: bool
+    extra: tuple[bool, ...] = ()
 
     def __post_init__(self) -> None:
+        if (
+            not isinstance(self.extra, (tuple, list))
+            or len(self.extra) > 8
+            or any(type(v) is not bool for v in self.extra)
+        ):
+            raise InvalidInputError("Invalid additional branch grades")
+        object.__setattr__(self, "extra", tuple(self.extra))
         if (
             not isinstance(self.case_id, str)
             or not self.case_id
@@ -119,6 +155,14 @@ class ForkCaseGrade:
         ):
             raise InvalidInputError("Invalid paired fork grade")
 
+    def to_dict(self) -> dict[str, object]:
+        result = asdict(self)
+        if not self.extra:
+            result.pop("extra")
+        else:
+            result["extra"] = list(self.extra)
+        return result
+
 
 @dataclass(frozen=True, slots=True)
 class ForkQualification:
@@ -134,8 +178,12 @@ class ForkQualification:
     lower_bound: float
     target: float
     paired_complete: bool
+    extra_scores: tuple[int, ...] = ()
 
     def __post_init__(self) -> None:
+        if not isinstance(self.extra_scores, (tuple, list)) or len(self.extra_scores) > 8:
+            raise InvalidInputError("Invalid extra branch statistics")
+        object.__setattr__(self, "extra_scores", tuple(self.extra_scores))
         for digest in (self.recipe_sha256, self.suite_sha256, self.evidence_sha256):
             operation_id(digest)
         if (
@@ -146,7 +194,13 @@ class ForkQualification:
             or not 0 <= self.scored <= self.horizon
             or any(
                 type(n) is not int or not 0 <= n <= self.scored
-                for n in (self.left, self.right, self.adjudicator_alone, self.joined)
+                for n in (
+                    self.left,
+                    self.right,
+                    self.adjudicator_alone,
+                    self.joined,
+                    *self.extra_scores,
+                )
             )
             or self.lower_bound != _wilson_lower(self.joined, self.scored)
             or type(self.paired_complete) is not bool
@@ -159,7 +213,7 @@ class ForkQualification:
             self.paired_complete
             and self.scored == self.horizon
             and self.horizon > 0
-            and self.joined > max(self.left, self.right, self.adjudicator_alone)
+            and self.joined > max(self.left, self.right, self.adjudicator_alone, *self.extra_scores)
             and self.lower_bound >= self.target
         )
 
@@ -182,7 +236,10 @@ def qualify_fork(
         or len(set(expected)) != horizon
     ):
         raise InvalidInputError("Fork qualification must freeze the full native horizon")
-    if any(not isinstance(g, ForkCaseGrade) for g in grades):
+    if any(
+        not isinstance(g, ForkCaseGrade) or len(g.extra) != len(recipe.additional_branches)
+        for g in grades
+    ):
         raise InvalidInputError("Fork grades require typed paired outcomes")
     seen = {g.case_id for g in grades}
     if len(seen) != len(grades) or not seen <= set(expected):
@@ -198,7 +255,7 @@ def qualify_fork(
                 "recipe": recipe.digest,
                 "suite": suite_sha256,
                 "expected": list(expected),
-                "grades": [asdict(g) for g in ordered],
+                "grades": [g.to_dict() for g in ordered],
             }
         ),
         horizon,
@@ -210,6 +267,7 @@ def qualify_fork(
         _wilson_lower(joined, len(grades)),
         target / 100,
         paired,
+        tuple(sum(g.extra[i] for g in grades) for i in range(len(recipe.additional_branches))),
     )
 
 
@@ -298,6 +356,7 @@ class ReasoningForkExecutor:
             or not qualification.qualified
             or qualification.target != RoutingTargets().target(recipe.difficulty) / 100
             or qualification.recipe_sha256 != recipe.digest
+            or len(qualification.extra_scores) != len(recipe.additional_branches)
             or not self.approve(recipe, qualification)
         ):
             raise ScopeDeniedError(
@@ -309,13 +368,15 @@ class ReasoningForkExecutor:
         system = self._bounded(system, 32768)
         if cancelled and cancelled():
             raise StateMismatchError("Fork cancelled before dispatch")
-        left, right, join = tree.add_model_fork(
+        slots = fork_slots(len(recipe.branches))
+        nodes = tree.add_model_fork(
             recipe.digest,
-            (recipe.left.identity, recipe.right.identity, recipe.adjudicator.identity),
+            tuple(m.identity for m in (*recipe.branches, recipe.adjudicator)),
             parent_id=parent_id,
-            allowances=(allowance, allowance, allowance),
+            allowances=(allowance,) * (len(slots) + 1),
         )
-        assert left.fork_id is not None
+        branches, join = nodes[:-1], nodes[-1]
+        assert branches[0].fork_id is not None
         prepared: tuple[PreparedForkCall, ...] = ()
 
         def make(
@@ -342,9 +403,9 @@ class ReasoningForkExecutor:
 
         begin_attempted = False
         try:
-            calls = (
-                make(left, "left", recipe.left, task, system),
-                make(right, "right", recipe.right, task, system),
+            calls = tuple(
+                make(node, slot, member, task, system)
+                for node, slot, member in zip(branches, slots, recipe.branches, strict=True)
             )
             prepared = prepare_exact(calls)
             if cancelled and cancelled():
@@ -354,8 +415,8 @@ class ReasoningForkExecutor:
                 actor,
                 run_id,
                 token,
-                node_ids=(left.id, right.id),
-                fork_id=left.fork_id,
+                node_ids=tuple(n.id for n in branches),
+                fork_id=branches[0].fork_id,
                 context_epoch=tree.context_epoch,
             )
         except Exception:
@@ -363,15 +424,15 @@ class ReasoningForkExecutor:
             if not begin_attempted:
                 for p in prepared:
                     p.release_not_started()
-            for n in (left, right):
+            for n in branches:
                 if n.state == "running":
                     if begin_attempted:
                         tree.confirm_indeterminate(n.id, "fork receipt unavailable")
                     else:
                         tree.confirm_not_started(n.id, "fork admission unavailable")
-            tree.reject(join.id, "fork did not admit both calls")
+            tree.reject(join.id, "fork did not admit every branch call")
             raise
-        barrier = Barrier(2, timeout=30)
+        barrier = Barrier(len(branches), timeout=30)
 
         def send(p: PreparedForkCall) -> ForkReply:
             barrier.wait()
@@ -425,10 +486,12 @@ class ReasoningForkExecutor:
                 return None
             return text
 
-        with ThreadPoolExecutor(max_workers=2, thread_name_prefix="potbot-model-fork") as workers:
+        with ThreadPoolExecutor(
+            max_workers=len(branches), thread_name_prefix="potbot-model-fork"
+        ) as workers:
             futures = [workers.submit(send, p) for p in prepared]
             for node, identity, call, future in zip(
-                (left, right), dispatch, calls, futures, strict=True
+                branches, dispatch, calls, futures, strict=True
             ):
                 result: ForkReply | BaseException
                 try:
@@ -437,17 +500,15 @@ class ReasoningForkExecutor:
                     result = e
                 replies.append(settle(node, identity, call, result))
         if failed or (cancelled and cancelled()):
-            tree.reject(join.id, "both validated branch replies required")
+            tree.reject(join.id, "all validated branch replies required")
             if failed and not uncertain and not (cancelled and cancelled()):
                 raise CompletedInvalidFork("Confirmed fork branch returned an invalid answer")
             raise StateMismatchError("Fork could not safely adjudicate")
         packet = canonical_json(
-            {"task": task, "candidate_answers": {"left": replies[0], "right": replies[1]}}
+            {"task": task, "candidate_answers": dict(zip(slots, replies, strict=True))}
         )
-        self._bounded(packet, 131072)
-        call = make(
-            join, "join", recipe.adjudicator, packet, system + "\n\n" + ADJUDICATOR_INSTRUCTIONS
-        )
+        self._bounded(packet, 131072 if len(branches) == 2 else 393216)
+        call = make(join, "join", recipe.adjudicator, packet, system + "\n\n" + recipe.instructions)
         admitted = None
         begin_attempted = False
         try:

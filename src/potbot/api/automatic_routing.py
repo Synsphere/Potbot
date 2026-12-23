@@ -501,8 +501,8 @@ class AutomaticRouting:
             weight = 0
             required_cold: dict[tuple[str, str], int] = {}
             capacity = None
-            for index, member in enumerate((recipe.left, recipe.right, recipe.adjudicator)):
-                member_role = "adjudication" if index == 2 else specialization
+            for index, member in enumerate((*recipe.branches, recipe.adjudicator)):
+                member_role = "adjudication" if index == len(recipe.branches) else specialization
                 candidate = matching_member(
                     context,
                     candidates,
@@ -558,10 +558,8 @@ class AutomaticRouting:
                 else:
                     route["_benchmark_connection"] = candidate.revision
                 routes.append(route)
-            if len(routes) == 3:
-                chosen.append(
-                    (weight, recipe.digest, LiveFork(approved, (routes[0], routes[1], routes[2])))
-                )
+            if len(routes) == len(recipe.branches) + 1:
+                chosen.append((weight, recipe.digest, LiveFork(approved, tuple(routes))))
         return [entry[2] for entry in sorted(chosen, key=lambda entry: entry[:2])][:8]
 
     def select_atomic(
