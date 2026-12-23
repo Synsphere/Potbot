@@ -1,0 +1,81 @@
+import copy
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from potbot.evaluation.offline_model_qualifications import (
+    SCHEMA,
+    load_catalogue,
+    validate_catalogue,
+)
+
+
+class OfflineQualificationsTests(unittest.TestCase):
+    def setUp(self):
+        self.records = load_catalogue()
+
+    def test_bundled_four_records_without_installation(self):
+        self.assertEqual(len(self.records), 4)
+        self.assertEqual(
+            [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
+            [
+                ("reasoning", "simple", 563),
+                ("coding", "simple", 562),
+                ("evaluation", "simple", 563),
+                ("evaluation", "complex", 53),
+            ],
+        )
+        self.assertTrue(all("installation_status" not in r for r in self.records))
+
+    def test_cli_does_not_contact_runner(self):
+        completed = subprocess.run(
+            [sys.executable, "-m", "potbot", "offline-qualifications"],
+            capture_output=True,
+            check=True,
+            text=True,
+            timeout=10,
+        )
+        result = json.loads(completed.stdout)
+        self.assertEqual(result["deployment_availability"], "not_checked")
+        self.assertEqual(result["live_admission"], "separate_required")
+        self.assertEqual(len(result["entries"]), 4)
+
+    def test_cannot_relabel_failed_or_incomplete_horizon(self):
+        for field, value in (
+            ("passed", 561),
+            ("case_count", 562),
+            ("passed", True),
+            ("target", 0.9),
+            ("wilson_lower_95", 1.0),
+            ("qualification_status", "live_qualified"),
+        ):
+            with self.subTest(field=field, value=value):
+                row = copy.deepcopy(self.records[0])
+                row[field] = value
+                with self.assertRaises(ValueError):
+                    validate_catalogue({"schema": SCHEMA, "entries": [row]})
+
+    def test_missing_evidence_pin_and_duplicate(self):
+        for key in ("artifact", "suite_sha256", "evidence_sha256", "source_sha256"):
+            row = copy.deepcopy(self.records[0])
+            row.pop(key)
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_catalogue({"schema": SCHEMA, "entries": [row]})
+        with self.assertRaises(ValueError):
+            validate_catalogue({"schema": SCHEMA, "entries": [self.records[0]] * 2})
+
+    def test_duplicate_json_field_rejected(self):
+        with TemporaryDirectory() as d:
+            path = Path(d) / "duplicate.json"
+            path.write_text('{"schema":"a","schema":"b","entries":[]}')
+            with self.assertRaises(ValueError):
+                load_catalogue(path)
+
+    def test_live_route_authority_cannot_be_injected(self):
+        row = copy.deepcopy(self.records[0])
+        row["live_route_eligible"] = True
+        with self.assertRaises(ValueError):
+            validate_catalogue({"schema": SCHEMA, "entries": [row]})

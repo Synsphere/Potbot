@@ -1,0 +1,179 @@
+{
+  "schema": "potbot-offline-qualification-catalogue-v1",
+  "entries": [
+    {
+      "model": "gemma4:e4b-text-offload",
+      "role": "reasoning",
+      "difficulty": "simple",
+      "scope": "frozen synthetic role benchmark",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "98926b5d70d21288ca1f99f69226e4b5df3fbb48f959cf7d6aa209870ad5c06d",
+      "evidence_sha256": "cc7db56cbcf54e0bafe9a69c6c8d6402cebded57411f79c6471836ec060ffe60",
+      "runtime": {
+        "backend": "ollama",
+        "lane": "local",
+        "device": "original mixed CPU/GPU",
+        "port": 11434,
+        "options": {
+          "num_ctx": 2048,
+          "num_predict": 128,
+          "temperature": 0,
+          "seed": 839,
+          "num_thread": 4
+        },
+        "think": false,
+        "format": "json",
+        "keep_alive": "2m"
+      },
+      "limitations": [
+        "historical grader retained parsed answers, not raw output frames",
+        "independent stateful and deployment acceptance required before live routing"
+      ],
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4"
+      },
+      "specialization": "reasoning",
+      "source_sha256": {
+        "frozen-cases.json": "98926b5d70d21288ca1f99f69226e4b5df3fbb48f959cf7d6aa209870ad5c06d",
+        "results.jsonl": "519cc1c907133545e84fb5eed473bd3bd0a7dd6ed8c558dfd70dd71c3602032c",
+        "plan.json": "32df29d7e72549951208e50f2ebcad465f7b6a76f07d55a707fc41df2b5f6e67",
+        "qualify_workloads.py": "37e9ca7aabb74d256fe2e878007da7f29382e05c805b62a0d28f45e508c47345"
+      },
+      "recorded": "2026-12-23",
+      "qualification_status": "offline_qualified"
+    },
+    {
+      "model": "gemma4:e4b-text-offload",
+      "role": "coding",
+      "difficulty": "simple",
+      "scope": "frozen synthetic role benchmark",
+      "case_count": 563,
+      "passed": 562,
+      "wilson_lower_95": 0.9900083335558,
+      "target": 0.99,
+      "suite_sha256": "98926b5d70d21288ca1f99f69226e4b5df3fbb48f959cf7d6aa209870ad5c06d",
+      "evidence_sha256": "abc641bb9891be48725ca02e7432a6462d088b4f9328aa7cd2eb660e8a6337a0",
+      "runtime": {
+        "backend": "ollama",
+        "lane": "local",
+        "device": "original mixed CPU/GPU",
+        "port": 11434,
+        "options": {
+          "num_ctx": 2048,
+          "num_predict": 128,
+          "temperature": 0,
+          "seed": 839,
+          "num_thread": 4
+        },
+        "think": false,
+        "format": "json",
+        "keep_alive": "2m"
+      },
+      "limitations": [
+        "historical grader retained parsed answers, not raw output frames",
+        "independent stateful and deployment acceptance required before live routing"
+      ],
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4"
+      },
+      "specialization": "coding",
+      "source_sha256": {
+        "frozen-cases.json": "98926b5d70d21288ca1f99f69226e4b5df3fbb48f959cf7d6aa209870ad5c06d",
+        "results.jsonl": "519cc1c907133545e84fb5eed473bd3bd0a7dd6ed8c558dfd70dd71c3602032c",
+        "plan.json": "32df29d7e72549951208e50f2ebcad465f7b6a76f07d55a707fc41df2b5f6e67",
+        "qualify_workloads.py": "37e9ca7aabb74d256fe2e878007da7f29382e05c805b62a0d28f45e508c47345"
+      },
+      "recorded": "2026-12-23",
+      "qualification_status": "offline_qualified"
+    },
+    {
+      "model": "lytang/MiniCheck-RoBERTa-Large",
+      "role": "evaluation",
+      "specialization": "binary document/claim factual support",
+      "difficulty": "simple",
+      "scope": "synthetic receipt factual support; independent production review pending",
+      "protocol": "native_binary_sentence_grounding",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "007891da0803ec211cf50308b5ae271ab3fd0859f50f7e2934698f158136c8a1",
+      "evidence_sha256": "ba844fc73f6da1e47c19b6d6023e921bb0e7b348d3c8a2ea46965238aae75aa2",
+      "runtime": {
+        "backend": "transformers native classifier",
+        "torch": "2.9.1+cpu",
+        "threads": 4,
+        "dtype": "float32",
+        "weights_only": true,
+        "threshold": 0.5,
+        "positive_label_index": 1
+      },
+      "limitations": [
+        "qualification is narrow document/claim support, not general judging or free-text synthesis",
+        "paired synthetic statements share document templates; existing Wilson policy applies to this finite fixture, not unseen production workload"
+      ],
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "67af45a2d5a2706283821049232c7d7c81cea22e81dfdbb7097487a98bc61b53",
+        "revision": "74c8919647e61ed0f71bc177d94f10930f090068"
+      },
+      "source_sha256": {
+        "manifest.json": "472f230f38094a697310bbf0e2036e763776ef1370b80f1f516ec1f5fe0546e5",
+        "progress.json": "6a422edd0566dfe0f9b11b92b493fc8ec5fd56f3c034db9541a8a4fb98d3bad2",
+        "dispatch.jsonl": "1eb85c0886bbf1f20e0ab310cc36dc8beae0c996f16ded2ca043844ce037c9e2",
+        "cases.json": "007891da0803ec211cf50308b5ae271ab3fd0859f50f7e2934698f158136c8a1",
+        "results.jsonl": "a02c3c1de43e1c0a07ec0a095b764ba73f693a2514031bd74540da3811dc42e6",
+        "summary.json": "6a422edd0566dfe0f9b11b92b493fc8ec5fd56f3c034db9541a8a4fb98d3bad2"
+      },
+      "recorded": "2026-12-23",
+      "qualification_status": "offline_qualified"
+    },
+    {
+      "model": "lytang/MiniCheck-RoBERTa-Large",
+      "role": "evaluation",
+      "specialization": "binary document/claim factual support",
+      "difficulty": "complex",
+      "scope": "synthetic receipt factual support; independent production review pending",
+      "protocol": "native_binary_sentence_grounding",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "007891da0803ec211cf50308b5ae271ab3fd0859f50f7e2934698f158136c8a1",
+      "evidence_sha256": "f73b001198824e83a530857c95913f4b867cb9b101889a1bf496a37af84beb6f",
+      "runtime": {
+        "backend": "transformers native classifier",
+        "torch": "2.9.1+cpu",
+        "threads": 4,
+        "dtype": "float32",
+        "weights_only": true,
+        "threshold": 0.5,
+        "positive_label_index": 1
+      },
+      "limitations": [
+        "qualification is narrow document/claim support, not general judging or free-text synthesis",
+        "paired synthetic statements share document templates; existing Wilson policy applies to this finite fixture, not unseen production workload"
+      ],
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "67af45a2d5a2706283821049232c7d7c81cea22e81dfdbb7097487a98bc61b53",
+        "revision": "74c8919647e61ed0f71bc177d94f10930f090068"
+      },
+      "source_sha256": {
+        "manifest.json": "472f230f38094a697310bbf0e2036e763776ef1370b80f1f516ec1f5fe0546e5",
+        "progress.json": "6a422edd0566dfe0f9b11b92b493fc8ec5fd56f3c034db9541a8a4fb98d3bad2",
+        "dispatch.jsonl": "1eb85c0886bbf1f20e0ab310cc36dc8beae0c996f16ded2ca043844ce037c9e2",
+        "cases.json": "007891da0803ec211cf50308b5ae271ab3fd0859f50f7e2934698f158136c8a1",
+        "results.jsonl": "a02c3c1de43e1c0a07ec0a095b764ba73f693a2514031bd74540da3811dc42e6",
+        "summary.json": "6a422edd0566dfe0f9b11b92b493fc8ec5fd56f3c034db9541a8a4fb98d3bad2"
+      },
+      "recorded": "2026-12-23",
+      "qualification_status": "offline_qualified"
+    }
+  ]
+}
