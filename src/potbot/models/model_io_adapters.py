@@ -186,7 +186,7 @@ def compatible(profile: str, model: str) -> bool:
         or profile == "gpt-oss-harmony-v1"
         and "gpt-oss" in name
         or profile == "gemma4-native-chat-v1"
-        and "gemma-4" in name
+        and ("gemma-4" in name or "gemma4" in name)
         or profile == "nemotron-native-chat-v1"
         and "nemotron" in name
         or profile == "phi4-reasoning-native-v1"
@@ -195,7 +195,7 @@ def compatible(profile: str, model: str) -> bool:
         or profile == "granite4-native-chat-v1"
         and ("granite-4" in name or "granite4" in name)
         or profile == "glm47-native-chat-v1"
-        and "glm-4.7" in name
+        and ("glm-4.7" in name or "glm4.7" in name)
         or profile == "qwen3-coder-next-native-v1"
         and "qwen3-coder-next" in name
         or profile == "deepseek-coder-v2-native-v1"

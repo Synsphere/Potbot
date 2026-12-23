@@ -287,3 +287,29 @@ the wire-request hashes when reconstructing evidence. Native classifier
 contracts are not treated as generative fork profiles; schema-only extractors
 cannot be used for free-text synthesis. These profiles do not provide missing
 backend capabilities or automatically promote any model.
+
+### Re-running the original public workflow benchmark
+
+`potbot public-adapter-replay --plan replay.json --output runs/replay --confirm-inference`
+runs a fresh matched raw/adapted pair for each of the original 157 frozen
+public synthetic workflow cases (source SHA-256 unchanged). The JSON plan
+contains `target` (the standard model target), `profile` (a compatible non-raw
+I/O adapter), and optional `categories` (defaults to all six public categories).
+For example, target the exact Qwen2.5-Coder installation with
+`qwen2-coder-native-v1`. Use one output directory per exact runtime/profile.
+
+Both arms preserve the original task; the adapted arm supplies an envelope
+schema that deliberately does not reveal the reference answer's type or value.
+The original strict grader remains authoritative, and a second diagnostic
+allows only removal of a single complete JSON fence, preserving types,
+values, keys, and list order. The report shows strict raw control, raw
+format-only control, adapted strict, adapted format-only scores, paired gains
+and regressions by category. Both arms share decoding settings and alternate
+dispatch order; no historical receipts are overwritten. `--max-new-cases`
+limits new requests (two requests per complete pair). Resume leaves ambiguous
+dispatches held. Hosted runs require explicit free provider policy.
+
+These original fixtures are development evidence, not deployment or independent
+holdout qualification. A promising adapter must also pass the full disjoint
+role/difficulty probe horizon with its exact runtime, plus the appropriate
+held-out graph and safety gates before promotion.
