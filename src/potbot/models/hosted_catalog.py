@@ -255,7 +255,7 @@ class HostedModelDirectory:
                 )
                 for model in sorted(records.values(), key=lambda model: model.model)
             )
-        variants = [
+        variants: list[dict[str, Any]] = [
             {
                 "canonical_model": rule.model,
                 "provider": "ollama",

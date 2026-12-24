@@ -184,7 +184,7 @@ def qualified_policy_order(
     No generated candidate is granted authority, and the regular checked
     request, policy, resource and disclosure fences still run before dispatch.
     """
-    identities = {}
+    identities: dict[tuple[str, str], list[str]] = {}
     for option in options:
         request = option["request"]
         if request["job_type"] != "model.generate" or option["policy_id"] not in eligible:

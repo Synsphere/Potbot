@@ -1290,6 +1290,63 @@
         "controller.py": "3e2a627477e353a111eaade160049e27ed5929e3c91d70fc8987d13fc571e5ab"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "gemma4:e4b-text-offload",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4"
+      },
+      "role": "coding",
+      "specialization": "coding:coding-fix-selection-hard-v1",
+      "difficulty": "complex",
+      "scope": "synthetic selection among four bounded pre-authored pure Python implementations against explicit multi-rule edge-case specification",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "1581da6a94af93c23f0faa56b0d6172cb8c5503cad4eadd58bcbbd58cd796c46",
+      "evidence_sha256": "7b4bd413c97aab9a334bbd264fe1424274787ad77a238c057fcc8d03b1f36e05",
+      "runtime": {
+        "target": {
+          "id": "gpu-gemma4-e4b-text-offload-hard-fix-selection",
+          "model": "gemma4:e4b-text-offload",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "synthesis",
+            "coding"
+          ],
+          "revision": "sha256:a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11453/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "coding-fix-selection-v1",
+        "fixture": "coding-fix-selection-hard-v1",
+        "execution_pin": "cf87eae1feff20279fb4abd35f17039e3fb86729db10ffd5fa8035fd99af322c",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Only fixed four-candidate Python fix selection, not unrestricted coding or code execution.",
+        "Only fixture-authored pure candidate implementations were checked locally; model outputs were numeric IDs and never executed.",
+        "Exact mixed CPU/GPU deployment used 20 GPU layers; other configurations and live authorization remain separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "ecc260b3da333e22072c695dc668c309b7251133af1199845d63894361d7b8ec",
+        "journal.jsonl": "9e0f8a36a25ed64a580cfb67ffd97289b96cb74ff9b131d6f1ceef331f1b6c08",
+        "report.json": "a06581471fd9b122d3c0f89d0cef0e7a5a65f1195c5fc817a8dd3b07985ef057",
+        "controller.py": "509cabd8d2ef1151163aba1ea1e8838f867ae9218d37b972ab3030ccfeb75a98",
+        "execution-settings.json": "82817f4e29b515641883eb52847e120e55ec591f7926b7e5feae66fae17d89a3",
+        "selection-source.py": "10495ee99fa336ae1dadc90f43791876683f9832da7147e1deae2e3d14f76330",
+        "audit-hard-coding-fix-selection.py": "6c41009c41432c3f612a1bd420bce383330562005aa80e97dc1fc8739753dea1",
+        "audit.json": "1262ba1b52526883102e4603563c8ad5433f092f97fd583abe02cc6027e7f4ec",
+        "verify-receipt.py": "a3fccf26a400b930cd7ec9f9fe22d094221105b586a460b3a894fbfe69ee55f5"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }

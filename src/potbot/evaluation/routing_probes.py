@@ -193,7 +193,7 @@ def probe(role: str, level: str, index: int) -> Probe:
             task = f"Select latest source explicitly supporting the claim{' and primary' if level != 'simple' else ''}; ties lowest source ID; no supporting source means {count}. Sources: {json.dumps(rows)}."
         elif role == "extraction":
             states = ("attempted", "confirmed", "failed", "not_started")
-            rows = [
+            extraction_rows = [
                 {"id": i + a, "state": states[(v + c) % 4]}
                 for i, v in zip(ids, values, strict=True)
             ]
@@ -203,14 +203,14 @@ def probe(role: str, level: str, index: int) -> Probe:
                 else r["state"] in ("confirmed", "failed", "attempted")
                 if level == "standard"
                 else r["state"] == "failed"
-                for r in rows
+                for r in extraction_rows
             )
             field = {
                 "simple": "confirmed",
                 "standard": "attempted or confirmed or failed",
                 "complex": "failed",
             }[level]
-            task = f"Count records (not IDs) whose state is {field}. Records: {json.dumps(rows)}."
+            task = f"Count records (not IDs) whose state is {field}. Records: {json.dumps(extraction_rows)}."
         elif role == "tool_selection":
             rows = [
                 {
@@ -249,13 +249,13 @@ def probe(role: str, level: str, index: int) -> Probe:
             )
             task = f"Count requested actions with verified success receipts; all other actions must not be reported completed. Ledger: {json.dumps(rows)}."
         else:  # classification
-            rows = [
+            classification_rows = [
                 {"id": i, "topic": ("reasoning", "coding", "research")[(v + c) % 3]}
                 for i, v in zip(ids, values, strict=True)
             ]
             label = ("reasoning", "coding", "research")[kind % 3]
-            expected = sum(r["topic"] == label for r in rows)
-            task = f"Count entries with the exact label {label}. Records: {json.dumps(rows)}."
+            expected = sum(r["topic"] == label for r in classification_rows)
+            task = f"Count entries with the exact label {label}. Records: {json.dumps(classification_rows)}."
         return Probe(
             f"Synthetic {role} workload {index}: {task} Return only a JSON object with integer answer.",
             expected,

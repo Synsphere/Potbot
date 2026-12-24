@@ -97,8 +97,8 @@ def load_portable_quality(
     settings: Settings,
 ) -> tuple[dict[tuple[Candidate, str, str], PortableQuality], dict[str, str]]:
     """Only operator-pinned trust is admitted; an arbitrary self-signed bundle is insufficient."""
-    accepted = {}
-    held = {}
+    accepted: dict[tuple[Candidate, str, str], PortableQuality] = {}
+    held: dict[str, str] = {}
     if not settings.specialized_routing or not settings.portable_quality_trust:
         return accepted, held
     by_runtime = {route_runtime_identity(context, m): m for m in candidates if m.granted}

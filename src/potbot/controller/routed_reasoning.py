@@ -92,9 +92,9 @@ def _plan(value: object) -> tuple[dict[str, Any], UUID, dict[str, Any] | None]:
             or stage["role"] != role
         ):
             raise InvalidInputError("Stage differs from its declared reasoning role")
-        required = stage_requirement(stage)
-        if required is not None:
-            stage["model_requirement"] = required.to_dict()
+        requirement = stage_requirement(stage)
+        if requirement is not None:
+            stage["model_requirement"] = requirement.to_dict()
         policies.add(canonical_uuid(stage["policy_id"]))
         spec = parse_request(stage["request"])
         stage["request"] = spec.to_dict()
@@ -468,13 +468,17 @@ class RoutedReasoning:
 
     @staticmethod
     def _stage(row: dict[str, Any]) -> dict[str, Any]:
-        return row.get("effective_stage") or row["plan"]["stages"][row["stage_index"]]
+        stage: dict[str, Any] = (
+            row.get("effective_stage") or row["plan"]["stages"][row["stage_index"]]
+        )
+        return stage
 
     @staticmethod
     def _choice(row: dict[str, Any]) -> dict[str, Any]:
-        return ((row.get("route_choices") or {}).get("stages") or {}).get(
+        choice: dict[str, Any] = ((row.get("route_choices") or {}).get("stages") or {}).get(
             ROLES[row["stage_index"]], {}
         )
+        return choice
 
     def _runtime_current(
         self, actor: WorkspaceContext, row: dict[str, Any], stage: dict[str, Any]

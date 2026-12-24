@@ -216,8 +216,8 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "advance",
-          "sha256": "b6385f36640ed666579284907aee6028648fca5e15cc2567af8355a7da45b756",
-          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution.; 2026-12-24 incremental source review: Predispatch revalidation and bounded checked fallback on invalid confirmed output or route unavailability; uncertain transport is not treated as completed. This is source evidence, not newly executed acceptance."
+          "sha256": "e5121d6e62aba2f59e728f22e1592981ae064cbdb610845c8650148d7a20da23",
+          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution.; 2026-12-24 incremental source review: Predispatch revalidation and bounded checked fallback on invalid confirmed output or route unavailability; uncertain transport is not treated as completed. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Separated stage requirement from plan field set, and typed retained stage/choice mappings; no approval, admission, fallback or execution behavior changed."
         },
         {
           "path": "src/potbot/controller/model_route_bindings.py",
@@ -658,8 +658,8 @@
         {
           "path": "tests/unit/test_vibeflow_notifications.py",
           "symbol": "test_real_vibeflow_socket_and_receiver",
-          "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
-          "basis": "An isolated authenticated receiver checks three synthetic results and two workflow events."
+          "sha256": "a49c4b22ccfe3a91ff2eca4b509cf55d57578944f0e58e21c1669d10808f5c1e",
+          "basis": "An isolated authenticated receiver checks three synthetic results and two workflow events. 24 December 2026 verification: test double now includes the existing provider field in the completed reasoning result; no notification behavior or assertion changed."
         }
       ],
       "assessment": "The canonical execution journal and read/replay APIs exist, with core Cog provenance acceptance. Universal producer and causal-tree adoption remains a requirement, not a consequence of having an event endpoint. U04-T follow-on: joins selected results to existing immutable terminal, dispatch and complete output events under exact principal-owned jobs. T05-A follow-on: uses existing commit-ordered execution events for research roots, per-request child occurrences, resource observations and terminal outcomes.",
@@ -3379,8 +3379,8 @@
         {
           "path": "src/potbot/models/hosted_catalog.py",
           "symbol": "HostedModelDirectory",
-          "sha256": "240ae72990ee3b68875ca0826fc6519b67a34ac009d0f98e323ad704fa6f592e",
-          "basis": "Workspace-scoped provider discoveries feed the advisory model roster; compatible generation remains policy-gated. Digest corrected to the committed LF source bytes; no change to the qualification claim.; 2026-12-24 incremental source review: Lists operator-configured pinned variant metadata as qualified false until separately verified. This is source evidence, not newly executed acceptance. Formatting-only CI repair verified identical full-file AST."
+          "sha256": "f278fad661102cb78c78c82acc68bcddccdfb43566fe11c7b05b22fc46387367",
+          "basis": "Workspace-scoped provider discoveries feed the advisory model roster; compatible generation remains policy-gated. Digest corrected to the committed LF source bytes; no change to the qualification claim.; 2026-12-24 incremental source review: Lists operator-configured pinned variant metadata as qualified false until separately verified. This is source evidence, not newly executed acceptance. Formatting-only CI repair verified identical full-file AST. 24 December 2026 static type reconciliation: Typed the internally constructed catalogue JSON view; selected model, policy and availability checks unchanged."
         },
         {
           "path": "src/potbot/models/native_coding.py",
@@ -3415,8 +3415,8 @@
         {
           "path": "src/potbot/evaluation/routing_discovery.py",
           "symbol": "Discovery",
-          "sha256": "cf76cbeb27b02f2dc7bf825c455094b133ca9b33a5798d9d724522f7b225f8ac",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Enumerates configured local runners, checks actual GPU resident variants and current model/manifest; missing inventory is held. This is source evidence, not newly executed acceptance."
+          "sha256": "8a99ec17210b0cb566989fd9c1320becf9f13cf8a413ff3469cc3abeda1111f8",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Enumerates configured local runners, checks actual GPU resident variants and current model/manifest; missing inventory is held. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Typed resident tag/digest pair set; admission and memory checks unchanged."
         },
         {
           "path": "src/potbot/vibeflow.py",
@@ -3579,8 +3579,8 @@
         {
           "path": "tests/unit/test_vibeflow_notifications.py",
           "symbol": "test_direct_results_do_not_finish_workflows",
-          "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
-          "basis": "Direct reasoning and non-reasoning responses use separate notification types without spurious workflow completion."
+          "sha256": "a49c4b22ccfe3a91ff2eca4b509cf55d57578944f0e58e21c1669d10808f5c1e",
+          "basis": "Direct reasoning and non-reasoning responses use separate notification types without spurious workflow completion. 24 December 2026 verification: test double now includes the existing provider field in the completed reasoning result; no notification behavior or assertion changed."
         },
         {
           "path": "tests/integration/test_workflow_routes.py",
@@ -3856,8 +3856,8 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "_check_facts",
-          "sha256": "b6385f36640ed666579284907aee6028648fca5e15cc2567af8355a7da45b756",
-          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "e5121d6e62aba2f59e728f22e1592981ae064cbdb610845c8650148d7a20da23",
+          "basis": "Three ordered owner-scoped reasoning stages follow the existing checked job queue. PostgreSQL records one result receipt, validates literal plan binding, and fences subsequent dispatch. Restricted database, mocked hosted provider, and actual CLI tests; signed live Syn stays open. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Separated stage requirement from plan field set, and typed retained stage/choice mappings; no approval, admission, fallback or execution behavior changed."
         },
         {
           "path": "src/potbot/controller/routed_reasoning_evidence.py",
@@ -3868,8 +3868,8 @@
         {
           "path": "src/potbot/controller/routed_reasoning.py",
           "symbol": "guide",
-          "sha256": "b6385f36640ed666579284907aee6028648fca5e15cc2567af8355a7da45b756",
-          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "e5121d6e62aba2f59e728f22e1592981ae064cbdb610845c8650148d7a20da23",
+          "basis": "Append-only owner guidance is checked before successor allocation and part of the compiled stage facts. Real PostgreSQL rejected a raced stale compilation and a late owner insert. The operator can recover retained state without replay. Signed installed runtime and independently reviewed rollout remain separate. A confirmed token limit can allocate one compact retry at the original checked stage. The read-only history page reuses the owned run table and index without exposing a plan or changing execution.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Separated stage requirement from plan field set, and typed retained stage/choice mappings; no approval, admission, fallback or execution behavior changed."
         },
         {
           "path": "src/potbot/controller/model_route_canaries.py",
@@ -3886,8 +3886,8 @@
         {
           "path": "src/potbot/controller/reasoning_route_report.py",
           "symbol": "reasoning_routes",
-          "sha256": "c4c21bef7028d89e9b6cd779886d4b90330424552df2bb5c0946378a683b724a",
-          "basis": "One scoped read explains the stage identities, available alternatives and selection evidence at plan start.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "adc2630273c91e6b208e92a50f931b51e7eb2d27bda5154bf80408318a685e01",
+          "basis": "One scoped read explains the stage identities, available alternatives and selection evidence at plan start.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Narrowed qualification dictionary only after the existing strict shape check; all report validation retained."
         }
       ],
       "tests": [
@@ -4020,8 +4020,8 @@
         {
           "path": "tests/unit/test_vibeflow_notifications.py",
           "symbol": "test_only_the_winning_final_stage_announces_after_commit",
-          "sha256": "d0fef4ac01f3ddb066a8f0f4b9e144fbf66a48fb47e32fa6945d32b4dc8ae88c",
-          "basis": "A stale writer or rolled-back transaction cannot publish the final workflow notice."
+          "sha256": "a49c4b22ccfe3a91ff2eca4b509cf55d57578944f0e58e21c1669d10808f5c1e",
+          "basis": "A stale writer or rolled-back transaction cannot publish the final workflow notice. 24 December 2026 verification: test double now includes the existing provider field in the completed reasoning result; no notification behavior or assertion changed."
         },
         {
           "path": "tests/unit/test_reasoning_route_report.py",
@@ -5793,8 +5793,8 @@
         {
           "path": "src/potbot/evaluation/routing_probes.py",
           "symbol": "probe",
-          "sha256": "bf46536d4cb6b709d020251b9ba0169f2384c5078d9c0eafddbfc613634ca432",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Adds synthetic role-specific fixtures, exact typed adjudication with wrong consensus/disagreement and deterministic references; earlier reasoning/coding tests remain, not production tasks. This is source evidence, not newly executed acceptance."
+          "sha256": "869913cd4ef7bd3ed6a3fff84c782981310acfc32827aa541e30433826f08103",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Adds synthetic role-specific fixtures, exact typed adjudication with wrong consensus/disagreement and deterministic references; earlier reasoning/coding tests remain, not production tasks. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Separated the two heterogeneous local row bindings; all existing serialized fixtures and expected answers preserved."
         },
         {
           "path": "src/potbot/evaluation/routing_resources.py",
@@ -68312,8 +68312,8 @@
       "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use.",
       "narrative": [
         {
-          "locator": "line:1-161",
-          "sha256": "ab93f603925a019cfb14f126f3c6434d4de30f620a61f788af650020a5726f0d",
+          "locator": "line:1-174",
+          "sha256": "960e62368b968570de337763da2f481a8ed76e50bd9083a69dff9312132d4a0b",
           "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
           "families": [
             "evaluation",
@@ -68321,7 +68321,7 @@
           ]
         }
       ],
-      "sha256": "1c6c8fd90e3f7ee4942f3271daf8946005e56b57dfb7fbe11f19882ffa279c43"
+      "sha256": "756cd32ccb17619b26a5a2872c83781c8c3f34bd1a29c161e9d4dbcfa3b62c4e"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

@@ -221,7 +221,7 @@ def _run(
     )
 
     def compiled(c: AdjudicationCase) -> CompiledPrompt:
-        task = adjudication_packet(c.question.prompt, c.candidates, plan.profile)
+        task = adjudication_packet(c.question.prompt, dict(c.candidates), plan.profile)
         adapted = adapt_input(
             plan.io_profile, plan.target.model, system, task, contract_for_probe(c.question)
         )

@@ -93,7 +93,7 @@ def benchmark_capacity(reserve_mib: int, policy: HostedPolicy | None = None) -> 
         if policy
         else {}
     )
-    resident = set()
+    resident: set[tuple[str, str]] = set()
     for runner in policy.local_runners() if policy else (DEFAULT_OLLAMA_RUNNER,):
         try:
             resident.update(

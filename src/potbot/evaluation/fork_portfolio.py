@@ -109,7 +109,8 @@ def _role_model_key(model: ModelTarget, io_profile: str = "raw-v1") -> str:
 
 
 def _plan_dict(plan: ForkBenchmarkPlan) -> dict[str, Any]:
-    return json.loads(json.dumps(asdict(plan)))
+    result: dict[str, Any] = json.loads(json.dumps(asdict(plan)))
+    return result
 
 
 def _solo_slots(plan: ForkBenchmarkPlan) -> tuple[str, ...]:
@@ -151,7 +152,7 @@ def plan_portfolio(
         return _role_model_key(model, profiles_by_id[model.id])
 
     groups = []
-    suggestions = []
+    suggestions: list[tuple[tuple[int, ...], str, str, dict[str, Any]]] = []
     for role, level in itertools.product(roles, levels):
         candidates = [m.target for m in members if role in m.specializations]
         judges = [m.target for m in members if "adjudication" in m.specializations]
@@ -237,7 +238,7 @@ def plan_portfolio(
             for e in relevant
             if not e.complete and e.report["remaining"]
         ]
-        group = {
+        group: dict[str, Any] = {
             "specialization": role,
             "difficulty": level,
             "available_models": len(candidates),
@@ -253,7 +254,7 @@ def plan_portfolio(
             "screen_trials": len(completed_screens),
             "next": None,
         }
-        choices = []
+        choices: list[tuple[tuple[int, ...], ForkBenchmarkPlan, str]] = []
         # Advance a recipe only on a positive, paired, disjoint screen.
         for e in completed_screens:
             if (e.plan.recipe.digest, "qualification") in tried:
@@ -274,7 +275,7 @@ def plan_portfolio(
                 choices.append(((3, gain, scores["joined"]), p, "confirmed_screen_gain"))
         # Seek independent strengths. The union is an oracle upper-bound heuristic,
         # not an accuracy claim or an approved fallback.
-        branch_sets = list(itertools.combinations(candidates, 2))
+        branch_sets: list[tuple[ModelTarget, ...]] = list(itertools.combinations(candidates, 2))
         if max_branches > 2:
             # Seed from each candidate and greedily add complementary covered cases.
             # This bounds the search instead of enumerating millions of composites.
@@ -298,9 +299,9 @@ def plan_portfolio(
                         cid for cid, v in solos.get(key_for(next_member), {}).items() if v
                     )
                     if len(group_members) >= 3:
-                        selected = tuple(sorted(group_members, key=key_for))
-                        if selected not in branch_sets:
-                            branch_sets.append(selected)
+                        selected_branches = tuple(sorted(group_members, key=key_for))
+                        if selected_branches not in branch_sets:
+                            branch_sets.append(selected_branches)
         for branch_set in branch_sets:
             for j in judges:
                 try:

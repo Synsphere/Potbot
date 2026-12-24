@@ -67,7 +67,7 @@ def verified_record_case(level: str, index: int) -> Probe:
             f"Status: {state}\n{amount.title()}: {qty}\n{party.title()}: {name}\nID: {rid}"
             for rid, state, name, qty in rows
         )
-    expected = {
+    expected: dict[str, str | int] = {
         id_key: identifier,
         f"approved_{party}": names[0],
         f"approved_{amount}": quantities[0],

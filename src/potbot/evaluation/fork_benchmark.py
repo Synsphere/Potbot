@@ -362,11 +362,12 @@ def _run(
             ) -> dict[str, Any]:
                 if parallel:
                     gate.wait()
-                started = time.monotonic()
+                # Measure overlap with a high-resolution monotonic clock on Windows too.
+                started = time.perf_counter()
                 try:
                     packet = _adapted_packet(target, profiles[slot], prompt, system, case)
                     gen = generate(target, packet)
-                    ended = time.monotonic()
+                    ended = time.perf_counter()
                     confirmed = _terminal(target, gen)
                     return {
                         "slot": slot,
@@ -380,7 +381,7 @@ def _run(
                     return {
                         "slot": slot,
                         "started": started,
-                        "ended": time.monotonic(),
+                        "ended": time.perf_counter(),
                         "confirmed": False,
                         "error": type(exc).__name__,
                     }

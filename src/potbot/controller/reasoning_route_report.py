@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, cast
 from uuid import UUID
 
 from potbot.controller.reasoning_step_selection import workflow_identity
@@ -212,6 +212,7 @@ def _stage(
 
         qualified = choice.get("qualification")
         _require(isinstance(qualified, dict))
+        qualified = cast(dict[str, Any], qualified)
         _require(set(qualified) == {"specialization", "difficulty", "ordered_policy_ids"})
         requirement = (
             ModelRequirement.parse(choice["model_requirement"])

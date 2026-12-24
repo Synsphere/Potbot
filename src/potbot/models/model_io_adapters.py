@@ -277,7 +277,7 @@ def _integer(value: Any) -> int:
 
 
 def adapt_output(
-    profile: str, raw: str, contract: AnswerContract, *, finish_reason: str
+    profile: str, raw: str, contract: AnswerContract, *, finish_reason: str | None
 ) -> str | None:
     if (
         profile not in TEXT_ADAPTERS + EXTRACTION_ADAPTERS
@@ -315,7 +315,7 @@ def adapt_output(
         data = parse_json(text)
         if not isinstance(data, dict) or set(data) != {k for k, _ in contract.fields}:
             return None
-        normalized = {}
+        normalized: dict[str, object] = {}
         for k, typ in contract.fields:
             val = data[k]
             if typ == "integer":

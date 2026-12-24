@@ -299,7 +299,7 @@ def _run(data: bytes, plan: dict[str, Any], model: str, cases: list[dict[str, An
 
 def _lane(run: _Run, planned: int) -> dict[str, Any]:
     values = run.rows.values()
-    c = Counter(row.outcome for row in values)
+    c: Counter[str] = Counter(row.outcome for row in values)
     totals = {
         k: c[k]
         for k in (
@@ -364,7 +364,7 @@ def compare_public_workflow_runs(
     left = _run(ld, lp, left_model, cases)
     right = _run(rd, rp, right_model, cases)
     common = left.rows.keys() & right.rows.keys()
-    paired = Counter()
+    paired: Counter[tuple[bool, bool]] = Counter()
     for key in common:
         a = left.rows[key].outcome
         b = right.rows[key].outcome

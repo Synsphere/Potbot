@@ -558,12 +558,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         if job["stage"] == "qualification":
             from potbot.models.hosted_policy import HostedPolicy
 
-            pin = (
+            policy_pin = (
                 HostedPolicy.read(args.provider_policy).fingerprint
                 if args.provider_policy
                 else None
             )
-            if pin != job["screen_execution_pin"]:
+            if policy_pin != job["screen_execution_pin"]:
                 raise StateMismatchError("Requested qualification policy differs from its screen")
         command = [
             "--plan",

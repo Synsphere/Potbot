@@ -159,3 +159,16 @@ hashes, and exact prompt/schema matching with the reusable CodingFixSelection
 helper were independently verified. This is selection among supplied fixes,
 not unrestricted code generation or tool execution. 25 scoped receipts now
 cover 19/30 cells, leaving 11 gaps.
+
+Gemma E4B text-offload earned the difficult Python fix-selection gate:
+12/12 disjoint screen cases and 53/53 qualification cases (93.2418% Wilson
+lower bound). It used the exact mixed CPU/GPU Ollama configuration
+(20 requested GPU layers, 1,879,268,392 observed VRAM bytes, native
+thinking, 4,096 context and 2,048 output token limit). In the same
+16 common attempted cases Gemma passed 16/16, Nemotron 14/16, Qwen 13/16;
+Gemma was slower (73.859 s median qualification call versus Nemotron's
+3.180 s median over its 28 attempted qualification calls). Frozen cases,
+request hashes, raw results and strict candidate-ID contract were regraded
+independently. The model did not execute or generate executable code.
+This adds a scoped difficult coding cell, not unrestricted coding or a
+live routing grant: 26 receipts cover 20/30 cells, with 10 gaps.

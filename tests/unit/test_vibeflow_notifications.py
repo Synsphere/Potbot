@@ -96,6 +96,7 @@ def test_tree_has_one_boundary_even_with_internal_completion_events(notices):
         return SimpleNamespace(
             text="private answer",
             finish_reason="stop",
+            provider="openai",
             usage={},
             invocations=7,
             tree_path="private path",

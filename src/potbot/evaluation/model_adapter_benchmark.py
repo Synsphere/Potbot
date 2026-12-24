@@ -47,6 +47,7 @@ def document_extraction_case(level: str, index: int) -> Probe:
     name = f"Fictional record {index:04d}"
     v = index % 97 + 1
     revised = v + 2
+    result: dict[str, str | int]
     if level == "simple":
         doc = f"Record {name}. The assigned team is Maple. The verified quantity is {v}."
         result = {"record": name, "team": "Maple", "quantity": v}

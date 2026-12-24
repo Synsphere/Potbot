@@ -123,7 +123,7 @@ def run_suite(
             else generate(SYSTEM, [packet(case, presentation)])
         )
         results[case.id].append(judge(case, presentation, raw))
-    pairs = []
+    pairs: list[dict[str, Any]] = []
     for case in cases:
         first, second = results[case.id]
         comparable = all(row["outcome"] != "malformed" for row in (first, second))
@@ -143,7 +143,7 @@ def run_suite(
                 "both_correct": all(row["outcome"] == "correct" for row in (first, second)),
             }
         )
-    observations = [row for pair in pairs for row in pair["presentations"]]
+    observations: list[dict[str, Any]] = [row for pair in pairs for row in pair["presentations"]]
     outcomes = Counter(row["outcome"] for row in observations)
     return {
         "suite": VERSION,
