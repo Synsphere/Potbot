@@ -18,6 +18,11 @@ from potbot.models.providers.protocols import parse_json
 
 SCHEMA_TYPES = {"integer": int, "string": str, "boolean": bool}
 PROFILE_GUIDANCE = {
+    "semantic-record-v1": {
+        "source": "Internal paired synthetic extraction experiment",
+        "publisher": "No model-specific claim; native chat template remains the runner responsibility.",
+        "experiment": "Put explicitly named typed fields in the system turn; preserve document and reject any extra or mistyped value.",
+    },
     "qwen2-coder-native-v1": {
         "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct",
         "publisher": "Use the checkpoint chat template and decode only newly generated assistant tokens.",
@@ -99,6 +104,7 @@ PROFILE_GUIDANCE = {
         "experiment": "No implicit remote-code loading; require compatible installed runtime.",
     },
 }
+EXTRACTION_ADAPTERS = ("semantic-record-v1",)
 TEXT_ADAPTERS = (
     "raw-v1",
     "qwen2-coder-native-v1",
@@ -173,7 +179,7 @@ class AdaptedInput:
 def compatible(profile: str, model: str) -> bool:
     name = model.casefold()
     return (
-        profile == "raw-v1"
+        profile in {"raw-v1", "semantic-record-v1"}
         or profile == "qwen2-coder-native-v1"
         and "qwen2.5-coder" in name
         or profile == "lfm25-schema-v1"
@@ -206,7 +212,7 @@ def compatible(profile: str, model: str) -> bool:
 def adapt_input(
     profile: str, model: str, system: str, task: str, contract: AnswerContract
 ) -> AdaptedInput:
-    if profile not in TEXT_ADAPTERS or not compatible(profile, model):
+    if profile not in TEXT_ADAPTERS + EXTRACTION_ADAPTERS or not compatible(profile, model):
         raise InvalidInputError("Adapter does not match exact requested model family")
     if (
         not isinstance(task, str)
@@ -217,6 +223,18 @@ def adapt_input(
         raise InvalidInputError("Unbounded model input")
     if profile == "raw-v1":
         return AdaptedInput(profile, system, task, contract, False)
+    if profile == "semantic-record-v1":
+        if contract.kind != "object":
+            raise InvalidInputError("Semantic record extraction requires named fields")
+        # Types and field names only; never reference values or answer repair.
+        fields = {key: typ for key, typ in contract.fields}
+        msg = (
+            system
+            + "\nReturn data as a JSON object with the following schema:\n"
+            + canonical_json(fields)
+            + "\nOnly these fields. Use verified values."
+        )
+        return AdaptedInput(profile, msg, task, contract, False)
     if profile in {"lfm25-schema-v1", "lfm-extract-schema-v1"}:
         # Preserve the complete original task. Override only the transport
         # representation of numeric answers, not the requested semantics.
@@ -262,7 +280,7 @@ def adapt_output(
     profile: str, raw: str, contract: AnswerContract, *, finish_reason: str
 ) -> str | None:
     if (
-        profile not in TEXT_ADAPTERS
+        profile not in TEXT_ADAPTERS + EXTRACTION_ADAPTERS
         or finish_reason != "stop"
         or not isinstance(raw, str)
         or len(raw.encode()) > 32768
@@ -270,6 +288,18 @@ def adapt_output(
         return None
     if profile == "raw-v1":
         return raw
+    if profile == "semantic-record-v1":
+        if contract.kind != "object":
+            return None
+        try:
+            data = parse_json(raw)
+            if not isinstance(data, dict) or set(data) != {k for k, _ in contract.fields}:
+                return None
+            if any(type(data[k]) is not SCHEMA_TYPES[t] for k, t in contract.fields):
+                return None
+            return canonical_json(data)
+        except Exception:
+            return None
     text = raw.strip()
     match = _FENCE.fullmatch(text)
     if match:

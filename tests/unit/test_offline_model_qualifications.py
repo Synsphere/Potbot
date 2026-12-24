@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_eight_records_without_installation(self):
-        self.assertEqual(len(self.records), 8)
+    def test_bundled_nine_records_without_installation(self):
+        self.assertEqual(len(self.records), 9)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -31,6 +31,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("evaluation", "simple", 562),
                 ("planning", "standard", 109),
                 ("planning", "complex", 53),
+                ("extraction", "complex", 52),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -72,6 +73,15 @@ class OfflineQualificationsTests(unittest.TestCase):
             self.assertEqual(cells[difficulty]["status"], "scoped_offline_qualification")
             self.assertEqual(cells[difficulty]["live_admission"], "separate_required")
 
+    def test_extraction_receipt_is_scoped_to_verified_record(self):
+        rows = [r for r in self.records if r["role"] == "extraction"]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(row["specialization"], "extraction:verified_record_v2")
+        self.assertEqual(row["runtime"]["io_profile"], "semantic-record-v1")
+        self.assertEqual((row["case_count"], row["passed"]), (53, 52))
+        self.assertGreaterEqual(row["wilson_lower_95"], .90)
+
     def test_cli_does_not_contact_runner(self):
         completed = subprocess.run(
             [sys.executable, "-m", "potbot", "offline-qualifications"],
@@ -83,7 +93,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 8)
+        self.assertEqual(len(result["entries"]), 9)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -125,9 +135,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 6)
-        self.assertEqual(matrix["gaps"], 24)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 7, "standard": 9, "complex": 8})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 7)
+        self.assertEqual(matrix["gaps"], 23)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 7, "standard": 9, "complex": 7})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -142,7 +152,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 6)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 7)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )

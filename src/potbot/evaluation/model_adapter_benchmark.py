@@ -23,7 +23,9 @@ from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.benchmark_journal import CheckpointRequested, run_grid, save_json
 from potbot.evaluation.fork_benchmark import SYSTEM, _packet, _terminal
 from potbot.evaluation.routing_probes import LEVELS, Probe, probe, sample_size
+from potbot.evaluation.verified_record_probes import verified_record_case
 from potbot.models.model_io_adapters import (
+    EXTRACTION_ADAPTERS,
     TEXT_ADAPTERS,
     AnswerContract,
     adapt_input,
@@ -84,11 +86,12 @@ class AdapterPlan:
         if (
             self.role not in MODEL_ROLES
             or self.difficulty not in LEVELS
-            or self.profile not in TEXT_ADAPTERS
+            or self.profile not in TEXT_ADAPTERS + EXTRACTION_ADAPTERS
             or not compatible(self.profile, self.target.model)
             or self.split not in {"screen", "qualification"}
-            or self.fixture not in {"routing", "document_extraction"}
-            or (self.fixture == "document_extraction" and self.role != "extraction")
+            or self.fixture not in {"routing", "document_extraction", "verified_record_v2"}
+            or (self.fixture in {"document_extraction", "verified_record_v2"} and self.role != "extraction")
+            or (self.profile == "semantic-record-v1" and self.fixture != "verified_record_v2")
             or self.target.backend == "deterministic"
         ):
             raise InvalidInputError("Invalid model-adapter benchmark plan")
@@ -99,7 +102,9 @@ class AdapterPlan:
         return [
             (
                 f"{self.role}-{self.fixture}-{self.difficulty}-{i:04d}",
-                document_extraction_case(self.difficulty, i)
+                verified_record_case(self.difficulty, i)
+                if self.fixture == "verified_record_v2"
+                else document_extraction_case(self.difficulty, i)
                 if self.fixture == "document_extraction"
                 else probe(self.role, self.difficulty, i),
             )

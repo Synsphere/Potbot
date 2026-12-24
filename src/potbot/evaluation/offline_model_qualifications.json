@@ -386,6 +386,59 @@
         "qualification/journal.jsonl": "d375131d9c8758becdb41dc5ab34acdf704db2a299b5cbaa713ae0b0b00b883a"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "extraction",
+      "specialization": "extraction:verified_record_v2",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.900570879474991,
+      "target": 0.9,
+      "suite_sha256": "b021a0ca59b94aa282d78158c3bb60da846d1982f9cdfa6f29f1f899b52428a9",
+      "evidence_sha256": "427cfdf19d3223b08022323af37fa7d110d8880c888db7e6e977b8ccbe90ba86",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "semantic-record-v1",
+        "fixture": "verified_record_v2",
+        "execution_pin": "8a65b2b79ed101be064b42e197b2e5e28c6b9f73d71fc679c13a5ca1ab43ed04",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "09acb003b1cd59a679238e4a3051f6632ad3cea70dc906dfef7bf4637d46208f",
+        "screen/journal.jsonl": "6e1ff48d04446986f42d9a86659a1b5924e7884fb46577f51d9f0b2e7548b5af",
+        "qualification/manifest.json": "b69e31df97834fb0892f8ca0dd644ee7cfef46a052feeed8c87aa89d5855f8e0",
+        "qualification/journal.jsonl": "b4c977f83a519259213afa875788cca390effb9584cd6356a2fe81609851f63e"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }
