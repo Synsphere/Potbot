@@ -20,7 +20,7 @@ from potbot.evaluation.agentic_ollama_process import OllamaProcessMemory, Proces
 from potbot.evaluation.coding_comparison import Case, Peaks, Plan, Recommendation, Verdict, compare
 from potbot.models import coding_agent
 from potbot.models.hosted_policy import HostedPolicy, RateRule
-from potbot.models.providers.contracts import ProviderAPIError
+from potbot.models.providers.contracts import OLLAMA_CPU_ORIGIN, ProviderAPIError
 
 
 def deployment(pin):
@@ -439,7 +439,7 @@ def test_cpu_capture_uses_verified_residency(monkeypatch, mode):
     process = process_sample()
 
     def snapshot(origin, *, with_runner):
-        assert origin == coding_agent.OLLAMA_CPU_ORIGIN and with_runner
+        assert origin == OLLAMA_CPU_ORIGIN and with_runner
         assert paths[-1] == "/api/ps" and not generated
         probes.append("before")
         if mode == "unavailable":
@@ -449,7 +449,7 @@ def test_cpu_capture_uses_verified_residency(monkeypatch, mode):
         )
 
     def finish(origin, pin, before):
-        assert origin == coding_agent.OLLAMA_CPU_ORIGIN and pin == arm.pin
+        assert origin == OLLAMA_CPU_ORIGIN and pin == arm.pin
         assert before.model_path == "private path" and paths[-1] == "/api/ps" and generated
         probes.append("after")
         if mode == "different_runner":

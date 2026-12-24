@@ -6174,13 +6174,13 @@
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_ordinary_submission_and_controller",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_review_rechecks_evidence_and_rollback",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "A08 pairs local coding jobs with independent grading and advisory rollback. Fixtures exercise the worker loop without live model or queue qualification."
         },
         {
@@ -6210,37 +6210,37 @@
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_cpu_capture_uses_verified_residency",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_deployment_is_scoped_to_each_turn",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "R7.3 records pinned CPU deployment observations per coding turn. HTTP fixtures exercise the adapter and retained evidence checks. Measured host qualification remains open."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_limits_frozen_before_submission",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "R7.3 compares per-task resource differences against frozen allowances with synthetic evidence."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_paired_resource_aggregation",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "R7.3 compares per-task resource differences against frozen allowances with synthetic evidence."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_exhausted_job_preserves_cost_only_at_the_turn_limit",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "Worker loss, unsettled actions and malformed turn counts cannot masquerade as a completed negative example."
         },
         {
           "path": "tests/unit/test_coding_comparison.py",
           "symbol": "test_qualified_process_samples_do_not_replace_turn_peaks",
-          "sha256": "731cb167bc2477e0e795ecdf4e0e963247217106cc8abd8d956d4aa42ea78bc8",
+          "sha256": "cf1f28d70d1575d0c0bd3e079b1f081ceeaa83d104e37736ac978188bbb14186",
           "basis": "Process peaks cannot fill unknown per-turn RAM and VRAM."
         },
         {
@@ -68312,8 +68312,8 @@
       "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use.",
       "narrative": [
         {
-          "locator": "line:1-174",
-          "sha256": "960e62368b968570de337763da2f481a8ed76e50bd9083a69dff9312132d4a0b",
+          "locator": "line:1-198",
+          "sha256": "08b5ec27876cda7ec149d8302989694a6e99bacac47241607e993a7b8fd62a41",
           "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
           "families": [
             "evaluation",
@@ -68321,7 +68321,7 @@
           ]
         }
       ],
-      "sha256": "756cd32ccb17619b26a5a2872c83781c8c3f34bd1a29c161e9d4dbcfa3b62c4e"
+      "sha256": "6b28b94fb42a03e0efbc298ab1d68b7d413bfdb465c8c1b74656397ff38787ce"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",
@@ -99958,7 +99958,7 @@
       "data_evidence": [
         {
           "path": "examples/registry/curated-capabilities.json",
-          "sha256": "9cebb07ed99b033156e9a331e31d411a8482ce382e56d3e67931ee35b71f997c",
+          "sha256": "c02bdced7e86df37fde49181773703ff345665e246a5998fc36145479a387a7a",
           "basis": "Twenty source-only inspection profiles with exact retained implementation evidence and optional profiles explicitly unavailable; no bundled executable distribution."
         },
         {

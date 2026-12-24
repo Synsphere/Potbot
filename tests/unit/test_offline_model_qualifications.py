@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_twenty_six_records_without_installation(self):
-        self.assertEqual(len(self.records), 26)
+    def test_bundled_twenty_eight_records_without_installation(self):
+        self.assertEqual(len(self.records), 28)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -49,6 +49,8 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("research", "standard", 109),
                 ("coding", "standard", 110),
                 ("coding", "complex", 53),
+                ("reasoning", "complex", 52),
+                ("adjudication", "complex", 53),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -158,7 +160,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 26)
+        self.assertEqual(len(result["entries"]), 28)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -200,9 +202,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 20)
-        self.assertEqual(matrix["gaps"], 10)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 3, "complex": 4})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 22)
+        self.assertEqual(matrix["gaps"], 8)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 3, "complex": 2})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -217,7 +219,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 20)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 22)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )
@@ -298,5 +300,45 @@ class OfflineQualificationsTests(unittest.TestCase):
             c
             for c in coverage(self.records)["cells"]
             if c["role"] == "coding" and c["difficulty"] == "complex"
+        )
+        self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_gemma_difficult_reasoning_requires_exact_adapter(self):
+        rows = [
+            r for r in self.records if r["role"] == "reasoning" and r["difficulty"] == "complex"
+        ]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(
+            (row["model"], row["passed"], row["case_count"]), ("gemma4:e4b-text-offload", 52, 53)
+        )
+        self.assertEqual(row["specialization"], "reasoning:routing")
+        self.assertEqual(row["runtime"]["io_profile"], "gemma4-native-chat-v1")
+        self.assertEqual(row["runtime"]["fixture"], "routing")
+        self.assertTrue(any("40/53" in text for text in row["limitations"]))
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "reasoning" and c["difficulty"] == "complex"
+        )
+        self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_gemma_difficult_adjudication_preserves_width_and_adapter(self):
+        rows = [r for r in self.records if r["role"] == "adjudication"]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(
+            (row["model"], row["difficulty"], row["passed"], row["case_count"]),
+            ("gemma4:e4b-text-offload", "complex", 53, 53),
+        )
+        self.assertEqual(row["specialization"], "adjudication:2-way:json_packet")
+        self.assertEqual(row["runtime"]["width"], 2)
+        self.assertEqual(row["runtime"]["join_profile"], "json_packet")
+        self.assertEqual(row["runtime"]["io_profile"], "gemma4-native-chat-v1")
+        self.assertTrue(any("10/53" in text for text in row["limitations"]))
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "adjudication" and c["difficulty"] == "complex"
         )
         self.assertEqual(cell["live_admission"], "separate_required")

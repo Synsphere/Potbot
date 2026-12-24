@@ -172,3 +172,27 @@ request hashes, raw results and strict candidate-ID contract were regraded
 independently. The model did not execute or generate executable code.
 This adds a scoped difficult coding cell, not unrestricted coding or a
 live routing grant: 26 receipts cover 20/30 cells, with 10 gaps.
+
+Gemma E4B text-offload also earned the difficult numerical reasoning gate
+using the native Gemma input/output adapter. The independent screen passed
+12/12; the full qualification passed 52/53 (90.0571% Wilson lower bound).
+Strict raw answers passed 40/53, and there were no invalid or truncated
+responses after adaptation. All 65 distinct cases, request hashes, raw
+grades and the exact mixed CPU/GPU settings were independently rechecked.
+The adapter is part of the qualification identity: the raw configuration
+did not meet this gate. This is a scoped numerical reasoning receipt,
+not unrestricted reasoning or a live routing grant. 27 scoped receipts
+cover 21/30 cells, leaving 9 gaps. A separate difficult workflow-intent
+classification attempt passed 12/12 screening but stopped at 6/8
+qualification after two valid but incorrect tool-selection classifications;
+it is not qualified.
+
+Gemma E4B text-offload also earned an adjudicator-only difficult two-way
+qualification with JSON packets and the exact native Gemma chat adapter:
+11/12 screening, 53/53 adapted qualification
+(93.2418% Wilson lower bound), 10/53 strict raw.
+All 65 request hashes, independent synthetic cases, raw response grades,
+and actual mixed GPU/CPU placement were rechecked. This qualifies the
+two-input joining contract only, not the constituent branch models,
+composite workflow performance, wider forks, or live admission.
+There are now 28 scoped receipts covering 22/30 cells, leaving eight gaps.

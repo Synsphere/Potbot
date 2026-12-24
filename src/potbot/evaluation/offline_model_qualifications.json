@@ -1347,6 +1347,127 @@
         "verify-receipt.py": "a3fccf26a400b930cd7ec9f9fe22d094221105b586a460b3a894fbfe69ee55f5"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "gemma4:e4b-text-offload",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4"
+      },
+      "role": "reasoning",
+      "specialization": "reasoning:routing",
+      "difficulty": "complex",
+      "scope": "frozen synthetic numerical routing probes graded after exact native Gemma text adapter; independent disjoint screen and qualification",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.900570879474991,
+      "target": 0.9,
+      "suite_sha256": "04cdb8f24ef689ca25984599df90ee110b5df870c8e0741e036a1d115eeb4c7c",
+      "evidence_sha256": "bb2a27093d5c9601fc37859a6899680b04c678a4dcf7807602a76d4edc1c5479",
+      "runtime": {
+        "target": {
+          "id": "gpu-gemma4-e4b-text-offload-native-hard-reasoning",
+          "model": "gemma4:e4b-text-offload",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "synthesis"
+          ],
+          "revision": "sha256:a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11453/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "gemma4-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "5bd8d03c965d28db07bccaf3ba17bd91d0c5d2fe9c21e71e2422b6db7084e3d7",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Only the frozen numerical reasoning contract; not unrestricted reasoning or tool execution.",
+        "Adapted qualification 52/53; strict raw qualification 40/53. The exact native input/output adapter is required.",
+        "Exact mixed CPU/GPU deployment used 20 GPU layers; live availability, grants and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "dd243a22a655b72bbdefa0ca94d29fe706de11b6039a515452ba60ca429f1624",
+        "journal.jsonl": "5a8f363db1001b8ff19b04cc09072a6cb1aae38b02f61eb0f2938104b6df0f22",
+        "report.json": "f524da76c672e7484fba864ddb2966b286cce321c9006fc87569fb6efc4b111b",
+        "controller.py": "6dd27307343fbbed287769ac7af99f6dc87dd078531117ea2fb1ed067371b157",
+        "execution-settings.json": "825bcbb41cb2b37ca2ba27698e4bdb34ab77cab74fe71f8fd2ddbfd48361e52a",
+        "audit.json": "ac2d9f8e8ca21da1c11b408e1552f26d1229844fc711155f3047ace80ea931e7",
+        "audit-gemma-hard-reasoning-305.py": "bee9a1e2ec41a0836a9698c37b89f14df6821d01f6f76c427ee79cb5271ed23a",
+        "routing_probes.py": "869913cd4ef7bd3ed6a3fff84c782981310acfc32827aa541e30433826f08103",
+        "fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+        "model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa",
+        "serialization.py": "ec3554ae03b6340b531c115bb7d64240dcecd7b16256f84a4fd40ac7052f1be6"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "gemma4:e4b-text-offload",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4"
+      },
+      "role": "adjudication",
+      "specialization": "adjudication:2-way:json_packet",
+      "difficulty": "complex",
+      "scope": "frozen difficult two-way synthetic adjudication of supplied candidate answers using native Gemma adapter and JSON packet; exact-answer independent screen and qualification",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "bc02aa6a4be493a92a1fb7fac6e1d28c0b75a6e762feed39ac23f84e0ab0b53a",
+      "evidence_sha256": "77716d8a68917335cb047c5e2d82d39a4bb49fd9b4bab70b6c8b6e29977f5702",
+      "runtime": {
+        "target": {
+          "id": "gpu-gemma4-e4b-text-offload-native-hard-adjudication-width2",
+          "model": "gemma4:e4b-text-offload",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "judge"
+          ],
+          "revision": "sha256:a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11453/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "gemma4-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "d52a181eede41c9f02b2a53515b2b4d2553d832f0908703c6e7b06dabe3b1dae",
+        "width": 2,
+        "join_profile": "json_packet"
+      },
+      "limitations": [
+        "Only a two-way adjudicator over the frozen exact-answer portfolio; not a qualification for any constituent branch combination or larger fork width.",
+        "Adapted qualification 53/53; strict raw qualification 10/53. Exact native input/output adapter and packet are required.",
+        "Exact mixed CPU/GPU deployment used 20 GPU layers. Live deployment, authorization and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "9942b48665a9559e8857716f71ef0752d280664f07311701b66e90d9a7751293",
+        "journal.jsonl": "c73e4960c502d6fd336c14b04cac9bcc4482e39bc6515c87ed7438b11610924a",
+        "report.json": "78aa8353dc672271c3007ad47ce7ac081f4a2afb3d19c732b8f6b044d41a22f9",
+        "controller.py": "29fbff8d395fe90b55b7ea49902b188c9fdd019953c2fd7d6a4bac6866ec2e6c",
+        "execution-settings.json": "218464c0f0203c19782197dfe349ef95057549e6968015f5b88b148d922dfd2d",
+        "audit.json": "6db9a445879c58abce06d1b68bdc8bd534c051350184f051ba0f50f6fdb32c36",
+        "audit-gemma-adjudication-307-308.py": "a3e5d8505fdf61a0cb45e1db8ce23fc8638aa2574fb42a0ed21934efb6aec1ea",
+        "verify-receipt.py": "ee1cda5aeabd08a6d27c4b119f5fc5ef93020c35e3da805c5c12cf348b328efa",
+        "adjudicator_benchmark.py": "d73f5bccbe166f7c94766994d0dfad7f3e336072567a67e323db702c3e7c4a4e",
+        "model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+        "routing_probes.py": "869913cd4ef7bd3ed6a3fff84c782981310acfc32827aa541e30433826f08103",
+        "reasoning_fork.py": "d5b3e1efb40e853456446b50406c24f3ebf556142eb50363efac36b362c48325",
+        "reasoning_tree.py": "dd213137c948bd3246bb29f3eaca69ef21b23f1dda8fc690fed490e1860e3989",
+        "model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa",
+        "serialization.py": "ec3554ae03b6340b531c115bb7d64240dcecd7b16256f84a4fd40ac7052f1be6",
+        "agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }
