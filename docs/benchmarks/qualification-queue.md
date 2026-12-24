@@ -76,3 +76,16 @@ generation. Foreign or GPU residency fails closed; an uncertain request is held.
 The device selection and transport profile pin distinguish these trials from
 the original automatic-device benchmark. Omitted device remains `"auto"` for
 backwards compatibility; do not use it when reserving GPU memory for another job.
+
+A completed independently regraded passing qualification now produces
+`offline-qualification.json` within the trial's immutable evidence folder.
+The queue reports the exact scoped offline qualification immediately even
+if no live installation is available. The receipt binds both screen and
+qualification manifests/journals, model artifact or explicitly declared runtime,
+I/O profile, device, execution pin, fixed horizon and recomputed confidence.
+Use `potbot offline-qualifications --catalogue <receipt>` to inspect it.
+A declared remote runtime is not represented as a verified weight hash.
+No receipt is produced for held, partial, failed or mathematically unattainable
+runs. Existing receipts cannot silently be rewritten when evidence changes.
+Live provider grants, runtime identity and production workload checks are still
+separate.

@@ -7,6 +7,7 @@ grant providers, transfer qualification to different weights or qualify runs.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -93,7 +94,7 @@ def validate_catalogue(document: object) -> list[dict[str, Any]]:
         artifact = row["artifact"]
         if (
             not isinstance(artifact, dict)
-            or artifact.get("kind") not in {"ollama_manifest", "checkpoint"}
+            or artifact.get("kind") not in {"ollama_manifest", "checkpoint", "declared_runtime"}
             or not _sha(artifact.get("sha256"))
             or (artifact["kind"] == "ollama_manifest" and set(artifact) != {"kind", "sha256"})
             or (
@@ -102,6 +103,26 @@ def validate_catalogue(document: object) -> list[dict[str, Any]]:
                     set(artifact) != {"kind", "sha256", "revision"}
                     or not isinstance(artifact.get("revision"), str)
                     or not REVISION.fullmatch(artifact["revision"])
+                )
+            )
+            or (
+                artifact["kind"] == "declared_runtime"
+                and (
+                    set(artifact) != {"kind", "sha256", "revision"}
+                    or not _text(artifact.get("revision"))
+                    or not isinstance(row["runtime"], dict)
+                    or not isinstance(row["runtime"].get("target"), dict)
+                    or row["runtime"]["target"].get("revision") != artifact["revision"]
+                    or hashlib.sha256(
+                        json.dumps(
+                            row["runtime"]["target"],
+                            ensure_ascii=False,
+                            sort_keys=True,
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        ).encode()
+                    ).hexdigest()
+                    != artifact["sha256"]
                 )
             )
             or not _sha(row["suite_sha256"])

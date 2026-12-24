@@ -167,6 +167,46 @@ class QualificationQueueTests(unittest.TestCase):
         with self.assertRaises(StateMismatchError):
             prepare_queue([t], self.root, catalogue=[])
 
+    def test_full_independent_pass_records_offline_qualification_without_runner(self):
+        t = Trial(target(), "reasoning", "complex")
+        first = prepare_queue([t], self.root, catalogue=[])["next"]
+
+        def run_exact(plan, folder):
+            cases = dict(plan.cases)
+
+            def gen(model, packet):
+                case = next(c for c in cases.values() if c.prompt == packet.user)
+                answer = (
+                    canonical_json(case.structured)
+                    if case.structured is not None
+                    else str(case.expected)
+                )
+                return Generation(
+                    answer, 1, 10, 1, returned_model=model.model, finish_reason="stop"
+                )
+
+            run_adapter(plan, folder, gen)
+
+        sp = t.plan("screen")
+        self.assertIsInstance(sp, AdapterPlan)
+        run_exact(sp, Path(first["output"]))
+        advanced = prepare_queue([t], self.root, catalogue=[])["next"]
+        qp = t.plan("qualification")
+        self.assertIsInstance(qp, AdapterPlan)
+        run_exact(qp, Path(advanced["output"]))
+        result = prepare_queue([t], self.root, catalogue=[])
+        self.assertIsNone(result["next"])
+        self.assertEqual(result["entries"][0]["status"], "scoped_offline_qualified")
+        self.assertFalse(result["entries"][0]["live_graph_qualified"])
+        receipt = Path(result["entries"][0]["offline_qualification_receipt"])
+        rows = load_catalogue(receipt)
+        self.assertEqual(rows[0]["passed"], 53)
+        self.assertEqual(rows[0]["artifact"]["kind"], "declared_runtime")
+        self.assertEqual(rows[0]["role"], "reasoning")
+        self.assertEqual(
+            prepare_queue([t], self.root, catalogue=[])["offline_qualifications"], rows
+        )
+
     def test_duplicate_rejected(self):
         t = Trial(target(), "reasoning", "simple")
         with self.assertRaises(InvalidInputError):

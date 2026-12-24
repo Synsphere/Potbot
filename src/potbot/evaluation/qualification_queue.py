@@ -9,11 +9,13 @@ contracts remain separately scoped and cannot be replaced by these probes.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlsplit
@@ -33,7 +35,11 @@ from potbot.evaluation.model_adapter_benchmark import (
     run_adapter,
 )
 from potbot.evaluation.model_adapter_benchmark import main as adapter_main
-from potbot.evaluation.offline_model_qualifications import POLICY, load_catalogue
+from potbot.evaluation.offline_model_qualifications import (
+    POLICY,
+    load_catalogue,
+    validate_catalogue,
+)
 from potbot.models.prompt_compiler import CompiledPrompt
 
 SCHEMA = "potbot-qualification-queue-v1"
@@ -210,6 +216,91 @@ def _write_plan(plan: Plan, path: Path) -> None:
         save_json(path, expected)
 
 
+def _record_offline_pass(
+    trial: Trial, folder: Path, qual: dict[str, Any], passed: int
+) -> dict[str, Any]:
+    """Record only a freshly regraded complete independent probe qualification."""
+    if qual["held_cases"] or qual["remaining"] or qual["scored"] != qual["horizon"]:
+        raise StateMismatchError("Cannot record incomplete qualification")
+    qualification = folder / "qualification"
+    screen = folder / "screen"
+    paths = [
+        screen / "manifest.json",
+        screen / "journal.jsonl",
+        qualification / "manifest.json",
+        qualification / "journal.jsonl",
+    ]
+    if any(not p.is_file() or p.is_symlink() for p in paths):
+        raise StateMismatchError("Qualification promotion evidence missing")
+    source = {
+        p.relative_to(folder).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
+    }
+    manifest = json.loads(paths[2].read_text())
+    target = json.loads(canonical_json(asdict(trial.target)))
+    if trial.target.backend == "loopback_ollama_v1":
+        artifact = {
+            "kind": "ollama_manifest",
+            "sha256": trial.target.revision.removeprefix("sha256:"),
+        }
+    else:
+        # Preserve the exact declared runtime, not a fictitious weight hash.
+        artifact = {
+            "kind": "declared_runtime",
+            "revision": trial.target.revision,
+            "sha256": content_hash(target),
+        }
+    specialization = (
+        f"adjudication:{trial.width}-way:{trial.join_profile}"
+        if trial.role == "adjudication"
+        else f"{trial.role}:{trial.fixture}"
+    )
+    row = {
+        "model": trial.target.model,
+        "artifact": artifact,
+        "role": trial.role,
+        "specialization": specialization,
+        "difficulty": trial.difficulty,
+        "scope": "independent synthetic probe qualification for the exact recorded contract",
+        "qualification_status": "offline_qualified",
+        "case_count": qual["horizon"],
+        "passed": passed,
+        "wilson_lower_95": qual["lower_bound"],
+        "target": qual["target"],
+        "suite_sha256": manifest["suite_sha256"],
+        "evidence_sha256": content_hash(
+            {
+                "plan": trial.plan("qualification").identity,
+                "sources": source,
+                "grades": qual["grades"],
+            }
+        ),
+        "runtime": {
+            "target": target,
+            "device": trial.device,
+            "io_profile": trial.io_profile,
+            "fixture": trial.fixture,
+            "execution_pin": manifest["execution_pin"],
+            "width": trial.width if trial.role == "adjudication" else None,
+            "join_profile": trial.join_profile if trial.role == "adjudication" else None,
+        },
+        "limitations": [
+            "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+            "Live deployment identity, current grants, safety and resource admission remain separate.",
+        ],
+        "source_sha256": source,
+        "recorded": datetime.fromtimestamp(paths[3].stat().st_mtime, UTC).date().isoformat(),
+    }
+    doc = {"schema": "potbot-offline-qualification-catalogue-v1", "entries": [row]}
+    validate_catalogue(doc)
+    receipt = folder / "offline-qualification.json"
+    if receipt.exists():
+        if json.loads(receipt.read_text()) != doc:
+            raise StateMismatchError("Existing offline qualification receipt changed")
+    else:
+        save_json(receipt, doc)
+    return row
+
+
 def prepare_queue(
     trials: Sequence[Trial],
     root: Path,
@@ -234,6 +325,7 @@ def prepare_queue(
     )
     root.mkdir(parents=True, exist_ok=True)
     entries = []
+    offline_passes = []
     for trial in ordered:
         folder = root / trial.identity
         folder.mkdir(exist_ok=True)
@@ -324,7 +416,12 @@ def prepare_queue(
                                 else "meets_adapter_probe_target"
                             )
                             if qual[gate]:
-                                entry["status"] = "scoped_probe_pass_pending_review"
+                                row = _record_offline_pass(trial, folder, qual, qp)
+                                offline_passes.append(row)
+                                entry["status"] = "scoped_offline_qualified"
+                                entry["offline_qualification_receipt"] = str(
+                                    folder / "offline-qualification.json"
+                                )
                             elif qual["remaining"]:
                                 if (
                                     qual["scored"] >= min(24, qual["horizon"])
@@ -354,6 +451,7 @@ def prepare_queue(
         "entries": entries,
         "next": next_job,
         "live_promotion": "separate_required",
+        "offline_qualifications": offline_passes,
         "unplanned_gaps": [
             {"role": role, "difficulty": difficulty}
             for role in PRIORITY
