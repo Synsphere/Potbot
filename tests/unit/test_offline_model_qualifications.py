@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_four_records_without_installation(self):
-        self.assertEqual(len(self.records), 4)
+    def test_bundled_six_records_without_installation(self):
+        self.assertEqual(len(self.records), 6)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -27,9 +27,30 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("coding", "simple", 562),
                 ("evaluation", "simple", 563),
                 ("evaluation", "complex", 53),
+                ("evaluation", "simple", 563),
+                ("evaluation", "simple", 562),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
+
+    def test_qwen_profiles_are_distinct_scoped_receipts(self):
+        qwen = [r for r in self.records if r["model"] == "qwen3.5:4b-q4_K_M"]
+        self.assertEqual(len(qwen), 2)
+        self.assertEqual({r["specialization"] for r in qwen}, {"evaluation:routing"})
+        self.assertEqual(
+            {r["runtime"]["io_profile"]: r["passed"] for r in qwen},
+            {"raw-v1": 563, "qwen35-native-chat-v1": 562},
+        )
+        self.assertEqual(len({r["artifact"]["sha256"] for r in qwen}), 1)
+        self.assertEqual(len({r["evidence_sha256"] for r in qwen}), 2)
+        self.assertTrue(all(r["qualification_status"] == "offline_qualified" for r in qwen))
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "evaluation" and c["difficulty"] == "simple"
+        )
+        self.assertEqual(len(cell["qualifications"]), 3)
+        self.assertEqual(cell["live_admission"], "separate_required")
 
     def test_cli_does_not_contact_runner(self):
         completed = subprocess.run(
@@ -42,7 +63,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 4)
+        self.assertEqual(len(result["entries"]), 6)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (

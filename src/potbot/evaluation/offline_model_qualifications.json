@@ -174,6 +174,112 @@
       },
       "recorded": "2026-12-23",
       "qualification_status": "offline_qualified"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "evaluation",
+      "specialization": "evaluation:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "68b49f8564f2a250f7f5784b1d441817b2fa86ca257e57034f304b54ac55594e",
+      "evidence_sha256": "d5edbdce796adc9a2e1b5a852ad71cddcad00bc2bc15061c6ae7be8caae0f545",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": "8a65b2b79ed101be064b42e197b2e5e28c6b9f73d71fc679c13a5ca1ab43ed04",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "b6b53e561994bf57ca9316421f6fb67866d59a3d4d20db5cc47f5fbcbf33725c",
+        "screen/journal.jsonl": "4a7c2111672b149c346357bac9dd01a03e41f8181f6d6e309a4390f1a3a7009b",
+        "qualification/manifest.json": "dc45a30178e590fc057c8ed82de24008b9385e5e6089338e7ec3c8bf01b8834a",
+        "qualification/journal.jsonl": "31ffe7937eadbea0a7ae447498b575f759bc0d3227df93ef0d5ca76389cae877"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "evaluation",
+      "specialization": "evaluation:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 562,
+      "wilson_lower_95": 0.9900083335558004,
+      "target": 0.99,
+      "suite_sha256": "d2e47b303f2ab35db21de9d5877d82e4ddd80886349af023e3babbf6b67f2258",
+      "evidence_sha256": "65a00d017a26d559df95f3c46f0b59fd4d2a3e859427372052dad808a0dcf443",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "qwen35-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "8a65b2b79ed101be064b42e197b2e5e28c6b9f73d71fc679c13a5ca1ab43ed04",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "fc3c496bf64189043f2087ecdbe0abf7f94075adf651fb072fa8ccba8469d672",
+        "screen/journal.jsonl": "50d1bbd7f9f5bde126a246a00242ee3b95a5da0cf8822186831db5a414bd8df0",
+        "qualification/manifest.json": "1ec0f70efab06fb87fd9565ee447711f259adc6eb6eaea71d524561a54d5310d",
+        "qualification/journal.jsonl": "d63e2704caeaea3c326c5f84d0aacd27ea68befee56b4e9a511d20182737b3a1"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }

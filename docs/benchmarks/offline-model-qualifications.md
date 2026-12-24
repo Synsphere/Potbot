@@ -14,9 +14,23 @@ or contact a provider.
 | Gemma E4B text-offload | Coding | Easy | 562/563 | 99.00% |
 | MiniCheck RoBERTa Large | Binary factual support (document/claim) | Easy | 563/563 | 99.32% |
 | MiniCheck RoBERTa Large | Binary factual support (document/claim) | Difficult | 53/53 | 93.24% |
+| Qwen3.5 4B Q4_K_M (native chat adapter) | Evaluation: verified-candidate routing | Easy | 562/563 | 99.0008% |
+| Qwen3.5 4B Q4_K_M (raw) | Evaluation: verified-candidate routing | Easy | 563/563 | 99.3223% |
 
-The records were regraded from the retained synthetic evidence on 23 December
-2026. Exact hashes, source identities and decode settings are stored in
+The original records were regraded from retained synthetic evidence on 23 December
+2026. The two Qwen3.5 4B configurations earned independent scoped receipts on
+24 December; each completed a disjoint 12/12 screen followed by its own
+563-case qualification horizon. The exact Ollama manifest and per-profile
+execution pin are recorded, and all four source hashes were verified for each
+receipt. Raw and native chat are distinct prompt profiles of the same model,
+not independent model votes. Both used explicit CUDA offload with verified
+full GPU residency, 2048-token context, 256 output tokens, temperature 0,
+seed 839, two CPU threads and thinking disabled. The raw profile performed
+one answer better; both meet the fixed lower confidence bound. This contract
+selects verified candidates by the stated ranking rule, not general-purpose
+judging, adjudication or stateful workflow reliability. The two additional
+records expand the easy evaluation cell without increasing broad cell coverage
+(4/30 covered, 26 gaps). Exact hashes, source identities and decode settings are stored in
 `src/potbot/evaluation/offline_model_qualifications.json`. MiniCheck's
 medium cohort (104/110) did not meet its 95% lower-bound target and is
 not qualified. Its verdicts are not a general-purpose judging or synthesis
