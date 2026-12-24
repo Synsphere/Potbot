@@ -56,8 +56,14 @@ def test_offline_campaign_cli_and_composite_identity(tmp_path: Path) -> None:
 
     plan = tmp_path / "plan.json"
     plan.write_text(json.dumps({"models": [entry]}), encoding="utf-8")
-    cmd = [sys.executable, "-m", "potbot.evaluation.local_campaign",
-           "--plan", str(plan), "--check-specialist-inputs"]
+    cmd = [
+        sys.executable,
+        "-m",
+        "potbot.evaluation.local_campaign",
+        "--plan",
+        str(plan),
+        "--check-specialist-inputs",
+    ]
     ran = subprocess.run(cmd, capture_output=True, text=True, timeout=25, check=False)
     assert ran.returncode == 0, ran.stderr
     info = json.loads(ran.stdout)
@@ -116,8 +122,10 @@ def test_loaded_adapter_attestation_and_read_only_mount(tmp_path: Path, monkeypa
 
     monkeypatch.setattr(server, "_request_json", reply)
     assert server.verify_loaded_adapter()["identity_sha256"] == adapter.identity
-    monkeypatch.setattr(server, "_request_json", lambda *a, **k: [
-        {"id": 0, "path": "/models/adapter.gguf", "scale": 0.0}
-    ])
+    monkeypatch.setattr(
+        server,
+        "_request_json",
+        lambda *a, **k: [{"id": 0, "path": "/models/adapter.gguf", "scale": 0.0}],
+    )
     with pytest.raises(CapabilityUnavailableError, match="scale"):
         server.verify_loaded_adapter()

@@ -70,12 +70,14 @@ def inspect_specialist_inputs(plan_path: Path) -> dict[str, Any]:
         ):
             raise StateMismatchError("Specialist base checkpoint differs from the pin")
         adapter.verify_file(base)
-        models.append({
-            "id": entry["id"],
-            "identity_sha256": adapter.identity,
-            "configured_identity_matches": entry.get("identity_sha256") == adapter.identity,
-            **adapter.evidence(),
-        })
+        models.append(
+            {
+                "id": entry["id"],
+                "identity_sha256": adapter.identity,
+                "configured_identity_matches": entry.get("identity_sha256") == adapter.identity,
+                **adapter.evidence(),
+            }
+        )
     return {"models": models, "network_started": False, "qualified": False}
 
 

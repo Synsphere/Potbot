@@ -25,10 +25,13 @@ PREFIX = "application/vnd.ollama.image."
 
 def write_manifest(path, layers):
     contents = json.dumps(
-        {"schemaVersion": 2, "layers": [
-            {"mediaType": PREFIX + kind, "digest": "sha256:" + digest, "size": 100}
-            for kind, digest in layers
-        ]},
+        {
+            "schemaVersion": 2,
+            "layers": [
+                {"mediaType": PREFIX + kind, "digest": "sha256:" + digest, "size": 100}
+                for kind, digest in layers
+            ],
+        },
         separators=(",", ":"),
     ).encode()
     path.write_bytes(contents)
@@ -39,24 +42,28 @@ def make_rule(tmp_path, kind="lora", layers=None):
     base, deployed = tmp_path / "base-manifest", tmp_path / "deployment-manifest"
     base_pin = write_manifest(base, [("model", BASE)])
     if layers is None:
-        layers = [("model", BASE), ("adapter", ARTIFACT)] if kind == "lora" else [("model", ARTIFACT)]
+        layers = (
+            [("model", BASE), ("adapter", ARTIFACT)] if kind == "lora" else [("model", ARTIFACT)]
+        )
     deployed_pin = write_manifest(deployed, layers)
-    return RateRule.from_dict({
-        "provider": "ollama",
-        "model": ALIAS,
-        "input_microunits_per_million": 0,
-        "output_microunits_per_million": 0,
-        "ollama_manifest_sha256": deployed_pin,
-        "roles": ["reasoning"],
-        "local_variant": {
-            "kind": kind,
-            "base_model": "field-agent:base",
-            "base_manifest_sha256": base_pin,
-            "artifact_sha256": ARTIFACT,
-            "base_manifest_path": str(base),
-            "deployment_manifest_path": str(deployed),
-        },
-    })
+    return RateRule.from_dict(
+        {
+            "provider": "ollama",
+            "model": ALIAS,
+            "input_microunits_per_million": 0,
+            "output_microunits_per_million": 0,
+            "ollama_manifest_sha256": deployed_pin,
+            "roles": ["reasoning"],
+            "local_variant": {
+                "kind": kind,
+                "base_model": "field-agent:base",
+                "base_manifest_sha256": base_pin,
+                "artifact_sha256": ARTIFACT,
+                "base_manifest_path": str(base),
+                "deployment_manifest_path": str(deployed),
+            },
+        }
+    )
 
 
 @pytest.mark.parametrize("kind", ["checkpoint", "lora"])
@@ -68,19 +75,25 @@ def test_operator_policy_pins_and_scope(tmp_path, kind):
         {"provider": "ollama", "model": ALIAS, "role": "reasoning"}, {"prompt": "Compare cues."}
     )
     policy.authorize(request)
-    assert rule.local_variant.public_view(rule.ollama_manifest_sha256)["identity_sha256"] != rule.ollama_manifest_sha256
+    assert (
+        rule.local_variant.public_view(rule.ollama_manifest_sha256)["identity_sha256"]
+        != rule.ollama_manifest_sha256
+    )
     with pytest.raises(InvalidInputError):
         replace(rule, model=rule.local_variant.base_model)
     with pytest.raises(InvalidInputError):
         replace(rule, provider="openai", ollama_manifest_sha256=None)
 
 
-@pytest.mark.parametrize("layers", [
-    [("model", BASE), ("template", "d" * 64)],
-    [("model", ARTIFACT), ("adapter", ARTIFACT)],
-    [("model", BASE), ("adapter", ARTIFACT), ("adapter", "c" * 64)],
-    [("model", BASE), ("adapter", "c" * 64)],
-])
+@pytest.mark.parametrize(
+    "layers",
+    [
+        [("model", BASE), ("template", "d" * 64)],
+        [("model", ARTIFACT), ("adapter", ARTIFACT)],
+        [("model", BASE), ("adapter", ARTIFACT), ("adapter", "c" * 64)],
+        [("model", BASE), ("adapter", "c" * 64)],
+    ],
+)
 def test_wrong_weight_or_adapter_cannot_attest(tmp_path, layers):
     rule = make_rule(tmp_path, layers=layers)
     with pytest.raises(StateMismatchError):
@@ -93,7 +106,9 @@ def test_live_preflight_dispatch_and_discovery_fail_closed(tmp_path):
     request, _, _ = policy.request(
         {"provider": "ollama", "model": ALIAS, "role": "reasoning"}, {"prompt": "Compare cues."}
     )
-    hosted = HostedProviderClient(lambda _: "", authorize=policy.authorize, **policy.transport_options())
+    hosted = HostedProviderClient(
+        lambda _: "", authorize=policy.authorize, **policy.transport_options()
+    )
     calls = []
     installed = {"name": ALIAS, "digest": rule.ollama_manifest_sha256, "size": 1024, "size_vram": 0}
 

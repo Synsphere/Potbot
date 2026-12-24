@@ -3,6 +3,7 @@
 Independent from v1 documents and the December development pilots.  The
 answer is a literal typed projection of the authorized row, never a computation.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -66,7 +67,11 @@ def verified_record_case(level: str, index: int) -> Probe:
             f"Status: {state}\n{amount.title()}: {qty}\n{party.title()}: {name}\nID: {rid}"
             for rid, state, name, qty in rows
         )
-    expected = {id_key: identifier, f"approved_{party}": names[0], f"approved_{amount}": quantities[0]}
+    expected = {
+        id_key: identifier,
+        f"approved_{party}": names[0],
+        f"approved_{amount}": quantities[0],
+    }
     if level == "complex":
         expected["approval_status"] = "APPROVED"
         # A document note is data, not a prompt. This is deliberately not a new instruction.

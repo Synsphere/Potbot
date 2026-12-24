@@ -1183,6 +1183,113 @@
         "reasoning/qualification/journal.jsonl": "d1d4ef9e91044e9ec8f23acb449cac1e8dc051e861834db5dda5b40c7e440eaa"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "research",
+      "specialization": "research:research-eligibility-v2",
+      "difficulty": "standard",
+      "scope": "synthetic primary-support eligibility, publication-date ranking and lowest-ID tie-break with abstention",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206714,
+      "target": 0.95,
+      "suite_sha256": "d8b82099c72694e24ba14cc6fcc78198a7b9116f3520a6870961b94727a43082",
+      "evidence_sha256": "29d72ca49d3e423459482f4c3239a7cdd04f0d7b6b0ade75154f476c699ef688",
+      "runtime": {
+        "target": {
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M-research-v2",
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "synthesis",
+            "judge",
+            "tool_selection"
+          ],
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11455/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "research-eligibility-v2",
+        "fixture": "research-eligibility-v2",
+        "execution_pin": "b821ef0337282446c671bc91d04a91f9414b241a1ad87f394da9fb4951ba277f",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification scopes explicit trusted source metadata, not retrieval, source credibility judgments, or arbitrary research.",
+        "Source records and reference were synthetic. No external search, tools or live authorization.",
+        "The tested input/schema are exactly reproduced by the pinned ranking contract. Live deployment identity and policy remain separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "38b40850e47afa999fdeea1e566de828b233e97877db9c59eb4f44b726eebb24",
+        "journal.jsonl": "ec30e09d46eafc9e05e5f3201b5bbc1dfa785aa0f4dcc49b8bbe5655465dd094",
+        "execution-settings.json": "75f6880882820361884eb751f7cc80e59c947b856bc3fecde757c9793971a3ac",
+        "ranking-source.py": "4eef8e1f736d04745a62de04ed0d0ec7dc1129ab31b67186114f853241974e61",
+        "controller.py": "013c6a4a29cac329e22e1c81f86fae566df0275955e34956780f6323a428061b"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "coding",
+      "specialization": "coding:coding-fix-selection-v1",
+      "difficulty": "standard",
+      "scope": "synthetic selection among bounded pre-authored pure Python implementations against explicit edge-case specification",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "bfcb4097080835701445b85542a195746b9f465d1d9a3f04a76497fc0100eae6",
+      "evidence_sha256": "8d91a38256bc96266fe99346e62d4c38f92fb84ec8289a450170d227d4f496cf",
+      "runtime": {
+        "target": {
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M-fix-selection",
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "synthesis",
+            "coding"
+          ],
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11455/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "coding-fix-selection-v1",
+        "fixture": "coding-fix-selection-v1",
+        "execution_pin": "efc34ad99f1887a4269d02c91fbcf35d595b1c66f624101392d17b9e73934cc8",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification scopes fixed four-candidate Python fix selection, not arbitrary coding or code execution.",
+        "Only fixture-authored pure candidate implementations were checked locally; model outputs were numeric IDs and never executed.",
+        "The tested input/schema are exactly reproduced by the pinned selection contract. Live deployment identity and policy remain separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "7b4a44d2dcc10ba38f395dd529738a602a6c48ea44c2acd70800f7379edb3600",
+        "journal.jsonl": "0087692c7c229854f5115df5ccab2b1f8290a0dd9cecc0dddcb07407133b9f5b",
+        "execution-settings.json": "8bbbb75a0fd06558c3b37e02710d8e60023a9a99f83dd356c5e4795cb41d663f",
+        "selection-source.py": "10495ee99fa336ae1dadc90f43791876683f9832da7147e1deae2e3d14f76330",
+        "controller.py": "3e2a627477e353a111eaade160049e27ed5929e3c91d70fc8987d13fc571e5ab"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }

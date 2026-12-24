@@ -36,7 +36,6 @@ from flowproviders.client import (
 from flowproviders.contracts import ProviderAPIError, ProviderEvent, ProviderRequest
 
 from potbot.domain.errors import DomainError
-
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers.ollama_cpu import check_ollama_model, ollama_cpu_events
 

@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_twenty_three_records_without_installation(self):
-        self.assertEqual(len(self.records), 23)
+    def test_bundled_twenty_five_records_without_installation(self):
+        self.assertEqual(len(self.records), 25)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -46,6 +46,8 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("evaluation", "simple", 562),
                 ("reasoning", "standard", 109),
                 ("reasoning", "standard", 110),
+                ("research", "standard", 109),
+                ("coding", "standard", 110),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -108,7 +110,12 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.assertTrue(all(r["wilson_lower_95"] >= r["target"] for r in rows))
 
     def test_nemotron_reasoning_receipts_are_scoped(self):
-        rows = [r for r in self.records if r["model"] == "nemotron-3-nano:4b-q4_K_M"]
+        rows = [
+            r
+            for r in self.records
+            if r["model"] == "nemotron-3-nano:4b-q4_K_M"
+            and r["runtime"]["io_profile"] == "nemotron-native-chat-v1"
+        ]
         self.assertEqual(len(rows), 11)
         self.assertEqual(
             {r["specialization"] for r in rows},
@@ -150,7 +157,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 23)
+        self.assertEqual(len(result["entries"]), 25)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -192,9 +199,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 17)
-        self.assertEqual(matrix["gaps"], 13)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 5, "complex": 5})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 19)
+        self.assertEqual(matrix["gaps"], 11)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 3, "complex": 5})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -209,7 +216,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 17)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 19)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )
@@ -238,4 +245,38 @@ class OfflineQualificationsTests(unittest.TestCase):
             if c["role"] == "reasoning" and c["difficulty"] == "standard"
         )
         self.assertEqual(len(cell["qualifications"]), 2)
+        self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_nemotron_research_metadata_ranking_is_narrow(self):
+        rows = [
+            r for r in self.records if r["specialization"] == "research:research-eligibility-v2"
+        ]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(
+            (row["role"], row["difficulty"], row["passed"], row["case_count"]),
+            ("research", "standard", 109, 110),
+        )
+        self.assertEqual(row["runtime"]["io_profile"], "research-eligibility-v2")
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "research" and c["difficulty"] == "standard"
+        )
+        self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_nemotron_coding_fix_choice_does_not_grant_execution(self):
+        rows = [r for r in self.records if r["specialization"] == "coding:coding-fix-selection-v1"]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual(
+            (row["role"], row["difficulty"], row["passed"], row["case_count"]),
+            ("coding", "standard", 110, 110),
+        )
+        self.assertEqual(row["runtime"]["io_profile"], "coding-fix-selection-v1")
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "coding" and c["difficulty"] == "standard"
+        )
         self.assertEqual(cell["live_admission"], "separate_required")

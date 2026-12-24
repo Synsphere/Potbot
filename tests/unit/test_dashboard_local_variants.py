@@ -1,9 +1,10 @@
 """Render the actual built-in catalogue in Qt against an offline model fixture."""
+
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import runpy
+from pathlib import Path
 
 import pytest
 
@@ -44,17 +45,26 @@ def test_dashboard_catalogue_renders_local_variant_identity_without_paths(monkey
     rows = [
         {"canonical_model": "stock:base", "role": "reasoning"},
         variant,
-        {**variant, "canonical_model": "custom:checkpoint",
-         "runner_device": "cpu", "variant": {**variant["variant"], "kind": "checkpoint"}},
-        {**variant, "canonical_model": "forged:path",
-         "variant": {**variant["variant"], "base_model": "Z:/PRIVATE/model"}},
+        {
+            **variant,
+            "canonical_model": "custom:checkpoint",
+            "runner_device": "cpu",
+            "variant": {**variant["variant"], "kind": "checkpoint"},
+        },
+        {
+            **variant,
+            "canonical_model": "forged:path",
+            "variant": {**variant["variant"], "base_model": "Z:/PRIVATE/model"},
+        },
         {**variant, "canonical_model": "STOCK:base"},
     ]
-    response = json.dumps({
-        "providers": [{"id": "ollama", "label": "Ollama", "configured": True}],
-        "local_models": rows,
-        "models": [{"provider": "example", "model": "good:model", "text_generation": True}],
-    })
+    response = json.dumps(
+        {
+            "providers": [{"id": "ollama", "label": "Ollama", "configured": True}],
+            "local_models": rows,
+            "models": [{"provider": "example", "model": "good:model", "text_generation": True}],
+        }
+    )
     fixture = (
         "window.fetch=async path=>({ok:true,json:async()=>({error:null,"
         f"data:path==='/v1/potbot/models'?{response}:{{items:[],counts:{{}}}}}})}});"
@@ -77,16 +87,21 @@ def test_dashboard_catalogue_renders_local_variant_identity_without_paths(monkey
         return values[0]
 
     try:
-        html = assets["DASHBOARD_HTML"].replace(
-            '<script src="/assets/dashboard.js" defer></script>', ""
-        ).replace('<link rel="stylesheet" href="/assets/dashboard.css">', "")
-        assert wait_for_signal(lambda callback: (
-            view.loadFinished.connect(callback),
-            view.setHtml(html, qtcore.QUrl.fromLocalFile(str(source))),
-        ))
+        html = (
+            assets["DASHBOARD_HTML"]
+            .replace('<script src="/assets/dashboard.js" defer></script>', "")
+            .replace('<link rel="stylesheet" href="/assets/dashboard.css">', "")
+        )
+        assert wait_for_signal(
+            lambda callback: (
+                view.loadFinished.connect(callback),
+                view.setHtml(html, qtcore.QUrl.fromLocalFile(str(source))),
+            )
+        )
         page = view.page()
         launch = (
-            fixture + assets["DASHBOARD_JS"]
+            fixture
+            + assets["DASHBOARD_JS"]
             + "document.getElementById('token').value='fixture-only';"
             "document.getElementById('connect-form').dispatchEvent(new Event('submit'));"
             "true;"
@@ -101,8 +116,14 @@ def test_dashboard_catalogue_renders_local_variant_identity_without_paths(monkey
         displayed = json.loads(recorded)
         assert len(displayed) == 4
         assert any("stock:base" in row and "qualification required" in row for row in displayed)
-        assert any("custom:lo-ra" in row and "LoRA adapter" in row and "Ollama GPU" in row for row in displayed)
-        assert any("custom:checkpoint" in row and "Checkpoint" in row and "Ollama CPU" in row for row in displayed)
+        assert any(
+            "custom:lo-ra" in row and "LoRA adapter" in row and "Ollama GPU" in row
+            for row in displayed
+        )
+        assert any(
+            "custom:checkpoint" in row and "Checkpoint" in row and "Ollama CPU" in row
+            for row in displayed
+        )
         assert "qwen:base" in recorded and digest in recorded and "verified on use" in recorded
         assert "Z:/PRIVATE" not in recorded and "forged:path" not in recorded
     finally:

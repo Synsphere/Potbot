@@ -56,21 +56,29 @@ def test_same_action_requires_correct_basis_and_judge_supports_both_or_neither()
     assert rubric_score(protected, json.dumps(unsupported.expected)) == 0
     ambiguous = by_suffix["steering-scope-unresolved"]
     assert ambiguous.expected == {"answer": {"action": "ask", "basis": "ambiguous_target"}}
-    assert rubric_score(
-        ambiguous, json.dumps(by_suffix["steering-scope-resolved"].expected)
-    ) == 0
+    assert rubric_score(ambiguous, json.dumps(by_suffix["steering-scope-resolved"].expected)) == 0
     winners = {case.expected["answer"]["winner"] for case in suite.cases if case.role == "judge"}
     assert winners == {"A", "B", "both", "neither"}
 
 
 def test_cli_export_and_normal_offline_preflight(tmp_path: Path) -> None:
     def cli(*args: str) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, str(CLI), *args], capture_output=True,
-                              text=True, timeout=30, check=False)
+        return subprocess.run(
+            [sys.executable, str(CLI), *args],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
 
     out = tmp_path / "heldout.json"
-    result = cli("prepare-public-workflow-suite", "--corpus", "steering-judging-heldout-v1",
-                 "--output", str(out))
+    result = cli(
+        "prepare-public-workflow-suite",
+        "--corpus",
+        "steering-judging-heldout-v1",
+        "--output",
+        str(out),
+    )
     assert result.returncode == 0, result.stderr
     receipt = json.loads(result.stdout)
     assert receipt == {
@@ -83,12 +91,27 @@ def test_cli_export_and_normal_offline_preflight(tmp_path: Path) -> None:
     }
     assert RoleSuite.from_dict(json.loads(out.read_bytes())).identity == receipt["suite_sha256"]
     models = tmp_path / "models.json"
-    models.write_text(json.dumps({"schema_version": 1,"models": [{
-        "id": "fixture", "model": "fixture", "backend": "loopback_openai",
-        "base_url": "http://127.0.0.1:1/v1", "roles": ["judge", "steering_timing"],
-        "revision": "unit-test",
-    }]}), encoding="utf-8")
-    preflight = cli("preflight", "--suite", str(out), "--models", str(models), "--variants", "generic")
+    models.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "models": [
+                    {
+                        "id": "fixture",
+                        "model": "fixture",
+                        "backend": "loopback_openai",
+                        "base_url": "http://127.0.0.1:1/v1",
+                        "roles": ["judge", "steering_timing"],
+                        "revision": "unit-test",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    preflight = cli(
+        "preflight", "--suite", str(out), "--models", str(models), "--variants", "generic"
+    )
     assert preflight.returncode == 0, preflight.stderr
     matrix = json.loads(preflight.stdout)
     assert matrix["matrix_attempts"] == 16

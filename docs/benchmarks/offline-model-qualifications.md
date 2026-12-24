@@ -139,3 +139,23 @@ to 4096 for native local Ollama benchmark targets; other backends retain the
 2048 cap. This is a scoped synthetic arithmetic/ordering reasoning receipt,
 not an unrestricted reasoning or live deployment grant.
 23 scoped records now cover 17/30 cells, leaving 13 gaps.
+
+A new independent medium research metadata-ranking contract clarified that
+both explicit support and primary-source status are required, including
+abstention when neither qualifies. Nemotron 3 Nano 4B completed 12/12
+screening and 109/110 qualification (95.0294% lower bound) across fresh
+source IDs, publication dates, ties, and ineligible decoys. All 122 request
+hashes and raw terminal responses were independently regraded, and the
+versioned ResearchRanking helper reproduces every frozen input and schema.
+No retrieval or source-credibility evaluation was performed. This adds a
+medium research cell: 24 scoped records across 18/30 cells, 12 gaps.
+
+A fresh medium Python fix-selection contract earned Nemotron 3 Nano 4B
+12/12 screening and 110/110 qualification (96.6256% lower bound) across
+122 distinct specifications from 12 fixture families. Every pre-authored
+pure candidate was verified against boundary examples; the model returned
+only candidate IDs, never executable code. All raw response grades, request
+hashes, and exact prompt/schema matching with the reusable CodingFixSelection
+helper were independently verified. This is selection among supplied fixes,
+not unrestricted code generation or tool execution. 25 scoped receipts now
+cover 19/30 cells, leaving 11 gaps.

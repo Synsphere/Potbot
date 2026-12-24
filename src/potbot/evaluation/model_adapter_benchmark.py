@@ -90,7 +90,10 @@ class AdapterPlan:
             or not compatible(self.profile, self.target.model)
             or self.split not in {"screen", "qualification"}
             or self.fixture not in {"routing", "document_extraction", "verified_record_v2"}
-            or (self.fixture in {"document_extraction", "verified_record_v2"} and self.role != "extraction")
+            or (
+                self.fixture in {"document_extraction", "verified_record_v2"}
+                and self.role != "extraction"
+            )
             or (self.profile == "semantic-record-v1" and self.fixture != "verified_record_v2")
             or self.target.backend == "deterministic"
         ):

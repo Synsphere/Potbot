@@ -209,9 +209,7 @@ def generate(
                 # The job clock includes both probes. Keep their overhead out of inference.
                 inference_ms = int(1000 * (time.monotonic() - begin - probe_seconds))
                 if before is not None and "deployment" in measurements:
-                    process = finish_ollama_process_memory(
-                        runner.origin, binding["pin"], before
-                    )
+                    process = finish_ollama_process_memory(runner.origin, binding["pin"], before)
                     if (
                         process is not None
                         and process.runner_sha256 == before.runner_sha256

@@ -46,9 +46,12 @@ def _read_layers(path: Path, pin: str) -> dict[str, tuple[str, ...]]:
         parsed: dict[str, list[str]] = {}
         for layer in layers:
             media, digest = layer["mediaType"], layer["digest"]
-            if not isinstance(media, str) or not isinstance(digest, str) or not digest.startswith(
-                "sha256:"
-            ) or not _DIGEST.fullmatch(digest[7:]):
+            if (
+                not isinstance(media, str)
+                or not isinstance(digest, str)
+                or not digest.startswith("sha256:")
+                or not _DIGEST.fullmatch(digest[7:])
+            ):
                 raise ValueError("invalid content-addressed model layer")
             parsed.setdefault(media, []).append(digest[7:])
         return {kind: tuple(values) for kind, values in parsed.items()}
@@ -68,8 +71,12 @@ class LocalVariant:
     @classmethod
     def from_dict(cls, raw: object) -> LocalVariant:
         required = {
-            "kind", "base_model", "base_manifest_sha256", "artifact_sha256",
-            "base_manifest_path", "deployment_manifest_path",
+            "kind",
+            "base_model",
+            "base_manifest_sha256",
+            "artifact_sha256",
+            "base_manifest_path",
+            "deployment_manifest_path",
         }
         if (
             not isinstance(raw, dict)
@@ -87,14 +94,22 @@ class LocalVariant:
         for field in ("base_manifest_path", "deployment_manifest_path"):
             value = raw[field]
             if (
-                not isinstance(value, str) or not 1 <= len(value) <= 2048
+                not isinstance(value, str)
+                or not 1 <= len(value) <= 2048
                 or any(ord(ch) < 32 for ch in value)
-                or not Path(value).is_absolute() or ".." in Path(value).parts
+                or not Path(value).is_absolute()
+                or ".." in Path(value).parts
             ):
-                raise InvalidInputError("Local specialist manifest paths must be absolute and canonical")
+                raise InvalidInputError(
+                    "Local specialist manifest paths must be absolute and canonical"
+                )
         return cls(
-            raw["kind"], raw["base_model"], raw["base_manifest_sha256"], raw["artifact_sha256"],
-            Path(raw["base_manifest_path"]), Path(raw["deployment_manifest_path"]),
+            raw["kind"],
+            raw["base_model"],
+            raw["base_manifest_sha256"],
+            raw["artifact_sha256"],
+            Path(raw["base_manifest_path"]),
+            Path(raw["deployment_manifest_path"]),
         )
 
     def to_dict(self) -> dict[str, str]:
@@ -137,9 +152,11 @@ class LocalVariant:
             not weights
             or len(weights) != 1
             or base.get(_PREFIX + "adapter")
-            or self.kind == "lora" and (adapted != weights or adapters != (self.artifact_sha256,))
-            or self.kind == "checkpoint" and (
-                adapted != (self.artifact_sha256,) or adapted == weights or adapters
-            )
+            or self.kind == "lora"
+            and (adapted != weights or adapters != (self.artifact_sha256,))
+            or self.kind == "checkpoint"
+            and (adapted != (self.artifact_sha256,) or adapted == weights or adapters)
         ):
-            raise StateMismatchError("Native variant model and adapter layers do not match the pins")
+            raise StateMismatchError(
+                "Native variant model and adapter layers do not match the pins"
+            )

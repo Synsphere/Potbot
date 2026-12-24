@@ -318,3 +318,15 @@ def test_native_settings_modules_keep_the_existing_entrypoint_owner():
     entrypoints = next(row for row in report["components"] if row["id"] == "entrypoints")
     assert set(paths) <= {row["path"] for row in entrypoints["source_files"]}
     assert entrypoints["qualification"] == "not_established_by_source_inventory"
+
+
+def test_training_source_has_explicit_owner_without_qualifying_runtime():
+    sources = {
+        f"src/potbot/training/{name}.py": b"# source fixture"
+        for name in ("__init__", "__main__", "lifecycle", "runner")
+    }
+    report = build_inventory(fixture_snapshot(extra=sources))
+    training = next(x for x in report["components"] if x["id"] == "training")
+    assert set(sources) == {x["path"] for x in training["source_files"]}
+    assert training["source_state"] == "present"
+    assert training["qualification"] == "not_established_by_source_inventory"
