@@ -29,10 +29,14 @@ Atomic task graph planners may pass a model_requirements mapping to decompose,
 or call set_model_requirement before leaf admission. For example:
 
 ```python
-graph.decompose("root", children, model_requirements={
-    "review": ModelRequirement("evaluation", "difficult"),
-    "patch": ModelRequirement("coding", "medium"),
-})
+graph.decompose(
+    "root",
+    children,
+    model_requirements={
+        "review": ModelRequirement("evaluation", "difficult"),
+        "patch": ModelRequirement("coding", "medium"),
+    },
+)
 ```
 
 The graph resolves the declared or inferred category, retains the field in its

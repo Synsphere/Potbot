@@ -2948,12 +2948,12 @@
     },
     {
       "path": "docs/per-step-model-requirements.md",
-      "sha256": "30aa488f6e11c66f8449b9d2474a69315c4777815ea6f5229b682d024f3c2878",
-      "bytes": 2292,
+      "sha256": "74aaa2058c986707312db59fec14cce9efc4e791474ff8c8f045fec93ea239f0",
+      "bytes": 2319,
       "kind": "narrative_text",
-      "text_sha256": "30aa488f6e11c66f8449b9d2474a69315c4777815ea6f5229b682d024f3c2878",
-      "characters": 2292,
-      "lines": 49,
+      "text_sha256": "74aaa2058c986707312db59fec14cce9efc4e791474ff8c8f045fec93ea239f0",
+      "characters": 2319,
+      "lines": 53,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38272,7 +38272,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "f254c58258d3692aa765b016d7dba220439f85c8386c57d0eafa4342977d0618",
+  "review_sha256": "568a8d8ee5a3d60d71e50ecdebc2de9c2a2df5dd3c8da7e7e0e2b7076341dd33",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -126396,8 +126396,8 @@
     },
     {
       "source": "docs/per-step-model-requirements.md",
-      "locator": "line:1-49",
-      "sha256": "e3c564b727178943b3dd921a2a7f43bdc7c5f2b347d36652b4cf682ec0202a52",
+      "locator": "line:1-53",
+      "sha256": "ae162853c68214360be1d63a8756b25cdad592d78ebeabae2f34778af1a4df92",
       "excerpt": "# Per-step model requirements\n\nEach model-generating stage in a checked multi-step reasoning plan may declare\nan optional model_requirement, independently of ot",
       "review_families": [
         "durable",

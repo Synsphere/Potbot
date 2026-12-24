@@ -83904,8 +83904,8 @@
       "assessment": "Per-stage specialization/difficulty declaration with optional explicit routing and no implicit tool authorization.",
       "narrative": [
         {
-          "locator": "line:1-49",
-          "sha256": "e3c564b727178943b3dd921a2a7f43bdc7c5f2b347d36652b4cf682ec0202a52",
+          "locator": "line:1-53",
+          "sha256": "ae162853c68214360be1d63a8756b25cdad592d78ebeabae2f34778af1a4df92",
           "excerpt": "# Per-step model requirements\n\nEach model-generating stage in a checked multi-step reasoning plan may declare\nan optional model_requirement, independently of ot",
           "families": [
             "durable",
@@ -83914,7 +83914,7 @@
           ]
         }
       ],
-      "sha256": "30aa488f6e11c66f8449b9d2474a69315c4777815ea6f5229b682d024f3c2878"
+      "sha256": "74aaa2058c986707312db59fec14cce9efc4e791474ff8c8f045fec93ea239f0"
     },
     {
       "path": "docs/phase-1.md",
