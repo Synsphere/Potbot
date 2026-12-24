@@ -19,6 +19,12 @@ or contact a provider.
 | Qwen3.5 4B Q4_K_M (native chat adapter) | Planning: ready-step priority routing | Medium | 109/110 | 95.0294% |
 | Qwen3.5 4B Q4_K_M (native chat adapter) | Planning: ready-step priority routing | Difficult | 53/53 | 93.2418% |
 | Qwen3.5 4B Q4_K_M (semantic record adapter) | Extraction: verified record v2 | Difficult | 52/53 | 90.0571% |
+| Qwen3.5 4B Q4_K_M (schema-constrained semantic record adapter) | Extraction: verified record v2 | Easy | 563/563 | 99.3223% |
+| Qwen3.5 4B Q4_K_M (schema-constrained semantic record adapter) | Extraction: verified record v2 | Medium | 110/110 | 96.6256% |
+| Nemotron 3 Nano 4B Q4_K_M (native thinking) | Research: ranked evidence routing | Difficult | 53/53 | 93.2418% |
+| Nemotron 3 Nano 4B Q4_K_M (native thinking) | Evaluation: verified candidate routing | Difficult | 52/53 | 90.0571% |
+| Nemotron 3 Nano 4B Q4_K_M (native thinking) | Research: ranked evidence routing | Easy | 563/563 | 99.3223% |
+| Nemotron 3 Nano 4B Q4_K_M (native thinking) | Evaluation: verified candidate routing | Medium | 109/110 | 95.0294% |
 
 The original records were regraded from retained synthetic evidence on 23 December
 2026. The two Qwen3.5 4B configurations earned independent scoped receipts on
@@ -41,7 +47,12 @@ rules. They do not qualify unrestricted plan generation or stateful execution.
 The two planning results increased scoped coverage to 6/30 cells. The
 independent verified-record extraction v2 difficult result (11/12 disjoint
 screen and 52/53 qualification, all four source hashes rechecked) raises
-coverage to 7/30 cells (23 gaps). This is scoped to typed literal record
+coverage to 7/30 cells. The subsequent easy and medium schema-constrained
+configuration scored 12/12 on each disjoint screen and 563/563 and 110/110
+on previously unqueried qualification horizons. The JSON schema is derived
+from declared field names/types only, never reference values. Both share the
+new exact execution pin; it is distinct from difficult extraction. Nine of
+30 cells now have scoped evidence (21 gaps). This is typed literal record
 projection, not general extraction, and does not grant live routing.
 Exact hashes, source identities and decode settings are stored in
 `src/potbot/evaluation/offline_model_qualifications.json`. MiniCheck's
@@ -66,3 +77,41 @@ qualified configurations in one cell are retained individually. A narrow
 factual-support qualification is visible in the evaluation cell without
 implying general evaluation or adjudication approval. An absent cell is a
 qualification gap, not an assertion that no existing model is capable of it.
+
+Nemotron 3 Nano 4B earned two further independent difficult-routing receipts
+with native thinking enabled, context 4096, 2048 output tokens, explicit CUDA,
+two CPU threads, seed 839, temperature 0, and exact execution pin
+abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096. Both
+completed 12/12 disjoint screens, followed by 53/53 research and 52/53
+evaluation. All source hashes and unique dispatch/terminal IDs were rechecked.
+Coverage is now 10/30 cells (20 gaps); the existing difficult factual-support
+qualification and new difficult candidate-ranking qualification are distinct.
+These synthetic routing contracts do not qualify autonomous research,
+open-domain factuality, or unrestricted live judging.
+
+The same pinned Nemotron thinking configuration independently completed
+easy research (563/563) and medium evaluation (109/110), with 12/12 screens
+and exact full-horizon journals. Coverage rises to 12/30 cells (18 gaps).
+Medium research stopped at 88/90 when the remaining perfect answers could
+no longer reach its fixed gate; no medium research promotion. All eight new
+source hashes and complete, disjoint dispatch/terminal identities were
+verified.
+
+The complete Nemotron thinking portfolio (276 screens, 2,881 qualification
+replies) yielded six more full-horizon scoped passes on the same exact pin.
+
+| Exact tested model | Scope | Difficulty | Correct | Lower 95% bound |
+| --- | --- | --- | ---: | ---: |
+| Nemotron 3 Nano 4B Q4_K_M | Planning: ready-step priority routing | Easy | 563/563 | 99.3223% |
+| Nemotron 3 Nano 4B Q4_K_M | Planning: ready-step priority routing | Medium | 110/110 | 96.6256% |
+| Nemotron 3 Nano 4B Q4_K_M | Steering: count requested verified-success receipts | Easy | 563/563 | 99.3223% |
+| Nemotron 3 Nano 4B Q4_K_M | Steering: count requested verified-success receipts | Medium | 110/110 | 96.6256% |
+| Nemotron 3 Nano 4B Q4_K_M | Steering: count requested verified-success receipts | Difficult | 53/53 | 93.2418% |
+| Nemotron 3 Nano 4B Q4_K_M | Evaluation: verified candidate routing | Easy | 562/563 | 99.0008% |
+
+All 24 source hashes, disjoint complete screen and qualification journals,
+and exact runtime pins were rechecked. These are 21 scoped receipts across
+16/30 broad cells (14 gaps). Steering is limited to counting verified
+requested successes, not arbitrary agent control or live tool execution.
+Planning and evaluation receipts are additional candidate configurations
+where other scoped models already passed.

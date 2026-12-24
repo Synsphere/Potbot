@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_nine_records_without_installation(self):
-        self.assertEqual(len(self.records), 9)
+    def test_bundled_twenty_one_records_without_installation(self):
+        self.assertEqual(len(self.records), 21)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -32,6 +32,18 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("planning", "standard", 109),
                 ("planning", "complex", 53),
                 ("extraction", "complex", 52),
+                ("extraction", "simple", 563),
+                ("extraction", "standard", 110),
+                ("research", "complex", 53),
+                ("evaluation", "complex", 52),
+                ("research", "simple", 563),
+                ("evaluation", "standard", 109),
+                ("planning", "simple", 563),
+                ("planning", "standard", 110),
+                ("steering", "simple", 563),
+                ("steering", "standard", 110),
+                ("steering", "complex", 53),
+                ("evaluation", "simple", 562),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -55,11 +67,11 @@ class OfflineQualificationsTests(unittest.TestCase):
             for c in coverage(self.records)["cells"]
             if c["role"] == "evaluation" and c["difficulty"] == "simple"
         )
-        self.assertEqual(len(cell["qualifications"]), 3)
+        self.assertEqual(len(cell["qualifications"]), 4)
         self.assertEqual(cell["live_admission"], "separate_required")
 
     def test_qwen_planning_qualifies_only_scoped_medium_and_complex(self):
-        planning = [r for r in self.records if r["role"] == "planning"]
+        planning = [r for r in self.records if r["role"] == "planning" and r["model"] == "qwen3.5:4b-q4_K_M"]
         self.assertEqual(len(planning), 2)
         self.assertEqual({r["specialization"] for r in planning}, {"planning:routing"})
         self.assertEqual(
@@ -68,19 +80,38 @@ class OfflineQualificationsTests(unittest.TestCase):
         )
         self.assertTrue(all(r["runtime"]["io_profile"] == "qwen35-native-chat-v1" for r in planning))
         cells = {c["difficulty"]: c for c in coverage(self.records)["cells"] if c["role"] == "planning"}
-        self.assertEqual(cells["simple"]["status"], "gap")
-        for difficulty in ("standard", "complex"):
+        for difficulty in ("simple", "standard", "complex"):
             self.assertEqual(cells[difficulty]["status"], "scoped_offline_qualification")
             self.assertEqual(cells[difficulty]["live_admission"], "separate_required")
 
     def test_extraction_receipt_is_scoped_to_verified_record(self):
         rows = [r for r in self.records if r["role"] == "extraction"]
-        self.assertEqual(len(rows), 1)
-        row = rows[0]
-        self.assertEqual(row["specialization"], "extraction:verified_record_v2")
-        self.assertEqual(row["runtime"]["io_profile"], "semantic-record-v1")
-        self.assertEqual((row["case_count"], row["passed"]), (53, 52))
-        self.assertGreaterEqual(row["wilson_lower_95"], .90)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual({r["specialization"] for r in rows}, {"extraction:verified_record_v2"})
+        self.assertEqual({r["runtime"]["io_profile"] for r in rows}, {"semantic-record-v1"})
+        self.assertEqual(
+            {r["difficulty"]: (r["case_count"], r["passed"]) for r in rows},
+            {"simple": (563, 563), "standard": (110, 110), "complex": (53, 52)},
+        )
+        pins = {r["difficulty"]: r["runtime"]["execution_pin"] for r in rows}
+        self.assertEqual(pins["simple"], pins["standard"])
+        self.assertNotEqual(pins["simple"], pins["complex"])
+        self.assertTrue(all(r["wilson_lower_95"] >= r["target"] for r in rows))
+
+    def test_nemotron_reasoning_receipts_are_scoped(self):
+        rows = [r for r in self.records if r["model"] == "nemotron-3-nano:4b-q4_K_M"]
+        self.assertEqual(len(rows), 10)
+        self.assertEqual({r["specialization"] for r in rows}, {"research:routing", "evaluation:routing", "planning:routing", "steering:routing"})
+        self.assertEqual(
+            {(r["role"], r["difficulty"]): r["passed"] for r in rows},
+            {("research", "complex"): 53, ("evaluation", "complex"): 52,
+             ("research", "simple"): 563, ("evaluation", "standard"): 109,
+             ("planning", "simple"): 563, ("planning", "standard"): 110,
+             ("steering", "simple"): 563, ("steering", "standard"): 110,
+             ("steering", "complex"): 53, ("evaluation", "simple"): 562},
+        )
+        self.assertEqual({r["runtime"]["io_profile"] for r in rows}, {"nemotron-native-chat-v1"})
+        self.assertEqual(len({r["runtime"]["execution_pin"] for r in rows}), 1)
 
     def test_cli_does_not_contact_runner(self):
         completed = subprocess.run(
@@ -93,7 +124,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 9)
+        self.assertEqual(len(result["entries"]), 21)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -135,9 +166,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 7)
-        self.assertEqual(matrix["gaps"], 23)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 7, "standard": 9, "complex": 7})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 16)
+        self.assertEqual(matrix["gaps"], 14)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 6, "complex": 5})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -152,7 +183,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 7)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 16)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )

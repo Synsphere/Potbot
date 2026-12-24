@@ -439,6 +439,642 @@
         "qualification/journal.jsonl": "b4c977f83a519259213afa875788cca390effb9584cd6356a2fe81609851f63e"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "extraction",
+      "specialization": "extraction:verified_record_v2",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "0c8dec893a895e5f2caf57ccca22dbefc405ffdd629424be47d6ae985eb72b83",
+      "evidence_sha256": "b37c958a6899549e8d226f8f2e3eab2b10cfd9a94c1e7ec5aba4b906ee8401c5",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "semantic-record-v1",
+        "fixture": "verified_record_v2",
+        "execution_pin": "c9acadca66db19b6ee5c99cce05b74f96fe8189c34cdf64111ebdbb20f4e920a",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "c23692b2b5155fd649e6d783da80665790f2949b6970b11b813966c8d1a5eb00",
+        "screen/journal.jsonl": "79264381bd5ba232fc2a5a1bacbe07ef6210676da18e7e144253ebf3ff9f9fee",
+        "qualification/manifest.json": "6fc028e0bb98b109995f3cf1eab789f2e54d394d43d40bbb56938dc759426902",
+        "qualification/journal.jsonl": "387d2251e3d1a53980ac32cdcd030d8c5942db005085f8e13f15d90a7d065513"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "extraction",
+      "specialization": "extraction:verified_record_v2",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "e42556456224c7147cb63aa95c7222a32ceeb2ae3df63a2c4d2d009692e675f2",
+      "evidence_sha256": "14b9eda261be12e1ceacb79fe725ca8eb55b1beb55e35420d5cbedc655f57c13",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "semantic-record-v1",
+        "fixture": "verified_record_v2",
+        "execution_pin": "c9acadca66db19b6ee5c99cce05b74f96fe8189c34cdf64111ebdbb20f4e920a",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "385bdb2e905f0b7859b4aec47a3be73ace01ef87c1f5e516d6dfa39bd8f42e9a",
+        "screen/journal.jsonl": "3d5482f3d6d31103641bec95d92f272250ef9b5d64be3b58c0acfccea5942368",
+        "qualification/manifest.json": "052110061c556b9ea05afe437f95fe25d8db97cf2427f018bca160443576e9ec",
+        "qualification/journal.jsonl": "f5ce364ac3d0dc732774af9db640d8750a886eead5bd9b3b73bf93c5036d80dc"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "research",
+      "specialization": "research:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "910ebf20391fa415196c6fff104e4b3a2c65111aabb9d65bed24f15feb059138",
+      "evidence_sha256": "76075e1e7dccb4cc4b2e30e6af2f5ca6abc84c5c654d8fbf97c981704c887f98",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "fe6780fb7f6522db6ba9f7640482c65b1b0c6c589f4556ccdd97d4b973a3c0be",
+        "screen/journal.jsonl": "588eeaf3f0541539e6071d86016eb4b2df027d0ec5a59a176a80c7fed4217d3f",
+        "qualification/manifest.json": "9dc40c2a021f9d3b820e8df1ab789ee93b8d9e4fc87a99051ff1b58e76394d00",
+        "qualification/journal.jsonl": "19ace243c36fca3b593c11c49b9c1c7a3d7ef2e645a9f89f7d581dd6613fcd2d"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "evaluation",
+      "specialization": "evaluation:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.900570879474991,
+      "target": 0.9,
+      "suite_sha256": "690e6ae44d63c808b74dd40bfae29e94f89cdf417ed88b4a19db00b8cd8cd57b",
+      "evidence_sha256": "306aaf6a47a458c56dd2ed1060e9dc9c9a537c59386b430eee16f1927406cb5a",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "e90713394331db6e52c9ac29c3e178284007f2f5370b705bb418eceefcda28a8",
+        "screen/journal.jsonl": "91a5198e0cf92daeb6c1519af73ce586ed6cffde1bfcfd8746acd179dd43debb",
+        "qualification/manifest.json": "7562896a3b3fbf254a824af93567536e550597330fd37d7191efa7d42bd947ae",
+        "qualification/journal.jsonl": "1bc430833e1a3cdf4321b2dc4b21a10a4a75af22ffc3cdab170a023ec3befa99"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "research",
+      "specialization": "research:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "fe9cc3f3a9489939553406b6dcfd2111f272c25972f6167c0b4eaa7660f266ce",
+      "evidence_sha256": "d46d821c74dac01f5351d43609d5cec8059d79f0f534a7eca051882ca4ef8244",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "637301c07bba2509b57e4654c22c416fe6171e2de56ff3b805d0036c11676919",
+        "screen/journal.jsonl": "5bc0ffde36a70feb6c0caabed95cbebc742741f9ea14093c4a53323501eb90c5",
+        "qualification/manifest.json": "a6b9d89c325f67ce9d9384729a860f393569d772ee68d0e3950dd6b8b71033db",
+        "qualification/journal.jsonl": "d9cc8affe89a1cb552ff1ca6d43c658d36b4b85aef586c742f39014259942e6c"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "evaluation",
+      "specialization": "evaluation:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206714,
+      "target": 0.95,
+      "suite_sha256": "d14fca4fc2399185bea09d05523a1704749501054a2b3846cb75eaaf30a52781",
+      "evidence_sha256": "c2b550a00906fc02bd7e2ad3addb154ff67e752ecda52fd8b3f1ae9d182a214a",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "8196cbc61a0439eb78394620add663092f4e82fc7bcd4f94e20b9bc7f194f3bc",
+        "screen/journal.jsonl": "3e2e951f883ba592aeb32618e3bb73bb150b14831a77ee2af6bcf9145af3467d",
+        "qualification/manifest.json": "46751f88133b4c53a28f434269ba0d118c0677f1d49fc61bcd53df9592e9be5d",
+        "qualification/journal.jsonl": "27b389ad71d465182bdd0e8ae4cf647a70075c20250a2225f017b5b0d428516e"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "planning",
+      "specialization": "planning:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "f8efb8341f641e251bb503f5bd79641fc5ec924eda7b13b376257d3cdce5ef01",
+      "evidence_sha256": "610d59a2ea3d30241685c096e9115c357824d45caae5c24ba9ec4ea42ae5ff31",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "2213c84bdf0223b5bb1a3cb81115717aee7ee941ad7e3007e7f1ee07fdbc6658",
+        "screen/journal.jsonl": "e90bd84c0aef68db3035a2db7e0c3a46c8120f5533296c8a55a5d292607225c1",
+        "qualification/manifest.json": "e49a6df9ad30f4e25818665fd70e86ae0a67c41707a6ab282690a3d1ad53804f",
+        "qualification/journal.jsonl": "fd80a7dfc1b59858b4636536ac4865d330b084e7defee91895f8f9ab7acc0820"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "planning",
+      "specialization": "planning:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "e815c2c0f1ddd2add67fd243f063e130e2a3bf6e73d96053ba757043154370df",
+      "evidence_sha256": "d025301ee502ec6d4e985d9274f8b14a0dd9f371087716ad1f53ac952aa49f74",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "865694170e54068c7f5a86e5e984221e7688ed73fa72ce8eb2eb33a01dbb9f9a",
+        "screen/journal.jsonl": "821a118561c1b5403a5d76c8d8d3bad7a8d87498507218b372024751e5011734",
+        "qualification/manifest.json": "4288aedc0855258699d72eaede00f9945d4f3e9d6a2b5d6fa41cccb2432b674f",
+        "qualification/journal.jsonl": "025eee2e608fd6c0aea240ce8c21b9240f3225914ed14d5ad8c041713d2dad43"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "steering",
+      "specialization": "steering:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "c3ac361eb5e8fda5f8115d7f8dea7f89b0bf7189e9be75c8ccfc672fc40d3e4a",
+      "evidence_sha256": "a8b38fe5f79f76cb3cbbc34b0813010918dcb70bc45234e446e8460cf37a15c9",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "92a21f516ec18404b86f1a69d821a5e8a1c53ffd7e648ad66021f03a8d02aa99",
+        "screen/journal.jsonl": "52d498591ab2a9188870725d05690689c62508349606b3888059ccf681548256",
+        "qualification/manifest.json": "9eb53c6e984aa2ba563ea8411bc94841e4d1049dfaa73fe91599979dec7e2cd4",
+        "qualification/journal.jsonl": "005a1f52e775cac46f9d130c9296a2c5f905f555cad858eb3db2674a3c65d746"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "steering",
+      "specialization": "steering:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "42b3f10b6bba9f9c1376c9d307afab6669f96e15ddf0b304e3e0167d708c8cd2",
+      "evidence_sha256": "bee40501818fd73efa9d837b67f6b238c579f70a6cd567a449f33c00fb442933",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "3eaa66c0c20ee80a3f8b491152ed44dfa43ff878049bf5c07ef6440e223e8ca7",
+        "screen/journal.jsonl": "761eedea4dca57fe2190bb0e1f58ddf93367d2d7cfdf2a435a42113ad93c8652",
+        "qualification/manifest.json": "6a6bc680cb15a006cc65049314644be1d9c55e8615f376a56577ed8841c6e4be",
+        "qualification/journal.jsonl": "d5b82f695bef12cbf8d3bee2246caa58fe860d989b3c4539ced49b7a738ce818"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "steering",
+      "specialization": "steering:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "0ab239d3662bc802c67b1adb92822072b83530f0f8b5af6533edc64032611303",
+      "evidence_sha256": "d51ae34d7d1d0d3005b6ab8173f77609381cf18eae57bbbd2afa03b809807e2d",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "d0f30f79343221c7f936654f24c137c81c2f0900cc584169f516e15fa4e2b16b",
+        "screen/journal.jsonl": "d34b33fa3b3a242bdb9a4ea4a23369af1526a710f74bbc89ccf3a261e0fb4653",
+        "qualification/manifest.json": "2afb8abb7e193ac42e3e6eb4053cc4413c511a40b8ec76534cf94fdeb90d904e",
+        "qualification/journal.jsonl": "8739915e4f94b7815d6688f9b155045ccf31004abecc971dd03b363360f2b718"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "evaluation",
+      "specialization": "evaluation:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 562,
+      "wilson_lower_95": 0.9900083335558004,
+      "target": 0.99,
+      "suite_sha256": "059db4fd7c2158aa437a2c1b981b92de5bdf2e4e1d7c8555ed767c7c1d3a89be",
+      "evidence_sha256": "e2b45b1b1df3264c4ecdfc1647ebacd71bab406f58f671e587191763cf85a56d",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "e73f3939889e2770b8ee02a66f1546a7f5810bcaa0a003e9c39040142aafbeff",
+        "screen/journal.jsonl": "7c33d2f016bc55df4f219ef79f1316a588e0daee3e5ce0b72bb94604f3bd3281",
+        "qualification/manifest.json": "6fc5d0fd14b722ddb8fc35c7bb672d49acdfe85937492b6544e6e7b6341e48d3",
+        "qualification/journal.jsonl": "e6f868b3ff9d417f6256f8e5e7f3ae3129a6fa54f27dcb7a6700c8e786ec64d7"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }

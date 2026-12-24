@@ -43,7 +43,13 @@ class QualificationQueueTests(unittest.TestCase):
         report = prepare_queue(trials, self.root, catalogue=self.catalogue)
         self.assertEqual(
             [e["role"] for e in report["entries"]],
-            ["extraction", "tool_selection", "adjudication", "coding", "reasoning"],
+            ["tool_selection", "adjudication", "coding", "extraction", "reasoning"],
+        )
+        # A covered broad extraction cell is not a live or fixture-wide grant.
+        extraction = next(e for e in report["entries"] if e["role"] == "extraction")
+        self.assertTrue(extraction["has_scoped_cell_evidence"])
+        self.assertFalse(extraction["live_graph_qualified"])
+        self.assertEqual(extraction["stage"], "screen"
         )
         self.assertEqual(report["next"]["stage"], "screen")
         judge = next(e for e in report["entries"] if e["role"] == "adjudication")
