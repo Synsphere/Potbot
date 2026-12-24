@@ -16,6 +16,8 @@ or contact a provider.
 | MiniCheck RoBERTa Large | Binary factual support (document/claim) | Difficult | 53/53 | 93.24% |
 | Qwen3.5 4B Q4_K_M (native chat adapter) | Evaluation: verified-candidate routing | Easy | 562/563 | 99.0008% |
 | Qwen3.5 4B Q4_K_M (raw) | Evaluation: verified-candidate routing | Easy | 563/563 | 99.3223% |
+| Qwen3.5 4B Q4_K_M (native chat adapter) | Planning: ready-step priority routing | Medium | 109/110 | 95.0294% |
+| Qwen3.5 4B Q4_K_M (native chat adapter) | Planning: ready-step priority routing | Difficult | 53/53 | 93.2418% |
 
 The original records were regraded from retained synthetic evidence on 23 December
 2026. The two Qwen3.5 4B configurations earned independent scoped receipts on
@@ -30,7 +32,13 @@ one answer better; both meet the fixed lower confidence bound. This contract
 selects verified candidates by the stated ranking rule, not general-purpose
 judging, adjudication or stateful workflow reliability. The two additional
 records expand the easy evaluation cell without increasing broad cell coverage
-(4/30 covered, 26 gaps). Exact hashes, source identities and decode settings are stored in
+(4/30 covered at that point). Subsequent independent medium and difficult
+planning-routing runs on the same pinned native Qwen3.5 4B configuration
+passed their full horizons. These fixtures select the highest-priority step
+with zero unresolved dependencies, with explicit tie-break and none-ready
+rules. They do not qualify unrestricted plan generation or stateful execution.
+The two planning results increase scoped coverage to 6/30 cells (24 gaps).
+Exact hashes, source identities and decode settings are stored in
 `src/potbot/evaluation/offline_model_qualifications.json`. MiniCheck's
 medium cohort (104/110) did not meet its 95% lower-bound target and is
 not qualified. Its verdicts are not a general-purpose judging or synthesis

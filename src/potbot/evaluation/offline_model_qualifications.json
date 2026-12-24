@@ -280,6 +280,112 @@
         "qualification/journal.jsonl": "d63e2704caeaea3c326c5f84d0aacd27ea68befee56b4e9a511d20182737b3a1"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "planning",
+      "specialization": "planning:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206714,
+      "target": 0.95,
+      "suite_sha256": "cf97fca11aadcc1d21bbb038307f191859159a557f9b9979f3a98f833435fc07",
+      "evidence_sha256": "77debb1c2dbe0e3a6941aba44d9ab2be89796dbf053e6d49f26af17ad76ef75f",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "qwen35-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "8a65b2b79ed101be064b42e197b2e5e28c6b9f73d71fc679c13a5ca1ab43ed04",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "b27c7c8370452460eb5860b526b8a42dec6ba1011f0fe89127a8dd2e1d41fb0e",
+        "screen/journal.jsonl": "249e0359b8a43b239aee8141b8aa7ec46d2505b9de3929e89ad8f2f41eef2124",
+        "qualification/manifest.json": "1d96f17b791e30bd036255f348b21c529d3e1626a0c60470fa2f69887b3e74df",
+        "qualification/journal.jsonl": "bf73fc8e66b1c27fea45b0f65a2565daee5ad9c3450aed93619afd82ea8e5e2a"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "planning",
+      "specialization": "planning:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "31e784d9b2cf8accd53f53a7a65d36cecf9a855b7e076305f4b5355b4e4bb4a9",
+      "evidence_sha256": "f18204731e37cb0156a0e6e9dbf1a5b94cf1c798fd760463cbefaf5a6da5c672",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-qwen35-4b-q4_K_M",
+          "max_output_tokens": 256,
+          "model": "qwen3.5:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "qwen35-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "8a65b2b79ed101be064b42e197b2e5e28c6b9f73d71fc679c13a5ca1ab43ed04",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "a947d6754109d5b353878818d00cc22f915410aa7ff73f531f119d165164bc71",
+        "screen/journal.jsonl": "90d07d3e281a0ac4b176ca2aa970d93f4e285bf1c963c4bcd34bcbb024fc27a5",
+        "qualification/manifest.json": "656d07b83870df41bf2034d56192e9c498be2f7b7c2289d0aebb0c271dc1a0a2",
+        "qualification/journal.jsonl": "d375131d9c8758becdb41dc5ab34acdf704db2a299b5cbaa713ae0b0b00b883a"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }
