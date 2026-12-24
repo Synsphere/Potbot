@@ -137,7 +137,12 @@ class ModelTarget:
             or not self.roles
             or len(set(self.roles)) != len(self.roles)
             or set(self.roles) - _ROLES
-            or not 16 <= self.max_output_tokens <= 2048
+            # A native local runner may need extra generated tokens for thinking.
+            # Hosted and other adapters retain their original limit.
+            or type(self.max_output_tokens) is not int
+            or not 16
+            <= self.max_output_tokens
+            <= (4096 if self.backend == "loopback_ollama_v1" else 2048)
             or self.tier not in {"micro", "small", "large", "unknown"}
         ):
             raise InvalidInputError("model benchmark target has invalid identity or roles")

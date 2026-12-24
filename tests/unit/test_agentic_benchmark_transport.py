@@ -112,3 +112,24 @@ def test_hosted_requires_disclosure_policy_and_reports_provider_usage() -> None:
         BenchmarkTransport(
             policy=HostedPolicy(), credentials=Credentials(), client_factory=FakeClient
         ).request(model, _prompt())
+
+
+def test_extended_native_loopback_benchmark_output_budget_is_bounded() -> None:
+    native = dict(
+        id="native",
+        model="local-model",
+        backend="loopback_ollama_v1",
+        roles=("synthesis",),
+        revision="sha256:" + "a" * 64,
+        base_url="http://127.0.0.1:11455/api",
+    )
+    assert ModelTarget(**native, max_output_tokens=4096).max_output_tokens == 4096
+    for invalid in (4097, 15, True, 4096.0):
+        with pytest.raises(InvalidInputError):
+            ModelTarget(**native, max_output_tokens=invalid)
+    for backend in ("loopback_openai", "hosted"):
+        spec = {**native, "backend": backend}
+        if backend == "hosted":
+            spec.update(base_url=None, provider="openai")
+        with pytest.raises(InvalidInputError):
+            ModelTarget(**spec, max_output_tokens=4096)

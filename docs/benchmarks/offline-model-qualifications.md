@@ -115,3 +115,27 @@ and exact runtime pins were rechecked. These are 21 scoped receipts across
 requested successes, not arbitrary agent control or live tool execution.
 Planning and evaluation receipts are additional candidate configurations
 where other scoped models already passed.
+
+The focused native-thinking reasoning/coding campaign on 24 December earned
+Nemotron 3 Nano 4B's scoped medium reasoning qualification: 12/12 disjoint
+screen, 109/110 qualification (95.0294% Wilson lower bound). The exact prior
+model artifact and execution pin, four source hashes, and unique complete
+dispatch/terminal case identities were rechecked and the journal was regraded
+without inference. The medium reasoning fixture is limited to exact arithmetic,
+ordering and capacity/remainder computations, not unrestricted reasoning.
+This adds a new covered cell: 22 scoped records across 17/30 cells, 13 gaps.
+Difficult reasoning and medium coding failed screening (10/12 each) and were
+not qualified.
+
+The extended local-thinking budget (Qwen3.5 4B Q4_K_M, native thinking,
+8192 context and 4096 generated-token cap, explicit CUDA, two CPU threads,
+seed 839, temperature 0) earned a second medium reasoning candidate with
+110/110 on the untouched qualification horizon (96.6256% lower bound).
+The 12/12 screening responses were retained from the earlier exact-budget
+experiment and regraded, not regenerated. The complete qualification journal
+and all five source hashes were verified. Medium coding (22/24) and research
+(14/24) stopped below the fixed qualification gate. The cap remains bounded
+to 4096 for native local Ollama benchmark targets; other backends retain the
+2048 cap. This is a scoped synthetic arithmetic/ordering reasoning receipt,
+not an unrestricted reasoning or live deployment grant.
+23 scoped records now cover 17/30 cells, leaving 13 gaps.

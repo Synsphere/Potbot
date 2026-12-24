@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_twenty_one_records_without_installation(self):
-        self.assertEqual(len(self.records), 21)
+    def test_bundled_twenty_three_records_without_installation(self):
+        self.assertEqual(len(self.records), 23)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -44,13 +44,16 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("steering", "standard", 110),
                 ("steering", "complex", 53),
                 ("evaluation", "simple", 562),
+                ("reasoning", "standard", 109),
+                ("reasoning", "standard", 110),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
 
     def test_qwen_profiles_are_distinct_scoped_receipts(self):
         qwen = [
-            r for r in self.records
+            r
+            for r in self.records
             if r["model"] == "qwen3.5:4b-q4_K_M" and r["role"] == "evaluation"
         ]
         self.assertEqual(len(qwen), 2)
@@ -71,15 +74,21 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.assertEqual(cell["live_admission"], "separate_required")
 
     def test_qwen_planning_qualifies_only_scoped_medium_and_complex(self):
-        planning = [r for r in self.records if r["role"] == "planning" and r["model"] == "qwen3.5:4b-q4_K_M"]
+        planning = [
+            r for r in self.records if r["role"] == "planning" and r["model"] == "qwen3.5:4b-q4_K_M"
+        ]
         self.assertEqual(len(planning), 2)
         self.assertEqual({r["specialization"] for r in planning}, {"planning:routing"})
         self.assertEqual(
             {r["difficulty"]: (r["passed"], r["case_count"]) for r in planning},
             {"standard": (109, 110), "complex": (53, 53)},
         )
-        self.assertTrue(all(r["runtime"]["io_profile"] == "qwen35-native-chat-v1" for r in planning))
-        cells = {c["difficulty"]: c for c in coverage(self.records)["cells"] if c["role"] == "planning"}
+        self.assertTrue(
+            all(r["runtime"]["io_profile"] == "qwen35-native-chat-v1" for r in planning)
+        )
+        cells = {
+            c["difficulty"]: c for c in coverage(self.records)["cells"] if c["role"] == "planning"
+        }
         for difficulty in ("simple", "standard", "complex"):
             self.assertEqual(cells[difficulty]["status"], "scoped_offline_qualification")
             self.assertEqual(cells[difficulty]["live_admission"], "separate_required")
@@ -100,15 +109,32 @@ class OfflineQualificationsTests(unittest.TestCase):
 
     def test_nemotron_reasoning_receipts_are_scoped(self):
         rows = [r for r in self.records if r["model"] == "nemotron-3-nano:4b-q4_K_M"]
-        self.assertEqual(len(rows), 10)
-        self.assertEqual({r["specialization"] for r in rows}, {"research:routing", "evaluation:routing", "planning:routing", "steering:routing"})
+        self.assertEqual(len(rows), 11)
+        self.assertEqual(
+            {r["specialization"] for r in rows},
+            {
+                "research:routing",
+                "evaluation:routing",
+                "planning:routing",
+                "steering:routing",
+                "reasoning:routing",
+            },
+        )
         self.assertEqual(
             {(r["role"], r["difficulty"]): r["passed"] for r in rows},
-            {("research", "complex"): 53, ("evaluation", "complex"): 52,
-             ("research", "simple"): 563, ("evaluation", "standard"): 109,
-             ("planning", "simple"): 563, ("planning", "standard"): 110,
-             ("steering", "simple"): 563, ("steering", "standard"): 110,
-             ("steering", "complex"): 53, ("evaluation", "simple"): 562},
+            {
+                ("research", "complex"): 53,
+                ("evaluation", "complex"): 52,
+                ("research", "simple"): 563,
+                ("evaluation", "standard"): 109,
+                ("planning", "simple"): 563,
+                ("planning", "standard"): 110,
+                ("steering", "simple"): 563,
+                ("steering", "standard"): 110,
+                ("steering", "complex"): 53,
+                ("evaluation", "simple"): 562,
+                ("reasoning", "standard"): 109,
+            },
         )
         self.assertEqual({r["runtime"]["io_profile"] for r in rows}, {"nemotron-native-chat-v1"})
         self.assertEqual(len({r["runtime"]["execution_pin"] for r in rows}), 1)
@@ -124,7 +150,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 21)
+        self.assertEqual(len(result["entries"]), 23)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -166,9 +192,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 16)
-        self.assertEqual(matrix["gaps"], 14)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 6, "complex": 5})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 17)
+        self.assertEqual(matrix["gaps"], 13)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 5, "complex": 5})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -183,8 +209,33 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 16)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 17)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )
         self.assertEqual(len(cell["qualifications"]), 2)
+
+    def test_extended_qwen_reasoning_exact_budget_and_distinct_candidate(self):
+        rows = [
+            r
+            for r in self.records
+            if r["model"] == "qwen3.5:4b-q4_K_M"
+            and r["role"] == "reasoning"
+            and r["difficulty"] == "standard"
+        ]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row["passed"], row["case_count"]), (110, 110))
+        self.assertEqual(row["runtime"]["target"]["max_output_tokens"], 4096)
+        self.assertEqual(row["runtime"]["io_profile"], "qwen35-native-chat-v1")
+        self.assertEqual(
+            row["runtime"]["execution_pin"],
+            "fbfedb483130336b1392c5cbeccc8a1515421718ff88eb2edefd0d217a0af15d",
+        )
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "reasoning" and c["difficulty"] == "standard"
+        )
+        self.assertEqual(len(cell["qualifications"]), 2)
+        self.assertEqual(cell["live_admission"], "separate_required")

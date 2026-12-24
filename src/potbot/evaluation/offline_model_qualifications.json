@@ -1075,6 +1075,114 @@
         "qualification/journal.jsonl": "e6f868b3ff9d417f6256f8e5e7f3ae3129a6fa54f27dcb7a6700c8e786ec64d7"
       },
       "recorded": "2026-12-24"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "reasoning",
+      "specialization": "reasoning:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206714,
+      "target": 0.95,
+      "suite_sha256": "6a8f08ffa973a39ebeea42db9aaeaa8ea569d8d18b5e44b2e00034292833aac7",
+      "evidence_sha256": "bc3bbe97843ee04f39550c3635bb327d907b8859421c3d9fa3bb3a60bfeb1e41",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "dee7c06742eb81140fcf7d4a3003d0ab0c84f0cea6ea1a2abf7464a2d52c9f93",
+        "screen/journal.jsonl": "0f1f979d3dc680c06bfae4629d5f8f5da1a93f3b1a17fdbf248603ffd6951beb",
+        "qualification/manifest.json": "c27b1eddf7cdd40b8cacf5af36c6caaac5d9690f0ed0bf34d650b9e046f31cb1",
+        "qualification/journal.jsonl": "9aaa97f907871b4fdffce3488843a74f02efbf7f6a5b08be3ce38170816e8426"
+      },
+      "recorded": "2026-12-24"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "reasoning",
+      "specialization": "reasoning:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic routing probe qualification for exact extended local thinking budget",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "86d058125a41f26dfd5f9677c8feaa439e41df16c113a352fe384800f2a2cee7",
+      "evidence_sha256": "1cedbd55278afcfe5438e40a6edf30f54297766ffa7237799d26508f297ed4e3",
+      "runtime": {
+        "target": {
+          "id": "gpu-qwen35-4b-q4_K_M-extended",
+          "model": "qwen3.5:4b-q4_K_M",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11455/api",
+          "max_output_tokens": 4096,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "qwen35-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "fbfedb483130336b1392c5cbeccc8a1515421718ff88eb2edefd0d217a0af15d",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Scope is the exact synthetic routing fixture and extended local runtime, not unrestricted production competence.",
+        "Screen is regraded actual retained run295 evidence, not a second inference or live deployment grant.",
+        "Live identity, policy, authorization and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen-manifest.json": "bb07d4abf4eb98da5555c945de86884acd8ae776f4a5fbc952afa2a2757ebc76",
+        "screen-journal.jsonl": "3acc9d4efcc028d448fcd6e5f76bdee7a11667acd097581a667baa08dd2e408c",
+        "execution-settings.json": "29226a4068c6d675385d0be8739e272fdc7d7907cecc007bba3d65dd2f06fd08",
+        "reasoning/qualification/manifest.json": "ba5c285795b923ae40d6af66e07ef560bedf2900fbcdda1f421848243fbea2d7",
+        "reasoning/qualification/journal.jsonl": "d1d4ef9e91044e9ec8f23acb449cac1e8dc051e861834db5dda5b40c7e440eaa"
+      },
+      "recorded": "2026-12-24"
     }
   ]
 }
