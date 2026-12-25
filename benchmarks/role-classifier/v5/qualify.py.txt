@@ -1,0 +1,59 @@
+"""Frozen independent medium classification for two trained lexical specialists."""
+import hashlib,json,os,random,re,time
+from pathlib import Path
+import numpy as np
+import scipy.sparse as sp
+import sklearn
+from sklearn.feature_extraction.text import TfidfVectorizer
+root=Path(__file__).resolve().parent
+base=root.parent/'linear-role-specialist-v4-development-20261225'
+v3=root.parent/'linear-role-specialist-v5-development-20261225'
+def load(p):return [x.split('|',1) for x in p.read_text().splitlines()]
+items=load(root/'authored-intents.txt');train=load(v3/'train-combined.txt');dev=load(v3/'complex-dev.txt')
+assert len(items)==len({t for k,t in items})==122
+assert not {t for k,t in items}&{t for k,t in train+dev}
+random.Random(202612250654).shuffle(items)
+cases=[dict(id=f'linear-role-medium-holdout-v3-{"screen" if i<12 else "qualification"}-{i:04d}',split='screen' if i<12 else 'qualification',text=t,expected=k) for i,(k,t) in enumerate(items)]
+def tail(s):
+ parts=re.split(r'(?<=[.!?;])\s+',s)
+ return ' '.join(parts[1:]) if len(parts)>1 else s
+def decode(d):
+ raw=(d/'linear-role-specialist.json').read_bytes()
+ spec=json.loads(raw);assert hashlib.sha256(raw).hexdigest()==json.loads((d/'report.json').read_bytes())['model_sha256']
+ vecs=[]
+ for i,x in enumerate(spec['vectorizers']):
+  v=TfidfVectorizer(vocabulary=x['vocabulary'],analyzer=x['analyzer'],ngram_range=tuple(x['ngram_range']),sublinear_tf=True,strip_accents='unicode' if i==0 else None)
+  v.idf_=np.asarray(x['idf']);vecs.append(v)
+ return spec,vecs,hashlib.sha256(raw).hexdigest()
+def predict(spec,vecs,texts):
+ matrix=sp.hstack([v.transform(t) for v,t in zip(vecs,[texts,texts,[tail(x) for x in texts],[tail(x) for x in texts]])]).tocsr()
+ logits=matrix@np.asarray(spec['coefficients']).T+np.asarray(spec['intercept'])
+ assert np.isfinite(logits).all()
+ return logits
+arms={}
+for name,d in [('baseline',base),('augmented-v5',v3)]:
+ spec,vecs,sha=decode(d)
+ old=load(d/'complex-dev.txt');devlog=predict(spec,vecs,[s for l,s in old]);pred=[spec['labels'][int(i)] for i in np.argmax(devlog,axis=1)]
+ recorded=[json.loads(l)['predicted'] for l in (d/'results.jsonl').read_text().splitlines()]
+ assert pred==recorded,'serialized numeric model must reproduce recorded development predictions'
+ arms[name]=(spec,vecs,sha)
+manifest=dict(suite='linear-role-medium-holdout-v3',scope='Independent 122 authored immediate-request classification cases with prior workflow context; ten roles; no execution or difficulty estimation',cases=cases,models=[dict(name=n,model_sha256=a[2],training_manifest_sha256=hashlib.sha256(((base if n=='baseline' else v3)/'manifest.json').read_bytes()).hexdigest()) for n,a in arms.items()],runtime=dict(sklearn=sklearn.__version__,numpy=np.__version__,device='cpu',model='serialized sparse TF-IDF + logistic regression'),policy=dict(screen_horizon=12,screen_minimum=11,qualification_horizon=110,qualification_minimum=109,wilson_lower_target=.95))
+p=root/'manifest.json';assert not p.exists();p.write_text(json.dumps(manifest,indent=2))
+journal=root/'journal.jsonl';assert not journal.exists()
+results=[]
+for name,(spec,vecs,sha) in arms.items():
+ for c in cases:
+  start=time.monotonic()
+  logit=predict(spec,vecs,[c['text']])[0]
+  prediction=spec['labels'][int(np.argmax(logit))]
+  record=dict(model=name,case=c['id'],split=c['split'],expected=c['expected'],predicted=prediction,passed=prediction==c['expected'],logits=logit.tolist(),elapsed_s=time.monotonic()-start,input_sha256=hashlib.sha256(c['text'].encode()).hexdigest(),model_sha256=sha)
+  with journal.open('a') as f:
+   f.write(json.dumps(record,separators=(',',':'),allow_nan=False)+'\n');f.flush();os.fsync(f.fileno())
+  results.append(record)
+report=[]
+for name in arms:
+ for split in ('screen','qualification'):
+  r=[x for x in results if x['model']==name and x['split']==split]
+  report.append(dict(model=name,split=split,scored=len(r),passed=sum(x['passed'] for x in r),horizon=12 if split=='screen' else 110,meets_gate=sum(x['passed'] for x in r)>=(11 if split=='screen' else 109)))
+(root/'report.json').write_text(json.dumps(report,indent=2))
+print(json.dumps(report,indent=2))

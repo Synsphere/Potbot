@@ -1,0 +1,47 @@
+"""Development-only supervised lightweight router, disjoint medium and complex cases."""
+import hashlib,json,time,re,os
+from pathlib import Path
+import numpy as np
+import scipy.sparse as sp
+import sklearn
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+root=Path(__file__).resolve().parent
+train_path=root/'train-combined.txt'
+test_path=root/'complex-dev.txt'
+def load(p):
+ return [x.split('|',1) for x in p.read_text().splitlines()]
+train=load(train_path);test=load(test_path)
+assert len(train)==639 and len(test)==65 and not {x[1] for x in train}&{x[1] for x in test}
+labels=sorted({x[0] for x in train});assert set(labels)=={x[0] for x in test}
+# Immediate request is often the final clause, but full context remains available.
+def tail(s):
+ parts=re.split(r'(?<=[.!?;])\s+',s)
+ return ' '.join(parts[1:]) if len(parts)>1 else s
+def features(s):
+ return [s,tail(s)]
+manifest=dict(development_only=True,scope='Supervised classifier on 639 previously generated and newly authored contrastive training prompts; evaluated on distinct but previously exercised 65 complex prompts. Neither set is new qualification.',train_sha256=hashlib.sha256(train_path.read_bytes()).hexdigest(),test_sha256=hashlib.sha256(test_path.read_bytes()).hexdigest(),train_count=len(train),validation_count=len(test),labels=labels,config=dict(word_ngrams=[1,2],char_ngrams=[3,5],tail_weight=1,regularization_C=10,class_weight="balanced",seed=839,max_iter=2000),versions=dict(sklearn=sklearn.__version__,numpy=np.__version__))
+(root/'manifest.json').write_text(json.dumps(manifest,indent=2))
+texts=[s for _,s in train]
+word=TfidfVectorizer(ngram_range=(1,2),sublinear_tf=True,strip_accents='unicode',min_df=1)
+char=TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5),sublinear_tf=True,min_df=1)
+tail_word=TfidfVectorizer(ngram_range=(1,2),sublinear_tf=True,min_df=1)
+tail_char=TfidfVectorizer(analyzer='char_wb',ngram_range=(3,5),sublinear_tf=True,min_df=1)
+vecs=[word,char,tail_word,tail_char];inputs=[texts,texts,[tail(s) for s in texts],[tail(s) for s in texts]]
+X=sp.hstack([v.fit_transform(t) for v,t in zip(vecs,inputs)]).tocsr()
+m=LogisticRegression(C=10,class_weight="balanced",max_iter=2000,random_state=839)
+m.fit(X,[l for l,_ in train]); assert list(m.classes_)==labels
+z=[s for _,s in test]
+Z=sp.hstack([v.transform(t) for v,t in zip(vecs,[z,z,[tail(s) for s in z],[tail(s) for s in z]])]).tocsr()
+scores=m.predict_proba(Z);pred=m.predict(Z)
+# Export numeric weights and vocabulary only, no executable pickle.
+model=dict(config=manifest['config'],labels=labels,coefficients=m.coef_.tolist(),intercept=m.intercept_.tolist(),vectorizers=[dict(vocabulary=v.vocabulary_,idf=v.idf_.tolist(),analyzer=v.analyzer,ngram_range=v.ngram_range) for v in vecs])
+raw=json.dumps(model,separators=(',',':'),sort_keys=True).encode()
+(root/'linear-role-specialist.json').write_bytes(raw)
+with (root/'results.jsonl').open('w') as f:
+ for i,((expected,text),p,score) in enumerate(zip(test,pred,scores)):
+  f.write(json.dumps(dict(case=f'complex-dev-{i:04d}',expected=expected,predicted=p,passed=bool(p==expected),scores=score.tolist()),separators=(',',':'))+'\n')
+report=dict(development_only=True,train_count=len(train),scored=len(test),passed=sum(p==l for p,(l,_) in zip(pred,test)),qualified=False,model_sha256=hashlib.sha256(raw).hexdigest())
+report['passed']=int(report['passed'])
+(root/'report.json').write_text(json.dumps(report,indent=2))
+print(report)

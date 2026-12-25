@@ -245,3 +245,17 @@ frozen cases, stopping on the second miss. Nemotron ran fully GPU-resident
 with median 2.246 seconds. This does not qualify classification of
 ambiguous requests or difficulty estimation; live admission remains
 separate. 32 scoped receipts cover 25/30 cells, leaving five gaps.
+
+The trained Potbot linear role specialist v5 passed medium immediate-intent
+classification: 12/12 screening, 109/110 on an entirely fresh,
+independent qualification set (95.0294% Wilson lower confidence bound).
+Its predecessor scored 106/110 on those identical cases. The frozen
+CPU checkpoint uses word/character TF-IDF and logistic regression, trained
+on 639 authored synthetic requests; it does not generate or execute
+answers. The one failure confused a numerical reasoning request with
+planning. Median observed classification time was 0.019s.
+The [checkpoint and exact evidence](../../benchmarks/role-classifier/v5/)
+can be checked with its verifier using the recorded dependencies.
+The 122 qualification cases are retired for future independent
+qualification. No deployment is automatically activated. There are now
+33 scoped records covering 26/30 cells, with four gaps remaining.

@@ -1,0 +1,122 @@
+reasoning|The bake schedule is already decided. We bought 5 packets of 16 and need to set aside 13 for later; how many are available now?
+reasoning|A and B can't both be true; B is false, but we have no further assumptions. Does A have to be true?
+reasoning|Here are the four recorded measurements 12, 8, 15 and 7. What is their median?
+reasoning|The records have been gathered. Convert the two provided UTC offsets and local clock readings to the actual elapsed duration.
+reasoning|If one trial takes 18 seconds and there are 24 sequential trials, how much time do the trials alone require? The test plan has already been written.
+reasoning|Determine the common difference from the given arithmetic progression and calculate its sixth term. No source-code changes are wanted.
+reasoning|The earlier answer concerned different inputs. Given the stated discount and fee, calculate the net amount for this new input.
+reasoning|Suppose every valid token is signed, and no unsigned token is accepted. What follows about a token known to be unsigned?
+reasoning|We have the measured doubles and singles counts. Derive the total number of objects represented by those counts.
+reasoning|The observations have already been recorded: 6, 9, 14 and 20. Calculate their range and mean.
+reasoning|The workflow architecture has been decided. Find the expected number of losses from the given event count and failure probability.
+reasoning|From the supplied relative-size statements, determine whether item B can be larger than item D without contradicting them.
+coding|Can you implement the conversion routine now? The approved format is a map from IDs to the corresponding record.
+coding|The problem is that this handler accepts multiple entries for the same key. Change the actual implementation to reject duplicates.
+coding|The expected result is documented in the test. Provide the corrected code that handles a missing optional property.
+coding|We're done with planning. Add a function for grouping adjacent records by the chosen key.
+coding|Replace the current parser's unsupported exception type with the declared error class throughout its source.
+coding|The spec says to retain existing fields. Implement the model serializer so new fields are omitted when unset and existing values are preserved.
+coding|The task is to write an automated unit test that covers the missing edge case, not to explain the current output.
+coding|This code should read chunks until the expected byte count is reached. Correct the loop so it handles empty reads properly.
+coding|The proposed UI behavior has been approved. Add the actual event listener to support escape-key cancellation.
+coding|Implement the database query using the agreed filtering conditions and a parameterized statement.
+coding|The diagnosis points to inconsistent index adjustment. Show a repaired function using the exact expected index convention.
+coding|Please modify the executable source so it records a terminal receipt only after the write has succeeded.
+evaluation|The new submission must meet our four explicit requirements. Check the delivered artifact against all four and return the individual judgements.
+evaluation|The source and output are both present. Assess whether the converted text retained every critical detail and introduced nothing unsupported.
+evaluation|Three candidate answers are supplied, with known ground truth. Score each for factual accuracy and formatting, without providing a replacement answer.
+evaluation|Could you review this implementation against the contractual acceptance tests and indicate which are satisfied?
+evaluation|The user has already approved the design. Rate the finished mockup against that design's listed accessibility controls.
+evaluation|The reference table gives the expected values. Assess the produced measurement report for agreement within the stated tolerance.
+evaluation|The draft recommendations are submitted for review. Identify which claims meet the evidence standard and which require more support.
+evaluation|Review the submitted transcript against the reference transcript and mark any omitted or altered segments.
+evaluation|Before publication, check the final report against the required checklist and note whether each requirement is met.
+evaluation|The proposed policy update is available. Assess its compliance with the supplied existing policy criteria, rather than editing it.
+evaluation|Use the rubric to score both summaries separately for coherence, coverage and absence of invented material.
+evaluation|The translated output contains all sections. Judge the accuracy of each section against the given original, and give an assessment.
+research|The team knows the adapter name but not how its official interface behaves. Locate the current primary documentation and summarize the relevant behavior.
+research|Could you find the original release notes for the named versions and establish when the required feature first appeared?
+research|The reference list provides three papers by title. Find the original publications and summarize their comparative methods.
+research|We have the candidate model IDs; find the official model cards and synthesize the evidence about their supported languages.
+research|The user chose a region and time period. Obtain authoritative public statistics for those parameters and summarize the trends.
+research|The old answer references a regulation but doesn't contain its wording. Locate the official text and explain what it says about the question.
+research|We copied the product codes but need to establish compatibility. Find the manufacturers' original documentation and summarize the supported configurations.
+research|The new issue has an uncertain upstream dependency. Consult its project documentation and release history to identify the relevant documented changes.
+research|The draft gives a disputed historical claim. Seek primary sources and summarize whether they substantiate it.
+research|The search tool is already configured. Acquire actual supporting sources for the question and synthesize what they report.
+research|The supplied table doesn't mention the requested behavior. Find authoritative external published evidence establishing it.
+research|The service selection is done. Research the official operational limitations of the selected service and summarize the documented constraints.
+extraction|This is the selected invoice. Return the printed account reference, billed amount and applicable tax from it, with no calculation.
+extraction|From the exact attached log, copy its recorded message ID and finish code to the response fields.
+extraction|The provided product page excerpt includes the stated color, material and dimensions. Return those fields as written.
+extraction|The user supplied a bibliography entry. Copy the printed article title, author and journal, rather than searching for the publication.
+extraction|The record contains the reported start and end timestamps. Transcribe both exact timestamps without computing elapsed time.
+extraction|The report has an entry for the chosen device. Return its recorded serial, status and owner from that row only.
+extraction|The provided quote has the relevant figures. Return the stated subtotal, tax amount and total as three fields.
+extraction|The current source is a printed inventory entry. Copy the recorded warehouse code and quantity directly.
+extraction|The designated contract page is supplied. Extract the named effective date and notice period verbatim.
+extraction|The results already include the evaluation score. Return the printed score and case reference, not a fresh evaluation.
+extraction|The requirements table contains both an identifier and a text field. Copy those literal values for the selected requirement.
+extraction|The uploaded record has the relevant phone-neutral contact reference and appointment identifier. Return the two explicit fields.
+planning|All the requirements have been gathered and no implementation has begun. Organize the forthcoming work into milestones ordered by dependency.
+planning|We have the resource limits, preferred deadline and team availability. Create the plan for the new experiment campaign.
+planning|The user chose the concept. Lay out the preparation, delivery and review steps needed before the agreed launch date.
+planning|There is no current render job. Decide how the upcoming generation, review and editing stages should be arranged.
+planning|The previous cycle has ended; set the next sequence of benchmarks so their dependencies and resource needs are satisfied.
+planning|The new interface design is settled. Break its future implementation into stages with verification milestones.
+planning|The timeline needs to be established before any commitments. Arrange the proposed activities around their given prerequisites.
+planning|We already have the required list of capabilities. Design the multi-step process that will use them in the necessary order.
+planning|The goal and constraints are known. Create a practical schedule for the remaining work that has yet to begin.
+planning|The archive has been prepared. Plan a future handoff that includes a verification stage and a review window.
+planning|The product requirements have passed review. Decide the forthcoming migration stages with an appropriate rollback preparation step.
+planning|Our next set of tests is defined but not running. Organize its order, budget and the points where results should be reviewed.
+steering|The current request has a dispatch receipt but no confirmed terminal outcome. Under the existing rules, decide whether to wait or send another request.
+steering|Our build is actually running, and the output was last updated a minute ago. Use that live evidence and the established timeout rule to determine its next disposition.
+steering|The queue has reached a failed case. Check the present terminal state against the documented stop condition and decide if it should continue.
+steering|A worker is paused because available memory is below the admitted threshold. Use the observed current resources to determine if the existing guard allows it to resume.
+steering|The current upload has a progress receipt but no finished acknowledgement. Determine the safe next disposition using that actual state.
+steering|The deployment has completed one stage and another is in flight. Reconcile the confirmed receipts to determine if the workflow may progress.
+steering|The active render was supposed to produce a checkpoint by now. Compare the actual outputs with its current deadline and decide whether to wait or recover.
+steering|The last attempt issued a transport timeout. Reconcile its existing receipt before deciding whether another attempt would be permissible.
+steering|The current benchmark runner has exited. From its recorded status and result ledger, decide whether it is complete or blocked.
+steering|The operation's end result was eventually confirmed. Apply the existing continuation rule to decide whether the waiting workflow may advance.
+steering|The worker produced a new result after a long delay. Use the confirmed progress rather than a new plan to decide whether it is still running normally.
+steering|Our task is already under execution and has a fixed retry budget. Determine whether the recorded failures have exhausted it.
+tool_selection|The next required step retrieves a stored checksum. Choose one authorized capability that exposes the checksum for the given record ID, without invoking it.
+tool_selection|The task currently calls for reading a historic file revision. Identify the permitted connector in the registry that provides version history.
+tool_selection|The source to search has already been specified. Select the approved search capability that covers it; do not initiate the search.
+tool_selection|The intended action is validation of a particular format. Select the available capability supporting the specified variant, rather than running validation.
+tool_selection|The request requires the two recorded values through one read-only query. Identify the permitted tool that supplies both fields.
+tool_selection|We need the registry identifier for a parser capable of accepting the input format. Choose the matching available tool.
+tool_selection|The desired next operation reads an archived message using its stored reference. Select the authorized retrieval connector, not a messaging operation.
+tool_selection|The lookup should not change any state. Choose the offered read-only endpoint that supports the requested historical record.
+tool_selection|The workflow goal and next step are fixed. Identify which registry entry can read the specified public documentation.
+tool_selection|The required metadata exists on an authorized backend. Select the tool description matching the requested read-only metadata query.
+tool_selection|A subsequent stage needs to inspect a file's declared schema. Choose the permitted inspection capability without making a call.
+tool_selection|The user has granted access to one connector. Select the available approved operation for the specified retrieval using the presented tool descriptions.
+adjudication|The two independent answers disagree about the result of the same calculation. Resolve them using the original data and return the correct final result.
+adjudication|The branch responses propose two incompatible interpretations of the same paragraph. Compare both against the exact source and produce the correct interpretation.
+adjudication|The candidate outputs each cover only a portion of the required solution. Use both and the original request to construct the complete final answer.
+adjudication|The two proposed schedules violate different original constraints. Reconcile them and provide a schedule that satisfies all of the stated constraints.
+adjudication|The competing explanations cannot both be right. Resolve their differences from the premises and provide the supported final explanation.
+adjudication|Both branch answers have been scored already. Combine the correct pieces and fix any remaining errors to give a single final response.
+adjudication|The parallel translations disagree on the sense of a phrase. Use the source text to reconcile their interpretations into one accurate translation.
+adjudication|The two drafted answers share an unsupported assumption. Correct both using the supplied original evidence and return one defensible conclusion.
+adjudication|The alternatives compute the same requested metric with different rounding rules. Check the original instruction and deliver the single correct metric.
+adjudication|Two proposed policy readings disagree on an exception. Derive the actual exception from the supplied source and produce one corrected final answer.
+adjudication|The branches selected different records for the same requested condition. Reconcile both alternatives against the provided records and return the correct record.
+adjudication|Their candidate answers include contradictions and omissions. Use the original question and evidence to resolve them and provide the completed answer.
+classification|The entries have been collected; assign each one an incident-type label according to the categories the user supplied.
+classification|The texts are all given below. Map each to the named subject categories, without answering or evaluating it.
+classification|The supplied photos are represented by textual descriptions. Assign each to the stated inventory-type label.
+classification|This list contains messages with different purposes. Give each the defined purpose tag.
+classification|The original documents have been obtained. Assign each source the corresponding publication-type category.
+classification|The examples include values and descriptions. Label the examples by the category definitions rather than computing their values.
+classification|The prepared issue reports already contain the necessary facts. Categorize each using the provided topic labels.
+classification|The user has a defined taxonomy of feedback themes. Assign every supplied comment to one theme.
+classification|All rows were extracted from the source. Label each one with the category that fits its description according to the supplied rules.
+classification|The descriptions of possible tasks are provided. Assign a domain label to each without undertaking the tasks.
+classification|The named classes refer to document types. Classify the supplied document descriptions by those definitions.
+classification|Each stated event belongs to one of the listed categories. Choose the category labels using the event descriptions, without taking any action.
+planning|The future project has a fixed deadline and dependencies. Set an ordered plan for the remaining deliverables before work begins.
+steering|The already-running task now reports a terminal failure. Decide its next disposition using its verified status and the existing retry policy.

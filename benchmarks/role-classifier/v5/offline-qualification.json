@@ -1,0 +1,65 @@
+{
+  "schema": "potbot-offline-qualification-catalogue-v1",
+  "entries": [
+    {
+      "model": "potbot-linear-role-specialist-v5",
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "8f9400ff8027cab15524242a7517f0e6b7a4f73ba1528eb995356a7a23bb717d",
+        "revision": "427ce479d5615f5b579d3e070e06db9e7736b223"
+      },
+      "role": "classification",
+      "specialization": "classification:trained-immediate-intent-v5",
+      "difficulty": "standard",
+      "scope": "Explicit immediate workflow-node specialization with competing preceding context under ten known role labels; numeric TF-IDF + logistic regression checkpoint, CPU execution; no task execution or difficulty estimation.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206696,
+      "target": 0.95,
+      "suite_sha256": "326ab12a3eafd2eef7b5084e1e32f607f1ece7e78b970c6593db7629466a28bd",
+      "evidence_sha256": "8ed61445054326d67a879212914c42e303f7d2d0e0f55cabc168fbcadc34d2e7",
+      "runtime": {
+        "target": {
+          "id": "cpu-potbot-linear-role-specialist-v5",
+          "model": "potbot-linear-role-specialist-v5",
+          "backend": "local_lexical_classifier_v1",
+          "roles": [
+            "classification"
+          ],
+          "revision": "427ce479d5615f5b579d3e070e06db9e7736b223",
+          "provider": null,
+          "device": "cpu"
+        },
+        "device": "cpu",
+        "io_profile": "linear-role-specialist-v5",
+        "fixture": "linear-role-medium-holdout-v3",
+        "execution_pin": "e7f233c136e98cb208198e3e791d110eb8cc260ac8feb18f2049c0b9975c215e",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Training, development and final independent holdout exact prompt identities disjoint; 639 supervised training examples, 65 separate reused development cases, 12/12 screening and 109/110 qualification. Prior v4 scored 106/110 on the identical fresh holdout.",
+        "One error confused mathematical reasoning with planning. Only the exact checkpoint, preprocessing and ten-role taxonomy qualify, not arbitrary ambiguous prompts or difficulty estimation.",
+        "The reusable numeric checkpoint and verification code are supplied; this offline receipt alone does not register a live deployment, grant access or promote any route."
+      ],
+      "source_sha256": {
+        "complex-dev.txt": "5a140760eb6ed6eb0dcc55e24736d5c2fddf43538618c525e157fd0d4bcdf9d7",
+        "verify_checkpoint.py": "796a347a22b0cdd12465a1112ab133540178686d5fe8f6a8f069a1f76462f210",
+        "authored-intents.txt": "d1571dbdc33b97dcf271bb5e9897456fd3ed37cf8c5ac328a54ec634337a49aa",
+        "train.py.txt": "101af8e5190567bf2919ecb7d5c750ae3bfd7de80c636ca63ce0855a04044583",
+        "holdout-journal.jsonl": "d938edb72882e0c620b665456e06aede602fe8ddc59fdce7f0c4d470f05c75ce",
+        "evidence.json": "9333b134f0ac335550dcde5f83a646d4af5a195872956a4b8b5b1bd2987c54f2",
+        "training-report.json": "6e1779b74d1f17bd0b73440a3b579d92686d7c1b513ea4735d3901e6d732a0b9",
+        "checkpoint.json.gz": "7a1744429cb6e86bd699acd85cc8cec0c6b790d634336c9c07114da4d81bc5ea",
+        "training-results.jsonl": "f71527b4d6eb112ce7bbb37ebb68c0ec47fb1e7d8ed67d9bd325b47b696782bf",
+        "qualify.py.txt": "7f23bcb7f335d1f1444d132ec964359b46b937344398a0d77175a8bd793a12dc",
+        "training-manifest.json": "875436f6d0cd8f7ce9a619888987c5582263a86dd3077875808c51028448f9f3",
+        "train-combined.txt": "3ba1734a393b72b44ae3333e2c87a1f1b9b526acf15760a4167dd33ee7459546",
+        "holdout-manifest.json": "405cc2956645c63d8dbafbc6f056d26121926e230c4e95d4e29c05f096d6cd3a",
+        "holdout-report.json": "216462f3251f016ce43ebc5ab17ce24ec3b2d0d7bc9ea1377241783003d1803a"
+      },
+      "recorded": "2026-12-25"
+    }
+  ]
+}

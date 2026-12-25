@@ -68224,9 +68224,20 @@
           ]
         },
         {
-          "locator": "line:207-239",
-          "sha256": "006dd1244205e2113fa89f72c1fc7ca19e3f75fbae7cd023cf4eb84a66ba0941",
+          "locator": "line:207-240",
+          "sha256": "a13dfe88cfb430c60b2a40c1db9ba8929ab92d0b1a46c789dfbf3dec7d63a7f9",
           "excerpt": "## Repository benchmark evidence snapshot, 25 December 2026\n\nThe [snapshot metadata](../../benchmarks/evidence/2026-12-25/snapshot.json),\n[run index](../../benc",
+          "families": [
+            "evaluation",
+            "models",
+            "training",
+            "reasoning"
+          ]
+        },
+        {
+          "locator": "line:241-260",
+          "sha256": "c90e03ca6020e55cf140386bb6b62e0046601fcc0b60ae7786629c8962030097",
+          "excerpt": "## Supplemental cloud benchmark and training evidence, 25 December 2026\n\nThe [cloud snapshot](../../benchmarks/evidence/2026-12-25-cloud/snapshot.json),\n[run in",
           "families": [
             "evaluation",
             "models",
@@ -68235,7 +68246,7 @@
           ]
         }
       ],
-      "sha256": "1ebf03ecef3b4889c04a35e4d833a56156658f0748992bba57f6800612a615f1"
+      "sha256": "887e2f018933be7e22824239728f45e605bb07e5d711c5ef85a2be5e936029c0"
     },
     {
       "path": "docs/benchmarks/media/evidence-v3-research-comparison-2026-11-29.png",
@@ -68323,8 +68334,8 @@
       "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use.",
       "narrative": [
         {
-          "locator": "line:1-247",
-          "sha256": "50f38d11363eda63d17d1259f5e9a57ea1b4e9e729cecc48a9e8dd6fa4e702ec",
+          "locator": "line:1-261",
+          "sha256": "5fb55a6a58198a6c5396b82b381d382b5846722ae99525ec30c57bba60c4ee3f",
           "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
           "families": [
             "evaluation",
@@ -68332,7 +68343,7 @@
           ]
         }
       ],
-      "sha256": "d108256fed408f10bbea315a2d63402ab469174dd6749462eac9e0881b6159b8"
+      "sha256": "16a3352ce4976a11f384e3f1948b2596125dfc781a5640100ab975e7f0b49876"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

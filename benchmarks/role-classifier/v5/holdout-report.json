@@ -1,0 +1,34 @@
+[
+  {
+    "model": "baseline",
+    "split": "screen",
+    "scored": 12,
+    "passed": 12,
+    "horizon": 12,
+    "meets_gate": true
+  },
+  {
+    "model": "baseline",
+    "split": "qualification",
+    "scored": 110,
+    "passed": 106,
+    "horizon": 110,
+    "meets_gate": false
+  },
+  {
+    "model": "augmented-v5",
+    "split": "screen",
+    "scored": 12,
+    "passed": 12,
+    "horizon": 12,
+    "meets_gate": true
+  },
+  {
+    "model": "augmented-v5",
+    "split": "qualification",
+    "scored": 110,
+    "passed": 109,
+    "horizon": 110,
+    "meets_gate": true
+  }
+]

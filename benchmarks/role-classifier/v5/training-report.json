@@ -1,0 +1,8 @@
+{
+  "development_only": true,
+  "train_count": 639,
+  "scored": 65,
+  "passed": 65,
+  "qualified": false,
+  "model_sha256": "8f9400ff8027cab15524242a7517f0e6b7a4f73ba1528eb995356a7a23bb717d"
+}

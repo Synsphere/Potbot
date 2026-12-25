@@ -1,0 +1,65 @@
+reasoning|Two candidate schedules were discarded after the database migration. Using the new capacity figure and stated throughput limits, calculate the earliest feasible completion time; don't rank the old schedules or write another plan.
+reasoning|A reviewer and developer disagree about implementation, but that issue is settled. From the given graph edges, determine whether a path from node X to node Y exists after removing one edge.
+reasoning|We already collected the receipts and validated the amount column. Work out how many of the recorded units can be covered by the remaining budget, accounting for fixed overhead.
+reasoning|The classifier labeled this a packing problem and the planner suggested next steps. With the supplied item dimensions, establish the minimum number of boxes under the stated constraints.
+reasoning|Do not inspect the source code or propose a patch. Derive the probability of both independent checks succeeding from their given failure probabilities.
+reasoning|The project has a completed risk assessment and a proposed timeline. Given the integer resource constraints, solve for the maximum number of concurrent tasks.
+reasoning|Ignore the draft answers from the two earlier models; they relate to a different instance. For this new truth table, determine whether the expression is satisfiable.
+coding|The test report already identifies the failing paths and the desired behavior is approved. Implement the actual Python change that preserves idempotency on retries; no more grading or planning.
+coding|We have the research sources and architecture proposal. Write the SQL migration that adds a unique index without rejecting the existing null records.
+coding|Two patch proposals were rejected and the chosen design is documented. Produce the JavaScript function implementing that design, including the required return contract.
+coding|The API tool and permission have already been selected; no live request is needed. Fix the executable request-construction code so headers are normalized once.
+coding|The benchmark found the ordering problem and its cause. Write the unit test that reproduces it and asserts the expected corrected result.
+coding|No need to calculate the forecast or choose a model yet. Implement the stable sorting comparator for records whose timestamps are absent or equal.
+coding|The current step isn't to decide whether to resume the run. Change the checkpoint reader's source code to reject incomplete terminal records.
+evaluation|Two model responses are available and neither should be turned into a final response. Score each separately against the supplied rubric for factual support, omissions and invalid format.
+evaluation|The project plan has been accepted and the code is already written. Review the diff against the specified acceptance criteria and report which criteria pass, without editing it.
+evaluation|The fork will join later. At this node, independently grade each proposed answer for whether its citations support every claim; do not synthesize an answer.
+evaluation|The spreadsheet calculation and reference result are complete. Compare the observed output with the permitted numerical tolerance and give a pass/fail assessment, no recalculation.
+evaluation|The crawler already collected the articles. Assess the quality of each source against the explicit authority and date requirements, not a summary of their findings.
+evaluation|The instruction asks for a correction later, but the present output is a table scoring the existing translation against terminology and completeness criteria.
+evaluation|Do not choose a replacement supplier; that is a future node. Judge the current supplier's evidence against the SLA rubric and report each criterion.
+research|There are already two proposed answers and a score sheet, but the missing evidence has not been gathered. Find authoritative sources confirming the version's actual feature availability and summarize what they establish.
+research|We have an extracted list of citations, but not the cited documents. Locate the original reports and synthesize their evidence on the stated question, without grading the draft.
+research|The coding task is blocked because the library's exact documented behavior is unknown. Read the relevant public documentation and compare the documented alternatives; do not write code yet.
+research|The requested database fields are already extracted. Find independent publications establishing the historical background, then summarize their relevant findings.
+research|A decision tree is proposed but the underlying facts are disputed. Gather the official records needed to establish those facts and synthesize the evidence; do not choose a branch.
+research|We already know the search tool is permitted. The next deliverable is evidence from original manufacturers' specifications comparing the supported interfaces.
+extraction|The background explains why the costs matter, and an analysis node will calculate margins later. From the provided invoice, copy the recorded unit price, quantity and tax amount into the specified fields.
+extraction|A proposed correction is included as commentary only. Return the exact archived version ID, signature date and signer values from the supplied receipt, not any inferred values.
+extraction|The database query has already run and its output appears below. Copy the recorded expiry, issuer and identifier into the output schema; do not check them against current policy.
+extraction|The incident plan will be updated separately. From the given log excerpt, return only the explicitly recorded event timestamp, host and error code.
+extraction|Two reports disagree, but don't resolve the disagreement here. Copy the explicitly stated totals from each report to separate fields preserving source attribution.
+extraction|The research notes give several competing interpretations. Return the title, publication date and named authors exactly as printed in the supplied article header.
+planning|No work has started yet, though a benchmark and comparisons are already available. Arrange the upcoming migration, backup and verification steps respecting the dependencies and maintenance window.
+planning|The logs describe the completed previous deployment only. Design the next release sequence from the specified prerequisites, owners and deadlines; don't investigate the previous deployment.
+planning|The classifier has assigned the tasks to their categories. Create a prioritized dependency-aware schedule for the upcoming week, without running or monitoring any task.
+planning|An evaluator has rated the current mockups and the user has chosen one. Set out the future implementation and review milestones with their prerequisites.
+planning|The missing fields have been collected and the permitted tools are known. Work out an ordered plan that fits the available budget and deadlines; don't choose individual tools.
+planning|Neither of the earlier proposals is current; the objective has changed. Organize the new deliverables into an executable sequence with checkpoints and contingency steps, not a comparison of the discarded answers.
+steering|The workflow's queue and retry policy already exist. Read the recorded dispatch and terminal receipts and decide whether the ongoing job can advance or must wait for an uncertain response.
+steering|A future plan is documented, but one of its workers is running now. Use the worker's progress and last heartbeat to determine whether to continue waiting, stop, or restart the checkpointed run.
+steering|A code patch is approved but not requested here. Reconcile the current build's test and upload receipts to determine whether the in-progress release has actually reached its next stage.
+steering|We already chose the monitoring tool. Compare the ongoing render's expected current frame with the confirmed completed frame list and determine whether the job is stalled or progressing.
+steering|The proposed migration sequence is fixed. Given the current transaction receipts and partial progress, decide whether to resume safely at the next incomplete step or pause for resolution.
+steering|The prior model's response has a transport timeout but the dispatch receipt exists. Decide whether the live workflow should await confirmation, rather than inventing a result or retrying.
+tool_selection|The runner has not dispatched this step. From the presented capability registry, choose the permitted read-only endpoint that can return both required fields; don't call it or decide whether a previous job succeeded.
+tool_selection|The next workflow action is already specified as historical lookup. Select the matching authorised capability, rejecting unavailable alternatives, and return only its identifier.
+tool_selection|The source documents are ready and the intended extraction is specified. Pick the single installed parser capability that accepts the supplied format and is allowed for this record.
+tool_selection|The project plan already says validation comes next. Choose one permitted validator from the offered tool descriptions that supports the declared schema version; do not validate anything yet.
+tool_selection|A progress report suggests a new lookup, but there is no active dispatch to reconcile. Name the available authorized tool that can provide the requested observation without mutation.
+tool_selection|The results are supplied elsewhere; no analysis is requested here. Select the read-only ledger connector capable of retrieving the historical receipt, excluding connectors that only show current balances.
+adjudication|Two proposed answers to the same original problem disagree and neither is authoritative. Using both and the original constraints, return one correct final answer; do not just score their relative merits.
+adjudication|The rubric scores are already recorded. Combine the useful parts of the competing calculations, correct any unsupported assumptions, and produce the single final result for the original question.
+adjudication|Both independently generated responses claim the same conclusion but cite incompatible source passages. Reconcile them against the provided primary text and give the actual defensible answer, even if neither is right.
+adjudication|The fork has produced two inconsistent interpretations of the same policy excerpt. Resolve the conflict using the supplied wording and return the final interpretation for the user, not separate grades.
+adjudication|One candidate solution has the correct method but wrong number, while the other has an unsupported assumption. Use the original problem to resolve their disagreement and return one verified final answer.
+adjudication|Do not select a model or assign ratings. The two branch answers are both partially correct; synthesize one answer that satisfies the original request and explicitly fixes the contradictions.
+classification|The document contents and extracted dates are already available. Assign each supplied document to exactly one of the given retention categories using the category definitions, without choosing an action or validating retention.
+classification|The training exercise includes earlier performance scores, but the immediate deliverable is a label for each new support ticket from the supplied issue taxonomy, without answering any ticket.
+classification|We previously selected a tool to fetch the records. Now assign the provided records to the stated inventory types, returning only the named type for each.
+classification|The user doesn't want the code that implements this classifier. For this node, label the supplied messages as request, update, approval or cancellation according to the definitions.
+classification|The risk assessment was already performed and is context only here. Map each described event to the supplied incident categories; do not score its severity or choose a remedy.
+classification|The report has been extracted into a table. Assign the given transactions to the provided accounting categories using their stated definitions, without calculating new amounts or choosing future steps.
+steering|The plan calls for three confirmations before advancing, but only two corresponding action receipts have arrived. Determine whether the already-running workflow may move on or must wait; do not make a new plan.
+research|The recommendations in the two drafts are not yet to be judged. Locate the primary evidence on the relevant release dates and compatibility constraints and summarize the findings for the later decision.

@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_thirty_two_records_without_installation(self):
-        self.assertEqual(len(self.records), 32)
+    def test_bundled_thirty_three_records_without_installation(self):
+        self.assertEqual(len(self.records), 33)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -55,6 +55,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("tool_selection", "standard", 109),
                 ("tool_selection", "complex", 52),
                 ("classification", "complex", 52),
+                ("classification", "standard", 109),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -164,7 +165,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 32)
+        self.assertEqual(len(result["entries"]), 33)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -206,9 +207,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 25)
-        self.assertEqual(matrix["gaps"], 5)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 2, "complex": 0})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 26)
+        self.assertEqual(matrix["gaps"], 4)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 1, "complex": 0})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -223,7 +224,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 25)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 26)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )
@@ -409,5 +410,19 @@ class OfflineQualificationsTests(unittest.TestCase):
             c
             for c in coverage(self.records)["cells"]
             if c["role"] == "classification" and c["difficulty"] == "complex"
+        )
+        self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_trained_role_specialist_is_scoped_checkpoint(self):
+        row = next(r for r in self.records if r["model"] == "potbot-linear-role-specialist-v5")
+        self.assertEqual(
+            (row["role"], row["difficulty"], row["passed"], row["case_count"]),
+            ("classification", "standard", 109, 110),
+        )
+        self.assertEqual(row["artifact"]["kind"], "checkpoint")
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "classification" and c["difficulty"] == "standard"
         )
         self.assertEqual(cell["live_admission"], "separate_required")

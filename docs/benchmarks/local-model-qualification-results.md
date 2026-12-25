@@ -237,3 +237,24 @@ a new one from an explicitly authorized benchmark evidence directory:
 python scripts/archive_benchmark_evidence.py --verify --destination benchmarks/evidence/2026-12-25
 python scripts/archive_benchmark_evidence.py --source PATH --destination benchmarks/evidence/NEW-DATE
 ```
+
+## Supplemental cloud benchmark and training evidence, 25 December 2026
+
+The [cloud snapshot](../../benchmarks/evidence/2026-12-25-cloud/snapshot.json),
+[run index](../../benchmarks/evidence/2026-12-25-cloud/run-index.csv) and
+[compressed results](../../benchmarks/evidence/2026-12-25-cloud/results.jsonl.gz)
+preserve 50 structured source files and 3,376 source records from 17
+cloud benchmark or training groups. These include the prior NLI
+experiments, four zero-shot encoder comparisons, GLiClass and the
+supervised role-specialist training and independent evaluations.
+
+The medium role classifier progressed from 122 to 222, 282, 461 and 639
+synthetic training examples. Separate 65-case development results were
+62, 62, 64, 65 and 65 correct; these were not qualification evidence.
+On three newly authored 110-case medium qualification sets, the
+respective augmented checkpoints scored 105, 108 and 109. Only v5
+met the fixed-horizon confidence-bound threshold; the complete
+screening and exact checkpoint are in the scoped catalogue.
+Raw model outputs remain private; synthetic authored role-classifier
+training and validation data are included with the numeric checkpoint
+for reproducibility. Future qualification must use untouched cases.

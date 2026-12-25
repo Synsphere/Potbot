@@ -1,0 +1,39 @@
+{
+  "development_only": true,
+  "scope": "Supervised classifier on 639 previously generated and newly authored contrastive training prompts; evaluated on distinct but previously exercised 65 complex prompts. Neither set is new qualification.",
+  "train_sha256": "3ba1734a393b72b44ae3333e2c87a1f1b9b526acf15760a4167dd33ee7459546",
+  "test_sha256": "5a140760eb6ed6eb0dcc55e24736d5c2fddf43538618c525e157fd0d4bcdf9d7",
+  "train_count": 639,
+  "validation_count": 65,
+  "labels": [
+    "adjudication",
+    "classification",
+    "coding",
+    "evaluation",
+    "extraction",
+    "planning",
+    "reasoning",
+    "research",
+    "steering",
+    "tool_selection"
+  ],
+  "config": {
+    "word_ngrams": [
+      1,
+      2
+    ],
+    "char_ngrams": [
+      3,
+      5
+    ],
+    "tail_weight": 1,
+    "regularization_C": 10,
+    "class_weight": "balanced",
+    "seed": 839,
+    "max_iter": 2000
+  },
+  "versions": {
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5"
+  }
+}

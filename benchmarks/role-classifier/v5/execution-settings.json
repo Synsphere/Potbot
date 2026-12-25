@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "8f9400ff8027cab15524242a7517f0e6b7a4f73ba1528eb995356a7a23bb717d",
+  "checkpoint_revision": "427ce479d5615f5b579d3e070e06db9e7736b223",
+  "runtime": {
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "device": "cpu",
+    "model": "serialized sparse TF-IDF + logistic regression"
+  },
+  "io_profile": "linear-role-specialist-v5",
+  "checkpoint_format": "gzip JSON numeric coefficients/vocab/IDF",
+  "training_examples": 639,
+  "taxonomy": "potbot ten role labels",
+  "verifier_sha256": "796a347a22b0cdd12465a1112ab133540178686d5fe8f6a8f069a1f76462f210"
+}
