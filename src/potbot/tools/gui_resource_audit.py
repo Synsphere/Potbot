@@ -27,7 +27,7 @@ class GuiAuditHandle:
     """One checked process group; its outcome is never inferred from parent exit.
 
     command() registers TASKSTATS before the first child can spawn. started()
-    begins cgroup sampling immediately after launch. finish() audits every traced
+    confirms child cgroup entry and trace before advertising a running GUI. finish() audits every traced
     descendant and returns False on *any* missing kernel coverage, trace overflow,
     lost monitor, or unconfirmed process-tree shutdown. No audit raw data is
     returned through this interface.
@@ -71,13 +71,17 @@ class GuiAuditHandle:
                 or not 0 < pid < 2**31
             ):
                 raise InvalidInputError("GUI monitor start must match one spawned process")
+            self._session.start(pid, confirm_child=True)
             self._started = True
-            self._session.start(pid)
 
     @property
     def healthy(self) -> bool:
         with self._lock:
             return bool(self._started and self._finished is None and self._session.healthy)
+
+    def note_fence(self, reason: str) -> None:
+        with self._lock:
+            self._session.note_fence(reason)
 
     def finish(self, *, confirmed_stopped: bool) -> bool:
         """Finalize once; an unconfirmed parent can NEVER earn a clean receipt."""

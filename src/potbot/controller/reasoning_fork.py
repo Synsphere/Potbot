@@ -23,6 +23,7 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.agentic_model_bench import RoutingTargets, _wilson_lower
 from potbot.evaluation.routing_probes import sample_size
 from potbot.models.model_io_adapters import TEXT_ADAPTERS, compatible
+from potbot.models.providers.contracts import ProviderAPIError
 
 FORK_PROTOCOL = "potbot-two-model-adjudication/v1"
 ADJUDICATOR_INSTRUCTIONS = (
@@ -487,6 +488,13 @@ class ReasoningForkExecutor:
             node: ReasoningNode, identity: UUID, call: ForkCall, result: ForkReply | BaseException
         ) -> str | None:
             nonlocal failed, uncertain
+            if isinstance(result, ProviderAPIError) and result.dispatched is False:
+                self.store.finish_dispatch(actor, run_id, token, identity, outcome="not_started")
+                tree.confirm_not_started(
+                    node.id, "provider confirmed fork generation not submitted"
+                )
+                failed = True
+                return None
             if isinstance(result, BaseException):
                 self.store.finish_dispatch(actor, run_id, token, identity, outcome="indeterminate")
                 tree.confirm_indeterminate(node.id, "fork transport outcome uncertain")

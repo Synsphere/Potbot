@@ -278,6 +278,12 @@ def _profile_options(
     return options
 
 
+def ollama_output_budget(system: str, prompt: str, profile: LocalGenerationProfile | None) -> int:
+    """Conservative bound matching the wire validator; never modifies the prompt."""
+    context = profile.context_tokens if profile else CONTEXT_TOKENS
+    return max(0, context - 512 - len(system.encode("utf-8")) - len(prompt.encode("utf-8")))
+
+
 def ollama_cpu_chat_body(
     request: ProviderRequest,
     runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER,
@@ -286,11 +292,7 @@ def ollama_cpu_chat_body(
     """Build the generation payload shared by the workflow and its benchmark."""
     # UTF-8 bytes bound the candidate text conservatively. Keep headroom for
     # the pinned model's role formatting and requested completion.
-    context = profile.context_tokens if profile else CONTEXT_TOKENS
-    if (
-        len(request.prompt.encode()) + len(request.system.encode()) + request.max_output_tokens
-        > context - 512
-    ):
+    if request.max_output_tokens > ollama_output_budget(request.system, request.prompt, profile):
         raise ProviderAPIError("local_model_context_limit", dispatched=False)
     messages = [{"role": "user", "content": request.prompt}]
     if request.system:

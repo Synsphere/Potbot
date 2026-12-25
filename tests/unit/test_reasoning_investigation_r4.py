@@ -385,3 +385,61 @@ def test_specialist_node_routing_retries_completed_invalid_proposal(tmp_path):
     assert "critic" in selected and "synthesizer" in selected
     assert result.usage["total_tokens"] == len(calls) * 2
     assert result.invocations == len(calls)
+
+
+@pytest.mark.parametrize("failure", ["predispatch", "truncated"])
+def test_pinned_local_graph_context_and_confirmed_failure_fallback(tmp_path, failure):
+    from types import SimpleNamespace
+
+    from potbot.models.ollama_generation_profile import LocalGenerationProfile
+    from potbot.models.providers.contracts import ProviderAPIError
+
+    context = WorkspaceContext(uuid4(), uuid4())
+    profile = LocalGenerationProfile(4096, 1, None, False, 0, 1024, 120)
+    tiny = {"provider": "ollama", "model": "tiny"}
+    big = {"provider": "openai", "model": "big"}
+    engine = ReasoningInvestigator(
+        root=tmp_path, policy=SimpleNamespace(local_generation=lambda model: profile)
+    )
+    calls, streamed = [], []
+    measured = {"prompt_tokens": 8, "completion_tokens": 3, "total_tokens": 11}
+
+    def invoke(model, system, prompt, options, on_text, run_id, cancelled):
+        calls.append(model["model"])
+        if model == tiny:
+            assert options["max_output_tokens"] == min(
+                2048, 4096 - 512 - len(system.encode()) - len(prompt.encode())
+            )
+            assert options["max_output_tokens"] < 2048
+            if failure == "predispatch":
+                raise ProviderAPIError("local_model_context_limit", dispatched=False)
+            on_text("INVALID PARTIAL")
+            return "INVALID PARTIAL", measured, "length"
+        if "'hypotheses'" in system:
+            answer = PROPOSAL_A
+        elif "'evaluations'" in system:
+            answer = _critique_for(prompt)
+        else:
+            answer = "No independently admitted evidence was returned."
+        on_text(answer)
+        return answer, measured, "stop"
+
+    result = engine.run(
+        context=context,
+        run_id=uuid4().hex,
+        task="Investigate this " + "context " * 90,
+        system="",
+        models=[tiny],
+        options={"max_output_tokens": 2048},
+        invoke=invoke,
+        on_text=streamed.append,
+        emit=lambda *a, **k: None,
+        route_node=lambda role, payload: [tiny, big] if role == "hypothesis_generator" else [big],
+    )
+    assert calls[:2] == ["tiny", "big"]
+    assert result.invocations == len(calls) - (
+        calls.count("tiny") if failure == "predispatch" else 0
+    )
+    assert result.usage["total_tokens"] == result.invocations * 11
+    assert streamed == [result.text]
+    assert "INVALID PARTIAL" not in "".join(streamed)

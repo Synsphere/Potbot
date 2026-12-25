@@ -39,7 +39,10 @@ from potbot.controller.reasoning_temporal import TemporalSteeringController
 from potbot.controller.reasoning_tree import ReasoningTree, fork_slots
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import content_hash
+from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.prompt_compiler import ReasoningRole, compile_reasoning_prompt
+from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER, ProviderAPIError
+from potbot.models.providers.ollama_cpu import ollama_output_budget
 from potbot.tools.temporary import create_directory
 
 SearchChannel = Literal["external_libraries", "external_tools", "internal_workflows"]
@@ -321,6 +324,7 @@ class ReasoningInvestigator:
         state_store: PostgresReasoningStore | None = None,
         steering_inbox: Any | None = None,
         budget_journal: ReasoningBudgetJournal | None = None,
+        policy: HostedPolicy | None = None,
     ) -> None:
         if type(max_hypotheses) is not int or not 1 <= max_hypotheses <= 12:
             raise InvalidInputError("hypothesis budget is invalid")
@@ -333,6 +337,11 @@ class ReasoningInvestigator:
         if budget_journal is not None and state_store is None:
             raise InvalidInputError("Task-bound reasoning requires a PostgreSQL run lease")
         self.budget_journal = budget_journal
+        self.policy = (
+            policy
+            if policy is not None
+            else (budget_journal.policy if budget_journal is not None else None)
+        )
         self.max_rounds = max_rounds
         self.state_store = state_store
         self.root = Path(root)
@@ -493,6 +502,17 @@ class ReasoningInvestigator:
         class CompletedInvalidAnswer(InvalidInputError):
             pass
 
+        class CandidateNotStarted(CapabilityUnavailableError):
+            pass
+
+        def output_budget(model: dict[str, Any], system: str, prompt: str, maximum: int) -> int:
+            if model["provider"] != OLLAMA_CPU_PROVIDER:
+                return maximum
+            profile = (
+                self.policy.local_generation(model["model"]) if self.policy is not None else None
+            )
+            return min(maximum, ollama_output_budget(system, prompt, profile))
+
         def model_call_once(
             model: dict[str, Any],
             role: ReasoningRole,
@@ -516,7 +536,14 @@ class ReasoningInvestigator:
                     context={**payload, **temporal.prompt_context()} if temporal else payload,
                 )
                 allowance = min(8192, max(1024, self.token_budget // 4))
-                output_limit = min(options["max_output_tokens"], 2048, allowance // 2)
+                output_limit = output_budget(
+                    model,
+                    packet.system,
+                    packet.user,
+                    min(options["max_output_tokens"], 2048, allowance // 2),
+                )
+                if output_limit < 1:
+                    raise CandidateNotStarted("Pinned local context cannot fit reasoning node")
                 node = tree.add(
                     f"{role}:{model['provider']}/{model['model']}",
                     parent_id=parent,
@@ -585,7 +612,7 @@ class ReasoningInvestigator:
                         packet.system,
                         packet.user,
                         selection_options,
-                        on_text if final else (lambda _delta: None),
+                        lambda _delta: None,
                         run_id,
                         cancellation_requested if temporal else cancelled,
                     )
@@ -600,11 +627,16 @@ class ReasoningInvestigator:
                             rate_provider=model["provider"],
                             rate_model=model["model"],
                         )
-                    if finish != "stop":
+                    if finish not in {"stop", "length"}:
                         raise CapabilityUnavailableError(
                             "reasoning model completion was interrupted"
                         )
-                    if any(type(measured.get(k)) is not int or measured[k] < 0 for k in usage):
+                    if (
+                        any(type(measured.get(k)) is not int or measured[k] < 0 for k in usage)
+                        or measured["total_tokens"] <= 0
+                        or measured["prompt_tokens"] + measured["completion_tokens"]
+                        > measured["total_tokens"]
+                    ):
                         raise InvalidInputError("provider returned invalid usage")
                     if measured["total_tokens"] > allowance:
                         raise InvalidInputError(
@@ -617,9 +649,17 @@ class ReasoningInvestigator:
                         )
                         dispatch_observed = True
                 except Exception as error:
+                    confirmed_unsent = (
+                        invocation_started
+                        and isinstance(error, ProviderAPIError)
+                        and error.dispatched is False
+                    )
                     if ticket is not None:
                         assert self.budget_journal is not None
-                        self.budget_journal.uncertain(context, ticket)
+                        if confirmed_unsent:
+                            self.budget_journal.confirmed_not_started(context, ticket)
+                        else:
+                            self.budget_journal.uncertain(context, ticket)
                     if dispatch_id is not None and not dispatch_observed:
                         assert state_store is not None and lease_token is not None
                         state_store.finish_dispatch(
@@ -627,8 +667,17 @@ class ReasoningInvestigator:
                             run_id,
                             lease_token,
                             dispatch_id,
-                            outcome="indeterminate" if invocation_started else "not_started",
+                            outcome="indeterminate"
+                            if invocation_started and not confirmed_unsent
+                            else "not_started",
                         )
+                    if confirmed_unsent:
+                        tree.confirm_not_started(
+                            node.id, "provider confirmed generation not submitted"
+                        )
+                        raise CandidateNotStarted(
+                            "Reasoning candidate was not dispatched"
+                        ) from error
                     if isinstance(error, ReasoningContextChanged) and not invocation_started:
                         tree.confirm_not_started(node.id, "context changed before dispatch")
                         continue
@@ -636,7 +685,10 @@ class ReasoningInvestigator:
                         temporal.check_interrupt()
                     raise
                 tree.finish(
-                    node.id, claim.claim_token, output[:32768], tokens=measured["total_tokens"]
+                    node.id,
+                    claim.claim_token,
+                    output[:32768] if finish == "stop" else "",
+                    tokens=measured["total_tokens"],
                 )
                 for key in usage:
                     usage[key] += measured[key]
@@ -656,6 +708,8 @@ class ReasoningInvestigator:
                 from potbot.controller.reasoning_result_contracts import validate_reasoning_output
 
                 try:
+                    if finish != "stop":
+                        raise InvalidInputError("Confirmed truncated reasoning completion")
                     validate_reasoning_output(role, output, payload, strict_steering=False)
                 except (InvalidInputError, StateMismatchError) as exc:
                     if tree.nodes[node.id].state != "completed":
@@ -663,6 +717,8 @@ class ReasoningInvestigator:
                     tree.reject(node.id, "completed response failed output contract")
                     raise CompletedInvalidAnswer(str(exc)) from exc
                 last_model = model
+                if final:
+                    on_text(output)
                 return output
             raise ReasoningContextChanged("background context changed repeatedly before dispatch")
 
@@ -742,6 +798,15 @@ class ReasoningInvestigator:
                         payload,
                     )
                     adapted_system, adapted_prompt = wire[call.node_id]
+                    # Qualification is for the exact fork recipe. Never silently
+                    # downsize a qualified member; refuse before any reservation.
+                    if (
+                        output_budget(route, adapted_system, adapted_prompt, call.max_output_tokens)
+                        < call.max_output_tokens
+                    ):
+                        raise CandidateNotStarted(
+                            "Pinned context cannot fit the qualified fork recipe"
+                        )
                     requests.append(
                         dict(
                             run_id=run_id,
@@ -778,10 +843,12 @@ class ReasoningInvestigator:
 
                     def send() -> ForkReply:
                         started_at = time.monotonic()
+                        invocation_started = False
                         try:
                             if ticket is not None:
                                 assert self.budget_journal is not None
                                 self.budget_journal.dispatch(context, ticket, fork_token)
+                            invocation_started = True
                             answer, measured, finish = invoke(
                                 route,
                                 adapted_system,
@@ -830,8 +897,17 @@ class ReasoningInvestigator:
                                 measured["total_tokens"],
                                 finish,
                             )
-                        except Exception:
-                            release()
+                        except Exception as error:
+                            if (
+                                invocation_started
+                                and isinstance(error, ProviderAPIError)
+                                and error.dispatched is False
+                                and ticket is not None
+                            ):
+                                assert self.budget_journal is not None
+                                self.budget_journal.confirmed_not_started(context, ticket)
+                            else:
+                                release()
                             raise
 
                     return PreparedForkCall(call, send, release)
@@ -901,6 +977,16 @@ class ReasoningInvestigator:
                 stopped()
                 try:
                     return model_call_once(candidate, role, payload, parent, final)
+                except CandidateNotStarted:
+                    emit(
+                        "reasoning.node.not_started",
+                        run_id=run_id,
+                        role=role,
+                        model=candidate["model"],
+                        provider=candidate["provider"],
+                    )
+                    if route_node is None:
+                        raise
                 except CompletedInvalidAnswer:
                     emit(
                         "reasoning.node.invalid_answer",
@@ -928,7 +1014,7 @@ class ReasoningInvestigator:
                     # Only confirmed invalid replies may advance to another approved recipe.
                     try:
                         return model_fork(fork, role, payload, parent, final)
-                    except CompletedInvalidFork:
+                    except (CompletedInvalidFork, CandidateNotStarted):
                         emit(
                             "reasoning.fork.invalid_answer",
                             run_id=run_id,

@@ -616,7 +616,8 @@ def main() -> int:
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         if len(sys.argv) > 1 and sys.argv[1] in {"accept", "scope", "audit"}:
             print(
-                f"Scoped worker {sys.argv[1]}: {type(error).__name__}",
+                f"Scoped worker {sys.argv[1]}: {type(error).__name__}"
+                + (f" errno={error.errno}" if isinstance(error, OSError) else ""),
                 file=sys.stderr,
             )
         return 125

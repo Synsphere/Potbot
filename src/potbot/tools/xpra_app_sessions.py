@@ -571,6 +571,15 @@ class XpraApplicationSupervisor:
             raise StateMismatchError("cannot stop private Xpra displays with live workers")
         self.agent_displays.stop_all()
 
+    @staticmethod
+    def _note_audit_fence(audit: Any, reason: str) -> None:
+        if audit is not None:
+            try:
+                audit.note_fence(reason)
+            except Exception:
+                # A diagnostic failure must never prevent the fail-closed stop.
+                pass
+
     def _watch(self) -> None:
         while not self._stop.wait(0.25):
             with self._lock:
@@ -602,18 +611,26 @@ class XpraApplicationSupervisor:
                     a.audit is not None and a.process.poll() is None and not a.audit.healthy
                     for a in self._apps.values()
                 )
-                if (
-                    guard.fenced
-                    or expired
-                    or lost_display
-                    or lost_watcher
-                    or lost_operator
-                    or lost_audit
-                    or any(
-                        a.indeterminate and a.process.poll() is None for a in self._apps.values()
-                    )
-                ):
+                reasons = (
+                    (guard.fenced, "guard_fenced"),
+                    (lost_display, "display_lost"),
+                    (lost_watcher, "monitor_lost"),
+                    (lost_operator, "operator_lost"),
+                    (lost_audit, "audit_lost"),
+                    (expired, "expired"),
+                    (
+                        any(
+                            a.indeterminate and a.process.poll() is None
+                            for a in self._apps.values()
+                        ),
+                        "indeterminate",
+                    ),
+                )
+                reason = next((label for failed, label in reasons if failed), None)
+                if reason is not None:
                     for app in self._apps.values():
+                        if app.process.poll() is None:
+                            self._note_audit_fence(app.audit, reason)
                         if (
                             guard.fenced
                             or lost_display
@@ -744,6 +761,26 @@ class XpraApplicationSupervisor:
                 )
                 if audit is not None:
                     audit.started(process.pid)
+                    if not audit.healthy:
+                        raise CapabilityUnavailableError(
+                            "application audit unavailable after startup"
+                        )
+                # The watchdog is blocked on this supervisor lock during
+                # admission. Recheck shared readiness before returning 201.
+                if (
+                    self._guard.fenced
+                    or (self.ai_monitor is not None and not self.ai_monitor.is_healthy())
+                    or (
+                        self.operator_attachment is not None
+                        and not self.operator_attachment.healthy()
+                    )
+                ):
+                    raise CapabilityUnavailableError(
+                        "application startup lost operator supervision"
+                    )
+                self.backend.server.environment()
+                if agent_id is not None and self.agent_displays is not None:
+                    self.agent_displays.environment(agent_id)
                 os.close(write_fd)
                 write_fd = -1
                 # Bwrap writes its small JSON status to /dev/null, not a pipe
@@ -777,6 +814,7 @@ class XpraApplicationSupervisor:
                     temporary = _App(session_id.hex, self.recipes[kind], process, "")
                     temporary.agent_id = agent_id
                     temporary.audit = audit
+                    self._note_audit_fence(audit, "startup_failed")
                     temporary.indeterminate = True
                     self._terminate(temporary)
                     self._apps[temporary.id] = temporary

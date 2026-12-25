@@ -261,6 +261,37 @@ class ReasoningBudgetJournal:
                 (context.workspace_id, identity),
             )
 
+    def confirmed_not_started(
+        self, context: WorkspaceContext, ticket: ReasoningBudgetTicket
+    ) -> None:
+        """Release only exact trusted transport evidence that generation was never submitted."""
+        with self.database.transaction(context) as conn:
+            row = conn.execute(
+                "SELECT status,reservation_id FROM reasoning_budget_invocations "
+                "WHERE workspace_id=%s AND id=%s FOR UPDATE",
+                (context.workspace_id, ticket.identity),
+            ).fetchone()
+            if row is None or row["reservation_id"] != ticket.reservation_id:
+                raise StateMismatchError("Reasoning non-dispatch receipt does not match its ticket")
+            if row["status"] == "released":
+                return
+            if row["status"] not in {"reserved", "dispatched"}:
+                raise StateMismatchError(
+                    "Reasoning invocation cannot be released after uncertainty or observation"
+                )
+            self.budgets.release(
+                context,
+                ticket.reservation_id,
+                "reasoning provider confirmed not dispatched",
+                confirmed_not_started=True,
+                connection=conn,
+            )
+            conn.execute(
+                "UPDATE reasoning_budget_invocations SET status='released',updated_at=clock_timestamp() "
+                "WHERE workspace_id=%s AND id=%s",
+                (context.workspace_id, ticket.identity),
+            )
+
     def uncertain(self, context: WorkspaceContext, ticket: ReasoningBudgetTicket) -> None:
         """Only a confirmed non-dispatch can release a reserved allowance."""
         with self.database.transaction(context) as conn:

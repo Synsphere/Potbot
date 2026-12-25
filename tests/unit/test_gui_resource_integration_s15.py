@@ -10,6 +10,9 @@ import sys
 import types
 from uuid import uuid4
 
+import pytest
+
+from potbot.domain.errors import CapabilityUnavailableError
 from potbot.tools.xpra_app_sessions import AppRecipe, XpraApplicationSupervisor
 from tests.fixtures.isolated_process import simulated_launch
 
@@ -31,6 +34,9 @@ class FakeAudit:
     def started(self, pid):
         assert self.events == ["command"]
         self.events.append(("start", pid))
+
+    def note_fence(self, reason):
+        self.events.append(("fence", reason))
 
     def finish(self, *, confirmed_stopped):
         self.events.append(("finish", confirmed_stopped))
@@ -180,5 +186,78 @@ def test_failed_gui_audit_cannot_be_reported_as_clean(monkeypatch):
         apps.terminate(view["id"])
         assert receipts[-1] is True
         assert apps.list_sessions()[0]["state"] == "indeterminate"
+    finally:
+        apps.shutdown()
+
+
+def test_unconfirmed_start_fences_without_running_session_or_retry(monkeypatch):
+    workspace, principal = uuid4(), uuid4()
+    receipts, monitors, calls = [], [], []
+
+    class Guard:
+        fenced = False
+
+        def start(self):
+            pass
+
+        def finish(self, *, evidence_sha256, uncertain=False):
+            receipts.append(uncertain)
+
+        def abandon(self):
+            receipts.append(True)
+
+    monkeypatch.setitem(
+        sys.modules,
+        "potbot.tools.workspace_supervision",
+        types.SimpleNamespace(
+            WorkspaceLeaseGuard=types.SimpleNamespace(exclusive_home=lambda *a, **k: Guard()),
+            WorkspaceExecutorIdentity=lambda *a: a,
+            admission_digest=lambda x: "a" * 64,
+        ),
+    )
+
+    class Backend:
+        server = types.SimpleNamespace(
+            workspace_id=workspace, environment=lambda: {"DISPLAY": ":412"}
+        )
+        runtime = types.SimpleNamespace(image_digest="a" * 64)
+
+        def prepare(self, *, argv, status_fd):
+            return simulated_launch(argv, status_fd)
+
+    class UnconfirmedAudit(FakeAudit):
+        def started(self, pid):
+            self.events.append(("start", pid))
+            raise CapabilityUnavailableError("no scoped child confirmation")
+
+    def audit(identity, run_id):
+        monitor = UnconfirmedAudit(identity, run_id)
+        monitor.complete = False
+        monitors.append(monitor)
+        return monitor
+
+    def launch(*a, **kw):
+        calls.append("spawn")
+        return FakeProcess()
+
+    apps = XpraApplicationSupervisor(
+        workspace_id=workspace,
+        principal_id=principal,
+        recipes=(AppRecipe("terminal", "Terminal", ("/usr/bin/xterm",)),),
+        backend=Backend(),
+        ledger=object(),
+        popen=launch,
+        gui_audit_factory=audit,
+    )
+    monkeypatch.setattr(
+        apps, "_terminate", lambda app, **kwargs: setattr(app.process, "exit_code", -15)
+    )
+    try:
+        with pytest.raises(CapabilityUnavailableError, match="no scoped child confirmation"):
+            apps.start("terminal")
+        assert calls == ["spawn"]
+        assert apps.list_sessions()[0]["state"] == "indeterminate"
+        assert ("fence", "startup_failed") in monitors[0].events
+        assert receipts[-1] is True
     finally:
         apps.shutdown()

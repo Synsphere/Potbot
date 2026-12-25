@@ -26,6 +26,7 @@ from urllib.parse import quote
 
 from potbot.credentials import CredentialStore, credential_profile, validate_connection
 from potbot.dependencies import project_root
+from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
 from potbot.tools.temporary import allocate_file
 
@@ -573,6 +574,77 @@ def ensure_running(root: Path | None = None) -> None:
     secret = _password_from_vault()
     _start_cluster(root, secret)
     _create_database(secret)
+
+
+def upgrade_owned_service_schema(root: Path, schema: str, context: WorkspaceContext) -> bool:
+    """Upgrade an existing managed cluster only when both effective credentials target it.
+
+    Restart never provisions a login or adopts external databases. The stored
+    native admin identity, server data directory, application membership and
+    exact migration history must all agree before privileged DDL.
+    """
+    from potbot.domain.errors import RevisionConflictError
+    from potbot.oneclick import _is_native_database_url
+    from potbot.persistence.database import Database, admin_connection, migrate
+    from potbot.persistence.schema import migrations_for_history
+
+    if not is_managed(root):
+        return False
+    store = CredentialStore(credential_profile())
+    saved_admin = store.get("postgres.admin")
+    admin_dsn = os.environ.get("POTBOT_ADMIN_DSN") or saved_admin
+    application = os.environ.get("POTBOT_DSN") or store.get("postgres.application")
+    if (
+        not admin_dsn
+        or not application
+        or not (_is_native_database_url(admin_dsn) and _is_native_database_url(application))
+    ):
+        return False
+    if admin_dsn != saved_admin:
+        raise InvalidInputError("Managed database upgrade requires its stored native administrator")
+    ensure_running(root)
+    # No admin authority or role creation is ever used in the API/worker path.
+    # The existing restricted login proves its exact configured workspace.
+    with Database(application, schema).transaction(context):
+        pass
+    with admin_connection(admin_dsn, schema) as connection:
+        identity = connection.execute(
+            "SELECT session_user AS role,current_database() AS database,"
+            "inet_server_addr()::text AS host,inet_server_port() AS port,"
+            "current_setting('data_directory') AS directory"
+        ).fetchone()
+        if (
+            identity is None
+            or identity["role"] != "potbot_admin"
+            or identity["database"] != "potbot"
+            or identity["host"] not in {"127.0.0.1/32", "127.0.0.1"}
+            or identity["port"] != PORT
+            or Path(identity["directory"]).resolve() != _paths(root)[2].resolve()
+        ):
+            raise InvalidInputError("Managed database identity differs from the native cluster")
+        applied = connection.execute(
+            "SELECT version,name,checksum FROM schema_migrations ORDER BY version"
+        ).fetchall()
+        expected = migrations_for_history(applied)
+        if (
+            not applied
+            or len(applied) > len(expected)
+            or any(
+                (row["version"], row["name"], row["checksum"])
+                != (revision.version, revision.name, revision.checksum)
+                for row, revision in zip(applied, expected, strict=False)
+            )
+        ):
+            raise RevisionConflictError(
+                "Managed database migration history is not a recognized prefix"
+            )
+    if len(applied) < len(expected):
+        # migrate rechecks the history atomically under its advisory lock;
+        # no trust in our earlier read survives a racing writer.
+        migrate(admin_dsn, schema)
+    with Database(application, schema).transaction(context):
+        pass
+    return True
 
 
 def provision_if_needed(root: Path | None = None) -> bool:

@@ -600,13 +600,16 @@ def _supervise(config: ServiceConfig) -> int:
                 raise InvalidInputError(
                     "Service credential profile does not match the running user."
                 )
-            if config.frontend_enabled:
-                from potbot.native_postgres import ensure_running, is_managed
+            from potbot.native_postgres import upgrade_owned_service_schema
 
-                if is_managed(project_root()):
-                    # PostgreSQL has its own managed lifetime. Start it before
-                    # containment so a service crash does not kill the database.
-                    ensure_running(project_root())
+            # Owned PostgreSQL has an independent lifetime. Upgrade a verified
+            # native schema *before* starting any API/worker/GUI children.
+            # External endpoints remain explicitly operator-administered.
+            upgrade_owned_service_schema(
+                project_root(),
+                config.schema,
+                WorkspaceContext(UUID(config.workspace_id), UUID(config.principal_id)),
+            )
             lease.check_stop()
             if os.name == "nt":
                 from potbot.windows_process_job import contain_service_process

@@ -37511,12 +37511,12 @@
     },
     {
       "path": "src/potbot/tools/worker_telemetry.py",
-      "sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
-      "bytes": 52344,
+      "sha256": "92ed2322fc085e442b97e58fdfdbf7a6a9a81cc6e7abdbeca332831a9fa2578d",
+      "bytes": 57839,
       "kind": "narrative_text",
-      "text_sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
-      "characters": 52334,
-      "lines": 1241,
+      "text_sha256": "92ed2322fc085e442b97e58fdfdbf7a6a9a81cc6e7abdbeca332831a9fa2578d",
+      "characters": 57829,
+      "lines": 1362,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37651,12 +37651,12 @@
     },
     {
       "path": "tests/unit/test_worker_telemetry.py",
-      "sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
-      "bytes": 13777,
+      "sha256": "0e75d3dac0cd619d1db209b0b042f5de9d25560730fd492ff86a632d5bf88986",
+      "bytes": 17597,
       "kind": "narrative_text",
-      "text_sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
-      "characters": 13777,
-      "lines": 347,
+      "text_sha256": "0e75d3dac0cd619d1db209b0b042f5de9d25560730fd492ff86a632d5bf88986",
+      "characters": 17597,
+      "lines": 445,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38302,7 +38302,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "fe8608260e6c11623f527334835c718bbd81fb5334a8ee92fb6e6a184f8bcfe3",
+  "review_sha256": "64127937451e6220ef97f171c23af1b61e292156689bd7739b114f92b0fc55b3",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -131939,7 +131939,7 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_scope",
-          "sha256": "8ab75eab421f7a4e065eaa96e800dda262725cd17166995ba33a115ebbdda9fd",
+          "sha256": "94a517310e6f944469e7049f651f43289aac0054a9f3ccba3cd117fb46b751eb",
           "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
         },
         {
@@ -131957,7 +131957,7 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_validate_worker",
-          "sha256": "8ab75eab421f7a4e065eaa96e800dda262725cd17166995ba33a115ebbdda9fd",
+          "sha256": "94a517310e6f944469e7049f651f43289aac0054a9f3ccba3cd117fb46b751eb",
           "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification."
         }
       ],
@@ -132178,7 +132178,7 @@
         {
           "path": "src/potbot/tools/worker_telemetry.py",
           "symbol": "WorkerMonitorConfig",
-          "sha256": "7c17d55b0756f1ac8f58de8509fa926ea3ce87a30264cf24c4e18f4e15eb19e8",
+          "sha256": "92ed2322fc085e442b97e58fdfdbf7a6a9a81cc6e7abdbeca332831a9fa2578d",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt."
         },
         {
@@ -132226,8 +132226,8 @@
         {
           "path": "src/potbot/controller/reasoning_budget.py",
           "symbol": "ReasoningBudgetJournal",
-          "sha256": "ab99da5df8240e635f5bad273789976c0d5c334583f1ac3cf2f730972009f66a",
-          "symbol_sha256": "149c890de662bda1a52229c85bb8f0a3042036eaeae6c3fe1a64c1b1731c6ea7",
+          "sha256": "8591ace950c96fb88e3896b4f680a1dbb990a7eb97ec10f88f04dcb64af1a9d2",
+          "symbol_sha256": "4b6de6ee68e4c70a9384ad8eea06ba22adca53848abdec01a06d3316f6b82e31",
           "basis": "Rechecks durable user interruption under the same run lock before committing budgeted possible dispatch.; 2026-12-24 incremental source review: Role-aware rates and transactional batch reservation for up to ten distinct branches; actual resource/payment evidence still separate. This is source evidence, not newly executed acceptance."
         },
         {
@@ -132247,7 +132247,7 @@
         {
           "path": "tests/unit/test_worker_telemetry.py",
           "symbol": "test_trace_parser_records_pid_and_access_mode_without_disclosing_buffers",
-          "sha256": "aa8e4072a946bc566a7b88714230ee41f652ef22d8fd203794b9b2efd3b20a93",
+          "sha256": "0e75d3dac0cd619d1db209b0b042f5de9d25560730fd492ff86a632d5bf88986",
           "basis": "source inspection; test definition is not an individual executed result"
         },
         {
@@ -134540,7 +134540,7 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "bd3ee39b3db5557e148dc46b4266c5ec81a556702ab004efa11e04ca91354cac",
+          "sha256": "97247a544e4c8aa3a53ef34d02c4df9113944a32f0a910e24f38e7bab04b6536",
           "symbol": "ollama_cpu_events",
           "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline.; 2026-12-24 incremental source review: Uses selected runner for load, generation and residency readback rather than assuming default CPU. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
@@ -134846,8 +134846,8 @@
         {
           "path": "src/potbot/controller/reasoning_investigation.py",
           "symbol": "ReasoningInvestigator",
-          "sha256": "43474a953d75e442e1d1b841a64c62e73812d837394707baf32c2e714ddbd05d",
-          "symbol_sha256": "7507722cf48e565a44e174acd2af88483db0386ab2e28ef7eca5daa2c4165d9f",
+          "sha256": "406e51d68b5402e1e6762a2fe8ed67c29817f0c15deffd0c06af7e9032fd30d2",
+          "symbol_sha256": "08b14364bcbb72aa80ad17efe7dcf0c090fb4311240e21c2f17f392f6347231a",
           "basis": "Rebuilds undispatched stale-context prompts, preserves source generation revisions and fences model/evidence effects without automatic replay.; 2026-12-24 incremental source review: Introduces per-node qualified routing, explicit confirmed-invalid output rejection, bounded fork/join and role-specific checks within existing graph/dispatch mechanisms. This is source evidence, not newly executed acceptance."
         },
         {
@@ -136842,7 +136842,7 @@
           "path": "src/potbot/models/providers/ollama_cpu.py",
           "symbol": "ollama_cpu_chat_body",
           "basis": "Owns the request payload used by both checked live generation and the workflow benchmark. Source identity renewed at the local storage and startup resilience baseline.; 2026-12-24 incremental source review: Uses explicit CPU options only for a CPU runner rather than imposing them on GPU. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged.",
-          "sha256": "bd3ee39b3db5557e148dc46b4266c5ec81a556702ab004efa11e04ca91354cac"
+          "sha256": "97247a544e4c8aa3a53ef34d02c4df9113944a32f0a910e24f38e7bab04b6536"
         },
         {
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
@@ -137506,7 +137506,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "ServiceConfig",
-          "sha256": "e3613ede055b6cd7a4d5cb939c815641153e5ce91a3661eab997c6fb3a79cbad",
+          "sha256": "9010a57a4123fda9bcda8fc7a79b2eabe83b9c7ceaa7bdb83ddedb5f46a7ce06",
           "basis": "inspected integration owner; not whole-requirement implementation proof 24 November cleanup/source reconciliation: current complete-file identity refreshed; prior family and runtime qualification dispositions are unchanged. Source/test definitions are not an executed deployment receipt. 28 November renewal of the inspected existing main 4a5f7c1 source reference; no new installed-host qualification. Current file identity renewed after an AST-preserving formatting repair; runtime behaviour and qualification are unchanged. Current merged source/formatting reconciled; this digest is source identity, not fresh production acceptance. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The managed Xpra origin change leaves ServiceConfig and configuration ownership unchanged. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         },
         {
@@ -138602,7 +138602,7 @@
         {
           "path": "src/potbot/service.py",
           "symbol": "_supervise_owned",
-          "sha256": "e3613ede055b6cd7a4d5cb939c815641153e5ce91a3661eab997c6fb3a79cbad",
+          "sha256": "9010a57a4123fda9bcda8fc7a79b2eabe83b9c7ceaa7bdb83ddedb5f46a7ce06",
           "basis": "An explicit installed configuration starts a scope-bound revalidation child under the existing user supervisor. The Windows API/job worker may use one explicitly pinned managed-WSL native handoff. The Root owner and current-grant authority remain unchanged. Actual installed bridge/physical acceptance remains required. Dev27 reviewed-source renewal: explicit bounded native inventory selection and API propagation preserve existing worker/authority boundaries; no additional runtime qualification. The supervisor passes both exact local origins to the Xpra child without changing revalidation worker admission. Managed startup adds the exact workbench origins to the API listener origins while preserving explicit operator choices and requiring existing route credentials."
         },
         {

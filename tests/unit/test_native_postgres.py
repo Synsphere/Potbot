@@ -169,3 +169,104 @@ def test_managed_password_requires_exact_original_vault_identity(monkeypatch) ->
     )
     with pytest.raises(InvalidInputError, match="differs from"):
         native_postgres._password_from_vault()
+
+
+@pytest.mark.parametrize(
+    "mode", ["stale", "current", "external", "role-mismatch", "wrong-directory", "edited-history"]
+)
+def test_restart_upgrades_only_the_verified_native_prefix(monkeypatch, tmp_path, mode):
+    from contextlib import contextmanager
+    from uuid import uuid4
+
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.domain.errors import RevisionConflictError, ScopeDeniedError
+    from potbot.persistence import database
+    from potbot.persistence.schema import application_migrations
+
+    for name in ("POTBOT_DSN", "POTBOT_ADMIN_DSN"):
+        monkeypatch.delenv(name, raising=False)
+    admin = "postgresql://potbot_admin:private@127.0.0.1:55436/potbot?sslmode=disable"
+    app = "postgresql://potbot_app_test:private@127.0.0.1:55436/potbot?sslmode=disable"
+    if mode == "external":
+        app += "&host=external.invalid"
+    records = {"postgres.admin": admin, "postgres.application": app}
+    monkeypatch.setattr(native_postgres, "is_managed", lambda root: True)
+    monkeypatch.setattr(
+        native_postgres, "CredentialStore", lambda _: SimpleNamespace(get=records.get)
+    )
+    calls = []
+    monkeypatch.setattr(native_postgres, "ensure_running", lambda root: calls.append("start"))
+    context = WorkspaceContext(uuid4(), uuid4())
+    revisions = application_migrations()
+    selected = revisions if mode == "current" else revisions[:70]
+    rows = [
+        {"version": item.version, "name": item.name, "checksum": item.checksum} for item in selected
+    ]
+    if mode == "edited-history":
+        rows[-1]["checksum"] = "0" * 64
+
+    class Application:
+        def __init__(self, dsn, schema):
+            assert dsn == app and schema == "potbot"
+
+        @contextmanager
+        def transaction(self, scoped):
+            assert scoped == context
+            calls.append("app")
+            if mode == "role-mismatch":
+                raise ScopeDeniedError("wrong role")
+            yield None
+
+    class Admin:
+        def execute(self, sql):
+            if sql.startswith("SELECT session_user"):
+                return SimpleNamespace(
+                    fetchone=lambda: {
+                        "role": "potbot_admin",
+                        "database": "potbot",
+                        "host": "127.0.0.1/32",
+                        "port": native_postgres.PORT,
+                        "directory": str(
+                            tmp_path / "foreign"
+                            if mode == "wrong-directory"
+                            else native_postgres._paths(tmp_path)[2]
+                        ),
+                    }
+                )
+            assert sql == "SELECT version,name,checksum FROM schema_migrations ORDER BY version"
+            return SimpleNamespace(fetchall=lambda: rows)
+
+    @contextmanager
+    def admin_connection(dsn, schema):
+        assert dsn == admin and schema == "potbot"
+        calls.append("admin")
+        yield Admin()
+
+    def migrate(dsn, schema):
+        assert dsn == admin and schema == "potbot"
+        calls.append("migrate")
+
+    monkeypatch.setattr(database, "Database", Application)
+    monkeypatch.setattr(database, "admin_connection", admin_connection)
+    monkeypatch.setattr(database, "migrate", migrate)
+    if mode == "external":
+        assert native_postgres.upgrade_owned_service_schema(tmp_path, "potbot", context) is False
+        assert not calls
+    elif mode in {"role-mismatch", "wrong-directory", "edited-history"}:
+        errors = {
+            "role-mismatch": ScopeDeniedError,
+            "wrong-directory": InvalidInputError,
+            "edited-history": RevisionConflictError,
+        }
+        with pytest.raises(errors[mode]):
+            native_postgres.upgrade_owned_service_schema(tmp_path, "potbot", context)
+        assert "migrate" not in calls
+        if mode == "role-mismatch":
+            assert "admin" not in calls
+    else:
+        assert native_postgres.upgrade_owned_service_schema(tmp_path, "potbot", context)
+        assert calls == (
+            ["start", "app", "admin", "migrate", "app"]
+            if mode == "stale"
+            else ["start", "app", "admin", "app"]
+        )

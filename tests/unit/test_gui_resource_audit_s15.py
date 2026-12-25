@@ -24,8 +24,8 @@ class FakeMonitor:
         self.calls.append(("command", argv, pass_fds))
         return ("/operator/strace", *argv)
 
-    def start(self, pid):
-        self.calls.append(("start", pid))
+    def start(self, pid, *, confirm_child=False):
+        self.calls.append(("start", pid, confirm_child))
 
     def finish(self, *, confirmed_stopped):
         self.calls.append(("finish", confirmed_stopped))
@@ -45,7 +45,7 @@ def test_monitor_starts_before_process_and_finishes_once():
     assert owner.healthy
     assert owner.finish(confirmed_stopped=True)
     assert owner.finish(confirmed_stopped=True)
-    assert worker.calls == [("command", argv, (17,)), ("start", 1133), ("finish", True)]
+    assert worker.calls == [("command", argv, (17,)), ("start", 1133, True), ("finish", True)]
     assert not owner.healthy
 
 

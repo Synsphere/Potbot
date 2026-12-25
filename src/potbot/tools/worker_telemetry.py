@@ -20,6 +20,7 @@ import hashlib
 import json
 import os
 import re
+import select
 import stat
 import threading
 import time
@@ -50,6 +51,7 @@ _STRACE_FLAGS = ("-f", "-ff", "-q", "-ttt", "-T", "-yy", "-s", "4096")
 _STRACE_PID_NAMESPACE = "--pidns-translation"
 _MAX_TRACE = 256 * 1024 * 1024  # Per worker; never silently drop audit events.
 _MAX_JSON = 96 * 1024
+_GUI_STARTUP_TIMEOUT = 8.0
 
 
 def _private_root(path: Path) -> Path:
@@ -671,6 +673,11 @@ class WorkerMonitorSession:
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
         self._fault: str | None = None
+        self._fault_phase: str | None = None
+        self._fault_errno: int | None = None
+        self._fence_reason: str | None = None
+        self._phase = "allocated"
+        self._startup_confirmed = False
         self._processes: dict[str, dict[str, int]] = {}
         self._last_usage: dict[str, int] = {}
         self._started_at = time.time()
@@ -750,14 +757,105 @@ class WorkerMonitorSession:
     def launch_fds(self) -> tuple[int, ...]:
         return () if self._scoped_launch is None else (self._scoped_launch.channel.fileno(),)
 
-    def start(self, pid: int) -> None:
-        if self._scoped_launch is not None:
-            self._scoped_launch.close()
+    def _record_fault(self, error: BaseException, phase: str) -> None:
+        # Keep the first typed failure; never include path names, arguments or
+        # the raw exception string in the operator receipt.
+        if self._fault is None:
+            self._fault = type(error).__name__
+            self._fault_phase = phase
+            self._fault_errno = error.errno if isinstance(error, OSError) else None
+
+    def note_fence(self, reason: str) -> None:
+        if (
+            reason
+            in {
+                "guard_fenced",
+                "display_lost",
+                "monitor_lost",
+                "operator_lost",
+                "audit_lost",
+                "expired",
+                "indeterminate",
+                "startup_failed",
+            }
+            and self._fence_reason is None
+        ):
+            self._fence_reason = reason
+
+    def _confirm_gui_child(self, pid: int) -> None:
+        """Wait for the *guest* to join the allocated leaf and emit a real trace.
+
+        The Popen PID is merely the operator's scoped launcher proxy. The
+        kernel-registered collector already runs and the trace directory is
+        operator-private. Only a populated leaf plus a nonempty owned trace
+        establishes dispatch; no proxy/guest state is inferred from time alone.
+        """
+        deadline = time.monotonic() + _GUI_STARTUP_TIMEOUT
+        pidfd = os.pidfd_open(pid)
+        try:
+            while time.monotonic() < deadline:
+                self._phase = "startup_collector"
+                if self._kernel is None or not self._kernel.healthy:
+                    raise CapabilityUnavailableError("GUI startup lost its exit collector")
+                self._phase = "startup_proxy"
+                if select.select([pidfd], [], [], 0)[0]:
+                    raise CapabilityUnavailableError(
+                        "GUI launcher exited before child confirmation"
+                    )
+                self._phase = "startup_cgroup"
+                populated = _cgroup_populated(self.cgroup)
+                self._phase = "startup_trace"
+                total = 0
+                for trace in self.path.glob("trace.*"):
+                    info = trace.lstat()
+                    if (
+                        not _PID.fullmatch(trace.suffix[1:])
+                        or not stat.S_ISREG(info.st_mode)
+                        or info.st_uid != os.getuid()
+                        or info.st_nlink != 1
+                        or info.st_mode & 0o022
+                    ):
+                        raise ScopeDeniedError("GUI startup trace custody changed")
+                    total += info.st_size
+                if total > self.config.max_trace_bytes:
+                    raise CapabilityUnavailableError("GUI startup trace exceeded byte ceiling")
+                if populated and total:
+                    self._phase = "startup_recheck"
+                    if (
+                        self._kernel.healthy
+                        and not select.select([pidfd], [], [], 0)[0]
+                        and _cgroup_populated(self.cgroup)
+                    ):
+                        self._startup_confirmed = True
+                        return
+                time.sleep(0.025)
+            self._phase = "startup_timeout"
+            raise CapabilityUnavailableError("Audited GUI child did not confirm startup")
+        finally:
+            os.close(pidfd)
+
+    def start(self, pid: int, *, confirm_child: bool = False) -> None:
         self._start_pid = pid
-        self._thread = threading.Thread(
-            target=self._poll, name="potbot-operator-cgroup-audit", daemon=True
-        )
-        self._thread.start()
+        try:
+            self._phase = "startup_handoff"
+            if self._scoped_launch is not None:
+                self._scoped_launch.close()
+            # Long-lived GUI sessions must never advertise "running" merely
+            # because a scoped Python proxy was spawned. Wait before starting
+            # the polling watchdog, but retain the already registered collector.
+            if confirm_child:
+                self._confirm_gui_child(pid)
+                self._sample()  # Fail closed before advertising running.
+                self._phase = "startup_first_sample"
+                if self._last_usage["pids_current"] < 1:
+                    raise CapabilityUnavailableError("Audited GUI child exited during startup")
+            self._thread = threading.Thread(
+                target=self._poll, name="potbot-operator-cgroup-audit", daemon=True
+            )
+            self._thread.start()
+        except BaseException as exc:
+            self._record_fault(exc, self._phase)
+            raise
 
     @property
     def healthy(self) -> bool:
@@ -770,9 +868,12 @@ class WorkerMonitorSession:
         )
 
     def _sample(self) -> None:
+        self._phase = "sample_collector"
         if self._kernel is None or not self._kernel.healthy:
             raise CapabilityUnavailableError("kernel task-exit collection lost")
+        self._phase = "sample_cgroup"
         self._last_usage = _cgroup_usage(self.cgroup)
+        self._phase = "sample_processes"
         # In a brokered run these are host PIDs, while the trace filenames and
         # kernel records use the tracer's private PID namespace.
         tasks = (
@@ -812,8 +913,13 @@ class WorkerMonitorSession:
             "usage": self._last_usage,
             "observed_processes": len(self._processes),
         }
+        if self._startup_confirmed:
+            live["startup_confirmed"] = True
+        self._phase = "sample_live_receipt"
         _safe_write(self._live, live)
+        self._phase = "sample_active_receipt"
         _safe_write(self._active_live, live)
+        self._phase = "sample_trace"
         total = sum(p.stat().st_size for p in self.path.glob("trace.*") if p.is_file())
         if total > self.config.max_trace_bytes:
             raise CapabilityUnavailableError(
@@ -826,7 +932,7 @@ class WorkerMonitorSession:
                 self._sample()
                 self._stop.wait(self.config.sample_seconds)
         except BaseException as exc:
-            self._fault = type(exc).__name__  # Do not publish privileged paths.
+            self._record_fault(exc, self._phase)
 
     def finish(self, *, confirmed_stopped: bool) -> bool:
         lifetime: dict[str, Any] | None = None
@@ -839,16 +945,19 @@ class WorkerMonitorSession:
         if self._scoped_launch is not None:
             self._scoped_launch.close()
         try:
+            self._phase = "finish_scoped_shutdown"
             if self._scoped_launch is not None and self._kernel is not None:
                 _wait_for_scoped_trace_shutdown(self.cgroup, self._kernel)
             # The launcher preserves strace while stopping its tracees. Keep a
             # bounded whole-cgroup fallback if that shutdown cannot be confirmed.
+            self._phase = "finish_cgroup_shutdown"
             if not _terminate_cgroup(self.cgroup):
                 self._fault = self._fault or "descendants_not_stopped"
                 confirmed_stopped = False
                 raise CapabilityUnavailableError("worker cgroup shutdown unconfirmed")
             # This never upgrades a caller's unconfirmed parent shutdown.
             self._sample()
+            self._phase = "finish_trace_integrity"
             traces = sorted(self.path.glob("trace.*"))
             total_size = sum(_seal_worker_trace(path) for path in traces)
             if not traces or total_size > self.config.max_trace_bytes:
@@ -890,12 +999,15 @@ class WorkerMonitorSession:
             traced_pids = {
                 int(path.suffix[1:]) for path in traces if _PID.fullmatch(path.suffix[1:])
             }
+            self._phase = "finish_kernel_coverage"
             kernel_lifetime = self._kernel.coverage(traced_pids)
             # Check listener shutdown before recording audit_complete. It must
             # not be possible to publish a complete receipt after a lost exit
             # collector or a non-responsive receive thread.
+            self._phase = "finish_kernel_close"
             self._kernel.close()
             self._kernel = None
+            self._phase = "finish_process_tree"
             tree = process_tree(
                 traces,
                 sampled_processes=self._processes,
@@ -914,6 +1026,7 @@ class WorkerMonitorSession:
             self._last_usage = _cgroup_usage(self.cgroup)
             if any(integrity.values()):
                 self._fault = self._fault or "trace_integrity_failed"
+            self._phase = "finish_accounting"
             lifetime = {
                 "schema": 1,
                 "workspace_id": str(self.workspace_id),
@@ -948,7 +1061,7 @@ class WorkerMonitorSession:
                 "cgroup_usage": self._last_usage,
             }
         except BaseException as exc:
-            self._fault = self._fault or type(exc).__name__
+            self._record_fault(exc, self._phase)
         # Always deregister the global exit listener, even after a fault.
         if self._kernel is not None:
             try:
@@ -982,6 +1095,14 @@ class WorkerMonitorSession:
         }
         if self._fault is not None:
             state["fault"] = self._fault
+            if self._fault_phase is not None:
+                state["fault_phase"] = self._fault_phase
+            if self._fault_errno is not None:
+                state["fault_errno"] = self._fault_errno
+        if self._fence_reason is not None:
+            state["fence_reason"] = self._fence_reason
+        if self._startup_confirmed:
+            state["startup_confirmed"] = True
         try:
             _safe_write(self._live, state)
             if not released:

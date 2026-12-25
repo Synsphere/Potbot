@@ -345,3 +345,101 @@ def test_completed_trace_hardlink_cannot_change_another_file_mode(tmp_path: Path
     with pytest.raises(ScopeDeniedError, match="unsafe custody"):
         _seal_worker_trace(trace)
     assert other.stat().st_mode & 0o777 == 0o644
+
+
+@pytest.mark.skipif(not hasattr(__import__("os"), "pidfd_open"), reason="Linux pidfd evidence")
+class TestGuiChildAdmission:
+    def fixture(self, tmp_path):
+        import threading
+        from types import SimpleNamespace
+
+        from potbot.tools.worker_telemetry import WorkerMonitorSession
+
+        session = object.__new__(WorkerMonitorSession)
+        session.path = tmp_path / "audit"
+        session.path.mkdir(mode=0o700)
+        session.cgroup = tmp_path / "leaf"
+        session.cgroup.mkdir()
+        (session.cgroup / "cgroup.events").write_text("populated 0\n")
+        session.config = SimpleNamespace(max_trace_bytes=1024 * 1024, sample_seconds=0.01)
+        session._kernel = SimpleNamespace(healthy=True)
+        session._fault = session._fault_phase = session._fault_errno = None
+        session._fence_reason = None
+        session._phase = "allocated"
+        session._startup_confirmed = False
+        session._scoped_launch = None
+        session._stop = threading.Event()
+        return session
+
+    def test_delayed_proxy_dispatch_waits_for_real_cgroup_and_trace(self, tmp_path):
+        import os
+        import threading
+
+        session = self.fixture(tmp_path)
+        trace = session.path / "trace.123"
+        populated = threading.Event()
+
+        def startup():
+            (session.cgroup / "cgroup.events").write_text("populated 1\n")
+            populated.set()
+
+        def traced():
+            trace.write_bytes(b"verified trace output")
+
+        first = threading.Timer(0.03, startup)
+        second = threading.Timer(0.15, traced)
+        first.start()
+        second.start()
+        try:
+            session._confirm_gui_child(os.getpid())
+            assert populated.is_set() and trace.is_file()
+            assert session._startup_confirmed
+        finally:
+            first.join()
+            second.join()
+
+    def test_proxy_or_empty_cgroup_never_implies_child_started(self, tmp_path, monkeypatch):
+        import os
+
+        from potbot.domain.errors import CapabilityUnavailableError
+        from potbot.tools import worker_telemetry
+
+        session = self.fixture(tmp_path)
+        monkeypatch.setattr(worker_telemetry, "_GUI_STARTUP_TIMEOUT", 0.05)
+        # Even good trace bytes cannot stand in for current cgroup membership.
+        (session.path / "trace.123").write_bytes(b"trace output")
+        with pytest.raises(CapabilityUnavailableError, match="did not confirm"):
+            session.start(os.getpid(), confirm_child=True)
+        assert not session._startup_confirmed
+        assert session._fault_phase == "startup_timeout"
+
+    def test_lost_collector_terminates_admission_without_trace(self, tmp_path):
+        import os
+
+        from potbot.domain.errors import CapabilityUnavailableError
+
+        session = self.fixture(tmp_path)
+        session._kernel.healthy = False
+        with pytest.raises(CapabilityUnavailableError, match="lost its exit collector"):
+            session.start(os.getpid(), confirm_child=True)
+        assert session._fault_phase == "startup_collector"
+        assert not session._startup_confirmed
+
+    def test_first_type_phase_and_errno_are_preserved_without_secret_message(self, tmp_path):
+        import errno
+
+        session = self.fixture(tmp_path)
+
+        def broken():
+            session._phase = "sample_cgroup"
+            raise OSError(errno.EIO, "secret host path")
+
+        session._sample = broken
+        session._poll()
+        session._record_fault(OSError(errno.ENOSPC, "other secret"), "finish_trace_integrity")
+        session.note_fence("audit_lost")
+        session.note_fence("operator_lost")
+        assert session._fault == "OSError"
+        assert session._fault_phase == "sample_cgroup"
+        assert session._fault_errno == errno.EIO
+        assert session._fence_reason == "audit_lost"
