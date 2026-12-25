@@ -100,10 +100,16 @@ def test_serve_cleans_up_a_partially_started_worker(monkeypatch):
     worker = SimpleNamespace(
         start=AsyncMock(side_effect=RuntimeError("partial startup")),
         close=AsyncMock(),
+        startup_phase="chromium_launch",
     )
+    output = io.StringIO()
     monkeypatch.setattr(module, "BrowserWorker", lambda *_: worker)
-    with pytest.raises(RuntimeError, match="partial startup"):
-        asyncio.run(module.serve("playwright", False))
+    monkeypatch.setattr(module.sys, "stdout", output)
+    asyncio.run(module.serve("playwright", False))
+    assert [json.loads(line) for line in output.getvalue().splitlines()] == [
+        module.startup_receipt("chromium_launch", code="initialization_failed")
+    ]
+    assert "partial startup" not in output.getvalue()
     worker.close.assert_awaited_once()
 
 
@@ -205,7 +211,11 @@ class BoundedInput(io.BytesIO):
 )
 def test_serve_rejects_ambiguous_json_before_dispatch(monkeypatch, message):
     worker = SimpleNamespace(
-        start=AsyncMock(), close=AsyncMock(), execute=AsyncMock(), capture_fenced=False
+        start=AsyncMock(),
+        close=AsyncMock(),
+        execute=AsyncMock(),
+        capture_fenced=False,
+        startup_phase="ready",
     )
     source = BoundedInput(message + b"\n")
     output = io.StringIO()
@@ -213,7 +223,8 @@ def test_serve_rejects_ambiguous_json_before_dispatch(monkeypatch, message):
     monkeypatch.setattr(module.sys, "stdin", SimpleNamespace(buffer=source))
     monkeypatch.setattr(module.sys, "stdout", output)
     asyncio.run(module.serve("playwright", False))
-    result = json.loads(output.getvalue())
+    ready, result = [json.loads(line) for line in output.getvalue().splitlines()]
+    assert ready == module.startup_receipt("ready")
     assert result["ok"] is False and result["indeterminate"] is False
     worker.execute.assert_not_awaited()
     worker.close.assert_awaited_once()
@@ -221,11 +232,18 @@ def test_serve_rejects_ambiguous_json_before_dispatch(monkeypatch, message):
 
 
 def test_overlong_input_is_bounded_and_closes_without_dispatch(monkeypatch):
-    worker = SimpleNamespace(start=AsyncMock(), close=AsyncMock(), execute=AsyncMock())
+    worker = SimpleNamespace(
+        start=AsyncMock(), close=AsyncMock(), execute=AsyncMock(), startup_phase="ready"
+    )
     source = BoundedInput(b"x" * 100000)
+    output = io.StringIO()
     monkeypatch.setattr(module, "BrowserWorker", lambda *_: worker)
     monkeypatch.setattr(module.sys, "stdin", SimpleNamespace(buffer=source))
+    monkeypatch.setattr(module.sys, "stdout", output)
     asyncio.run(module.serve("playwright", False))
+    assert [json.loads(line) for line in output.getvalue().splitlines()] == [
+        module.startup_receipt("ready")
+    ]
     assert source.tell() == 4097
     worker.execute.assert_not_awaited()
     worker.close.assert_awaited_once()
