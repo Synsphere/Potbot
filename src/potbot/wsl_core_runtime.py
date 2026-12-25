@@ -798,8 +798,12 @@ def _finalize_owned(args: argparse.Namespace) -> int:
         raise
 
     entrypoints = {}
-    if getattr(args, "image_variant", "system-v1") == "pixelcue-v1":
-        from potbot.tools.pixelcue_worker import EXECUTABLE
+    variant = getattr(args, "image_variant", "system-v1")
+    if variant in {"pixelcue-v1", "stemlab-metadata-v1"}:
+        if variant == "pixelcue-v1":
+            from potbot.tools.pixelcue_worker import EXECUTABLE
+        else:
+            from potbot.tools.stemlab_metadata_worker import EXECUTABLE
 
         executable = rootfs / Path(EXECUTABLE).relative_to("/")
         info = executable.lstat()
@@ -811,7 +815,7 @@ def _finalize_owned(args: argparse.Namespace) -> int:
             or not info.st_mode & 0o111
             or not 0 < info.st_size <= 65536
         ):
-            raise CapabilityUnavailableError("PixelCue image worker has unsafe executable pins")
+            raise CapabilityUnavailableError("Selected image worker has unsafe executable pins")
         entrypoints[EXECUTABLE] = _sha(executable)
     manifest = private / "operator.json"
     _write_private(
@@ -1482,7 +1486,9 @@ def main(argv: list[str] | None = None) -> int:
     finalize.add_argument("--image-digest", required=True)
     finalize.add_argument("--image-source", required=True)
     finalize.add_argument(
-        "--image-variant", choices=("system-v1", "pixelcue-v1"), default="system-v1"
+        "--image-variant",
+        choices=("system-v1", "pixelcue-v1", "stemlab-metadata-v1"),
+        default="system-v1",
     )
     finalize.add_argument("--qualification-sha256", required=True)
     finalize.add_argument("--xpra-binary", required=True)

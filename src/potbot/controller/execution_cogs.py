@@ -242,6 +242,32 @@ class ExecutionCogRuntime:
             ):
                 raise ScopeDeniedError("PixelCue requires its dedicated sealed profile")
             require_pixelcue(pixelcue_operations[0])
+        from potbot.tools import stemlab_metadata_worker
+        from potbot.tools.stemlab_metadata_cog import require_metadata
+
+        metadata_operations = tuple(
+            op
+            for op in operations
+            if op.argv[0] == stemlab_metadata_worker.EXECUTABLE
+            or op.binding.operation_ref == stemlab_metadata_worker.OPERATION
+            or op.binding.input_type_ref == stemlab_metadata_worker.REQUEST
+            or op.binding.output_type_ref == stemlab_metadata_worker.RESULT
+        )
+        if metadata_operations:
+            if len(operations) != 1 or any(
+                item is not None
+                for item in (
+                    artifact_ranges,
+                    artifact_uploads,
+                    browser_service,
+                    receipts,
+                    rest_read,
+                    graphql_read,
+                    grpc_read,
+                )
+            ):
+                raise ScopeDeniedError("StemLab metadata requires its dedicated sealed profile")
+            require_metadata(metadata_operations[0])
         stemlab_operations = tuple(
             op
             for op in operations
@@ -440,6 +466,7 @@ class ExecutionCogRuntime:
                 python_profile=bool(profile_operations),
                 pixelcue=bool(pixelcue_operations),
                 stemlab=bool(stemlab_operations),
+                stemlab_metadata=bool(metadata_operations),
                 rastermoves=bool(rastermoves_operations),
             )
             from functools import partial
@@ -453,6 +480,7 @@ class ExecutionCogRuntime:
                 python_profile=bool(profile_operations),
                 pixelcue=bool(pixelcue_operations),
                 stemlab=bool(stemlab_operations),
+                stemlab_metadata=bool(metadata_operations),
                 rastermoves=bool(rastermoves_operations),
             )
             self._direct_operations = {}

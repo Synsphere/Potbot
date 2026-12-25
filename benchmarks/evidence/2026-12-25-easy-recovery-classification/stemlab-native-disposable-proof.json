@@ -1,0 +1,5 @@
+{
+  "native_exit": 0,
+  "stdout": "{\"probe\": {\"interfaces\": [\"    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\"], \"no_windows_mounts\": true}}\n{\"scope\": \"disposable Linux, hash-pinned wheel install, synthetic WAV, isolated bwrap no host mounts; not signed deployed image or Cog job\", \"complete\": true, \"dependency_install_exit\": 0, \"isolation_probe_exit\": 0, \"network_loopback_only\": true, \"no_windows_mounts\": true, \"metadata_exit\": 0, \"stemlab_version\": \"1.18.1\", \"metadata_verified\": true, \"negative_cases\": 4, \"source_unchanged\": true}\n",
+  "stderr": ""
+}

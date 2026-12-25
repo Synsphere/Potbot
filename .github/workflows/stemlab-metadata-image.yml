@@ -1,0 +1,76 @@
+name: StemLab metadata worker image
+on:
+  pull_request:
+    paths:
+      - .github/workflows/stemlab-metadata-image.yml
+      - sandbox/image/stemlab-metadata*
+      - sandbox/image/requirements-stemlab-metadata.txt
+      - sandbox/image/check_stemlab_metadata_runtime.py
+      - src/potbot/tools/stemlab_metadata_worker.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    env:
+      SYSTEM_IMAGE: ghcr.io/synsphere/potbot-sandbox@sha256:35478718219fa509a4eddb8e7edc3d0836354f24de749815cb0bf40b3d60ecce
+      SYSTEM_SIGNER: https://github.com/Synsphere/Potbot/.github/workflows/sandbox-system-image.yml@refs/heads/main
+      PYTHON_IMAGE: docker.io/library/python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: sigstore/cosign-installer@v3
+      - name: Verify the system base signature
+        run: >-
+          cosign verify --certificate-identity "$SYSTEM_SIGNER"
+          --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          "$SYSTEM_IMAGE"
+      - name: Set immutable image output identity
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-sandbox:stemlab-metadata-v1-${GITHUB_SHA}-amd64" >> "$GITHUB_ENV"
+      - name: Build and exercise actual synthetic metadata
+        run: >-
+          docker buildx build --platform linux/amd64
+          --file sandbox/image/stemlab-metadata.Dockerfile
+          --build-arg "SYSTEM_IMAGE=$SYSTEM_IMAGE"
+          --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE"
+          --build-arg "SOURCE_COMMIT=$GITHUB_SHA"
+          --tag "$IMAGE" --output type=oci,dest=/tmp/stemlab-metadata.oci.tar .
+      - name: Log in for explicit main publication
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish and sign the tested immutable build
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker buildx build --platform linux/amd64 \
+            --file sandbox/image/stemlab-metadata.Dockerfile \
+            --build-arg "SYSTEM_IMAGE=$SYSTEM_IMAGE" \
+            --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE" \
+            --build-arg "SOURCE_COMMIT=$GITHUB_SHA" \
+            --tag "$IMAGE" --push .
+          digest="$(docker buildx imagetools inspect "$IMAGE" --format '{{.Manifest.Digest}}')"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          ref="${IMAGE%:*}@$digest"
+          cosign sign --yes "$ref"
+          python scripts/sandbox_image_manifest.py --image "${IMAGE%:*}" \
+            --digest "${digest#sha256:}" --source-commit "$GITHUB_SHA" \
+            --platform linux/amd64 --output artifacts/stemlab-metadata-image.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          name: stemlab-metadata-image
+          path: artifacts/stemlab-metadata-image.json
+          if-no-files-found: error

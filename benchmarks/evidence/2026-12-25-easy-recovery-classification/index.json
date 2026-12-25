@@ -1,0 +1,200 @@
+{
+  "run439-nemotron-matched-easy-role-qualification": {
+    "scope": "Synthetic clear immediate-intent classification across ten roles; new 72 topic domain bank, 16 distinct authored request patterns per role, disjoint screen topics, near-duplicate rejection against previous known cases. Pattern reuse across qualification domains is disclosed; scope does not imply arbitrary ambiguous live requests or autonomous routing permission.",
+    "no_qualification": true,
+    "scores": {
+      "screen": {
+        "scored": 12,
+        "passed": 12
+      },
+      "qualification": {
+        "scored": 113,
+        "passed": 111
+      }
+    },
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "da014e37c1c1b03f888fabf682a1abb4f3f4308f0dc5db2450ff5ebe55c68f8b",
+        "gzip_sha256": "6fb3a1e088f854bb650c3dadb6d55d257bf6a770c2b7577d0b19c6b868136555",
+        "bytes": 229678
+      },
+      "journal.jsonl": {
+        "raw_sha256": "04be78285d8c747e44f3f7770976771f086f0de8f5d2d793078ec6d168849d32",
+        "gzip_sha256": "c3f078a6bb992d450eaf37fb640ef3c1778408be478b4434885cd888a84cad52",
+        "bytes": 60664
+      },
+      "report.json": {
+        "raw_sha256": "1e75f37790458d954fc0c4dbb383534c430fd19056de995623b0b2c545085713",
+        "gzip_sha256": "5443df1a95c35bbe0a5b85649446c7ab07ea59196d988d2fda830daebf8b80bc",
+        "bytes": 2305
+      },
+      "controller.py": {
+        "raw_sha256": "a47c5a6088461a3862a4c028c898e0a044567a2092157cc7655aed5688f0c7af",
+        "gzip_sha256": "28f6826f7030a732caae5d57ce3099539d5e5a9d0e88d664f366e39e672ebad9",
+        "bytes": 5806
+      }
+    }
+  },
+  "run441-recovery-v7-easy-independent": {
+    "scope": "easy explicit current-event cause classification only; repeated wording families across six contexts; no live recovery or execution authority",
+    "checkpoint": {
+      "weights_sha256": "521a5fc7b06fb23ff5c9552f0a013afcce7a077e3e7dcd56781b30637026f494",
+      "features_sha256": "d5b7db6b897f5fa5bf6069b97a25c93b263508d28bf3a134c44a32936e491f9b",
+      "training_sha256": "01c679b1a5009c6df8e185b4fe4f160bbd84c984339b9a8a2207a1b387c0e9f3",
+      "retired_medium_sha256": "1fc91887cda59a3f761659b4f5ed3890185431feac9dc407d1cff4856d75a987",
+      "frozen_utc": 1798230800.4568238
+    },
+    "no_qualification": true,
+    "scores": {
+      "screen": {
+        "scored": 12,
+        "passed": 12
+      },
+      "qualification": {
+        "scored": 322,
+        "passed": 320
+      }
+    },
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "ecda1542ea02214bc20a0c5a6e5c8bfe8a2c144fb5eb2c158c09d3c38b26abc5",
+        "gzip_sha256": "b216d5cca68a57a8e8a1970070f8276be1ce34e4e4566cbfe55e1d0f148ab3f5",
+        "bytes": 189810
+      },
+      "results.json": {
+        "raw_sha256": "bcc6f7349d6cdf28f12771eafd3426405f6434fcbea230fdf439a587aa9234b7",
+        "gzip_sha256": "e56ae1e2c28c4c07ae257b798f9167b8a8c1d777e6e14b71933e38a34ca7f9a0",
+        "bytes": 70616
+      },
+      "report.json": {
+        "raw_sha256": "520837af6f30ddbe1c665d3977e61cb4b040ecbd999e8795a59f6bb700a7755b",
+        "gzip_sha256": "bc30202d230e30b44eab0e5b0fdb8f05bac358d7b616a90daae7ed386ff13b1c",
+        "bytes": 1112
+      },
+      "evaluate.py": {
+        "raw_sha256": "432d637b4495df63e228c1658e689ba7edf752d41222bd85b7f10a1f4a7cf357",
+        "gzip_sha256": "bb7ee6dbc254ba6e05a88f6132d11a9bcc4a04bbfcf26ae3189c81ebf47ef45f",
+        "bytes": 12391
+      }
+    }
+  },
+  "run442-recovery-v6-easy-matched": {
+    "scope": "easy explicit current-event cause classification only; repeated wording families across six contexts; no live recovery or execution authority",
+    "checkpoint": {
+      "weights_sha256": "61156fdbf1a16480e8915cb4f47629e2ea93ea8f96c5d02da2c96d2efe9556f1",
+      "features_sha256": "e7970c3efa78614eb69c5389101f7c3ce0391ebd214bafa61efbaece210c0a93",
+      "training_sha256": "55be0ed7badf0f73b024e24168c8c773d7890aec29bd2828ba89a405169929fc"
+    },
+    "no_qualification": true,
+    "scores": {
+      "screen": {
+        "scored": 12,
+        "passed": 12
+      },
+      "qualification": {
+        "scored": 19,
+        "passed": 17
+      }
+    },
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "593eefe023cddc8be7d764908838af94347df827a53df734813bfc574427b206",
+        "gzip_sha256": "1fb654aadb925d7189f66991440807ba20e50b4c78380e8afaa4e01e059e1a85",
+        "bytes": 189772
+      },
+      "results.json": {
+        "raw_sha256": "00bb092b427079953bfcca9a9e5c75c6cdee326b209c4fc25436290311276eb6",
+        "gzip_sha256": "2abefb1a1ddabc734095e7990f823290051293a3c9974431674a94c8ed745074",
+        "bytes": 6532
+      },
+      "report.json": {
+        "raw_sha256": "b10c52d1b9a8fad09f2e081420700850d63e2b350707f16b6c16f1ebcbd3166f",
+        "gzip_sha256": "c1ac4c85467cee3a0b66728868dc001d17b809d84615e0cac3ac006520e2fd7e",
+        "bytes": 973
+      },
+      "evaluate.py": {
+        "raw_sha256": "eaa7e7a509a574c6f3e71cff1e18495041f5ef83c79d1f9ea153be1b30b2f10e",
+        "gzip_sha256": "b91d6a31845dd5958d57a612d7db9f3cb85c94c84029df108bc79df24c940caf",
+        "bytes": 2817
+      }
+    }
+  },
+  "run443-recovery-v8-fresh-easy": {
+    "scope": "easy explicit current-event diagnostic cause classification; correlated wording families across six contexts; not unrestricted or live recovery authority",
+    "checkpoint": {
+      "weights_sha256": "6f3a1f817131dbc7f43efaeea7ded3205655152f8ae8c6dc216e73d2528908e2",
+      "features_sha256": "e6c6f1dc6306b2bbd9808a1fc050f122e34cddeb9eb7feeb8a332a155a67cb42",
+      "training_sha256": "8229ac0c7e9f6ff0146de43aa7f1b91b51d0d84798eebe5e0e2a84b2f8af8b50",
+      "retired_scored_sha256": "bcc6f7349d6cdf28f12771eafd3426405f6434fcbea230fdf439a587aa9234b7",
+      "frozen_utc": 1798234889.4571857
+    },
+    "no_qualification": true,
+    "scores": {
+      "screen": {
+        "scored": 12,
+        "passed": 12,
+        "horizon": 12,
+        "lower95": 0.7575059933447591,
+        "qualified": false
+      },
+      "qualification": {
+        "scored": 186,
+        "passed": 184,
+        "horizon": 563,
+        "lower95": 0.9616484427064622,
+        "qualified": false
+      }
+    },
+    "all_predictions_reproduced": true,
+    "train": 994,
+    "retired_scored": 334,
+    "retired_unscored_excluded": 241,
+    "files": {
+      "checkpoint.json": {
+        "raw_sha256": "5a4a7ce49b8b1ba1304321047a029f8be144c647a85e060563b9cd7775430e43",
+        "gzip_sha256": "ff4e5fb247f3bd478a82bd02a48cff9a7c7ef106ed9b33aead1be4417647b062",
+        "bytes": 400
+      },
+      "manifest.json": {
+        "raw_sha256": "522a012486227e50b275776556a6a2d03aef5aa1d0bcb7e3f849f0f20a25d486",
+        "gzip_sha256": "7734f622622871a979b93b5ac1450697ae784740d8a73f67049bc2997b9fb57a",
+        "bytes": 179458
+      },
+      "training.json": {
+        "raw_sha256": "8229ac0c7e9f6ff0146de43aa7f1b91b51d0d84798eebe5e0e2a84b2f8af8b50",
+        "gzip_sha256": "4f97249b8802742826d6434294f332c3b3bd781f76f53f2bfc15c3a51dbcb8ba",
+        "bytes": 133130
+      },
+      "features.json": {
+        "raw_sha256": "e6c6f1dc6306b2bbd9808a1fc050f122e34cddeb9eb7feeb8a332a155a67cb42",
+        "gzip_sha256": "8a2b0537cf91503887cbce617f525aef8309715342553ac25d08edf713371490",
+        "bytes": 726175
+      },
+      "weights.npz": {
+        "raw_sha256": "6f3a1f817131dbc7f43efaeea7ded3205655152f8ae8c6dc216e73d2528908e2",
+        "gzip_sha256": "2e1545b8074dc2804ad76364f63e5c1aeea88907d00e758a0f1842efa1f3d044",
+        "bytes": 347705
+      },
+      "results.json": {
+        "raw_sha256": "1e1c194b0b3cca9c0411a8ca1c166f4771088523ff92899d880722f8edff611f",
+        "gzip_sha256": "cc35181751d1c85e397aa0596449b6ac9d66f7c5c54f7437588b8f27bf4d43b8",
+        "bytes": 40377
+      },
+      "fresh-source.json": {
+        "raw_sha256": "9294b90568cd0476713b576e82c4b8476fdb39ca8c62d152085c7807167821ea",
+        "gzip_sha256": "5f2be45427b52e6321c3be74fb23280d01654a4c0a60f898ff106b265a9943e4",
+        "bytes": 187087
+      },
+      "report.json": {
+        "raw_sha256": "e5d432f9f6b9ec750043994581a44d33f19b50747e8b526e86e8ab1373c46be2",
+        "gzip_sha256": "86a170d189d01871ce706bfcce5de5a17563141e8213f43550c883d1a042d1a9",
+        "bytes": 1140
+      },
+      "train-and-evaluate.py": {
+        "raw_sha256": "f41c944d5cdef055a56245525d448545ec57cd0852a061ff2dbe82e7232773e3",
+        "gzip_sha256": "2d99e3a45d64468bb5810e0c46de5aa51a7bd83f093f6828f98d397cc42168de",
+        "bytes": 13432
+      }
+    }
+  }
+}

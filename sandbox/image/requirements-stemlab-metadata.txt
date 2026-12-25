@@ -1,0 +1,8 @@
+# Linux amd64 CPython 3.12 metadata-only subset of the reviewed StemLab wheel.
+# --no-deps is intentional: this worker calls audio_info only and has no Torch.
+danceflow-stemlab==1.18.1 --hash=sha256:467cffb9c5ac31d5b545e7b85b89b83289a88aa3e3840b1818ef962e1480ce6f
+soundfile==0.14.0 --hash=sha256:1e38bac1853412871318e82a1ba69a8be677619b56025bbfcccdb41b6cafe82d
+numpy==2.4.6 --hash=sha256:90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853
+cffi==2.1.1 --hash=sha256:c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf
+pycparser==3.11 --hash=sha256:51d5a8ba2be0bbe440b99d2112604c95bbbc3c2748a64260186c541e1729cd80
+typing-extensions==4.16.0 --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8

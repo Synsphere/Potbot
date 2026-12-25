@@ -239,6 +239,7 @@ class BoundCogRegistry:
     python_profile: bool = False
     pixelcue_profile: bool = False
     stemlab_profile: bool = False
+    stemlab_metadata_profile: bool = False
     rastermoves_profile: bool = False
 
     def installed(self) -> tuple[CogSignature, ...]:
@@ -309,6 +310,7 @@ class BoundCogRegistry:
                 self.python_profile,
                 self.pixelcue_profile,
                 self.stemlab_profile,
+                self.stemlab_metadata_profile,
                 self.rastermoves_profile,
             )
         )
@@ -329,6 +331,7 @@ class BoundCogRegistry:
                 python_profile=self.python_profile,
                 pixelcue=self.pixelcue_profile,
                 stemlab=self.stemlab_profile,
+                stemlab_metadata=self.stemlab_metadata_profile,
                 rastermoves=self.rastermoves_profile,
             )
             if self.provenance_profile
@@ -399,6 +402,7 @@ class BoundCogRegistry:
         python_profile: bool = False,
         pixelcue: bool = False,
         stemlab: bool = False,
+        stemlab_metadata: bool = False,
         rastermoves: bool = False,
     ) -> BoundCogRegistry:
         from potbot.cogs.execution import execution_cog_snapshot
@@ -412,6 +416,7 @@ class BoundCogRegistry:
                 python_profile=python_profile,
                 pixelcue=pixelcue,
                 stemlab=stemlab,
+                stemlab_metadata=stemlab_metadata,
                 rastermoves=rastermoves,
             ),
             provenance_profile=True,
@@ -422,6 +427,7 @@ class BoundCogRegistry:
             python_profile=python_profile,
             pixelcue_profile=pixelcue,
             stemlab_profile=stemlab,
+            stemlab_metadata_profile=stemlab_metadata,
             rastermoves_profile=rastermoves,
         )
 

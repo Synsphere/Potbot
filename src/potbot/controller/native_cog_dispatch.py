@@ -40,7 +40,12 @@ from potbot.models.registry import DeploymentSpec
 from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
 from potbot.syn_release.contracts import DOCUMENT_LIMIT, document, fields
 from potbot.syn_release.mesh_endpoint import NativeMeshClient, root_path
-from potbot.tools import pixelcue_worker, rastermoves_worker, stemlab_worker
+from potbot.tools import (
+    pixelcue_worker,
+    rastermoves_worker,
+    stemlab_metadata_worker,
+    stemlab_worker,
+)
 from potbot.tools.agent_homes import AgentHomeRegistry
 from potbot.tools.execution_contracts import ExecutionPolicy, WorkBinding, digest, identifier
 from potbot.tools.native_model_worker import (
@@ -62,6 +67,7 @@ from potbot.tools.released_syn_nodes import ReleasedSynWorkerNodeMesh
 from potbot.tools.sandbox_cog_worker import SandboxedCogExecutor, SandboxedCogOperation
 from potbot.tools.shared_workspace_isolation import SharedWorkspaceBubblewrapBackend
 from potbot.tools.stemlab_cog import install_stemlab
+from potbot.tools.stemlab_metadata_cog import install_metadata
 from potbot.tools.supervisor import ProcessSupervisor
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 from potbot.workspace_sandbox import load_workspace_sandbox
@@ -227,6 +233,13 @@ class NativeCogDispatcher:
         # Public canonical aliases identify the same type. Preserve the signed
         # request above, then use the installed spelling at the worker wire.
         value = TypedCogValue(operation.binding.input_type_ref, request.value)
+        if operation.binding.operation_ref == stemlab_metadata_worker.OPERATION:
+            try:
+                stemlab_metadata_worker.validate_request(value.value)
+            except ValueError as exc:
+                raise ScopeDeniedError(
+                    "StemLab metadata job exceeds the read-only source profile."
+                ) from exc
         invocation = CogRunContext(
             self.profile_hash, lease.contract_revision_id, request.repository_state_id, lease.job_id
         )
@@ -570,6 +583,36 @@ def installed_cog_operations(
                 raise ScopeDeniedError("PixelCue requires its exact sealed image worker and ports.")
             operations.append(
                 install_pixelcue(
+                    image_pin,
+                    ExecutionPolicy(
+                        fingerprint,
+                        paths.qualification_sha256,
+                        digest(op["repository_digest"]),
+                        profile["profile"].removeprefix("potbot."),
+                        max_wall_ms=op["max_wall_ms"],
+                    ),
+                )
+            )
+            continue
+        metadata_selected = (
+            op["operation_ref"] == stemlab_metadata_worker.OPERATION
+            or op["entrypoint"] == stemlab_metadata_worker.EXECUTABLE
+            or type_identity(op["input_type_ref"]) == type_identity(stemlab_metadata_worker.REQUEST)
+            or type_identity(op["output_type_ref"]) == type_identity(stemlab_metadata_worker.RESULT)
+        )
+        if metadata_selected:
+            if (
+                model_profile
+                or op["operation_ref"] != stemlab_metadata_worker.OPERATION
+                or op["entrypoint"] != stemlab_metadata_worker.EXECUTABLE
+                or (op["input_type_ref"], op["output_type_ref"])
+                != (stemlab_metadata_worker.REQUEST, stemlab_metadata_worker.RESULT)
+            ):
+                raise ScopeDeniedError(
+                    "StemLab metadata requires its exact sealed read-only worker and ports."
+                )
+            operations.append(
+                install_metadata(
                     image_pin,
                     ExecutionPolicy(
                         fingerprint,

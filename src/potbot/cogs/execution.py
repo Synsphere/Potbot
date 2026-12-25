@@ -68,6 +68,7 @@ def execution_cog_snapshot(
     python_profile: bool = False,
     pixelcue: bool = False,
     stemlab: bool = False,
+    stemlab_metadata: bool = False,
     rastermoves: bool = False,
 ) -> SynSnapshot:
     from potbot.cogs.debugger import debugger_cog_snapshot
@@ -125,6 +126,12 @@ def execution_cog_snapshot(
         visual = pixelcue_schemas()
         wire_schemas.update(visual)
         refs += tuple(visual)
+    if stemlab_metadata:
+        from potbot.tools.stemlab_metadata_cog import schemas as metadata_schemas
+
+        metadata = metadata_schemas()
+        wire_schemas.update(metadata)
+        refs += tuple(metadata)
     if stemlab:
         from potbot.tools.stemlab_cog import schemas as stemlab_schemas
 
@@ -194,6 +201,8 @@ def execution_cog_snapshot(
         source_label=(
             "potbot-execution-rastermoves-v1"
             if rastermoves
+            else "potbot-execution-stemlab-metadata-v1"
+            if stemlab_metadata
             else "potbot-execution-stemlab-v1"
             if stemlab
             else "potbot-execution-pixelcue-v1"
@@ -227,6 +236,7 @@ def execution_ember_bundle(
     python_profile: bool = False,
     pixelcue: bool = False,
     stemlab: bool = False,
+    stemlab_metadata: bool = False,
     rastermoves: bool = False,
 ) -> EmberContractBundle:
     from potbot.cogs.tool_contracts import contract_ember_bundle
@@ -243,6 +253,7 @@ def execution_ember_bundle(
             python_profile=python_profile,
             pixelcue=pixelcue,
             stemlab=stemlab,
+            stemlab_metadata=stemlab_metadata,
             rastermoves=rastermoves,
         ),
         _installed=EXECUTION_COGS,

@@ -1817,13 +1817,13 @@
         {
           "path": "src/potbot/cogs/execution.py",
           "symbol": "execute",
-          "sha256": "b90605f2cc6d0f0c8e3fb85da89174976551d340f9b5c311a9a1b023eee8d8ee",
+          "sha256": "0af9c82d8307584ca2cb16541ab0a6403901265b793e77412635356e3b805a80",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "HostOperation",
-          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
+          "sha256": "d71243fa797553f4bfce6c94bd019b087c7123fda64142e71c10008d1c41e371",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -2366,7 +2366,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "eligibility",
-          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
+          "sha256": "3ab8e018d3b1de8e01175604baac283c9327c649c9e6448ca4c83135deaa1989",
           "basis": "Exact native installation, task, grant, runtime, Context protocol/operator route and S12 observations through existing authorities U04-T current-source review: Native preparation preserves the signed canonical input alias while using the installed profile port spelling at the existing typed execution boundary."
         },
         {
@@ -3367,7 +3367,7 @@
         {
           "path": "src/potbot/controller/native_cog_dispatch.py",
           "symbol": "installed_model_deployment",
-          "sha256": "29a53f2880e79aebb1594864e1bc4ba1b02b1e3562cb6c1d70c49c86123680ea",
+          "sha256": "3ab8e018d3b1de8e01175604baac283c9327c649c9e6448ca4c83135deaa1989",
           "basis": "Sealed installed model profile and directed Syn Context work ports, exact job/deployment result binding, native reservation and worker-reported token settlement, explicit checked reasoning continuation and independent outcome review. Restricted database and explicit implementation fixtures only."
         },
         {
@@ -6737,7 +6737,7 @@
         {
           "path": "src/potbot/controller/execution_cogs.py",
           "symbol": "ExecutionCogRuntime",
-          "sha256": "ba4b3da22d4744f7cedb90ddfc1135f25c9ce676770d22e92863efceb61dce5f",
+          "sha256": "d71243fa797553f4bfce6c94bd019b087c7123fda64142e71c10008d1c41e371",
           "basis": "U01-A queue transport source or test definition. Exact-revision execution evidence is tracked in CI."
         },
         {
@@ -8133,6 +8133,31 @@
           "families": [
             "evaluation",
             "models"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-easy-recovery-classification/README.md",
+      "sha256": "4ef18469578cc66143859637f7bdae184b7f118cde5fe007d34f6d1a58637110",
+      "families": [
+        "evaluation",
+        "models",
+        "training",
+        "recovery"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Matched native and frozen numeric easy gate failures, exact scored retirement lineage and separate fresh test groups; no new qualification or live recovery authority.",
+      "narrative": [
+        {
+          "locator": "line:1-20",
+          "sha256": "d3de560ec6fd80493c42e4f223fe24d8c170cbe6d893cfd469ac265532dc9bda",
+          "excerpt": "# Easy classification and recovery comparisons\n\nThese are public-safe, synthetic **negative qualification evidence**, not new runtime grants.\n\n| Candidate and f",
+          "families": [
+            "evaluation",
+            "models",
+            "training",
+            "recovery"
           ]
         }
       ]
@@ -87551,6 +87576,79 @@
       ]
     },
     {
+      "path": "docs/stemlab-metadata-native.md",
+      "sha256": "0fbada1ede9b4b35311ca14176eb87f5cf6b49d3a4eeeccae9827e027e44f4a0",
+      "families": [
+        "sandbox",
+        "tool-schema",
+        "catalogue",
+        "semantic",
+        "native-remote-workspaces",
+        "artifacts",
+        "stage-acceptance"
+      ],
+      "disposition": "implemented_unqualified",
+      "assessment": "Distinct read-only metadata binding, pinned isolated CPU image source and synthetic native Linux success; signed release, scoped live grant and production graph not yet accepted.",
+      "narrative": [
+        {
+          "locator": "line:1-12",
+          "sha256": "a6bb48caff13c4d9cf9f1ee5fc94cd82499931bca0a610caaceca6f9e57348e9",
+          "excerpt": "# Native StemLab metadata-only deployment\n\nThe existing StemLab analysis Cog remains non-idempotent because sonic analysis\ncan create scratch files and pitch ca",
+          "families": [
+            "sandbox",
+            "tool-schema",
+            "catalogue",
+            "semantic",
+            "native-remote-workspaces",
+            "artifacts",
+            "stage-acceptance"
+          ]
+        },
+        {
+          "locator": "line:13-37",
+          "sha256": "403a9fd8b47046d73b9f33039af8cc0fd0bc889b10c181be4e8cf556d8a084b2",
+          "excerpt": "## Build and selection\n\nThe dedicated `stemlab-metadata-v1` image build is separate from the ordinary\nsystem image. It uses the existing signature-verified syst",
+          "families": [
+            "sandbox",
+            "tool-schema",
+            "catalogue",
+            "semantic",
+            "native-remote-workspaces",
+            "artifacts",
+            "stage-acceptance"
+          ]
+        },
+        {
+          "locator": "line:38-71",
+          "sha256": "b38dd387a54344134cf5e9a2da575f93e89df2b6b2286f73c3cff1f21310ea88",
+          "excerpt": "## Native profile/admission\n\nAdd only this operation to the dedicated administrator-reviewed profile, with the\nactual approved repository digest and wall budget",
+          "families": [
+            "sandbox",
+            "tool-schema",
+            "catalogue",
+            "semantic",
+            "native-remote-workspaces",
+            "artifacts",
+            "stage-acceptance"
+          ]
+        },
+        {
+          "locator": "line:72-86",
+          "sha256": "58fd5c6b5197f051694d8ebf9cf1defbd32893e39142bf816e69a8b4972706e4",
+          "excerpt": "## Actual incremental evidence\n\nA disposable non-root Linux Bubblewrap proof installed all six exact pinned\nwheels offline from verified public package bytes. I",
+          "families": [
+            "sandbox",
+            "tool-schema",
+            "catalogue",
+            "semantic",
+            "native-remote-workspaces",
+            "artifacts",
+            "stage-acceptance"
+          ]
+        }
+      ]
+    },
+    {
       "path": "docs/stemlab.md",
       "sha256": "d65b0d6a915af8ed6cc6a20b26bcb06d570cb0f00dd772c62667b49d70d8d05d",
       "families": [
@@ -99129,6 +99227,19 @@
         "at_reviewed_base": false,
         "qualification_limit": "One published linux/amd64 OCI image on disposable hosted Ubuntu. No live target or cutover evidence.",
         "sha256": "88c9d6dff4cfa68c84e1e72ec947bd70698ad7f36a64ee49c08060754125e404"
+      },
+      {
+        "path": ".github/workflows/stemlab-metadata-image.yml",
+        "sha256": "29689b1a0f35c2bda6bd38b225573b426fc661d056667334cc8ba0aa7e4840d9",
+        "name": "Build and explicitly publish sealed StemLab metadata image",
+        "state": "added_unexecuted",
+        "scope": [
+          "Validate SHA-pinned Linux-amd64 CPU metadata worker image and offline build smoke",
+          "Pull requests build only; explicit main workflow dispatch publishes and signs immutable image"
+        ],
+        "latest_inspected_run": null,
+        "at_reviewed_base": false,
+        "qualification_limit": "Disposable Linux metadata proof is not a signed OCI image build or verified production Cog dispatch. No live grant is inferred."
       },
       {
         "path": ".github/workflows/syn-agent-enrollment.yml",

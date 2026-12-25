@@ -34,6 +34,7 @@ from potbot.domain.errors import (
 from potbot.tools.native_model_worker import EXECUTABLE as NATIVE_MODEL_EXECUTABLE
 from potbot.tools.pixelcue_worker import EXECUTABLE as PIXELCUE_EXECUTABLE
 from potbot.tools.rastermoves_worker import EXECUTABLE as RASTERMOVES_EXECUTABLE
+from potbot.tools.stemlab_metadata_worker import EXECUTABLE as STEMLAB_METADATA_EXECUTABLE
 from potbot.tools.stemlab_worker import EXECUTABLE as STEMLAB_EXECUTABLE
 
 if TYPE_CHECKING:
@@ -189,6 +190,7 @@ def parse_manifest(manifest: Path) -> OperatorPaths:
                         NATIVE_MODEL_EXECUTABLE,
                         PIXELCUE_EXECUTABLE,
                         STEMLAB_EXECUTABLE,
+                        STEMLAB_METADATA_EXECUTABLE,
                         RASTERMOVES_EXECUTABLE,
                     }
                     and not _ENTRYPOINT.fullmatch(entrypoint)

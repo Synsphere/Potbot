@@ -269,6 +269,7 @@ class ToolSemanticCatalog:
         from potbot.tools.rastermoves_cog import schemas as rastermoves_schemas
         from potbot.tools.rest_cog import schemas as rest_schemas
         from potbot.tools.stemlab_cog import schemas as stemlab_schemas
+        from potbot.tools.stemlab_metadata_cog import schemas as metadata_schemas
 
         definitions = schemas()
         definitions.update(
@@ -283,6 +284,7 @@ class ToolSemanticCatalog:
                     **profile_schemas(),
                     **pixelcue_schemas(),
                     **stemlab_schemas(),
+                    **metadata_schemas(),
                     **rastermoves_schemas(),
                     **rest_schemas(),
                     **rest_schemas(graphql=True),
@@ -366,6 +368,15 @@ class ToolSemanticCatalog:
                     "PixelCue request exceeds its confined analysis scope"
                 ) from error
 
+        from potbot.tools import stemlab_metadata_worker
+
+        if ref == stemlab_metadata_worker.REQUEST:
+            try:
+                stemlab_metadata_worker.validate_request(value.value)
+            except ValueError as error:
+                raise InvalidInputError(
+                    "StemLab metadata request exceeds its confined source scope"
+                ) from error
         from potbot.tools.stemlab_worker import REQUEST as STEMLAB_REQUEST
         from potbot.tools.stemlab_worker import validate_request as validate_stemlab_request
 
