@@ -10,9 +10,10 @@ from __future__ import annotations
 import hashlib
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 
+from potbot.controller.steering_correction import CorrectionAssessment, assess_correction
 from potbot.domain.errors import InvalidInputError
 
 SteeringTiming = Literal["interrupt", "deferred", "background", "clarify"]
@@ -57,6 +58,7 @@ class SteeringClassification:
     requires_evaluation: bool
     interrupt_requested: bool
     model_used: bool = False
+    correction: CorrectionAssessment | None = None
 
     def __post_init__(self) -> None:
         if not 0 <= self.confidence <= 1:
@@ -71,6 +73,7 @@ class SteeringClassification:
             "interrupt_requested": self.interrupt_requested,
             "model_used": self.model_used,
             "controller_mutated": False,
+            "correction": self.correction.to_dict() if self.correction else None,
         }
 
 
@@ -139,7 +142,7 @@ def _without_quoted_data(message: str) -> str:
     return "".join(output)
 
 
-def classify_steering(
+def _classify_timing(
     message: str,
     *,
     model_classifier: Callable[[str], dict[str, Any]] | None = None,
@@ -183,6 +186,20 @@ def classify_steering(
         return SteeringClassification(
             "deferred", 0.5, "classifier_unavailable_default_deferred", False, False
         )
+
+
+def classify_steering(
+    message: str,
+    *,
+    model_classifier: Callable[[str], dict[str, Any]] | None = None,
+) -> SteeringClassification:
+    """Advisory correction is orthogonal to timing and never fences dispatch."""
+    timing = _classify_timing(message, model_classifier=model_classifier)
+    if message.lstrip().startswith((">", "`", '"', "'", "“", "‘")):
+        correction = CorrectionAssessment(False, 0.0, "quoted-or-empty", None)
+    else:
+        correction = assess_correction(_without_quoted_data(message))
+    return replace(timing, correction=correction)
 
 
 STEERING_CLASSIFIER_PROMPT = (
@@ -294,7 +311,12 @@ def split_steering(message: str) -> tuple[SteeringComponent, ...]:
         classified_text = re.sub(r"^(?:[-*]\s+|(?:and|but)\s+)", "", literal, flags=re.I)
         if classified_text.startswith(("`", '"', "'", "“", "‘", ">")):
             classification = SteeringClassification(
-                "background", 1.0, "quoted_user_data", False, False
+                "background",
+                1.0,
+                "quoted_user_data",
+                False,
+                False,
+                correction=CorrectionAssessment(False, 0.0, "quoted-or-empty", None),
             )
         else:
             classification = classify_steering(classified_text)

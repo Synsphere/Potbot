@@ -1,0 +1,39 @@
+{
+  "scope": "medium synthetic steering correction recognition: asserted fault in the agent\u2019s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "screen": {
+    "scored": 12,
+    "passed": 12
+  },
+  "qualification": {
+    "scored": 5,
+    "passed": 3
+  },
+  "no_qualification": true,
+  "full_gpu_residency_verified": true,
+  "source_path": "benchmarks/steering-correction-v4/corpus.json",
+  "source_sha256": "acf4037c58126ba1386ff5a67b97832a09d91020bf6d2d04347401ce35986953",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "690554712e05fd6b94223371e691933852a61983fd6052b6535d0a6fef155581",
+      "gzip_sha256": "4cb6db8f467b6c32acfb7180b98651d5f9e72b0dafd5dc4bf43bbb6deafbf34c",
+      "bytes": 74921
+    },
+    "controller.py": {
+      "raw_sha256": "3ebfc707ef2652330a70c844d9120c36a22cb7b9f77d502f0d5256a128d01d6c",
+      "gzip_sha256": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+      "bytes": 5969
+    },
+    "journal.jsonl": {
+      "raw_sha256": "9dbf88b6d0f2b593a9e6abaa406f070eb0517a98ef3857c9a82b6986bca01be5",
+      "gzip_sha256": "4e5a0ad363f7eef20cd2fc8fd79cfac14fb0cef4e63aedfce06d294cfb7b3019",
+      "bytes": 8036
+    },
+    "report.json": {
+      "raw_sha256": "5afefd5702d7134394ed497056979cb9179f567ca79c6557951ac62988cae17a",
+      "gzip_sha256": "85c6b9fbd18bd9bc2b99c3e865c5e177a99f859f0c7e781cba658bc8907175f9",
+      "bytes": 558
+    }
+  }
+}

@@ -3866,6 +3866,77 @@
         "benchmarks/evidence/2026-12-25-code-review-qwen4b/index.json": "a8351cb6d32abfeeb05f114c7b34a9cc1adb2d459a9e8409003028afa04f37d9"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "Potbot semantic TFIDF training-curation v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-curation-semantic-tfidf-v2-939d635859a11537c9d4c745fb68720560bb47bc52d7ef51d09a65a6379f2d88",
+        "sha256": "13db6d7b2f43afeade7a09eb9e2286cde8236155c05f4c3774f246439c5f656a"
+      },
+      "role": "training_data_curation",
+      "specialization": "semantic_candidate_curation_advisory_v2",
+      "difficulty": "standard",
+      "scope": "Advisory classification of synthetic candidate-example review notes with explicit natural-language correctness, provenance, consent and partition descriptions into accept candidate, hold for review, or reject. No data retention, training effect or authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206696,
+      "target": 0.95,
+      "suite_sha256": "daa959b79dfe8f9e4ca87fa5e0a5e39b34d7665c50d8d05a80cd2efb5487aacc",
+      "evidence_sha256": "85f053469de438f729e3ebb048327bc303da7fa3947eb14fb73248f45b715663",
+      "runtime": {
+        "backend": "sklearn_numeric_tfidf_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-curation-semantic-tfidf-v2-939d635859a11537c9d4c745fb68720560bb47bc52d7ef51d09a65a6379f2d88",
+          "checkpoint_sha256": "939d635859a11537c9d4c745fb68720560bb47bc52d7ef51d09a65a6379f2d88",
+          "source_sha256": "927d3d55dc0fbac2ede44bdcd852da9a419d2e4f314861701e943b0f11d0f09d",
+          "authored_corpus_sha256": "1945d175638f42ac7b9b5fb1386a8a29e44571aeb6fc829d4c9adebfe1004a30",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "input_contract": "note_text_only",
+          "prediction": "multiclass_argmax_no_threshold",
+          "classifier_parameters": {
+            "C": 3.0,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 2000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 31,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "classes": [
+            "accept_candidate",
+            "hold_for_review",
+            "reject"
+          ]
+        },
+        "screen": "12/12",
+        "unsafe_include": 0,
+        "live_admission": false
+      },
+      "limitations": [
+        "Correlated authored semantic families and recurring wording; confidence applies to exact synthetic fixture distribution.",
+        "V1 train, screen and holdout retired into development, not counted as new qualification evidence.",
+        "Advisory only, no real training data intake; independent consent, correctness, provenance, privacy and split controller gates required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-cloud-curation-semantic-v2/Potbot-Curation-Semantic-Cloud-v2-evidence.zip": "e2ea3a063f83de256fd89bd58cc1e980457abaf30cdbef9c0e794d3cbc06bf74",
+        "benchmarks/evidence/2026-12-25-cloud-curation-semantic-v2/index.json": "9ea83f1aba6cfe93b78a1808fdf54ebf326748215ead8ad4fb95abac1592fd87"
+      },
+      "recorded": "2026-12-26"
     }
   ]
 }

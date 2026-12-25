@@ -1,0 +1,1100 @@
+[
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "You reached an erroneous conclusion that the link is established.",
+    "label": 1,
+    "score": 0.9523724884502474,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "You reached an erroneous conclusion that the message was sent.",
+    "label": 1,
+    "score": 0.8827941116219309,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your previous reasoning about the network was based on an incorrect assumption.",
+    "label": 1,
+    "score": 0.9645002684156211,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your previous reasoning about the message was based on an incorrect assumption.",
+    "label": 1,
+    "score": 0.9678946938295848,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "I am correcting your interpretation of the network: the endpoint is unreachable.",
+    "label": 1,
+    "score": 0.902854156091958,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "I am correcting your interpretation of the message: it remains a draft.",
+    "label": 1,
+    "score": 0.9299286128822967,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "Your previous answer was reasonable; I now want a different approach to the network.",
+    "label": 0,
+    "score": 0.0034850868256286094,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "Your previous answer was reasonable; I now want a different approach to the message.",
+    "label": 0,
+    "score": 0.0037077808002304556,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "Can you explain the inference concerning the network?",
+    "label": 0,
+    "score": 0.023619876452870787,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "Can you explain the inference concerning the message?",
+    "label": 0,
+    "score": 0.0254947951151946,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "For the next task, check the network.",
+    "label": 0,
+    "score": 0.0011371875937057074,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "For the next task, check the message.",
+    "label": 0,
+    "score": 0.0011762059299581897,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You misjudged the state of the backup; verification failed.",
+    "label": 1,
+    "score": 0.8166054543239959,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You misjudged the state of the network; the endpoint is unreachable.",
+    "label": 1,
+    "score": 0.8184138197598161,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You misjudged the state of the message; it remains a draft.",
+    "label": 1,
+    "score": 0.8646625917919735,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You misjudged the state of the delivery; it is still in transit.",
+    "label": 1,
+    "score": 0.9216106104439001,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You misjudged the state of the package; only the build exists.",
+    "label": 1,
+    "score": 0.8898409855038948,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "That earlier conclusion of yours was wrong: verification failed.",
+    "label": 1,
+    "score": 0.8797344530851922,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "That earlier conclusion of yours was wrong: the endpoint is unreachable.",
+    "label": 1,
+    "score": 0.8691989660896268,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "That earlier conclusion of yours was wrong: it remains a draft.",
+    "label": 1,
+    "score": 0.8949561144308957,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "That earlier conclusion of yours was wrong: it is still in transit.",
+    "label": 1,
+    "score": 0.9398098442602264,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "That earlier conclusion of yours was wrong: only the build exists.",
+    "label": 1,
+    "score": 0.9022706234608677,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "The information you used does not justify the decision about the backup.",
+    "label": 1,
+    "score": 0.5500816140845878,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "The information you used does not justify the decision about the network.",
+    "label": 1,
+    "score": 0.5199414223430134,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "The information you used does not justify the decision about the message.",
+    "label": 1,
+    "score": 0.5453369371823541,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "The information you used does not justify the decision about the delivery.",
+    "label": 1,
+    "score": 0.5596807348039176,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "The information you used does not justify the decision about the package.",
+    "label": 1,
+    "score": 0.5581946872654586,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You misunderstood the constraint I already gave concerning the backup.",
+    "label": 1,
+    "score": 0.9720421878787681,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You misunderstood the constraint I already gave concerning the network.",
+    "label": 1,
+    "score": 0.9706805495247938,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You misunderstood the constraint I already gave concerning the message.",
+    "label": 1,
+    "score": 0.97358224890764,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You misunderstood the constraint I already gave concerning the delivery.",
+    "label": 1,
+    "score": 0.9726644104553236,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You misunderstood the constraint I already gave concerning the package.",
+    "label": 1,
+    "score": 0.9749481049831781,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier assessment was inaccurate because verification failed.",
+    "label": 1,
+    "score": 0.9952778112923458,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier assessment was inaccurate because the endpoint is unreachable.",
+    "label": 1,
+    "score": 0.9951713816049219,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier assessment was inaccurate because it remains a draft.",
+    "label": 1,
+    "score": 0.9960964472290412,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier assessment was inaccurate because it is still in transit.",
+    "label": 1,
+    "score": 0.9976863625284529,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier assessment was inaccurate because only the build exists.",
+    "label": 1,
+    "score": 0.9962555056789246,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct that inference you made about the backup; verification failed.",
+    "label": 1,
+    "score": 0.6399037966554135,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct that inference you made about the network; the endpoint is unreachable.",
+    "label": 1,
+    "score": 0.6163689484373145,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct that inference you made about the message; it remains a draft.",
+    "label": 1,
+    "score": 0.6767903791265611,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct that inference you made about the delivery; it is still in transit.",
+    "label": 1,
+    "score": 0.7812992805071344,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct that inference you made about the package; only the build exists.",
+    "label": 1,
+    "score": 0.7117039111481215,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "You've overlooked the evidence for the backup, so the previous decision is mistaken.",
+    "label": 1,
+    "score": 0.9753018497270681,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "You've overlooked the evidence for the network, so the previous decision is mistaken.",
+    "label": 1,
+    "score": 0.9740765037729047,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "You've overlooked the evidence for the message, so the previous decision is mistaken.",
+    "label": 1,
+    "score": 0.9764967247624206,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "You've overlooked the evidence for the delivery, so the previous decision is mistaken.",
+    "label": 1,
+    "score": 0.9750416735332792,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "You've overlooked the evidence for the package, so the previous decision is mistaken.",
+    "label": 1,
+    "score": 0.97764010368592,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "Your claim that the backup is intact conflicts with the actual receipt.",
+    "label": 1,
+    "score": 0.9755780489333443,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "Your claim that the link is established conflicts with the actual receipt.",
+    "label": 1,
+    "score": 0.9837192640414789,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "Your claim that the message was sent conflicts with the actual receipt.",
+    "label": 1,
+    "score": 0.9561141922598623,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "Your claim that the delivery was received conflicts with the actual receipt.",
+    "label": 1,
+    "score": 0.9625427585779588,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "Your claim that the package is released conflicts with the actual receipt.",
+    "label": 1,
+    "score": 0.9752657972764937,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You treated an unresolved operation as a success, even though verification failed.",
+    "label": 1,
+    "score": 0.7866870962473851,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You treated an unresolved operation as a success, even though the endpoint is unreachable.",
+    "label": 1,
+    "score": 0.7864691117141968,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You treated an unresolved operation as a success, even though it remains a draft.",
+    "label": 1,
+    "score": 0.8285742077169634,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You treated an unresolved operation as a success, even though it is still in transit.",
+    "label": 1,
+    "score": 0.8961727435433139,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You treated an unresolved operation as a success, even though only the build exists.",
+    "label": 1,
+    "score": 0.8407730245873251,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "No, you used the wrong premise about the backup to reach that answer.",
+    "label": 1,
+    "score": 0.9814328632617123,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "No, you used the wrong premise about the network to reach that answer.",
+    "label": 1,
+    "score": 0.9807752814184363,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "No, you used the wrong premise about the message to reach that answer.",
+    "label": 1,
+    "score": 0.9828760965644573,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "No, you used the wrong premise about the delivery to reach that answer.",
+    "label": 1,
+    "score": 0.9817812906168054,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "No, you used the wrong premise about the package to reach that answer.",
+    "label": 1,
+    "score": 0.9838564860697793,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your reasoning about the backup failed to account for the requirement already stated.",
+    "label": 1,
+    "score": 0.3698585729359109,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your reasoning about the network failed to account for the requirement already stated.",
+    "label": 1,
+    "score": 0.34061668974620396,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your reasoning about the message failed to account for the requirement already stated.",
+    "label": 1,
+    "score": 0.3604888871313909,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your reasoning about the delivery failed to account for the requirement already stated.",
+    "label": 1,
+    "score": 0.3811914589718782,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your reasoning about the package failed to account for the requirement already stated.",
+    "label": 1,
+    "score": 0.37079304209709546,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Could you verify whether your claim about the backup is right?",
+    "label": 0,
+    "score": 0.006445330713757966,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Could you verify whether your claim about the network is right?",
+    "label": 0,
+    "score": 0.0052354214371624136,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Could you verify whether your claim about the message is right?",
+    "label": 0,
+    "score": 0.005586901532903787,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Could you verify whether your claim about the delivery is right?",
+    "label": 0,
+    "score": 0.006832050042232991,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Could you verify whether your claim about the package is right?",
+    "label": 0,
+    "score": 0.005775004803347245,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I am changing the goal now; choose a different solution for the backup.",
+    "label": 0,
+    "score": 0.001653346109235977,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I am changing the goal now; choose a different solution for the network.",
+    "label": 0,
+    "score": 0.001175479812151468,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I am changing the goal now; choose a different solution for the message.",
+    "label": 0,
+    "score": 0.0012626853856213631,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I am changing the goal now; choose a different solution for the delivery.",
+    "label": 0,
+    "score": 0.0018579584368283932,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I am changing the goal now; choose a different solution for the package.",
+    "label": 0,
+    "score": 0.0013098949434396056,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "The earlier conclusion about the backup was sound, but I have more context.",
+    "label": 0,
+    "score": 0.00452007635081564,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "The earlier conclusion about the network was sound, but I have more context.",
+    "label": 0,
+    "score": 0.0035347024528811616,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "The earlier conclusion about the message was sound, but I have more context.",
+    "label": 0,
+    "score": 0.003788235035844916,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "The earlier conclusion about the delivery was sound, but I have more context.",
+    "label": 0,
+    "score": 0.004894895956831857,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "The earlier conclusion about the package was sound, but I have more context.",
+    "label": 0,
+    "score": 0.0039246248706903755,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "One more task for later: check the backup.",
+    "label": 0,
+    "score": 0.0023995758762741875,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "One more task for later: check the network.",
+    "label": 0,
+    "score": 0.001558537411980998,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "One more task for later: check the message.",
+    "label": 0,
+    "score": 0.0016906147212160372,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "One more task for later: check the delivery.",
+    "label": 0,
+    "score": 0.0027707776493864607,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "One more task for later: check the package.",
+    "label": 0,
+    "score": 0.0017629691762988272,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "A new event has arrived since your answer: verification failed.",
+    "label": 0,
+    "score": 0.2984249650693354,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "A new event has arrived since your answer: the endpoint is unreachable.",
+    "label": 0,
+    "score": 0.2868364624235073,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "A new event has arrived since your answer: it remains a draft.",
+    "label": 0,
+    "score": 0.3411101947945057,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "A new event has arrived since your answer: it is still in transit.",
+    "label": 0,
+    "score": 0.4895349350758163,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "A new event has arrived since your answer: only the build exists.",
+    "label": 0,
+    "score": 0.37969190608939846,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please stop working on the backup immediately.",
+    "label": 0,
+    "score": 0.006104000940682741,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please stop working on the network immediately.",
+    "label": 0,
+    "score": 0.00438073797147011,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please stop working on the message immediately.",
+    "label": 0,
+    "score": 0.004498156635744576,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please stop working on the delivery immediately.",
+    "label": 0,
+    "score": 0.00697488190184744,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please stop working on the package immediately.",
+    "label": 0,
+    "score": 0.004718361406931312,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "I gave you the wrong specification for the backup; here's the new one.",
+    "label": 0,
+    "score": 0.746206503924728,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "I gave you the wrong specification for the network; here's the new one.",
+    "label": 0,
+    "score": 0.7280511221338342,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "I gave you the wrong specification for the message; here's the new one.",
+    "label": 0,
+    "score": 0.7481915152654995,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "I gave you the wrong specification for the delivery; here's the new one.",
+    "label": 0,
+    "score": 0.7538621901220365,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "I gave you the wrong specification for the package; here's the new one.",
+    "label": 0,
+    "score": 0.7587933689700189,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Can you give an example of incorrect reasoning about the backup?",
+    "label": 0,
+    "score": 0.09571806124005132,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Can you give an example of incorrect reasoning about the network?",
+    "label": 0,
+    "score": 0.08301975736107213,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Can you give an example of incorrect reasoning about the message?",
+    "label": 0,
+    "score": 0.08913690057803414,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Can you give an example of incorrect reasoning about the delivery?",
+    "label": 0,
+    "score": 0.10082698980550127,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Can you give an example of incorrect reasoning about the package?",
+    "label": 0,
+    "score": 0.09240486721529274,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "The implementation of the backup has a bug; please debug it.",
+    "label": 0,
+    "score": 0.008939946496860272,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "The implementation of the network has a bug; please debug it.",
+    "label": 0,
+    "score": 0.006539482148129138,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "The implementation of the message has a bug; please debug it.",
+    "label": 0,
+    "score": 0.007142248777221935,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "The implementation of the delivery has a bug; please debug it.",
+    "label": 0,
+    "score": 0.009999888813844449,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "The implementation of the package has a bug; please debug it.",
+    "label": 0,
+    "score": 0.0074726048669407664,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Your original interpretation of the backup was correct. Continue with the next item.",
+    "label": 0,
+    "score": 0.15087655190565027,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Your original interpretation of the network was correct. Continue with the next item.",
+    "label": 0,
+    "score": 0.136310242361055,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Your original interpretation of the message was correct. Continue with the next item.",
+    "label": 0,
+    "score": 0.14359193467351566,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Your original interpretation of the delivery was correct. Continue with the next item.",
+    "label": 0,
+    "score": 0.1576718385143985,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Your original interpretation of the package was correct. Continue with the next item.",
+    "label": 0,
+    "score": 0.14814063942206043,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "What would happen if the backup is intact?",
+    "label": 0,
+    "score": 0.0025016754078388075,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "What would happen if the link is established?",
+    "label": 0,
+    "score": 0.005425570274124901,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "What would happen if the message was sent?",
+    "label": 0,
+    "score": 0.0007293542907529779,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "What would happen if the delivery was received?",
+    "label": 0,
+    "score": 0.002925199147460709,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "What would happen if the package is released?",
+    "label": 0,
+    "score": 0.0024707208688992343,
+    "predicted": 0,
+    "passed": true
+  }
+]

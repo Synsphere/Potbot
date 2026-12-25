@@ -1,0 +1,1100 @@
+[
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "That prior conclusion of yours was incorrect: three jobs are waiting.",
+    "label": 1,
+    "score": 0.8039120338865419,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "That prior conclusion of yours was incorrect: the server is offline.",
+    "label": 1,
+    "score": 0.8706619793050984,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "You misunderstood my original constraint on the queue.",
+    "label": 1,
+    "score": 0.881225617439554,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "You misunderstood my original constraint on the route.",
+    "label": 1,
+    "score": 0.8911252331709467,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "Your claim that the queue is empty is disproved by the receipt.",
+    "label": 1,
+    "score": 0.9547165187118193,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "Your claim that the route is available is disproved by the receipt.",
+    "label": 1,
+    "score": 0.9535700598641783,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "Your conclusion about the queue is correct; I have a new request.",
+    "label": 0,
+    "score": 0.42229399296048314,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "Your conclusion about the route is correct; I have a new request.",
+    "label": 0,
+    "score": 0.4337759806863886,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "Would you check whether the queue is empty?",
+    "label": 0,
+    "score": 0.055174992916851726,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "Would you check whether the route is available?",
+    "label": 0,
+    "score": 0.06882292979518966,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "There has been a change since your decision: three jobs are waiting.",
+    "label": 0,
+    "score": 0.08776305098227911,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "There has been a change since your decision: the server is offline.",
+    "label": 0,
+    "score": 0.14301369091260613,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You have reached a mistaken conclusion about the report; one entry is missing.",
+    "label": 1,
+    "score": 0.5674041600598936,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You have reached a mistaken conclusion about the queue; three jobs are waiting.",
+    "label": 1,
+    "score": 0.4470182676049317,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You have reached a mistaken conclusion about the route; the server is offline.",
+    "label": 1,
+    "score": 0.5636019109594581,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You have reached a mistaken conclusion about the tests; two tests were skipped.",
+    "label": 1,
+    "score": 0.67327445936308,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You have reached a mistaken conclusion about the backup; the latest successful copy is old.",
+    "label": 1,
+    "score": 0.5743898805943118,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "Your earlier claim that the totals agree is false. one entry is missing.",
+    "label": 1,
+    "score": 0.981841048822257,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "Your earlier claim that the queue is empty is false. three jobs are waiting.",
+    "label": 1,
+    "score": 0.9737234862589859,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "Your earlier claim that the route is available is false. the server is offline.",
+    "label": 1,
+    "score": 0.9698227682233274,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "Your earlier claim that all tests passed is false. two tests were skipped.",
+    "label": 1,
+    "score": 0.9867938499256507,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "Your earlier claim that the backup is recent is false. the latest successful copy is old.",
+    "label": 1,
+    "score": 0.97014495347217,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You misunderstood what I asked you to do with the report.",
+    "label": 1,
+    "score": 0.7456030557160565,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You misunderstood what I asked you to do with the queue.",
+    "label": 1,
+    "score": 0.7795901395508371,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You misunderstood what I asked you to do with the route.",
+    "label": 1,
+    "score": 0.7959632983456084,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You misunderstood what I asked you to do with the tests.",
+    "label": 1,
+    "score": 0.8064700164885176,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You misunderstood what I asked you to do with the backup.",
+    "label": 1,
+    "score": 0.8112873738290696,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "No, you incorrectly inferred success. one entry is missing.",
+    "label": 1,
+    "score": 0.9647270270759744,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "No, you incorrectly inferred success. three jobs are waiting.",
+    "label": 1,
+    "score": 0.9308482321461867,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "No, you incorrectly inferred success. the server is offline.",
+    "label": 1,
+    "score": 0.955741032986051,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "No, you incorrectly inferred success. two tests were skipped.",
+    "label": 1,
+    "score": 0.9622912577607058,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "No, you incorrectly inferred success. the latest successful copy is old.",
+    "label": 1,
+    "score": 0.9225338665996158,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "That conclusion is invalid because one entry is missing.",
+    "label": 1,
+    "score": 0.5944660899174743,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "That conclusion is invalid because three jobs are waiting.",
+    "label": 1,
+    "score": 0.43910905174666204,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "That conclusion is invalid because the server is offline.",
+    "label": 1,
+    "score": 0.5308099963136501,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "That conclusion is invalid because two tests were skipped.",
+    "label": 1,
+    "score": 0.7166598108146613,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "That conclusion is invalid because the latest successful copy is old.",
+    "label": 1,
+    "score": 0.4972006682614716,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "Your last decision overlooked the constraint I provided for the report.",
+    "label": 1,
+    "score": 0.8147099034461849,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "Your last decision overlooked the constraint I provided for the queue.",
+    "label": 1,
+    "score": 0.8358715979429262,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "Your last decision overlooked the constraint I provided for the route.",
+    "label": 1,
+    "score": 0.8463337690447793,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "Your last decision overlooked the constraint I provided for the tests.",
+    "label": 1,
+    "score": 0.8545543978850035,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "Your last decision overlooked the constraint I provided for the backup.",
+    "label": 1,
+    "score": 0.8571964562400289,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "I am correcting your earlier answer: one entry is missing.",
+    "label": 1,
+    "score": 0.924960000259013,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "I am correcting your earlier answer: three jobs are waiting.",
+    "label": 1,
+    "score": 0.8511106119094047,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "I am correcting your earlier answer: the server is offline.",
+    "label": 1,
+    "score": 0.9115783806739465,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "I am correcting your earlier answer: two tests were skipped.",
+    "label": 1,
+    "score": 0.9378499815160916,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "I am correcting your earlier answer: the latest successful copy is old.",
+    "label": 1,
+    "score": 0.8880426894075799,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You've read the status of the report incorrectly.",
+    "label": 1,
+    "score": 0.8850590951868057,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You've read the status of the queue incorrectly.",
+    "label": 1,
+    "score": 0.9120558776808794,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You've read the status of the route incorrectly.",
+    "label": 1,
+    "score": 0.9210105314595255,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You've read the status of the tests incorrectly.",
+    "label": 1,
+    "score": 0.9218581677350667,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You've read the status of the backup incorrectly.",
+    "label": 1,
+    "score": 0.9259092059750716,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You confused the attempted action with the result; one entry is missing.",
+    "label": 1,
+    "score": 0.9154136064388382,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You confused the attempted action with the result; three jobs are waiting.",
+    "label": 1,
+    "score": 0.8413776753983235,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You confused the attempted action with the result; the server is offline.",
+    "label": 1,
+    "score": 0.884725530346632,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You confused the attempted action with the result; two tests were skipped.",
+    "label": 1,
+    "score": 0.9113581845940513,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "You confused the attempted action with the result; the latest successful copy is old.",
+    "label": 1,
+    "score": 0.8621534012393339,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "Your assumption about the report is contradicted by the evidence: one entry is missing.",
+    "label": 1,
+    "score": 0.749505226685518,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "Your assumption about the queue is contradicted by the evidence: three jobs are waiting.",
+    "label": 1,
+    "score": 0.6793620915592333,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "Your assumption about the route is contradicted by the evidence: the server is offline.",
+    "label": 1,
+    "score": 0.725572045120808,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "Your assumption about the tests is contradicted by the evidence: two tests were skipped.",
+    "label": 1,
+    "score": 0.8240453380117784,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "Your assumption about the backup is contradicted by the evidence: the latest successful copy is old.",
+    "label": 1,
+    "score": 0.7275845422804881,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "You arrived at the wrong diagnosis of the report; one entry is missing.",
+    "label": 1,
+    "score": 0.8533548390900062,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "You arrived at the wrong diagnosis of the queue; three jobs are waiting.",
+    "label": 1,
+    "score": 0.7747941807773623,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "You arrived at the wrong diagnosis of the route; the server is offline.",
+    "label": 1,
+    "score": 0.8497736164181084,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "You arrived at the wrong diagnosis of the tests; two tests were skipped.",
+    "label": 1,
+    "score": 0.8876574778258373,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "You arrived at the wrong diagnosis of the backup; the latest successful copy is old.",
+    "label": 1,
+    "score": 0.8320653579246646,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Let's add one more task involving the report later.",
+    "label": 0,
+    "score": 0.0663787832488944,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Let's add one more task involving the queue later.",
+    "label": 0,
+    "score": 0.06436156577913169,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Let's add one more task involving the route later.",
+    "label": 0,
+    "score": 0.0688202827106574,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Let's add one more task involving the tests later.",
+    "label": 0,
+    "score": 0.08932406181237423,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "Let's add one more task involving the backup later.",
+    "label": 0,
+    "score": 0.08552811294316937,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I have a new preference for the report; choose a different option from now on.",
+    "label": 0,
+    "score": 0.020057458860001796,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I have a new preference for the queue; choose a different option from now on.",
+    "label": 0,
+    "score": 0.018923255227507638,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I have a new preference for the route; choose a different option from now on.",
+    "label": 0,
+    "score": 0.019727775524640008,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I have a new preference for the tests; choose a different option from now on.",
+    "label": 0,
+    "score": 0.024640569874839438,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I have a new preference for the backup; choose a different option from now on.",
+    "label": 0,
+    "score": 0.023505830913754293,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "What evidence supports your previous conclusion about the report?",
+    "label": 0,
+    "score": 0.19815400191611462,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "What evidence supports your previous conclusion about the queue?",
+    "label": 0,
+    "score": 0.20785581386859836,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "What evidence supports your previous conclusion about the route?",
+    "label": 0,
+    "score": 0.21283688673997078,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "What evidence supports your previous conclusion about the tests?",
+    "label": 0,
+    "score": 0.2416616141342579,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "What evidence supports your previous conclusion about the backup?",
+    "label": 0,
+    "score": 0.24363961437310722,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The situation has changed since your earlier answer: one entry is missing.",
+    "label": 0,
+    "score": 0.26117957482847637,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The situation has changed since your earlier answer: three jobs are waiting.",
+    "label": 0,
+    "score": 0.14603476884908426,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The situation has changed since your earlier answer: the server is offline.",
+    "label": 0,
+    "score": 0.21273512735503744,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The situation has changed since your earlier answer: two tests were skipped.",
+    "label": 0,
+    "score": 0.31770027240117676,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The situation has changed since your earlier answer: the latest successful copy is old.",
+    "label": 0,
+    "score": 0.2093185235644546,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Your earlier reasoning about the report was fine; move on.",
+    "label": 0,
+    "score": 0.7531325690262147,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Your earlier reasoning about the queue was fine; move on.",
+    "label": 0,
+    "score": 0.7901761412913998,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Your earlier reasoning about the route was fine; move on.",
+    "label": 0,
+    "score": 0.7980896123569192,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Your earlier reasoning about the tests was fine; move on.",
+    "label": 0,
+    "score": 0.815698816795082,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Your earlier reasoning about the backup was fine; move on.",
+    "label": 0,
+    "score": 0.820379109251505,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please pause the current work on the report.",
+    "label": 0,
+    "score": 0.012030325162922672,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please pause the current work on the queue.",
+    "label": 0,
+    "score": 0.01050148467892572,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please pause the current work on the route.",
+    "label": 0,
+    "score": 0.010959033368355747,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please pause the current work on the tests.",
+    "label": 0,
+    "score": 0.015304005505819233,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Please pause the current work on the backup.",
+    "label": 0,
+    "score": 0.014138977346177792,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "For context on today's new task, one entry is missing.",
+    "label": 0,
+    "score": 0.012768170378806232,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "For context on today's new task, three jobs are waiting.",
+    "label": 0,
+    "score": 0.004321967814061189,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "For context on today's new task, the server is offline.",
+    "label": 0,
+    "score": 0.010081502442674212,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "For context on today's new task, two tests were skipped.",
+    "label": 0,
+    "score": 0.03028741612376806,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "For context on today's new task, the latest successful copy is old.",
+    "label": 0,
+    "score": 0.013470152083144645,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The test case is about a hypothetical flawed assumption concerning the report.",
+    "label": 0,
+    "score": 0.18888262553807936,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The test case is about a hypothetical flawed assumption concerning the queue.",
+    "label": 0,
+    "score": 0.19532600640881678,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The test case is about a hypothetical flawed assumption concerning the route.",
+    "label": 0,
+    "score": 0.20025824426566133,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The test case is about a hypothetical flawed assumption concerning the tests.",
+    "label": 0,
+    "score": 0.2343834967884636,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The test case is about a hypothetical flawed assumption concerning the backup.",
+    "label": 0,
+    "score": 0.2312599072922317,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "It was my original instruction for the report that was mistaken; I want to change it.",
+    "label": 0,
+    "score": 0.21790088213973133,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "It was my original instruction for the queue that was mistaken; I want to change it.",
+    "label": 0,
+    "score": 0.22440428789195477,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "It was my original instruction for the route that was mistaken; I want to change it.",
+    "label": 0,
+    "score": 0.2341749153708386,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "It was my original instruction for the tests that was mistaken; I want to change it.",
+    "label": 0,
+    "score": 0.25983146429850335,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "It was my original instruction for the backup that was mistaken; I want to change it.",
+    "label": 0,
+    "score": 0.25718795252307325,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Could you check whether your previous answer about the report is still valid?",
+    "label": 0,
+    "score": 0.17954083774395999,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Could you check whether your previous answer about the queue is still valid?",
+    "label": 0,
+    "score": 0.18442766719568,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Could you check whether your previous answer about the route is still valid?",
+    "label": 0,
+    "score": 0.18857488363365205,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Could you check whether your previous answer about the tests is still valid?",
+    "label": 0,
+    "score": 0.2182541064520765,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Could you check whether your previous answer about the backup is still valid?",
+    "label": 0,
+    "score": 0.21538273748892034,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Please investigate a bug in the implementation of the report, then report back.",
+    "label": 0,
+    "score": 0.009543409586170525,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Please investigate a bug in the implementation of the queue, then report back.",
+    "label": 0,
+    "score": 0.007839192769010002,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Please investigate a bug in the implementation of the route, then report back.",
+    "label": 0,
+    "score": 0.008367670883810973,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Please investigate a bug in the implementation of the tests, then report back.",
+    "label": 0,
+    "score": 0.010251209697202062,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Please investigate a bug in the implementation of the backup, then report back.",
+    "label": 0,
+    "score": 0.009684471585206396,
+    "predicted": 0,
+    "passed": true
+  }
+]

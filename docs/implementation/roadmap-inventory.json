@@ -323,12 +323,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "a7aaf4ff481d186b403b52de45c2fc389cf7a800cdb20be2dcc76554ad4c48f1",
-      "bytes": 29618,
+      "sha256": "8efe01a086bfeab4a7da15675c4aad04a15048f0fc87026cff0bde32ffc9f62e",
+      "bytes": 30253,
       "kind": "narrative_text",
-      "text_sha256": "a7aaf4ff481d186b403b52de45c2fc389cf7a800cdb20be2dcc76554ad4c48f1",
-      "characters": 29618,
-      "lines": 393,
+      "text_sha256": "8efe01a086bfeab4a7da15675c4aad04a15048f0fc87026cff0bde32ffc9f62e",
+      "characters": 30253,
+      "lines": 397,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -2041,12 +2041,12 @@
     },
     {
       "path": "docs/implementation/r7-1-temporal-steering.md",
-      "sha256": "2fd96fb80c785c03da0cd64fe340ff46ecb4b32bc6a8e1db25d9be00fd9f616f",
-      "bytes": 9176,
+      "sha256": "57a4b6b37a70c33535ddecb793a0926a18fd5b93b7c80c1f0d6d51399032ad10",
+      "bytes": 12053,
       "kind": "narrative_text",
-      "text_sha256": "2fd96fb80c785c03da0cd64fe340ff46ecb4b32bc6a8e1db25d9be00fd9f616f",
-      "characters": 9174,
-      "lines": 160,
+      "text_sha256": "57a4b6b37a70c33535ddecb793a0926a18fd5b93b7c80c1f0d6d51399032ad10",
+      "characters": 12051,
+      "lines": 170,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37581,12 +37581,12 @@
     },
     {
       "path": "src/potbot/api/server.py",
-      "sha256": "332fb918272bc72cbbad0f75e2e169eff0626d94a4f126ced18f65c8dff25c6f",
-      "bytes": 55809,
+      "sha256": "4a4818f2e8f4605d400f11e53eee93656378dfe7c614ff48c3ca846a6b7e923d",
+      "bytes": 58742,
       "kind": "narrative_text",
-      "text_sha256": "332fb918272bc72cbbad0f75e2e169eff0626d94a4f126ced18f65c8dff25c6f",
-      "characters": 55809,
-      "lines": 1297,
+      "text_sha256": "4a4818f2e8f4605d400f11e53eee93656378dfe7c614ff48c3ca846a6b7e923d",
+      "characters": 58742,
+      "lines": 1350,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37611,12 +37611,12 @@
     },
     {
       "path": "src/potbot/controller/reasoning_runtime.py",
-      "sha256": "e845c79360a5b39abb2fd7375c61813790b541192d9cf36e7fcfa5e2d5de6fbf",
-      "bytes": 39211,
+      "sha256": "aab89251512d94c580471114473c2d8c4e925016100add55c5253c3aafa26fc5",
+      "bytes": 42410,
       "kind": "narrative_text",
-      "text_sha256": "e845c79360a5b39abb2fd7375c61813790b541192d9cf36e7fcfa5e2d5de6fbf",
-      "characters": 39206,
-      "lines": 811,
+      "text_sha256": "aab89251512d94c580471114473c2d8c4e925016100add55c5253c3aafa26fc5",
+      "characters": 42405,
+      "lines": 872,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38512,7 +38512,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d4706d4129397b3b2e815214d2c04466e835e32ac4dd3b3968037ecaf2516a53",
+  "review_sha256": "2f9cce7d3a50167e5dbb285d6887da6deb3f7b8927cf6397fd8f17d7ff55f0b1",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112904,9 +112904,19 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:389-393",
-      "sha256": "cd17ecdc2b29a833ffed0ffbfeb1e83c8dee93b2ce54038b93d6c2f138f7af5b",
+      "locator": "line:389-394",
+      "sha256": "ac541790f0c00587aba6fd77593e1eb74d1d04f86f329ac5596c13bc87c70e4d",
       "excerpt": "### Medium typed Python code review (Qwen3.5 4B)\n\nFull-GPU native non-thinking Qwen3.5 4B scored 12/12 screen and 110/110 holdout (96.6256% Wilson lower bound),",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/offline-model-qualifications.md",
+      "locator": "line:395-397",
+      "sha256": "b0f36a9bca63bef511dbe0f955885f4a3ba1938c6b36379b4e5f82f65523d650",
+      "excerpt": "### Medium advisory training-data curation (cloud-trained specialist)\n\nThe v1 candidate failed at 102/110 with two unsafe inclusions. The second CPU-trained can",
       "review_families": [
         "evaluation",
         "models"
@@ -120483,12 +120493,12 @@
       "sha256": "0d77bc6d6bca6b69c30817674336a4141e8bf265004ee7f692c0562a6e3f0fb3",
       "excerpt": "# R7.1 durable temporal steering\n\n**Implementation baseline:** merged main\n`2fdce72e5f037c883d67b53838e45ff473eb40be`, reviewed 18 November 2026.\n\nR7.1 connects",
       "review_families": [
-        "reasoning",
-        "durable",
         "accounting",
-        "prompt",
         "api",
+        "durable",
         "frontend",
+        "prompt",
+        "reasoning",
         "recovery",
         "syn-release"
       ]
@@ -120499,12 +120509,12 @@
       "sha256": "1c6c170a2d4c51605cfd180d7be49ba893f6aba9c60dfa83a6f1d5498bcc78fa",
       "excerpt": "## Operator behavior\n\nThe existing authenticated endpoint remains:\n\n```text\nPOST /v1/reasoning/{run_id}/steer\n{\"request_id\":\"operator-unique-key\",\"prompt\":\"USER",
       "review_families": [
-        "reasoning",
-        "durable",
         "accounting",
-        "prompt",
         "api",
+        "durable",
         "frontend",
+        "prompt",
+        "reasoning",
         "recovery",
         "syn-release"
       ]
@@ -120515,12 +120525,12 @@
       "sha256": "8c710aff5245582ee40343141538fdb9b63a76ca8d3821765a34daafc8ae0e76",
       "excerpt": "## What an acknowledgement means\n\nThe response adds immutable `components`, original `principal_id`, append-only\n`component_results`, and an `acknowledgement`. ",
       "review_families": [
-        "reasoning",
-        "durable",
         "accounting",
-        "prompt",
         "api",
+        "durable",
         "frontend",
+        "prompt",
+        "reasoning",
         "recovery",
         "syn-release"
       ]
@@ -120531,12 +120541,12 @@
       "sha256": "85f8a8ba600cba23ef7c008266645bfa66a01231624304fa280a2d5447c9966e",
       "excerpt": "## Dispatch and context ordering\n\nMigration **48**, `reasoning_temporal_schema`, extends the existing run and inbox\ntables. `reasoning_runtime_dispatches` recor",
       "review_families": [
-        "reasoning",
-        "durable",
         "accounting",
-        "prompt",
         "api",
+        "durable",
         "frontend",
+        "prompt",
+        "reasoning",
         "recovery",
         "syn-release"
       ]
@@ -120547,28 +120557,44 @@
       "sha256": "3e1879000e4760bc8806723eb7edc193b367447368d2549f045a9afd0383bef6",
       "excerpt": "## Dependencies and recovery\n\nCurrent-goal deferred components name an immutable dispatch UUID or checkpoint.\nThe controller and the transactional component-dec",
       "review_families": [
-        "reasoning",
-        "durable",
         "accounting",
-        "prompt",
         "api",
+        "durable",
         "frontend",
+        "prompt",
+        "reasoning",
         "recovery",
         "syn-release"
       ]
     },
     {
       "source": "docs/implementation/r7-1-temporal-steering.md",
-      "locator": "line:135-160",
-      "sha256": "30c3e78dd73a4e4a9f9bc22ea9003b34c34468b5e771667e5468900907ae742c",
+      "locator": "line:135-161",
+      "sha256": "cc89008844e4976b0e53a509ce649fee5800806fa8a6b840694beaeb0097ea47",
       "excerpt": "## Bounds and qualification\n\nIntake accepts 1\u20138192 UTF-8 bytes and at most 16 literal components per request.\nA run retains at most 128 ordinary requests and at",
       "review_families": [
-        "reasoning",
-        "durable",
         "accounting",
-        "prompt",
         "api",
+        "durable",
         "frontend",
+        "prompt",
+        "reasoning",
+        "recovery",
+        "syn-release"
+      ]
+    },
+    {
+      "source": "docs/implementation/r7-1-temporal-steering.md",
+      "locator": "line:162-170",
+      "sha256": "688b3f388d064723f3140492d4dd71faa0e854891cd0493d1c995ef991b9e50a",
+      "excerpt": "## Correction study intake (advisory only)\n\nSteering timing and a possible correction of flawed previous reasoning are independent classifications. The second s",
+      "review_families": [
+        "accounting",
+        "api",
+        "durable",
+        "frontend",
+        "prompt",
+        "reasoning",
         "recovery",
         "syn-release"
       ]
@@ -132222,14 +132248,14 @@
         {
           "path": "src/potbot/controller/reasoning_runtime.py",
           "symbol": "PostgresSteeringInbox",
-          "sha256": "e845c79360a5b39abb2fd7375c61813790b541192d9cf36e7fcfa5e2d5de6fbf",
+          "sha256": "aab89251512d94c580471114473c2d8c4e925016100add55c5253c3aafa26fc5",
           "symbol_sha256": "17c174a0596b83eea6bda9593c8961a8ba5f12f4c185a08a992d73a303be88b0",
           "basis": "Serializes source intake, interrupt fencing, component capacity and predecessor capture under the existing run lock.; 2026-12-24 incremental source review: Checks 2-10 fork branch statuses before releasing deferred work, blocking incomplete or invalid forks. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "src/potbot/controller/reasoning_runtime.py",
           "symbol": "PostgresReasoningStore",
-          "sha256": "e845c79360a5b39abb2fd7375c61813790b541192d9cf36e7fcfa5e2d5de6fbf",
+          "sha256": "aab89251512d94c580471114473c2d8c4e925016100add55c5253c3aafa26fc5",
           "symbol_sha256": "f3fed59b8b48e2b7924c0c7261d1c0c9b19f4f3584fd7d109218ec86f5e9b81f",
           "basis": "Retains exact checkpointed dispatch claims, context/interrupt gates and terminal dispatch observations under the writer lease.; 2026-12-24 incremental source review: Completion rejects outstanding dispatches; fork allocation and join require atomic group identities and all completed checkpointed branch receipts. This is source evidence, not newly executed acceptance."
         },
@@ -132505,14 +132531,14 @@
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_mixed_interrupt_fences_only_its_run_and_retains_sources",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "406655b21ecb84b978c9f67fe78f93f646acb1402a0ec23aae63a141bf6405e0",
           "basis": "Actual PostgreSQL retains mixed sources, fences only the target run and keeps uncertain dispatch outcomes explicit.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_source_and_decisions_are_immutable_and_writer_fenced",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "8345018a407cbfaee8127fe5a1c44fdbffb8964cffde0252885274993076f49a",
           "basis": "Immutable source/component outcomes and writer tokens prevent history rewrites or unfenced consumption.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
@@ -133247,7 +133273,7 @@
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_task_budget_distinguishes_unsent_stop_from_uncertain_paid_call",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "d4dbdc9f3cd2d1593c691e87e95cb2ecc2ebba52eca0e0ab4cf81deaa6b95710",
           "basis": "Existing budget owners distinguish confirmed-unsent allowance release from an uncertain potentially charged model call.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
@@ -134295,7 +134321,7 @@
         {
           "path": "src/potbot/api/server.py",
           "symbol": "openai_error",
-          "sha256": "332fb918272bc72cbbad0f75e2e169eff0626d94a4f126ced18f65c8dff25c6f",
+          "sha256": "4a4818f2e8f4605d400f11e53eee93656378dfe7c614ff48c3ca846a6b7e923d",
           "symbol_sha256": "ff5e225d45912bd5c08f47960ea777682108cadcbe70db6c40fd5f59013bd4b4",
           "basis": "Exposes a bounded reasoning_interrupted error without claiming remote effects were cancelled."
         },
@@ -135804,14 +135830,14 @@
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_runner_recompiles_raced_background_before_first_send",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "f84df1c1dbf5183dcab9185df382f8333f4903c6519961b521ec6a11e6649e8d",
           "basis": "A fact racing the first dispatch causes pre-send recompilation rather than a stale external model call.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_material_context_arriving_during_generation_blocks_its_old_queries",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "95304c884d5c6365a0909860e118a639019fa595eaf810f377a4f0591b68e7cf",
           "basis": "Old generated questions cannot acquire a fresh revision merely because their evidence node is created after new material context.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
@@ -135885,13 +135911,13 @@
         {
           "path": "src/potbot/controller/reasoning_runtime.py",
           "symbol": "PostgresReasoningStore",
-          "sha256": "e845c79360a5b39abb2fd7375c61813790b541192d9cf36e7fcfa5e2d5de6fbf",
+          "sha256": "aab89251512d94c580471114473c2d8c4e925016100add55c5253c3aafa26fc5",
           "basis": "inspected integration owner; not whole-requirement implementation proof T05-B/R7.1 current-source review: Extends the existing PostgreSQL run/inbox owner with source-preserving components, exact predecessor dependencies, context epochs, urgent intake/dispatch serialization and immutable dispatch observations; legacy componentless history remains readable.; 2026-12-24 incremental source review: Completion rejects outstanding dispatches; fork allocation and join require atomic group identities and all completed checkpointed branch receipts. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "src/potbot/controller/steering_triage.py",
           "symbol": "split_steering",
-          "sha256": "3de297393e85af82bec2e6641dfd73e6d9d4487b80018b90497b1c13d68e1480",
+          "sha256": "2b186efc7d2d73981d750afde9c9f7ca8afda14fe24ce60afe2de201d2a69cf1",
           "symbol_sha256": "564ce75e2c7b8a0679aff27f541fc51bb8633d8844721551ff64115d7857a9d6",
           "basis": "Splits bounded literal user components with exact UTF-8 ranges, quoted-data protection and explicit next-goal scope."
         },
@@ -136000,28 +136026,28 @@
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_deferred_work_requires_exact_successful_predecessor",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "36a31e8f8556354500ed28a7a6f8e0c3e63a1bb802f897dcefc4f67457b7bd38",
           "basis": "Current-goal work becomes ready only after its captured predecessor completes successfully.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_next_goal_waits_for_run_and_never_becomes_current_hypothesis",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "39824760d0628f10c535b6aad79cb7167eb7bd7ba05e0c40243a99d5ab8c3a1d",
           "basis": "Next-goal source stays pending and cannot become a current-run hypothesis.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_urgent_intake_at_evidence_boundary_prevents_external_search",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "5288cbcf1ebf50a95305ce886a5d87b677f45195983252088f30a5560976663b",
           "basis": "Urgent intake at the evidence boundary denies the actual gateway call.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
         {
           "path": "tests/integration/test_reasoning_temporal_postgres.py",
           "symbol": "test_background_component_capacity_cannot_suppress_emergency_stop",
-          "sha256": "8abc5173b3b4368dab6e5e1bbea43c0c3f3e02d92d99948f6338af49ce3a22c0",
+          "sha256": "deee5d86672512eb3745eaacf8a44030d4b7411d1d3e28e4c805079a311b3bc8",
           "symbol_sha256": "535295da59f4059f40e359542d61fa091e082401b33e21a3ddead5769177d392",
           "basis": "Bounded source capacity cannot suppress an emergency stop; blocked extra context is explicit.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
         },
@@ -138440,7 +138466,7 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "e11182c1d9259d48d5ae7e335c267a97428c3b9dab441e1836589aa8b094ea58",
+          "sha256": "66561d4334f1afef971568e5e4a9e7ae3286df34e79666d64997fc46db35d7a4",
           "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],

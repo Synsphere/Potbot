@@ -19,7 +19,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.records = load_catalogue()
 
     def test_bundled_scoped_records_without_installation(self):
-        self.assertEqual(len(self.records), 55)
+        self.assertEqual(len(self.records), 56)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -78,6 +78,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("evidence_verification", "standard", 109),
                 ("context_memory_management", "standard", 110),
                 ("code_review", "standard", 110),
+                ("training_data_curation", "standard", 109),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -187,7 +188,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 55)
+        self.assertEqual(len(result["entries"]), 56)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -503,8 +504,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_expanded_coverage_is_audit_only_and_counts_vision_cells_once(self):
         matrix = coverage(self.records, expanded=True)
         self.assertEqual(matrix["cell_count"], 90)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 44)
-        self.assertEqual(matrix["gaps"], 46)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 45)
+        self.assertEqual(matrix["gaps"], 45)
         self.assertEqual(coverage([], expanded=True)["gaps"], 90)
         vision = [c for c in matrix["cells"] if c["role"] in {"ocr_text", "ocr_spatial"}]
         self.assertEqual(len(vision), 6)
@@ -515,7 +516,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 for c in vision
             )
         )
-        self.assertEqual(len(coverage(self.records)["unmapped_qualifications"]), 16)
+        self.assertEqual(len(coverage(self.records)["unmapped_qualifications"]), 17)
         self.assertFalse(matrix["unmapped_qualifications"])
 
     def test_recovery_v6_is_only_difficult_scoped_offline_evidence(self):

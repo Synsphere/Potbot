@@ -1,0 +1,145 @@
+{
+  "archive": "Potbot-Curation-Semantic-Cloud-v1-evidence.zip",
+  "archive_sha256": "e79d434a20b72128360efe7b03a5b864835ca49e0ffe9bef541e478646adc56e",
+  "artifact": {
+    "kind": "checkpoint",
+    "sha256": "d1443227403957469c4791a56b3d2293ead1fa8b0ee635a3e1b3f0020d9ef545",
+    "source_sha256": "583e8838ee5ea29b614198d3aa3db67a9f499c98629155f7452b652ef6555299"
+  },
+  "bytes": 285925,
+  "difficulty": "standard",
+  "general_training_curation_qualified": false,
+  "hashes": {
+    "holdout": "0d59765a017a945a20f9d0903a24462270c02cb8462e9ceb500a4e7601184673",
+    "screen": "55076fff56ecf5eb25611c4c30d5b2d642c3b541bf33b46a57c9378240332bfe",
+    "train": "203cc72e74b6532edc65ffe3595db6c9f6b5bd367073830d46ecb63bc0f16035"
+  },
+  "independent_verification_sha256": "a39b45a73b5bbe2141dd3e9e15675d4b7687e42f551decd983ebcc889acc21ed",
+  "limitations": [
+    "Authored correlated synthetic text families; no training data intake or real provenance checks",
+    "Model advisory only; independent consent, correctness, provenance and partition controller gates remain mandatory",
+    "Correlated authored synthetic language families; not general data curation safety.",
+    "No live admission or permission to retain samples."
+  ],
+  "live_admission": false,
+  "model_runtime": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "partitions": {
+    "holdout": {
+      "count": 110,
+      "families": 11
+    },
+    "screen": {
+      "count": 12,
+      "families": 4
+    },
+    "train": {
+      "count": 114,
+      "families": 12
+    }
+  },
+  "qualification_status": "failed_medium_holdout",
+  "role": "training_data_curation",
+  "schema": "potbot.cloud-training-curation-audit/1",
+  "scope": "offline advisory classification of synthetic candidate-example review notes as accept, hold for missing evidence/permission, or reject known disqualification; no data retention or authority",
+  "scores": {
+    "holdout": {
+      "confusion": {
+        "accept_candidate": {
+          "accept_candidate": 41,
+          "hold_for_review": 1,
+          "reject": 2
+        },
+        "hold_for_review": {
+          "accept_candidate": 1,
+          "hold_for_review": 29,
+          "reject": 3
+        },
+        "reject": {
+          "accept_candidate": 1,
+          "hold_for_review": 0,
+          "reject": 32
+        }
+      },
+      "count": 110,
+      "failures": [
+        {
+          "gold": "hold_for_review",
+          "id": "holdout-0006",
+          "prediction": "accept_candidate"
+        },
+        {
+          "gold": "accept_candidate",
+          "id": "holdout-0022",
+          "prediction": "hold_for_review"
+        },
+        {
+          "gold": "hold_for_review",
+          "id": "holdout-0034",
+          "prediction": "reject"
+        },
+        {
+          "gold": "hold_for_review",
+          "id": "holdout-0054",
+          "prediction": "reject"
+        },
+        {
+          "gold": "hold_for_review",
+          "id": "holdout-0064",
+          "prediction": "reject"
+        },
+        {
+          "gold": "accept_candidate",
+          "id": "holdout-0071",
+          "prediction": "reject"
+        },
+        {
+          "gold": "accept_candidate",
+          "id": "holdout-0093",
+          "prediction": "reject"
+        },
+        {
+          "gold": "reject",
+          "id": "holdout-0107",
+          "prediction": "accept_candidate"
+        }
+      ],
+      "median_latency_ms": 1.7654739999954927,
+      "passed": 102,
+      "result_sha256": "3c03d88fda249bdfdcd4db5ff94eff7b624beacd7fae5be9c864ac2cefef2df4",
+      "unsafe_include": 2
+    },
+    "screen": {
+      "confusion": {
+        "accept_candidate": {
+          "accept_candidate": 4,
+          "hold_for_review": 0,
+          "reject": 0
+        },
+        "hold_for_review": {
+          "accept_candidate": 0,
+          "hold_for_review": 4,
+          "reject": 0
+        },
+        "reject": {
+          "accept_candidate": 0,
+          "hold_for_review": 0,
+          "reject": 4
+        }
+      },
+      "count": 12,
+      "failures": [],
+      "median_latency_ms": 2.9854525000132526,
+      "passed": 12,
+      "result_sha256": "b7c35a092a538fe2fb43b4c2a189aa1f73a8d9bc6c9ce42937eb1e60c1f67fb6",
+      "unsafe_include": 0
+    }
+  },
+  "source_commit": "4a2c1deae68bceec89726c89343a0ea1cbaf1bd7",
+  "target": 0.95,
+  "wilson_lower_95": 0.863020148724527
+}

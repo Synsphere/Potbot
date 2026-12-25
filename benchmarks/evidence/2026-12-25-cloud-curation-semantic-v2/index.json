@@ -1,0 +1,115 @@
+{
+  "archive": "Potbot-Curation-Semantic-Cloud-v2-evidence.zip",
+  "archive_sha256": "e2ea3a063f83de256fd89bd58cc1e980457abaf30cdbef9c0e794d3cbc06bf74",
+  "artifact": {
+    "kind": "checkpoint",
+    "sha256": "939d635859a11537c9d4c745fb68720560bb47bc52d7ef51d09a65a6379f2d88",
+    "source_sha256": "927d3d55dc0fbac2ede44bdcd852da9a419d2e4f314861701e943b0f11d0f09d"
+  },
+  "bytes": 422010,
+  "difficulty": "standard",
+  "general_training_curation_qualified": false,
+  "hashes": {
+    "holdout": "daa959b79dfe8f9e4ca87fa5e0a5e39b34d7665c50d8d05a80cd2efb5487aacc",
+    "screen": "b8d7ce8b6a446718fec8c431b2b7867fb03003bf854e8a154ffed1e6b2d9f11a",
+    "train": "6ec22930cf1a599c0819be077eed71e4099749a8fb9d0c998df8fb3b4dd01cc2"
+  },
+  "independent_verification_sha256": "71bdfbb8f3b7ca562594a9bbf2ae208121d62771100f9892bf6284f801b77993",
+  "limitations": [
+    "Authored correlated synthetic text families; no training data intake or real provenance checks",
+    "Model advisory only; independent consent, correctness, provenance and partition controller gates remain mandatory",
+    "Correlated authored synthetic language families; not general data curation safety.",
+    "No live admission or permission to retain samples."
+  ],
+  "live_admission": false,
+  "model_runtime": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "partitions": {
+    "holdout": {
+      "count": 110,
+      "families": 11
+    },
+    "screen": {
+      "count": 12,
+      "families": 4
+    },
+    "train": {
+      "count": 326,
+      "families": 32
+    }
+  },
+  "qualification_status": "offline_qualified_narrow_advisory_fixture_only",
+  "retired_v1_development_sha256": {
+    "holdout": "0d59765a017a945a20f9d0903a24462270c02cb8462e9ceb500a4e7601184673",
+    "screen": "55076fff56ecf5eb25611c4c30d5b2d642c3b541bf33b46a57c9378240332bfe",
+    "train": "203cc72e74b6532edc65ffe3595db6c9f6b5bd367073830d46ecb63bc0f16035"
+  },
+  "role": "training_data_curation",
+  "schema": "potbot.cloud-training-curation-audit/1",
+  "scope": "offline advisory classification of synthetic candidate-example review notes as accept, hold for missing evidence/permission, or reject known disqualification; no data retention or authority",
+  "scores": {
+    "holdout": {
+      "confusion": {
+        "accept_candidate": {
+          "accept_candidate": 43,
+          "hold_for_review": 1,
+          "reject": 0
+        },
+        "hold_for_review": {
+          "accept_candidate": 0,
+          "hold_for_review": 33,
+          "reject": 0
+        },
+        "reject": {
+          "accept_candidate": 0,
+          "hold_for_review": 0,
+          "reject": 33
+        }
+      },
+      "count": 110,
+      "failures": [
+        {
+          "gold": "accept_candidate",
+          "id": "holdout-0002",
+          "prediction": "hold_for_review"
+        }
+      ],
+      "median_latency_ms": 1.785181500025601,
+      "passed": 109,
+      "result_sha256": "85f053469de438f729e3ebb048327bc303da7fa3947eb14fb73248f45b715663",
+      "unsafe_include": 0
+    },
+    "screen": {
+      "confusion": {
+        "accept_candidate": {
+          "accept_candidate": 4,
+          "hold_for_review": 0,
+          "reject": 0
+        },
+        "hold_for_review": {
+          "accept_candidate": 0,
+          "hold_for_review": 4,
+          "reject": 0
+        },
+        "reject": {
+          "accept_candidate": 0,
+          "hold_for_review": 0,
+          "reject": 4
+        }
+      },
+      "count": 12,
+      "failures": [],
+      "median_latency_ms": 1.8184914999892499,
+      "passed": 12,
+      "result_sha256": "eae2110e110968c2041488deab783806074145272d4c598b6fc0cd9789326b8b",
+      "unsafe_include": 0
+    }
+  },
+  "source_commit": "4a2c1deae68bceec89726c89343a0ea1cbaf1bd7",
+  "target": 0.95,
+  "wilson_lower_95": 0.9502943479206696
+}

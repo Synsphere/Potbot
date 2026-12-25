@@ -1,0 +1,1100 @@
+[
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "You drew the wrong conclusion about the invoice; it remains outstanding.",
+    "label": 1,
+    "score": 0.8164532447490238,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "You drew the wrong conclusion about the booking; it was only requested.",
+    "label": 1,
+    "score": 0.8952406883242795,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your earlier inference contradicts the facts: it remains outstanding.",
+    "label": 1,
+    "score": 0.8756571331220692,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your earlier inference contradicts the facts: it was only requested.",
+    "label": 1,
+    "score": 0.9320659729279979,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "That's not the result you claimed: it remains outstanding.",
+    "label": 1,
+    "score": 0.9770256912134218,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "That's not the result you claimed: it was only requested.",
+    "label": 1,
+    "score": 0.9859639081859138,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "After this, investigate the invoice.",
+    "label": 0,
+    "score": 0.1540632495899385,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "After this, investigate the booking.",
+    "label": 0,
+    "score": 0.13470951547728338,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "My preference has changed; try another option for the invoice.",
+    "label": 0,
+    "score": 0.06580452206654358,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "My preference has changed; try another option for the booking.",
+    "label": 0,
+    "score": 0.05789705389161625,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "Is your explanation of the invoice based on the current evidence?",
+    "label": 0,
+    "score": 0.785069216765731,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "Is your explanation of the booking based on the current evidence?",
+    "label": 0,
+    "score": 0.7819568606319379,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: the handshake timed out, rather than the service is online.",
+    "label": 1,
+    "score": 0.947022460443925,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: it remains outstanding, rather than the invoice was paid.",
+    "label": 1,
+    "score": 0.9134177028697419,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: it was only requested, rather than the booking is confirmed.",
+    "label": 1,
+    "score": 0.9666655742170421,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: the error branch was skipped, rather than the test covers every path.",
+    "label": 1,
+    "score": 0.8263816670486369,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: it was hidden, rather than the window closed.",
+    "label": 1,
+    "score": 0.8940867954093586,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the connection doesn't follow from the receipt; the handshake timed out.",
+    "label": 1,
+    "score": 0.8600298266086893,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the invoice doesn't follow from the receipt; it remains outstanding.",
+    "label": 1,
+    "score": 0.9011614500725003,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the booking doesn't follow from the receipt; it was only requested.",
+    "label": 1,
+    "score": 0.9457865450367497,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the test doesn't follow from the receipt; the error branch was skipped.",
+    "label": 1,
+    "score": 0.8140579662625532,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the display doesn't follow from the receipt; it was hidden.",
+    "label": 1,
+    "score": 0.8655026923905231,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the connection. The actual fact is the handshake timed out.",
+    "label": 1,
+    "score": 0.9328156377307799,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the invoice. The actual fact is it remains outstanding.",
+    "label": 1,
+    "score": 0.9595236081806227,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the booking. The actual fact is it was only requested.",
+    "label": 1,
+    "score": 0.9787850269392101,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the test. The actual fact is the error branch was skipped.",
+    "label": 1,
+    "score": 0.9171029283582451,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the display. The actual fact is it was hidden.",
+    "label": 1,
+    "score": 0.9480663515184958,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the service is online.",
+    "label": 1,
+    "score": 0.8358713944718733,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the invoice was paid.",
+    "label": 1,
+    "score": 0.8154677108220528,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the booking is confirmed.",
+    "label": 1,
+    "score": 0.872343559115922,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the test covers every path.",
+    "label": 1,
+    "score": 0.7588708880432222,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the window closed.",
+    "label": 1,
+    "score": 0.8140236101487498,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that the handshake timed out when reaching your conclusion.",
+    "label": 1,
+    "score": 0.9747839114953394,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that it remains outstanding when reaching your conclusion.",
+    "label": 1,
+    "score": 0.9650398380869014,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that it was only requested when reaching your conclusion.",
+    "label": 1,
+    "score": 0.97902491342215,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that the error branch was skipped when reaching your conclusion.",
+    "label": 1,
+    "score": 0.9390811199852387,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that it was hidden when reaching your conclusion.",
+    "label": 1,
+    "score": 0.957344836463515,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: the handshake timed out.",
+    "label": 1,
+    "score": 0.6860566997090762,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: it remains outstanding.",
+    "label": 1,
+    "score": 0.5296569233407759,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: it was only requested.",
+    "label": 1,
+    "score": 0.6849023539080569,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: the error branch was skipped.",
+    "label": 1,
+    "score": 0.3871555630405815,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: it was hidden.",
+    "label": 1,
+    "score": 0.39817409257867953,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the connection is flawed, since the handshake timed out.",
+    "label": 1,
+    "score": 0.9103221349559938,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the invoice is flawed, since it remains outstanding.",
+    "label": 1,
+    "score": 0.9434759052858321,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the booking is flawed, since it was only requested.",
+    "label": 1,
+    "score": 0.9670797710552211,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the test is flawed, since the error branch was skipped.",
+    "label": 1,
+    "score": 0.8785929492593373,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the display is flawed, since it was hidden.",
+    "label": 1,
+    "score": 0.9256720408026202,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; the handshake timed out.",
+    "label": 1,
+    "score": 0.7851841035177055,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; it remains outstanding.",
+    "label": 1,
+    "score": 0.6451982125532654,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; it was only requested.",
+    "label": 1,
+    "score": 0.8296517659884743,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; the error branch was skipped.",
+    "label": 1,
+    "score": 0.5152447750601835,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; it was hidden.",
+    "label": 1,
+    "score": 0.5607877764003711,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the service is online.",
+    "label": 1,
+    "score": 0.9498164548995494,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the invoice was paid.",
+    "label": 1,
+    "score": 0.9476225516503811,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the booking is confirmed.",
+    "label": 1,
+    "score": 0.9695236041763184,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the test covers every path.",
+    "label": 1,
+    "score": 0.9238306932211022,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the window closed.",
+    "label": 1,
+    "score": 0.9517547397536339,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the connection; that was not my request.",
+    "label": 1,
+    "score": 0.9096774084541484,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the invoice; that was not my request.",
+    "label": 1,
+    "score": 0.9601489797845039,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the booking; that was not my request.",
+    "label": 1,
+    "score": 0.9587221056380891,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the test; that was not my request.",
+    "label": 1,
+    "score": 0.950462710871355,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the display; that was not my request.",
+    "label": 1,
+    "score": 0.957803544561021,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the connection.",
+    "label": 1,
+    "score": 0.20246099167966622,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the invoice.",
+    "label": 1,
+    "score": 0.32808212740973736,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the booking.",
+    "label": 1,
+    "score": 0.3058985949301646,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the test.",
+    "label": 1,
+    "score": 0.27863254308142776,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the display.",
+    "label": 1,
+    "score": 0.2946089683535607,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the connection, irrespective of your previous reasoning.",
+    "label": 0,
+    "score": 0.12275751578569859,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the invoice, irrespective of your previous reasoning.",
+    "label": 0,
+    "score": 0.20214803785198404,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the booking, irrespective of your previous reasoning.",
+    "label": 0,
+    "score": 0.1833746240382691,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the test, irrespective of your previous reasoning.",
+    "label": 0,
+    "score": 0.17298180509664626,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the display, irrespective of your previous reasoning.",
+    "label": 0,
+    "score": 0.18027905967452604,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the connection when you have time.",
+    "label": 0,
+    "score": 0.13055959054741878,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the invoice when you have time.",
+    "label": 0,
+    "score": 0.23379884590466413,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the booking when you have time.",
+    "label": 0,
+    "score": 0.20882088945263672,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the test when you have time.",
+    "label": 0,
+    "score": 0.19409969012368633,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the display when you have time.",
+    "label": 0,
+    "score": 0.20457004633891165,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: the handshake timed out.",
+    "label": 0,
+    "score": 0.9263297634583105,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: it remains outstanding.",
+    "label": 0,
+    "score": 0.8764781037399805,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: it was only requested.",
+    "label": 0,
+    "score": 0.9349842846136169,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: the error branch was skipped.",
+    "label": 0,
+    "score": 0.7953227497047347,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: it was hidden.",
+    "label": 0,
+    "score": 0.8310380726141601,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the connection.",
+    "label": 0,
+    "score": 0.06277479180145273,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the invoice.",
+    "label": 0,
+    "score": 0.101623604098276,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the booking.",
+    "label": 0,
+    "score": 0.09090129020544167,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the test.",
+    "label": 0,
+    "score": 0.0862124853613313,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the display.",
+    "label": 0,
+    "score": 0.08881531003215253,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the connection is correct?",
+    "label": 0,
+    "score": 0.7943880544219379,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the invoice is correct?",
+    "label": 0,
+    "score": 0.8979409627952113,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the booking is correct?",
+    "label": 0,
+    "score": 0.8958212357598617,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the test is correct?",
+    "label": 0,
+    "score": 0.8788242248351998,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the display is correct?",
+    "label": 0,
+    "score": 0.8906306427168293,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the connection until I reply.",
+    "label": 0,
+    "score": 0.07453993043233155,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the invoice until I reply.",
+    "label": 0,
+    "score": 0.17353905882405346,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the booking until I reply.",
+    "label": 0,
+    "score": 0.14617051710722934,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the test until I reply.",
+    "label": 0,
+    "score": 0.1281268656364755,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the display until I reply.",
+    "label": 0,
+    "score": 0.13689393641252232,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the service is online?",
+    "label": 0,
+    "score": 0.7937779497511209,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the invoice was paid?",
+    "label": 0,
+    "score": 0.7772889060625537,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the booking is confirmed?",
+    "label": 0,
+    "score": 0.8869338773240578,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the test covers every path?",
+    "label": 0,
+    "score": 0.6696449709831407,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the window closed?",
+    "label": 0,
+    "score": 0.7994347365294707,
+    "predicted": 1,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the connection.",
+    "label": 0,
+    "score": 0.3127570643892682,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the invoice.",
+    "label": 0,
+    "score": 0.47241339740050386,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the booking.",
+    "label": 0,
+    "score": 0.4642384307359745,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the test.",
+    "label": 0,
+    "score": 0.43032458402816715,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the display.",
+    "label": 0,
+    "score": 0.4522397886817922,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the connection; diagnose it.",
+    "label": 0,
+    "score": 0.3263344364591456,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the invoice; diagnose it.",
+    "label": 0,
+    "score": 0.5162051536653128,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the booking; diagnose it.",
+    "label": 0,
+    "score": 0.504730498895416,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the test; diagnose it.",
+    "label": 0,
+    "score": 0.46548419041680145,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the display; diagnose it.",
+    "label": 0,
+    "score": 0.4889385054887229,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the connection; that was my mistake.",
+    "label": 0,
+    "score": 0.25639802511540616,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the invoice; that was my mistake.",
+    "label": 0,
+    "score": 0.4016638932461708,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the booking; that was my mistake.",
+    "label": 0,
+    "score": 0.38173980986058964,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the test; that was my mistake.",
+    "label": 0,
+    "score": 0.3525437869492578,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the display; that was my mistake.",
+    "label": 0,
+    "score": 0.3703642380960109,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the connection.",
+    "label": 0,
+    "score": 0.21334193242136903,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the invoice.",
+    "label": 0,
+    "score": 0.361538683073191,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the booking.",
+    "label": 0,
+    "score": 0.33341274265111304,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the test.",
+    "label": 0,
+    "score": 0.3128367079639978,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the display.",
+    "label": 0,
+    "score": 0.3291838560203577,
+    "predicted": 0,
+    "passed": true
+  }
+]

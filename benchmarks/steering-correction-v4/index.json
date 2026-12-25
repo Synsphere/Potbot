@@ -1,0 +1,142 @@
+{
+  "scope": "synthetic owner steering corrections vs ordinary steering; no real user data, no live promotion",
+  "runtime": {
+    "python": "3.14.6",
+    "platform": "Windows"
+  },
+  "v4_threshold_selection": "0.55 selected before v4 on retired v3 scores, where v3 had zero false-positive predictions at that threshold. No new holdout tuning.",
+  "candidate_results": {
+    "v1": {
+      "report": {
+        "screen": {
+          "scored": 12,
+          "passed": 10,
+          "wilson_lower_95": 0.5519691377470266,
+          "false_positive": 2,
+          "false_negative": 0
+        },
+        "qualification": {
+          "scored": 110,
+          "passed": 84,
+          "wilson_lower_95": 0.6761922754696253,
+          "false_positive": 15,
+          "false_negative": 11
+        },
+        "qualified": false,
+        "train_count": 384,
+        "checkpoint_sha256": "7c50181667cee69334ebdf107a6653e958f91449534a7a486fba3f0fa5d29daf",
+        "threshold": 0.65
+      },
+      "files": {
+        "checkpoint.json.gz": "5db9dfb2a189fd3c871fe12cdb3e1d16144ef568e8019fa55da5afd570aa62df",
+        "corpus.json": "ae1df98c14608305e0c9a867123907a6a7704181d6b4eb86a6b64d15091a0174",
+        "report.json": "a9d0d9f0e18adcc1c48b8231c61016c57972eafc29678ee9369a5a2bfb483af3",
+        "results.json": "d3c030d6c152731d07a17fb0132b8a15ef7b5ae1a28fe3a738f9331dccf2ff4d"
+      },
+      "training_script": "scripts/train_steering_correction.py",
+      "retired_previous_evidence": false,
+      "candidate_only": true,
+      "training_script_sha256": "82c4659d2271da1655da71253936b4992a6009c119f52d3e1985831c31f15a54"
+    },
+    "v2": {
+      "report": {
+        "screen": {
+          "scored": 12,
+          "passed": 12,
+          "wilson_lower_95": 0.7575059933447591,
+          "false_positive": 0,
+          "false_negative": 0
+        },
+        "qualification": {
+          "scored": 110,
+          "passed": 97,
+          "wilson_lower_95": 0.8082495498597607,
+          "false_positive": 5,
+          "false_negative": 8
+        },
+        "qualified": false,
+        "train_count": 686,
+        "retired_v1_count": 506,
+        "checkpoint_sha256": "53f16dc87aa2286e0e904e4d53ea79ec989cc5b15cc6848cf5fd8e877e853696",
+        "threshold": 0.65
+      },
+      "files": {
+        "checkpoint.json.gz": "45c8cb6543ea3df35685a4068ab505b3e55205b8422d65c8801b22c35a0d952f",
+        "corpus.json": "cdc2c9bf1fcbc235e7662d546b32e7d9224bc147abbc986e2777bbc377a6700a",
+        "report.json": "d736e2f799faf40202a46a21e7f8895758cd243751b37aa1a3cc9cf9a857438a",
+        "results.json": "435df3d66507dfbb42fa99c89dc17bfe49b0cde7cf8a4a6be72ba0873ed953af"
+      },
+      "training_script": "scripts/train_steering_correction_v2.py",
+      "retired_previous_evidence": true,
+      "candidate_only": true,
+      "training_script_sha256": "7800a1e42b55c61f465d885234a43e22365014cbf3dffe1140d11f9122d8da66"
+    },
+    "v3": {
+      "report": {
+        "screen": {
+          "scored": 12,
+          "passed": 12,
+          "wilson_lower_95": 0.7575059933447591,
+          "false_positive": 0,
+          "false_negative": 0
+        },
+        "qualification": {
+          "scored": 110,
+          "passed": 95,
+          "wilson_lower_95": 0.7871432478694177,
+          "false_positive": 0,
+          "false_negative": 15
+        },
+        "qualified": false,
+        "train_count": 928,
+        "retired_v1_count": 808,
+        "checkpoint_sha256": "55c051d6ac781fe2dba7db70686d95151a679d195b8e61d87afc989ca895b33e",
+        "threshold": 0.65
+      },
+      "files": {
+        "checkpoint.json.gz": "de527d2e02af91e75f4b53766d063b9f7defde78a0c33f6664fdb0c24d9bb748",
+        "corpus.json": "b31adb194941851ddf699d42e146ebc9bd100bb87db42ba9b182277b8a9c1cf1",
+        "report.json": "a15075343a03e9c4c40b88527b2f95366456791b2cae76cd3ce57aba7818ea89",
+        "results.json": "20955754eb3df488913e1b8e4eae3e18f54c397a4d7f2ffa8abf4ce4ba490c74"
+      },
+      "training_script": "scripts/train_steering_correction_v3.py",
+      "retired_previous_evidence": true,
+      "candidate_only": true,
+      "training_script_sha256": "702d5c8f8e92780c4030cebdc34a146301787a43ae853a86160fc9965d00cff7"
+    },
+    "v4": {
+      "report": {
+        "screen": {
+          "scored": 12,
+          "passed": 12,
+          "wilson_lower_95": 0.7575059933447591,
+          "false_positive": 0,
+          "false_negative": 0
+        },
+        "qualification": {
+          "scored": 110,
+          "passed": 98,
+          "wilson_lower_95": 0.8189511686524213,
+          "false_positive": 5,
+          "false_negative": 7
+        },
+        "qualified": false,
+        "train_count": 1170,
+        "retired_v1_count": 1050,
+        "checkpoint_sha256": "c07083f0e53abfe98053dfe42357e6a1d908749124943b44b507b0b1bb6d14e8",
+        "threshold": 0.55
+      },
+      "files": {
+        "checkpoint.json.gz": "d53b339f3f3ab761b407206596a1a79badce9d449b833f3eb3162c03cf9a36dc",
+        "corpus.json": "acf4037c58126ba1386ff5a67b97832a09d91020bf6d2d04347401ce35986953",
+        "report.json": "fa4eda463213ac710ffbcbae5a9a43056786df1e7e9f14f001ad5224f7397343",
+        "results.json": "671b2219c12f630716482b72a20310c88576f0c03cde3ec5a019a1fbed9f8805"
+      },
+      "training_script": "scripts/train_steering_correction_v4.py",
+      "retired_previous_evidence": true,
+      "candidate_only": true,
+      "training_script_sha256": "cdd3b5421a1a18afde018b5154b9e51ee4d1b7a6f319f5accd7f9b691b35953f"
+    }
+  },
+  "runtime_feature_source_sha256": "1d58b210eebf1ecc3f5f240af53be0a9b1caf71a69b616fc35a516d7bb088955"
+}

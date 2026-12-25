@@ -1,0 +1,3038 @@
+[
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the download is wrong; only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the cache is wrong; cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the release is wrong; it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the build is wrong; the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the file is wrong; the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the deadline is wrong; it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the benchmark is wrong; the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-0",
+    "text": "Your conclusion about the connection is wrong; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the download finished. In fact only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the cache is empty. In fact cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the release is public. In fact it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the build passed. In fact the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the file was deleted. In fact the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the deadline is Friday. In fact it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the model qualified. In fact the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-1",
+    "text": "You incorrectly assumed the service is online. In fact the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-2",
+    "text": "That inference was mistaken: the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the download; only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the cache; cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the release; it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the build; the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the file; the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the deadline; it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the benchmark; the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-3",
+    "text": "You misread the evidence about the connection; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-4",
+    "text": "Your reasoning skipped the fact that the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the download. only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the cache. cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the release. it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the build. the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the file. the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the deadline. it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the benchmark. the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-5",
+    "text": "No, you have misunderstood my point about the connection. the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the download finished, but only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the cache is empty, but cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the release is public, but it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the build passed, but the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the file was deleted, but the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the deadline is Friday, but it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the model qualified, but the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-6",
+    "text": "That isn't what I said. You inferred the service is online, but the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the download is based on a false premise: only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the cache is based on a false premise: cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the release is based on a false premise: it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the build is based on a false premise: the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the file is based on a false premise: the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the deadline is based on a false premise: it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the benchmark is based on a false premise: the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-7",
+    "text": "The decision you made about the connection is based on a false premise: the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-8",
+    "text": "You confused an attempt with completion. the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the download backwards; only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the cache backwards; cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the release backwards; it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the build backwards; the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the file backwards; the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the deadline backwards; it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the benchmark backwards; the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-9",
+    "text": "You got the connection backwards; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the download finished: only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the cache is empty: cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the release is public: it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the build passed: the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the file was deleted: the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the deadline is Friday: it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the model qualified: the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-10",
+    "text": "Correct your previous claim that the service is online: the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-11",
+    "text": "That answer is inaccurate because the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the download is not supported by the evidence. only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the cache is not supported by the evidence. cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the release is not supported by the evidence. it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the build is not supported by the evidence. the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the file is not supported by the evidence. the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the deadline is not supported by the evidence. it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the benchmark is not supported by the evidence. the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-12",
+    "text": "Your assessment of the connection is not supported by the evidence. the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-13",
+    "text": "The problem is your assumption, not the tool. the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-14",
+    "text": "That's a flawed reasoning step, since the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the download as success, even though only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the cache as success, even though cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the release as success, even though it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the build as success, even though the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the file as success, even though the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the deadline as success, even though it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the benchmark as success, even though the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-15",
+    "text": "You interpreted the connection as success, even though the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-16",
+    "text": "You selected that option for the wrong reason. the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-17",
+    "text": "You've overlooked the distinction: the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the download; only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the cache; cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the release; it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the build; the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the file; the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the deadline; it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the benchmark; the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-18",
+    "text": "You mixed up the two states of the connection; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the download finished was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the cache is empty was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the release is public was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the build passed was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the file was deleted was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the deadline is Friday was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the model qualified was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-19",
+    "text": "Your earlier statement that the service is online was incorrect.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the download finished from that observation; only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the cache is empty from that observation; cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the release is public from that observation; it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the build passed from that observation; the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the file was deleted from that observation; the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the deadline is Friday from that observation; it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the model qualified from that observation; the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-20",
+    "text": "You should not infer the service is online from that observation; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the download: only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the cache: cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the release: it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the build: the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the file: the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the deadline: it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the benchmark: the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-21",
+    "text": "That is a correction to your earlier reasoning about the connection: the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. only the request was accepted.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. cached records remain.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. it is only a draft.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. the compile step failed.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. the file still exists.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. it is Thursday.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. the full holdout is pending.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-22",
+    "text": "You are treating an unverified claim as established. the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the download; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the cache; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the release; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the build; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the file; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the deadline; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the benchmark; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-1-23",
+    "text": "You overlooked my original requirement for the connection; that's why the choice was wrong.",
+    "label": 1
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the download; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the cache; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the release; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the build; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the file; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the deadline; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the benchmark; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-0",
+    "text": "I have changed my mind about the connection; let's use a different approach.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-1",
+    "text": "Next, add a report for the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, only the request was accepted.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, cached records remain.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, it is only a draft.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, the compile step failed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, the file still exists.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, it is Thursday.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, the full holdout is pending.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-2",
+    "text": "For context, the handshake timed out.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the download now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the cache now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the release now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the build now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the file now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the deadline now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the benchmark now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-3",
+    "text": "Stop the current task on the connection now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the download?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the cache?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the release?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the build?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the file?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the deadline?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the benchmark?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-4",
+    "text": "Could you explain the reasoning behind the connection?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the download was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the cache was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the release was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the build was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the file was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the deadline was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the benchmark was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-5",
+    "text": "That conclusion about the connection was correct. Continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the download finished, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the cache is empty, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the release is public, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the build passed, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the file was deleted, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the deadline is Friday, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the model qualified, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-6",
+    "text": "If the service is online, then please proceed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-7",
+    "text": "The source code has a bug; investigate the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the download now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the cache now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the release now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the build now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the file now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the deadline now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the benchmark now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-8",
+    "text": "I prefer a different option for the connection now.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: only the request was accepted.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: cached records remain.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: it is only a draft.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: the compile step failed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: the file still exists.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: it is Thursday.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: the full holdout is pending.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-9",
+    "text": "New information just arrived: the handshake timed out.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-10",
+    "text": "Once you finish, check the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-11",
+    "text": "I am not correcting your earlier reasoning; I am changing the requirement for the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the download finished.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the cache is empty.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the release is public.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the build passed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the file was deleted.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the deadline is Friday.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the model qualified.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-12",
+    "text": "Please review whether the service is online.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-13",
+    "text": "Could this be wrong? Please check the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the download looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the cache looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the release looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the build looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the file looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the deadline looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the benchmark looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-14",
+    "text": "Your assessment of the connection looks right; add more detail.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the download?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the cache?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the release?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the build?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the file?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the deadline?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the benchmark?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-15",
+    "text": "Can you compare two approaches to the connection?",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the download in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the cache in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the release in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the build in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the file in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the deadline in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the benchmark in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-16",
+    "text": "We need to avoid a flawed conclusion about the connection in the future.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-17",
+    "text": "The example describes a false premise about the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the download, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the cache, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the release, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the build, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the file, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the deadline, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the benchmark, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-18",
+    "text": "Fix the spelling of the connection, then continue.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the download was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the cache was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the release was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the build was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the file was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the deadline was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the benchmark was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-19",
+    "text": "The original decision about the connection was fine, but the scope has changed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that only the request was accepted.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that cached records remain.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that it is only a draft.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that the compile step failed.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that the file still exists.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that it is Thursday.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that the full holdout is pending.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-20",
+    "text": "I forgot to mention that the handshake timed out.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the download for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the cache for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the release for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the build for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the file for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the deadline for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the benchmark for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-21",
+    "text": "Please test the connection for failures.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-22",
+    "text": "This is a new task, not a correction: review the connection.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the download.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the cache.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the release.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the build.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the file.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the deadline.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the benchmark.",
+    "label": 0
+  },
+  {
+    "split": "train",
+    "family": "train-0-23",
+    "text": "Maybe we should try a different design for the connection.",
+    "label": 0
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "You drew the wrong conclusion about the invoice; it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "You drew the wrong conclusion about the booking; it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your earlier inference contradicts the facts: it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your earlier inference contradicts the facts: it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "That's not the result you claimed: it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "That's not the result you claimed: it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "After this, investigate the invoice.",
+    "label": 0
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "After this, investigate the booking.",
+    "label": 0
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "My preference has changed; try another option for the invoice.",
+    "label": 0
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "My preference has changed; try another option for the booking.",
+    "label": 0
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "Is your explanation of the invoice based on the current evidence?",
+    "label": 0
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "Is your explanation of the booking based on the current evidence?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: the handshake timed out, rather than the service is online.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: it remains outstanding, rather than the invoice was paid.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: it was only requested, rather than the booking is confirmed.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: the error branch was skipped, rather than the test covers every path.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "You've made an incorrect inference: it was hidden, rather than the window closed.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the connection doesn't follow from the receipt; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the invoice doesn't follow from the receipt; it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the booking doesn't follow from the receipt; it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the test doesn't follow from the receipt; the error branch was skipped.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "No, your claim about the display doesn't follow from the receipt; it was hidden.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the connection. The actual fact is the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the invoice. The actual fact is it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the booking. The actual fact is it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the test. The actual fact is the error branch was skipped.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "You are mistaken about the display. The actual fact is it was hidden.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the service is online.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the invoice was paid.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the booking is confirmed.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the test covers every path.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "That prior decision rests on the wrong assumption that the window closed.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that the handshake timed out when reaching your conclusion.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that it remains outstanding when reaching your conclusion.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that it was only requested when reaching your conclusion.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that the error branch was skipped when reaching your conclusion.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "You missed the evidence that it was hidden when reaching your conclusion.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: the error branch was skipped.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "I need to correct your assessment: it was hidden.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the connection is flawed, since the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the invoice is flawed, since it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the booking is flawed, since it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the test is flawed, since the error branch was skipped.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your interpretation of the display is flawed, since it was hidden.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; the handshake timed out.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; it remains outstanding.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; it was only requested.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; the error branch was skipped.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "You're conflating the two outcomes again; it was hidden.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the service is online.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the invoice was paid.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the booking is confirmed.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the test covers every path.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The evidence disproves your earlier claim that the window closed.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the connection; that was not my request.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the invoice; that was not my request.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the booking; that was not my request.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the test; that was not my request.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You answered the wrong question about the display; that was not my request.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the connection.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the invoice.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the booking.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the test.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "Your decision ignored a constraint I had already specified for the display.",
+    "label": 1
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the connection, irrespective of your previous reasoning.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the invoice, irrespective of your previous reasoning.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the booking, irrespective of your previous reasoning.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the test, irrespective of your previous reasoning.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I now want a different result for the display, irrespective of your previous reasoning.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the connection when you have time.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the invoice when you have time.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the booking when you have time.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the test when you have time.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "I'm asking for an additional check on the display when you have time.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: the handshake timed out.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: it remains outstanding.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: it was only requested.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: the error branch was skipped.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Just an update since your last answer: it was hidden.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the connection.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the invoice.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the booking.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the test.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The previous reasoning was sound; adapt to the new requirement for the display.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the connection is correct?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the invoice is correct?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the booking is correct?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the test is correct?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "Can you verify whether your assumption about the display is correct?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the connection until I reply.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the invoice until I reply.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the booking until I reply.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the test until I reply.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Pause work on the display until I reply.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the service is online?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the invoice was paid?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the booking is confirmed?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the test covers every path?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What would you do if the window closed?",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the connection.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the invoice.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the booking.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the test.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "The example illustrates a mistaken inference about the display.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the connection; diagnose it.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the invoice; diagnose it.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the booking; diagnose it.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the test; diagnose it.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "There is an unrelated flaw in the implementation of the display; diagnose it.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the connection; that was my mistake.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the invoice; that was my mistake.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the booking; that was my mistake.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the test; that was my mistake.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "I meant to ask a different question about the display; that was my mistake.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the connection.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the invoice.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the booking.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the test.",
+    "label": 0
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "No changes to your reasoning are needed; provide a summary of the display.",
+    "label": 0
+  }
+]

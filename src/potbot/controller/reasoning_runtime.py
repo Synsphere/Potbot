@@ -473,6 +473,9 @@ class PostgresSteeringInbox:
         if row.get("components"):
             result["components"] = row["components"]
             result["component_results"] = row["component_results"]
+            result["case_studies"] = [
+                c["case_study"] for c in row["components"] if "case_study" in c
+            ]
             result["principal_id"] = str(row["principal_id"])
             result["acknowledgement"] = {
                 "dispatch_fenced": any(
@@ -510,7 +513,7 @@ class PostgresSteeringInbox:
         with self.database.transaction(context) as conn:
             run = _record(
                 conn.execute(
-                    "SELECT state,accepting_steering,checkpoint,active_dispatch_id,context_epoch,interrupt_requested "
+                    "SELECT state,accepting_steering,checkpoint,event_cursor,active_dispatch_id,context_epoch,interrupt_requested "
                     "FROM reasoning_runtime_runs "
                     "WHERE workspace_id=%s AND id=%s FOR UPDATE",
                     (context.workspace_id, _run_id(run_id)),
@@ -571,6 +574,31 @@ class PostgresSteeringInbox:
                     if run["active_dispatch_id"] is not None
                     else {"kind": "checkpoint", "number": run["checkpoint"]}
                 )
+                if part.classification.correction and part.classification.correction.flagged:
+                    # Store immutable source and observed context references, not a
+                    # claim that the currently active dispatch was the flawed one.
+                    component["case_study"] = {
+                        "id": hashlib.sha256(
+                            f"{context.workspace_id}:{run_id}:{component['id']}".encode()
+                        ).hexdigest(),
+                        "kind": "suspected_reasoning_correction",
+                        "status": "pending_investigation",
+                        "run_id": run_id,
+                        "source_request_id": key,
+                        "source_component_id": component["id"],
+                        "source_text_sha256": component["text_sha256"],
+                        "source_principal_id": str(context.principal_id),
+                        "observed_checkpoint": run["checkpoint"],
+                        "observed_event_sequence": run["event_cursor"],
+                        "observed_context_epoch": run["context_epoch"],
+                        "observed_dispatch_id": str(run["active_dispatch_id"])
+                        if run["active_dispatch_id"] is not None
+                        else None,
+                        "affected_decision": "unconfirmed",
+                        "verified_fault": False,
+                        "training_eligible": False,
+                        "assessment": part.classification.correction.to_dict(),
+                    }
                 components.append(component)
                 if context_full and part.classification.timing == "background":
                     initial_results[component["id"]] = {
@@ -809,3 +837,36 @@ class PostgresSteeringInbox:
         if len(rows) > 256:
             raise InvalidInputError("steering history exceeds page limit")
         return [self._view(dict(row)) for row in rows]
+
+    def case_studies(self, context: WorkspaceContext, run_id: str) -> list[dict[str, Any]]:
+        """Read pending investigation references in the authenticated run scope."""
+        return [
+            case
+            for request in self.history(context, run_id)
+            for case in request.get("case_studies", ())
+        ]
+
+    def case_study_queue(
+        self, context: WorkspaceContext, *, limit: int = 100, offset: int = 0
+    ) -> dict[str, Any]:
+        """Bounded advisory investigation index; never exports original prompt text."""
+        if (
+            type(limit) is not int
+            or not 1 <= limit <= 200
+            or type(offset) is not int
+            or not 0 <= offset <= 10000
+        ):
+            raise InvalidInputError("invalid case study page")
+        with self.database.transaction(context) as conn:
+            rows = conn.execute(
+                "SELECT c.value->'case_study' AS case_study FROM reasoning_runtime_steering s "
+                "CROSS JOIN LATERAL jsonb_array_elements(s.components) WITH ORDINALITY c(value,ordinal) "
+                "WHERE s.workspace_id=%s AND c.value ? 'case_study' "
+                "ORDER BY s.created_at DESC,s.run_id,s.id,c.ordinal LIMIT %s OFFSET %s",
+                (context.workspace_id, limit + 1, offset),
+            ).fetchall()
+        return {
+            "object": "list",
+            "data": [row["case_study"] for row in rows[:limit]],
+            "has_more": len(rows) > limit,
+        }

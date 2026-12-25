@@ -651,6 +651,37 @@ def create_app(
         except Exception as error:
             return openai_error(error)
 
+    @app.get("/v1/reasoning/steering-case-studies")
+    async def list_workspace_steering_case_studies(request: Request) -> JSONResponse:
+        """Read the pending correction index for the authenticated workspace."""
+        try:
+            actor = context(request)
+            _queries(request, {"limit", "offset"})
+            if openai_compat is None or openai_compat.reasoning_investigator is None:
+                raise CompatibilityError("Live reasoning steering is not configured.", status=503)
+            inbox = openai_compat.reasoning_investigator.steering_inbox
+            if not getattr(inbox, "uses_context", False) or not hasattr(inbox, "case_study_queue"):
+                raise CompatibilityError(
+                    "Durable correction investigation is not configured.", status=503
+                )
+            try:
+                limit = int(request.query_params.get("limit", "100"))
+                offset = int(request.query_params.get("offset", "0"))
+            except ValueError:
+                raise InvalidInputError("invalid correction case study page") from None
+            return JSONResponse(
+                await _call(inbox.case_study_queue, actor, limit=limit, offset=offset),
+                headers=_JSON_HEADERS,
+            )
+        except ScopeDeniedError:
+            return openai_error(
+                CompatibilityError("Correction study workspace not found.", status=404)
+            )
+        except InvalidInputError:
+            return openai_error(CompatibilityError("Invalid correction case study page."))
+        except Exception as error:
+            return openai_error(error)
+
     @app.get("/v1/reasoning/{run_id}")
     async def reasoning_state(request: Request, run_id: str) -> JSONResponse:
         try:
@@ -753,6 +784,28 @@ def create_app(
             return openai_error(CompatibilityError("Steering prompt not found.", status=404))
         except InvalidInputError:
             return openai_error(CompatibilityError("Invalid reasoning or prompt identity."))
+        except Exception as error:
+            return openai_error(error)
+
+    @app.get("/v1/reasoning/{run_id}/steering-case-studies")
+    async def list_steering_case_studies(request: Request, run_id: str) -> JSONResponse:
+        """List unverified correction-investigation references for this run."""
+        try:
+            actor = context(request)
+            _queries(request, set())
+            if openai_compat is None or openai_compat.reasoning_investigator is None:
+                raise CompatibilityError("Live reasoning steering is not configured.", status=503)
+            inbox = openai_compat.reasoning_investigator.steering_inbox
+            if not getattr(inbox, "uses_context", False) or not hasattr(inbox, "case_studies"):
+                raise CompatibilityError(
+                    "Durable correction investigation is not configured.", status=503
+                )
+            result = await _call(inbox.case_studies, actor, run_id)
+            return JSONResponse({"object": "list", "data": result}, headers=_JSON_HEADERS)
+        except ScopeDeniedError:
+            return openai_error(CompatibilityError("Reasoning run not found.", status=404))
+        except InvalidInputError:
+            return openai_error(CompatibilityError("Invalid reasoning identity."))
         except Exception as error:
             return openai_error(error)
 

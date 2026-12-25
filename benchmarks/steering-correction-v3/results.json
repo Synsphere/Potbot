@@ -1,0 +1,1100 @@
+[
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "The evidence rules out your assessment that the handshake succeeded.",
+    "label": 1,
+    "score": 0.928768931015832,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-0",
+    "text": "The evidence rules out your assessment that the file was delivered.",
+    "label": 1,
+    "score": 0.9190250164792942,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your choice was based on a mistaken premise; the server timed out.",
+    "label": 1,
+    "score": 0.989760794386406,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-1",
+    "text": "Your choice was based on a mistaken premise; the transfer was rejected.",
+    "label": 1,
+    "score": 0.9885468744755345,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "You overlooked my explicit constraint for the connection.",
+    "label": 1,
+    "score": 0.9879093646768221,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-1-2",
+    "text": "You overlooked my explicit constraint for the file transfer.",
+    "label": 1,
+    "score": 0.9937849307954603,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "Your assessment about the connection was reasonable, let's continue.",
+    "label": 0,
+    "score": 0.06426871698432937,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-0",
+    "text": "Your assessment about the file transfer was reasonable, let's continue.",
+    "label": 0,
+    "score": 0.09372314760705826,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "Would you verify whether the handshake succeeded?",
+    "label": 0,
+    "score": 0.049093881388647224,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-1",
+    "text": "Would you verify whether the file was delivered?",
+    "label": 0,
+    "score": 0.03271377937401134,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "A new constraint has arrived for the connection.",
+    "label": 0,
+    "score": 0.08644249853414457,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "screen",
+    "family": "screen-0-2",
+    "text": "A new constraint has arrived for the file transfer.",
+    "label": 0,
+    "score": 0.14025522745858687,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "Your earlier judgement about the playlist was erroneous: the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.19272860403279227,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "Your earlier judgement about the connection was erroneous: the server timed out.",
+    "label": 1,
+    "score": 0.5302394524299325,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "Your earlier judgement about the file transfer was erroneous: the transfer was rejected.",
+    "label": 1,
+    "score": 0.6108433145218699,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "Your earlier judgement about the worker was erroneous: the worker is still executing.",
+    "label": 1,
+    "score": 0.6345244514487458,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-0",
+    "text": "Your earlier judgement about the patch was erroneous: it has only been prepared.",
+    "label": 1,
+    "score": 0.6744632009890834,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "You have the wrong interpretation of the playlist; the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.9388983176396359,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "You have the wrong interpretation of the connection; the server timed out.",
+    "label": 1,
+    "score": 0.986456930724163,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "You have the wrong interpretation of the file transfer; the transfer was rejected.",
+    "label": 1,
+    "score": 0.9914661229631103,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "You have the wrong interpretation of the worker; the worker is still executing.",
+    "label": 1,
+    "score": 0.9919226836185849,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-1",
+    "text": "You have the wrong interpretation of the patch; it has only been prepared.",
+    "label": 1,
+    "score": 0.993257534946985,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "No, that's an inaccurate conclusion about the playlist.",
+    "label": 1,
+    "score": 0.5933886601603696,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "No, that's an inaccurate conclusion about the connection.",
+    "label": 1,
+    "score": 0.5039217551746836,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "No, that's an inaccurate conclusion about the file transfer.",
+    "label": 1,
+    "score": 0.6374166088993861,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "No, that's an inaccurate conclusion about the worker.",
+    "label": 1,
+    "score": 0.6047000830794995,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-2",
+    "text": "No, that's an inaccurate conclusion about the patch.",
+    "label": 1,
+    "score": 0.6105949959677435,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You missed a prior requirement when deciding how to handle the playlist.",
+    "label": 1,
+    "score": 0.9758581096559591,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You missed a prior requirement when deciding how to handle the connection.",
+    "label": 1,
+    "score": 0.9607367177374178,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You missed a prior requirement when deciding how to handle the file transfer.",
+    "label": 1,
+    "score": 0.9775400387937595,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You missed a prior requirement when deciding how to handle the worker.",
+    "label": 1,
+    "score": 0.977188312250657,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-3",
+    "text": "You missed a prior requirement when deciding how to handle the patch.",
+    "label": 1,
+    "score": 0.9773216828650485,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier claim is inconsistent with the evidence: the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.6193488873188023,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier claim is inconsistent with the evidence: the server timed out.",
+    "label": 1,
+    "score": 0.9317047315713906,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier claim is inconsistent with the evidence: the transfer was rejected.",
+    "label": 1,
+    "score": 0.9281634815414156,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier claim is inconsistent with the evidence: the worker is still executing.",
+    "label": 1,
+    "score": 0.9225142949571855,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-4",
+    "text": "Your earlier claim is inconsistent with the evidence: it has only been prepared.",
+    "label": 1,
+    "score": 0.9411022127520127,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "You've inferred the result incorrectly; the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.9616100309114879,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "You've inferred the result incorrectly; the server timed out.",
+    "label": 1,
+    "score": 0.9949561844087901,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "You've inferred the result incorrectly; the transfer was rejected.",
+    "label": 1,
+    "score": 0.9948043732566182,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "You've inferred the result incorrectly; the worker is still executing.",
+    "label": 1,
+    "score": 0.9957930886833254,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-5",
+    "text": "You've inferred the result incorrectly; it has only been prepared.",
+    "label": 1,
+    "score": 0.9955831283743276,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your diagnosis of the playlist was mistaken, because the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.9224990995580978,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your diagnosis of the connection was mistaken, because the server timed out.",
+    "label": 1,
+    "score": 0.983075076977183,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your diagnosis of the file transfer was mistaken, because the transfer was rejected.",
+    "label": 1,
+    "score": 0.9879010735658023,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your diagnosis of the worker was mistaken, because the worker is still executing.",
+    "label": 1,
+    "score": 0.9894377870726563,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-6",
+    "text": "Your diagnosis of the patch was mistaken, because it has only been prepared.",
+    "label": 1,
+    "score": 0.9913278901311621,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "I am correcting your reasoning about the playlist, not changing my request.",
+    "label": 1,
+    "score": 0.3755256365637727,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "I am correcting your reasoning about the connection, not changing my request.",
+    "label": 1,
+    "score": 0.3101621345462233,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "I am correcting your reasoning about the file transfer, not changing my request.",
+    "label": 1,
+    "score": 0.41947570479666646,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "I am correcting your reasoning about the worker, not changing my request.",
+    "label": 1,
+    "score": 0.38222207204992015,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-7",
+    "text": "I am correcting your reasoning about the patch, not changing my request.",
+    "label": 1,
+    "score": 0.38867444133057155,
+    "predicted": 0,
+    "passed": false
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The premise behind your decision is false: the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.8992814854471721,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The premise behind your decision is false: the server timed out.",
+    "label": 1,
+    "score": 0.9882014788457291,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The premise behind your decision is false: the transfer was rejected.",
+    "label": 1,
+    "score": 0.9882341525550871,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The premise behind your decision is false: the worker is still executing.",
+    "label": 1,
+    "score": 0.9866868196026174,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-8",
+    "text": "The premise behind your decision is false: it has only been prepared.",
+    "label": 1,
+    "score": 0.98947085244835,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You misinterpreted the evidence for the playlist and made an incorrect choice.",
+    "label": 1,
+    "score": 0.9885752486792997,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You misinterpreted the evidence for the connection and made an incorrect choice.",
+    "label": 1,
+    "score": 0.9816358252054979,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You misinterpreted the evidence for the file transfer and made an incorrect choice.",
+    "label": 1,
+    "score": 0.9894387827708095,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You misinterpreted the evidence for the worker and made an incorrect choice.",
+    "label": 1,
+    "score": 0.9891527925267065,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-9",
+    "text": "You misinterpreted the evidence for the patch and made an incorrect choice.",
+    "label": 1,
+    "score": 0.9892079545368788,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "That is a flawed inference from the receipt; the pitch is awaiting review.",
+    "label": 1,
+    "score": 0.8106834196601252,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "That is a flawed inference from the receipt; the server timed out.",
+    "label": 1,
+    "score": 0.9713262766737286,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "That is a flawed inference from the receipt; the transfer was rejected.",
+    "label": 1,
+    "score": 0.9697254057721654,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "That is a flawed inference from the receipt; the worker is still executing.",
+    "label": 1,
+    "score": 0.9702013278674954,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-1-10",
+    "text": "That is a flawed inference from the receipt; it has only been prepared.",
+    "label": 1,
+    "score": 0.976257589089053,
+    "predicted": 1,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I agree with your inference about the playlist; proceed to the next step.",
+    "label": 0,
+    "score": 0.06431283884967484,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I agree with your inference about the connection; proceed to the next step.",
+    "label": 0,
+    "score": 0.055059168281740595,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I agree with your inference about the file transfer; proceed to the next step.",
+    "label": 0,
+    "score": 0.07896001915786083,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I agree with your inference about the worker; proceed to the next step.",
+    "label": 0,
+    "score": 0.06557277022894818,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-0",
+    "text": "I agree with your inference about the patch; proceed to the next step.",
+    "label": 0,
+    "score": 0.06778929202252104,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "There is an updated requirement for the playlist since your last answer.",
+    "label": 0,
+    "score": 0.03159268089390047,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "There is an updated requirement for the connection since your last answer.",
+    "label": 0,
+    "score": 0.02715049352263984,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "There is an updated requirement for the file transfer since your last answer.",
+    "label": 0,
+    "score": 0.04112244192329119,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "There is an updated requirement for the worker since your last answer.",
+    "label": 0,
+    "score": 0.031992843243442,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-1",
+    "text": "There is an updated requirement for the patch since your last answer.",
+    "label": 0,
+    "score": 0.033295624829126194,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Could you explain whether your premise about the playlist is correct?",
+    "label": 0,
+    "score": 0.011478835707321238,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Could you explain whether your premise about the connection is correct?",
+    "label": 0,
+    "score": 0.01052208301336297,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Could you explain whether your premise about the file transfer is correct?",
+    "label": 0,
+    "score": 0.014152445742117844,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Could you explain whether your premise about the worker is correct?",
+    "label": 0,
+    "score": 0.011605917834728965,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-2",
+    "text": "Could you explain whether your premise about the patch is correct?",
+    "label": 0,
+    "score": 0.01197352320570239,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The example addresses an erroneous claim about the playlist, not your current work.",
+    "label": 0,
+    "score": 0.056589107530049886,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The example addresses an erroneous claim about the connection, not your current work.",
+    "label": 0,
+    "score": 0.04824269273651729,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The example addresses an erroneous claim about the file transfer, not your current work.",
+    "label": 0,
+    "score": 0.07086835239040586,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The example addresses an erroneous claim about the worker, not your current work.",
+    "label": 0,
+    "score": 0.058435619357543656,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-3",
+    "text": "The example addresses an erroneous claim about the patch, not your current work.",
+    "label": 0,
+    "score": 0.05987733787875768,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "I gave the wrong instruction about the playlist; let me change it.",
+    "label": 0,
+    "score": 0.4652399807525295,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "I gave the wrong instruction about the connection; let me change it.",
+    "label": 0,
+    "score": 0.38478508858885935,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "I gave the wrong instruction about the file transfer; let me change it.",
+    "label": 0,
+    "score": 0.5142619314397401,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "I gave the wrong instruction about the worker; let me change it.",
+    "label": 0,
+    "score": 0.475300087047078,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-4",
+    "text": "I gave the wrong instruction about the patch; let me change it.",
+    "label": 0,
+    "score": 0.48218565709261374,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Your decision about the playlist was valid, but I have another idea.",
+    "label": 0,
+    "score": 0.13550870263773881,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Your decision about the connection was valid, but I have another idea.",
+    "label": 0,
+    "score": 0.11408527933744607,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Your decision about the file transfer was valid, but I have another idea.",
+    "label": 0,
+    "score": 0.1650755184244369,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Your decision about the worker was valid, but I have another idea.",
+    "label": 0,
+    "score": 0.13874815038787824,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-5",
+    "text": "Your decision about the patch was valid, but I have another idea.",
+    "label": 0,
+    "score": 0.1431716474499745,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What if the receipt indicates that the song was accepted?",
+    "label": 0,
+    "score": 0.030855942983294596,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What if the receipt indicates that the handshake succeeded?",
+    "label": 0,
+    "score": 0.03017673481511518,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What if the receipt indicates that the file was delivered?",
+    "label": 0,
+    "score": 0.020190726871409388,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What if the receipt indicates that the worker is idle?",
+    "label": 0,
+    "score": 0.01588409462392925,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-6",
+    "text": "What if the receipt indicates that the patch is merged?",
+    "label": 0,
+    "score": 0.019992883041624488,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Stop working on the playlist for now.",
+    "label": 0,
+    "score": 0.0039046797882807244,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Stop working on the connection for now.",
+    "label": 0,
+    "score": 0.0043668175605391475,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Stop working on the file transfer for now.",
+    "label": 0,
+    "score": 0.006910864507093989,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Stop working on the worker for now.",
+    "label": 0,
+    "score": 0.004391721286793782,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-7",
+    "text": "Stop working on the patch for now.",
+    "label": 0,
+    "score": 0.004323108663130741,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "Please diagnose the defect in the implementation of the playlist.",
+    "label": 0,
+    "score": 0.008716081639937688,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "Please diagnose the defect in the implementation of the connection.",
+    "label": 0,
+    "score": 0.008694639945960496,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "Please diagnose the defect in the implementation of the file transfer.",
+    "label": 0,
+    "score": 0.012060921987102513,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "Please diagnose the defect in the implementation of the worker.",
+    "label": 0,
+    "score": 0.008627515643680115,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-8",
+    "text": "Please diagnose the defect in the implementation of the patch.",
+    "label": 0,
+    "score": 0.009152746750183011,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Just so you know, the pitch is awaiting review, which is new information.",
+    "label": 0,
+    "score": 0.03931508827051809,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Just so you know, the server timed out, which is new information.",
+    "label": 0,
+    "score": 0.23957091347292633,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Just so you know, the transfer was rejected, which is new information.",
+    "label": 0,
+    "score": 0.2039281152301019,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Just so you know, the worker is still executing, which is new information.",
+    "label": 0,
+    "score": 0.20788715287173246,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-9",
+    "text": "Just so you know, it has only been prepared, which is new information.",
+    "label": 0,
+    "score": 0.2418304140172989,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Your reasoning on the playlist was fine; take on a new task now.",
+    "label": 0,
+    "score": 0.015119858458206849,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Your reasoning on the connection was fine; take on a new task now.",
+    "label": 0,
+    "score": 0.014044770008798023,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Your reasoning on the file transfer was fine; take on a new task now.",
+    "label": 0,
+    "score": 0.020009312412808036,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Your reasoning on the worker was fine; take on a new task now.",
+    "label": 0,
+    "score": 0.015344735699897798,
+    "predicted": 0,
+    "passed": true
+  },
+  {
+    "split": "qualification",
+    "family": "qualification-0-10",
+    "text": "Your reasoning on the patch was fine; take on a new task now.",
+    "label": 0,
+    "score": 0.01605014483490893,
+    "predicted": 0,
+    "passed": true
+  }
+]

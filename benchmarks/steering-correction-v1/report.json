@@ -1,0 +1,20 @@
+{
+  "screen": {
+    "scored": 12,
+    "passed": 10,
+    "wilson_lower_95": 0.5519691377470266,
+    "false_positive": 2,
+    "false_negative": 0
+  },
+  "qualification": {
+    "scored": 110,
+    "passed": 84,
+    "wilson_lower_95": 0.6761922754696253,
+    "false_positive": 15,
+    "false_negative": 11
+  },
+  "qualified": false,
+  "train_count": 384,
+  "checkpoint_sha256": "7c50181667cee69334ebdf107a6653e958f91449534a7a486fba3f0fa5d29daf",
+  "threshold": 0.65
+}

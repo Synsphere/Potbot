@@ -1,0 +1,45 @@
+{
+  "run461-nemotron4b-thinking-gpu-debugging-medium": {
+    "scope": "medium bounded Python debugging: choose one authored replacement return statement for a failing pure-function implementation, contract and actual independently checked execution receipts; no arbitrary code generation, live edits, or tool execution",
+    "model": "nemotron-3-nano:4b-q4_K_M",
+    "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+    "screen": {
+      "scored": 12,
+      "passed": 12
+    },
+    "qualification": {
+      "scored": 26,
+      "passed": 24
+    },
+    "no_qualification": true,
+    "fixed_horizon_gate_met": false,
+    "full_gpu_residency_verified": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "11b6063746e6cf5419fdc4eb4aa836fc33585e7c45f0c96f6fe83a7df48f0f14",
+        "gzip_sha256": "f5e8817c55f985a7a7afcc9dd456d13a4c6c507019f564da260ef149a866f792",
+        "bytes": 134705
+      },
+      "controller.py": {
+        "raw_sha256": "3ebfc707ef2652330a70c844d9120c36a22cb7b9f77d502f0d5256a128d01d6c",
+        "gzip_sha256": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+        "bytes": 5969
+      },
+      "journal.jsonl": {
+        "raw_sha256": "94ba64a234ec40a574ee3d859a80564e5fc79f1b6bafcdc9445b18037a4aa414",
+        "gzip_sha256": "7f96fb0e2f220d1b714d579acfcc26d30e1115eebc2d9263479d189db504d868",
+        "bytes": 17038
+      },
+      "report.json": {
+        "raw_sha256": "0fb14d03433dcc384282541ec1ae5ca1201bbebc35dc67d292a308a3895fc52c",
+        "gzip_sha256": "a1db112c3700aa60bba053d76328b4c013cb972c535c342be42ce6da822d3df4",
+        "bytes": 558
+      },
+      "matched-manifest.json": {
+        "raw_sha256": "7ca97f5ef925185fba25dc40085329ffb3870035a3486d85ac8d94b6e6ee436f",
+        "gzip_sha256": "c0a610a17bac6e901a4bff0bd844a33a68ac710ddff22cc91662373919a26cbc",
+        "bytes": 134601
+      }
+    }
+  }
+}

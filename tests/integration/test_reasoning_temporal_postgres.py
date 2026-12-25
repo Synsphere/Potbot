@@ -775,3 +775,49 @@ def test_failed_checkpoint_never_closes_over_unobserved_model_dispatch(app_env, 
     state = store.inspect(app_env.context, run)
     assert state["state"] == "failed" and state["active_dispatch_id"] is None
     assert not state["accepting_steering"]
+
+
+def test_correction_case_study_is_durable_scoped_and_not_a_decision(
+    app_env: Any, tmp_path: Path
+) -> None:
+    store, inbox, run, token, tree, owner = _runtime(app_env, tmp_path)
+    node = _claim(tree)
+    dispatch = store.begin_dispatch(
+        app_env.context, run, token, node_id=node.id, kind="model", context_epoch=0
+    )
+    before = store.control_state(app_env.context, run)
+    prompt = "Your earlier conclusion is wrong; stop now; add a dashboard later"
+    record = inbox.submit(app_env.context, run, request_id="correction-case", prompt=prompt)
+    assert len(record["case_studies"]) == 1
+    case = record["case_studies"][0]
+    part = record["components"][0]
+    assert case["source_component_id"] == part["id"]
+    assert len(case["id"]) == 64 and case["id"] != part["id"]
+    assert case["source_text_sha256"] == part["text_sha256"]
+    assert case["observed_checkpoint"] == before["checkpoint"]
+    assert case["observed_dispatch_id"] == str(dispatch)
+    assert case["status"] == "pending_investigation"
+    assert case["affected_decision"] == "unconfirmed"
+    assert not case["verified_fault"] and not case["training_eligible"]
+    assert record["acknowledgement"]["dispatch_fenced"]  # explicit stop only
+    assert not part["classification"]["interrupt_requested"]
+    assert inbox.case_studies(app_env.context, run) == [case]
+    assert inbox.case_study_queue(app_env.context, limit=1) == {
+        "object": "list",
+        "data": [case],
+        "has_more": False,
+    }
+    with pytest.raises(ScopeDeniedError):
+        inbox.case_study_queue(app_env.other_context)
+    assert (
+        PostgresSteeringInbox(app_env.other_db).case_study_queue(app_env.other_context)["data"]
+        == []
+    )
+    assert inbox.case_study_queue(app_env.context, offset=1)["data"] == []
+    assert inbox.submit(app_env.context, run, request_id="correction-case", prompt=prompt) == record
+    with pytest.raises(ScopeDeniedError):
+        inbox.case_studies(app_env.other_context, run)
+    store.finish_dispatch(app_env.context, run, token, dispatch, outcome="indeterminate")
+    with pytest.raises(ReasoningDispatchInterrupted):
+        owner.check_interrupt()
+    assert inbox.case_studies(app_env.context, run) == [case]
