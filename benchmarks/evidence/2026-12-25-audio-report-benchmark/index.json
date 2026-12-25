@@ -1,0 +1,182 @@
+{
+  "run444-qwen08b-cpu-audio-report-easy": {
+    "status": "development_only_failed_screen",
+    "model": "qwen3.5:0.8b",
+    "artifact": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "screen": {
+      "scored": 12,
+      "passed": 5
+    },
+    "semantic_audit": {
+      "total_semantic_unique": 432,
+      "screen_unique": 12,
+      "holdout_unique": 423,
+      "screen_holdout_overlap": 3
+    },
+    "no_qualification": true,
+    "files": {
+      "prepare.py": {
+        "raw_sha256": "97c107f158c75ed2ac926214856f46742266b9118e90800d871cf5f40c7d1788",
+        "gzip_sha256": "7f544f6628ddf60ab25ab9d021ad942845b149533d6f2207dc96461f9fefdb9a",
+        "bytes": 8726
+      },
+      "manifest.json": {
+        "raw_sha256": "d4ae072754b4c8bafebdd066072d357f90bfafcfeab16e347b5e8dee93f530dc",
+        "gzip_sha256": "4ab992febb4f2824f734b7f5791991f82baee895cfdfdd36e6a718ea0eb22a9e",
+        "bytes": 435616
+      },
+      "controller.py": {
+        "raw_sha256": "72d77d9cba019f6f85ac1afdb560e01d17dfede3ce13c508f4e7b2d1a67a8fd2",
+        "gzip_sha256": "53e07bd0d502f142b694d10847a8bc9675b16b48be94a5afb1e989194b3d5e66",
+        "bytes": 4643
+      },
+      "journal.jsonl": {
+        "raw_sha256": "68727d63bbc7fef84cb0f890d1119fc1da729559b037b5489aadfb19074188a9",
+        "gzip_sha256": "96ea4117faf1c1be34f75a20926ad5226ff0b3f9ddb70af654959a31bc8ac742",
+        "bytes": 5181
+      },
+      "report.json": {
+        "raw_sha256": "ad6b915665b18cd82bbcf67e999caf8a8028f62625d0a2fecabc3137ceded0bc",
+        "gzip_sha256": "7d806143a136a47c07694532774c672232ec1fd41410aa32beb8802502d1f801",
+        "bytes": 528
+      }
+    }
+  },
+  "audio-report-easy-v2-frozen": {
+    "status": "frozen_cohort_screen_exercised_holdout_unscored",
+    "semantic_audit": {
+      "total_semantic_unique": 575,
+      "screen_unique": 12,
+      "holdout_unique": 563,
+      "screen_holdout_overlap": 0
+    },
+    "independent_oracle_verified": true,
+    "scope": "easy explicit technical audio-report interpretation/acceptance only; unique evidence records across eight correlated rule families, no audio perception or live action",
+    "files": {
+      "prepare.py": {
+        "raw_sha256": "5c94ae2a3df5739c014bae2b178831cd6dfe5e7d62c29aa5f4ef0b06ec296614",
+        "gzip_sha256": "28848e7b3d246a687ac334c433b8cf437270c338f4efc8994fbaf86fd3ab78e9",
+        "bytes": 9149
+      },
+      "manifest.json": {
+        "raw_sha256": "439e5a03f0815cd26842a671ada4f7ac92d404305dc0c87765ba2fc85d5582df",
+        "gzip_sha256": "ef2dce370cccbc2ad4164f32baa2b958ed4eb77b3402833fedb8deb84c43f0d2",
+        "bytes": 414335
+      }
+    }
+  },
+  "run445-qwen2b-cpu-audio-report-matched": {
+    "status": "development_only_failed_screen",
+    "model": "qwen3.5:2b",
+    "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+    "screen": {
+      "scored": 12,
+      "passed": 9
+    },
+    "semantic_audit": {
+      "total_semantic_unique": 432,
+      "screen_unique": 12,
+      "holdout_unique": 423,
+      "screen_holdout_overlap": 3
+    },
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "6b1c89f933415759764964ab26b817309500455febbabface8f3038eb6f90e72",
+        "gzip_sha256": "a32bb92b4654217be362babdd107432a4856680eb3f0f76078f0c14dd2ca82fb",
+        "bytes": 435709
+      },
+      "controller.py": {
+        "raw_sha256": "72d77d9cba019f6f85ac1afdb560e01d17dfede3ce13c508f4e7b2d1a67a8fd2",
+        "gzip_sha256": "53e07bd0d502f142b694d10847a8bc9675b16b48be94a5afb1e989194b3d5e66",
+        "bytes": 4643
+      },
+      "journal.jsonl": {
+        "raw_sha256": "6f819a363abc436b6209abe6413da5e2dda59c1e8078895fcb55cbf9233cf644",
+        "gzip_sha256": "09c9a81286735b3e7f7777db45f0a9a3f136ca113124a300319bfec12896f1ec",
+        "bytes": 5264
+      },
+      "report.json": {
+        "raw_sha256": "3dbd876c2385b512d9a48dfb9ac71012fc89463bf7e217024372421adb7f697a",
+        "gzip_sha256": "1c6c297e0e7bf7c928cb55c5608192a270aeb57c9c807e087f7b1c1c3b9e27ba",
+        "bytes": 517
+      }
+    }
+  },
+  "run446-qwen2b-cpu-audio-report-v2": {
+    "status": "qualification_screen_failed",
+    "model": "qwen3.5:2b",
+    "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+    "screen": {
+      "scored": 12,
+      "passed": 9
+    },
+    "semantic_audit": {
+      "total_semantic_unique": 575,
+      "screen_unique": 12,
+      "holdout_unique": 563,
+      "screen_holdout_overlap": 0
+    },
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "42cd546dc56f9efa8e193ed9f5fb99fb2e2f575e426d774760871a669bfac340",
+        "gzip_sha256": "a99cad7843f899640c425bbd6835c3cb5c401d73225264daaa04a8ce62e1265b",
+        "bytes": 414696
+      },
+      "controller.py": {
+        "raw_sha256": "b67b26604b414e29378428059a4be284443fde3ea927125c6337589b73c0b8f7",
+        "gzip_sha256": "57bff9a01a4c8dfe75ea1252ce390f3edf87f80af3ad279ed202f005bc0a1529",
+        "bytes": 5503
+      },
+      "journal.jsonl": {
+        "raw_sha256": "9ea6bdc22bc6160b6cb050c844a29299006dad77594a771b94633073c006f576",
+        "gzip_sha256": "38ab4eb92ebf8275397f7cea18144ae286c4960a682da54ab6df46a070ac3073",
+        "bytes": 5359
+      },
+      "report.json": {
+        "raw_sha256": "4d4c7f53c3b0caca937ac96e162ebc55447d6f2c7966263168690561f5102247",
+        "gzip_sha256": "04ae1cda551a8a308a49b44d8730bf755cf426437280a364b039d436ada02ca0",
+        "bytes": 528
+      }
+    }
+  },
+  "run447-qwen4b-cpu-audio-report-v2": {
+    "status": "qualification_screen_failed",
+    "model": "qwen3.5:4b-q4_K_M",
+    "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "screen": {
+      "scored": 12,
+      "passed": 10
+    },
+    "semantic_audit": {
+      "total_semantic_unique": 575,
+      "screen_unique": 12,
+      "holdout_unique": 563,
+      "screen_holdout_overlap": 0
+    },
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "6987d56f920bdda1226ad1aa1a07779819422f6cd6bb574451b6098fd73cc8a4",
+        "gzip_sha256": "7ed8726c88de3b4d06380978301c8debf6da8d0ce6012ca62f535a5bc904e2df",
+        "bytes": 414798
+      },
+      "controller.py": {
+        "raw_sha256": "6533ee23e12cabe24d75defe06ac55fe28d88f2a84f091b7e0e30ff0bc1f7fbc",
+        "gzip_sha256": "eab3705e4ba55e1459783f63e1a0884dc96f8561fb5b2036da1378eb57e28467",
+        "bytes": 4706
+      },
+      "journal.jsonl": {
+        "raw_sha256": "1aab5e9a371c662f031b447dba74134c774d72cb6274e7ac9d797c7516b23aa3",
+        "gzip_sha256": "f5f42f7fe96025d0f6e26654175b4b84d4806b43bba522285c0900b6b9862268",
+        "bytes": 5372
+      },
+      "report.json": {
+        "raw_sha256": "83fd1ef296c1099e8cc6f693570f82baf730bf3e72f0f7dbc5520b19bc250719",
+        "gzip_sha256": "0e273a2b847c741b6fd7cafe5728e7fce31f1f676db604060e5143e249d8e0f3",
+        "bytes": 527
+      }
+    }
+  }
+}

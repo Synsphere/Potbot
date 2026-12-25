@@ -8081,6 +8081,31 @@
       ]
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-audio-report-benchmark/README.md",
+      "sha256": "908cc89a88b67cea8389faa9be655b67b609dfc31102bd047b1486912f49c4df",
+      "families": [
+        "evaluation",
+        "models",
+        "training",
+        "reasoning"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Independent semantic deduplication and oracle audit, four exact native CPU screens failed; new distinct cohort no raw audio or live qualification.",
+      "narrative": [
+        {
+          "locator": "line:1-18",
+          "sha256": "4d7cdedb2f7d6add271787faefddf5aa4a99f93cecc7bcd01cba8c34801c6cbf",
+          "excerpt": "# Synthetic technical audio-report interpretation\n\nThese cases test whether a model interprets an explicitly stated audio technical acceptance rule using typed ",
+          "families": [
+            "evaluation",
+            "models",
+            "training",
+            "reasoning"
+          ]
+        }
+      ]
+    },
+    {
       "path": "benchmarks/evidence/2026-12-25-classification-curation-comparisons/README.md",
       "sha256": "e3f38c939b0c4045e5956fa724162d75b4153bad187d20aadaacb51dbafc9785",
       "families": [
@@ -87577,7 +87602,7 @@
     },
     {
       "path": "docs/stemlab-metadata-native.md",
-      "sha256": "0fbada1ede9b4b35311ca14176eb87f5cf6b49d3a4eeeccae9827e027e44f4a0",
+      "sha256": "fa4bd13bccba0f30de07fc8fd5aea31018778e9e5b975aa6d44fd81c27042529",
       "families": [
         "sandbox",
         "tool-schema",
@@ -87588,7 +87613,7 @@
         "stage-acceptance"
       ],
       "disposition": "implemented_unqualified",
-      "assessment": "Distinct read-only metadata binding, pinned isolated CPU image source and synthetic native Linux success; signed release, scoped live grant and production graph not yet accepted.",
+      "assessment": "Read-only sealed metadata with isolated Linux proof; manual build-only default, explicit privileged publication and exact tested artifact integrity. Signed deployment and live grant still separate.",
       "narrative": [
         {
           "locator": "line:1-12",
@@ -87605,8 +87630,8 @@
           ]
         },
         {
-          "locator": "line:13-37",
-          "sha256": "403a9fd8b47046d73b9f33039af8cc0fd0bc889b10c181be4e8cf556d8a084b2",
+          "locator": "line:13-53",
+          "sha256": "ee52cfb223e4e52fff1dd192f85eed590b8524ddfe48563fc65bf727ad993539",
           "excerpt": "## Build and selection\n\nThe dedicated `stemlab-metadata-v1` image build is separate from the ordinary\nsystem image. It uses the existing signature-verified syst",
           "families": [
             "sandbox",
@@ -87619,7 +87644,7 @@
           ]
         },
         {
-          "locator": "line:38-71",
+          "locator": "line:54-87",
           "sha256": "b38dd387a54344134cf5e9a2da575f93e89df2b6b2286f73c3cff1f21310ea88",
           "excerpt": "## Native profile/admission\n\nAdd only this operation to the dedicated administrator-reviewed profile, with the\nactual approved repository digest and wall budget",
           "families": [
@@ -87633,7 +87658,7 @@
           ]
         },
         {
-          "locator": "line:72-86",
+          "locator": "line:88-102",
           "sha256": "58fd5c6b5197f051694d8ebf9cf1defbd32893e39142bf816e69a8b4972706e4",
           "excerpt": "## Actual incremental evidence\n\nA disposable non-root Linux Bubblewrap proof installed all six exact pinned\nwheels offline from verified public package bytes. I",
           "families": [
@@ -98993,14 +99018,21 @@
         "path": ".github/workflows/qualification-pages.yml",
         "sha256": "fe320cc0bf24ff34b9dfef799dea26c99a2cf890358ec2fd31eb98504820ff08",
         "name": "Publish model qualification dashboard",
-        "state": "added_unexecuted",
+        "state": "active",
         "scope": [
           "Validate catalogue and generate public-safe static dashboard",
           "Pull-request preview artifact; only main deploys through GitHub Pages"
         ],
-        "latest_inspected_run": null,
+        "latest_inspected_run": {
+          "id": 51853334435,
+          "html_url": "https://github.com/Synsphere/Potbot/actions/runs/51853334435",
+          "head_sha": "16095a137026b954140944c5aa68a8fa60fde474",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "push"
+        },
         "at_reviewed_base": false,
-        "qualification_limit": "Static build and publication do not execute model inference or grant any runtime qualification. GitHub Pages deployment remains unverified until enabled and a successful main run is observed."
+        "qualification_limit": "Latest merged Pages run and canonical public dashboard verified HTTP200. Static site publishes scoped offline evidence, not live model admission. Historical repository alias redirects to Synsphere/Potbot."
       },
       {
         "path": ".github/workflows/rastermoves-tool.yml",
@@ -99230,16 +99262,16 @@
       },
       {
         "path": ".github/workflows/stemlab-metadata-image.yml",
-        "sha256": "29689b1a0f35c2bda6bd38b225573b426fc661d056667334cc8ba0aa7e4840d9",
+        "sha256": "38778df19fc6539fdfc53dbbefe3eb4334bd17609ffb3215cc4d2e6dc4778eeb",
         "name": "Build and explicitly publish sealed StemLab metadata image",
         "state": "added_unexecuted",
         "scope": [
-          "Validate SHA-pinned Linux-amd64 CPU metadata worker image and offline build smoke",
-          "Pull requests build only; explicit main workflow dispatch publishes and signs immutable image"
+          "Pull requests and manual default publish=false build with contents read only; isolated synthetic metadata smoke and exact OCI identity",
+          "Separate packages/id-token write only for explicit main publish=true, verified tested archive and manifest digest before registry transfer/signature"
         ],
         "latest_inspected_run": null,
         "at_reviewed_base": false,
-        "qualification_limit": "Disposable Linux metadata proof is not a signed OCI image build or verified production Cog dispatch. No live grant is inferred."
+        "qualification_limit": "Verified system base signature and local disposable metadata/OCI transfer fixture are not the actual CI image build or deployed signed image. Workflow has no run as of the verified latest merged base; no live grant."
       },
       {
         "path": ".github/workflows/syn-agent-enrollment.yml",

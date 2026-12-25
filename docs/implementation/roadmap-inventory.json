@@ -38,6 +38,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-audio-report-benchmark/README.md",
+      "sha256": "908cc89a88b67cea8389faa9be655b67b609dfc31102bd047b1486912f49c4df",
+      "bytes": 1777,
+      "kind": "narrative_text",
+      "text_sha256": "908cc89a88b67cea8389faa9be655b67b609dfc31102bd047b1486912f49c4df",
+      "characters": 1777,
+      "lines": 18,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "benchmarks/evidence/2026-12-25-classification-curation-comparisons/README.md",
       "sha256": "e3f38c939b0c4045e5956fa724162d75b4153bad187d20aadaacb51dbafc9785",
       "bytes": 2389,
@@ -3448,12 +3458,12 @@
     },
     {
       "path": "docs/stemlab-metadata-native.md",
-      "sha256": "0fbada1ede9b4b35311ca14176eb87f5cf6b49d3a4eeeccae9827e027e44f4a0",
-      "bytes": 4724,
+      "sha256": "fa4bd13bccba0f30de07fc8fd5aea31018778e9e5b975aa6d44fd81c27042529",
+      "bytes": 5508,
       "kind": "narrative_text",
-      "text_sha256": "0fbada1ede9b4b35311ca14176eb87f5cf6b49d3a4eeeccae9827e027e44f4a0",
-      "characters": 4724,
-      "lines": 86,
+      "text_sha256": "fa4bd13bccba0f30de07fc8fd5aea31018778e9e5b975aa6d44fd81c27042529",
+      "characters": 5508,
+      "lines": 102,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38253,12 +38263,12 @@
     },
     {
       "path": ".github/workflows/stemlab-metadata-image.yml",
-      "sha256": "29689b1a0f35c2bda6bd38b225573b426fc661d056667334cc8ba0aa7e4840d9",
-      "bytes": 3448,
+      "sha256": "38778df19fc6539fdfc53dbbefe3eb4334bd17609ffb3215cc4d2e6dc4778eeb",
+      "bytes": 7002,
       "kind": "narrative_text",
-      "text_sha256": "29689b1a0f35c2bda6bd38b225573b426fc661d056667334cc8ba0aa7e4840d9",
-      "characters": 3448,
-      "lines": 76,
+      "text_sha256": "38778df19fc6539fdfc53dbbefe3eb4334bd17609ffb3215cc4d2e6dc4778eeb",
+      "characters": 7002,
+      "lines": 144,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38452,7 +38462,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "663faebb795cd1cb2fea5dccfdf0b4948f76f52391e17a88f9fcdc64a2d9e7cf",
+  "review_sha256": "62dd6c21563f0820c4e122a0ab9a8cce6410a73257232e397397a5d8d64c2600",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38889,6 +38899,18 @@
         "reasoning",
         "research",
         "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-audio-report-benchmark/README.md",
+      "locator": "line:1-18",
+      "sha256": "4d7cdedb2f7d6add271787faefddf5aa4a99f93cecc7bcd01cba8c34801c6cbf",
+      "excerpt": "# Synthetic technical audio-report interpretation\n\nThese cases test whether a model interprets an explicitly stated audio technical acceptance rule using typed ",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "reasoning"
       ]
     },
     {
@@ -129985,8 +130007,8 @@
     },
     {
       "source": "docs/stemlab-metadata-native.md",
-      "locator": "line:13-37",
-      "sha256": "403a9fd8b47046d73b9f33039af8cc0fd0bc889b10c181be4e8cf556d8a084b2",
+      "locator": "line:13-53",
+      "sha256": "ee52cfb223e4e52fff1dd192f85eed590b8524ddfe48563fc65bf727ad993539",
       "excerpt": "## Build and selection\n\nThe dedicated `stemlab-metadata-v1` image build is separate from the ordinary\nsystem image. It uses the existing signature-verified syst",
       "review_families": [
         "sandbox",
@@ -130000,7 +130022,7 @@
     },
     {
       "source": "docs/stemlab-metadata-native.md",
-      "locator": "line:38-71",
+      "locator": "line:54-87",
       "sha256": "b38dd387a54344134cf5e9a2da575f93e89df2b6b2286f73c3cff1f21310ea88",
       "excerpt": "## Native profile/admission\n\nAdd only this operation to the dedicated administrator-reviewed profile, with the\nactual approved repository digest and wall budget",
       "review_families": [
@@ -130015,7 +130037,7 @@
     },
     {
       "source": "docs/stemlab-metadata-native.md",
-      "locator": "line:72-86",
+      "locator": "line:88-102",
       "sha256": "58fd5c6b5197f051694d8ebf9cf1defbd32893e39142bf816e69a8b4972706e4",
       "excerpt": "## Actual incremental evidence\n\nA disposable non-root Linux Bubblewrap proof installed all six exact pinned\nwheels offline from verified public package bytes. I",
       "review_families": [

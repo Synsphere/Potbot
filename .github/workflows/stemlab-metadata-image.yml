@@ -8,6 +8,12 @@ on:
       - sandbox/image/check_stemlab_metadata_runtime.py
       - src/potbot/tools/stemlab_metadata_worker.py
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the exact verified image to GHCR and sign it (main only)
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 jobs:
@@ -16,23 +22,28 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      packages: write
-      id-token: write
     env:
       SYSTEM_IMAGE: ghcr.io/synsphere/potbot-sandbox@sha256:35478718219fa509a4eddb8e7edc3d0836354f24de749815cb0bf40b3d60ecce
       SYSTEM_SIGNER: https://github.com/Synsphere/Potbot/.github/workflows/sandbox-system-image.yml@refs/heads/main
       PYTHON_IMAGE: docker.io/library/python@sha256:139b4d7d7a59d354cc889099e972f4b3e1652b71ee03209024e74c76660d8ac7
+    outputs:
+      archive_sha256: ${{ steps.identity.outputs.archive_sha256 }}
+      manifest_sha256: ${{ steps.identity.outputs.manifest_sha256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: docker/setup-buildx-action@v3
-      - uses: sigstore/cosign-installer@v3
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
       - name: Verify the system base signature
         run: >-
           cosign verify --certificate-identity "$SYSTEM_SIGNER"
           --certificate-oidc-issuer https://token.actions.githubusercontent.com
           "$SYSTEM_IMAGE"
+      - name: Install OCI inspection tool on disposable runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends skopeo
       - name: Set immutable image output identity
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-sandbox:stemlab-metadata-v1-${GITHUB_SHA}-amd64" >> "$GITHUB_ENV"
       - name: Build and exercise actual synthetic metadata
@@ -42,34 +53,91 @@ jobs:
           --build-arg "SYSTEM_IMAGE=$SYSTEM_IMAGE"
           --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE"
           --build-arg "SOURCE_COMMIT=$GITHUB_SHA"
+          --provenance=false --sbom=false
           --tag "$IMAGE" --output type=oci,dest=/tmp/stemlab-metadata.oci.tar .
+      - name: Record exact tested archive and manifest identity
+        id: identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive_sha256="$(sha256sum /tmp/stemlab-metadata.oci.tar | cut -d' ' -f1)"
+          manifest_sha256="$(skopeo inspect --raw oci-archive:/tmp/stemlab-metadata.oci.tar | sha256sum | cut -d' ' -f1)"
+          [[ "$archive_sha256" =~ ^[0-9a-f]{64}$ && "$manifest_sha256" =~ ^[0-9a-f]{64}$ ]]
+          echo "archive_sha256=$archive_sha256" >> "$GITHUB_OUTPUT"
+          echo "manifest_sha256=$manifest_sha256" >> "$GITHUB_OUTPUT"
+          python scripts/sandbox_image_manifest.py --image "${IMAGE%:*}" \
+            --digest "$manifest_sha256" --source-commit "$GITHUB_SHA" \
+            --platform linux/amd64 --output artifacts/stemlab-metadata-build.json
+      - name: Retain build-only image identity (not deployment qualification)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: stemlab-metadata-build
+          path: artifacts/stemlab-metadata-build.json
+          if-no-files-found: error
+      - name: Retain exact tested OCI archive for explicitly authorised publication
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: stemlab-metadata-tested-oci
+          path: /tmp/stemlab-metadata.oci.tar
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - name: Install OCI inspection tool on disposable runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends skopeo
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: stemlab-metadata-tested-oci
+          path: /tmp/tested
+      - name: Verify exact tested archive before registry access
+        shell: bash
+        env:
+          ARCHIVE_SHA256: ${{ needs.build.outputs.archive_sha256 }}
+          MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$ARCHIVE_SHA256" =~ ^[0-9a-f]{64}$ && "$MANIFEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          echo "$ARCHIVE_SHA256  /tmp/tested/stemlab-metadata.oci.tar" | sha256sum --check -
+          observed="$(skopeo inspect --raw oci-archive:/tmp/tested/stemlab-metadata.oci.tar | sha256sum | cut -d' ' -f1)"
+          [[ "$observed" == "$MANIFEST_SHA256" ]]
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-sandbox:stemlab-metadata-v1-${GITHUB_SHA}-amd64" >> "$GITHUB_ENV"
       - name: Log in for explicit main publication
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish and sign the tested immutable build
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      - name: Transfer exactly the tested image, verify registry digest, then sign
         shell: bash
+        env:
+          MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
         run: |
           set -euo pipefail
-          docker buildx build --platform linux/amd64 \
-            --file sandbox/image/stemlab-metadata.Dockerfile \
-            --build-arg "SYSTEM_IMAGE=$SYSTEM_IMAGE" \
-            --build-arg "PYTHON_IMAGE=$PYTHON_IMAGE" \
-            --build-arg "SOURCE_COMMIT=$GITHUB_SHA" \
-            --tag "$IMAGE" --push .
-          digest="$(docker buildx imagetools inspect "$IMAGE" --format '{{.Manifest.Digest}}')"
-          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
-          ref="${IMAGE%:*}@$digest"
+          skopeo copy --preserve-digests oci-archive:/tmp/tested/stemlab-metadata.oci.tar "docker://$IMAGE"
+          observed="$(skopeo inspect --raw "docker://$IMAGE" | sha256sum | cut -d' ' -f1)"
+          [[ "$observed" == "$MANIFEST_SHA256" ]]
+          ref="${IMAGE%:*}@sha256:$MANIFEST_SHA256"
           cosign sign --yes "$ref"
           python scripts/sandbox_image_manifest.py --image "${IMAGE%:*}" \
-            --digest "${digest#sha256:}" --source-commit "$GITHUB_SHA" \
+            --digest "$MANIFEST_SHA256" --source-commit "$GITHUB_SHA" \
             --platform linux/amd64 --output artifacts/stemlab-metadata-image.json
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: stemlab-metadata-image
           path: artifacts/stemlab-metadata-image.json

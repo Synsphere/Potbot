@@ -17,8 +17,24 @@ system image. It uses the existing signature-verified system base, exact
 Linux/amd64 CPython image digest, six exact public package wheel SHA-256 pins,
 and deliberately installs the metadata dependency subset without Torch.
 The fixed worker is smoke-tested against a synthetic silent WAV under an
-unprivileged user. CI validates pull requests; only explicit workflow dispatch
-on main can publish and sign the immutable variant.
+unprivileged user, without network. CI validates pull requests and manual
+build-only runs using a read-only token. A separate publish job is skipped
+unless `publish=true` is explicitly selected on main; it publishes exactly the
+tested OCI archive, verifies the archive and registry manifest digest and only
+then signs the immutable variant.
+
+For an independent build-only check after the workflow is merged:
+
+```sh
+gh workflow run stemlab-metadata-image.yml --repo Synsphere/Potbot --ref main -f publish=false
+gh run list --repo Synsphere/Potbot --workflow stemlab-metadata-image.yml --limit 1
+```
+
+Inspect the run and its `stemlab-metadata-build` artifact. Build success is
+not a deployed or host-qualified image; do not select its unsigned digest.
+Only when publication has been explicitly approved, dispatch the same workflow
+with `publish=true` on main and inspect the signed `stemlab-metadata-image`
+artifact.
 
 After successful build/publication, use the **actual** signed image's digest
 and source commit (not sample hashes) in the administrator-owned existing
