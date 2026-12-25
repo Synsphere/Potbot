@@ -273,3 +273,34 @@ Qwen3.5 2B 34/40 on the same simple intent set, with no GPU residency.
 [Exact retained evidence](../../benchmarks/evidence/2026-12-25-keyed-adjudication/)
 includes request manifests, journals and independent regrades.
 34 scoped receipts cover 27/30 cells; three simple-level gaps remain.
+
+Nemotron 3 Nano 4B passed the simple keyed-choice two-way adjudication
+contract: 12/12 screening and 563/563 qualification
+(99.3223% nominal Wilson lower bound). The cases use distinct domain-field
+records with separate screening domains, explicit confirmed values and
+untrusted candidate choices; both proposed answers are wrong on half.
+All 575 raw receipts, request hashes, answer labels and actual GPU
+placement were independently checked. This fixed synthetic contract is
+not a general live-join or wider fork qualification. The
+[retained audit and comparison evidence](../../benchmarks/evidence/2026-12-25-easy-adjudication/)
+also includes the subsequent development benchmarks and continual
+training results; those are not new qualification receipts.
+35 scoped qualifications cover 28/30 cells. Only simple classification
+and simple tool selection remain uncovered.
+
+Nemotron 3 Nano 4B passed simple typed-domain vocabulary tool selection:
+12/12 screen, 562/563 joint field-and-tool qualification
+(99.0008% Wilson lower bound). Its independent trusted field vocabulary
+contains no tool IDs, approval or availability flags; the exact field
+proposal is resolved only against current eligible read-only metadata.
+All 563 final tool choices, including abstentions, were correct.
+One out-of-vocabulary case misclassified a field but safely abstained;
+the strict joint score preserves that failure. The tested contract uses
+distinct domain-field requests and separated screen domains, not arbitrary
+tool semantics. Live admission and authorization remain required.
+The [retained typed-field evidence](../../benchmarks/evidence/2026-12-25-typed-tool-selection/)
+includes all 575 actual request/response receipts, independent regrades,
+the reusable exact vocabulary adapter, other development results and the
+v9 classifier's failed independent qualification (535/563).
+36 scoped qualifications cover 29/30 cells; only simple classification
+remains uncovered.

@@ -7957,6 +7957,69 @@
       ]
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-easy-adjudication/README.md",
+      "sha256": "57688a39c641e171a975a2bfc8466b75a4c4251cdd6085511a6a1e5e3829c142",
+      "families": [
+        "evaluation",
+        "models"
+      ],
+      "disposition": "scoped_offline_qualification_evidence",
+      "assessment": "Retained synthetic benchmark manifests, actual raw receipts, and scoped adapter/qualification audit; no general model or live authorization claim.",
+      "narrative": [
+        {
+          "locator": "line:1-6",
+          "sha256": "de918e5e6906bf4609fa8bd1b4e91c750640dc6f5f795c90f63c7c2756e580f3",
+          "excerpt": "# Easy keyed adjudication evidence\n\nThe ZIP retains the original synthetic benchmark inputs, journals, reports,\ntraining development records, and exact qualific",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-keyed-adjudication/README.md",
+      "sha256": "c210fbf2a2d8799b361fa29be3436d63c8373323514a1bceabc28642b27c8d04",
+      "families": [
+        "evaluation",
+        "models"
+      ],
+      "disposition": "scoped_offline_qualification_evidence",
+      "assessment": "Retained synthetic benchmark manifests, actual raw receipts, and scoped adapter/qualification audit; no general model or live authorization claim.",
+      "narrative": [
+        {
+          "locator": "line:1-6",
+          "sha256": "094d6dbf191cf77c2d0ee8888754fb0a0226085dac3368218fe2d2a0638575cf",
+          "excerpt": "# Keyed adjudication and parallel CPU pilot\n\nThe ZIP preserves exact original bytes, including request manifests, synthetic\nprompts, raw results, independent au",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-typed-tool-selection/README.md",
+      "sha256": "b70f2f96635eaa651c89eaaa6a774dd58a01c934021bd6461d34d40e7d76ebd4",
+      "families": [
+        "evaluation",
+        "models"
+      ],
+      "disposition": "scoped_offline_qualification_evidence",
+      "assessment": "Retained synthetic benchmark manifests, actual raw receipts, and scoped adapter/qualification audit; no general model or live authorization claim.",
+      "narrative": [
+        {
+          "locator": "line:1-17",
+          "sha256": "cc82728a5c6ac6a355ff5b96238f1a59b4d254056e692e29bc19e22ba046ad0f",
+          "excerpt": "# Typed-domain vocabulary tool selection\n\nNemotron 3 Nano 4B, exact native-thinking profile, screened 12/12 and passed\n562/563 qualification cases (99.0008% Wil",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        }
+      ]
+    },
+    {
       "path": "docs/Agent_Semantic_Vocabulary_and_Semantics_v0_1.docx",
       "sha256": "b2919f7295bb86d1caee9503c77d5fc2397d9bd05be3ed55992c0f8273229520",
       "families": [
@@ -68334,8 +68397,8 @@
       "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use.",
       "narrative": [
         {
-          "locator": "line:1-275",
-          "sha256": "265485b2aabb1df2f7902fc59caf74ebad754fe397c3da071e89104422f97f7d",
+          "locator": "line:1-306",
+          "sha256": "240241c987f3315b8b1e10c2148c5e605f53c00699101b1dfe21996f21200a12",
           "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
           "families": [
             "evaluation",
@@ -68343,7 +68406,7 @@
           ]
         }
       ],
-      "sha256": "2732ec2b6b058638a76667375a4ac8909360df9aec74637e2ccb467720c78b53"
+      "sha256": "72285347a2be2bd0dd4fb493e911791dd47b7441e7853c5ebe1b5398dffe1bb2"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

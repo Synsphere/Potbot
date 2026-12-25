@@ -38,6 +38,36 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-easy-adjudication/README.md",
+      "sha256": "57688a39c641e171a975a2bfc8466b75a4c4251cdd6085511a6a1e5e3829c142",
+      "bytes": 343,
+      "kind": "narrative_text",
+      "text_sha256": "57688a39c641e171a975a2bfc8466b75a4c4251cdd6085511a6a1e5e3829c142",
+      "characters": 343,
+      "lines": 6,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-keyed-adjudication/README.md",
+      "sha256": "c210fbf2a2d8799b361fa29be3436d63c8373323514a1bceabc28642b27c8d04",
+      "bytes": 345,
+      "kind": "narrative_text",
+      "text_sha256": "c210fbf2a2d8799b361fa29be3436d63c8373323514a1bceabc28642b27c8d04",
+      "characters": 345,
+      "lines": 6,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-typed-tool-selection/README.md",
+      "sha256": "b70f2f96635eaa651c89eaaa6a774dd58a01c934021bd6461d34d40e7d76ebd4",
+      "bytes": 1057,
+      "kind": "narrative_text",
+      "text_sha256": "b70f2f96635eaa651c89eaaa6a774dd58a01c934021bd6461d34d40e7d76ebd4",
+      "characters": 1057,
+      "lines": 17,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/Agent_Semantic_Vocabulary_and_Semantics_v0_1.docx",
       "sha256": "b2919f7295bb86d1caee9503c77d5fc2397d9bd05be3ed55992c0f8273229520",
       "bytes": 61116,
@@ -193,12 +223,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "16a3352ce4976a11f384e3f1948b2596125dfc781a5640100ab975e7f0b49876",
-      "bytes": 17398,
+      "sha256": "72285347a2be2bd0dd4fb493e911791dd47b7441e7853c5ebe1b5398dffe1bb2",
+      "bytes": 20254,
       "kind": "narrative_text",
-      "text_sha256": "16a3352ce4976a11f384e3f1948b2596125dfc781a5640100ab975e7f0b49876",
-      "characters": 17398,
-      "lines": 261,
+      "text_sha256": "72285347a2be2bd0dd4fb493e911791dd47b7441e7853c5ebe1b5398dffe1bb2",
+      "characters": 20254,
+      "lines": 306,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38272,7 +38302,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "f49db755835b03e309d2f777b03c21dff827bdbd8a467760d4bac6bfb5562723",
+  "review_sha256": "8fdebad874420e3fc3d0131630a92d4336eff8e50ae76b9bd83d9b583de36a95",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38709,6 +38739,36 @@
         "reasoning",
         "research",
         "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-easy-adjudication/README.md",
+      "locator": "line:1-6",
+      "sha256": "de918e5e6906bf4609fa8bd1b4e91c750640dc6f5f795c90f63c7c2756e580f3",
+      "excerpt": "# Easy keyed adjudication evidence\n\nThe ZIP retains the original synthetic benchmark inputs, journals, reports,\ntraining development records, and exact qualific",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-keyed-adjudication/README.md",
+      "locator": "line:1-6",
+      "sha256": "094d6dbf191cf77c2d0ee8888754fb0a0226085dac3368218fe2d2a0638575cf",
+      "excerpt": "# Keyed adjudication and parallel CPU pilot\n\nThe ZIP preserves exact original bytes, including request manifests, synthetic\nprompts, raw results, independent au",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-typed-tool-selection/README.md",
+      "locator": "line:1-17",
+      "sha256": "cc82728a5c6ac6a355ff5b96238f1a59b4d254056e692e29bc19e22ba046ad0f",
+      "excerpt": "# Typed-domain vocabulary tool selection\n\nNemotron 3 Nano 4B, exact native-thinking profile, screened 12/12 and passed\n562/563 qualification cases (99.0008% Wil",
+      "review_families": [
+        "evaluation",
+        "models"
       ]
     },
     {
@@ -112344,8 +112404,8 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:1-261",
-      "sha256": "5fb55a6a58198a6c5396b82b381d382b5846722ae99525ec30c57bba60c4ee3f",
+      "locator": "line:1-306",
+      "sha256": "240241c987f3315b8b1e10c2148c5e605f53c00699101b1dfe21996f21200a12",
       "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
       "review_families": [
         "evaluation",

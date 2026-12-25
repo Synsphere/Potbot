@@ -37,13 +37,21 @@ class QualificationQueueTests(unittest.TestCase):
             Trial(target(), "reasoning", "simple"),
             Trial(target(), "coding", "standard"),
             Trial(target(), "tool_selection", "simple"),
+            Trial(target(), "classification", "simple"),
             Trial(target(), "extraction", "simple", fixture="document_extraction"),
             Trial(target(), "adjudication", "standard", width=10),
         ]
         report = prepare_queue(trials, self.root, catalogue=self.catalogue)
         self.assertEqual(
             [e["role"] for e in report["entries"]],
-            ["tool_selection", "extraction", "adjudication", "reasoning", "coding"],
+            [
+                "classification",
+                "extraction",
+                "tool_selection",
+                "adjudication",
+                "reasoning",
+                "coding",
+            ],
         )
         # A covered broad extraction cell is not a live or fixture-wide grant.
         extraction = next(e for e in report["entries"] if e["role"] == "extraction")
