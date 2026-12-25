@@ -25,6 +25,7 @@ from potbot.tools.browser_evidence import BrowserEvidenceRecorder, BrowserEviden
 from potbot.tools.browser_gallery import BrowserEvidenceGallery
 from potbot.tools.browser_session_leases import BrowserLease
 from potbot.tools.execution_contracts import ExecutionPolicy
+from potbot.tools.home_browser_bridge import HomeBrowserTransport
 from potbot.tools.xpra_app_sessions import XpraApplicationSupervisor
 
 
@@ -40,7 +41,7 @@ class BrowserControlService:
         self,
         *,
         actor: WorkspaceContext,
-        apps: XpraApplicationSupervisor,
+        apps: XpraApplicationSupervisor | HomeBrowserTransport,
         artifacts: Any,
         policy: ExecutionPolicy,
         approved_sessions: tuple[str, ...],
@@ -50,7 +51,7 @@ class BrowserControlService:
     ) -> None:
         if (
             not isinstance(actor, WorkspaceContext)
-            or not isinstance(apps, XpraApplicationSupervisor)
+            or not isinstance(apps, (XpraApplicationSupervisor, HomeBrowserTransport))
             or apps.workspace_id != actor.workspace_id
             or apps.principal_id != actor.principal_id
         ):
@@ -85,7 +86,15 @@ class BrowserControlService:
             or len({v.session_id for v in reservations}) != len(reservations)
         ):
             raise ScopeDeniedError("browser reservations must be host-issued for this workspace")
-        if reservations and (apps.browser_leases is None):
+        if isinstance(apps, HomeBrowserTransport) and (
+            reservations or approved_sessions != (apps.session,) or allow_model_preview
+        ):
+            raise ScopeDeniedError(
+                "Remote Home browser is limited to its approved private observation"
+            )
+        if reservations and (
+            not isinstance(apps, XpraApplicationSupervisor) or apps.browser_leases is None
+        ):
             raise ScopeDeniedError("agent browser reservations require the real Xpra coordinator")
         self.gallery = gallery
         self.reservations = {v.session_id: v for v in reservations}

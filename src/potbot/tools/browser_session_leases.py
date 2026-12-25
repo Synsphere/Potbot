@@ -221,6 +221,23 @@ class BrowserSessionCoordinator:
                 if self._clock() >= state.lease.expires_at:
                     state.fenced = True
 
+    def require_fence_owner(self, session: str, token: str, agent_id: UUID) -> None:
+        """Authenticate a termination, even if the exact reservation has expired."""
+        self._session(session)
+        with self._lock:
+            state = self._slots.get(session)
+            if (
+                not isinstance(token, str)
+                or not 32 <= len(token) <= 128
+                or not isinstance(agent_id, UUID)
+                or state is None
+                or state.lease.owner_kind != "agent"
+                or state.lease.owner_id != agent_id
+                or not secrets.compare_digest(state.lease.token, token)
+            ):
+                raise ScopeDeniedError("browser fence reservation mismatch")
+            state.fenced = True
+
     def fence(self, session: str) -> None:
         self._session(session)
         with self._lock:

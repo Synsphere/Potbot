@@ -17,6 +17,7 @@ SPECIALIST_ROLES = (
     "tool_selection",
     "classification",
     "adjudication",
+    "synthesis",
 )
 MODEL_ROLES = (*BASE_ROLES, *SPECIALIST_ROLES)
 
@@ -25,7 +26,7 @@ NODE_SPECIALIZATION = {
     "critic": "evaluation",
     "investigator": "research",
     "steering_evaluator": "steering",
-    "synthesizer": "reasoning",
+    "synthesizer": "synthesis",
 }
 
 

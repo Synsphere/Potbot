@@ -367,6 +367,7 @@ class TestGuiChildAdmission:
         session._fence_reason = None
         session._phase = "allocated"
         session._startup_confirmed = False
+        session._browser_startup = None
         session._scoped_launch = None
         session._stop = threading.Event()
         return session
@@ -443,3 +444,17 @@ class TestGuiChildAdmission:
         assert session._fault_phase == "sample_cgroup"
         assert session._fault_errno == errno.EIO
         assert session._fence_reason == "audit_lost"
+
+
+def test_browser_startup_receipt_accepts_only_closed_diagnostic_schema():
+    from potbot.tools.worker_telemetry import WorkerMonitorSession
+    from potbot.tools.xpra_browser_worker import startup_receipt
+
+    session = object.__new__(WorkerMonitorSession)
+    session._browser_startup = None
+    failure = startup_receipt("cdp_session", code="os_error", errno=13)
+    with pytest.raises(ValueError):
+        session.note_browser_startup({**failure, "stderr": "private token"})
+    session.note_browser_startup(failure)
+    session.note_browser_startup(startup_receipt("ready"))
+    assert session._browser_startup == failure

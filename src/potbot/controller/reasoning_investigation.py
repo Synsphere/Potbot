@@ -95,6 +95,8 @@ class RegisteredEvidenceTool:
     channel: SearchChannel
     type_ref: str
     invoke: EvidenceInvoker
+    query_hint: str | None = None
+    ready: Callable[[], bool] | None = None
 
     def __post_init__(self) -> None:
         if (
@@ -104,6 +106,11 @@ class RegisteredEvidenceTool:
             or self.channel not in _CHANNELS
             or not _SOURCE.fullmatch(self.type_ref)
             or not callable(self.invoke)
+            or (self.ready is not None and not callable(self.ready))
+            or (
+                self.query_hint is not None
+                and (not isinstance(self.query_hint, str) or not 1 <= len(self.query_hint) <= 512)
+            )
         ):
             raise InvalidInputError("evidence tool must be a typed, admitted registration")
 
@@ -115,7 +122,9 @@ class EvidenceGateway:
     Failure is not evidence. The gateway never retries an uncertain invocation.
     """
 
-    def __init__(self, tools: tuple[RegisteredEvidenceTool, ...] = ()) -> None:
+    def __init__(
+        self, tools: tuple[RegisteredEvidenceTool, ...] = (), *, local_only: bool = False
+    ) -> None:
         if not isinstance(tools, tuple) or len(tools) > 12:
             raise InvalidInputError("evidence registrations must be bounded")
         if any(not isinstance(t, RegisteredEvidenceTool) for t in tools):
@@ -123,11 +132,28 @@ class EvidenceGateway:
         identities = [(t.channel, t.tool_id) for t in tools]
         if len(set(identities)) != len(identities):
             raise InvalidInputError("evidence tools must have unique channel identities")
+        if type(local_only) is not bool:
+            raise InvalidInputError("Evidence disclosure boundary must be explicit")
         self._tools = tools
+        self.local_only = local_only
 
     def available(self) -> tuple[dict[str, str], ...]:
         return tuple(
-            {"tool_id": tool.tool_id, "channel": tool.channel, "type_ref": tool.type_ref}
+            {
+                "tool_id": tool.tool_id,
+                "channel": tool.channel,
+                "type_ref": tool.type_ref,
+                **({"query_hint": tool.query_hint} if tool.query_hint else {}),
+            }
+            for tool in self._tools
+            if tool.ready is None or tool.ready()
+        )
+
+    def supports_query(self, channel: SearchChannel, query: str) -> bool:
+        return any(
+            tool.channel == channel
+            and (tool.ready is None or tool.ready())
+            and (tool.query_hint is None or query.strip().casefold() == tool.query_hint.casefold())
             for tool in self._tools
         )
 
@@ -145,7 +171,13 @@ class EvidenceGateway:
             raise InvalidInputError("evidence query result bound is invalid")
         if not isinstance(run_id, str) or not run_id or len(run_id) > 128:
             raise InvalidInputError("evidence run identity is invalid")
-        tools = [t for t in self._tools if t.channel == channel]
+        tools = [
+            t
+            for t in self._tools
+            if t.channel == channel
+            and (t.ready is None or t.ready())
+            and (t.query_hint is None or query.strip().casefold() == t.query_hint.casefold())
+        ]
         if not tools:
             return ()
         # An installed Cog binding is *not* implied by a model's chosen name.
@@ -317,6 +349,7 @@ class ReasoningInvestigator:
         *,
         root: Path,
         gateway: EvidenceGateway | None = None,
+        gateway_factory: Callable[[Any, str, str], EvidenceGateway] | None = None,
         max_hypotheses: int = 6,
         max_tool_calls: int = 12,
         token_budget: int = 40000,
@@ -345,7 +378,10 @@ class ReasoningInvestigator:
         self.max_rounds = max_rounds
         self.state_store = state_store
         self.root = Path(root)
+        if gateway_factory is not None and (gateway is not None or not callable(gateway_factory)):
+            raise InvalidInputError("Evidence gateway factory must be an independent host binding")
         self.gateway = gateway or EvidenceGateway()
+        self.gateway_factory = gateway_factory
         self.max_hypotheses = max_hypotheses
         self.max_tool_calls = max_tool_calls
         self.token_budget = token_budget
@@ -367,7 +403,13 @@ class ReasoningInvestigator:
         route_node: Callable[[str, dict[str, Any]], list[dict[str, Any]]] | None = None,
         route_forks: Callable[[str, dict[str, Any], int], list[LiveFork]] | None = None,
     ) -> InvestigationResult:
-        """Close a failed interactive run rather than accepting orphan steering."""
+        """Close a settled failed run with its original durable checkpoint lease."""
+        live_tree: ReasoningTree | None = None
+
+        def capture(tree: ReasoningTree) -> None:
+            nonlocal live_tree
+            live_tree = tree
+
         try:
             return self._run_impl(
                 context=context,
@@ -382,21 +424,38 @@ class ReasoningInvestigator:
                 cancelled=cancelled,
                 route_node=route_node,
                 route_forks=route_forks,
+                capture_tree=capture,
             )
         except Exception:
-            if isinstance(run_id, str) and re.fullmatch(r"[a-f0-9]{32}", run_id):
-                workspace = getattr(context, "workspace_id", None)
-                if isinstance(workspace, UUID):
-                    snapshot = self.root / str(workspace) / (run_id + ".json")
-                    if snapshot.is_file() and not snapshot.is_symlink():
-                        try:
-                            tree = ReasoningTree.load(snapshot)
-                            if tree.run_status == "running":
-                                tree.close("failed")
-                        except (OSError, ValueError, InvalidInputError):
-                            # Never mask the original, possibly charged,
-                            # provider execution failure with recovery I/O.
-                            pass
+            # Do not reload a local snapshot: it drops the original checkpoint
+            # callback and leaves the PostgreSQL lease and steering inbox open.
+            if live_tree is not None and live_tree.run_status == "running":
+                try:
+                    if self.state_store is not None:
+                        durable = self.state_store.inspect(context, run_id)
+                        if (
+                            durable["state"] != "running"
+                            or durable["active_dispatch_id"] is not None
+                        ):
+                            # Preserve a possibly sent invocation for fenced
+                            # recovery. Never close it as a settled failure.
+                            raise StateMismatchError("reasoning dispatch requires reconciliation")
+                    for node in live_tree.nodes.values():
+                        if node.state == "running":
+                            live_tree.confirm_indeterminate(
+                                node.id, "failed before node settlement"
+                            )
+                        elif node.state == "pending":
+                            live_tree.reject(node.id, "run failed before node dispatch")
+                    live_tree.close("failed")
+                except Exception:
+                    # The original provider failure takes precedence over a
+                    # failed checkpoint or expired/superseded writer lease.
+                    # Never include exception messages or prompt contents.
+                    try:
+                        emit("reasoning.run.failure_unsettled", run_id=run_id)
+                    except Exception:
+                        pass
             raise
 
     def _run_impl(
@@ -414,6 +473,7 @@ class ReasoningInvestigator:
         cancelled: Callable[[], bool] | None = None,
         route_node: Callable[[str, dict[str, Any]], list[dict[str, Any]]] | None = None,
         route_forks: Callable[[str, dict[str, Any], int], list[LiveFork]] | None = None,
+        capture_tree: Callable[[ReasoningTree], None],
     ) -> InvestigationResult:
         from potbot.domain.errors import CapabilityUnavailableError
 
@@ -427,6 +487,32 @@ class ReasoningInvestigator:
             raise InvalidInputError("reasoning task is missing")
         if not isinstance(system, str) or len(system) > 65536:
             raise InvalidInputError("system instructions are unbounded")
+        gateway = (
+            self.gateway_factory(context, run_id, task) if self.gateway_factory else self.gateway
+        )
+        if not isinstance(gateway, EvidenceGateway):
+            raise InvalidInputError("Host evidence gateway binding is invalid")
+        if gateway.local_only:
+            models = [model for model in models if model.get("provider") == OLLAMA_CPU_PROVIDER]
+            # Never send private evidence to external models, including through
+            # qualified forks or fallback. This first profile admits only single
+            # local loopback routes.
+            route_forks = None
+            original_route = route_node
+            if original_route is not None:
+
+                def local_route(role: str, payload: dict[str, Any]) -> list[dict[str, Any]]:
+                    return [
+                        model
+                        for model in original_route(role, payload)
+                        if model.get("provider") == OLLAMA_CPU_PROVIDER
+                    ]
+
+                route_node = local_route
+            if not models:
+                raise CapabilityUnavailableError(
+                    "Browser observation requires qualified local inference"
+                )
         # Only explicit, trusted path configuration; request content cannot set it.
         tree_path = self.root / str(context.workspace_id) / (run_id + ".json")
         if tree_path.exists() or tree_path.is_symlink():
@@ -454,6 +540,7 @@ class ReasoningInvestigator:
             token_budget=self.token_budget,
             checkpoint=checkpoint,
         )
+        capture_tree(tree)
         tree.save()  # Make the run discoverable by the steering API immediately.
         temporal = (
             TemporalSteeringController(
@@ -521,6 +608,10 @@ class ReasoningInvestigator:
             final: bool = False,
         ) -> str:
             nonlocal invocations, last_model_revision, last_model
+            if gateway.local_only and model.get("provider") != OLLAMA_CPU_PROVIDER:
+                raise CapabilityUnavailableError(
+                    "Browser observation may not leave local inference"
+                )
             # A raced context update can rebuild an undispatched prompt. It
             # can never cause a sent or uncertain invocation to be replayed.
             for _recompile in range(4):
@@ -968,6 +1059,12 @@ class ReasoningInvestigator:
             parent: str | None,
             final: bool = False,
         ) -> str:
+            # Synthesis must never send failed/unreceipted findings as
+            # authoritative source material, even when a hypothesis claims success.
+            if role == "synthesizer":
+                from potbot.models.synthesis_projection import project_verified_synthesis
+
+                payload = project_verified_synthesis(payload)
             # Reclassify the current node and its current context. The selector
             # returns only scoped, available, qualified alternatives in rank order.
             candidates = route_node(role, payload) if route_node else [model]
@@ -1163,7 +1260,7 @@ class ReasoningInvestigator:
                 "hypothesis_generator",
                 {
                     "task_revision": tree.revision,
-                    "registered_tools": list(self.gateway.available()),
+                    "registered_tools": list(gateway.available()),
                 },
                 None,
             )
@@ -1206,7 +1303,7 @@ class ReasoningInvestigator:
         investigation: list[dict[str, Any]] = []
         tool_calls = 0
         per_run_cache: dict[tuple[str, str], tuple[EvidenceFinding, ...]] = {}
-        configured_channels = {t["channel"] for t in self.gateway.available()}
+        configured_channels = {t["channel"] for t in gateway.available()}
         investigated: set[str] = set()
         cursor = 0
 
@@ -1269,6 +1366,9 @@ class ReasoningInvestigator:
                             }
                         )
                         continue
+                    if not gateway.supports_query(channel, question):
+                        records.append({"channel": channel, "status": "unavailable"})
+                        continue
                     tool_calls += 1
                     emit(
                         "reasoning.evidence.started",
@@ -1291,7 +1391,7 @@ class ReasoningInvestigator:
                                 kind="evidence",
                                 context_epoch=tree.context_epoch,
                             )
-                        found = self.gateway.search(
+                        found = gateway.search(
                             channel=channel, query=question, run_id=run_id, limit=3
                         )
                     except ReasoningContextChanged:
@@ -1488,7 +1588,7 @@ class ReasoningInvestigator:
             "synthesizer",
             {
                 "branches": selected,
-                "available_evidence_tools": list(self.gateway.available()),
+                "available_evidence_tools": list(gateway.available()),
                 "verified_scope": "Only findings with source digests and execution receipts are tool evidence.",
             },
             None,
@@ -1527,7 +1627,9 @@ class ReasoningInvestigator:
             last_model["provider"],
             invocations,
             tree_path,
-            "executed" if tool_calls else "unavailable",
+            "executed"
+            if (tool_calls and (not gateway.local_only or any(per_run_cache.values())))
+            else "unavailable",
         )
 
 

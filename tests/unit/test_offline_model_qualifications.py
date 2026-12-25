@@ -209,10 +209,10 @@ class OfflineQualificationsTests(unittest.TestCase):
 
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
-        self.assertEqual(matrix["cell_count"], 30)
+        self.assertEqual(matrix["cell_count"], 33)
         self.assertEqual(matrix["cells_with_scoped_qualification"], 29)
-        self.assertEqual(matrix["gaps"], 1)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 1, "standard": 0, "complex": 0})
+        self.assertEqual(matrix["gaps"], 4)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 2, "standard": 1, "complex": 1})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -221,7 +221,7 @@ class OfflineQualificationsTests(unittest.TestCase):
             cell["qualifications"][0]["specialization"], "binary document/claim factual support"
         )
         self.assertEqual(cell["live_admission"], "separate_required")
-        self.assertEqual(coverage([])["gaps"], 30)
+        self.assertEqual(coverage([])["gaps"], 33)
 
     def test_multiple_candidates_do_not_inflate_covered_cells(self):
         second = copy.deepcopy(self.records[0])

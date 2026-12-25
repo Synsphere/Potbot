@@ -132,6 +132,7 @@ def main() -> int:
             )
             channel = BrowserControlChannel(process)
             channels = [channel]
+            channel.confirm_startup(timeout=27.0)
             initial = channel.call({"op": "state"})
             print(
                 json.dumps(
@@ -160,7 +161,7 @@ def main() -> int:
                         stdout=subprocess.PIPE,
                         stderr=native_log,
                     )
-                    channel = BrowserControlChannel(native_process)
+                    channel = BrowserControlChannel(native_process, startup_required=False)
                     channels.append(channel)
                     print(
                         json.dumps({"ok": True, "result": channel.call({"op": "state"})}),

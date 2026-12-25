@@ -12,17 +12,36 @@ import os
 import select
 import threading
 import time
+from collections.abc import Callable
 from typing import Any, cast
 
-from potbot.domain.errors import InvalidInputError, StateMismatchError
-from potbot.tools.xpra_browser_worker import browser_operation_may_mutate, validate_command
+from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, StateMismatchError
+from potbot.tools.xpra_browser_worker import (
+    _reject_constant,
+    _unique_object,
+    browser_operation_may_mutate,
+    startup_receipt,
+    validate_command,
+    validate_startup_receipt,
+)
 
 MAX_REQUEST = 4096
 MAX_REPLY = 1_500_000
+MAX_STARTUP_FRAME = 512
+MAX_STARTUP_SECONDS = 27.0
+
+
+class BrowserStartupFailure(CapabilityUnavailableError):
+    """Safe startup diagnostics; never a successful or replayable command."""
+
+    def __init__(self, receipt: dict[str, Any]) -> None:
+        self.receipt = receipt
+        # Don't expose guest-provided values; the host only accepts the closed schema.
+        super().__init__("controlled browser failed to confirm startup")
 
 
 class BrowserControlChannel:
-    def __init__(self, process: Any) -> None:
+    def __init__(self, process: Any, *, startup_required: bool = True) -> None:
         if process.stdin is None or process.stdout is None:
             raise StateMismatchError("controlled browser has no private command pipes")
         self.process = process
@@ -30,6 +49,74 @@ class BrowserControlChannel:
         self._sequence = 0
         self._buffer = bytearray()
         self._fenced = False
+        self._ready = not startup_required
+        self._startup_attempted = not startup_required
+
+    def confirm_startup(
+        self, *, timeout: float, healthy: Callable[[], bool] | None = None
+    ) -> dict[str, Any]:
+        """Consume exactly one versioned startup frame; no RPC writes beforehand."""
+        with self._lock:
+            if self._startup_attempted or self._fenced:
+                raise StateMismatchError("browser startup confirmation already attempted")
+            self._startup_attempted = True
+            deadline = time.monotonic() + min(MAX_STARTUP_SECONDS, max(0.0, timeout))
+            frame = bytearray()
+            code = "invalid_frame"
+            try:
+                while True:
+                    if healthy is not None:
+                        code = "supervision_lost"
+                        if not healthy():
+                            raise ValueError("startup supervision unavailable")
+                    code = "timeout"
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError("startup deadline")
+                    code = "channel_closed"
+                    if self.process.poll() is not None:
+                        # Read a pending failure frame even if the child exited.
+                        if not select.select([self.process.stdout.fileno()], [], [], 0)[0]:
+                            raise EOFError("startup worker exited")
+                    if not select.select(
+                        [self.process.stdout.fileno()], [], [], min(0.1, remaining)
+                    )[0]:
+                        continue
+                    chunk = os.read(
+                        self.process.stdout.fileno(), MAX_STARTUP_FRAME + 1 - len(frame)
+                    )
+                    if not chunk:
+                        raise EOFError("startup pipe closed")
+                    frame.extend(chunk)
+                    code = "invalid_frame"
+                    if len(frame) > MAX_STARTUP_FRAME:
+                        raise ValueError("startup frame exceeds limit")
+                    if b"\n" not in frame:
+                        continue
+                    line, _, trailing = frame.partition(b"\n")
+                    if trailing:
+                        raise ValueError("unsolicited startup bytes")
+                    receipt = validate_startup_receipt(
+                        json.loads(
+                            line, object_pairs_hook=_unique_object, parse_constant=_reject_constant
+                        )
+                    )
+                    if receipt["status"] == "failed":
+                        self._fenced = True
+                        raise BrowserStartupFailure(receipt)
+                    code = "channel_closed"
+                    if self.process.poll() is not None:
+                        raise EOFError("browser exited at readiness")
+                    code = "supervision_lost"
+                    if healthy is not None and not healthy():
+                        raise ValueError("startup supervision unavailable")
+                    self._ready = True
+                    return receipt
+            except BrowserStartupFailure:
+                raise
+            except Exception:
+                self._fenced = True
+                raise BrowserStartupFailure(startup_receipt("handshake", code=code)) from None
 
     def call(self, command: object, *, timeout: float = 18) -> dict[str, Any]:
         try:
@@ -37,7 +124,7 @@ class BrowserControlChannel:
         except (ValueError, TypeError) as exc:
             raise InvalidInputError("invalid controlled-browser operation") from exc
         with self._lock:
-            if self._fenced or self.process.poll() is not None:
+            if not self._ready or self._fenced or self.process.poll() is not None:
                 raise StateMismatchError("controlled browser has exited or been fenced")
             self._sequence += 1
             seq = self._sequence

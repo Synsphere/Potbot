@@ -35,6 +35,9 @@ class FakeAudit:
         assert self.events == ["command"]
         self.events.append(("start", pid))
 
+    def note_browser_startup(self, receipt):
+        self.events.append(("browser_startup", receipt))
+
     def note_fence(self, reason):
         self.events.append(("fence", reason))
 
@@ -259,5 +262,114 @@ def test_unconfirmed_start_fences_without_running_session_or_retry(monkeypatch):
         assert apps.list_sessions()[0]["state"] == "indeterminate"
         assert ("fence", "startup_failed") in monitors[0].events
         assert receipts[-1] is True
+    finally:
+        apps.shutdown()
+
+
+@pytest.mark.parametrize("ready", [True, False])
+def test_controlled_browser_launch_requires_worker_readiness_before_admission(monkeypatch, ready):
+    from potbot.tools import xpra_browser_control as control
+    from potbot.tools.xpra_browser_worker import startup_receipt
+
+    workspace, principal = uuid4(), uuid4()
+    receipts, monitors, calls = [], [], []
+    proc = FakeProcess()
+
+    class Guard:
+        fenced = False
+
+        def start(self):
+            pass
+
+        def finish(self, *, evidence_sha256, uncertain=False):
+            receipts.append(uncertain)
+
+        def abandon(self):
+            receipts.append(True)
+
+    monkeypatch.setitem(
+        sys.modules,
+        "potbot.tools.workspace_supervision",
+        types.SimpleNamespace(
+            WorkspaceLeaseGuard=types.SimpleNamespace(exclusive_home=lambda *a, **k: Guard()),
+            WorkspaceExecutorIdentity=lambda *a: a,
+            admission_digest=lambda _: "a" * 64,
+        ),
+    )
+
+    class Backend:
+        server = types.SimpleNamespace(
+            workspace_id=workspace, environment=lambda: {"DISPLAY": ":412"}
+        )
+        runtime = types.SimpleNamespace(image_digest="a" * 64)
+
+        def prepare(self, *, argv, status_fd):
+            return simulated_launch(argv, status_fd)
+
+    diagnostic = (
+        startup_receipt("ready") if ready else startup_receipt("chromium_launch", code="timeout")
+    )
+
+    class FakeChannel:
+        def __init__(self, process):
+            assert process is proc
+
+        def confirm_startup(self, *, timeout, healthy):
+            assert not apps._apps  # the world cannot acquire a lease yet
+            assert 0 < timeout <= control.MAX_STARTUP_SECONDS
+            assert healthy()
+            calls.append("confirmed" if ready else "failed")
+            if not ready:
+                raise control.BrowserStartupFailure(diagnostic)
+            return diagnostic
+
+        def close(self):
+            calls.append("closed")
+
+    monkeypatch.setattr(control, "BrowserControlChannel", FakeChannel)
+
+    def audit(identity, run_id):
+        monitor = FakeAudit(identity, run_id)
+        monitors.append(monitor)
+        return monitor
+
+    apps = XpraApplicationSupervisor(
+        workspace_id=workspace,
+        principal_id=principal,
+        recipes=(
+            AppRecipe(
+                "controlled-browser",
+                "Controlled Chromium",
+                (
+                    "/opt/potbot/browser/bin/python",
+                    "/opt/potbot/browser_worker.py",
+                    "--engine",
+                    "playwright",
+                ),
+            ),
+        ),
+        backend=Backend(),
+        ledger=object(),
+        popen=lambda *a, **k: proc,
+        gui_audit_factory=audit,
+    )
+
+    def terminate(app, **kwargs):
+        app.process.exit_code = -15
+        if app.browser_control is not None:
+            app.browser_control.close()
+
+    monkeypatch.setattr(apps, "_terminate", terminate)
+    try:
+        if ready:
+            view = apps.start("controlled-browser")
+            assert view["state"] == "running" and calls == ["confirmed"]
+        else:
+            with pytest.raises(control.BrowserStartupFailure):
+                apps.start("controlled-browser")
+            assert calls == ["failed", "closed"]
+            assert apps.list_sessions()[0]["state"] == "indeterminate"
+            assert receipts[-1] is True
+        assert ("browser_startup", diagnostic) in monitors[0].events
     finally:
         apps.shutdown()

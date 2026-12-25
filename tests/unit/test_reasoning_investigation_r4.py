@@ -229,7 +229,7 @@ def test_bad_model_output_leaves_uncertain_tree_without_retry(tmp_path: Path) ->
     assert recovered.run_status == "failed"
 
 
-def test_tree_engine_is_available_through_openai_chat_endpoint(tmp_path: Path) -> None:
+def test_tree_engine_is_available_through_openai_chat_endpoint(tmp_path: Path, monkeypatch) -> None:
     """The published model name enters R3/R4 when configured by the server."""
     from fastapi.testclient import TestClient
 
@@ -305,6 +305,29 @@ def test_tree_engine_is_available_through_openai_chat_endpoint(tmp_path: Path) -
     assert result.json()["usage"]["total_tokens"] == 80
     assert len(requests) == 4
     assert len(list(tmp_path.rglob("*.json"))) == 1
+
+    from potbot.api.openai_compat import CompatibilityError
+
+    def unavailable(**_kwargs):
+        raise CompatibilityError(
+            "private provider diagnostic", status=503, code="model_unavailable"
+        )
+
+    monkeypatch.setattr(adapter.reasoning_investigator, "run", unavailable)
+    with TestClient(app) as client:
+        result = client.post(
+            "/v1/chat/completions",
+            headers={"Authorization": "Bearer secret-token-aaaaaaaaaaaaaaaaaaaaaa"},
+            json={
+                "model": "potbot",
+                "stream": True,
+                "messages": [{"role": "user", "content": "Find another index"}],
+            },
+        )
+    assert result.status_code == 200
+    assert '"code":"model_unavailable"' in result.text
+    assert "private provider diagnostic" not in result.text
+    assert "[DONE]" in result.text
 
 
 def test_canonical_search_cog_bridge_calls_installed_controller(monkeypatch) -> None:
@@ -443,3 +466,64 @@ def test_pinned_local_graph_context_and_confirmed_failure_fallback(tmp_path, fai
     assert result.usage["total_tokens"] == result.invocations * 11
     assert streamed == [result.text]
     assert "INVALID PARTIAL" not in "".join(streamed)
+
+
+@pytest.mark.parametrize("active_dispatch", [None, "unresolved"])
+def test_failed_graph_preserves_original_checkpoint_or_fences_unsettled(tmp_path, active_dispatch):
+    from copy import deepcopy
+
+    from potbot.domain.errors import CapabilityUnavailableError
+
+    context = WorkspaceContext(uuid4(), uuid4())
+    run_id, lease = uuid4().hex, uuid4()
+    checkpoints = []
+    logged = []
+
+    class Store:
+        def start(self, actor, key):
+            assert (actor, key) == (context, run_id)
+            return lease
+
+        def checkpoint(self, actor, key, token, snapshot):
+            assert (actor, key, token) == (context, run_id, lease)
+            checkpoints.append(deepcopy(snapshot))
+
+        def inspect(self, actor, key):
+            assert (actor, key) == (context, run_id)
+            return {"state": "running", "active_dispatch_id": active_dispatch}
+
+    engine = ReasoningInvestigator(root=tmp_path, state_store=Store())
+    model = {"provider": "openai", "model": "test-model"}
+    calls = []
+
+    def invoke(_model, system, prompt, *_args):
+        calls.append(system)
+        answer = PROPOSAL_A if "'hypotheses'" in system else _critique_for(prompt)
+        return answer, {"prompt_tokens": 10, "completion_tokens": 10, "total_tokens": 20}, "stop"
+
+    def choose(role, _payload):
+        return [] if role == "synthesizer" else [model]
+
+    with pytest.raises(CapabilityUnavailableError, match="No qualified model"):
+        engine.run(
+            context=context,
+            run_id=run_id,
+            task="Investigate a public example",
+            system="",
+            models=[model],
+            options={"max_output_tokens": 512},
+            invoke=invoke,
+            on_text=lambda _text: pytest.fail("no unverified answer"),
+            emit=lambda event, **_data: logged.append(event),
+            route_node=choose,
+        )
+    assert len(calls) == 3
+    graph = ReasoningTree.load(tmp_path / str(context.workspace_id) / (run_id + ".json"))
+    if active_dispatch is None:
+        assert graph.run_status == checkpoints[-1]["run_status"] == "failed"
+        assert checkpoints[-1]["events"][-1]["type"] == "reasoning.run.failed"
+        assert "reasoning.run.failure_unsettled" not in logged
+    else:
+        assert graph.run_status == checkpoints[-1]["run_status"] == "running"
+        assert "reasoning.run.failure_unsettled" in logged
+    assert all(node.state != "running" for node in graph.nodes.values())

@@ -106,3 +106,89 @@ def test_url_projection_omits_query_fragment_and_basic_auth():
         _safe_url("https://user:pass@app.example.test:8443/page?token=secret#login")
         == "https://app.example.test:8443/page"
     )
+
+
+def _startup_failure_fixture(monkeypatch, timeout):
+    import errno
+    import io
+    import json
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock
+
+    from potbot.tools import xpra_browser_worker as module
+
+    worker = module.BrowserWorker("playwright", False)
+
+    async def broken():
+        worker.startup_phase = "cdp_session"
+        if timeout:
+            await asyncio.sleep(10)
+        else:
+            raise OSError(errno.EIO, "private path and CONNECT token")
+
+    worker.start = broken
+    worker.close = AsyncMock()
+    source = io.BytesIO(b'{"id":1,"command":{"op":"state"}}\n')
+    stdout = io.StringIO()
+    monkeypatch.setattr(module, "BrowserWorker", lambda *_: worker)
+    monkeypatch.setattr(module.sys, "stdin", SimpleNamespace(buffer=source))
+    monkeypatch.setattr(module.sys, "stdout", stdout)
+    monkeypatch.setattr(module, "STARTUP_TIMEOUT_SECONDS", 0.02)
+    asyncio.run(module.serve("playwright", False))
+    expected = module.startup_receipt(
+        "cdp_session",
+        code="timeout" if timeout else "os_error",
+        errno=None if timeout else errno.EIO,
+    )
+    assert json.loads(stdout.getvalue()) == expected
+    assert "CONNECT token" not in stdout.getvalue()
+    assert source.tell() == 0
+    worker.close.assert_awaited_once()
+
+
+def test_startup_exception_publishes_no_sensitive_error_or_command(monkeypatch):
+    _startup_failure_fixture(monkeypatch, False)
+
+
+def test_startup_timeout_publishes_no_sensitive_error_or_command(monkeypatch):
+    _startup_failure_fixture(monkeypatch, True)
+
+
+def test_startup_checks_page_title_and_actual_cdp_document(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import AsyncMock, Mock
+
+    from potbot.tools import xpra_browser_worker as module
+
+    page = SimpleNamespace(bring_to_front=AsyncMock(), on=Mock(), title=AsyncMock(return_value=""))
+    commands = []
+
+    async def cdp_send(method, params=None):
+        commands.append(method)
+        return {"root": {"nodeId": 1}} if method == "DOM.getDocument" else {}
+
+    cdp = SimpleNamespace(on=Mock(), send=cdp_send)
+    context = SimpleNamespace(
+        new_page=AsyncMock(return_value=page), new_cdp_session=AsyncMock(return_value=cdp)
+    )
+    browser = SimpleNamespace(new_context=AsyncMock(return_value=context))
+    api = SimpleNamespace(chromium=SimpleNamespace(launch=AsyncMock(return_value=browser)))
+    monkeypatch.setattr(module, "require_egress_config", lambda: None)
+    monkeypatch.setattr(
+        module,
+        "import_module",
+        lambda _: SimpleNamespace(
+            async_playwright=lambda: SimpleNamespace(start=AsyncMock(return_value=api))
+        ),
+    )
+    worker = module.BrowserWorker("playwright", False)
+    asyncio.run(worker.start())
+    assert worker.startup_phase == "ready"
+    assert commands == [
+        "DOM.enable",
+        "CSS.enable",
+        "Overlay.enable",
+        "Accessibility.enable",
+        "DOM.getDocument",
+    ]
+    page.title.assert_awaited_once()

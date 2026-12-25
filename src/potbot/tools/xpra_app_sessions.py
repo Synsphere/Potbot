@@ -572,6 +572,16 @@ class XpraApplicationSupervisor:
         self.agent_displays.stop_all()
 
     @staticmethod
+    def _note_browser_startup(audit: Any, receipt: dict[str, Any]) -> None:
+        if audit is not None:
+            try:
+                audit.note_browser_startup(receipt)
+            except Exception:
+                # Diagnostic failure may never suppress the startup failure
+                # or stop accounting; readiness was independently checked.
+                pass
+
+    @staticmethod
     def _note_audit_fence(audit: Any, reason: str) -> None:
         if audit is not None:
             try:
@@ -713,9 +723,18 @@ class XpraApplicationSupervisor:
             launch = None
             process = None
             audit = None
+            browser_control: BrowserControlChannel | None = None
             session_id = uuid4()
             try:
                 controlled_browser = kind == "controlled-browser"
+                if controlled_browser:
+                    from potbot.tools.xpra_browser_control import (
+                        MAX_STARTUP_SECONDS,
+                        BrowserControlChannel,
+                        BrowserStartupFailure,
+                    )
+
+                    startup_deadline = time.monotonic() + MAX_STARTUP_SECONDS
                 if agent_id is not None:
                     assert self.agent_displays is not None
                     launch = self.agent_displays.prepare(
@@ -765,10 +784,34 @@ class XpraApplicationSupervisor:
                         raise CapabilityUnavailableError(
                             "application audit unavailable after startup"
                         )
+                if controlled_browser:
+                    browser_control = BrowserControlChannel(process)
+
+                    def startup_healthy() -> bool:
+                        return bool(
+                            self._guard is not None
+                            and not self._guard.fenced
+                            and (audit is None or audit.healthy)
+                            and (self.ai_monitor is None or self.ai_monitor.is_healthy())
+                            and (
+                                self.operator_attachment is None
+                                or self.operator_attachment.healthy()
+                            )
+                        )
+
+                    try:
+                        receipt = browser_control.confirm_startup(
+                            timeout=startup_deadline - time.monotonic(), healthy=startup_healthy
+                        )
+                    except BrowserStartupFailure as exc:
+                        self._note_browser_startup(audit, exc.receipt)
+                        raise
+                    self._note_browser_startup(audit, receipt)
                 # The watchdog is blocked on this supervisor lock during
                 # admission. Recheck shared readiness before returning 201.
                 if (
                     self._guard.fenced
+                    or (audit is not None and not audit.healthy)
                     or (self.ai_monitor is not None and not self.ai_monitor.is_healthy())
                     or (
                         self.operator_attachment is not None
@@ -791,9 +834,8 @@ class XpraApplicationSupervisor:
                 app.agent_id = agent_id
                 app.audit = audit
                 if controlled_browser:
-                    from potbot.tools.xpra_browser_control import BrowserControlChannel
-
-                    app.browser_control = BrowserControlChannel(process)
+                    assert browser_control is not None
+                    app.browser_control = browser_control
                 self._apps[app.id] = app
                 self._group_ids.add(app.id)
                 # Bounded operator state; live applications are never pruned.
@@ -814,6 +856,7 @@ class XpraApplicationSupervisor:
                     temporary = _App(session_id.hex, self.recipes[kind], process, "")
                     temporary.agent_id = agent_id
                     temporary.audit = audit
+                    temporary.browser_control = browser_control
                     self._note_audit_fence(audit, "startup_failed")
                     temporary.indeterminate = True
                     self._terminate(temporary)
@@ -887,6 +930,8 @@ class XpraApplicationSupervisor:
         identifier: str,
         action: str = "acquire",
         token: str | None = None,
+        *,
+        ttl_seconds: int = 60,
     ) -> dict[str, Any]:
         """Host-only: issue an agent lease; not reachable via the operator HTTP UI."""
         if self.operator_attachment is not None:
@@ -908,11 +953,15 @@ class XpraApplicationSupervisor:
             self.agent_displays.environment(agent_id)
             if action == "acquire" and token is None:
                 lease = self.browser_leases.reserve(
-                    identifier, owner_kind="agent", owner_id=agent_id
+                    identifier, owner_kind="agent", owner_id=agent_id, ttl_seconds=ttl_seconds
                 )
             elif action == "renew" and token is not None:
                 lease = self.browser_leases.renew(
-                    identifier, token, owner_kind="agent", owner_id=agent_id
+                    identifier,
+                    token,
+                    owner_kind="agent",
+                    owner_id=agent_id,
+                    ttl_seconds=ttl_seconds,
                 )
             elif action == "release" and token is not None:
                 self.browser_leases.release(
@@ -993,6 +1042,38 @@ class XpraApplicationSupervisor:
                 self._terminate(app)
                 self._settle()
             raise
+
+    def probe_reserved_agent_browser(self, agent_id: UUID, identifier: str, token: str) -> None:
+        """Check reachability and exact reservation without sending a Chromium command."""
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        with self._lock:
+            app = self._get(identifier)
+            if (
+                app.agent_id != agent_id
+                or self.browser_leases is None
+                or app.recipe.kind != "controlled-browser"
+                or app.indeterminate
+                or app.process.poll() is not None
+                or app.browser_control is None
+                or self._guard is None
+                or self._guard.fenced
+                or self._stop.is_set()
+            ):
+                raise ScopeDeniedError("browser reservation is not reachable")
+            with self.browser_leases.operation(
+                identifier, token, owner_kind="agent", owner_id=agent_id
+            ) as lease:
+                self.browser_leases.require_inflight(lease)
+
+    def fence_reserved_agent_browser(self, agent_id: UUID, identifier: str, token: str) -> None:
+        """Only the exact admitted agent reservation may request a remote fence."""
+        with self._lock:
+            app = self._get(identifier)
+            if app.agent_id != agent_id or self.browser_leases is None:
+                raise ScopeDeniedError("browser fence is outside agent scope")
+            self.browser_leases.require_fence_owner(identifier, token, agent_id)
+            self.fence_browser(identifier)
 
     def fence_browser(self, identifier: str) -> None:
         """Host-only; force terminate a possibly effected browser command."""

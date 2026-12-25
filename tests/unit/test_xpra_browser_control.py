@@ -69,7 +69,7 @@ for line in sys.stdin:
         [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
     )
     try:
-        channel = BrowserControlChannel(proc)
+        channel = BrowserControlChannel(proc, startup_required=False)
         assert channel.call({"op": "state"}) == {"op": "state"}
         assert channel.call({"op": "inspect.poll"}) == {"op": "inspect.poll"}
         with pytest.raises(InvalidInputError):
@@ -86,7 +86,7 @@ def test_disconnect_fences_session_and_never_replays():
         [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
     )
     try:
-        channel = BrowserControlChannel(proc)
+        channel = BrowserControlChannel(proc, startup_required=False)
         with pytest.raises(StateMismatchError):
             channel.call({"op": "role.click", "role": "button", "name": "Submit"}, timeout=2)
         with pytest.raises(StateMismatchError):
@@ -117,7 +117,7 @@ print('received='+str(count),flush=True)
         [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
     )
     try:
-        channel = BrowserControlChannel(proc)
+        channel = BrowserControlChannel(proc, startup_required=False)
         with pytest.raises(StateMismatchError):
             channel.call({"op": "sample"}, timeout=2)
         assert proc.poll() is None
@@ -148,7 +148,7 @@ for index,line in enumerate(sys.stdin):
         [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
     )
     try:
-        channel = BrowserControlChannel(proc)
+        channel = BrowserControlChannel(proc, startup_required=False)
         with pytest.raises(InvalidInputError):
             channel.call({"op": "sample"}, timeout=2)
         assert channel.call({"op": "state"}, timeout=2) == {"usable": True}
@@ -185,3 +185,121 @@ def test_bridge_browser_command_is_authenticated_and_bounded(tmp_path):
         == 409
     )
     assert client.post(endpoint, headers=headers, content=b"z" * 5000).status_code == 413
+
+
+def test_delayed_versioned_worker_ready_is_consumed_before_first_rpc():
+
+    from potbot.tools.xpra_browser_worker import startup_receipt
+
+    receipt = startup_receipt("ready")
+    script = f"""import json,sys,time
+time.sleep(0.12)
+print(json.dumps({receipt!r}),flush=True)
+for line in sys.stdin:
+ request=json.loads(line)
+ print(json.dumps({{'id':request['id'],'ok':True,'result':{{'url':'about:blank'}}}}),flush=True)
+"""
+    proc = subprocess.Popen(
+        [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    )
+    try:
+        channel = BrowserControlChannel(proc)
+        with pytest.raises(StateMismatchError):
+            channel.call({"op": "state"})
+        assert channel.confirm_startup(timeout=2) == receipt
+        assert channel.call({"op": "state"}, timeout=2) == {"url": "about:blank"}
+        with pytest.raises(StateMismatchError):
+            channel.confirm_startup(timeout=1)
+    finally:
+        proc.terminate()
+        proc.wait(timeout=3)
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "old",
+        "wrong-protocol",
+        "ordinary-reply",
+        "duplicate-key",
+        "extra-data",
+        "oversized",
+        "closed",
+        "supervision",
+    ],
+)
+def test_old_or_invalid_startup_is_fenced_without_rpc(mode):
+    import json
+
+    from potbot.tools.xpra_browser_control import BrowserStartupFailure
+    from potbot.tools.xpra_browser_worker import startup_receipt
+
+    ready = startup_receipt("ready")
+    frames = {
+        "wrong-protocol": json.dumps({**ready, "protocol": "unknown"}),
+        "ordinary-reply": '{"id":1,"ok":true,"result":{}}',
+        "duplicate-key": json.dumps(ready)[:-1] + ',"phase":"ready"}',
+        "extra-data": json.dumps({**ready, "data": "private token"}),
+        "oversized": "x" * 513,
+    }
+    banner = frames.get(mode)
+    script = "import sys\n"
+    if mode == "closed":
+        script += "raise SystemExit(0)\n"
+    elif banner is not None:
+        script += f"print({banner!r},flush=True)\n"
+    script += "for line in sys.stdin: print('unexpected RPC',flush=True)\n"
+    proc = subprocess.Popen(
+        [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    )
+    try:
+        channel = BrowserControlChannel(proc)
+        with pytest.raises(BrowserStartupFailure) as failure:
+            channel.confirm_startup(
+                timeout=0.15 if mode == "old" else 2, healthy=lambda: mode != "supervision"
+            )
+        expected = (
+            "timeout"
+            if mode == "old"
+            else "supervision_lost"
+            if mode == "supervision"
+            else "channel_closed"
+            if mode == "closed"
+            else "invalid_frame"
+        )
+        assert failure.value.receipt["code"] == expected
+        assert "private token" not in str(failure.value) and "private token" not in repr(
+            failure.value.receipt
+        )
+        with pytest.raises(StateMismatchError):
+            channel.call({"op": "state"}, timeout=1)
+        with pytest.raises(StateMismatchError):
+            channel.confirm_startup(timeout=1)
+        proc.stdin.close()
+        proc.wait(timeout=3)
+        assert b"unexpected RPC" not in proc.stdout.read()
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            proc.wait(timeout=3)
+
+
+def test_worker_startup_failure_preserves_only_closed_safe_phase_and_errno():
+
+    from potbot.tools.xpra_browser_control import BrowserStartupFailure
+    from potbot.tools.xpra_browser_worker import startup_receipt
+
+    receipt = startup_receipt("chromium_launch", code="os_error", errno=13)
+    script = f"import json; print(json.dumps({receipt!r}),flush=True)"
+    proc = subprocess.Popen(
+        [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    )
+    try:
+        channel = BrowserControlChannel(proc)
+        with pytest.raises(BrowserStartupFailure) as failure:
+            channel.confirm_startup(timeout=2)
+        assert failure.value.receipt == receipt
+        with pytest.raises(StateMismatchError):
+            channel.call({"op": "state"})
+    finally:
+        proc.wait(timeout=3)

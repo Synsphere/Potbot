@@ -765,3 +765,73 @@ def test_qualified_cascade_preserves_receipts_and_never_replays_lost_reply(
             1 if mode == "before_allocation" else 2
         )
     assert sum(a["dispatched"] for a in adopted["route_attempts"]) == (1 if before_dispatch else 2)
+
+
+def test_explicit_synthesis_requirement_uses_independent_reviewed_policy(routed):
+    plan = deepcopy(routed.plan)
+    stage = plan["stages"][-1]
+    assert stage["role"] == "synthesizer"
+    request = deepcopy(stage["request"])
+    request["selected_models"][0]["role"] = "synthesis"
+    catalogue = OperationWorkbench(routed.env.db).catalogue.list(routed.actor)["items"]
+    operation = next(item["id"] for item in catalogue if item["reference"] == routed.reference)
+    baseline = {
+        "operation_id": operation,
+        "runtime_identity_sha256": "a" * 64,
+        "executor": {
+            "job_type": "model.generate",
+            "selected_models": request["selected_models"],
+            "input": {},
+        },
+    }
+    baseline["runtime_identity_sha256"] = worker_admission_identity(
+        baseline, {"policySha256": routed.policy.fingerprint}
+    )
+    recipe = {
+        "schema": "potbot-route-prompt-recipe/v1",
+        "model": request["selected_models"][0]["model"],
+        "role": "synthesizer",
+        "variant": "model_role",
+        "output_contract": None,
+    }
+    routed.policy_id = uuid4()
+    routed.routing.create(
+        routed.actor,
+        routed.policy_id,
+        reviewer_id=routed.reviewer.principal_id,
+        role="synthesis",
+        atomic_kind="synthesizer",
+        baseline=baseline,
+        candidate={**baseline, "runtime_identity_sha256": "b" * 64},
+        prompt_contract_sha256=content_hash(recipe),
+        evaluation_plan_sha256="e" * 64,
+    )
+    routed.routing.configure_prompt(routed.actor, routed.policy_id, recipe)
+    accept(routed)
+    routed.routing.transition(routed.actor, routed.policy_id, expected_epoch=1, stage="shadow")
+    stage.update(
+        policy_id=str(routed.policy_id),
+        request=request,
+        model_requirement={"specialization": "synthesis", "difficulty": "difficult"},
+    )
+    run = uuid4()
+    observed = []
+
+    def qualify(actor, specialization, query, level):
+        assert actor == routed.actor and query
+        observed.append((specialization, level))
+        return [
+            Candidate("openai", request["selected_models"][0]["model"], "a" * 64, ("synthesis",))
+        ]
+
+    RoutedReasoning(routed.env.db, qualify=qualify).start(routed.actor, run, plan)
+    assert observed == [("synthesis", "complex")]
+    with routed.env.db.transaction(routed.actor) as conn:
+        state = conn.execute(
+            "SELECT plan FROM routed_reasoning_runs WHERE workspace_id=%s AND id=%s",
+            (routed.actor.workspace_id, run),
+        ).fetchone()
+    assert state["plan"]["stages"][-1]["model_requirement"] == {
+        "specialization": "synthesis",
+        "difficulty": "complex",
+    }

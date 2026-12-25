@@ -388,6 +388,7 @@ def create_app(
     operator_fence: XpraOperatorFence | None = None,
     *,
     lifespan: Callable[[FastAPI], AbstractAsyncContextManager[None]] | None = None,
+    home_browser_authorize: Callable[[str | None], None] | None = None,
 ) -> FastAPI:
     """Private HTTP admission and one-use WebSocket relay to Xpra over AF_UNIX."""
     if not isinstance(token, str) or len(token) < 32 or "\n" in token:
@@ -541,6 +542,221 @@ def create_app(
             raise HTTPException(409, "reservation denied or fenced") from None
         return JSONResponse(
             {"workspaceId": str(server.workspace_id), **result},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
+    # Setup is a distinct human/operator control-plane action, never a Cog
+    # available to a reasoning model. Allocation permits one exact navigation.
+    home_setup_lock = threading.RLock()
+    home_setup: dict[str, tuple[UUID, str, str, bool]] = {}
+
+    @app.post("/v1/xpra/home-browser/prepare")
+    async def prepare_home_browser(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        if len(request.headers.getlist("authorization")) != 1:
+            raise HTTPException(401, "Xpra service authentication required")
+        authenticate(authorization)
+        if len(request.headers.getlist("x-potbot-setup-token")) != 1:
+            raise HTTPException(403, "Operator setup permission required")
+        if apps is None or home_browser_authorize is None or request.query_params:
+            raise HTTPException(503, "Home browser setup unavailable")
+        try:
+            await asyncio.to_thread(
+                home_browser_authorize, request.headers.get("x-potbot-setup-token")
+            )
+        except DomainError:
+            raise HTTPException(403, "Operator setup permission required") from None
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 2048:
+                raise HTTPException(413, "Home browser setup too large")
+
+        def allocate() -> dict[str, Any]:
+            from potbot.tools.home_browser_bridge import public_url
+
+            def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+                row: dict[str, Any] = {}
+                for key, value in pairs:
+                    if key in row:
+                        raise ValueError()
+                    row[key] = value
+                return row
+
+            record = json.loads(body, object_pairs_hook=unique)
+            if (
+                not isinstance(record, dict)
+                or set(record)
+                != {
+                    "confirm",
+                    "grant_id",
+                    "workspace_id",
+                    "principal_id",
+                    "agent_id",
+                    "expected_display_url",
+                }
+                or record["confirm"] is not True
+                or record["workspace_id"] != str(server.workspace_id)
+                or record["principal_id"] != str(apps.principal_id)
+            ):
+                raise ValueError()
+            grant, agent = UUID(record["grant_id"]), UUID(record["agent_id"])
+            if str(grant) != record["grant_id"] or str(agent) != record["agent_id"]:
+                raise ValueError()
+            expected = public_url(record["expected_display_url"])
+            with home_setup_lock:
+                if str(grant) in home_setup or len(home_setup) >= 128:
+                    raise ValueError()
+                # Consumed before launch; never replay a possibly started session.
+                home_setup[str(grant)] = (agent, "", expected, True)
+            session = None
+            try:
+                launched = apps.start("controlled-browser", agent_id=agent)
+                session = launched["id"]
+                if launched.get("state") != "running":
+                    raise ValueError()
+                reserved = apps.agent_browser_reservation(agent, session, ttl_seconds=300)
+                with home_setup_lock:
+                    home_setup[str(grant)] = (agent, session, expected, False)
+                return {
+                    "session_id": session,
+                    "lease_token": reserved["token"],
+                    "expires_unix": int(time.time()) + 270,
+                }
+            except Exception:
+                if session is not None:
+                    try:
+                        apps.fence_browser(session)
+                    except Exception:
+                        pass
+                raise
+
+        try:
+            result = await asyncio.to_thread(allocate)
+        except (ValueError, TypeError, KeyError, OSError, RuntimeError, DomainError):
+            raise HTTPException(409, "Home browser preparation rejected or indeterminate") from None
+        return JSONResponse(
+            {"workspace_id": str(server.workspace_id), "result": result},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
+    @app.post("/v1/xpra/home-browser")
+    async def home_browser(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        """Private graph bridge; existing Xpra service bearer AND agent lease required."""
+        if len(request.headers.getlist("authorization")) != 1:
+            raise HTTPException(401, "Xpra service authentication required")
+        authenticate(authorization)
+        if apps is None or request.query_params:
+            raise HTTPException(503, "Home browser unavailable")
+        lease = request.headers.get("x-potbot-browser-lease")
+        if (
+            len(request.headers.getlist("x-potbot-browser-lease")) != 1
+            or not lease
+            or not 32 <= len(lease) <= 128
+        ):
+            raise HTTPException(403, "Home browser reservation required")
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 2048:
+                raise HTTPException(413, "Home browser request too large")
+        try:
+            from potbot.tools.browser_cog_contracts import SESSION_ID
+            from potbot.tools.home_browser_bridge import observe_public, public_url
+
+            def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+                result: dict[str, Any] = {}
+                for key, value in pairs:
+                    if key in result:
+                        raise ValueError()
+                    result[key] = value
+                return result
+
+            data = json.loads(body, object_pairs_hook=unique)
+            if not isinstance(data, dict) or set(data) != {
+                "workspace_id",
+                "principal_id",
+                "agent_id",
+                "session_id",
+                "operation",
+                "expected_display_url",
+                "expected_title",
+                "grant_id",
+            }:
+                raise ValueError()
+            agent, session = UUID(data["agent_id"]), data["session_id"]
+            if (
+                data["workspace_id"] != str(server.workspace_id)
+                or data["principal_id"] != str(apps.principal_id)
+                or str(agent) != data["agent_id"]
+                or not isinstance(session, str)
+                or not SESSION_ID.fullmatch(session)
+            ):
+                raise ValueError()
+            expected = public_url(data["expected_display_url"])
+            if data["operation"] == "observe":
+                result = await asyncio.to_thread(
+                    observe_public,
+                    apps,
+                    agent_id=agent,
+                    session=session,
+                    lease=lease,
+                    expected=expected,
+                    expected_title=data["expected_title"],
+                )
+            elif data["operation"] == "navigate":
+                if (
+                    home_browser_authorize is None
+                    or len(request.headers.getlist("x-potbot-setup-token")) != 1
+                ):
+                    raise ValueError()
+                await asyncio.to_thread(
+                    home_browser_authorize, request.headers.get("x-potbot-setup-token")
+                )
+                grant_id = data["grant_id"]
+                if not isinstance(grant_id, str):
+                    raise ValueError()
+                with home_setup_lock:
+                    if home_setup.get(grant_id) != (agent, session, expected, False):
+                        raise ValueError()
+                    home_setup[grant_id] = (agent, session, expected, True)
+                try:
+                    raw = await asyncio.to_thread(
+                        apps.browser_command,
+                        session,
+                        {"op": "navigate", "url": expected},
+                        lease_token=lease,
+                        actor_agent_id=agent,
+                    )
+                    if not isinstance(raw, dict) or not isinstance(raw.get("url"), str):
+                        raise ValueError()
+                    result = {
+                        "navigation_returned": True,
+                        "display_url_matches": raw["url"] == expected,
+                    }
+                except Exception:
+                    try:
+                        await asyncio.to_thread(
+                            apps.fence_reserved_agent_browser, agent, session, lease
+                        )
+                    except Exception:
+                        pass
+                    raise
+            elif data["operation"] == "probe":
+                await asyncio.to_thread(apps.probe_reserved_agent_browser, agent, session, lease)
+                result = {"available": True}
+            elif data["operation"] == "fence":
+                await asyncio.to_thread(apps.fence_reserved_agent_browser, agent, session, lease)
+                result = {"fenced": True}
+            else:
+                raise ValueError()
+        except (ValueError, TypeError, OSError, RuntimeError, DomainError):
+            raise HTTPException(409, "Home browser rejected or indeterminate") from None
+        return JSONResponse(
+            {"workspace_id": str(server.workspace_id), "result": result},
             headers={"Cache-Control": "private, no-store"},
         )
 
@@ -878,8 +1094,20 @@ def main(argv: list[str] | None = None) -> int:
                 )
         elif os.environ.get("POTBOT_OPERATOR_REQUIRED") == "1":
             raise XpraBridgeError("managed Xpra requires a pinned applications policy")
+        from potbot.api.ui_api_setup import ApiSetupCredentials
+        from potbot.service_credentials import ServiceCredentials
+
+        def authorize_home_setup(presented: str | None) -> None:
+            ApiSetupCredentials(ServiceCredentials()).authorize_setup(presented)
+
         app = create_app(
-            server, token, tuple(args.browser_origin), apps, operator_fence, lifespan=lifespan
+            server,
+            token,
+            tuple(args.browser_origin),
+            apps,
+            operator_fence,
+            lifespan=lifespan,
+            home_browser_authorize=authorize_home_setup,
         )
         http_server = uvicorn.Server(
             uvicorn.Config(

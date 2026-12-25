@@ -88,3 +88,42 @@ the live selector can use them. This change does not qualify a browser graph,
 enable external network access, grant a tool operation or bypass the browser
 lease and sandbox. A status page showing offline coverage is not proof that
 an interactive workflow can execute.
+
+
+## Independent synthesis qualification
+
+Home's final synthesizer now requests its own `synthesis` specialist role,
+rather than treating qualified numerical reasoning as equivalent to final-answer
+synthesis. The qualification matrix has 33 cells (11 roles × three difficulty
+levels). Existing recorded numerical-reasoning and other specialist results
+retain their original scopes; no previous result is promoted into synthesis.
+
+The synthesis routing probes cover the selection of completed, matching,
+receipt-verified findings, agreement or conflict, unavailable evidence, and
+verified versus unverified download claims. The additional
+`home_synthesis_bench.stage_cases` fixture exercises the actual Home synthesis
+compiler and controller projection on synthetic browser evidence. Independent
+qualification horizons are 563/110/53 at the existing 99/95/90% lower-confidence
+thresholds. No fixture executes a browser, downloads a file, or processes real
+account data. Raw and projected experiments are distinct and must retain
+separate case manifests and observed results.
+
+For live Home synthesis, the controller retains full original investigation
+history but projects only completed structurally valid EvidenceFinding records
+into the final model packet. Failed/unreceipted findings are explicitly
+unavailable/unverified, not source evidence; hypotheses and critiques remain
+advisory. A structurally valid record is not itself a new authorization or proof
+of an unverified tool action. The existing tool gateway and receipt ledger must
+authenticate the evidence first. The final synthesizer does not silently fall
+back to an unqualified reasoning candidate; legacy already-reviewed durable
+plans retain their old role compatibility.
+
+The historical mixed-GPU Gemma difficult numerical-reasoning result (52/53,
+90.057% Wilson lower bound) may now be regraded directly from its original
+reviewed 65-call manifest, execution settings and journal, using the narrow
+`potbot-native-legacy-mixed-reasoning/v1` receipt format. All original source
+hashes, independent screen, raw responses, exact live provider request bodies,
+model/adapter/runtime, per-call residency, and confidence gates are checked.
+The private operator trust pin and currently available exact deployment are
+still required. This is **reasoning**, not synthesis, qualification; no browser
+control or synthesis task is implied by this imported numeric result.

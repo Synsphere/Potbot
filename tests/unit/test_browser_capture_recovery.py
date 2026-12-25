@@ -277,6 +277,7 @@ def test_fenced_wire_worker_reports_once_then_awaits_teardown(monkeypatch):
 
     worker = browser(error=TimeoutError())
     worker.start = AsyncMock()
+    worker.startup_phase = "ready"
     worker.close = AsyncMock()
     requests = [
         {"id": 1, "command": {"op": "sample"}},
@@ -289,13 +290,14 @@ def test_fenced_wire_worker_reports_once_then_awaits_teardown(monkeypatch):
     monkeypatch.setattr(module.sys, "stdout", output)
     asyncio.run(module.serve("playwright", False))
     assert [json.loads(line) for line in output.getvalue().splitlines()] == [
+        module.startup_receipt("ready"),
         {
             "id": 1,
             "ok": False,
             "error": "browser command was rejected or failed",
             "indeterminate": False,
             "session_fenced": True,
-        }
+        },
     ]
     assert json.loads(source.readline())["id"] == 2
     worker.cdp.send.assert_awaited_once_with("Page.captureScreenshot", PARAMS)

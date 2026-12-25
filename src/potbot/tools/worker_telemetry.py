@@ -678,6 +678,7 @@ class WorkerMonitorSession:
         self._fence_reason: str | None = None
         self._phase = "allocated"
         self._startup_confirmed = False
+        self._browser_startup: dict[str, Any] | None = None
         self._processes: dict[str, dict[str, int]] = {}
         self._last_usage: dict[str, int] = {}
         self._started_at = time.time()
@@ -764,6 +765,23 @@ class WorkerMonitorSession:
             self._fault = type(error).__name__
             self._fault_phase = phase
             self._fault_errno = error.errno if isinstance(error, OSError) else None
+
+    def note_browser_startup(self, receipt: dict[str, Any]) -> None:
+        """Record only the host-validated closed startup protocol, not browser output."""
+        from potbot.tools.xpra_browser_worker import startup_receipt
+
+        if receipt.get("status") == "ready":
+            expected = startup_receipt("ready")
+        elif receipt.get("status") == "failed":
+            expected = startup_receipt(
+                receipt["phase"], code=receipt["code"], errno=receipt["errno"]
+            )
+        else:
+            raise ValueError("invalid browser startup status")
+        if receipt != expected:
+            raise ValueError("invalid browser startup receipt")
+        if self._browser_startup is None:
+            self._browser_startup = dict(expected)
 
     def note_fence(self, reason: str) -> None:
         if (
@@ -915,6 +933,8 @@ class WorkerMonitorSession:
         }
         if self._startup_confirmed:
             live["startup_confirmed"] = True
+        if self._browser_startup is not None:
+            live["browser_startup"] = self._browser_startup
         self._phase = "sample_live_receipt"
         _safe_write(self._live, live)
         self._phase = "sample_active_receipt"
@@ -1103,6 +1123,8 @@ class WorkerMonitorSession:
             state["fence_reason"] = self._fence_reason
         if self._startup_confirmed:
             state["startup_confirmed"] = True
+        if self._browser_startup is not None:
+            state["browser_startup"] = self._browser_startup
         try:
             _safe_write(self._live, state)
             if not released:

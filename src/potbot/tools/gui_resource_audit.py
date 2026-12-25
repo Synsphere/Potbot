@@ -11,7 +11,7 @@ import re
 import threading
 from collections.abc import Callable
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, ScopeDeniedError
@@ -78,6 +78,10 @@ class GuiAuditHandle:
     def healthy(self) -> bool:
         with self._lock:
             return bool(self._started and self._finished is None and self._session.healthy)
+
+    def note_browser_startup(self, receipt: dict[str, Any]) -> None:
+        with self._lock:
+            self._session.note_browser_startup(receipt)
 
     def note_fence(self, reason: str) -> None:
         with self._lock:

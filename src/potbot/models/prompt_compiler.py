@@ -64,7 +64,7 @@ _EVIDENCE_FIRST_INSTRUCTIONS = {
         "Check every supplied branch against the task and evidence. Copy each node_id exactly "
         "once. Use keep for a supported answer, reject for a contradiction, and prune when "
         "evidence is missing. Give one short factual rationale per branch. Leave issues and "
-        "tests empty when there are none. Use the schema's 0–4 scores. Higher relevance and "
+        "tests empty when there are none. Use the schema's 0â€“4 scores. Higher relevance and "
         "evidence_alignment mean stronger support. Higher uncertainty and falsification_risk "
         "mean weaker support."
     ),
@@ -277,6 +277,18 @@ def compile_reasoning_prompt(
             compact["operator_constraints"] = context["operator_constraints"]
         context = compact
     profile = profile_for_model(model)
+    if role == "synthesizer" and context is not None:
+        from potbot.models.synthesis_projection import (
+            VERIFIED_SYNTHESIS_SCOPE,
+            synthesis_packet_fields,
+        )
+
+        if context.get("verified_scope") == VERIFIED_SYNTHESIS_SCOPE:
+            if evidence:
+                raise InvalidInputError(
+                    "Synthesis controller evidence must have one authority lane"
+                )
+            evidence, context = synthesis_packet_fields(context)
     facts = {
         "task": task,
         "constraints": list(constraints),

@@ -117,8 +117,8 @@ class PostgresReasoningStore:
                 raise StateMismatchError("reasoning lease expired or was superseded")
             if status == "completed" and row["interrupt_requested"]:
                 raise ReasoningDispatchInterrupted("interrupted reasoning cannot publish success")
-            if status == "completed" and row["active_dispatch_id"] is not None:
-                raise StateMismatchError("reasoning completion requires all dispatch observations")
+            if status in {"completed", "failed"} and row["active_dispatch_id"] is not None:
+                raise StateMismatchError("reasoning termination requires all dispatch observations")
             cursor = row["event_cursor"]
             if cursor > len(events):
                 raise StateMismatchError("reasoning events cannot be truncated")
@@ -284,7 +284,7 @@ class PostgresReasoningStore:
             or type(context_epoch) is not int
             or context_epoch < 0
         ):
-            raise InvalidInputError("a model fork requires 2–10 distinct claims")
+            raise InvalidInputError("a model fork requires 2â€“10 distinct claims")
         ids = tuple(uuid4() for _ in nodes)
         with self.database.transaction(context) as conn:
             run = _locked_run(conn, context, run_id, token)

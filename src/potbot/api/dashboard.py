@@ -3,7 +3,7 @@
 DASHBOARD_HTML = """<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Potbot · Jobs</title><link rel="stylesheet" href="/assets/dashboard.css">
+<title>Potbot Â· Jobs</title><link rel="stylesheet" href="/assets/dashboard.css">
 <script src="/assets/dashboard.js" defer></script></head>
 <body><header><div><p class="eyebrow">POTBOT</p><h1>Jobs &amp; models</h1></div>
 <div id="connection" role="status">Disconnected</div></header>
@@ -29,7 +29,7 @@ DASHBOARD_HTML = """<!doctype html>
 <label>Task episode ID<input id="episode" required placeholder="00000000-0000-0000-0000-000000000000"></label>
 <label>Provider<select id="provider" required><option value="">Select a provider</option></select></label>
 <label>Model ID<input id="model" list="model-options" required placeholder="Exact provider model ID"><datalist id="model-options"></datalist></label>
-<label>Role<select id="role"><option value="reasoning">Reasoning</option><option value="coding">Coding</option><option value="evaluation">Evaluation</option><option value="research">Research</option><option value="extraction">Extraction</option><option value="planning">Planning</option><option value="steering">Steering</option><option value="tool_selection">Tool selection</option><option value="classification">Classification</option><option value="adjudication">Adjudication</option></select></label>
+<label>Role<select id="role"><option value="reasoning">Reasoning</option><option value="coding">Coding</option><option value="evaluation">Evaluation</option><option value="research">Research</option><option value="extraction">Extraction</option><option value="planning">Planning</option><option value="steering">Steering</option><option value="tool_selection">Tool selection</option><option value="classification">Classification</option><option value="adjudication">Adjudication</option><option value="synthesis">Synthesis</option></select></label>
 <label>Maximum output tokens<input id="output-limit" type="number" min="1" max="131072" value="2048" required></label>
 </div><label>Prompt<textarea id="prompt" rows="5" required></textarea></label>
 <details><summary>Advanced: submit a complete job payload</summary>
@@ -51,7 +51,7 @@ DASHBOARD_HTML = """<!doctype html>
 <section class="card"><div class="section-heading"><h2>Model catalogue</h2><button id="discover">Discover selected provider's models</button></div>
 <p class="muted">Discovery lists the provider's available catalogue. Text capabilities and server policy determine which models can run specialized model jobs.</p>
 <div class="table-scroll"><table><thead><tr><th>Provider</th><th>Model</th><th>Capabilities / roles</th><th>Availability</th></tr></thead><tbody id="models"></tbody></table></div></section>
-</main><footer>Potbot · Durable jobs · <a href="/openapi.json">REST API schema</a></footer></body></html>
+</main><footer>Potbot Â· Durable jobs Â· <a href="/openapi.json">REST API schema</a></footer></body></html>
 """
 
 DASHBOARD_CSS = """
@@ -93,7 +93,7 @@ DASHBOARD_JS = """'use strict';
     $('queue').replaceChildren(...states.map(state=>{const el=node('div',undefined,'metric');el.append(node('strong',String(counts[state]??0)),node('span',state));return el;}));
   }
   function progressText(job) {
-    const p=job.progress||{}; return [p.stage,p.completed!==undefined ? String(p.completed)+(p.total!==null&&p.total!==undefined?'/'+p.total:''):''].filter(Boolean).join(' · ') || '—';
+    const p=job.progress||{}; return [p.stage,p.completed!==undefined ? String(p.completed)+(p.total!==null&&p.total!==undefined?'/'+p.total:''):''].filter(Boolean).join(' Â· ') || 'â€”';
   }
   async function selectJob(id) {
     selected=id; eventCursor=0; $('events').replaceChildren(); $('selected-label').textContent=id;
@@ -126,7 +126,7 @@ DASHBOARD_JS = """'use strict';
       if(socket===null && cursor===0 && Number.isSafeInteger(queue.event_cursor) && Number.isSafeInteger(jobs.event_cursor))cursor=Math.min(queue.event_cursor,jobs.event_cursor);
       queueView(queue);$('jobs').replaceChildren(...jobs.items.map(job=>{
         const row=node('tr'), id=node('td'), button=node('button',job.id);button.addEventListener('click',()=>selectJob(job.id));id.append(button);
-        row.append(id,node('td',job.state),node('td',progressText(job)),node('td',job.updated_at||job.created_at||'—'));return row;
+        row.append(id,node('td',job.state),node('td',progressText(job)),node('td',job.updated_at||job.created_at||'â€”'));return row;
       }));
       $('empty').textContent=jobs.items.length?'':'No jobs match this view.';nextCursor=jobs.next_cursor;$('next').disabled=!nextCursor;$('previous').disabled=!pages.length;
       if(selected){const job=await api('/v1/jobs/'+encodeURIComponent(selected));if(current===generation&&job.id===selected)detailView(job);}
@@ -146,7 +146,7 @@ DASHBOARD_JS = """'use strict';
     }catch(_error){notice('Received an unsupported update.');}};
     ws.onclose=event=>{if(current!==generation||!connected)return;socket=null;
       if(event.code===1008){disconnect();$('connection').textContent='Authentication or scope changed';notice('Reconnect with a valid workspace token.');return;}
-      $('connection').textContent='Reconnecting…';reconnectTimer=setTimeout(stream,2000);
+      $('connection').textContent='Reconnectingâ€¦';reconnectTimer=setTimeout(stream,2000);
     };
     ws.onerror=()=>{if(current===generation)$('connection').textContent='Connection interrupted';};
   }
@@ -166,7 +166,7 @@ DASHBOARD_JS = """'use strict';
     rows.replaceChildren(); note.textContent='';
     $('routing').hidden=!snapshot?.decisions;
     if(!snapshot?.decisions)return;
-    note.textContent='Snapshot at '+new Date().toLocaleTimeString()+' · '+reasonText(snapshot.state)+'. Potbot rechecks eligibility before dispatch.';
+    note.textContent='Snapshot at '+new Date().toLocaleTimeString()+' Â· '+reasonText(snapshot.state)+'. Potbot rechecks eligibility before dispatch.';
     for(const role of Object.keys(snapshot.decisions))for(const level of ['simple','standard','complex']){
       const branch=snapshot.decisions[role]?.[level];
       if(!branch)continue;
@@ -175,14 +175,14 @@ DASHBOARD_JS = """'use strict';
       if(branch.required)target.append(node('small',branch.required+' tests'));
       const first=branch.preferred, preferred=node('td'), fallbacks=node('td'), why=node('td',reasonText(first?.reason||branch.state));
       if(first){
-        preferred.append(node('strong',first.model),node('small',first.provider+' · '+first.passed+'/'+first.completed+' passed'));
+        preferred.append(node('strong',first.model),node('small',first.provider+' Â· '+first.passed+'/'+first.completed+' passed'));
         if(first.quality_evidence)preferred.append(node('small','Portable quality: '+first.quality_evidence.source_passed+'/'+first.quality_evidence.source_total+' source; '+first.quality_evidence.paired_cases+' paired'));
-      }else preferred.textContent='—';
+      }else preferred.textContent='â€”';
       if(branch.fallbacks.length){
         const list=node('ol');
         for(const model of branch.fallbacks)list.append(node('li',model.provider+' / '+model.model));
         fallbacks.append(list);
-      }else fallbacks.textContent='—';
+      }else fallbacks.textContent='â€”';
       for(const [code,count] of Object.entries(branch.excluded))why.append(node('small',count+' '+reasonText(code)));
       row.append(task,target,preferred,fallbacks,why); rows.append(row);
     }
@@ -215,14 +215,14 @@ DASHBOARD_JS = """'use strict';
     function profile(item){
       const box=node('div'), grades=item.comparable_tasks, h=item.history;
       box.append(node('strong',item.model));
-      if(grades&&(grades.passed||grades.failed))box.append(node('small',grades.passed+' passed · '+grades.failed+' failed on comparable tasks'));
+      if(grades&&(grades.passed||grades.failed))box.append(node('small',grades.passed+' passed Â· '+grades.failed+' failed on comparable tasks'));
       else box.append(node('small','No comparable grades recorded'));
       const info=node('details'); info.append(node('summary','Evidence and identity'));
-      info.append(node('small','Stage history · '+h.adopted+' of '+h.attempts+' adopted · '+h.completed_workflows+' workflows completed'));
-      info.append(node('small','Reviews · '+h.reviewed_acceptable+' acceptable · '+h.reviewed_regression+' regression · '+h.reviewed_inconclusive+' inconclusive'));
-      if(h.fact_passes+h.fact_failures)info.append(node('small','Fact checks · '+h.fact_passes+' passed · '+h.fact_failures+' failed'));
+      info.append(node('small','Stage history Â· '+h.adopted+' of '+h.attempts+' adopted Â· '+h.completed_workflows+' workflows completed'));
+      info.append(node('small','Reviews Â· '+h.reviewed_acceptable+' acceptable Â· '+h.reviewed_regression+' regression Â· '+h.reviewed_inconclusive+' inconclusive'));
+      if(h.fact_passes+h.fact_failures)info.append(node('small','Fact checks Â· '+h.fact_passes+' passed Â· '+h.fact_failures+' failed'));
       for(const [key,label] of [['runtime_sha256','Runtime'],['recipe_sha256','Recipe'],['evaluation_plan_sha256','Evaluation'],['policy_id','Policy'],['epoch','Epoch'],['review_id','Review']]){
-        info.append(node('small',label+' · '+(item[key]??'Unavailable')));
+        info.append(node('small',label+' Â· '+(item[key]??'Unavailable')));
       }
       box.append(info);return box;
     }
@@ -234,22 +234,22 @@ DASHBOARD_JS = """'use strict';
       const row=node('tr'), selected=node('td'), others=node('td'), why=node('td',reasons[stage.reason]);
       if(stage.selected)selected.append(profile(stage.selected));else selected.textContent='Unknown';
       if(stage.fallbacks.length)for(const option of stage.fallbacks)others.append(profile(option));
-      else others.textContent='—';
-      for(const option of stage.excluded)why.append(node('small',option.model+' · '+reasonText(option.status)));
+      else others.textContent='â€”';
+      for(const option of stage.excluded)why.append(node('small',option.model+' Â· '+reasonText(option.status)));
       const usage=stage.usage_comparison;
-      if(usage)why.append(node('small',usage.first_total+' → '+usage.selected_total+(usage.metric==='provider_tokens'?' tokens':' money microunits')+' across '+usage.matched_inputs+' matched inputs'));
+      if(usage)why.append(node('small',usage.first_total+' â†’ '+usage.selected_total+(usage.metric==='provider_tokens'?' tokens':' money microunits')+' across '+usage.matched_inputs+' matched inputs'));
       if(stage.study_sha256){
-        why.append(node('small','Study · '+stage.study_sha256),node('small','Audit · '+stage.audit_sha256));
-        if(stage.step_scope_sha256)why.append(node('small','Step scope · '+stage.step_scope_sha256));
+        why.append(node('small','Study Â· '+stage.study_sha256),node('small','Audit Â· '+stage.audit_sha256));
+        if(stage.step_scope_sha256)why.append(node('small','Step scope Â· '+stage.step_scope_sha256));
       }
       row.append(node('td',names[i]),selected,others,why);table.append(row);
     });
     scroll.append(table);
     const step=report.workflow_step;
-    $('step-note').textContent=step?'Step · '+step.step_id:'No workflow revision supplied';
+    $('step-note').textContent=step?'Step Â· '+step.step_id:'No workflow revision supplied';
     $('step-report').replaceChildren(scroll);
     if(step){
-      const revisions=node('details');revisions.append(node('summary','Workflow and skill revisions'),node('small','Workflow · '+step.workflow_revision),node('small','Skill · '+(step.skill_revision||'Not supplied')));
+      const revisions=node('details');revisions.append(node('summary','Workflow and skill revisions'),node('small','Workflow Â· '+step.workflow_revision),node('small','Skill Â· '+(step.skill_revision||'Not supplied')));
       $('step-report').append(revisions);
     }
   }
@@ -261,7 +261,7 @@ DASHBOARD_JS = """'use strict';
     if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)){
       $('step-note').textContent='Enter a valid reasoning run ID.';return;
     }
-    $('step-read').disabled=true;$('step-note').textContent='Reading saved choices…';
+    $('step-read').disabled=true;$('step-note').textContent='Reading saved choicesâ€¦';
     try{
       const result=await api('/v1/ui/checked-reasoning/'+id+'/routes',{},true);
       if(connected&&read===stepRead)stepChoices(result);
@@ -289,7 +289,7 @@ DASHBOARD_JS = """'use strict';
     const previous=$('provider').value;
     $('provider').replaceChildren(node('option','Select a provider'));
     $('provider').firstChild.value='';
-    for(const provider of providers){const option=node('option',provider.label||provider.id);option.value=provider.id;if(provider.configured===false)option.textContent+=' · not configured';$('provider').append(option);}
+    for(const provider of providers){const option=node('option',provider.label||provider.id);option.value=provider.id;if(provider.configured===false)option.textContent+=' Â· not configured';$('provider').append(option);}
     if(providers.some(p=>p.id===previous))$('provider').value=previous;
     models=[...(data.models||[])];
     const locals=(data.local_models||data.local||[]).filter(local=>local&&typeof local==='object');
@@ -318,13 +318,13 @@ DASHBOARD_JS = """'use strict';
       }
       const capability=model.text_generation===false?'non-text model':model.text_generation===true?'text generation':local?asText(model.roles||model.role||'local profile'):'text capability unverified';
       const eligibility=model.qualified===true?'qualified':local?'local profile; qualification required':model.text_generation===false?'unavailable for text jobs':model.generation_enabled===false?'not enabled by configuration':model.text_generation!==true?'capability verification required':'enabled; qualification required';
-      row.append(node('td',model.provider||'—'),node('td',model.model||model.id||model.canonical_model||'—'),node('td',capability),node('td',eligibility));return row;
+      row.append(node('td',model.provider||'â€”'),node('td',model.model||model.id||model.canonical_model||'â€”'),node('td',capability),node('td',eligibility));return row;
     }));
     const provider=$('provider').value;
     $('model-options').replaceChildren(...models.filter(m=>m.provider===provider&&m.text_generation!==false&&m.generation_enabled!==false).map(model=>{const option=node('option');option.value=model.model||model.id||model.canonical_model;return option;}));
   }
   $('connect-form').addEventListener('submit',async event=>{event.preventDefault();const supplied=$('token').value;disconnect();token=supplied;const current=generation;
-    try{const data=await api('/v1/potbot/models');if(current!==generation)return;connected=true;$('token').value='';$('connection').textContent='Connecting…';catalogueView(data);await refresh();if(current===generation)stream();}catch(error){if(current===generation){disconnect();notice(error.message);}}});
+    try{const data=await api('/v1/potbot/models');if(current!==generation)return;connected=true;$('token').value='';$('connection').textContent='Connectingâ€¦';catalogueView(data);await refresh();if(current===generation)stream();}catch(error){if(current===generation){disconnect();notice(error.message);}}});
   $('disconnect').addEventListener('click',()=>{disconnect();notice('');});
   $('refresh').addEventListener('click',refresh);
   $('state').addEventListener('change',()=>{pages=[];pageCursor=null;refresh();});

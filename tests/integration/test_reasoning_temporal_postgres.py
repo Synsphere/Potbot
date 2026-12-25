@@ -757,3 +757,21 @@ def test_live_investigator_uses_qualified_fork_for_final_node(app_env, tmp_path,
     tree = ReasoningTree.load(result.tree_path)
     assert len([n for n in tree.nodes.values() if n.fork_slot]) == width + 1
     assert store.inspect(ctx, run_id)["state"] == "completed"
+
+
+def test_failed_checkpoint_never_closes_over_unobserved_model_dispatch(app_env, tmp_path):
+    store, _inbox, run, token, tree, _owner = _runtime(app_env, tmp_path)
+    node = _claim(tree)
+    dispatch = store.begin_dispatch(
+        app_env.context, run, token, node_id=node.id, kind="model", context_epoch=0
+    )
+    with pytest.raises(StateMismatchError, match="termination requires all dispatch observations"):
+        tree.close("failed")
+    state = store.inspect(app_env.context, run)
+    assert state["state"] == "running" and state["active_dispatch_id"] == str(dispatch)
+    store.finish_dispatch(app_env.context, run, token, dispatch, outcome="indeterminate")
+    tree.confirm_indeterminate(node.id, "observed uncertain call")
+    tree.close("failed")
+    state = store.inspect(app_env.context, run)
+    assert state["state"] == "failed" and state["active_dispatch_id"] is None
+    assert not state["accepting_steering"]

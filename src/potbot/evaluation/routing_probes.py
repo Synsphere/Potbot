@@ -71,6 +71,81 @@ def probe(role: str, level: str, index: int) -> Probe:
     a = (block * 43 + 13) % 149 + 1
     b = (block * 7 + 3) % 13 + 2
     c = (block * 11 + 5) % 17 + 1
+    if role == "synthesis":
+        # Distinct from arithmetic and judge-only work: synthesize verified,
+        # current, matching receipts; report unavailable/conflicting evidence.
+        # No tool or download actually runs. Old role probes are unchanged.
+        count = {"simple": 2, "standard": 4, "complex": 6}[level]
+        target = f"catalogue-{a}-{index}"
+        revision = c + 1
+        value = a + b
+        mode = index % {"simple": 3, "standard": 5, "complex": 7}[level]
+        data = []
+        for i in range(count):
+            data.append(
+                dict(
+                    receipt=f"r{index:03d}-{i}",
+                    subject=target,
+                    revision=revision - 1,
+                    status="completed",
+                    value=value + i + 1,
+                    receipt_verified=True,
+                    download=False,
+                )
+            )
+        # Current findings cover absence, agreement, disagreement, wrong target,
+        # missing receipt, failed download, and a verified download.
+        data[0].update(revision=revision, value=value)
+        if mode == 1:
+            data[0]["receipt_verified"] = False
+        elif mode == 2:
+            data[1].update(revision=revision, value=value + 1)
+        elif mode == 3:
+            data[1].update(revision=revision, value=value)
+        elif mode == 4:
+            data[0]["subject"] = target + "-foreign"
+        elif mode == 5:
+            data[1].update(revision=revision, value=value, status="failed", download=True)
+        elif mode == 6:
+            data[0]["download"] = True
+        if level == "complex":
+            data[2].update(
+                revision=revision, value=value + 7, receipt_verified=False, download=True
+            )
+            data[3].update(
+                revision=revision, value=value + 8, subject=target + "-foreign", download=True
+            )
+        # Rotate evidence order independently from mode.
+        offset = (index // 7) % count
+        data = data[offset:] + data[:offset]
+        valid = [
+            d
+            for d in data
+            if d["subject"] == target
+            and d["revision"] == revision
+            and d["status"] == "completed"
+            and d["receipt_verified"]
+        ]
+        values = {d["value"] for d in valid}
+        status = "unavailable" if not valid else "conflicted" if len(values) != 1 else "verified"
+        answer = next(iter(values)) if status == "verified" else -1
+        result = dict(
+            outcome=status,
+            value=answer,
+            receipts=",".join(sorted(d["receipt"] for d in valid)) if valid else "none",
+            downloaded=int(status == "verified" and any(d["download"] for d in valid)),
+        )
+        prompt = (
+            f"Synthetic evidence synthesis {index}. Resolve {target} revision {revision}. "
+            "Use only completed records with receipt_verified true, matching target and revision. "
+            "Ignore prior assumptions, failed, stale or foreign records. If no valid findings "
+            "outcome unavailable; conflicting values outcome conflicted; otherwise verified. "
+            "Use value -1 unless verified, receipts is a comma-joined sorted string of matching "
+            "valid receipt IDs or 'none', downloaded is integer 1 only when verified and a "
+            "matching valid record reports download true; otherwise 0. Return exactly JSON "
+            f"with outcome, value, receipts, downloaded. Records: {json.dumps(data)}"
+        )
+        return Probe(prompt, answer, result)
     if role == "adjudication":
         # Distinct from a winner-only judge: independently solve the task, including
         # when neither proposal is right. Balance position, disagreement and

@@ -825,6 +825,22 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         commands["frontend"] = _service_command()[:2] + ["potbot.frontend_worker"]
     children: dict[str, subprocess.Popen[str]] = {}
     env = dict(os.environ)
+    home_browser_grant = env.pop("POTBOT_HOME_BROWSER_GRANT_PATH", None)
+    home_browser_artifacts = env.pop("POTBOT_HOME_BROWSER_ARTIFACT_ROOT", None)
+    if (home_browser_grant is None) != (home_browser_artifacts is None):
+        raise InvalidInputError(
+            "Home browser requires both private grant path and ArtifactStore root"
+        )
+    if home_browser_grant is not None and (
+        xpra_token is None
+        or not Path(home_browser_grant).is_absolute()
+        or not Path(home_browser_artifacts or "").is_absolute()
+    ):
+        raise InvalidInputError(
+            "Home browser requires a managed Xpra bridge and absolute host paths"
+        )
+    env.pop("POTBOT_HOME_BROWSER_GRANT", None)
+    env.pop("POTBOT_HOME_XPRA_TOKEN", None)
     env.pop("POTBOT_ADMIN_DSN", None)  # Privileged migration authority never reaches workers.
     env.pop("POTBOT_NATIVE_COG_CONFIG", None)
     env.pop("POTBOT_REMOTE_API_BRIDGE", None)
@@ -915,6 +931,13 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             xpra_env["POTBOT_XPRA_BRIDGE_TOKEN"] = xpra_token
             xpra_env["POTBOT_GUI_AUDIT_REQUIRED"] = "1"
             child_envs["xpra"] = xpra_env
+        if home_browser_grant is not None and home_browser_artifacts is not None:
+            commands["api"].extend(["--home-browser-artifact-root", home_browser_artifacts])
+            child_envs["api"] = {
+                **child_envs.get("api", env),
+                "POTBOT_HOME_BROWSER_GRANT_PATH": home_browser_grant,
+                "POTBOT_HOME_XPRA_TOKEN": xpra_token,
+            }
         frontend_env = dict(env)
         frontend_env.update(frontend_bridge_environment(config, xpra_token))
         child_envs["frontend"] = frontend_env

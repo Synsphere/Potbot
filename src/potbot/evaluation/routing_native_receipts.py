@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import time
 from dataclasses import asdict, dataclass
@@ -25,6 +26,7 @@ from potbot.evaluation.fork_benchmark import SYSTEM, _packet, _terminal
 from potbot.evaluation.model_adapter_benchmark import AdapterPlan
 from potbot.evaluation.offline_model_qualifications import load_catalogue
 from potbot.evaluation.routing_portable_receipts import PortableQuality, route_runtime_identity
+from potbot.evaluation.routing_probes import probe as routing_probe
 from potbot.models.model_io_adapters import adapt_input, adapt_output, contract_from_shape
 from potbot.models.providers.ollama_cpu import ollama_cpu_chat_body
 
@@ -95,19 +97,18 @@ def _runner_version(origin: str) -> str:
 def regrade(
     bundle: dict[str, Any], target: Candidate, policy: HostedPolicy, context: WorkspaceContext
 ) -> tuple[str, str, int, int, float, float]:
-    if (
-        set(bundle)
-        != {
-            "schema",
-            "runtime_sha256",
-            "recorded",
-            "source_evidence_sha256",
-            "manifest_text",
-            "execution_settings_text",
-            "journal_text",
-        }
-        or bundle["schema"] != "potbot-native-adapter-receipt/v1"
-    ):
+    if set(bundle) != {
+        "schema",
+        "runtime_sha256",
+        "recorded",
+        "source_evidence_sha256",
+        "manifest_text",
+        "execution_settings_text",
+        "journal_text",
+    } or bundle["schema"] not in {
+        "potbot-native-adapter-receipt/v1",
+        "potbot-native-legacy-mixed-reasoning/v1",
+    }:
         raise InvalidInputError("Invalid native receipt schema")
     if (
         bundle["runtime_sha256"] != route_runtime_identity(context, target)
@@ -118,6 +119,8 @@ def regrade(
     texts = [bundle[key] for key in ("manifest_text", "execution_settings_text", "journal_text")]
     if any(not isinstance(text, str) for text in texts) or not texts[2].endswith("\n"):
         raise InvalidInputError("Native receipt source text is incomplete")
+    if bundle["schema"] == "potbot-native-legacy-mixed-reasoning/v1":
+        return _regrade_legacy_mixed_reasoning(bundle, target, policy)
     manifest, execution = (json.loads(text, object_pairs_hook=_unique) for text in texts[:2])
     journal = [json.loads(line, object_pairs_hook=_unique) for line in texts[2].splitlines()]
     plan = AdapterPlan(
@@ -304,6 +307,240 @@ def regrade(
         _wilson_lower(passed, len(completed)),
         expiry,
     )
+
+
+def _regrade_legacy_mixed_reasoning(
+    bundle: dict[str, Any], target: Candidate, policy: HostedPolicy
+) -> tuple[str, str, int, int, float, float]:
+    """Verify the earlier mixed-GPU Gemma complex routing run without rewriting evidence.
+
+    Its controller retained exact wire hashes, raw responses, both disjoint splits,
+    and actual per-call residency. It predates the adapter-grid journal format.
+    Admit only that reviewed source shape and the same current transport/profile.
+    This is scoped numerical reasoning evidence, not a browser or synthesis
+    acceptance test.
+    """
+    role, level = "reasoning", "complex"
+    manifest_text = bundle["manifest_text"]
+    execution_text = bundle["execution_settings_text"]
+    journal_text = bundle["journal_text"]
+    manifest = json.loads(manifest_text, object_pairs_hook=_unique)
+    execution = json.loads(execution_text, object_pairs_hook=_unique)
+    rows = [json.loads(line, object_pairs_hook=_unique) for line in journal_text.splitlines()]
+    matches = [
+        row
+        for row in load_catalogue()
+        if row["evidence_sha256"] == bundle["source_evidence_sha256"]
+        and row["model"] == target.name
+        and row["role"] == role
+        and row["difficulty"] == level
+        and row["specialization"] == "reasoning:routing"
+        and row["runtime"].get("execution_pin") == content_hash(execution)
+        and row["runtime"].get("io_profile") == "gemma4-native-chat-v1"
+        and row["runtime"].get("target", {}).get("revision") == "sha256:" + target.revision
+    ]
+    if len(matches) != 1:
+        raise InvalidInputError("Legacy native receipt is not the exact reviewed catalogue result")
+    reviewed = matches[0]
+    for key, text in (
+        ("manifest.json", manifest_text),
+        ("journal.jsonl", journal_text),
+        ("execution-settings.json", execution_text),
+    ):
+        if hashlib.sha256(text.encode("utf8")).hexdigest() != reviewed["source_sha256"].get(key):
+            raise InvalidInputError("Legacy native qualification source bytes differ")
+    rule = policy.rule(target.provider, target.name, role)
+    runner = policy.local_runner(target.name)
+    profile = rule.ollama_generation
+    if (
+        profile is None
+        or runner.device != "gpu"
+        or profile.qualification_adapter != "gemma4-native-chat-v1"
+        or profile.gpu_layers is None
+        or profile.minimum_vram_fraction is None
+        or not profile.think
+        or profile.qualification_timeout_seconds != 300
+        or target.revision != rule.ollama_manifest_sha256
+        or reviewed["runtime"]["target"].get("base_url") != runner.origin + "/api"
+        or reviewed["runtime"]["target"].get("max_output_tokens")
+        != profile.qualification_output_tokens
+        or manifest["suite"] != "routing-probes-v1"
+        or manifest["model"] != target.name
+        or manifest["artifact"] != target.revision
+        or manifest["profile"] != profile.qualification_adapter
+        or manifest["think"] is not True
+        or manifest["format"] != "native text"
+        or execution["model_manifest"] != target.revision
+        or execution["profile"] != profile.qualification_adapter
+        or execution["think"] is not True
+        or execution["format"] != "native text"
+        or execution["keep_alive"] != "60s"
+        or execution["system"] != SYSTEM
+        or not isinstance(execution["runner"], str)
+    ):
+        raise InvalidInputError("Legacy native qualification does not match current profile")
+    options = {
+        "num_ctx": profile.context_tokens,
+        "num_thread": profile.cpu_threads,
+        "num_gpu": profile.gpu_layers,
+        "num_predict": profile.qualification_output_tokens,
+        "temperature": 0,
+        "seed": profile.seed,
+    }
+    if execution["options"] != options or manifest["options"] != options:
+        raise InvalidInputError("Legacy native generation options differ")
+    observed_size, observed_vram = (
+        execution["observed_model_bytes"],
+        execution["observed_vram_bytes"],
+    )
+    if (
+        type(observed_size) is not int
+        or type(observed_vram) is not int
+        or not 0 < observed_vram <= observed_size
+        # Fix the resource floor to the measured fraction rounded down to
+        # hundredths; do not invent an unrecorded historical configuration.
+        or profile.minimum_vram_fraction != (observed_vram * 100 // observed_size) / 100
+    ):
+        raise InvalidInputError("Legacy native GPU residency differs from reviewed measurements")
+    if manifest["policy"] != {
+        "screen_horizon": 12,
+        "screen_minimum": 11,
+        "qualification_horizon": 53,
+        "qualification_minimum": 52,
+        "confidence_target": 0.9,
+    }:
+        raise InvalidInputError("Legacy native qualification gate differs")
+    recorded = datetime.fromisoformat(bundle["recorded"])
+    if (
+        recorded.tzinfo is None
+        or recorded > datetime.now(UTC)
+        or recorded.date().isoformat() != reviewed["recorded"]
+    ):
+        raise InvalidInputError("Legacy native qualification date differs")
+    expiry = (recorded + timedelta(days=90)).timestamp()
+    if expiry <= time.time():
+        raise InvalidInputError("Legacy native qualification expired")
+    expected = []
+    planned = {}
+    for split, indices in (("screen", range(564, 576)), ("qualification", range(53))):
+        for i in indices:
+            question = routing_probe(role, level, i)
+            adapted = adapt_input(
+                profile.qualification_adapter,
+                target.name,
+                SYSTEM,
+                question.prompt,
+                contract_from_shape(question.structured),
+            )
+            if adapted.native_json:
+                raise InvalidInputError("Legacy native wire must be text")
+            cid = f"reasoning-complex-{i:04d}"
+            expected.append(
+                dict(
+                    id=cid,
+                    index=i,
+                    split=split,
+                    probe=asdict(question),
+                    system=adapted.system,
+                    user=adapted.user,
+                )
+            )
+            request, _, _ = policy.request(
+                {"provider": target.provider, "model": target.name, "role": role},
+                {
+                    "prompt": adapted.user,
+                    "system": adapted.system,
+                    "temperature": 0,
+                    "seed": profile.seed,
+                    "max_output_tokens": profile.qualification_output_tokens,
+                    "timeout_seconds": profile.qualification_timeout_seconds,
+                },
+            )
+            actual = ollama_cpu_chat_body(request, runner, profile)
+            historical = {
+                "model": target.name,
+                "messages": [
+                    {"role": "system", "content": adapted.system},
+                    {"role": "user", "content": adapted.user},
+                ],
+                "stream": False,
+                "think": True,
+                "keep_alive": "60s",
+                "options": options,
+            }
+            if actual != historical:
+                raise InvalidInputError("Legacy native wire differs from live transport")
+            planned[cid] = (split, question, content_hash(historical))
+    if (
+        manifest["cases"] != expected
+        or content_hash(expected) != reviewed["suite_sha256"]
+        or len({c["user"] for c in expected}) != 65
+        or len(rows) != 130
+    ):
+        raise InvalidInputError("Legacy native cases differ from reviewed frozen suite")
+    sent: dict[str, float] = {}
+    finished = set()
+    passes = {"screen": 0, "qualification": 0}
+    for row in rows:
+        cid = row["case"]
+        if cid not in planned:
+            raise InvalidInputError("Unknown legacy native case")
+        split, question, request_hash = planned[cid]
+        utc = row["utc"]
+        if type(utc) not in (int, float) or not math.isfinite(utc) or utc <= 0:
+            raise InvalidInputError("Invalid legacy native observation time")
+        if row["phase"] == "dispatch":
+            if (
+                set(row) != {"case", "phase", "request_sha256", "utc"}
+                or cid in sent
+                or row["request_sha256"] != request_hash
+            ):
+                raise InvalidInputError("Legacy native dispatch is duplicated or differs")
+            sent[cid] = utc
+        elif row["phase"] == "terminal":
+            if (
+                cid not in sent
+                or cid in finished
+                or utc < sent[cid]
+                or row["split"] != split
+                or row["size"] != observed_size
+                or row["vram"] != observed_vram
+                or row["finish"] not in {"stop", "length"}
+                or any(type(row[key]) is not bool for key in ("valid", "passed", "strict"))
+                or type(row["thinking_chars"]) is not int
+                or row["thinking_chars"] < 0
+                or not isinstance(row["raw"], str)
+                or type(row["tokens"]) is not int
+                or not 0 < row["tokens"] <= profile.qualification_output_tokens
+                or type(row["elapsed_s"]) not in (float, int)
+                or not math.isfinite(row["elapsed_s"])
+                or not 0 < row["elapsed_s"] <= profile.qualification_timeout_seconds
+            ):
+                raise InvalidInputError("Legacy native response is unmatched or differs")
+            answer = adapt_output(
+                profile.qualification_adapter,
+                row["raw"],
+                contract_from_shape(question.structured),
+                finish_reason=row["finish"],
+            )
+            valid, passed = answer is not None, answer is not None and question.accepts(answer)
+            strict = row["finish"] == "stop" and question.accepts(row["raw"])
+            if (row["valid"], row["passed"], row["strict"]) != (valid, passed, strict):
+                raise InvalidInputError("Legacy native grading disagrees with raw response")
+            passes[split] += int(passed)
+            finished.add(cid)
+        else:
+            raise InvalidInputError("Uncertain legacy native dispatch")
+    if (
+        set(sent) != set(planned)
+        or finished != set(sent)
+        or passes["screen"] < 11
+        or passes["qualification"] < 52
+        or (passes["qualification"], 53) != (reviewed["passed"], reviewed["case_count"])
+    ):
+        raise InvalidInputError("Legacy native qualification horizon/gate did not settle")
+    passed = passes["qualification"]
+    return role, level, passed, 53, _wilson_lower(passed, 53), expiry
 
 
 def load_native_quality(

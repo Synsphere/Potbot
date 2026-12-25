@@ -31,6 +31,10 @@ class FakeChannel:
         self.commands.append(command)
         return {"aria": "- button: Save"}
 
+    def confirm_startup(self, *, timeout, healthy):
+        assert timeout > 0 and healthy()
+        return {"schema": "potbot-browser-startup/v1", "status": "ready"}
+
     def close(self):
         pass
 
@@ -56,6 +60,7 @@ def service(*, exited=False):
     supervisor._group_ids = {session}
     supervisor._stop = threading.Event()
     supervisor.operator_attachment = None
+    supervisor.ai_monitor = None
     supervisor.gui_audit_factory = None
     supervisor.browser_leases = BrowserSessionCoordinator(workspace, principal)
     supervisor._browser_route = None

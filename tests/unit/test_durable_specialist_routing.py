@@ -38,7 +38,7 @@ def test_atomic_specialization_does_not_route_deterministic_or_tool_steps():
 
 def test_critic_has_specific_or_legacy_role_but_not_unrelated_specializations():
     assert node_roles("critic") == ("evaluation", "reasoning")
-    assert node_roles("synthesizer") == ("reasoning",)
+    assert node_roles("synthesizer") == ("synthesis", "reasoning")
     assert node_roles("unknown") == ()
 
 

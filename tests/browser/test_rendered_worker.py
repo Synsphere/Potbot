@@ -24,7 +24,7 @@ from uuid import uuid4
 
 import pytest
 
-from potbot.tools.xpra_browser_worker import BrowserWorker
+from potbot.tools.xpra_browser_worker import BrowserWorker, validate_startup_receipt
 from scripts.browser_display_readiness import wait_for_mapped_test_window
 from scripts.browser_rendered_runtime import binary_identity, selected_browser, selection_mode
 
@@ -396,6 +396,9 @@ def test_real_worker_stdio_rejects_duplicate_and_nonfinite_frames():
                 limit=1_500_001,
             )
             try:
+                startup = await asyncio.wait_for(process.stdout.readline(), 27)
+                assert len(startup) <= 512
+                assert validate_startup_receipt(json.loads(startup))["status"] == "ready"
 
                 async def raw(message):
                     process.stdin.write(message + b"\n")

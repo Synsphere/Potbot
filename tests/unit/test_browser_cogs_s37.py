@@ -282,7 +282,7 @@ for line in sys.stdin:
         [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
     )
     try:
-        channel = BrowserControlChannel(process)
+        channel = BrowserControlChannel(process, startup_required=False)
         command = {"op": "role.click", "role": "button", "name": "Submit"}
         with pytest.raises(StateMismatchError, match="indeterminate"):
             channel.call(command, timeout=2)
@@ -310,7 +310,7 @@ for line in sys.stdin:
         [sys.executable, "-u", "-c", script], stdin=subprocess.PIPE, stdout=subprocess.PIPE
     )
     try:
-        channel = BrowserControlChannel(process)
+        channel = BrowserControlChannel(process, startup_required=False)
         with pytest.raises(StateMismatchError):
             channel.call({"op": "role.click", "role": "button", "name": "Submit"}, timeout=2)
         with pytest.raises(StateMismatchError):

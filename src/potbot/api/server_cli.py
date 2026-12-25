@@ -85,6 +85,28 @@ def application(args: argparse.Namespace) -> FastAPI:
     )
     state_store = PostgresReasoningStore(database) if args.reasoning_mode == "tree" else None
     budget_journal = ReasoningBudgetJournal(database, policy) if state_store is not None else None
+    browser_gateway_factory = None
+    grant_path = os.environ.pop("POTBOT_HOME_BROWSER_GRANT_PATH", None)
+    if grant_path is not None:
+        from potbot.controller.home_browser_evidence import HomeBrowserGrantLoader
+        from potbot.domain.errors import InvalidInputError
+        from potbot.persistence.artifacts import ArtifactStore, LocalArtifactBackend
+
+        if state_store is None or args.host not in {"localhost", "127.0.0.1", "::1"}:
+            raise InvalidInputError("Home browser grant requires the local durable reasoning API")
+        artifact_root = getattr(args, "home_browser_artifact_root", None)
+        if artifact_root is None:
+            raise InvalidInputError(
+                "Home browser evidence requires its configured ArtifactStore root"
+            )
+        browser_gateway_factory = HomeBrowserGrantLoader(
+            path=Path(grant_path),
+            actor=context,
+            database=database,
+            artifacts=ArtifactStore(database, LocalArtifactBackend(artifact_root)),
+            reasoning_root=args.reasoning_root,
+            service_token=os.environ.pop("POTBOT_HOME_XPRA_TOKEN", ""),
+        )
     investigator = (
         ReasoningInvestigator(
             root=args.reasoning_root,
@@ -92,6 +114,7 @@ def application(args: argparse.Namespace) -> FastAPI:
             steering_inbox=PostgresSteeringInbox(database),
             max_rounds=args.reasoning_rounds,
             budget_journal=budget_journal,
+            gateway_factory=browser_gateway_factory,
         )
         if args.reasoning_mode == "tree"
         else None
@@ -227,6 +250,16 @@ def application(args: argparse.Namespace) -> FastAPI:
         )
 
         setup_authorizer = ApiSetupCredentials(credentials).authorize_setup
+        if browser_gateway_factory is not None:
+            from potbot.api.ui_home_browser import register_home_browser_setup
+
+            register_home_browser_setup(
+                app,
+                browser_gateway_factory,
+                authenticate,
+                setup_authorizer,
+                settings.allowed_origins,
+            )
         register_checked_reasoning_routes(
             app,
             database,
@@ -388,6 +421,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--browser-artifact-root", type=Path, help="exact existing ArtifactStore local backend root"
+    )
+    parser.add_argument(
+        "--home-browser-artifact-root",
+        type=Path,
+        help="trusted existing ArtifactStore root for authorized Home browser Cogs",
     )
     parser.add_argument("--browser-rootfs", type=Path, help="qualified sandbox rootfs")
     parser.add_argument("--browser-home", type=Path, help="workspace persistent home")

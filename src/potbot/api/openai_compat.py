@@ -753,6 +753,40 @@ class OpenAICompatibility:
                 invocations = 1
                 total = usage
             elif self.reasoning_investigator is not None:
+                from potbot.evaluation.routing_probes import difficulty
+
+                def route_node(node_role: str, payload: dict[str, Any]) -> list[dict[str, Any]]:
+                    specialization = NODE_SPECIALIZATION[node_role]
+                    query = (
+                        options["prompt"]
+                        + "\n"
+                        + json.dumps(payload, ensure_ascii=False, sort_keys=True)
+                    )
+                    level = difficulty(query)
+                    try:
+                        candidates = self._specialist_routes(
+                            context, specialization, query, allow_empty=fork_enabled
+                        )
+                    except CompatibilityError as error:
+                        if error.code == "model_unavailable":
+                            self.log.emit(
+                                "reasoning.route.unavailable",
+                                run_id=operation_id,
+                                role=node_role,
+                                specialization=specialization,
+                                difficulty=level,
+                            )
+                        raise
+                    self.log.emit(
+                        "reasoning.route.evaluated",
+                        run_id=operation_id,
+                        role=node_role,
+                        specialization=specialization,
+                        difficulty=level,
+                        candidates=len(candidates),
+                    )
+                    return candidates
+
                 run = self.reasoning_investigator.run(
                     context=context,
                     run_id=operation_id,
@@ -764,18 +798,7 @@ class OpenAICompatibility:
                     on_text=on_text,
                     emit=self.log.emit,
                     cancelled=cancelled,
-                    route_node=(
-                        lambda node_role, payload: self._specialist_routes(
-                            context,
-                            NODE_SPECIALIZATION[node_role],
-                            options["prompt"]
-                            + "\n"
-                            + json.dumps(payload, ensure_ascii=False, sort_keys=True),
-                            allow_empty=fork_enabled,
-                        )
-                    )
-                    if self.specialized_routing
-                    else None,
+                    route_node=route_node if self.specialized_routing else None,
                     route_forks=(
                         lambda role, payload, bound: select_forks(
                             context,
@@ -906,6 +929,17 @@ class OpenAICompatibility:
                 run_id=operation_id,
                 model=options["model"],
                 duration_ms=int((time.monotonic() - started) * 1000),
+                failure_kind=type(error).__name__,
+                **(
+                    {"failure_code": "model_unavailable"}
+                    if isinstance(error, CompatibilityError) and error.code == "model_unavailable"
+                    else {}
+                ),
+                **(
+                    {"provider_dispatched": error.dispatched}
+                    if isinstance(error, ProviderAPIError)
+                    else {}
+                ),
             )
             raise
 

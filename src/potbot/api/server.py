@@ -942,6 +942,13 @@ def create_app(
                                 if isinstance(value, ReasoningDispatchInterrupted)
                                 else error_document(
                                     CompatibilityError(
+                                        "No qualified available model for this reasoning step.",
+                                        status=503,
+                                        code="model_unavailable",
+                                    )
+                                    if isinstance(value, CompatibilityError)
+                                    and value.code == "model_unavailable"
+                                    else CompatibilityError(
                                         "Inference failed.", status=502, code="provider_error"
                                     )
                                 ),

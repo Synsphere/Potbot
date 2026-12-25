@@ -400,6 +400,18 @@ def test_sandbox_image_source_uses_the_mainline_merge_commit(tmp_path: Path) -> 
     git("commit", "--allow-empty", "-m", "Unrelated main commit")
     assert _sandbox_image_source(tmp_path) == published_source
 
+    worker = tmp_path / "src" / "potbot" / "tools" / "xpra_browser_worker.py"
+    worker.parent.mkdir(parents=True)
+    worker.write_text('STARTUP_PROTOCOL = "potbot-browser-startup/v1"\n', encoding="utf-8")
+    git("add", ".")
+    git("commit", "-m", "New browser readiness wire protocol")
+    assert _sandbox_image_source(tmp_path) == git("rev-parse", "HEAD")
+    dockerfile = project_root() / "sandbox" / "image" / "Dockerfile"
+    assert (
+        "COPY src/potbot/tools/xpra_browser_worker.py /opt/potbot/browser_worker.py"
+        in dockerfile.read_text(encoding="utf-8")
+    )
+
 
 def test_wsl_runtime_resolves_synsphere_signed_image_instead_of_hard_coding_digest() -> None:
     root = project_root()

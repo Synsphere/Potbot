@@ -59,6 +59,9 @@ def test_invalid_role_output_keeps_known_charge_and_failed_run_without_retry(
         investigator.root / str(app_env.context.workspace_id) / (run + ".json")
     )
     assert tree.run_status == "failed" and len(calls) == 1
+    durable = investigator.state_store.inspect(app_env.context, run)
+    assert durable["state"] == durable["snapshot"]["run_status"] == "failed"
+    assert durable["active_dispatch_id"] is None and not durable["accepting_steering"]
     # Reusing the run is refused rather than resending a completed bad answer.
     with pytest.raises(InvalidInputError):
         investigator.run(

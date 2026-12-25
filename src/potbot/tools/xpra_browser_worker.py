@@ -33,6 +33,88 @@ else:
     install_https_routes = _routes.install_https_routes
     require_egress_config = _routes.require_egress_config
 
+# The dedicated, one-shot startup frame precedes *all* command responses.
+# Bumped independently from command IDs; a stale qualified image must fail
+# closed rather than let an ordinary state response imply readiness.
+STARTUP_PROTOCOL = "potbot-browser-startup/v1"
+STARTUP_TIMEOUT_SECONDS = 22.0
+STARTUP_PHASES = frozenset(
+    {
+        "egress",
+        "driver_import",
+        "driver_start",
+        "chromium_launch",
+        "context",
+        "stealth",
+        "https_routes",
+        "page",
+        "front",
+        "cdp_session",
+        "cdp_dom",
+        "cdp_css",
+        "cdp_overlay",
+        "cdp_accessibility",
+        "page_probe",
+        "ready",
+        "handshake",
+    }
+)
+STARTUP_FAILURE_CODES = frozenset(
+    {
+        "timeout",
+        "missing_dependency",
+        "os_error",
+        "initialization_failed",
+        "invalid_frame",
+        "channel_closed",
+        "supervision_lost",
+    }
+)
+
+
+def startup_receipt(
+    phase: str, *, code: str | None = None, errno: int | None = None
+) -> dict[str, Any]:
+    """Only a closed set of labels/numbers can cross the startup pipe."""
+    if phase not in STARTUP_PHASES:
+        raise ValueError("invalid startup phase")
+    if code is None:
+        if phase != "ready" or errno is not None:
+            raise ValueError("invalid ready receipt")
+        return {"protocol": STARTUP_PROTOCOL, "status": "ready", "phase": "ready"}
+    if (
+        code not in STARTUP_FAILURE_CODES
+        or phase == "ready"
+        or (errno is not None and (type(errno) is not int or not 1 <= errno <= 4095))
+    ):
+        raise ValueError("invalid startup failure receipt")
+    if errno is not None and code != "os_error":
+        raise ValueError("errno is only allowed for a typed OS failure")
+    return {
+        "protocol": STARTUP_PROTOCOL,
+        "status": "failed",
+        "phase": phase,
+        "code": code,
+        "errno": errno,
+    }
+
+
+def validate_startup_receipt(raw: object) -> dict[str, Any]:
+    if not isinstance(raw, dict) or raw.get("protocol") != STARTUP_PROTOCOL:
+        raise ValueError("unknown startup protocol")
+    if raw.get("status") == "ready":
+        if raw != startup_receipt("ready"):
+            raise ValueError("invalid ready receipt")
+    elif raw.get("status") == "failed":
+        expected = startup_receipt(raw.get("phase"), code=raw.get("code"), errno=raw.get("errno"))
+        if raw != expected or raw.get("phase") == "handshake":
+            # Handshake faults are synthesized exclusively by the host.
+            raise ValueError("invalid failure receipt")
+    else:
+        raise ValueError("invalid startup receipt status")
+    return raw
+
+
 COMMANDS = frozenset(
     {
         "state",
@@ -302,21 +384,26 @@ class BrowserWorker:
         self._picker = False
         self._capture_active = False
         self.capture_fenced = False
+        self.startup_phase = "egress"
 
     async def start(self) -> None:
         if self.capture_fenced:
             raise RuntimeError("an unresolved capture requires a new operator-managed worker")
+        self.startup_phase = "egress"
         egress = require_egress_config()
         # Never leak the short-lived CONNECT capability to the Chromium/Node subprocess.
         os.environ.pop("POTBOT_BROWSER_CONNECT_TOKEN_FILE", None)
         os.environ.pop("POTBOT_BROWSER_CONNECT_SOCKET", None)
         # No launch can inherit a host CDP websocket. Browser/driver start inside
         # the namespace; Playwright/Patchright manage Chromium via local pipes.
+        self.startup_phase = "driver_import"
         if self.engine == "patchright":
             async_playwright = import_module("patchright.async_api").async_playwright
         else:
             async_playwright = import_module("playwright.async_api").async_playwright
+        self.startup_phase = "driver_start"
         self.playwright = await async_playwright().start()
+        self.startup_phase = "chromium_launch"
         self.browser = await self.playwright.chromium.launch(
             headless=False,
             executable_path="/usr/bin/chromium",
@@ -328,22 +415,28 @@ class BrowserWorker:
                 "--no-default-browser-check",
             ],
         )
+        self.startup_phase = "context"
         self.context = await self.browser.new_context(
             viewport={"width": 1280, "height": 800},
             accept_downloads=False,
             service_workers="block",
         )
+        self.startup_phase = "stealth"
         if self.stealth:
             Stealth = import_module("playwright_stealth").Stealth
 
             await Stealth().apply_stealth_async(self.context)
+        self.startup_phase = "https_routes"
         if egress is not None:
             await install_https_routes(self.context, *egress)
+        self.startup_phase = "page"
         self.page = await self.context.new_page()
         # Activate the newly launched window once, as part of startup. Capture
         # commands never steal focus from an already running browser session.
+        self.startup_phase = "front"
         await asyncio.wait_for(self.page.bring_to_front(), timeout=3.0)
         self.page.on("requestfailed", lambda request: self._errors.append(_safe_url(request.url)))
+        self.startup_phase = "cdp_session"
         self.cdp = await self.context.new_cdp_session(self.page)
         self.cdp.on("CSS.styleSheetAdded", self._remember_sheet)
         self.cdp.on(
@@ -356,10 +449,27 @@ class BrowserWorker:
             lambda event: self._selected.append(event["backendNodeId"]),
         )
         self.cdp.on("Overlay.inspectModeCanceled", lambda _: setattr(self, "_picker", False))
+        self.startup_phase = "cdp_dom"
         await self.cdp.send("DOM.enable")
+        self.startup_phase = "cdp_css"
         await self.cdp.send("CSS.enable")
+        self.startup_phase = "cdp_overlay"
         await self.cdp.send("Overlay.enable")
+        self.startup_phase = "cdp_accessibility"
         await self.cdp.send("Accessibility.enable")
+        # A live CDP session and an actual page must answer before the worker
+        # promises ready. In particular state/title cannot be the first probe
+        # from an admitted user request. No navigation or user data is needed.
+        self.startup_phase = "page_probe"
+        title = await self.page.title()
+        document = await self.cdp.send("DOM.getDocument", {"depth": 0})
+        if (
+            not isinstance(title, str)
+            or not isinstance(document, dict)
+            or not isinstance(document.get("root"), dict)
+        ):
+            raise RuntimeError("browser page readiness probe failed")
+        self.startup_phase = "ready"
 
     def _remember_sheet(self, event: dict[str, Any]) -> None:
         header = event["header"]
@@ -600,6 +710,7 @@ class BrowserWorker:
         op = data["op"]
         if op == "state":
             return {
+                "url_exact_public": _safe_url(self.page.url) == self.page.url,
                 "engine": self.engine,
                 "stealth": self.stealth,
                 "url": _safe_url(self.page.url),
@@ -726,7 +837,36 @@ def _reject_constant(value: str) -> Any:
 async def serve(engine: str, stealth: bool) -> None:
     worker = BrowserWorker(engine, stealth)
     try:
-        await worker.start()
+        try:
+            await asyncio.wait_for(worker.start(), timeout=STARTUP_TIMEOUT_SECONDS)
+            if worker.startup_phase != "ready":
+                raise RuntimeError("browser initialization was incomplete")
+        except Exception as exc:
+            # Never transmit Playwright/Chromium exception strings, stack traces,
+            # executable arguments, URLs, input, cookies or credential paths.
+            phase = worker.startup_phase
+            if phase not in STARTUP_PHASES or phase in {"ready", "handshake"}:
+                phase = "egress"
+            code = (
+                "timeout"
+                if isinstance(exc, TimeoutError) or type(exc).__name__ == "TimeoutError"
+                else "missing_dependency"
+                if isinstance(exc, ImportError)
+                else "os_error"
+                if isinstance(exc, OSError)
+                else "initialization_failed"
+            )
+            number = exc.errno if isinstance(exc, OSError) and code == "os_error" else None
+            if type(number) is not int or not 1 <= number <= 4095:
+                number = None
+            sys.stdout.write(
+                json.dumps(startup_receipt(phase, code=code, errno=number), separators=(",", ":"))
+                + "\n"
+            )
+            sys.stdout.flush()
+            return
+        sys.stdout.write(json.dumps(startup_receipt("ready"), separators=(",", ":")) + "\n")
+        sys.stdout.flush()
         while True:
             # Bound allocation, not just the check after an unbounded read.
             line = await asyncio.to_thread(sys.stdin.buffer.readline, 4097)

@@ -198,6 +198,7 @@ def application_migrations(*, lineage: str = "main") -> tuple[SchemaMigration, .
         (75, "checked_cascade_predispatch_schema"),
         (76, "reasoning_parallel_fork_schema"),
         (77, "adjudication_role_schema"),
+        (78, "synthesis_role_schema"),
     ):
         module = import_module(f"potbot.persistence.{module_name}")
         migrations.append(
@@ -216,7 +217,7 @@ def migrations_for_history(applied: Sequence[Mapping[str, Any]]) -> tuple[Schema
     """Join both published pre-Phase-4 histories without rewriting either ledger.
 
     GitHub shipped SYN as revision 6 while the Phase 3 ZIP independently shipped
-    repository/semantic/execution revisions 6–8. Each known history reaches the
+    repository/semantic/execution revisions 6â€“8. Each known history reaches the
     same schema at revision 9. The caller still checks every original checksum.
     """
     legacy = len(applied) >= 6 and applied[5].get("name") == "repository_schema"
