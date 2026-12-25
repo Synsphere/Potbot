@@ -383,12 +383,12 @@
     },
     {
       "path": "docs/home-browser-evidence.md",
-      "sha256": "67f90a34afdf2a20b895631ae22176d09dc6bffde375012b10b14a9d0e6764fb",
-      "bytes": 6112,
+      "sha256": "0403ac8369c3c766316a2cf65b3f8e5a6fd6bbb4d843b4f0669ddb876594221d",
+      "bytes": 7079,
       "kind": "narrative_text",
-      "text_sha256": "67f90a34afdf2a20b895631ae22176d09dc6bffde375012b10b14a9d0e6764fb",
-      "characters": 6106,
-      "lines": 103,
+      "text_sha256": "0403ac8369c3c766316a2cf65b3f8e5a6fd6bbb4d843b4f0669ddb876594221d",
+      "characters": 7073,
+      "lines": 117,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38312,7 +38312,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "907110c8f2a0dbe8c699d4301e2d9285642627b4cfc8afa540a81fe3affcaa9d",
+  "review_sha256": "8090afec8f14740061528ed4e659fbc8f9806121ac1399cbb6f560b4cf965d46",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -113183,8 +113183,8 @@
     },
     {
       "source": "docs/home-browser-evidence.md",
-      "locator": "line:97-103",
-      "sha256": "2f096fe71c457eabc8caa520b2992d372471524e6f7a532286a1c8ea39d12e44",
+      "locator": "line:97-104",
+      "sha256": "7c690fe3016720f339bd8b982e57cb838cb326f2a5891a68e733b6a895bd075b",
       "excerpt": "## Evidence boundary\n\nUnit tests run a real private HTTP route, actual supervisor/lease coordinator and\nscripted worker; the integration test uses real PostgreS",
       "review_families": [
         "browser",
@@ -113192,7 +113192,23 @@
         "journal",
         "identity",
         "artifacts",
-        "tool-schema"
+        "tool-schema",
+        "sandbox"
+      ]
+    },
+    {
+      "source": "docs/home-browser-evidence.md",
+      "locator": "line:105-117",
+      "sha256": "e984e1b9ff66d35f3f263650e12d46c0de40253e0ecaa1835024340c32bd6c2b",
+      "excerpt": "## Managed Chromium memory envelope\n\nThe managed, audited browser launch separates 96 GiB of bounded nonresident\nvirtual-address reservations from 2 GiB of cgro",
+      "review_families": [
+        "browser",
+        "reasoning",
+        "journal",
+        "identity",
+        "artifacts",
+        "tool-schema",
+        "sandbox"
       ]
     },
     {
@@ -132016,8 +132032,8 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_scope",
-          "sha256": "94a517310e6f944469e7049f651f43289aac0054a9f3ccba3cd117fb46b751eb",
-          "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement."
+          "sha256": "4e1cd8c7d46861551e502091e2869c70cca83c84ba7738d4d890df95a54a4c09",
+          "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement.; exact previous blob at b23a033 compared to current named AST (changed and reviewed). This is source evidence, not live runtime certification."
         },
         {
           "path": "src/potbot/tools/isolation.py",
@@ -132034,8 +132050,14 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_validate_worker",
-          "sha256": "94a517310e6f944469e7049f651f43289aac0054a9f3ccba3cd117fb46b751eb",
-          "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification."
+          "sha256": "4e1cd8c7d46861551e502091e2869c70cca83c84ba7738d4d890df95a54a4c09",
+          "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification.; exact previous blob at b23a033 compared to current named AST (unchanged). This is source evidence, not live runtime certification."
+        },
+        {
+          "path": "src/potbot/tools/browser_memory_limits.py",
+          "symbol": "enforce_browser_memory",
+          "sha256": "d2c46587e2a77939d58a2499eb5c203396b1387b2dc08a921ebb41396d119774",
+          "basis": "Actual WSL disposable cgroup enforced 2 GiB resident cap and zero swap, and separate 32 GiB PROT_NONE reservation succeeded; no full browser certification."
         }
       ],
       "tests": [
@@ -132227,6 +132249,12 @@
           "symbol": "test_guest_and_descendants_drop_host_and_previous_run_settings",
           "sha256": "30c6bb2ec8d23c58d47a3904cdfc00126330dbbccf73d90a1423d23da9835ea3",
           "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification."
+        },
+        {
+          "path": "tests/unit/test_browser_memory_limits.py",
+          "symbol": "test_only_fixed_browser_command_gets_expanded_virtual_limit",
+          "sha256": "ff78db25d58691cbdd0e8873ebee1e8c677c109fdc2e5880a64977c9c5769369",
+          "basis": "Portable test executed; Linux root cap independently checked with a disposable real cgroup."
         }
       ],
       "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result. Native work requires independent proof of a dedicated, provisioned remote workspace. Local processes require isolation before dispatch.",
@@ -134069,9 +134097,9 @@
         {
           "path": "src/potbot/persistence/artifacts.py",
           "symbol": "LocalArtifactBackend",
-          "sha256": "e74f2e80fd64f1b02c9ac14ac823a95290d6174c8ae7e9eb5abad332eba7509c",
+          "sha256": "4f226c85e6863c27086365b48f144b7c4430daf2b17f59a5429fb0857b160bdf",
           "symbol_sha256": "5c47359674750919d1b1735545ec15c3783e9b8a8e49fb24046f389b92363df5",
-          "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior. U04-T follow-on: Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior."
+          "basis": "Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior. U04-T follow-on: Existing verified artifact owner permits explicit no-create metadata reads without changing default behavior.; exact previous blob at b23a033 compared to current named AST (changed and reviewed). This is source evidence, not live runtime certification."
         },
         {
           "path": "src/potbot/controller/research_external.py",
@@ -134086,6 +134114,12 @@
           "sha256": "3892dfee20524d9737e3ebf0b1fa0fd25b052cfe98c2110ba75a861268b02f6d",
           "symbol_sha256": "780493136aa8bbe7491d244de40af7a32d4ac52c97db5ffefe378f4c809e610a",
           "basis": "Uses existing immutable artifacts and evidence events for independently verified citations and historical comparison reports."
+        },
+        {
+          "path": "src/potbot/persistence/windows_artifact_write.py",
+          "symbol": "publish_immutable",
+          "sha256": "5169a0ede90ae4a3d6e7890603ee6f0c36dcd074473b2c05fa74413c1282c79d",
+          "basis": "Actual Windows local NTFS native directory-handle-relative publication, no replacement, flushed and full digest readback; unsupported or redirected backing fails closed."
         }
       ],
       "tests": [
@@ -134104,8 +134138,8 @@
         {
           "path": "tests/unit/test_artifact_ranges.py",
           "symbol": "test_operator_pages_are_explicit_and_default_native_range_limit_is_unchanged",
-          "sha256": "837c81e823ba51ed24b3db2b2367e2a984ee3e149e9bb0b3c5a806c38aa4c61e",
-          "basis": "Default 8 KiB contract retained; explicit bounded operator pages use the same full-object tamper verifier"
+          "sha256": "8c67f37005a1eae0650b36ac79d8dd4a37bc299e3d471a504e7405f299a0c018",
+          "basis": "Default 8 KiB contract retained; explicit bounded operator pages use the same full-object tamper verifier; exact previous blob at b23a033 compared to current named AST (changed and reviewed). This is source evidence, not live runtime certification."
         },
         {
           "path": "tests/unit/test_operation_result_download.py",
@@ -134175,6 +134209,12 @@
           "sha256": "f1718b0c0c59a2a5c9069b240a5a628aed552c5ec819c81c9e380e5a89afc01e",
           "symbol_sha256": "3bedfca64e8152a7cd5bb448f3c51bd864fd63d0eb3c54740d1a7a45a9db41e0",
           "basis": "Incomplete or modified source evidence cannot produce a positive citation."
+        },
+        {
+          "path": "tests/unit/test_windows_artifact_write.py",
+          "symbol": "test_native_publish_empty_large_and_concurrent_idempotent",
+          "sha256": "bc0a0428e46b645d8c3aa62c6b82b5c0fbf743615df9f6d25cf7797751f52f86",
+          "basis": "Executed on Dragon local NTFS in 83 passing focused tests, 3 POSIX-only chunk test skips; no live browser Cog certification."
         }
       ],
       "assessment": "Bounded range and resumable upload Cogs have actual PostgreSQL feature acceptance. That does not qualify general network streaming, persistent garbage collection or every external storage provider. U04-E adds owned native result previews and complete digest-verified downloads, using an explicit bounded 256 KiB range option with the existing whole-object verifier. U04-T follow-on: reuses content-verified Syn source and result artifacts with explicit configured storage roots, bounded range reads and complete digest verification. T05-A follow-on: retains raw sources, deterministic extractions, signed completion receipts and comparison reports through the existing immutable ArtifactStore and evidence-event owner.",
@@ -135137,8 +135177,8 @@
         {
           "path": "src/potbot/controller/reasoning_route_report.py",
           "symbol": "reasoning_routes",
-          "sha256": "adc2630273c91e6b208e92a50f931b51e7eb2d27bda5154bf80408318a685e01",
-          "basis": "One scoped read explains the stage identities, available alternatives and selection evidence at plan start.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Narrowed qualification dictionary only after the existing strict shape check; all report validation retained."
+          "sha256": "f0142966dfa5da3af45104ec562c223c05084aa507e747500dbb25673569eab5",
+          "basis": "One scoped read explains the stage identities, available alternatives and selection evidence at plan start.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Narrowed qualification dictionary only after the existing strict shape check; all report validation retained.; exact previous blob at 4cbe623 compared to current named AST (unchanged). This is source evidence, not live runtime certification."
         }
       ],
       "tests": [
@@ -135277,8 +135317,8 @@
         {
           "path": "tests/unit/test_reasoning_route_report.py",
           "symbol": "test_owned_stage_choices_preserve_declared_order_and_withhold_raw_data",
-          "sha256": "8f1a39e7816bf784049e3a00bdaa53f0287b4dcb2fa6af0dcef1988200baea70",
-          "basis": "Retains operator order and separates held or canary-only options without reproducing the raw decision.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "b476d7c2887c775213f2bfbc148529210a754d1d264628eb7c4567e37922be56",
+          "basis": "Retains operator order and separates held or canary-only options without reproducing the raw decision.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance.; exact previous blob at 4cbe623 compared to current named AST (unchanged). This is source evidence, not live runtime certification."
         },
         {
           "path": "tests/integration/test_ongoing_step_selection.py",
@@ -136160,6 +136200,12 @@
           "symbol": "_probe_wsl_database",
           "sha256": "a3358fe55734b885e5081128800b8b120e79f510248abea1e8063979992a01b8",
           "basis": "A bounded guest process timeout can restart the bridge; rejected login remains terminal. Source identity renewed at the local storage and startup resilience baseline. Dev30 reviewed source tracks the release work and retains the stated qualification scope. The managed Windows startup verifies owned WSL stop state before admitting local Xpra lease recovery; no live qualification is inferred."
+        },
+        {
+          "path": "src/potbot/tools/xpra_app_sessions.py",
+          "symbol": "start",
+          "sha256": "6b2545e87aaecea9df680e1565b40f37199f16ea998c5c57c102a82e01d7d469",
+          "basis": "Reviewed supervised fixed recipe path requires the pinned scoped audit before expanded nonresident address allowance."
         }
       ],
       "tests": [
@@ -136172,8 +136218,8 @@
         {
           "path": "tests/unit/test_browser_worker_hardening.py",
           "symbol": "test_pointer_and_cdp_reject_nonfinite_or_non_numeric_wheel_deltas",
-          "sha256": "43bde01b07d537193aba36957724a25a2d7473472d3292d4c93e476d6d257c84",
-          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran."
+          "sha256": "38dda32a8c61f35c531a562bffa042fb25aee22612d28cfd2b5b6310046ee145",
+          "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran.; exact previous blob at 936c95f compared to current named AST (unchanged). This is source evidence, not live runtime certification."
         },
         {
           "path": "tests/unit/test_syn_browser_route.py",
@@ -136596,8 +136642,8 @@
         {
           "path": "tests/unit/test_reasoning_route_report.py",
           "symbol": "test_private_http_and_cli_read_the_same_report_without_advancing",
-          "sha256": "8f1a39e7816bf784049e3a00bdaa53f0287b4dcb2fa6af0dcef1988200baea70",
-          "basis": "The API and CLI return identical saved evidence and reject access outside the run owner scope.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "b476d7c2887c775213f2bfbc148529210a754d1d264628eb7c4567e37922be56",
+          "basis": "The API and CLI return identical saved evidence and reject access outside the run owner scope.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance.; exact previous blob at 4cbe623 compared to current named AST (unchanged). This is source evidence, not live runtime certification."
         }
       ],
       "assessment": "Workspace/orb/panels, durable chat records, preferences/transfers and Xpra integration have foundations. Durable saved chat is not durable background inference; PTY reconnect, history/graph push and every-agent load remain incomplete. U04-E adds the complete operation form/check/launch/monitor/cancel/result workflow, retained uncertain-mutation identities and scoped late-response fences. U04-A adds a complete /skills acquisition/review/install/activation/resource/update/rollback/disable/revoke workshop with scoped durable mutation recovery. U04-X follow-on: adds the complete /setup/tools source/review/build/test/promotion/repin/postflight/rollback/recovery workflow, preserving legacy tested approvals and exact scoped uncertain-request journals. U04-D follow-on: adds /discover search, source/publisher decisions, exact review and bounded host-measurement monitoring with stable scoped uncertain-request recovery. Handoff links select the exact existing package or tool operation and do not automatically install, activate or execute it. U04-M follow-on: adds /discover/mcp for current binding review, tools/resources/templates/prompts inspection, exact reference copy, explicit queued reconciliation, monitoring and enable/disable/revoke/cancel decisions with scoped uncertain-response recovery. U04-Q follow-on: adds /discover/mcp/qualification for scoped suite/case review, exact request/control/cancel decisions, bounded GET monitoring, explicit identical-request recovery and current versus historical task report inspection. U04-S follow-on: adds /discover/tasks for explicit context review, typed constraints, lexical/pending hybrid requests, explained shortlists/exclusions, progressive inspection and exact reviewed selections/cancellation. U04-T follow-on: adds a selection-bound /tools workbench with explicit check then launch, exact job resume, independent verification, fixed BFF routes and stable-key recovery. T05-A follow-on: adds /research from task/need creation through reviewed action and disclosure admission, exact run resume, source inspection, citation verification and historical comparison readback. T05-B/R7.1 follow-on: Displays all specialist source metadata and lineage under the existing research workflow, accepts the actual PostgreSQL/HTTP fixture, and retains the safe reasoning graph projection for interrupted runs. CFG01 follow-on adds /settings, seven revisioned preference controls, workspace-scoped inventories and swarm request review while retaining the active Home context. CFG02 adds native Qt settings, preferences, model/tool inventories and swarm grant review directly over existing APIs, independent of Next.js. December incremental review: checked-route selector can be injected and operator-facing role choices remain scoped; independent live UI and deployment validation still required.",

@@ -101,3 +101,17 @@ scripted worker; the integration test uses real PostgreSQL, sealed Cog journal,
 ACT→grant→Home graph→OBSERVE with synthetic worker and model. Neither fixture proves
 live Chromium, the signed image, WSL custody, navigation egress or GPU inference.
 Live operator acceptance remains separate.
+
+## Managed Chromium memory envelope
+
+The managed, audited browser launch separates 96 GiB of bounded nonresident
+virtual-address reservations from 2 GiB of cgroup-accounted physical memory
+and zero swap. Chromium PartitionAlloc needs large PROT_NONE reservations even
+when actual memory use is small. The root scoped launcher sets and reads back
+both memory limits on the empty, pinned leaf before executing the exact
+approved browser recipe; a missing controller, populated leaf, mismatched
+recipe, or unsuccessful limit fails closed. The existing 2 GiB address-space
+limit remains unchanged for terminals and other workers. Network, mount,
+seccomp, identity, and audit fences remain unchanged.
+
+Windows Home evidence publication uses checked local NTFS directory handles, an exclusive pending object, flushed atomic no-replace publication and independent full readback. Network shares and reparse traversal fail closed; unsupported chunk upload remains unchanged.

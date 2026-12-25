@@ -1,5 +1,6 @@
 """Filesystem artifact identity, atomic publication, and containment tests."""
 
+import os
 from dataclasses import replace
 from pathlib import Path
 from uuid import uuid4
@@ -48,10 +49,20 @@ def test_symlinked_scope_directory_cannot_escape(tmp_path: Path) -> None:
     outside.mkdir()
     backend = LocalArtifactBackend(tmp_path / "objects")
     workspace = uuid4()
-    (backend.root / str(workspace)).symlink_to(outside, target_is_directory=True)
-    with pytest.raises(ArtifactIntegrityError):
-        backend.publish(workspace, b"secret")
-    assert list(outside.iterdir()) == []
+    link = backend.root / str(workspace)
+    if os.name == "nt":
+        from tests.unit.test_windows_artifact_write import _junction
+
+        _junction(link, outside)
+    else:
+        link.symlink_to(outside, target_is_directory=True)
+    try:
+        with pytest.raises(ArtifactIntegrityError):
+            backend.publish(workspace, b"secret")
+        assert list(outside.iterdir()) == []
+    finally:
+        if os.name == "nt":
+            link.rmdir()
 
 
 def test_interrupted_publication_never_exposes_a_complete_object(
@@ -62,7 +73,10 @@ def test_interrupted_publication_never_exposes_a_complete_object(
     def fail(*args: object, **kwargs: object) -> None:
         raise OSError("fixture publication failure")
 
-    monkeypatch.setattr("potbot.persistence.artifacts.os.link", fail)
+    if os.name == "nt":
+        monkeypatch.setattr("potbot.persistence.windows_artifact_write._Native.rename", fail)
+    else:
+        monkeypatch.setattr("potbot.persistence.artifacts.os.link", fail)
     with pytest.raises(ArtifactIntegrityError):
         backend.publish(uuid4(), b"incomplete")
     assert not [path for path in tmp_path.rglob("*") if path.is_file()]

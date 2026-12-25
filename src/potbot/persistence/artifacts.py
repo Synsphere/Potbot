@@ -88,10 +88,18 @@ class LocalArtifactBackend:
         # cap. The operator workbench explicitly opts into larger bounded pages
         # using the same whole-object verifier, with one scan per returned page.
         self.max_range_bytes = max_range_bytes
-        if create_root:
-            self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
-        if self.root.is_symlink() or not self.root.is_dir():
-            raise ArtifactIntegrityError("Artifact root must be a real directory.")
+        if os.name == "nt":
+            from potbot.persistence.windows_artifact_write import ensure_directory
+
+            try:
+                ensure_directory(self.root, create=create_root)
+            except OSError as error:
+                raise ArtifactIntegrityError("Artifact root must be a real directory.") from error
+        else:
+            if create_root:
+                self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
+            if self.root.is_symlink() or not self.root.is_dir():
+                raise ArtifactIntegrityError("Artifact root must be a real directory.")
 
     @staticmethod
     def locator(workspace_id: UUID, digest: str) -> str:
@@ -141,6 +149,11 @@ class LocalArtifactBackend:
         digest = hashlib.sha256(data).hexdigest()
         artifact = PublishedArtifact(digest, len(data), self.locator(workspace_id, digest))
         try:
+            if os.name == "nt":
+                from potbot.persistence.windows_artifact_write import publish_immutable
+
+                publish_immutable(self.root, artifact.locator, data, digest)
+                return artifact
             with self._directory(artifact.locator, create=True) as (directory, filename):
                 temporary = f".pending-{uuid4().hex}"
                 descriptor = os.open(

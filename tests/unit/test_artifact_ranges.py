@@ -113,7 +113,7 @@ def test_uninstalled_metadata_cannot_change_the_range_handler(signature):
 
 
 @pytest.mark.skipif(
-    os.name != "posix", reason="Existing local artifact backend requires POSIX dir_fd/O_NOFOLLOW"
+    os.name not in {"posix", "nt"}, reason="Local artifact backend requires POSIX or native Windows"
 )
 def test_range_reader_hashes_the_whole_file_in_bounded_blocks_and_handles_binary_eof(
     tmp_path, monkeypatch
@@ -155,7 +155,7 @@ def test_range_reader_hashes_the_whole_file_in_bounded_blocks_and_handles_binary
 
 
 @pytest.mark.skipif(
-    os.name != "posix", reason="Existing local artifact backend requires POSIX dir_fd/O_NOFOLLOW"
+    os.name not in {"posix", "nt"}, reason="Local artifact backend requires POSIX or native Windows"
 )
 def test_tampering_outside_the_requested_range_is_rejected_before_return(tmp_path):
     backend = LocalArtifactBackend(tmp_path / "objects")
@@ -169,9 +169,14 @@ def test_tampering_outside_the_requested_range_is_rejected_before_return(tmp_pat
     with pytest.raises(ArtifactIntegrityError, match="digest"):
         backend.read_range(actor, artifact, 0, 32)
     path.unlink()
-    os.mkfifo(path)
-    with pytest.raises(ArtifactIntegrityError, match="file type"):
-        backend.read_range(actor, artifact, 0, 32)
+    if os.name == "posix":
+        os.mkfifo(path)
+        with pytest.raises(ArtifactIntegrityError, match="file type"):
+            backend.read_range(actor, artifact, 0, 32)
+    else:
+        path.mkdir()
+        with pytest.raises(ArtifactIntegrityError):
+            backend.read_range(actor, artifact, 0, 32)
 
 
 @pytest.mark.parametrize("maximum", [0, -1, True, 262145, "8192", None])
@@ -181,7 +186,7 @@ def test_configured_range_limit_rejects_invalid_or_unbounded_values(tmp_path, ma
 
 
 @pytest.mark.skipif(
-    os.name != "posix", reason="Existing local artifact backend requires POSIX dir_fd/O_NOFOLLOW"
+    os.name not in {"posix", "nt"}, reason="Local artifact backend requires POSIX or native Windows"
 )
 def test_operator_pages_are_explicit_and_default_native_range_limit_is_unchanged(tmp_path):
     backend = LocalArtifactBackend(tmp_path / "objects")

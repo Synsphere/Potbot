@@ -431,6 +431,11 @@ def _scope(
                 _validate_worker(request, fds)
                 if _cgroup_identity(leaf) != identity:
                     raise CapabilityUnavailableError("Scoped worker cgroup changed before exec")
+                from potbot.tools.browser_memory_limits import enforce_browser_memory
+
+                # The privileged controller enforces the resident/swap ceiling
+                # before the child can enter the cgroup or reserve virtual memory.
+                enforce_browser_memory(cgroup_fd, tuple(request["argv"]))
                 spec = os.memfd_create("potbot-worker-command", os.MFD_CLOEXEC)
                 descriptors.callback(os.close, spec)
                 with os.fdopen(os.dup(spec), "wb") as writer:

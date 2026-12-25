@@ -750,6 +750,17 @@ class XpraApplicationSupervisor:
                         else self.backend.prepare(argv=self.recipes[kind].argv, status_fd=write_fd)
                     )
                 require_isolated_launch(launch, self.recipes[kind].argv, write_fd, shared=True)
+                expanded_browser_memory = (
+                    controlled_browser and getattr(self.backend, "scoped_worker", False) is True
+                )
+                if expanded_browser_memory:
+                    if self.gui_audit_factory is None:
+                        raise CapabilityUnavailableError(
+                            "Browser physical-memory fencing is required"
+                        )
+                    from potbot.tools.browser_memory_limits import browser_virtual_launch
+
+                    launch = browser_virtual_launch(launch, self.recipes[kind].argv)
                 argv = launch.argv
                 launch_fds = launch.pass_fds
                 if self.gui_audit_factory is not None:
@@ -764,6 +775,10 @@ class XpraApplicationSupervisor:
                         )
                     else:
                         audit = self.gui_audit_factory(launch.identity, session_id)
+                    if expanded_browser_memory and audit.scoped_cgroup is None:
+                        raise CapabilityUnavailableError(
+                            "Browser needs the privileged scoped cgroup"
+                        )
                     # Transfer the sandbox status FD through the scoped monitor.
                     argv = audit.command(argv, pass_fds=launch_fds)
                     launch_fds = (*launch_fds, *audit.launch_fds)
