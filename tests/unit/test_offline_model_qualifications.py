@@ -19,7 +19,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.records = load_catalogue()
 
     def test_bundled_scoped_records_without_installation(self):
-        self.assertEqual(len(self.records), 52)
+        self.assertEqual(len(self.records), 54)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -75,6 +75,8 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("failure_recovery", "complex", 52),
                 ("tool_invocation", "complex", 52),
                 ("failure_recovery", "standard", 109),
+                ("evidence_verification", "standard", 109),
+                ("context_memory_management", "standard", 110),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -184,7 +186,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 52)
+        self.assertEqual(len(result["entries"]), 54)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -500,8 +502,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_expanded_coverage_is_audit_only_and_counts_vision_cells_once(self):
         matrix = coverage(self.records, expanded=True)
         self.assertEqual(matrix["cell_count"], 90)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 41)
-        self.assertEqual(matrix["gaps"], 49)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 43)
+        self.assertEqual(matrix["gaps"], 47)
         self.assertEqual(coverage([], expanded=True)["gaps"], 90)
         vision = [c for c in matrix["cells"] if c["role"] in {"ocr_text", "ocr_spatial"}]
         self.assertEqual(len(vision), 6)
@@ -512,7 +514,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 for c in vision
             )
         )
-        self.assertEqual(len(coverage(self.records)["unmapped_qualifications"]), 13)
+        self.assertEqual(len(coverage(self.records)["unmapped_qualifications"]), 15)
         self.assertFalse(matrix["unmapped_qualifications"])
 
     def test_recovery_v6_is_only_difficult_scoped_offline_evidence(self):
@@ -530,6 +532,10 @@ class OfflineQualificationsTests(unittest.TestCase):
         ]
         self.assertEqual(
             {c["difficulty"]: c["status"] for c in cells},
-            {"simple": "gap", "standard": "scoped_offline_qualification", "complex": "scoped_offline_qualification"},
+            {
+                "simple": "gap",
+                "standard": "scoped_offline_qualification",
+                "complex": "scoped_offline_qualification",
+            },
         )
         self.assertTrue(all(c["live_admission"] == "separate_required" for c in cells))

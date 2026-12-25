@@ -377,3 +377,11 @@ stopped at the second miss (minimum 52/53). Run 417 preserves the settled
 8-request prefix from run 415 and resumes only undispatched cases after the
 resource guard, with paired journals and exact placement and admission receipts.
 No promotion; neither actual external action nor general tool invocation was qualified.
+
+### Medium typed evidence verification (Qwen3.5 4B)
+
+The full-GPU native non-thinking profile achieved 11/12 screening and 109/110 independent holdout, Wilson lower bound 95.0294%. The same frozen descriptions yielded Qwen3.5 2B 9/12 screening. This qualifies only the exact synthetic four-way typed current-source provenance classification; not verification of raw sources, tool authority or unrestricted evidence reasoning. The expanded audit matrix is now 42/90 cells, 53 scoped configurations; live admission remains separate.
+
+### Medium advisory context-memory triage (cloud-trained specialist)
+
+V1 scored 104/110 (one unsafe false durable interpretation) and did not qualify. V2 used 302 unique retired-development and newly authored contrastive training examples, with a truly fresh family-disjoint 12/12 screen and 110/110 holdout (96.6256% Wilson lower bound). Independent numeric replay reproduced every result, including zero exclusion or current-task-only predictions misclassified as durable. This is exact advisory classification of synthetic short notes, not authorization to store or access memory. The expanded matrix is now 43/90, 54 scoped configurations, with live admission separate. Apply the additive cloud evidence archive patch alongside the catalogue increment so its exact source hashes are available.

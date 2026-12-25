@@ -36,7 +36,7 @@ def fixture(tmp_path):
     )
     with sqlite3.connect(ledger) as c:
         c.executescript(
-            "CREATE TABLE workspace_image_pins(workspace_id,digest,build_commit,platform,revision,qualification_sha256,rootfs_path); CREATE TABLE leases(workspace_id,state)"
+            "CREATE TABLE workspace_image_pins(workspace_id,digest,build_commit,platform,revision,qualification_sha256,rootfs_path); CREATE TABLE leases(workspace_id,state,operation)"
         )
         c.execute(
             "INSERT INTO workspace_image_pins VALUES(?,?,?,?,?,?,?)",
@@ -71,11 +71,46 @@ def test_planner_reports_only_preflight_and_retains_rollback(fixture):
 def test_held_lease_is_not_expired_or_reconciled(fixture, held):
     paths, *_ = fixture
     with sqlite3.connect(paths.controller_ledger) as c:
-        c.execute("INSERT INTO leases VALUES(?,?)", (str(paths.workspace_id), held))
+        c.execute("INSERT INTO leases VALUES(?,?,?)", (str(paths.workspace_id), held, "xpra.apps"))
     before = paths.controller_ledger.read_bytes()
     result = plan(fixture)
     assert "workspace_jobs_or_leases_held" in result["blockers"]
     assert result["held_lease_counts"][held] == 1
+    assert result["held_lease_kinds"]["xpra"][held] == 1
+    assert result["lease_recovery_paths"] == [
+        "verified_owned_potbot_stop_then_start_for_xpra_recovery"
+    ]
+    assert result["lease_recovery_authorized"] is False
+    assert paths.controller_ledger.read_bytes() == before
+
+
+def test_mixed_held_leases_need_distinct_recovery_and_do_not_expose_operation(fixture):
+    paths, *_ = fixture
+    with sqlite3.connect(paths.controller_ledger) as c:
+        c.executemany(
+            "INSERT INTO leases VALUES(?,?,?)",
+            [
+                (str(paths.workspace_id), "indeterminate", "xpra.apps"),
+                (str(paths.workspace_id), "indeterminate", "private-operation"),
+                (str(uuid4()), "active", "xpra.apps"),
+                (str(paths.workspace_id), "completed", "xpra.apps"),
+            ],
+        )
+    before = paths.controller_ledger.read_bytes()
+    result = plan(fixture, active_jobs=1, host_free_bytes=5 * GIB + 1)
+    assert result["held_lease_counts"] == {"active": 0, "indeterminate": 2}
+    assert result["held_lease_kinds"] == {
+        "xpra": {"active": 0, "indeterminate": 1},
+        "other": {"active": 0, "indeterminate": 1},
+    }
+    assert result["lease_recovery_paths"] == [
+        "wait_for_or_reconcile_workspace_jobs",
+        "verified_owned_potbot_stop_then_start_for_xpra_recovery",
+        "trusted_operator_review_non_xpra_lease_outcomes",
+    ]
+    assert "private-operation" not in str(result)
+    assert result["storage"]["estimated_headroom_bytes"] == 1
+    assert result["lease_recovery_authorized"] is False
     assert paths.controller_ledger.read_bytes() == before
 
 

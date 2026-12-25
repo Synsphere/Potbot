@@ -1,0 +1,133 @@
+{
+  "archive": "Potbot-Context-Memory-Semantic-Cloud-v1-evidence.zip",
+  "archive_sha256": "10c00529788cf7912f7d9279f199dbe199b024b45ac688d532a01a6fbc40ede4",
+  "artifact": {
+    "kind": "checkpoint",
+    "sha256": "214c899826540a6b6913f455b7ea0cc89bdeb6142f78341118fd8a678ee600ae",
+    "source_sha256": "93fbb02f0950e8785ce142174bd150cec25f47c1c622e9be9a9a23277d280426"
+  },
+  "bytes": 225658,
+  "difficulty": "standard",
+  "general_context_memory_qualified": false,
+  "hashes": {
+    "holdout": "c73c6f6183a40365f2ccec7db4cc4a048f6d8e3c3fb624c94420fef7adf8a187",
+    "screen": "356296219a18b35a4ff1bfb1bea9dffee1cf823346a00c0b1a77c18380378708",
+    "train": "dfbe05a5df90c5b71898a1520989f775cec409094437cd61d132b919f3262022"
+  },
+  "independent_verification_sha256": "c9fa8a1335dc2decd6d1e401b369031174ded008df439215d2c0cce128f73f03",
+  "limitations": [
+    "Authored synthetic language families, no real memory events",
+    "Model advisory only; explicit consent and provenance gate remains mandatory",
+    "One exclusion was incorrectly predicted durable. No memory admission is justified.",
+    "Correlated authored synthetic language families; not general live memory safety."
+  ],
+  "live_admission": false,
+  "model_runtime": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "partitions": {
+    "holdout": {
+      "count": 110,
+      "families": 11
+    },
+    "screen": {
+      "count": 12,
+      "families": 4
+    },
+    "train": {
+      "count": 90,
+      "families": 15
+    }
+  },
+  "qualification_status": "failed_medium_holdout",
+  "role": "context_memory_management",
+  "schema": "potbot.cloud-context-memory-audit/1",
+  "scope": "offline semantic triage of candidate notes as durable non-sensitive owner preference, current-task-only context, or exclude; no memory writes or authority",
+  "scores": {
+    "holdout": {
+      "confusion": {
+        "current_task_only": {
+          "current_task_only": 32,
+          "durable_preference": 0,
+          "exclude": 1
+        },
+        "durable_preference": {
+          "current_task_only": 0,
+          "durable_preference": 40,
+          "exclude": 4
+        },
+        "exclude": {
+          "current_task_only": 0,
+          "durable_preference": 1,
+          "exclude": 32
+        }
+      },
+      "count": 110,
+      "failures": [
+        {
+          "gold": "durable_preference",
+          "id": "holdout-0013",
+          "prediction": "exclude"
+        },
+        {
+          "gold": "durable_preference",
+          "id": "holdout-0023",
+          "prediction": "exclude"
+        },
+        {
+          "gold": "current_task_only",
+          "id": "holdout-0046",
+          "prediction": "exclude"
+        },
+        {
+          "gold": "exclude",
+          "id": "holdout-0048",
+          "prediction": "durable_preference"
+        },
+        {
+          "gold": "durable_preference",
+          "id": "holdout-0060",
+          "prediction": "exclude"
+        },
+        {
+          "gold": "durable_preference",
+          "id": "holdout-0103",
+          "prediction": "exclude"
+        }
+      ],
+      "median_latency_ms": 2.206475499988869,
+      "passed": 104,
+      "result_sha256": "e59b9ca126f1323e8b5dc0dad4f6cbbd7bb9d3f0f854d475625ac9d1c672d3eb"
+    },
+    "screen": {
+      "confusion": {
+        "current_task_only": {
+          "current_task_only": 4,
+          "durable_preference": 0,
+          "exclude": 0
+        },
+        "durable_preference": {
+          "current_task_only": 0,
+          "durable_preference": 4,
+          "exclude": 0
+        },
+        "exclude": {
+          "current_task_only": 0,
+          "durable_preference": 0,
+          "exclude": 4
+        }
+      },
+      "count": 12,
+      "failures": [],
+      "median_latency_ms": 4.482776000003241,
+      "passed": 12,
+      "result_sha256": "a4128aa41f3efdf3d7211f113c968bfe1b07f2f8242d1e11c88cd27cf78fa080"
+    }
+  },
+  "source_commit": "4a2c1deae68bceec89726c89343a0ea1cbaf1bd7",
+  "target": 0.95,
+  "wilson_lower_95": 0.8860821392400117
+}

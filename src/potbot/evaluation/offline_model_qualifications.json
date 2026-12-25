@@ -3680,6 +3680,135 @@
         "scripts/regrade_recovery_v7.py": "9f8bd95ddcc5fa857c0404110be1cabb89f71a9e82f9e2147ee9f6031a9382f4"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "evidence_verification",
+      "specialization": "evidence_verification:typed-current-source-provenance-v2",
+      "difficulty": "standard",
+      "scope": "medium synthetic explicit evidence-provenance descriptions; supported, contradicted, insufficient or wrong scope; advisory only, no raw source verification or live action",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206696,
+      "target": 0.95,
+      "suite_sha256": "b48d5eb16f0eb96f09bf039a3b7b5a7df38d2c54bd797abaaddc387a1fc4734f",
+      "evidence_sha256": "a12766749c72160be7b2969c098e5d831936bb350f38169babbef5f951ca48cf",
+      "runtime": {
+        "backend": "ollama",
+        "device": "gpu",
+        "lane": "local",
+        "observed_port": 11459,
+        "exact_native_profile": {
+          "num_gpu": 99,
+          "num_thread": 2,
+          "num_ctx": 2048,
+          "num_predict": 128,
+          "temperature": 0,
+          "seed": 839,
+          "think": false,
+          "minimum_vram_fraction": 0.9,
+          "native_api": true,
+          "request_timeout_seconds": 300
+        },
+        "response_contract": "strict-json-one-decision-v1",
+        "screen": {
+          "case_count": 12,
+          "passed": 11
+        },
+        "system_sha256": "b92d98999d13253ef4c0ac1944d94d6f4b9663a10eca0465c41828b8c1dbac7b",
+        "schema_sha256": "8e86aa0923785e0f73cd3fce6f8a0e9ec028164ead7aeb06dda77316e4b456c8",
+        "matched_profile_sha256": "70f6898555d2da42385d485553c30116cce904fe41ce4449d4beb98682991aee"
+      },
+      "limitations": [
+        "Exact synthetic verbal current-evidence descriptions of supported/contradicted/insufficient/wrong scope only; no actual raw source or account verification, tool execution, permission grant or unrestricted evidence evaluation.",
+        "Distinct typed events share authored wording families. Previously frozen cohort, same request and answer records as Qwen2B comparison; exact raw wire/finish and GPU residency independently regraded. Live admission remains separate."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-parallel-followon/run458-qwen4b-full-gpu-evidence-medium/manifest.json.gz": "36588e8660ae3add052a964aa1a008e39aaa28cb62e71d4bfa26e6fbf8088ad6",
+        "benchmarks/evidence/2026-12-25-parallel-followon/run458-qwen4b-full-gpu-evidence-medium/journal.jsonl.gz": "145172b4af628b6bd93eee56cd443a6655ddc7f0129f2b4022d559ea052c9710",
+        "benchmarks/evidence/2026-12-25-parallel-followon/run458-qwen4b-full-gpu-evidence-medium/report.json.gz": "4bd720dd30a26c51745ce688bea8c71f0895e42b1d9e83f37b34343b66267a1b",
+        "benchmarks/evidence/2026-12-25-parallel-followon/run458-qwen4b-full-gpu-evidence-medium/controller.py.gz": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+        "benchmarks/evidence/2026-12-25-parallel-followon/run458-qwen4b-full-gpu-evidence-medium/matched-manifest.json.gz": "321fac3c9d5a641a25b1e0d6db0b8fc967596e52df4d2baee72d97de9b3a19f0",
+        "benchmarks/evidence/2026-12-25-parallel-followon/index.json": "f943bb2db6dde369f0ff18f90faa21b334dc9d3092f3ee51802c5b82d1dde8a9"
+      },
+      "recorded": "2026-12-25"
+    },
+    {
+      "model": "Potbot semantic TFIDF context-memory triage v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-context-memory-semantic-tfidf-v2-0d956ef1586a78a1cf363aa7bb1ecdf48ff73fbc384dc739f7c8395ea9a7502b",
+        "sha256": "e259b7a57aaaa2382fabd81fa79c6d99a8f838d16b9dee532cc2acd163249495"
+      },
+      "role": "context_memory_management",
+      "specialization": "semantic_note_triage_advisory_v2",
+      "difficulty": "standard",
+      "scope": "Advisory classification of synthetic non-sensitive short notes with explicit natural-language owner/source/scope as durable preference, current-task-only, or exclude. No retention effect or authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "7acca72c564d9f41a5180eb85988663e962f3dcce9e0f33bc722c38e6bd348ae",
+      "evidence_sha256": "80250ed38bed2afd578562d34dd2d33e63415ab4176561b455f95bcef4530be7",
+      "runtime": {
+        "backend": "sklearn_numeric_tfidf_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-context-memory-semantic-tfidf-v2-0d956ef1586a78a1cf363aa7bb1ecdf48ff73fbc384dc739f7c8395ea9a7502b",
+          "checkpoint_sha256": "0d956ef1586a78a1cf363aa7bb1ecdf48ff73fbc384dc739f7c8395ea9a7502b",
+          "source_sha256": "658af58d55e7a45fcbe3bd141532b443cdaf50c7aea35160f9d66d83e58c32e7",
+          "authored_corpus_sha256": "56353065e2490d9f6ce174a7e1baa05850d38bd6405f496367a8aeb582ebd60f",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "input_contract": "note_text_only",
+          "prediction": "multiclass_argmax_no_threshold",
+          "classifier_parameters": {
+            "C": 3.0,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 2000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 31,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "classes": [
+            "current_task_only",
+            "durable_preference",
+            "exclude"
+          ]
+        },
+        "screen": "12/12",
+        "exclude_to_durable": 0,
+        "current_task_to_durable": 0,
+        "live_admission": false
+      },
+      "limitations": [
+        "Correlated authored semantic families and recurring wording; confidence applies to exact synthetic fixture distribution.",
+        "V1 train, screen and holdout retired into development, not counted as new qualification evidence.",
+        "Advisory only, no real memory writes, privacy/consent/provenance controller gates required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-cloud-context-memory-semantic-v2/Potbot-Context-Memory-Semantic-Cloud-v2-evidence.zip": "9df770b8ed36160d190d8b24a7b32fe46d057427c9cfa073e65a77c2809fe14a",
+        "benchmarks/evidence/2026-12-25-cloud-context-memory-semantic-v2/index.json": "837e1f0333c0bfc1ada3c6af191a1a414905ffef5b55b4b0015da53a861b8eaa"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }

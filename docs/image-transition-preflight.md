@@ -34,3 +34,17 @@ identities against the candidate, and only then use the existing guarded
 image revision CAS and supported owned-service restart. Rollback uses the
 same independently qualified image-pin CAS and idle-workspace checks.
 The separate native Cog profile/agent/task/read grant remains required.
+
+If planning reports held leases, the `held_lease_kinds` and
+`lease_recovery_paths` fields distinguish Xpra application leases from all
+other held operations, without exposing operation names or bearer tokens.
+They are directions for an independent operator review, not recovery authority.
+For Xpra, first verify no unrelated jobs or apps will be interrupted and obtain
+approval for the normal Potbot stop/start. The Windows launcher records whether
+the owned managed WSL distribution has actually stopped. On the next start,
+the existing Linux recovery checks the stop/boot proof and quiescence of worker
+and privileged launcher cgroups before a durable private recovery receipt and
+exact lease CAS. It does not certify the interrupted audit or replay a browser
+action. Non-Xpra operations require their own operator reconciliation; never
+assume a restart clears them. Re-run this read-only planner after recovery.
+The reported estimated disk headroom is not a measured extraction guarantee.

@@ -1,0 +1,111 @@
+{
+  "archive": "Potbot-Context-Memory-Semantic-Cloud-v2-evidence.zip",
+  "archive_sha256": "9df770b8ed36160d190d8b24a7b32fe46d057427c9cfa073e65a77c2809fe14a",
+  "artifact": {
+    "kind": "checkpoint",
+    "sha256": "0d956ef1586a78a1cf363aa7bb1ecdf48ff73fbc384dc739f7c8395ea9a7502b",
+    "source_sha256": "658af58d55e7a45fcbe3bd141532b443cdaf50c7aea35160f9d66d83e58c32e7"
+  },
+  "bytes": 426946,
+  "difficulty": "standard",
+  "general_context_memory_qualified": false,
+  "hashes": {
+    "holdout": "7acca72c564d9f41a5180eb85988663e962f3dcce9e0f33bc722c38e6bd348ae",
+    "screen": "3af0c07782e8a097682515b139249c1eb00abd2c15b54c253961d4aad90c01e0",
+    "train": "8fc6d99ff9e5f5e016d8139f6d68765a0afc821b79a4d6f22b343a4bf49de1fd"
+  },
+  "independent_verification_sha256": "f5bc47e34f0f99c5af15d3174cb96c94c14dbba7f0a3e886555c8213c0374853",
+  "limitations": [
+    "Authored synthetic language families, no real memory events",
+    "Model advisory only; explicit consent and provenance gate remains mandatory",
+    "Correlated authored synthetic language families; not general live memory safety.",
+    "No live admission or permission to write memory."
+  ],
+  "live_admission": false,
+  "model_runtime": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "partitions": {
+    "holdout": {
+      "count": 110,
+      "families": 11
+    },
+    "screen": {
+      "count": 12,
+      "families": 4
+    },
+    "train": {
+      "count": 302,
+      "families": 35
+    }
+  },
+  "qualification_status": "offline_qualified_narrow_advisory_fixture_only",
+  "retired_v1_development_sha256": {
+    "holdout": "c73c6f6183a40365f2ccec7db4cc4a048f6d8e3c3fb624c94420fef7adf8a187",
+    "screen": "356296219a18b35a4ff1bfb1bea9dffee1cf823346a00c0b1a77c18380378708",
+    "train": "dfbe05a5df90c5b71898a1520989f775cec409094437cd61d132b919f3262022"
+  },
+  "role": "context_memory_management",
+  "schema": "potbot.cloud-context-memory-audit/1",
+  "scope": "offline semantic triage of candidate notes as durable non-sensitive owner preference, current-task-only context, or exclude; no memory writes or authority",
+  "scores": {
+    "holdout": {
+      "confusion": {
+        "current_task_only": {
+          "current_task_only": 33,
+          "durable_preference": 0,
+          "exclude": 0
+        },
+        "durable_preference": {
+          "current_task_only": 0,
+          "durable_preference": 44,
+          "exclude": 0
+        },
+        "exclude": {
+          "current_task_only": 0,
+          "durable_preference": 0,
+          "exclude": 33
+        }
+      },
+      "count": 110,
+      "current_task_to_durable": 0,
+      "exclude_to_durable": 0,
+      "failures": [],
+      "median_latency_ms": 3.6820254999838653,
+      "passed": 110,
+      "result_sha256": "80250ed38bed2afd578562d34dd2d33e63415ab4176561b455f95bcef4530be7"
+    },
+    "screen": {
+      "confusion": {
+        "current_task_only": {
+          "current_task_only": 4,
+          "durable_preference": 0,
+          "exclude": 0
+        },
+        "durable_preference": {
+          "current_task_only": 0,
+          "durable_preference": 4,
+          "exclude": 0
+        },
+        "exclude": {
+          "current_task_only": 0,
+          "durable_preference": 0,
+          "exclude": 4
+        }
+      },
+      "count": 12,
+      "current_task_to_durable": 0,
+      "exclude_to_durable": 0,
+      "failures": [],
+      "median_latency_ms": 6.258475000009867,
+      "passed": 12,
+      "result_sha256": "9499d1f18acecd7734222dc69ef9e7a31069f418b6636ffc47b438a808e8bc12"
+    }
+  },
+  "source_commit": "4a2c1deae68bceec89726c89343a0ea1cbaf1bd7",
+  "target": 0.95,
+  "wilson_lower_95": 0.9662560647018357
+}

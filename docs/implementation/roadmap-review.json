@@ -6390,7 +6390,7 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "a1b5b06d05cd187c17ce3be1223e3004020c9ba3e4e600df49c71bbb6e9dad86",
+          "sha256": "e4dc6911dec13f626ee49fd120e4464716a458ca5f7104306b5db2ef7ee62770",
           "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],
@@ -68900,16 +68900,34 @@
           ]
         },
         {
-          "locator": "line:340-379",
-          "sha256": "186d1d7c04743e49e40fe787993c7a20d6d6e78db60ed0255ce069f6a56f7cc4",
+          "locator": "line:340-380",
+          "sha256": "dde77511be89e3bf31a03bf2b1f6464665f2249260180ad2c663cc587d70ddb1",
           "excerpt": "### Small specialist development (25 December, 17:53 UTC)\n\nThe [retained synthetic evidence](../../benchmarks/evidence/2026-12-25-small-recovery-and-memory-deve",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:381-384",
+          "sha256": "32d7bbbc0be28cf0374cb45e31d0f15cf2707a3b02a78e8f08e534d3d167e69d",
+          "excerpt": "### Medium typed evidence verification (Qwen3.5 4B)\n\nThe full-GPU native non-thinking profile achieved 11/12 screening and 109/110 independent holdout, Wilson l",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:385-387",
+          "sha256": "205dbfb19a33418710c1adde1c2405227ed8231882f882978b3bdcb7796378c8",
+          "excerpt": "### Medium advisory context-memory triage (cloud-trained specialist)\n\nV1 scored 104/110 (one unsafe false durable interpretation) and did not qualify. V2 used 3",
           "families": [
             "evaluation",
             "models"
           ]
         }
       ],
-      "sha256": "8d9a264a48d8738a51f93e5b20dc3e9fa3258ea4b66096af92624de907e63537"
+      "sha256": "b98a184d0087fefcab6d3bbca3cffd869dc32f1f4cd958521e6941008ca34a91"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",
@@ -70416,7 +70434,7 @@
     },
     {
       "path": "docs/image-transition-preflight.md",
-      "sha256": "10a57a931bc5b9995df02d12ff274ed2968b80ee4ea60c917c90ac1c085aff72",
+      "sha256": "cf4f3dd3881b06748a695e9bc8cd0b8b96df0ecaf0ac532906c48aebab9c9950",
       "families": [
         "sandbox",
         "configuration",
@@ -70426,11 +70444,11 @@
         "stage-acceptance"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Read-only signed-image transition preflight; activation and held-lease reconciliation are not performed.",
+      "assessment": "Read-only signed-image transition preflight identifies held Xpra and other leases, conservative disk headroom and supported owned stop/start recovery; activation and held-lease reconciliation are not performed.",
       "narrative": [
         {
-          "locator": "line:1-36",
-          "sha256": "bd64d6affa0eca29da220e473df78fc01201d211bf597a135b78084e5dac1244",
+          "locator": "line:1-50",
+          "sha256": "825aafe3768942ffa50cf9167259e7c7e5fd0e603dd3a1fe25b072107f401775",
           "excerpt": "# Read-only immutable image transition planning\n\nThe current workspace lease ledger binds one immutable image digest per\nworkspace. A same-workspace companion u",
           "families": [
             "sandbox",

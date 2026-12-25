@@ -62,12 +62,23 @@ def observe_transition(
             (str(paths.workspace_id),),
         ).fetchone()
         held = connection.execute(
-            "SELECT state,count(*) AS total FROM leases WHERE workspace_id=? "
-            "AND state IN ('active','indeterminate') GROUP BY state",
+            "SELECT state,CASE WHEN operation='xpra.apps' THEN 'xpra' ELSE 'other' END "
+            "AS kind,count(*) AS total FROM leases WHERE workspace_id=? "
+            "AND state IN ('active','indeterminate') GROUP BY state,kind",
             (str(paths.workspace_id),),
         ).fetchall()
     counts = {"active": 0, "indeterminate": 0}
-    counts.update({item["state"]: item["total"] for item in held})
+    lease_kinds = {kind: {"active": 0, "indeterminate": 0} for kind in ("xpra", "other")}
+    for item in held:
+        counts[item["state"]] += item["total"]
+        lease_kinds[item["kind"]][item["state"]] = item["total"]
+    recovery_paths = []
+    if active_jobs:
+        recovery_paths.append("wait_for_or_reconcile_workspace_jobs")
+    if any(lease_kinds["xpra"].values()):
+        recovery_paths.append("verified_owned_potbot_stop_then_start_for_xpra_recovery")
+    if any(lease_kinds["other"].values()):
+        recovery_paths.append("trusted_operator_review_non_xpra_lease_outcomes")
     old_rootfs = None if row is None else Path(row["rootfs_path"])
     old_pin_verified = (
         row is not None
@@ -108,6 +119,9 @@ def observe_transition(
         "expected_target_signer": target.signer,
         "image_change_required": current.image_digest != target.image_digest,
         "held_lease_counts": counts,
+        "held_lease_kinds": lease_kinds,
+        "lease_recovery_paths": recovery_paths,
+        "lease_recovery_authorized": False,
         "observed_active_jobs": active_jobs,
         "existing_grant_revision_count": grant_revision_count,
         "storage": {
@@ -116,6 +130,7 @@ def observe_transition(
             "host_reserve_bytes": HOST_RESERVE_BYTES,
             "minimum_free_bytes": minimum_free_bytes,
             "observed_host_free_bytes": host_free_bytes,
+            "estimated_headroom_bytes": host_free_bytes - minimum_free_bytes,
             "actual_unpacked_size_verified": False,
         },
         "blockers": blockers,

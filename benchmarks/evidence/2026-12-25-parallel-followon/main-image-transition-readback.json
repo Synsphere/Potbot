@@ -1,0 +1,60 @@
+{
+  "activation_authorized": false,
+  "blockers": [
+    "workspace_jobs_or_leases_held",
+    "host_backing_disk_below_conservative_reserve"
+  ],
+  "changed_live_state": false,
+  "current_digest": "34cce8f1aa8de4277d3d97e74b91878b280aa4039c1519440c74ea482cb7cda8",
+  "current_pin_revision": 70,
+  "current_source_commit": "936c95fdbb9131dd0cca4af805ee866ddcb60bc3",
+  "current_variant": "system-v1",
+  "existing_grant_revision_count": 2,
+  "existing_identity_verified": true,
+  "expected_target_signer": "https://github.com/Synsphere/Potbot/.github/workflows/stemlab-metadata-image.yml@refs/heads/main",
+  "held_lease_counts": {
+    "active": 0,
+    "indeterminate": 1
+  },
+  "held_lease_kinds": {
+    "other": {
+      "active": 0,
+      "indeterminate": 0
+    },
+    "xpra": {
+      "active": 0,
+      "indeterminate": 1
+    }
+  },
+  "image_change_required": true,
+  "lease_recovery_authorized": false,
+  "lease_recovery_paths": [
+    "verified_owned_potbot_stop_then_start_for_xpra_recovery"
+  ],
+  "observed_active_jobs": 0,
+  "one_image_per_workspace": true,
+  "qualification_verified": false,
+  "required_gates": [
+    "explicit operator staging and image transition approval",
+    "verify exact published signature and digest independently",
+    "measure actual extraction capacity and qualify candidate without deleting current rootfs",
+    "fresh queue and lease reconciliation, then existing image revision CAS",
+    "review exact native Cog profile and requalify affected grant installation identities; no automatic grant transfer",
+    "supported owned-service restart and health/receipt readback"
+  ],
+  "rollback": "retain original rootfs and immutable selection; use the existing qualified image revision CAS after all held leases are resolved",
+  "schema": "potbot.workspace-image-transition-plan/1",
+  "status": "blocked",
+  "storage": {
+    "actual_unpacked_size_verified": false,
+    "compressed_bytes": 551379867,
+    "estimated_headroom_bytes": -529473132,
+    "estimated_staging_bytes": 2205519468,
+    "host_reserve_bytes": 3221225472,
+    "minimum_free_bytes": 5426744940,
+    "observed_host_free_bytes": 4897271808
+  },
+  "target_digest": "e7bfd194c5cf1e1db7d107d08858580afa9ec2e959c23857d9c624ed6f5a197e",
+  "target_source_commit": "f4faf339c28d0ed4e976ffeb4b71590b0582e4aa",
+  "target_variant": "stemlab-metadata-v1"
+}
