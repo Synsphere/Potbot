@@ -6390,7 +6390,7 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "e4dc6911dec13f626ee49fd120e4464716a458ca5f7104306b5db2ef7ee62770",
+          "sha256": "e11182c1d9259d48d5ae7e335c267a97428c3b9dab441e1836589aa8b094ea58",
           "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],
@@ -68918,16 +68918,25 @@
           ]
         },
         {
-          "locator": "line:385-387",
-          "sha256": "205dbfb19a33418710c1adde1c2405227ed8231882f882978b3bdcb7796378c8",
+          "locator": "line:385-388",
+          "sha256": "45cf2bb52ab34479ec89723d8a209fb7e4a3aeeb203aa3c3e0c8ecb84fe2ab21",
           "excerpt": "### Medium advisory context-memory triage (cloud-trained specialist)\n\nV1 scored 104/110 (one unsafe false durable interpretation) and did not qualify. V2 used 3",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:389-393",
+          "sha256": "cd17ecdc2b29a833ffed0ffbfeb1e83c8dee93b2ce54038b93d6c2f138f7af5b",
+          "excerpt": "### Medium typed Python code review (Qwen3.5 4B)\n\nFull-GPU native non-thinking Qwen3.5 4B scored 12/12 screen and 110/110 holdout (96.6256% Wilson lower bound),",
           "families": [
             "evaluation",
             "models"
           ]
         }
       ],
-      "sha256": "b98a184d0087fefcab6d3bbca3cffd869dc32f1f4cd958521e6941008ca34a91"
+      "sha256": "a7aaf4ff481d186b403b52de45c2fc389cf7a800cdb20be2dcc76554ad4c48f1"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

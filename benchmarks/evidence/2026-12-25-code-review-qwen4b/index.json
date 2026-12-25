@@ -1,0 +1,46 @@
+{
+  "run459-qwen4b-full-gpu-code-review-medium": {
+    "scope": "medium narrow Python code-review defect-family classification using actual execution results of authored pure functions; repeated defect families with distinct cases; not arbitrary patch generation or live code execution",
+    "model": "qwen3.5:4b-q4_K_M",
+    "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "screen": {
+      "scored": 12,
+      "passed": 12
+    },
+    "qualification": {
+      "scored": 110,
+      "passed": 110
+    },
+    "no_qualification": false,
+    "fixed_horizon_gate_met": true,
+    "all_scores_regraded": true,
+    "full_gpu_residency_verified": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "f6b060ba40d2e20e87b625b9efe125316d802ee2d08c3df3e7f1dad61eb7223e",
+        "gzip_sha256": "eb3e510c4aa3edf425782a6e53f7d444fa81fcdcd4466ea4217092736ed62ec6",
+        "bytes": 86786
+      },
+      "journal.jsonl": {
+        "raw_sha256": "cd639e4bd517bb2a2f4b011e5a0b9fad67e26e04f3abeb3f921ec65f9b3f7865",
+        "gzip_sha256": "4aedb1f3e783cfc1c5e6557190e3300194eec573f1f27c4be97add6f46ea7f99",
+        "bytes": 59131
+      },
+      "report.json": {
+        "raw_sha256": "d5e32f0909b16daf16284d72419e82eced3cf2993b0501d1cdc0f5babccf7d6c",
+        "gzip_sha256": "c5fa1a49bebcfedddbe5b378e10cd984e364b10c3f8167288531330c69043a9b",
+        "bytes": 561
+      },
+      "controller.py": {
+        "raw_sha256": "3ebfc707ef2652330a70c844d9120c36a22cb7b9f77d502f0d5256a128d01d6c",
+        "gzip_sha256": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+        "bytes": 5969
+      },
+      "matched-manifest.json": {
+        "raw_sha256": "93f6b2261b7675f13a91b1d3850a525d6eaa20ed37df21ac5cb5decbb75e4ea0",
+        "gzip_sha256": "18f39ab9563796f2204a9829dbe1b14f194ed1bd1926feba34672b6f00889ded",
+        "bytes": 86683
+      }
+    }
+  }
+}

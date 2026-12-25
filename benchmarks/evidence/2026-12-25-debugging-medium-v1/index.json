@@ -1,0 +1,43 @@
+{
+  "scope": "medium bounded Python debugging: choose one authored replacement return statement for a failing pure-function implementation, contract and actual independently checked execution receipts; no arbitrary code generation, live edits, or tool execution",
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "screen": {
+    "scored": 12,
+    "passed": 11
+  },
+  "qualification": {
+    "scored": 5,
+    "passed": 3
+  },
+  "no_qualification": true,
+  "full_gpu_residency_verified": true,
+  "source_author": "authored deterministic pure-function fixtures, no model-generated execution",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "7ca97f5ef925185fba25dc40085329ffb3870035a3486d85ac8d94b6e6ee436f",
+      "gzip_sha256": "c0a610a17bac6e901a4bff0bd844a33a68ac710ddff22cc91662373919a26cbc",
+      "bytes": 134601
+    },
+    "journal.jsonl": {
+      "raw_sha256": "2b2055430ea685ac07f11a7fcd7b1a7b5403632e777cf759fd11d53228ba5138",
+      "gzip_sha256": "f00f9d4be774291b130c806af9eb933e2074a7675b4e3725d240fd6fb635dab5",
+      "bytes": 7571
+    },
+    "report.json": {
+      "raw_sha256": "d7b8f09a91d619c56ec207a7848f4cb4eefde2992267179d8b823950cb86d0a0",
+      "gzip_sha256": "b211476a40b08970e71c20d5343941de3cdf9d63e3908215c154769180dbe06d",
+      "bytes": 557
+    },
+    "controller.py": {
+      "raw_sha256": "3ebfc707ef2652330a70c844d9120c36a22cb7b9f77d502f0d5256a128d01d6c",
+      "gzip_sha256": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+      "bytes": 5969
+    },
+    "prepare.py": {
+      "raw_sha256": "8df4d226246b7e1ab5ba016826be4c111c19d368a35ff2a4231f82e07c9d94d4",
+      "gzip_sha256": "75e24de9af6443f680a8995c833bc77ec117d4ff1bd2e9078fa0bd10c0b5727f",
+      "bytes": 7135
+    }
+  }
+}
