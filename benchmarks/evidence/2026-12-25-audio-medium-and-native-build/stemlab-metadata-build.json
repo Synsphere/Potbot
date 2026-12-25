@@ -1,0 +1,24 @@
+{
+  "digest": "c705e345da986c1b98956a9dfdc35600cdf4f0eb93c9f24cf3a7436050af2a1b",
+  "guest_default_shell": "/bin/bash",
+  "guest_home": "/home",
+  "guest_shared_model_readonly_mount": "/opt/potbot/models",
+  "guest_shared_tool_writable_mount": "/usr/local/tools",
+  "guest_writable_ephemeral_mounts": [
+    "/var/ai"
+  ],
+  "guest_writable_persistent_mounts": [
+    "/home",
+    "/usr/local/tools"
+  ],
+  "image": "ghcr.io/synsphere/potbot-sandbox",
+  "image_ref": "ghcr.io/synsphere/potbot-sandbox@sha256:c705e345da986c1b98956a9dfdc35600cdf4f0eb93c9f24cf3a7436050af2a1b",
+  "manifest_sha256": "fdef960d0e3febeb71488952f95d4e92b0baabbdad4e3c8eb99ed0d1effd31a6",
+  "model_promotions_operator_owned": true,
+  "platform": "linux/amd64",
+  "rootfs_read_only_required": true,
+  "runtime_qualified": false,
+  "schema": "potbot-sandbox-system-image/v1",
+  "signature_verified_by_host": false,
+  "source_commit": "f4faf339c28d0ed4e976ffeb4b71590b0582e4aa"
+}

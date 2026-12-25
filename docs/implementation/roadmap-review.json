@@ -8081,6 +8081,74 @@
       ]
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-audio-medium-and-native-build/README.md",
+      "sha256": "6995f64b4d26c7d804b67c04bd1f1c8493b95386d93b05c2ceb1f3a86a0f2968",
+      "families": [
+        "evaluation",
+        "models",
+        "sandbox",
+        "native-remote-workspaces",
+        "stage-acceptance",
+        "tool-schema"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Independent medium technical report oracle and timed-out exact native pair/dispatch audits, successful actual build-only CI and signed publication with independent registry/signature verification; no live host/qualification grant inferred.",
+      "narrative": [
+        {
+          "locator": "line:1-2",
+          "sha256": "7b87175ec88925688b2a5eac740abf8d4f462eae946fb6da390a2f7883567e14",
+          "excerpt": "# Medium audio-report benchmark and signed-image build evidence",
+          "families": [
+            "evaluation",
+            "models",
+            "sandbox",
+            "native-remote-workspaces",
+            "stage-acceptance",
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:3-12",
+          "sha256": "65404cdad8090cbfa3fefb7216076e2eae7ee8803dd1b6dd8c0620e2c9aa948c",
+          "excerpt": "## Qualification evidence\n\nThe new medium cohort contains 12 screening and 110 holdout records. It asks for a decision about a proposed local clip export by int",
+          "families": [
+            "evaluation",
+            "models",
+            "sandbox",
+            "native-remote-workspaces",
+            "stage-acceptance",
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:13-16",
+          "sha256": "6160fca3590fa5bae2424ff1669bb22a62c077c7cdcd4146df5619ef8d0335de",
+          "excerpt": "## Actual build-only CI\n\nCanonical repository: Synsphere/Potbot. Main revision f4faf339c28d0ed4e976ffeb4b71590b0582e4aa. Build-only run [51855118803](https://gi",
+          "families": [
+            "evaluation",
+            "models",
+            "sandbox",
+            "native-remote-workspaces",
+            "stage-acceptance",
+            "tool-schema"
+          ]
+        },
+        {
+          "locator": "line:17-23",
+          "sha256": "6a9dcea470f08e6f393f260c89d6728b178ddac94cb0180cfd4f9e03cb49d729",
+          "excerpt": "## Signed publication\n\nAfter the user explicitly approved publication, the same source revision was built and tested again in CI run [51855512496](https://githu",
+          "families": [
+            "evaluation",
+            "models",
+            "sandbox",
+            "native-remote-workspaces",
+            "stage-acceptance",
+            "tool-schema"
+          ]
+        }
+      ]
+    },
+    {
       "path": "benchmarks/evidence/2026-12-25-audio-report-benchmark/README.md",
       "sha256": "908cc89a88b67cea8389faa9be655b67b609dfc31102bd047b1486912f49c4df",
       "families": [
@@ -99264,14 +99332,21 @@
         "path": ".github/workflows/stemlab-metadata-image.yml",
         "sha256": "38778df19fc6539fdfc53dbbefe3eb4334bd17609ffb3215cc4d2e6dc4778eeb",
         "name": "Build and explicitly publish sealed StemLab metadata image",
-        "state": "added_unexecuted",
+        "state": "active",
         "scope": [
           "Pull requests and manual default publish=false build with contents read only; isolated synthetic metadata smoke and exact OCI identity",
           "Separate packages/id-token write only for explicit main publish=true, verified tested archive and manifest digest before registry transfer/signature"
         ],
-        "latest_inspected_run": null,
+        "latest_inspected_run": {
+          "id": 51855512496,
+          "html_url": "https://github.com/Synsphere/Potbot/actions/runs/51855512496",
+          "head_sha": "f4faf339c28d0ed4e976ffeb4b71590b0582e4aa",
+          "status": "completed",
+          "conclusion": "success",
+          "event": "workflow_dispatch"
+        },
         "at_reviewed_base": false,
-        "qualification_limit": "Verified system base signature and local disposable metadata/OCI transfer fixture are not the actual CI image build or deployed signed image. Workflow has no run as of the verified latest merged base; no live grant."
+        "qualification_limit": "Actual build-only run51855118803 and explicitly authorized publish run51855512496 succeeded; identical publication-run build/publish artifact, remote manifest digest, platform and Cosign signer independently verified. Registry signature does not prove host installation, live exact grant or production Cog execution. runtime_qualified remains false."
       },
       {
         "path": ".github/workflows/syn-agent-enrollment.yml",

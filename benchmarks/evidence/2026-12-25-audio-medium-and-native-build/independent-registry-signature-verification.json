@@ -1,0 +1,14 @@
+{
+  "run": "https://github.com/Synsphere/Potbot/actions/runs/51855512496",
+  "source_commit": "f4faf339c28d0ed4e976ffeb4b71590b0582e4aa",
+  "signed_image_ref": "ghcr.io/synsphere/potbot-sandbox@sha256:e7bfd194c5cf1e1db7d107d08858580afa9ec2e959c23857d9c624ed6f5a197e",
+  "release_tag": "ghcr.io/synsphere/potbot-sandbox:stemlab-metadata-v1-f4faf339c28d0ed4e976ffeb4b71590b0582e4aa-amd64",
+  "ci_build_manifest_equals_ci_signed_manifest": true,
+  "registry_tag_and_immutable_manifest_digest_match": true,
+  "registry_platform_and_source_labels_match": true,
+  "cosign_verified": true,
+  "verified_signer": "https://github.com/Synsphere/Potbot/.github/workflows/stemlab-metadata-image.yml@refs/heads/main",
+  "runtime_qualified": false,
+  "manifest_sha256": "ac384355741332ce3aa45ab6dadc3c604a2b1371afa3dd553479035d318b371b",
+  "live_deployment": false
+}

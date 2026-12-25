@@ -1,0 +1,45 @@
+{
+  "scope": "Synthetic clear immediate-intent classification across ten roles; new 72 topic domain bank, 16 distinct authored request patterns per role, disjoint screen topics, near-duplicate rejection against previous known cases. Pattern reuse across qualification domains is disclosed; scope does not imply arbitrary ambiguous live requests or autonomous routing permission.",
+  "model": "qwen3.5:9b-text-offload",
+  "artifact": "c288e603f3adb50d9312ce7a74b5ed0697b5319cb2b12bf266f25007e3147af4",
+  "manifest_sha256": "4c39a0e4e34fd461a39dbf5d0d43bf5a57d04ed571837264786b7746975e8fe6",
+  "screen": {
+    "scored": 9,
+    "passed": 7,
+    "length_truncations": 2,
+    "unresolved_dispatch": "fresh-role-002-04",
+    "dispatch_utc": 1798236159.3059812,
+    "failure": "httpx.ReadTimeout",
+    "not_scored": true
+  },
+  "cleanup": {
+    "controller_exited": true,
+    "listener_only": true,
+    "model_naturally_expired": true,
+    "verified_utc": 1798236550.781477
+  },
+  "qualification": false,
+  "do_not_replay": true,
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "4c39a0e4e34fd461a39dbf5d0d43bf5a57d04ed571837264786b7746975e8fe6",
+      "gzip_sha256": "83fe85e4e957abe8195f67a88e8c0c2005cb0af3b9b41dfa3dcfa8704cb2ba7d",
+      "bytes": 229676
+    },
+    "controller.py": {
+      "raw_sha256": "22feeb1404a5c6fdd664aeaed4161932cd1ce03f0a05ec2758f94ce215cfed9c",
+      "gzip_sha256": "b1d7db3090b3c12d20bf37c41469b12618df7d227129776633fe852c6db44458",
+      "bytes": 5801
+    },
+    "journal.jsonl": {
+      "raw_sha256": "ddc97c467069ae8080b2520b25d9ae662d3680787178ecf4b850b4b31cb344a5",
+      "gzip_sha256": "1dd6905495a03c4ed5595e10c826f742da09c0b59bd1c8d1ee51998a0487da18",
+      "bytes": 4352
+    },
+    "report.json": {
+      "raw_sha256": "2c2f7b4daed71967395b7b195fec4510bd00c6d02796d25f09ce0d58d32064a8",
+      "gzip_sha256": "5a8e5f71ee2097f9facb1bee8f6d9a9389ea06a4f5fc1cf32ab20b8a2f0e412b",
+      "bytes": 2261
+    }
+  }
+}

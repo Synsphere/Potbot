@@ -38,6 +38,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-audio-medium-and-native-build/README.md",
+      "sha256": "6995f64b4d26c7d804b67c04bd1f1c8493b95386d93b05c2ceb1f3a86a0f2968",
+      "bytes": 3139,
+      "kind": "narrative_text",
+      "text_sha256": "6995f64b4d26c7d804b67c04bd1f1c8493b95386d93b05c2ceb1f3a86a0f2968",
+      "characters": 3139,
+      "lines": 23,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "benchmarks/evidence/2026-12-25-audio-report-benchmark/README.md",
       "sha256": "908cc89a88b67cea8389faa9be655b67b609dfc31102bd047b1486912f49c4df",
       "bytes": 1777,
@@ -38462,7 +38472,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "62dd6c21563f0820c4e122a0ab9a8cce6410a73257232e397397a5d8d64c2600",
+  "review_sha256": "1a88a5b139e87e53e296c3e100863b2115b2b9000fbc9055adf53fdf7a134e9a",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38898,6 +38908,62 @@
         "models",
         "reasoning",
         "research",
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-audio-medium-and-native-build/README.md",
+      "locator": "line:1-2",
+      "sha256": "7b87175ec88925688b2a5eac740abf8d4f462eae946fb6da390a2f7883567e14",
+      "excerpt": "# Medium audio-report benchmark and signed-image build evidence",
+      "review_families": [
+        "evaluation",
+        "models",
+        "sandbox",
+        "native-remote-workspaces",
+        "stage-acceptance",
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-audio-medium-and-native-build/README.md",
+      "locator": "line:3-12",
+      "sha256": "65404cdad8090cbfa3fefb7216076e2eae7ee8803dd1b6dd8c0620e2c9aa948c",
+      "excerpt": "## Qualification evidence\n\nThe new medium cohort contains 12 screening and 110 holdout records. It asks for a decision about a proposed local clip export by int",
+      "review_families": [
+        "evaluation",
+        "models",
+        "sandbox",
+        "native-remote-workspaces",
+        "stage-acceptance",
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-audio-medium-and-native-build/README.md",
+      "locator": "line:13-16",
+      "sha256": "6160fca3590fa5bae2424ff1669bb22a62c077c7cdcd4146df5619ef8d0335de",
+      "excerpt": "## Actual build-only CI\n\nCanonical repository: Synsphere/Potbot. Main revision f4faf339c28d0ed4e976ffeb4b71590b0582e4aa. Build-only run [51855118803](https://gi",
+      "review_families": [
+        "evaluation",
+        "models",
+        "sandbox",
+        "native-remote-workspaces",
+        "stage-acceptance",
+        "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-audio-medium-and-native-build/README.md",
+      "locator": "line:17-23",
+      "sha256": "6a9dcea470f08e6f393f260c89d6728b178ddac94cb0180cfd4f9e03cb49d729",
+      "excerpt": "## Signed publication\n\nAfter the user explicitly approved publication, the same source revision was built and tested again in CI run [51855512496](https://githu",
+      "review_families": [
+        "evaluation",
+        "models",
+        "sandbox",
+        "native-remote-workspaces",
+        "stage-acceptance",
         "tool-schema"
       ]
     },

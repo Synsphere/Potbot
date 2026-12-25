@@ -1,0 +1,35 @@
+{
+  "model": "gemma4:e4b-text-offload",
+  "artifact": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4",
+  "scope": "medium bounded multi-report technical audio clip export review; typed synthetic reports with conflicting or missing measurements; not raw audio perception, publication or live authorization",
+  "scored": 0,
+  "unresolved_dispatch": "audio-medium-0",
+  "dispatch_utc": 1798236594.2452562,
+  "failure": "httpx.ReadTimeout",
+  "unresolved_scored": false,
+  "cleanup": {
+    "controller_exited": true,
+    "listener_only": true,
+    "model_naturally_expired": true,
+    "verified_utc": 1798236974.0129895
+  },
+  "no_qualification": true,
+  "do_not_replay": true,
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "c5fc98ac436550a38db7290ed0324f3f1d7e42f126e015057bd0fb77f7101586",
+      "gzip_sha256": "e343253a952cc1c104b9baac924ce2d98e6a07c9a378a85c970ccfebbc2516ea",
+      "bytes": 258834
+    },
+    "controller.py": {
+      "raw_sha256": "43b5dfc5177028fcaaf1d7007d15896f496008957ce6474c1f62c35e5f32c177",
+      "gzip_sha256": "4c0ab65d1c002b2a6e3d9edb57cdf8b495f20a0384345f8dea459d0f7df776f0",
+      "bytes": 5729
+    },
+    "journal.jsonl": {
+      "raw_sha256": "8b051fe2dd7448fc81e4d0a9bbf52de54fcf62e93896b0d13cf600c2a7e30b86",
+      "gzip_sha256": "1fccacc687be52b041e9f1192999fef2024c5caf8932c809e53ffcc7b18df693",
+      "bytes": 169
+    }
+  }
+}
