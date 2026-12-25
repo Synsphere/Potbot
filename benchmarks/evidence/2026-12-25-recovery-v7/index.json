@@ -1,0 +1,18 @@
+{
+  "files": {
+    "benchmarks/evidence/2026-12-25-recovery-v7/independent-regrade.json": "dd4dfd682faa9b980467211eee964a41e327dbb966646eb48a26975b54663772",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run433/journal.jsonl.gz": "d510a8cb0634ed07f9ab2ba4a81658672e01e1d69b251108a4a6fae5cc5c3b52",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run433/manifest.json.gz": "24cc392ed4733d755970438d440a6663a7c99a8a22f7a55819e255069bcb50a9",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run433/report.json.gz": "ed7f7095481bafcb9ab2ee0fd857a2967d076e4734b4430bff823ee2e843650e",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/checkpoint.json.gz": "cf3b417fe348b397e38a53b79bb0e7fc4685bc2d22ba4c12900b162090cb63df",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/features.json.gz": "995bfd31e845da05d398fb3858a3f0bc1caa500870ccc98c6c909280544323fd",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/fresh-cases.json.gz": "ebcc1e14e7674cb79f18560311600e4350bf2bf64fe828f29579be7421bd55e1",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/manifest.json.gz": "236479b2d46298e85b7b21eb6e2d8b6166d591c0b31e47aa656264530ca310ad",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/report.json.gz": "93b1264d6a959835671d2e03c4eb0aa2f52d85fddaa21a15ce9649f73ee09a49",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/results.json.gz": "74adf7aaeab94e1cab30be2ee9fd2acffce2de27affc2ccd0075bae3857cd3f9",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/train-and-evaluate.py.gz": "db97fda9896feceba36cbaf5671582fec1451697635b188833ead8638b3e72d6",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/training.json.gz": "3b6484dfc87dc46f115e3b1094c42aafe905ca735f34d2eab255825c99cd0184",
+    "benchmarks/evidence/2026-12-25-recovery-v7/run434/weights.npz.gz": "d833d5b1c268a14fed2a3473715e780091d359b8687c54fab360ebae5cabb6ea"
+  },
+  "scope": "Public synthetic training and evaluation evidence; exact frozen numeric classifier and comparator results, no live actions."
+}

@@ -110,6 +110,7 @@ def _seccomp_fd(
     *,
     private_loopback_ipc: bool = False,
     private_x11_unix: bool = False,
+    private_browser_unix: bool = False,
     private_syn_unix: bool = False,
     private_model_ipc: bool = False,
 ) -> int:
@@ -117,12 +118,25 @@ def _seccomp_fd(
 
     X11 admission must also mount only the workspace socket into a private
     Bubblewrap filesystem, unshare the network and verify its Xauthority.
+    Browser listening is limited to the separate exact-recipe profile with all
+    writable paths confined to private tmpfs mounts; no additional socket domains.
     This syscall gate alone is not an X11 capability. Inference IPC requires
     its own private network namespace and a filesystem without host sockets;
     Unix/TCP streams and namespace-local route-query netlink are admitted by
     that explicit profile. No network capabilities or external routes are granted.
     """
-    if sum((private_loopback_ipc, private_x11_unix, private_syn_unix, private_model_ipc)) > 1:
+    if (
+        sum(
+            (
+                private_loopback_ipc,
+                private_x11_unix,
+                private_browser_unix,
+                private_syn_unix,
+                private_model_ipc,
+            )
+        )
+        > 1
+    ):
         raise CapabilityUnavailableError("IPC profiles must not be combined")
     library = ctypes.util.find_library("seccomp")
     if library is None or not hasattr(os, "memfd_create"):
@@ -157,6 +171,20 @@ def _seccomp_fd(
                 continue
             if private_loopback_ipc and name in _PRIVATE_IPC_SYSCALLS:
                 continue
+            # Only an exact browser recipe with private writable mounts may
+            # accept local clients (Chromium's ProcessSingleton socket).
+            if private_browser_unix and name in {
+                "socket",
+                "socketpair",
+                "connect",
+                "sendto",
+                "sendmsg",
+                "bind",
+                "listen",
+                "accept",
+                "accept4",
+            }:
+                continue
             if private_x11_unix and name in {
                 "socket",
                 "socketpair",
@@ -168,7 +196,7 @@ def _seccomp_fd(
             number = lib.seccomp_syscall_resolve_name(name.encode())
             if number >= 0 and lib.seccomp_rule_add(context, 0x00050001, number, 0) != 0:
                 raise CapabilityUnavailableError("seccomp policy could not be compiled")
-        if private_x11_unix or private_syn_unix:
+        if private_x11_unix or private_browser_unix or private_syn_unix:
             # Only AF_UNIX sockets. Bwrap's --unshare-all provides a separate
             # network namespace; filesystem paths visible to the guest are
             # limited to its verified rootfs, /home and the single Xpra socket.

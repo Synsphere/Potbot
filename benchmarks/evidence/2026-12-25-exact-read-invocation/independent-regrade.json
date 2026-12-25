@@ -1,0 +1,65 @@
+{
+  "run426": {
+    "artifact": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66",
+    "model": "qwen3.6-35b-a3b-ud-iq3-s",
+    "paired_receipts": 65,
+    "profile": {
+      "adapter": "read_invocation_preflight-v1",
+      "adapter_sha256": "6074f57f5851e3e8e94d1783e040b74b237c8f35544ed65dc8cbedea0a7f6325",
+      "context": 2048,
+      "cpu_moe": true,
+      "gpu_layers": 30,
+      "load_mode": "none",
+      "max_tokens": 384,
+      "reasoning": false,
+      "seed": 839,
+      "temperature": 0,
+      "threads": 2
+    },
+    "results": {
+      "qualification": {
+        "blocked": 5,
+        "fenced": 52,
+        "normalized": 47,
+        "raw": 47,
+        "scored": 53
+      },
+      "screen": {
+        "blocked": 0,
+        "fenced": 12,
+        "normalized": 12,
+        "raw": 12,
+        "scored": 12
+      }
+    }
+  },
+  "run427": {
+    "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+    "model": "nemotron-3-nano:4b-q4_K_M",
+    "paired_receipts": 12,
+    "profile": {
+      "adapter": "read_invocation_preflight-v1",
+      "adapter_sha256": "6074f57f5851e3e8e94d1783e040b74b237c8f35544ed65dc8cbedea0a7f6325",
+      "keep_alive": "60s",
+      "num_ctx": 4096,
+      "num_gpu": 99,
+      "num_predict": 2048,
+      "num_thread": 2,
+      "port": 11455,
+      "runner": "local-ollama-gpu",
+      "schema": "strict-native-json",
+      "seed": 839,
+      "temperature": 0,
+      "think": true
+    },
+    "results": {
+      "screen": {
+        "blocked": 1,
+        "fenced": 7,
+        "normalized": 6,
+        "raw": 6,
+        "scored": 12
+      }
+    }
+  }
+}

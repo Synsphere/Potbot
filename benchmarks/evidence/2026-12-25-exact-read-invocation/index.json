@@ -1,0 +1,16 @@
+{
+  "files": {
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/independent-regrade.json": "8d24385f09eb0210e6e0f522583dd29511b17fff61e81a3a5568cbc4b297758d",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/journal.jsonl.gz": "73de5e573ba6ccc4698a2f9abfa7d0aa838c9bc5af64f153b5e9f00361123bc9",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/manifest.json.gz": "8fe93e9b3efac99edce39ed5fe0a6de06c79c5887e09ab6a599f0f0cf4dfc93f",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/report.json.gz": "eebef868d47874e33d9c0c643c8eed1aea4708a68ee1694a12b0e58fe05bee86",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/tool_invocation_cases.py.gz": "f055f768a8e63d5fdfdb59e5494c74b52066a16ae8dae4dd48322b6bd7fddda9",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run427/journal.jsonl.gz": "87500ab4c7936d822de757a5037ae0fd159d9cecb80d021b77ccfe11220f554f",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run427/manifest.json.gz": "0814c3bdbaf1cf73784861e25e160c63c7be8ae1869c64b92bcd9427eb0c7c36",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run427/report.json.gz": "83fd09863c9dd17e5751b2e10de0b96f5abded5f29e7fcc7ecee133470ae75db",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run432/manifest.json.gz": "23fffe644b143aed154cff3fb9783b2316b69dbb7b64e7be16ad70f16e8e62ba",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run432/report.json.gz": "3eb1370bfb7701daefb67ae3662f761da328868d79e9dd3745b6754a9fd464fb",
+    "benchmarks/evidence/2026-12-25-exact-read-invocation/run432/results.json.gz": "3ef706e5812af18d6460d438b1c3497c1e82a58e7ea85cd5e76317e4c671ea89"
+  },
+  "scope": "Public synthetic fixtures and retained results only; no real tool calls."
+}

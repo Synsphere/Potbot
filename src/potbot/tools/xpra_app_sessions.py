@@ -209,11 +209,25 @@ class XpraSandboxLaunchBackend:
             max_open_files=256,
             scoped_worker=self.scoped_worker,
         )
+        from potbot.tools.browser_local_ipc import (
+            BROWSER_PRIVATE_DIRS,
+            BROWSER_PRIVATE_ENV,
+            browser_mount_admission,
+        )
+        from potbot.tools.browser_memory_limits import controlled_browser_recipe
+
+        is_browser = controlled_browser_recipe(argv)
         replacement = -1
         token_fd = -1
         try:
-            replacement = _seccomp_fd(private_x11_unix=True)
             args = list(launch.argv)
+            if is_browser:
+                args = browser_mount_admission(args, argv, home_destination="/home")
+            replacement = (
+                _seccomp_fd(private_browser_unix=True)
+                if is_browser
+                else _seccomp_fd(private_x11_unix=True)
+            )
             if (
                 args.count("--seccomp") != 1
                 or args.count("--proc") != 1
@@ -230,6 +244,17 @@ class XpraSandboxLaunchBackend:
             args[sec_index + 1] = str(replacement)
             mount = args.index("--proc")
             args[mount:mount] = [
+                *(
+                    [
+                        "--tmpfs",
+                        "/home/.tmp",
+                        "--dir",
+                        "/home/.tmp/.X11-unix",
+                        *BROWSER_PRIVATE_DIRS,
+                    ]
+                    if is_browser
+                    else []
+                ),
                 "--ro-bind",
                 str(socket_path),
                 "/home/.tmp/.X11-unix/" + socket_path.name,
@@ -265,6 +290,7 @@ class XpraSandboxLaunchBackend:
                 os.write(token_fd, gateway.token.encode("ascii"))
                 os.lseek(token_fd, 0, os.SEEK_SET)
                 args[mount:mount] = [
+                    *(["--dir", "/home/.tmp/.potbot-connect"] if is_browser else []),
                     "--ro-bind",
                     str(source),
                     "/home/.tmp/.potbot-connect/egress.sock",
@@ -283,6 +309,7 @@ class XpraSandboxLaunchBackend:
                 ]
             chdir = args.index("--chdir")
             args[chdir:chdir] = [
+                *(BROWSER_PRIVATE_ENV if is_browser else ()),
                 "--setenv",
                 "DISPLAY",
                 env["DISPLAY"],
@@ -293,7 +320,7 @@ class XpraSandboxLaunchBackend:
             identity = content_hash(
                 {
                     "base": launch.identity,
-                    "transport": "xpra-unix-v1",
+                    "transport": "xpra-browser-private-unix-v1" if is_browser else "xpra-unix-v1",
                     "workspace": str(self.server.workspace_id),
                     "socket": str(socket_path),
                     "socket_inode": socket_path.stat().st_ino,

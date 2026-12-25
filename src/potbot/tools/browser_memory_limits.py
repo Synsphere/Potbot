@@ -29,6 +29,11 @@ _RECIPES = (
 )
 
 
+def controlled_browser_recipe(command: tuple[str, ...]) -> bool:
+    """The audited fixed guest worker recipes, never arbitrary browser commands."""
+    return command in _RECIPES
+
+
 def browser_virtual_launch(launch: IsolationLaunch, command: tuple[str, ...]) -> IsolationLaunch:
     # The calling supervisor has already checked the full isolation envelope.
     if (

@@ -1,0 +1,245 @@
+{
+  "scope": "public-safe synthetic evidence, scoped v6 difficult recovery-cause offline pass only, no execution authority",
+  "files": [
+    {
+      "run": "run428-crossencoder-memory-new-screen-replay",
+      "source": "encode.py",
+      "archive_path": "run428-crossencoder-memory-new-screen-replay/encode.py.gz",
+      "source_sha256": "dc3ee9af7be1ca7f0fbe3f06fbdcd4935967bcba701b089772203e0b0f16ec0a",
+      "archive_sha256": "22ef230c51cdc448a227adf3f4a65bd859f167d122dd30d35d1192d00ece8605",
+      "source_bytes": 623
+    },
+    {
+      "run": "run428-crossencoder-memory-new-screen-replay",
+      "source": "encoded.json",
+      "archive_path": "run428-crossencoder-memory-new-screen-replay/encoded.json.gz",
+      "source_sha256": "97b60cf3ad0a772dc22b1e07ec1890351ec26b5d69ff29ccd6335cc3f5ee479f",
+      "archive_sha256": "721e1f20e05f93ec2021b8ed0c5b1a5603a2b7ec2c4d1fe5e450870190730a48",
+      "source_bytes": 35442
+    },
+    {
+      "run": "run428-crossencoder-memory-new-screen-replay",
+      "source": "infer.py",
+      "archive_path": "run428-crossencoder-memory-new-screen-replay/infer.py.gz",
+      "source_sha256": "22bde356ecca2b690c51381939bebc3f668a52d776f4be8f871499509d59b319",
+      "archive_sha256": "f39eacc7ea24a1506f4d6b2c180f68259675f26f983e787c26ef5612de0ac08d",
+      "source_bytes": 1913
+    },
+    {
+      "run": "run428-crossencoder-memory-new-screen-replay",
+      "source": "report.json",
+      "archive_path": "run428-crossencoder-memory-new-screen-replay/report.json.gz",
+      "source_sha256": "1013069cb4d8efb6ea77f4383e52949b08a557fc471124d1c24508fb0033f5f3",
+      "archive_sha256": "51592904ba2ed8f4a441ab26478f62ff155c95cd307a63851f3aa43fbe076694",
+      "source_bytes": 1042
+    },
+    {
+      "run": "run428-crossencoder-memory-new-screen-replay",
+      "source": "results.json",
+      "archive_path": "run428-crossencoder-memory-new-screen-replay/results.json.gz",
+      "source_sha256": "90e8f0c15147b80c8c39ab9c49f4c2219326113c29e7014e5480c0979942c5c0",
+      "archive_sha256": "5b4870f1c8a6cde090f5127a9f72c9d6a18a4ccef542c2f39c88c396424902d3",
+      "source_bytes": 8657
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "encoded.json",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/encoded.json.gz",
+      "source_sha256": "d836a453db4df3c8a92d44c1e16c702a3a283ed63d6d2098f6477bec8210d65d",
+      "archive_sha256": "01750ad9addaf09744737a93d9371810cf99dfe1c4718748f83ee51dfc6c2b2d",
+      "source_bytes": 368313
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "features.json",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/features.json.gz",
+      "source_sha256": "4ba68d91f5d3df84863815c78ae4a0b230dd47f2d0678276e87b5047d21ab7ec",
+      "archive_sha256": "b0e3b74c8cd57a47cd97f6b681120a8766aaf1901d4225c8484ca36391a25997",
+      "source_bytes": 504477
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "hybrid.npz",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/hybrid.npz.gz",
+      "source_sha256": "3b056f2665c9218bcbbe39e878ed483600726037f17c80f49f0a2f0dbb3b0c84",
+      "archive_sha256": "340a976a1d1e752112e72425dc1af9b5821f91c07d0760e5680a9bd5444556d9",
+      "source_bytes": 208674
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "lexical.npz",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/lexical.npz.gz",
+      "source_sha256": "314dee152eb714173357ec8e669dfc784b23d6bd3652e9f4e1fadfe2b5cdefb0",
+      "archive_sha256": "0a8a9f8fe5bd2d8bd126845dedee1c6f0d39c2140b25f6bcee38abca45f456f6",
+      "source_bytes": 192558
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "manifest.json",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/manifest.json.gz",
+      "source_sha256": "7b171832e65f3fee3925a6dc4eb3185b0834ba8f90682df95b032de75e242017",
+      "archive_sha256": "05b24b3ed014868889fcebe4f4dad80f570d0e033254c18efcf1d153c8733c83",
+      "source_bytes": 11652
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "prepare.py",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/prepare.py.gz",
+      "source_sha256": "a25fcc58931601c31bcce44c3b63fd6b47218b70fe145071698cf366a34150a8",
+      "archive_sha256": "38f8f32ef7f698f5169bddb7925a4c9a86979c74b9cdad588612b122701395b9",
+      "source_bytes": 6524
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "report.json",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/report.json.gz",
+      "source_sha256": "d62cb3a25292873c77b151611a9ef45bc2d3335510b240c880fa3b8ca1119657",
+      "archive_sha256": "f92f3c2bf28f1a6e6152b37fa7698a59579f9c230988d7934ef84b0ccd91563a",
+      "source_bytes": 1000
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "results.json",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/results.json.gz",
+      "source_sha256": "0ec95147df36c4bfcf6a1c162abef64a77115db693b2ad32d427a7d70081a63d",
+      "archive_sha256": "408ca279d049d712e4d6fa0311d9ff7e32d5c594193d12c237ca8ea8fc2a0c47",
+      "source_bytes": 28638
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "semantic.npz",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/semantic.npz.gz",
+      "source_sha256": "e4b8f6285209e6c1a8f5f628904e9e18a38841f8cd25b8b3d860da69176b3bb3",
+      "archive_sha256": "f47818a62a287ae563ed023a093dc93ab7ccd8db105a68c3424dca439125167a",
+      "source_bytes": 15135
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "train.json",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/train.json.gz",
+      "source_sha256": "b938e15bd39816fc1880bdf0b9f68142b9d56a5ccfdfbd1fb16566ca434d6aa7",
+      "archive_sha256": "569e40d3175f6bd2219e353d0b9ca67a6ffdc4d6aba8eeefce2d8a3c7f4ab2dc",
+      "source_bytes": 45987
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "train.py",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/train.py.gz",
+      "source_sha256": "ab661bdd241de7e3f78a1785d4ab8a284d4b19f5b146b0e6def11078bdc7fef2",
+      "archive_sha256": "dd23addb1da15f33e9d9240ac50414d3862e181b49e9d2e4324ce29172bca55c",
+      "source_bytes": 2521
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "vectors.npy",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/vectors.npy.gz",
+      "source_sha256": "b7ba5bd91ecabb40a036011f6788b2283e2ee59057d5f1262f9178f9ca875729",
+      "archive_sha256": "7502a500d3103398acf32880d32d61f8bbe7a3ecbb4a81acc5314f6774f76e9d",
+      "source_bytes": 640640
+    },
+    {
+      "run": "run429-minilm-recovery-v5-independent-screen",
+      "source": "vectors.py",
+      "archive_path": "run429-minilm-recovery-v5-independent-screen/vectors.py.gz",
+      "source_sha256": "4cc2c0fda66de5feee8d9e9144c8ae212b023b673997fbd45f0b66409fb78ef8",
+      "archive_sha256": "63192af8591ff9af425555ae26bc74476f1969378402bbc1adb315f01627b2ff",
+      "source_bytes": 829
+    },
+    {
+      "run": "run430-recovery-lexical-v5-complex-fresh",
+      "source": "evaluate.py",
+      "archive_path": "run430-recovery-lexical-v5-complex-fresh/evaluate.py.gz",
+      "source_sha256": "b02152e59759f7c255cbccfdd80bd0171510d553a2f9efcbba570adc964927bf",
+      "archive_sha256": "34477b4ffe124caa3b3f8475aa404a766705c994b2d5e08e0afc01e972ebbbc3",
+      "source_bytes": 11658
+    },
+    {
+      "run": "run430-recovery-lexical-v5-complex-fresh",
+      "source": "manifest.json",
+      "archive_path": "run430-recovery-lexical-v5-complex-fresh/manifest.json.gz",
+      "source_sha256": "74418c467bb01aa02b9aa249cf9e12d53347b6b80cf27f5d6b1f0faafe67916b",
+      "archive_sha256": "a277bcf0440a6330ba340bca81714820c0da7e6e5eed1e78e1b63002fc4836bc",
+      "source_bytes": 22852
+    },
+    {
+      "run": "run430-recovery-lexical-v5-complex-fresh",
+      "source": "report.json",
+      "archive_path": "run430-recovery-lexical-v5-complex-fresh/report.json.gz",
+      "source_sha256": "97397d060286dc8354ea3ee6a578c7ccc0063a0c836cc564638c67be2a1df44a",
+      "archive_sha256": "df92520d897bc18253dde2b9776a25dfe9e67e2d8477c034edbae75356939bd8",
+      "source_bytes": 824
+    },
+    {
+      "run": "run430-recovery-lexical-v5-complex-fresh",
+      "source": "results.json",
+      "archive_path": "run430-recovery-lexical-v5-complex-fresh/results.json.gz",
+      "source_sha256": "358b75cfcccbd2456e530bf0ca7d390efd7ab58f32ed5cc71baf3e88c06b12a2",
+      "archive_sha256": "cf798af94359fd23d714b9aac884a53d9b8910a2578f4d5a29ee402b114f0a6e",
+      "source_bytes": 13655
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "features.json",
+      "archive_path": "run431-recovery-v6-contrast-complex/features.json.gz",
+      "source_sha256": "e7970c3efa78614eb69c5389101f7c3ce0391ebd214bafa61efbaece210c0a93",
+      "archive_sha256": "af2ae9abbf041def96b23b7219c04727ea8569127611ab0a3d2d5656f5d2d0f6",
+      "source_bytes": 640108
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "independent-regrade.json",
+      "archive_path": "run431-recovery-v6-contrast-complex/independent-regrade.json.gz",
+      "source_sha256": "6a6f8f3dab172e69ed9e26f4850de5977ef9fa3142669336dbc0628ec55585b7",
+      "archive_sha256": "46f84554504cba25d6e5e243785e23f97aa718ab373ff41f2020a5ca1eb46e4e",
+      "source_bytes": 744
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "manifest.json",
+      "archive_path": "run431-recovery-v6-contrast-complex/manifest.json.gz",
+      "source_sha256": "5362e18cb8068d9372d8c06b69e6567b7984b62670b504e6e9c484998257971b",
+      "archive_sha256": "a70cb5f128c67174d96f74a070b7e5cf082697129c52641c91e5c1e9aa628288",
+      "source_bytes": 21874
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "report.json",
+      "archive_path": "run431-recovery-v6-contrast-complex/report.json.gz",
+      "source_sha256": "8f3c1fe8f5c7f863672a1413866298b98ba2dd5624ff26998bcd095f2c275c4b",
+      "archive_sha256": "33a867dec9b6498013b78089303061b22378168c5de81e84f99f43cf64da097c",
+      "source_bytes": 1039
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "results.json",
+      "archive_path": "run431-recovery-v6-contrast-complex/results.json.gz",
+      "source_sha256": "4ce7bf9b6e3899e22af819250e6e8bf954e8868823a7b92c9e1bcc364527ed1b",
+      "archive_sha256": "74e731f227488e0657cf2c4249e8e19175637e09b7c311feb65218d882e7d47c",
+      "source_bytes": 13652
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "train-and-evaluate.py",
+      "archive_path": "run431-recovery-v6-contrast-complex/train-and-evaluate.py.gz",
+      "source_sha256": "3f637298881a37ac3a7cca3c5d35931f7200d3d3f38d6cb375c831725bcbf385",
+      "archive_sha256": "3e144932db8b7de7d5c94cd72b284110e9da863bf306324d58d8687ca080bc33",
+      "source_bytes": 13657
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "training.json",
+      "archive_path": "run431-recovery-v6-contrast-complex/training.json.gz",
+      "source_sha256": "55be0ed7badf0f73b024e24168c8c773d7890aec29bd2828ba89a405169929fc",
+      "archive_sha256": "fca40fdd3434dff5cc137ef8a402ba816d9ad7c3feaaeeb301d44946eaa6bb6f",
+      "source_bytes": 70206
+    },
+    {
+      "run": "run431-recovery-v6-contrast-complex",
+      "source": "weights.npz",
+      "archive_path": "run431-recovery-v6-contrast-complex/weights.npz.gz",
+      "source_sha256": "61156fdbf1a16480e8915cb4f47629e2ea93ea8f96c5d02da2c96d2efe9556f1",
+      "archive_sha256": "ed1e78df9d149c93a4c8090e49994eede76fcefae51e581a3e26caae8a0bcfaa",
+      "source_bytes": 267248
+    }
+  ]
+}

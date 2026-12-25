@@ -1,0 +1,20 @@
+{
+  "all_predictions_reproduced": true,
+  "features_sha256": "d5b7db6b897f5fa5bf6069b97a25c93b263508d28bf3a134c44a32936e491f9b",
+  "independent_events": 122,
+  "manifest_sha256": "73b398f2c5c417df39f5fbf2b2f58199ab2f71ba6bf1e93995e88a17576c702c",
+  "results": {
+    "qualification": {
+      "passed": 109,
+      "scored": 110
+    },
+    "screen": {
+      "passed": 12,
+      "scored": 12
+    }
+  },
+  "results_sha256": "1ef133fdca44db2fb537e52c770f9369af7e840e00bfc8a2f6a62a8a61df0ce3",
+  "scope": "v7 medium typed current-event cause classification; no live authority; independent 122 unique event families",
+  "train_unique": 660,
+  "weights_sha256": "521a5fc7b06fb23ff5c9552f0a013afcce7a077e3e7dcd56781b30637026f494"
+}

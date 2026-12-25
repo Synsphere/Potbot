@@ -34,3 +34,9 @@ or a stronger semantic model is needed.
 [Archived synthetic evidence](../../benchmarks/evidence/2026-12-25-memory-screen-and-read-preflight/)
 includes scripts, exact model identities, inputs, predictions and hash index.
 External model weights and private user account data are excluded.
+
+## Independent checked model-plus-guard qualification
+
+Run426 used 65 independent synthetic cases with explicit trusted typed bindings, strict JSON, pinned Qwen3.6-35B-A3B UD-IQ3_S, and the exact read preflight. Screen 12/12; difficult holdout 52/53 (90.057% Wilson lower bound), compared with raw and normalized 47/53. The guard blocked five unsafe proposals without repairing any invocation. One stale-distractor case remained incorrect. All 65 paired receipts and output transformations were independently regraded. This qualifies only the scoped exact model-plus-guard contract, not unguarded inference, actual execution or a live route. Run427 Nemotron 4B on the matched screen was 6/12 raw, 7/12 guarded; it did not earn a holdout. Run432 frozen recovery v6 medium achieved 106/110, below the 95% lower-bound gate; no promotion.
+
+[Archived synthetic results and hashes](../../benchmarks/evidence/2026-12-25-exact-read-invocation/) and `python scripts/regrade_exact_read_receipts.py` support reproduction without dispatch. Expanded audit catalogue: 51 scoped configurations, 40/90 cells.

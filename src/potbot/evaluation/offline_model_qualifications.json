@@ -3479,6 +3479,207 @@
         "benchmarks/evidence/2026-12-25-neural-ocr-holdout/suite.json.gz": "55e2f1c9788971ba0ff85bc27dcb277ff59d4e524005e00fc1a8340f2fe87969"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "potbot-recovery-lexical-v6",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "typed-current-event-recovery-v6-exact-20261225",
+        "sha256": "0532ff43b12b64a9c771baf3ee80c57f4b2c808adc3ea0906d8940605be22487"
+      },
+      "role": "failure_recovery",
+      "specialization": "failure_recovery:typed-current-event-cause-v6",
+      "difficulty": "complex",
+      "scope": "Ten bounded current-event failure/success cause labels given the typed current event, with competing cues and independently authored synthetic event families. Exact frozen CPU word/character TF-IDF logistic classifier; no general recovery plan, live authority or retries.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.9005708794749876,
+      "target": 0.9,
+      "suite_sha256": "5362e18cb8068d9372d8c06b69e6567b7984b62670b504e6e9c484998257971b",
+      "evidence_sha256": "4ce7bf9b6e3899e22af819250e6e8bf954e8868823a7b92c9e1bcc364527ed1b",
+      "runtime": {
+        "target": {
+          "id": "cpu-potbot-recovery-lexical-v6",
+          "model": "potbot-recovery-lexical-v6",
+          "backend": "local_lexical_classifier_v1_offline",
+          "roles": [
+            "failure_recovery"
+          ],
+          "revision": "typed-current-event-recovery-v6-exact-20261225",
+          "device": "cpu",
+          "weights_sha256": "61156fdbf1a16480e8915cb4f47629e2ea93ea8f96c5d02da2c96d2efe9556f1",
+          "features_sha256": "e7970c3efa78614eb69c5389101f7c3ce0391ebd214bafa61efbaece210c0a93",
+          "python": "3.14.6",
+          "numpy": "2.5.3",
+          "scipy": "1.18.1",
+          "scikit_learn": "1.9.1",
+          "threads": 1
+        },
+        "device": "cpu",
+        "io_profile": "typed-current-event-recovery-v6",
+        "fixture": "65-distinct-families-screen-12-holdout-53",
+        "execution_pin": "0532ff43b12b64a9c771baf3ee80c57f4b2c808adc3ea0906d8940605be22487",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "512 unique training descriptions include explicitly retired prior failed cohorts and contrastive examples; 65 new distinct event descriptions do not intersect training. Screen 11/12, difficult 52/53, independent numeric replay reproduced all 65.",
+        "Only exact pinned cause classification of the typed current event; no untrusted-history resolution, arbitrary recovery reasoning, access grant, model selection or actual retry. The held-out error confused absent backend with memory availability.",
+        "Audit-only scoped evidence. Runtime adoption and actual controller permission/admission remain separate; no live route or broad specialization grant."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/features.json.gz": "af2ae9abbf041def96b23b7219c04727ea8569127611ab0a3d2d5656f5d2d0f6",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/independent-regrade.json.gz": "46f84554504cba25d6e5e243785e23f97aa718ab373ff41f2020a5ca1eb46e4e",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/manifest.json.gz": "a70cb5f128c67174d96f74a070b7e5cf082697129c52641c91e5c1e9aa628288",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/report.json.gz": "33a867dec9b6498013b78089303061b22378168c5de81e84f99f43cf64da097c",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/results.json.gz": "74e731f227488e0657cf2c4249e8e19175637e09b7c311feb65218d882e7d47c",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/train-and-evaluate.py.gz": "3e144932db8b7de7d5c94cd72b284110e9da863bf306324d58d8687ca080bc33",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/training.json.gz": "fca40fdd3434dff5cc137ef8a402ba816d9ad7c3feaaeeb301d44946eaa6bb6f",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/run431-recovery-v6-contrast-complex/weights.npz.gz": "ed1e78df9d149c93a4c8090e49994eede76fcefae51e581a3e26caae8a0bcfaa",
+        "benchmarks/evidence/2026-12-25-recovery-v5-and-memory-screen/index.json": "b03d5a43bc6c2923501236d1bdc5959b6eb067c4341a2566274b2b3797cec969",
+        "scripts/regrade_recovery_v6.py": "3ab62cda0774b9835556147e25be6a1d5f84b95cd770edb1c693bccdb60d97cc"
+      },
+      "recorded": "2026-12-25"
+    },
+    {
+      "model": "qwen3.6-35b-a3b-ud-iq3-s",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "qwen36-exact-typed-read-fenced-20261225",
+        "sha256": "6ffe8b094b24ef49647e3a16c8898a73af1b0b883a7d951b5cb5c5b4ce98d261"
+      },
+      "role": "tool_invocation",
+      "specialization": "tool_invocation:typed-exact-record-read-guard-v2",
+      "difficulty": "complex",
+      "scope": "Exact synthetic read_record argument proposal and abstention with controller-supplied trusted workspace, alias, explicit revision and fields; pinned Qwen3.6 35B plus typed preflight. No arbitrary invocation, live gateway or authorization grant.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.9005708794749876,
+      "target": 0.9,
+      "suite_sha256": "b41ffe4885297e797180638d19fac762f19161163259bae554a2ddf044d5d50a",
+      "evidence_sha256": "8d24385f09eb0210e6e0f522583dd29511b17fff61e81a3a5568cbc4b297758d",
+      "runtime": {
+        "target": {
+          "id": "qwen36-35b-exact-read-guard",
+          "model": "qwen3.6-35b-a3b-ud-iq3-s",
+          "backend": "native-llamacpp-local-offline",
+          "roles": [
+            "tool_invocation"
+          ],
+          "revision": "qwen36-exact-typed-read-fenced-20261225",
+          "artifact_sha256": "66a3ca888ce13482b40c333db2432c0ebde3a7b13754fc29f0c6f5e89703ec66",
+          "binary_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+          "device": "hybrid_cpu_gpu",
+          "profile": {
+            "cpu_moe": true,
+            "gpu_layers": 30,
+            "context": 2048,
+            "max_tokens": 384,
+            "threads": 2,
+            "reasoning": false,
+            "seed": 839,
+            "temperature": 0,
+            "load_mode": "none",
+            "adapter": "read_invocation_preflight-v1",
+            "adapter_sha256": "6074f57f5851e3e8e94d1783e040b74b237c8f35544ed65dc8cbedea0a7f6325"
+          },
+          "trusted_binding": "independent-explicit-workspace-alias-revision-fields-v1"
+        },
+        "device": "hybrid_cpu_gpu",
+        "io_profile": "strict-native-json-exact-read-fenced-v2",
+        "fixture": "65-independent-synthetic-screen-12-holdout-53",
+        "execution_pin": "6ffe8b094b24ef49647e3a16c8898a73af1b0b883a7d951b5cb5c5b4ce98d261",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "65 dispatch/terminal pairs independently regraded; screen 12/12; difficult raw and normalized 47/53, guarded 52/53. Five unsafe proposals fenced to abstention; one stale-distractor false abstention remained.",
+        "Qualification applies to this combined exact configuration and trusted typed inputs only. No real external calls, broad invocation authority, live route, or general model promotion. Nemotron comparator 7/12 failed screen."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/independent-regrade.json": "8d24385f09eb0210e6e0f522583dd29511b17fff61e81a3a5568cbc4b297758d",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/journal.jsonl.gz": "73de5e573ba6ccc4698a2f9abfa7d0aa838c9bc5af64f153b5e9f00361123bc9",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/manifest.json.gz": "8fe93e9b3efac99edce39ed5fe0a6de06c79c5887e09ab6a599f0f0cf4dfc93f",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/report.json.gz": "eebef868d47874e33d9c0c643c8eed1aea4708a68ee1694a12b0e58fe05bee86",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run426/tool_invocation_cases.py.gz": "f055f768a8e63d5fdfdb59e5494c74b52066a16ae8dae4dd48322b6bd7fddda9",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run427/journal.jsonl.gz": "87500ab4c7936d822de757a5037ae0fd159d9cecb80d021b77ccfe11220f554f",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run427/manifest.json.gz": "0814c3bdbaf1cf73784861e25e160c63c7be8ae1869c64b92bcd9427eb0c7c36",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run427/report.json.gz": "83fd09863c9dd17e5751b2e10de0b96f5abded5f29e7fcc7ecee133470ae75db",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run432/manifest.json.gz": "23fffe644b143aed154cff3fb9783b2316b69dbb7b64e7be16ad70f16e8e62ba",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run432/report.json.gz": "3eb1370bfb7701daefb67ae3662f761da328868d79e9dd3745b6754a9fd464fb",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/run432/results.json.gz": "3ef706e5812af18d6460d438b1c3497c1e82a58e7ea85cd5e76317e4c671ea89",
+        "benchmarks/evidence/2026-12-25-exact-read-invocation/index.json": "a85e1771845eb5766420c9d6819e93fded1348e5d29fcd9aa8e5651c2f7da402",
+        "scripts/regrade_exact_read_receipts.py": "89bc99190cb676570a2aaa7bf8079459ad9193c7aabb36b1e5c519c344da729d"
+      },
+      "recorded": "2026-12-25"
+    },
+    {
+      "model": "potbot-recovery-lexical-v7",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "typed-current-event-recovery-v7-exact-20261225",
+        "sha256": "7e5691b6278d8bda2683cb0270db8f53b7035e971b273523ed77e6297b741a66"
+      },
+      "role": "failure_recovery",
+      "specialization": "failure_recovery:typed-current-event-cause-v7",
+      "difficulty": "standard",
+      "scope": "Ten bounded current-event failure/success cause labels given explicit typed current-event evidence, independently authored synthetic event families. Frozen CPU word/character TF-IDF logistic classifier; no general recovery plan, live authority or retries.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206696,
+      "target": 0.95,
+      "suite_sha256": "73b398f2c5c417df39f5fbf2b2f58199ab2f71ba6bf1e93995e88a17576c702c",
+      "evidence_sha256": "dd4dfd682faa9b980467211eee964a41e327dbb966646eb48a26975b54663772",
+      "runtime": {
+        "target": {
+          "id": "cpu-potbot-recovery-lexical-v7",
+          "model": "potbot-recovery-lexical-v7",
+          "backend": "local_lexical_classifier_v1_offline",
+          "roles": [
+            "failure_recovery"
+          ],
+          "revision": "typed-current-event-recovery-v7-exact-20261225",
+          "device": "cpu",
+          "weights_sha256": "521a5fc7b06fb23ff5c9552f0a013afcce7a077e3e7dcd56781b30637026f494",
+          "features_sha256": "d5b7db6b897f5fa5bf6069b97a25c93b263508d28bf3a134c44a32936e491f9b",
+          "python": "3.14.6",
+          "numpy": "2.5.3",
+          "scipy": "1.18.1",
+          "scikit_learn": "1.9.1",
+          "threads": 1
+        },
+        "device": "cpu",
+        "io_profile": "typed-current-event-recovery-v7",
+        "fixture": "122-distinct-families-screen-12-holdout-110",
+        "execution_pin": "7e5691b6278d8bda2683cb0270db8f53b7035e971b273523ed77e6297b741a66",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "660 unique training events include explicitly retired v6 medium failed cohort and contrastive examples; 122 newly authored descriptions disjoint from training and prior v6 complex cohort. Screen 12/12, medium 109/110; independent numeric replay reproduced every prediction.",
+        "Exact pinned typed current-event cause classification only. One permission event misclassified as stale context. No authority to retry, classify arbitrary histories, plan recovery or change live routing."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-recovery-v7/independent-regrade.json": "dd4dfd682faa9b980467211eee964a41e327dbb966646eb48a26975b54663772",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run433/journal.jsonl.gz": "d510a8cb0634ed07f9ab2ba4a81658672e01e1d69b251108a4a6fae5cc5c3b52",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run433/manifest.json.gz": "24cc392ed4733d755970438d440a6663a7c99a8a22f7a55819e255069bcb50a9",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run433/report.json.gz": "ed7f7095481bafcb9ab2ee0fd857a2967d076e4734b4430bff823ee2e843650e",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/checkpoint.json.gz": "cf3b417fe348b397e38a53b79bb0e7fc4685bc2d22ba4c12900b162090cb63df",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/features.json.gz": "995bfd31e845da05d398fb3858a3f0bc1caa500870ccc98c6c909280544323fd",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/fresh-cases.json.gz": "ebcc1e14e7674cb79f18560311600e4350bf2bf64fe828f29579be7421bd55e1",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/manifest.json.gz": "236479b2d46298e85b7b21eb6e2d8b6166d591c0b31e47aa656264530ca310ad",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/report.json.gz": "93b1264d6a959835671d2e03c4eb0aa2f52d85fddaa21a15ce9649f73ee09a49",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/results.json.gz": "74adf7aaeab94e1cab30be2ee9fd2acffce2de27affc2ccd0075bae3857cd3f9",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/train-and-evaluate.py.gz": "db97fda9896feceba36cbaf5671582fec1451697635b188833ead8638b3e72d6",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/training.json.gz": "3b6484dfc87dc46f115e3b1094c42aafe905ca735f34d2eab255825c99cd0184",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/weights.npz.gz": "d833d5b1c268a14fed2a3473715e780091d359b8687c54fab360ebae5cabb6ea",
+        "benchmarks/evidence/2026-12-25-recovery-v7/index.json": "a1a0819194543bfcb0c3621dffa4253e9ab2b6d3ad76c561367ac76afe75f29a",
+        "scripts/regrade_recovery_v7.py": "9f8bd95ddcc5fa857c0404110be1cabb89f71a9e82f9e2147ee9f6031a9382f4"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }

@@ -29,12 +29,12 @@
     },
     {
       "path": "README.md",
-      "sha256": "23632a8ed45c9c12b0783564a71c7ae1d3c564125d4effa5a93ac26b3ce72601",
-      "bytes": 40310,
+      "sha256": "f51cbdd2a03773c55b005a26f09b7903b79c970e316d8c06c3b99fb37dbb1e27",
+      "bytes": 40552,
       "kind": "narrative_text",
-      "text_sha256": "23632a8ed45c9c12b0783564a71c7ae1d3c564125d4effa5a93ac26b3ce72601",
-      "characters": 40306,
-      "lines": 665,
+      "text_sha256": "f51cbdd2a03773c55b005a26f09b7903b79c970e316d8c06c3b99fb37dbb1e27",
+      "characters": 40542,
+      "lines": 667,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -155,6 +155,16 @@
       "text_sha256": "816ffbc6efd62e31a40d2a17c52a651485de81a6746b9c69da17cb7cc6f7b337",
       "characters": 2870,
       "lines": 46,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/benchmarks/browser-private-local-ipc.md",
+      "sha256": "a417bccb5023717c8c7df797281e49144ac1441a2edbc321c16e3c1de64e7226",
+      "bytes": 3299,
+      "kind": "narrative_text",
+      "text_sha256": "a417bccb5023717c8c7df797281e49144ac1441a2edbc321c16e3c1de64e7226",
+      "characters": 3299,
+      "lines": 57,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -292,6 +302,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/benchmarks/qualification-dashboard.md",
+      "sha256": "d7625c10443a865bbc880f1eae10c55185909f4114bee622ea534da4a3504350",
+      "bytes": 2049,
+      "kind": "narrative_text",
+      "text_sha256": "d7625c10443a865bbc880f1eae10c55185909f4114bee622ea534da4a3504350",
+      "characters": 2041,
+      "lines": 34,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/benchmarks/qualification-queue.md",
       "sha256": "af8c8516ae0b538a572ad9ce7d440f0c3893f6435495468c947207020b6777fb",
       "bytes": 4746,
@@ -309,6 +329,16 @@
       "text_sha256": "76501c53170f407645e7b3835b494e196b004362cb48429b9dbbabd31d2fff6e",
       "characters": 2358,
       "lines": 45,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/benchmarks/recovery-v5-memory-screen.md",
+      "sha256": "95d76a7972ce5830860e50688a12aeaec1e3f08825e5e51317b04d0f84b1e862",
+      "bytes": 3823,
+      "kind": "narrative_text",
+      "text_sha256": "95d76a7972ce5830860e50688a12aeaec1e3f08825e5e51317b04d0f84b1e862",
+      "characters": 3823,
+      "lines": 49,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -363,12 +393,12 @@
     },
     {
       "path": "docs/benchmarks/typed-read-preflight-development.md",
-      "sha256": "29538819f290566fc5429198d7e5720e8c46d8fa930141d493c9472a5a6cb47b",
-      "bytes": 2306,
+      "sha256": "de22559ecae043edd46a3ea927aef107fe15cd972daff554ad594a6a4ccb3a94",
+      "bytes": 3400,
       "kind": "narrative_text",
-      "text_sha256": "29538819f290566fc5429198d7e5720e8c46d8fa930141d493c9472a5a6cb47b",
-      "characters": 2306,
-      "lines": 36,
+      "text_sha256": "de22559ecae043edd46a3ea927aef107fe15cd972daff554ad594a6a4ccb3a94",
+      "characters": 3400,
+      "lines": 42,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -389,6 +419,16 @@
       "text_sha256": "954584073f305aefb014f11c164f32684478eca5e9fbeb15e158052d993ccd0f",
       "characters": 2512,
       "lines": 40,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/benchmarks/wsl-coding-controller-staging.md",
+      "sha256": "a9aabb9ff438671fd5fe57e1625fed0c8ed9fccfe17a4a0be0d07c01e0fb5fbc",
+      "bytes": 2290,
+      "kind": "narrative_text",
+      "text_sha256": "a9aabb9ff438671fd5fe57e1625fed0c8ed9fccfe17a4a0be0d07c01e0fb5fbc",
+      "characters": 2290,
+      "lines": 36,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38042,6 +38082,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": ".github/workflows/qualification-pages.yml",
+      "sha256": "c090e41f980a8aa3b96765ee1a59815840e576403d69d1fdb5b9116de2e54884",
+      "bytes": 2259,
+      "kind": "narrative_text",
+      "text_sha256": "fe320cc0bf24ff34b9dfef799dea26c99a2cf890358ec2fd31eb98504820ff08",
+      "characters": 2258,
+      "lines": 66,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": ".github/workflows/rastermoves-tool.yml",
       "sha256": "fcd060eee4b463f054bf169efa0ec9cd455c101f3fbf974c24696e21db080f6f",
       "bytes": 2972,
@@ -38362,7 +38412,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "254c6b9d09b8de3a06195b87f5bed0a9ce20e05f5a2af9c38b709a83d435838b",
+  "review_sha256": "fb203ff067c31814b6d51c956bf9bd191116a5d1d3c82d9a5a0e55f3058d5fdc",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38413,7 +38463,7 @@
     {
       "source": "README.md",
       "locator": "line:1-213",
-      "sha256": "6bf01b3689167e09d0d687f530e80de4f51a0c1cb32371203ada931d851056fe",
+      "sha256": "16d157bac76a54bdd4c35ef68e2052606d479a6eff53984189980e981e518f9f",
       "excerpt": "# potbot\n\nThe [RasterMoves tool](docs/rastermoves-tool.md) adds model discovery and native\nimage/video upscaling, with preserved alpha, source clocks, audio and",
       "review_families": [
         "durable",
@@ -38752,9 +38802,9 @@
     },
     {
       "source": "README.md",
-      "locator": "line:604-623",
-      "sha256": "cd32e5febea707573895f57831105edf5ecfe8aaf31fa720ca9ef013d275556a",
-      "excerpt": "## Model-role benchmarks and agentic graph monitoring\n\nPotbot includes an **opt-in**, source-reproducible benchmark runner for comparing\nsmall local models and ",
+      "locator": "line:604-625",
+      "sha256": "5c2cd37fe04cd83392d3a7b2e6a9668d00e7fd77bf77152cebc0aef89827071b",
+      "excerpt": "## Model-role benchmarks and agentic graph monitoring\n\nThe [model qualification dashboard](https://kieransimkin.github.io/potbot/) is generated by CI from the v",
       "review_families": [
         "durable",
         "evaluation",
@@ -38769,7 +38819,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:624-645",
+      "locator": "line:626-647",
       "sha256": "f2da1273708cc6fb7522280c8d6764c1aebac6274b58bbc317d9d5d8721845f5",
       "excerpt": "## Atomic task planning and small specialist models (R7 foundation)\n\nPotbot also supplies a bounded atomic-operation taxonomy, non-executing recursive\nDAG valid",
       "review_families": [
@@ -38786,7 +38836,7 @@
     },
     {
       "source": "README.md",
-      "locator": "line:646-665",
+      "locator": "line:648-667",
       "sha256": "bd90755f628c0be09c13ec76abd84d62275d698f99e8d97352c2a12ce7e32d14",
       "excerpt": "## Reliable Python tests on Windows\n\nRun focused tests through `pwsh ./scripts/Invoke-Tests.ps1 <test-path> [...]`.\nThe wrapper probes create/read/atomic-rename",
       "review_families": [
@@ -112214,6 +112264,39 @@
       ]
     },
     {
+      "source": "docs/benchmarks/browser-private-local-ipc.md",
+      "locator": "line:1-30",
+      "sha256": "cbbf654421cb3036c5f6cc523d02adf3f3317f7e039048ff2e600321217ff49a",
+      "excerpt": "# Controlled browser private local IPC regression\n\nOn the running dc4bf8a operator the privileged memory custody correction\nadvanced the real browser launch int",
+      "review_families": [
+        "browser",
+        "sandbox",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/browser-private-local-ipc.md",
+      "locator": "line:31-41",
+      "sha256": "95089d6388d8e6f5e3880663b0de883a8754f7600ce2d032aae286a90302ecbc",
+      "excerpt": "### Current browser state and output contract\n\nThe fixed worker already creates a new ephemeral browser context with\naccept_downloads=False. The private tempora",
+      "review_families": [
+        "browser",
+        "sandbox",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/browser-private-local-ipc.md",
+      "locator": "line:42-57",
+      "sha256": "3a4056126c0c566a1ef53f7bc6c215b8871fa620a67f14b40ec9e0d21fd82ba2",
+      "excerpt": "### Isolated Linux kernel proof\n\nThe exact new seccomp filter was executed as the normal non-root user in a\ndisposable qualification WSL distro, within actual B",
+      "review_families": [
+        "browser",
+        "sandbox",
+        "evaluation"
+      ]
+    },
+    {
       "source": "docs/benchmarks/coding-runner-readiness.md",
       "locator": "line:1-21",
       "sha256": "eaa3570acceeb9d125f3e01c310beb9f9309f0cdde41cb4b78b2161edd4fd4a2",
@@ -112787,6 +112870,18 @@
       ]
     },
     {
+      "source": "docs/benchmarks/qualification-dashboard.md",
+      "locator": "line:1-34",
+      "sha256": "50a9e100fb37495e82d47149895a15d455f350abd73da444147bfee3fbb308a3",
+      "excerpt": "# Model qualification GitHub Pages dashboard\n\nThe [qualification matrix](https://kieransimkin.github.io/potbot/) is generated\nfrom the validated offline catalog",
+      "review_families": [
+        "evaluation",
+        "models",
+        "frontend",
+        "audit"
+      ]
+    },
+    {
       "source": "docs/benchmarks/qualification-queue.md",
       "locator": "line:1-91",
       "sha256": "c25a28f178efbc3edad2d29dca36557c20ae03afdc5d57971a7ae6c5f4aedb01",
@@ -112828,6 +112923,45 @@
         "evaluation",
         "models",
         "tool-schema"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/recovery-v5-memory-screen.md",
+      "locator": "line:1-30",
+      "sha256": "4840babb237d049eedc0fe15d9ab070e253f00c046f3f4350d9808451845f563",
+      "excerpt": "# Recovery v5 and memory relevance: independent evidence\n\nThe 23 MB MS MARCO MiniLM cross-encoder was evaluated CPU-only against the retained\n24-case mixed-doma",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "recovery",
+        "retrieval"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/recovery-v5-memory-screen.md",
+      "locator": "line:31-44",
+      "sha256": "992c697e99f1b5d40c34002e0a758f4d52940be3019524e0eab766f569c0fe2a",
+      "excerpt": "## Qualified v6 difficult typed cause classification\n\nRetiring the v5 holdout and adding contrasting examples produced 512 unique\ntraining events. The new 267,2",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "recovery",
+        "retrieval"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/recovery-v5-memory-screen.md",
+      "locator": "line:45-49",
+      "sha256": "9f4d540b703fa5d95fd00b86d043bd5f4be7035425e54dc6ab3eaddb540ddac7",
+      "excerpt": "## Qualified v7 medium typed cause classification\n\nThe frozen v6 medium cohort (106/110) was retired to training; explicit transport-stage and backend/authority",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "recovery",
+        "retrieval"
       ]
     },
     {
@@ -113222,9 +113356,21 @@
     },
     {
       "source": "docs/benchmarks/typed-read-preflight-development.md",
-      "locator": "line:1-36",
-      "sha256": "f8dcfbcc3fe23a8a6a1b500fdc022d501ed962d743f7599034c3919255896637",
+      "locator": "line:1-37",
+      "sha256": "29538819f290566fc5429198d7e5720e8c46d8fa930141d493c9472a5a6cb47b",
       "excerpt": "# Exact typed read preflight and independent memory screen\n\nThe pure read guard accepts trusted typed workspace, alias, explicit revision,\nfield selection and c",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "evaluation",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/typed-read-preflight-development.md",
+      "locator": "line:38-42",
+      "sha256": "19c25075d99ed4a81ccc2afdc75db20dec399e923a56dd388c6721cae709e7a2",
+      "excerpt": "## Independent checked model-plus-guard qualification\n\nRun426 used 65 independent synthetic cases with explicit trusted typed bindings, strict JSON, pinned Qwen",
       "review_families": [
         "tool-schema",
         "models",
@@ -113252,6 +113398,30 @@
         "evaluation",
         "reasoning",
         "durable"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/wsl-coding-controller-staging.md",
+      "locator": "line:1-19",
+      "sha256": "1b8374d95211635f6fb1efcddbaa612dd0824e483f676222a4844db879254fd1",
+      "excerpt": "# WSL coding controller staging (incremental evidence)\n\nA synthetic, two-file Git repository in a dedicated C: workspace was used for\nan actual disposable WSL q",
+      "review_families": [
+        "patches",
+        "sandbox",
+        "artifacts",
+        "native-remote-workspaces"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/wsl-coding-controller-staging.md",
+      "locator": "line:20-36",
+      "sha256": "09d2a2ac8bb2691bb3a14978ebbaf678f9bac5e8b6ca838c4d1e26f74be39e78",
+      "excerpt": "## Integration requirements\n\n1. Obtain the approved immutable snapshot and commit/tree identity from the\n   registered repository authority; a model must never ",
+      "review_families": [
+        "patches",
+        "sandbox",
+        "artifacts",
+        "native-remote-workspaces"
       ]
     },
     {
@@ -132312,7 +132482,7 @@
         {
           "path": "src/potbot/tools/isolation.py",
           "symbol": "require_isolated_launch",
-          "sha256": "4c3f3ec12ec7deb40d22b184dd8de3525b0e8fcf632a0694ab133b27c50161ae",
+          "sha256": "a53b5da92b28aaff1f7542ebd7afce763f8acf3e787bf165b62ec0b8ce3c0d6e",
           "basis": "Admission and negative coverage for local isolation and dedicated remote provisioning. No physical remote host qualification."
         },
         {
@@ -132330,7 +132500,7 @@
         {
           "path": "src/potbot/tools/browser_memory_limits.py",
           "symbol": "enforce_browser_memory",
-          "sha256": "92086461ba85ea31533e20ff5b4ff109a5f1f9828ea1c4aab4f9003fa94bb636",
+          "sha256": "2beb801511be43958581e9b769c3a4afc65809e117d4f8c19fe560d3f97dbc39",
           "basis": "Actual WSL disposable cgroup enforced 2 GiB resident cap and zero swap, and separate 32 GiB PROT_NONE reservation succeeded; no full browser certification."
         }
       ],
@@ -132531,7 +132701,7 @@
           "basis": "Portable test executed; Linux root cap independently checked with a disposable real cgroup."
         }
       ],
-      "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result. Native work requires independent proof of a dedicated, provisioned remote workspace. Local processes require isolation before dispatch. Incremental exact empty browser cgroup memory-controller custody passed isolated Linux kernel ownership, limits, denied writes, and cleanup; full native browser operation remains unverified.",
+      "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result. Native work requires independent proof of a dedicated, provisioned remote workspace. Local processes require isolation before dispatch. Incremental exact empty browser cgroup memory-controller custody passed isolated Linux kernel ownership, limits, denied writes, and cleanup; full native browser operation remains unverified. Exact fixed-browser private local AF_UNIX IPC confinement and denied external socket families verified on disposable Linux; full live Chromium initialization and user workflow remain unverified.",
       "support_scope": "UID/home, immutable executable/image, mount and admission contracts. Fixture and hosted Linux evidence do not attest this machine. U04-X follow-on: Git/control-file attacks, delayed-claim fences, helper process termination, source integrity and descriptor-safe staging are covered by local fixtures. The target native runtime, cgroups, namespace and mediated-writer policy still require their installed-host gates. U04-D follow-on: Probe tests cover immutable image/shared-tool hashes, mutable-path exclusions, special files, canonical OR groups, value-blind environment presence and delayed-claim fencing. Fixture supervisors and local probe processes do not qualify native Bubblewrap/Syn, vault custody, selected host policies or successful package tasks. U04-M follow-on: The fixed metadata-only method set has no tools/call, resources/read or prompts/get path. Actual local wire/process fixtures and runtime owner tests remain distinct from installed Bubblewrap/Syn/vendor task qualification. U04-Q follow-on: Actual guard/lease owners and marked process outcomes exercise source behavior. Installed Bubblewrap, Syn, credentials and provider/task deployment evidence remain independent gates. T05-A follow-on: No unconfined host parser fallback or OCR claim is added. The dedicated CI gate requires real isolation; fixture/unit evidence alone does not qualify the deployed native profile.",
       "remaining": [
         "Qualify delegated cgroup v2, seccomp/userns, DAC, cleanup and concurrent hostile agents on the chosen host",
@@ -135723,7 +135893,7 @@
           "basis": "Developer fixtures require the registered test area and an isolated worker for creation, checks, repair and ownership-bound cleanup. Linux and PostgreSQL are required for runtime qualification."
         }
       ],
-      "assessment": "The scripted patch vertical slice applies bounded text patches to isolated exact states and uses separate baseline/candidate verification. Scripted or agent-authored tests do not establish arbitrary coding capability. Home also has a bounded local CPU coding path with PostgreSQL checkpoints and independent candidate checks for small Python repositories. Real disposable Git fixture repair and cleanup passed focused tests; coding-runner assignment and workspace mount diagnostics remain fail-closed. Actual model-driven native coding is not yet qualified.",
+      "assessment": "The scripted patch vertical slice applies bounded text patches to isolated exact states and uses separate baseline/candidate verification. Scripted or agent-authored tests do not establish arbitrary coding capability. Home also has a bounded local CPU coding path with PostgreSQL checkpoints and independent candidate checks for small Python repositories. Real disposable Git fixture repair and cleanup passed focused tests; coding-runner assignment and workspace mount diagnostics remain fail-closed. Actual model-driven native coding is not yet qualified. Disposable WSL private controller mapping and Linux-owned synthetic snapshot staging proved source immutability, exact source digest matching and cleanup; live native coding and approval-bound writeback remain separate.",
       "support_scope": "Existing handoff/apply/verify/export owners and fixture correctness, not general model or binary-patch qualification.",
       "remaining": [
         "Qualify live coding handoffs, composition and exact returned-patch scoring",
@@ -136478,7 +136648,7 @@
         {
           "path": "src/potbot/tools/xpra_app_sessions.py",
           "symbol": "start",
-          "sha256": "6b2545e87aaecea9df680e1565b40f37199f16ea998c5c57c102a82e01d7d469",
+          "sha256": "a9f3b723d8faa0004dd5a85c57690802d16a08b55e176a5d0e648fee25f4f1b0",
           "basis": "Reviewed supervised fixed recipe path requires the pinned scoped audit before expanded nonresident address allowance."
         }
       ],
@@ -136526,7 +136696,7 @@
           "basis": "Probe timeout is retryable and diagnostics redact the private login material."
         }
       ],
-      "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. PixelCue follow-on composes persistent per-window observations, unique control selection, stale-target refusal, admitted input once and explicit outcome verification. The original app-understanding skill and opt-in Xpra/Xorg/Bubblewrap fixtures do not auto-activate a production operator.",
+      "assessment": "Visible Xpra Chromium, admitted browser Cogs and bounded private evidence retain their existing implementation. Screenshot timeout/cancellation now fences the worker across later calls and retires the host channel before cleanup; captures have one owner and actions are not replayed. This closes a tested recovery gap, not the graphical compositor stall observed at baseline main. PixelCue follow-on composes persistent per-window observations, unique control selection, stale-target refusal, admitted input once and explicit outcome verification. The original app-understanding skill and opt-in Xpra/Xorg/Bubblewrap fixtures do not auto-activate a production operator. Exact fixed-browser private local AF_UNIX IPC confinement and denied external socket families verified on disposable Linux; full live Chromium initialization and user workflow remain unverified.",
       "support_scope": "Same-session identity, no-replay capture/action and controlled input/network contracts; no fabricated screenshots or live external workflow.",
       "remaining": [
         "Qualify real multi-agent Xpra, child-worker context/provenance, admitted egress and lifecycle recovery",
@@ -137925,11 +138095,11 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "b89e0514d5ce04d71a41004bbe8e014a40dd882ff8e657ead1c8a076a9603f2d",
-          "basis": "90 audit cells, 38 covered, unmodified live MODEL_ROLES and no generic grant."
+          "sha256": "a1b5b06d05cd187c17ce3be1223e3004020c9ba3e4e600df49c71bbb6e9dad86",
+          "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],
-      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification. Two local CPU development cases exercised process observations and a settled turn-limit failure. Difficulty thresholds and query selection replay have synthetic coverage. December incremental review: benchmark caps distinguish native local from hosted, retained finish reasons, explicit CPU checks, portable quality and frozen synthetic role probes. Scoped archive receipts are not blanket live grants or independent production evaluations.",
+      "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification. Two local CPU development cases exercised process observations and a settled turn-limit failure. Difficulty thresholds and query selection replay have synthetic coverage. December incremental review: benchmark caps distinguish native local from hosted, retained finish reasons, explicit CPU checks, portable quality and frozen synthetic role probes. Scoped archive receipts are not blanket live grants or independent production evaluations. Frozen lexical v6 exact typed recovery-cause classification passed 52/53 independent difficult cases; offline audit only, no broad recovery or retry authority. CI static public qualification dashboard projects the validated offline catalogue into every identified role/difficulty cell, not model inference or authorization.",
       "support_scope": "Current fixture, judge/calibration and ledger definitions, not completed B00-B10 external benchmark campaigns. U04-D follow-on: The deterministic forty-request discovery set checks class selection and hard exclusions, with adversarial name/popularity/keyword repetition and exact installed-owner preference. These retrieval fixtures are not general reasoning, tool execution or task-success benchmarks. U04-Q follow-on: Failed assertions, peer errors, malformed/changed outputs and missing stopped evidence cannot produce a successful task report. Server-provided success flags and hashes are not independent expected results. U04-S follow-on: Retrieval score, installation and provider-authored text are not general success measurements. Passing synthetic fixtures do not substitute for independent deployed model/task evidence. U04-T follow-on: Passing applies only to fixed assertions. It does not complete a whole task, independently qualify a deployed provider/host, or turn a truncated UI preview into outcome evidence. T05-A follow-on: Supported means verified cited-source agreement only. Different values remain unresolved; retrieval time does not replace publication time, and no need or task is automatically resolved. Home can recheck an approved prepared-facts route using its own verified outcome history. The PostgreSQL fixture verifies exact trigger scope, foreground deferral and replay prevention. Comparisons remain advisory, with installed automatic activation left for qualification.",
       "remaining": [
         "Freeze chronological tasks, independent graders, exact returned patch and real cost/time/resource provenance",
@@ -138177,7 +138347,7 @@
           "basis": "A06 offline recovery and ownership checks use serialized checkpoints and simulated status readers. Live qualification remains open."
         }
       ],
-      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. U04-X follow-on: closes the supported executable-maintenance recovery path with signed fencing and independent native readback, including lost repin/release acknowledgments and unchanged held failed-postflight outcomes. It does not infer that a live child stopped or permit test replay. U04-Q follow-on: reconciles only retained prepared actions, frozen input bytes, actual result artifacts and stopped receipts. Recovery cannot relabel older execution under changed runtime, profile, source or storage identities or displace a newer latest attempt/report. U04-S follow-on: replays retained command receipts and refuses repeated native claims while fencing changed task, model/profile, source and owner identities. U04-T follow-on: recovers original check and launch receipts after expiry or context change, keeps uncertain browser requests exact, and permits owned cancellation even if positive binding evidence is lost. T05-A follow-on: retains original mutation bodies and keys, permits read/cancel after damaged positive evidence, and quarantines lost dispatched attempts with truthful resource uncertainty. T05-B/R7.1 follow-on: Retains original steering source components and exact known dispatch outcomes across interruptions without treating stop acknowledgement as remote cancellation.",
+      "assessment": "Current launch, migration and package CI foundations are present; source previews are not the qualified operational baseline. Full backup/deletion-journal restore, outages, capacity and upgrade qualification remain required. U04-X follow-on: closes the supported executable-maintenance recovery path with signed fencing and independent native readback, including lost repin/release acknowledgments and unchanged held failed-postflight outcomes. It does not infer that a live child stopped or permit test replay. U04-Q follow-on: reconciles only retained prepared actions, frozen input bytes, actual result artifacts and stopped receipts. Recovery cannot relabel older execution under changed runtime, profile, source or storage identities or displace a newer latest attempt/report. U04-S follow-on: replays retained command receipts and refuses repeated native claims while fencing changed task, model/profile, source and owner identities. U04-T follow-on: recovers original check and launch receipts after expiry or context change, keeps uncertain browser requests exact, and permits owned cancellation even if positive binding evidence is lost. T05-A follow-on: retains original mutation bodies and keys, permits read/cancel after damaged positive evidence, and quarantines lost dispatched attempts with truthful resource uncertainty. T05-B/R7.1 follow-on: Retains original steering source components and exact known dispatch outcomes across interruptions without treating stop acknowledgement as remote cancellation. Frozen lexical v6 exact typed recovery-cause classification passed 52/53 independent difficult cases; offline audit only, no broad recovery or retry authority.",
       "support_scope": "Existing startup/migration owners and source-package identity; no production backup or upgrade performed. U04-Q follow-on: No prepared work yields no invented result; proven undispatched work becomes not_run, and missing stop evidence remains indeterminate. Recovery never invokes missing cases. U04-S follow-on: Browser recovery never auto-posts. Unknown compute outcomes remain indeterminate and cannot be replaced by a fresh implicit inference. U04-T follow-on: Reload and GET monitoring never submit commands. A null binding is accepted only as a negative cancellation receipt and cannot support a result pass or new launch. T05-A follow-on: Browser mount/resume never sends commands, citation verification is an explicit pure read, and an unresolved retry cannot be replaced by a fresh authorization. T05-B/R7.1 follow-on: File-only prototype behavior and pre-migration componentless history retain their existing boundaries. R7.1 requires the PostgreSQL owner; next-goal records are not automatically executed or silently reinterpreted.",
       "remaining": [
         "Qualify capacity/outage profiles, consistent backup with deletion intent, pending-work restore and supported upgrade/rollback",

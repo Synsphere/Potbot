@@ -290,6 +290,14 @@ class AgentXpraDisplayPool:
             max_file_bytes=max_file_bytes,
             max_open_files=max_open_files,
         )
+        from potbot.tools.browser_local_ipc import (
+            BROWSER_PRIVATE_DIRS,
+            BROWSER_PRIVATE_ENV,
+            browser_mount_admission,
+        )
+        from potbot.tools.browser_memory_limits import controlled_browser_recipe
+
+        is_browser = controlled_browser_recipe(argv)
         seccomp_fd = -1
         cookie_fd = -1
         broker_fd = -1
@@ -328,6 +336,7 @@ class AgentXpraDisplayPool:
                 "/home/.tmp",
                 "--dir",
                 "/home/.tmp/.X11-unix",
+                *(BROWSER_PRIVATE_DIRS if is_browser else ()),
                 "--dir",
                 guest_home,
                 "--bind",
@@ -363,6 +372,8 @@ class AgentXpraDisplayPool:
                         "agent browser AI mount differs from qualification"
                     )
                 args[matches[0]] = "--ro-bind"
+            if is_browser:
+                args = browser_mount_admission(args, argv, home_destination=guest_home)
             if self.browser_gateway is not None:
                 # Broker ingress is UNIX only; only this agent's mount namespace
                 # gains one broker socket. The normal sandbox network remains
@@ -436,12 +447,23 @@ class AgentXpraDisplayPool:
                 "XDG_CACHE_HOME",
                 guest_home + "/.cache",
             ]
-            seccomp_fd = _seccomp_fd(private_x11_unix=True)
+            if is_browser:
+                cursor = args.index("--chdir")
+                args[cursor:cursor] = BROWSER_PRIVATE_ENV
+            seccomp_fd = (
+                _seccomp_fd(private_browser_unix=True)
+                if is_browser
+                else _seccomp_fd(private_x11_unix=True)
+            )
             args[args.index("--seccomp") + 1] = str(seccomp_fd)
             identity = content_hash(
                 {
                     "base": launch.identity,
-                    "profile": "agent-xpra-private-namespace-v1",
+                    "profile": (
+                        "agent-browser-private-unix-v1"
+                        if is_browser
+                        else "agent-xpra-private-namespace-v1"
+                    ),
                     "agent": str(agent_id),
                     "workspace": str(self.workspace_id),
                     "home": home.directory,
