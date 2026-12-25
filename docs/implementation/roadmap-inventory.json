@@ -148,6 +148,26 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/benchmarks/browser-cgroup-memory-custody.md",
+      "sha256": "816ffbc6efd62e31a40d2a17c52a651485de81a6746b9c69da17cb7cc6f7b337",
+      "bytes": 2870,
+      "kind": "narrative_text",
+      "text_sha256": "816ffbc6efd62e31a40d2a17c52a651485de81a6746b9c69da17cb7cc6f7b337",
+      "characters": 2870,
+      "lines": 46,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/benchmarks/coding-runner-readiness.md",
+      "sha256": "203f3bf65fdae79137d1676f0466496caa01534a4dbf2836d7314dd738a96728",
+      "bytes": 2087,
+      "kind": "narrative_text",
+      "text_sha256": "203f3bf65fdae79137d1676f0466496caa01534a4dbf2836d7314dd738a96728",
+      "characters": 2087,
+      "lines": 33,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/benchmarks/full-sandbox-matrix.md",
       "sha256": "47cb68a90486cdbdd962fb21f0d92f07a3d5f221e33b87f5f20c8f71c930b027",
       "bytes": 15759,
@@ -223,12 +243,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "16c69dfc665e7aceda91ed8a0dc5cc35f94a5e01aff43c70a758ad081911f929",
-      "bytes": 24255,
+      "sha256": "8d9a264a48d8738a51f93e5b20dc3e9fa3258ea4b66096af92624de907e63537",
+      "bytes": 27151,
       "kind": "narrative_text",
-      "text_sha256": "076d743a5194778f4742557645875dc5f5f54096f24b266b98bddd77eb6be5ca",
-      "characters": 24253,
-      "lines": 338,
+      "text_sha256": "8d9a264a48d8738a51f93e5b20dc3e9fa3258ea4b66096af92624de907e63537",
+      "characters": 27151,
+      "lines": 379,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -243,8 +263,8 @@
     },
     {
       "path": "docs/benchmarks/pixelcue-qualification.md",
-      "sha256": "c620a5bf1745c754cf3a6895ace15fff1fde7f6c2ce4424ca364aca4699ea4c2",
-      "bytes": 8164,
+      "sha256": "f20902ebee1d6da257f757798b5fdfd8e5ba32ac75c13af01f9d60ca413d7e7d",
+      "bytes": 8163,
       "kind": "narrative_text",
       "text_sha256": "f20902ebee1d6da257f757798b5fdfd8e5ba32ac75c13af01f9d60ca413d7e7d",
       "characters": 8163,
@@ -302,6 +322,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/benchmarks/retained-real-workload-acceptance.md",
+      "sha256": "da67dc1154fc7199eeb282350938b543b8973fba64ebfd86edcc095701caa4b0",
+      "bytes": 3901,
+      "kind": "narrative_text",
+      "text_sha256": "da67dc1154fc7199eeb282350938b543b8973fba64ebfd86edcc095701caa4b0",
+      "characters": 3900,
+      "lines": 80,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/benchmarks/running-research-workflows.md",
       "sha256": "ca1f0c20ad454ba71a60fc3727134d2aaafb4cfe115754742472dfb2687d8b26",
       "bytes": 14768,
@@ -329,6 +359,16 @@
       "text_sha256": "f4c6d69c81174f878b308bf03aa43840243a1d17755e275ea4951bb23dcd26f2",
       "characters": 12736,
       "lines": 208,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/benchmarks/typed-read-preflight-development.md",
+      "sha256": "29538819f290566fc5429198d7e5720e8c46d8fa930141d493c9472a5a6cb47b",
+      "bytes": 2306,
+      "kind": "narrative_text",
+      "text_sha256": "29538819f290566fc5429198d7e5720e8c46d8fa930141d493c9472a5a6cb47b",
+      "characters": 2306,
+      "lines": 36,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38322,7 +38362,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "82362cb1d3fab5f85aed74d81dd3351ecaebf5f0de6410e1bfccd86ab07a031e",
+  "review_sha256": "254c6b9d09b8de3a06195b87f5bed0a9ce20e05f5a2af9c38b709a83d435838b",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112152,6 +112192,52 @@
       ]
     },
     {
+      "source": "docs/benchmarks/browser-cgroup-memory-custody.md",
+      "locator": "line:1-30",
+      "sha256": "53b57aeb89110953b76427dea2260eaf261ba78fc8f5b4f68ca8c387aea5bc30",
+      "excerpt": "# Browser memory controller custody regression\n\nLive acceptance on 25 December reached the configured native Xpra service,\nattempted one controlled Chromium app",
+      "review_families": [
+        "browser",
+        "sandbox",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/browser-cgroup-memory-custody.md",
+      "locator": "line:31-46",
+      "sha256": "c0aceaf22b50b74170764016827c9464aa01f2df67b6a1a2cb3eff8219aad2bc",
+      "excerpt": "### Isolated Linux kernel proof\n\nThe exact patched browser-memory module was also executed under the installed\ntrusted root Python on an existing disposable qua",
+      "review_families": [
+        "browser",
+        "sandbox",
+        "accounting"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/coding-runner-readiness.md",
+      "locator": "line:1-21",
+      "sha256": "eaa3570acceeb9d125f3e01c310beb9f9309f0cdde41cb4b78b2161edd4fd4a2",
+      "excerpt": "# Explicit Windows coding runner readiness\n\nHome API and Xpra liveness are not evidence that coding is ready. The Home\ncoding controller and worker require an e",
+      "review_families": [
+        "patches",
+        "sandbox",
+        "configuration",
+        "frontend"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/coding-runner-readiness.md",
+      "locator": "line:22-33",
+      "sha256": "14b0284693e9c4d4193c747f5692e4d0946cc1a9fe8f9813c1b47cb1a582481e",
+      "excerpt": "## Actual 25 December acceptance\n\nThe restarted Home HTTP API and Xpra reported healthy. The Windows service\nhad no explicit coding distribution assignment and ",
+      "review_families": [
+        "patches",
+        "sandbox",
+        "configuration",
+        "frontend"
+      ]
+    },
+    {
       "source": "docs/benchmarks/full-sandbox-matrix.md",
       "locator": "line:1-45",
       "sha256": "54997613e050848989e53aefaaf6a62946511fe1e3ec52167da9ff8171a96921",
@@ -112454,9 +112540,19 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:320-338",
-      "sha256": "79dcbe7d230427b9c008f42fe9b3477e4d852cae383f62d4b772f40028d417aa",
+      "locator": "line:320-339",
+      "sha256": "c667619172dea0985b5e7a13061f1463f75a7223657983486df2cfe6d53ef4a4",
       "excerpt": "## Medium typed receipt synthesis (25 December)\n\nGPT-OSS 20B completed a fresh 110-case independent medium holdout: screen 12/12 adapted (11/12 raw), qualificat",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/offline-model-qualifications.md",
+      "locator": "line:340-379",
+      "sha256": "186d1d7c04743e49e40fe787993c7a20d6d6e78db60ed0255ce069f6a56f7cc4",
+      "excerpt": "### Small specialist development (25 December, 17:53 UTC)\n\nThe [retained synthetic evidence](../../benchmarks/evidence/2026-12-25-small-recovery-and-memory-deve",
       "review_families": [
         "evaluation",
         "models"
@@ -112835,6 +112931,66 @@
       ]
     },
     {
+      "source": "docs/benchmarks/retained-real-workload-acceptance.md",
+      "locator": "line:1-7",
+      "sha256": "11d7b7dc692e40a53fab221bc4f24cf3e3145ee32610d7d3e50d3d32868dd4c7",
+      "excerpt": "# Retained real workload acceptance (25 December 2026)\n\nThis is **actual local execution against previously captured native data**, not\na new authenticated Sear",
+      "review_families": [
+        "patches",
+        "evaluation",
+        "research",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/retained-real-workload-acceptance.md",
+      "locator": "line:8-33",
+      "sha256": "693f9fdbafed05f9ad831806c152bba9d2daef13eb9bb7d4c188b6c7a7bbc7f7",
+      "excerpt": "## Execution\n\nRun the host-only harness using the installed Potbot environment and trusted\nKeywordMoves source checkout:\n\n```sh\npython scripts/run_retained_keyw",
+      "review_families": [
+        "patches",
+        "evaluation",
+        "research",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/retained-real-workload-acceptance.md",
+      "locator": "line:34-57",
+      "sha256": "aaf473160a71974598cfa13a9c3a05f24c78839b190e8ab40d91c93fc579ca87",
+      "excerpt": "## Recorded actual acceptance\n\nPotbot base `d1f2d6a`, actual local KeywordMoves 0.6.4 source at base\n`d126ca5c8166b0e70ed03601903a11740f0aec27` with local chang",
+      "review_families": [
+        "patches",
+        "evaluation",
+        "research",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/retained-real-workload-acceptance.md",
+      "locator": "line:58-74",
+      "sha256": "161f2614ae5a25eadb421445eba189301d102e4fa5030d7ad778f3f271781940",
+      "excerpt": "## Isolated Python/Git acceptance\n\nAn actual Potbot-owned fixture was created through\n`create_repository_fixture`. Two real unittest failures reproduced the bug",
+      "review_families": [
+        "patches",
+        "evaluation",
+        "research",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/retained-real-workload-acceptance.md",
+      "locator": "line:75-80",
+      "sha256": "92f3b1fb21d3bdfd71e86c46467209944d09ea3218b975df82980def457fd051",
+      "excerpt": "## Remaining native acceptance\n\nAt the initial check the configured Potbot HTTP and Xpra bridge listeners\nrefused connections and supervisor state was stopped. ",
+      "review_families": [
+        "patches",
+        "evaluation",
+        "research",
+        "browser"
+      ]
+    },
+    {
       "source": "docs/benchmarks/running-research-workflows.md",
       "locator": "line:1-14",
       "sha256": "7d1339b4d1635a1d4b6d9a11a6930f45235c2cf96bc27650376c4f882a1d0061",
@@ -113062,6 +113218,18 @@
       "review_families": [
         "evaluation",
         "research"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/typed-read-preflight-development.md",
+      "locator": "line:1-36",
+      "sha256": "f8dcfbcc3fe23a8a6a1b500fdc022d501ed962d743f7599034c3919255896637",
+      "excerpt": "# Exact typed read preflight and independent memory screen\n\nThe pure read guard accepts trusted typed workspace, alias, explicit revision,\nfield selection and c",
+      "review_families": [
+        "tool-schema",
+        "models",
+        "evaluation",
+        "reasoning"
       ]
     },
     {
@@ -132138,7 +132306,7 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_scope",
-          "sha256": "4e1cd8c7d46861551e502091e2869c70cca83c84ba7738d4d890df95a54a4c09",
+          "sha256": "0637429b1a8d578ede62ae23f235c1a98cfecf6a8781f82dca7fa60d788428ed",
           "basis": "Private worker mount namespace with unchanged zero-Windows-filesystem admission requirement.; exact previous blob at b23a033 compared to current named AST (changed and reviewed). This is source evidence, not live runtime certification."
         },
         {
@@ -132156,13 +132324,13 @@
         {
           "path": "src/potbot/tools/scoped_launcher.py",
           "symbol": "_validate_worker",
-          "sha256": "4e1cd8c7d46861551e502091e2869c70cca83c84ba7738d4d890df95a54a4c09",
+          "sha256": "0637429b1a8d578ede62ae23f235c1a98cfecf6a8781f82dca7fa60d788428ed",
           "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification.; exact previous blob at b23a033 compared to current named AST (unchanged). This is source evidence, not live runtime certification."
         },
         {
           "path": "src/potbot/tools/browser_memory_limits.py",
           "symbol": "enforce_browser_memory",
-          "sha256": "d2c46587e2a77939d58a2499eb5c203396b1387b2dc08a921ebb41396d119774",
+          "sha256": "92086461ba85ea31533e20ff5b4ff109a5f1f9828ea1c4aab4f9003fa94bb636",
           "basis": "Actual WSL disposable cgroup enforced 2 GiB resident cap and zero swap, and separate 32 GiB PROT_NONE reservation succeeded; no full browser certification."
         }
       ],
@@ -132359,11 +132527,11 @@
         {
           "path": "tests/unit/test_browser_memory_limits.py",
           "symbol": "test_only_fixed_browser_command_gets_expanded_virtual_limit",
-          "sha256": "ff78db25d58691cbdd0e8873ebee1e8c677c109fdc2e5880a64977c9c5769369",
+          "sha256": "94d6e564a972a6f93fe71a273d37fa268d59430110693c058ed1d5473d4ed495",
           "basis": "Portable test executed; Linux root cap independently checked with a disposable real cgroup."
         }
       ],
-      "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result. Native work requires independent proof of a dedicated, provisioned remote workspace. Local processes require isolation before dispatch.",
+      "assessment": "Linux/WSL shared-workspace and isolated-worker source contracts exist. Docker builds system images; Bubblewrap executes admitted work. An OCI identity does not certify unpacked rootfs content or host isolation. U04-X follow-on: materializes exact source and dispatches under the existing S10 write lease, rejects builder-controlled Git execution/redirection mechanisms before host readback, and preserves hidden candidate/withdrawn trees. Repository code executes only through explicitly approved existing sandbox build/test owners. U04-D follow-on: measures declared prerequisites using a fixed program with an independently pinned image interpreter inside the existing supervised agent read lease. Literal selectors are data; dependency programs, package scripts and registry-supplied argv are never executed by the probe. U04-M follow-on: observes only admitted metadata under the current registered Agent home, runtime, image/executable pin, operator attachment, Syn route and existing read lease. Per-exchange authorization and confirmed shutdown bind publication. U04-Q follow-on: uses the existing exclusive Agent-home preparation guard, releases it before the normal gateway execution lease, and keeps private qualification storage outside worker-visible mounts. T05-A follow-on: routes optional PDF extraction through the existing pinned ProcessSupervisor/Bubblewrap profile and retains process isolation evidence for the authored extracted result. Native work requires independent proof of a dedicated, provisioned remote workspace. Local processes require isolation before dispatch. Incremental exact empty browser cgroup memory-controller custody passed isolated Linux kernel ownership, limits, denied writes, and cleanup; full native browser operation remains unverified.",
       "support_scope": "UID/home, immutable executable/image, mount and admission contracts. Fixture and hosted Linux evidence do not attest this machine. U04-X follow-on: Git/control-file attacks, delayed-claim fences, helper process termination, source integrity and descriptor-safe staging are covered by local fixtures. The target native runtime, cgroups, namespace and mediated-writer policy still require their installed-host gates. U04-D follow-on: Probe tests cover immutable image/shared-tool hashes, mutable-path exclusions, special files, canonical OR groups, value-blind environment presence and delayed-claim fencing. Fixture supervisors and local probe processes do not qualify native Bubblewrap/Syn, vault custody, selected host policies or successful package tasks. U04-M follow-on: The fixed metadata-only method set has no tools/call, resources/read or prompts/get path. Actual local wire/process fixtures and runtime owner tests remain distinct from installed Bubblewrap/Syn/vendor task qualification. U04-Q follow-on: Actual guard/lease owners and marked process outcomes exercise source behavior. Installed Bubblewrap, Syn, credentials and provider/task deployment evidence remain independent gates. T05-A follow-on: No unconfined host parser fallback or OCR claim is added. The dedicated CI gate requires real isolation; fixture/unit evidence alone does not qualify the deployed native profile.",
       "remaining": [
         "Qualify delegated cgroup v2, seccomp/userns, DAC, cleanup and concurrent hostile agents on the chosen host",
@@ -135465,7 +135633,7 @@
         {
           "path": "src/potbot/controller/home_coding.py",
           "symbol": "HomeCoding",
-          "sha256": "3c807af885b886141d3f23d99813b842ac838c84bea89fa80ee927dff1c2a26a",
+          "sha256": "17c4266bc3ac8a0e2f033768796a1001b6726f4779e61cb08856965c3f11af2a",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -135477,7 +135645,7 @@
         {
           "path": "src/potbot/tools/coding_sandbox.py",
           "symbol": "CodingSandbox",
-          "sha256": "2a28d4ba477adf2fc9bd0a245dfeb7f644aef88e67c53e9d11aec48fe21e37de",
+          "sha256": "875d71f14033e89ea31aa232a6082eddfa43735239ac290795543bc2930ddf58",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -135489,7 +135657,7 @@
         {
           "path": "src/potbot/desktop_coding.py",
           "symbol": "create_coding_widget",
-          "sha256": "916fd8501b3084aeacdb711b937164b8fc1954c3a5c4056d494a9fb732a5d33c",
+          "sha256": "e4d7502a53b41807c2fe7c36ff8f7eb489eafc5f9ca46e667efe0765ca7e51cf",
           "basis": "Home coding source boundary and regression coverage. Qualification requires the installed model and an isolated workspace."
         },
         {
@@ -135507,7 +135675,7 @@
         {
           "path": "src/potbot/evaluation/repository_fixture.py",
           "symbol": "fixture_step",
-          "sha256": "b6da923b1f30e7bd93ef9e8a27d3e3e4b63c9179add8128e787e4833d2c284a9",
+          "sha256": "d622cafbfcff9669dac048fb7f36b2ea0bbce7e76481fdb9ffe64c0028c94fa3",
           "basis": "Developer fixtures require the registered test area and an isolated worker for creation, checks, repair and ownership-bound cleanup. Linux and PostgreSQL are required for runtime qualification."
         }
       ],
@@ -135551,11 +135719,11 @@
         {
           "path": "tests/integration/test_repository_fixture.py",
           "symbol": "test_cli_round_trip_has_real_exit_codes_and_cleanup",
-          "sha256": "037e63cd97b2fe10386bb3abb8e7af5702bc186510aace4fcf13ed76bdea46cd",
+          "sha256": "3c8ef3911a011ec477bf8d58e21a4ca8e88eb72212ec1ae0fc98078f42d3b62c",
           "basis": "Developer fixtures require the registered test area and an isolated worker for creation, checks, repair and ownership-bound cleanup. Linux and PostgreSQL are required for runtime qualification."
         }
       ],
-      "assessment": "The scripted patch vertical slice applies bounded text patches to isolated exact states and uses separate baseline/candidate verification. Scripted or agent-authored tests do not establish arbitrary coding capability. Home also has a bounded local CPU coding path with PostgreSQL checkpoints and independent candidate checks for small Python repositories.",
+      "assessment": "The scripted patch vertical slice applies bounded text patches to isolated exact states and uses separate baseline/candidate verification. Scripted or agent-authored tests do not establish arbitrary coding capability. Home also has a bounded local CPU coding path with PostgreSQL checkpoints and independent candidate checks for small Python repositories. Real disposable Git fixture repair and cleanup passed focused tests; coding-runner assignment and workspace mount diagnostics remain fail-closed. Actual model-driven native coding is not yet qualified.",
       "support_scope": "Existing handoff/apply/verify/export owners and fixture correctness, not general model or binary-patch qualification.",
       "remaining": [
         "Qualify live coding handoffs, composition and exact returned-patch scoring",

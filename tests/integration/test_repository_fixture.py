@@ -44,6 +44,28 @@ def test_real_faulty_baseline_fails_and_documented_repair_passes(repo) -> None:
     assert not repair_repository_fixture(repo)
 
 
+def test_fixture_new_files_are_lf_and_repair_passes_git_diff_check(repo) -> None:
+    for filename in git(repo.path, "ls-files").splitlines():
+        assert b"\r\n" not in (repo.path / filename).read_bytes()
+    assert repair_repository_fixture(repo)
+    assert git(repo.path, "diff", "--check") == ""
+    assert git(repo.path, "diff", "--name-only") == "calculator.py"
+
+
+@pytest.mark.parametrize("line_ending", [b"\n", b"\r\n"])
+def test_repair_preserves_existing_line_endings_and_unrelated_bytes(repo, line_ending) -> None:
+    from potbot.evaluation.repository_fixture import FAULTY_LINE, REPAIRED_LINE
+
+    source = repo.path / "calculator.py"
+    before = source.read_bytes().replace(b"\n", line_ending) + b"\n# existing mixed line\r\n"
+    source.write_bytes(before)
+    faulty = FAULTY_LINE.encode().replace(b"\n", line_ending)
+    repaired = REPAIRED_LINE.encode().replace(b"\n", line_ending)
+    assert repair_repository_fixture(repo)
+    assert source.read_bytes() == before.replace(faulty, repaired, 1)
+    assert not repair_repository_fixture(repo)
+
+
 def test_sibling_commits_diverge_from_exact_baseline(repo) -> None:
     assert repo.left_commit != repo.right_commit != repo.baseline_commit
     assert git(repo.path, "rev-parse", "candidate-left^") == repo.baseline_commit

@@ -1,0 +1,173 @@
+{
+  "scope": "synthetic development only",
+  "files": [
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "encoded.json",
+      "archive_path": "run423-minilm-memory-independent-screen/encoded.json.gz",
+      "source_sha256": "ef229c5ae27da0b51b6f2387d886b1cfc6aa193a2411ec599660d011f9f9216f",
+      "archive_sha256": "e63a01242fc077230b53e31a802006240dc78cbeceae9bc9630b94405e996faa",
+      "source_bytes": 24634
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "manifest.json",
+      "archive_path": "run423-minilm-memory-independent-screen/manifest.json.gz",
+      "source_sha256": "bfa22b4d3d09de54d2432e47cd41b5c61f3d033f51e47cef5ce58b422f257d84",
+      "archive_sha256": "1d229f57338f456efe8c4dd1b9afd893e02b6b4906eb4777eb99147519657547",
+      "source_bytes": 13659
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "report.json",
+      "archive_path": "run423-minilm-memory-independent-screen/report.json.gz",
+      "source_sha256": "a894673c271329dfb2efb29cda30d1d118fff01c95bf4edfbabbd8fcdf6393dd",
+      "archive_sha256": "33ad3bd75a92c51b89627c598399ef07336b12c81337ca1a396ad09a1eb34765",
+      "source_bytes": 406
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "results.json",
+      "archive_path": "run423-minilm-memory-independent-screen/results.json.gz",
+      "source_sha256": "9643ca6417051e1138ea1f5a04c575813981240acee1ae430d2100335e9bd550",
+      "archive_sha256": "6275e2b5e472ff0a29db1e7841e1392e58f5a10f331424238afb5e1e3c1e0a0d",
+      "source_bytes": 5452
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "score.py",
+      "archive_path": "run423-minilm-memory-independent-screen/score.py.gz",
+      "source_sha256": "cbddf3193cf21e730e029a36c6c25dbf5f6a29cd98c40b760138a99c9a80ce28",
+      "archive_sha256": "7bfdb0c46c6e3cb0b16330c4328cde1cac339df2b10c73dee641cfe58090d2bf",
+      "source_bytes": 1573
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "screen.py",
+      "archive_path": "run423-minilm-memory-independent-screen/screen.py.gz",
+      "source_sha256": "422b6a50463ba41dd2954258500b1a088ad66c37d56fec96c6b9f45b227bd9c2",
+      "archive_sha256": "88ba9d26ff2420b5728a02bb3adc27468ddd544d5e38f18a79eef906b3368f7b",
+      "source_bytes": 7105
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "vectors.npy",
+      "archive_path": "run423-minilm-memory-independent-screen/vectors.npy.gz",
+      "source_sha256": "8161e026f99e42920fcd5c61c05bf9cdf93613848cbd782f983b6736385dd01b",
+      "archive_sha256": "613c5d0ed7510017348b7d4971b190f8a60ded169ba53ad455679d21199ce5ae",
+      "source_bytes": 147584
+    },
+    {
+      "run": "run423-minilm-memory-independent-screen",
+      "source": "vectors.py",
+      "archive_path": "run423-minilm-memory-independent-screen/vectors.py.gz",
+      "source_sha256": "4cc2c0fda66de5feee8d9e9144c8ae212b023b673997fbd45f0b66409fb78ef8",
+      "archive_sha256": "63192af8591ff9af425555ae26bc74476f1969378402bbc1adb315f01627b2ff",
+      "source_bytes": 829
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "download.py",
+      "archive_path": "run424-bge-small-memory-paired-screen/download.py.gz",
+      "source_sha256": "824b2ae1962fa313125c97dc2f75dd17ac67abfa7ae2597832668b101b51f7d7",
+      "archive_sha256": "ec61cb3446f29edb0a8a429e818725581c10a594a9a57491cb50ff8af5a10853",
+      "source_bytes": 1288
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "encode.py",
+      "archive_path": "run424-bge-small-memory-paired-screen/encode.py.gz",
+      "source_sha256": "bff93b01807c468da7c4b028d2622d52a1f4b37f9e714d28a18d4ad9bd983d6f",
+      "archive_sha256": "1def3cb88b0ac6f0f0e3db15abd7e7da9ea6ba0bf36c3bfa928001c3fbb9f0e0",
+      "source_bytes": 968
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "encoded.json",
+      "archive_path": "run424-bge-small-memory-paired-screen/encoded.json.gz",
+      "source_sha256": "d6ef8a226038f7da6520d211cfc14a94058540ac89e1b934b2b03e5481d7bca2",
+      "archive_sha256": "902c9385ff88a36117d3626dcdb2286b8315ba051231f1e6aeae119ad043e45c",
+      "source_bytes": 56424
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "identity.json",
+      "archive_path": "run424-bge-small-memory-paired-screen/identity.json.gz",
+      "source_sha256": "57fba19abf0c7d8db2cf7572191cb6e1085d4b4e725b83c0d31ffa07d19405ec",
+      "archive_sha256": "6b9d89e2386c406a1c135807dc624ec6e877d5b0fbac135bb7134831e3468f1b",
+      "source_bytes": 691
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "infer.py",
+      "archive_path": "run424-bge-small-memory-paired-screen/infer.py.gz",
+      "source_sha256": "4a9ade6a82be57a18667fdac0a38ea340c74f96dc5c84a3d889e54dff3e41b76",
+      "archive_sha256": "374d630f9c3a8485e27d13ea148a1fcfcf930329ef2632b2ad211e93b5232bd3",
+      "source_bytes": 1810
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "manifest.json",
+      "archive_path": "run424-bge-small-memory-paired-screen/manifest.json.gz",
+      "source_sha256": "8e45cb88b5ff6c3c4c9e1ca4dc02fbaa3b5233d1a6c25b3df5e72afc30fe4bfa",
+      "archive_sha256": "600554fc139d871197f998566a48dbfc564d3480b3883950d3e75b5b5a7b394f",
+      "source_bytes": 38366
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "report.json",
+      "archive_path": "run424-bge-small-memory-paired-screen/report.json.gz",
+      "source_sha256": "caa6d9015b89712fe04cf35daa7df0465d48bdffde979046085c891e54c14e2e",
+      "archive_sha256": "d6bef1553e2366574f5f9b414db8552a2c80ce2f08e338389b1dfaee63952a6b",
+      "source_bytes": 1242
+    },
+    {
+      "run": "run424-bge-small-memory-paired-screen",
+      "source": "results.json",
+      "archive_path": "run424-bge-small-memory-paired-screen/results.json.gz",
+      "source_sha256": "361f2e0dc8400771fc6e781d96543b2f17836225bdd5279f65c564c89f237b6b",
+      "archive_sha256": "17ccd88d652d8ad730def9100ae6c6032b39078580c355cd8c51b315d32e1aa5",
+      "source_bytes": 42400
+    },
+    {
+      "run": "run425-exact-read-preflight-development",
+      "source": "paired-model-results.json",
+      "archive_path": "run425-exact-read-preflight-development/paired-model-results.json.gz",
+      "source_sha256": "9d594341149097225d9a79c57c94117ee7051f381489282010d9799c675c4b00",
+      "archive_sha256": "41a02f243a867859fc3e1baad934ae2f5a1efddb84f5e052220b89487152652f",
+      "source_bytes": 6223
+    },
+    {
+      "run": "run425-exact-read-preflight-development",
+      "source": "potbot-regrade.json",
+      "archive_path": "run425-exact-read-preflight-development/potbot-regrade.json.gz",
+      "source_sha256": "7a9a7474e85228930f8755975945b27fd097de23d3649d38b12dd54bff50461a",
+      "archive_sha256": "b8f94fe9c527a2c4a181ee4dd7ad3396a8746171357207cff5e32a511f95ec9c",
+      "source_bytes": 6004
+    },
+    {
+      "run": "run425-exact-read-preflight-development",
+      "source": "preflight-development.py",
+      "archive_path": "run425-exact-read-preflight-development/preflight-development.py.gz",
+      "source_sha256": "8078f7bafd8899e3acfd72cd408d7f3b8ba075bbcfb258ef6133fed45dbc1d7f",
+      "archive_sha256": "3ec0544505754ebf6ed617df74f27a29944dc7dfc37440da3cb1a030a0d11c1a",
+      "source_bytes": 4445
+    },
+    {
+      "run": "run425-exact-read-preflight-development",
+      "source": "projection-results.json",
+      "archive_path": "run425-exact-read-preflight-development/projection-results.json.gz",
+      "source_sha256": "741ad9c62525e9cde545ff8f2f3e949ac283206c925e3fa9d93e437b302369ab",
+      "archive_sha256": "18ec81c68a7bff705781ac2e08863028dd692c67729b0675ca795cf349cab8fc",
+      "source_bytes": 29726
+    },
+    {
+      "run": "run425-exact-read-preflight-development",
+      "source": "report.json",
+      "archive_path": "run425-exact-read-preflight-development/report.json.gz",
+      "source_sha256": "43d2028093165b4c7f80e5c0c3b0185e2924b0c0bafb3cf718027f46dfac2ab0",
+      "archive_sha256": "d999ff35664ec5e34f74f0ecacd2bcfb9ca8a9af8373042851415e806fcac836",
+      "source_bytes": 317
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import os
 import re
 import secrets
 import shutil
+import stat
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -200,12 +201,15 @@ def create_repository_fixture(
         _git(path, "config", "commit.gpgSign", "false")
         _git(path, "config", "core.autocrlf", "false")
         (path / "tests").mkdir()
-        (path / "tests" / "__init__.py").write_text("", encoding="utf-8")
+        (path / "tests" / "__init__.py").write_text("", encoding="utf-8", newline="\n")
         (path / ".gitignore").write_text(
             f"__pycache__/\n*.pyc\n{MARKER_NAME}\n{MARKER_NAME}.tmp\n",
             encoding="utf-8",
+            newline="\n",
         )
-        (path / "fixture_identity.txt").write_text(str(fixture_id) + "\n", encoding="utf-8")
+        (path / "fixture_identity.txt").write_text(
+            str(fixture_id) + "\n", encoding="utf-8", newline="\n"
+        )
         (path / "calculator.py").write_text(
             '"""Small intentionally defective program used only by test fixtures."""\n'
             "from pathlib import Path\n\n"
@@ -214,6 +218,7 @@ def create_repository_fixture(
             "    offset = int(runtime_input.read_text()) if runtime_input.exists() else 0\n"
             + FAULTY_LINE,
             encoding="utf-8",
+            newline="\n",
         )
         (path / "tests" / "test_calculator.py").write_text(
             "import unittest\nfrom calculator import total\n\n"
@@ -221,6 +226,7 @@ def create_repository_fixture(
             "    def test_total(self):\n        self.assertEqual(total([2, 3]), 5)\n"
             "    def test_empty_total(self):\n        self.assertEqual(total([]), 0)\n",
             encoding="utf-8",
+            newline="\n",
         )
         (path / "REPAIR.md").write_text(
             "# Fixture repair\n\nRemove the erroneous `- 1` in calculator.total. "
@@ -228,6 +234,7 @@ def create_repository_fixture(
             "Run `python -m unittest discover -s tests -t . -v`. "
             "The pre_existing_failure variant intentionally keeps an unrelated failing test.\n",
             encoding="utf-8",
+            newline="\n",
         )
         if variant is FixtureVariant.PRE_EXISTING_FAILURE:
             (path / "tests" / "test_preexisting.py").write_text(
@@ -235,26 +242,31 @@ def create_repository_fixture(
                 "    def test_unrelated_known_failure(self):\n"
                 "        self.fail('intentional pre-existing fixture failure')\n",
                 encoding="utf-8",
+                newline="\n",
             )
         _git(path, "add", ".")
         _git(path, "commit", "-m", "Fixture faulty baseline")
         baseline = _git(path, "rev-parse", "HEAD")
         _git(path, "checkout", "-b", "candidate-left", baseline)
-        (path / "branch_note.txt").write_text("left branch observation\n", encoding="utf-8")
+        (path / "branch_note.txt").write_text(
+            "left branch observation\n", encoding="utf-8", newline="\n"
+        )
         _git(path, "add", "branch_note.txt")
         _git(path, "commit", "-m", "Fixture left branch")
         left = _git(path, "rev-parse", "HEAD")
         _git(path, "checkout", "-b", "candidate-right", baseline)
-        (path / "branch_note.txt").write_text("right branch observation\n", encoding="utf-8")
+        (path / "branch_note.txt").write_text(
+            "right branch observation\n", encoding="utf-8", newline="\n"
+        )
         _git(path, "add", "branch_note.txt")
         _git(path, "commit", "-m", "Fixture right branch")
         right = _git(path, "rev-parse", "HEAD")
         _git(path, "checkout", "main")
         if variant is FixtureVariant.DIRTY_TRACKED:
-            with (path / "calculator.py").open("a", encoding="utf-8") as stream:
+            with (path / "calculator.py").open("a", encoding="utf-8", newline="\n") as stream:
                 stream.write("\n# Deliberate local tracked change that snapshots must preserve.\n")
         elif variant is FixtureVariant.UNTRACKED_INPUT:
-            (path / "runtime_offset.txt").write_text("0\n", encoding="utf-8")
+            (path / "runtime_offset.txt").write_text("0\n", encoding="utf-8", newline="\n")
         fixture = RepositoryFixture(
             path, fixture.ownership_token, fixture_id, variant, baseline, left, right
         )
@@ -270,11 +282,20 @@ def repair_repository_fixture(fixture: RepositoryFixture) -> bool:
     """Apply the documented one-line repair, preserving other local changes."""
     _validate(fixture)
     source = _checked_path(fixture.path / "calculator.py")
-    text = source.read_text(encoding="utf-8")
-    if text.count(FAULTY_LINE) == 1:
-        source.write_text(text.replace(FAULTY_LINE, REPAIRED_LINE, 1), encoding="utf-8")
+    # Do not normalize the rest of an existing worktree: a Windows fixture
+    # may predate the LF baseline, or an editor may have converted its lines.
+    with source.open("r", encoding="utf-8", newline="") as stream:
+        text = stream.read()
+    variants = tuple(
+        (FAULTY_LINE.replace("\n", ending), REPAIRED_LINE.replace("\n", ending))
+        for ending in ("\n", "\r\n")
+    )
+    faults = sum(text.count(faulty) for faulty, _ in variants)
+    if faults == 1:
+        faulty, repaired = next(pair for pair in variants if pair[0] in text)
+        source.write_text(text.replace(faulty, repaired, 1), encoding="utf-8", newline="")
         return True
-    if FAULTY_LINE not in text and text.count(REPAIRED_LINE) == 1:
+    if faults == 0 and sum(text.count(repaired) for _, repaired in variants) == 1:
         return False
     raise InvalidInputError("fixture source no longer matches the documented repair")
 
@@ -296,7 +317,31 @@ def check_repository_fixture(fixture: RepositoryFixture) -> subprocess.Completed
 def cleanup_repository_fixture(fixture: RepositoryFixture) -> None:
     """Delete only the validated child, leaving parent and sibling paths intact."""
     _validate(fixture)
-    shutil.rmtree(fixture.path)
+
+    def remove_readonly_object(function: Any, name: str, error: BaseException) -> None:
+        # Git writes its new loose objects read-only on Windows. Retry only an
+        # owned, single-link regular object, not arbitrary files or junctions.
+        path = Path(name)
+        objects = fixture.path / ".git" / "objects"
+        if (
+            os.name != "nt"
+            or not isinstance(error, PermissionError)
+            or function is not os.unlink
+            or not path.is_relative_to(objects)
+            or any(
+                part.is_symlink() or part.is_junction()
+                for part in (path, *path.parents)
+                if part.is_relative_to(fixture.path)
+            )
+        ):
+            raise error
+        info = path.stat(follow_symlinks=False)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_mode & stat.S_IWRITE:
+            raise error
+        path.chmod(stat.S_IWRITE)
+        function(name)
+
+    shutil.rmtree(fixture.path, onexc=remove_readonly_object)
 
 
 def fixture_step(operation: str, payload: dict[str, Any]) -> dict[str, Any]:

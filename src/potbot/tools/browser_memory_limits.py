@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import stat
+from pathlib import Path
 
 from potbot.domain.errors import CapabilityUnavailableError
 from potbot.domain.serialization import content_hash
@@ -108,6 +109,91 @@ def _cap(directory: int, name: str, ceiling: int) -> None:
     result = _read_kernel_file(directory, name)
     if not result.isdigit() or int(result) > ceiling:
         raise CapabilityUnavailableError("Browser memory ceiling did not take effect")
+
+
+def _cgroup2_device() -> int:
+    """Verify the trusted kernel mount, not a user-created directory tree."""
+    root = Path("/sys/fs/cgroup")
+    info = root.stat()
+    if root.resolve(strict=True) != root or info.st_uid != 0 or info.st_mode & 0o022:
+        raise CapabilityUnavailableError("Browser cgroup2 root is not protected")
+    mount = []
+    for line in Path("/proc/self/mountinfo").read_text(encoding="ascii").splitlines():
+        left, separator, right = line.partition(" - ")
+        fields = left.split()
+        if separator and len(fields) > 4 and fields[4] == str(root):
+            mount.append(right.split()[0])
+    if mount != ["cgroup2"]:
+        raise CapabilityUnavailableError("Browser memory requires the verified cgroup2 mount")
+    return info.st_dev
+
+
+def _empty_bound_leaf(directory: int) -> None:
+    # cgroup.events reflects descendants as well as direct cgroup.procs.
+    fd = os.open("cgroup.events", os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+    try:
+        value = os.read(fd, 4097)
+    finally:
+        os.close(fd)
+    if len(value) > 4096 or [
+        line for line in value.splitlines() if line.startswith(b"populated ")
+    ] != [b"populated 0"]:
+        raise CapabilityUnavailableError("Browser cgroup is not confirmed empty")
+
+
+def provision_browser_memory_controls(
+    directory: int, argv: tuple[str, ...], *, delegated_uid: int, delegated_gid: int
+) -> None:
+    """Root broker only: take custody of two kernel controls of the bound empty leaf.
+
+    The systemd keeper delegates creation of fresh cgroups to the operator.
+    Linux may assign the new leaf's memory controls to that user. Transfer
+    only these two descriptors, never a caller-selected path or an existing
+    populated cgroup. Subsequent enforcement retains strict root-only checks.
+    """
+    if not _browser_profile(argv):
+        return
+    try:
+        device = _cgroup2_device()
+        leaf = os.fstat(directory)
+        if (
+            os.geteuid() != 0
+            or min(delegated_uid, delegated_gid) <= 0
+            or not stat.S_ISDIR(leaf.st_mode)
+            or leaf.st_dev != device
+            or (leaf.st_uid, leaf.st_gid) != (delegated_uid, delegated_gid)
+            or leaf.st_mode & 0o022
+        ):
+            raise CapabilityUnavailableError("Browser memory leaf custody is not verified")
+        _empty_bound_leaf(directory)
+        for name in ("memory.max", "memory.swap.max"):
+            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+            try:
+                before = os.fstat(fd)
+                if (
+                    not stat.S_ISREG(before.st_mode)
+                    or before.st_dev != device
+                    or before.st_mode & 0o022
+                    or (before.st_uid, before.st_gid)
+                    not in ((0, 0), (delegated_uid, delegated_gid))
+                ):
+                    raise CapabilityUnavailableError("Browser memory control custody mismatch")
+                if before.st_uid != 0:
+                    os.fchown(fd, 0, 0)
+                after = os.fstat(fd)
+                if (
+                    (after.st_dev, after.st_ino) != (before.st_dev, before.st_ino)
+                    or (after.st_uid, after.st_gid) != (0, 0)
+                    or after.st_mode & 0o022
+                ):
+                    raise CapabilityUnavailableError(
+                        "Browser memory controller custody not confirmed"
+                    )
+            finally:
+                os.close(fd)
+        _empty_bound_leaf(directory)
+    except OSError as exc:
+        raise CapabilityUnavailableError("Browser memory control provisioning unavailable") from exc
 
 
 def enforce_browser_memory(directory: int, argv: tuple[str, ...]) -> None:

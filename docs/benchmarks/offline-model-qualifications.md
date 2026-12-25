@@ -336,3 +336,44 @@ on a new development set but **did not qualify** on its fresh independent
 holdout (538/563 easy, 102/110 medium, 46/53 difficult). The full holdout is now
 retired from qualification, and the [raw training and failed evidence](../../benchmarks/evidence/2026-12-25-recovery-model-development/)
 is retained. Cause classification is not authority to retry a real action.
+
+### Small specialist development (25 December, 17:53 UTC)
+
+The [retained synthetic evidence](../../benchmarks/evidence/2026-12-25-small-recovery-and-memory-development/)
+records typed current-event recovery classification and a tiny memory-relevance ranker.
+Recovery v3, trained only on retired families and the current event rather than unrelated
+history, scored 539/563 easy, 107/110 medium and 51/53 difficult. V4 (297 unique training
+events, 163,009-byte coefficients) scored 555/563, 105/110 and 43/53 on fresh phrase
+families; easy improved but medium and difficult regressed. Repeated variants within a
+phrase family are correlated; V4 reports both per-case descriptive Wilson bounds and
+distinct-family all-correct bounds. Neither candidate passes the existing gates.
+
+The 784-byte lexical memory ranker (plus feature vocabulary) trained on 576 pairs,
+then evaluated 12 separate held-out query wordings and same-domain distractors across
+Search Console, keyword analysis, Git and browser tasks. It ranked the correct
+evidence first on 3/12, the same as an unfitted cosine baseline; MRR 0.399.
+It is not a qualified memory selector. Investigate semantic encoders or substantially
+broader supervised training, and keep memory access authority separate from ranking.
+
+These runs are synthetic development, not live workflow results or deployment grants.
+The scoped catalogue and expanded matrix remain unchanged at 49 configurations and
+38/90 proposed covered cells.
+
+The paired semantic-memory development comparison used publisher-pinned
+[MiniLM-L6-v2 INT8 embeddings](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/5641a7880f40ebf4035d05e60c5f9b7a9c272c84/onnx)
+(23,046,789 bytes) and
+[MS MARCO MiniLM-L6-v2 INT8 cross-encoder](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a/onnx)
+(23,200,716 bytes), each CPU-only ONNX Runtime, one thread. Both scored 8/12
+top-one on the same development set; MRR 0.819 and 0.804 respectively.
+A 9,355-byte supervised head fitted on the earlier 576 synthetic training pairs
+over the MiniLM embedding features improved to 10/12 top-one, MRR 0.892. This
+is promising but only a paired development result; independent new cohorts and
+the applicable lower-bound gates remain required. Exact model hashes, scripts,
+tokenized synthetic inputs and all scores are archived; model weights are not redistributed.
+
+Qwen3.6 35B-A3B mixed 30-layer CPU/GPU typed read-only invocation experiment
+settled 12/12 screening and 18/20 independent difficult holdout cases, then
+stopped at the second miss (minimum 52/53). Run 417 preserves the settled
+8-request prefix from run 415 and resumes only undispatched cases after the
+resource guard, with paired journals and exact placement and admission receipts.
+No promotion; neither actual external action nor general tool invocation was qualified.

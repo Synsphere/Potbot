@@ -32,8 +32,12 @@ _BOOT = """import hashlib,os,sys,runpy,pathlib
 p=pathlib.Path(sys.argv[1])
 if p.is_absolute() or '..' in p.parts or p.resolve()!=pathlib.Path.cwd()/p:
  raise SystemExit(2)
-with p.open('rb') as f:
- data=f.read(1024*1024)
+try:
+ with p.open('rb') as f:
+  data=f.read(1024*1024)
+except (FileNotFoundError,PermissionError):
+ sys.stderr.write('POTBOT_CODING_WORKSPACE_ARTIFACT_UNAVAILABLE\\n')
+ raise SystemExit(3)
 if len(data)==1024*1024 or hashlib.sha256(data).hexdigest()!=sys.argv[2]:
  raise SystemExit(2)
 # Only the verified bytes can enter the trusted controller. Never reopen the
@@ -44,6 +48,56 @@ with os.fdopen(fd,'wb',closefd=False) as f:
 sys.argv=[str(p),'controller',str(p)]
 runpy.run_path('/proc/self/fd/'+str(fd),run_name='__main__')
 """
+
+
+_MOUNT_UNAVAILABLE = b"POTBOT_CODING_WORKSPACE_ARTIFACT_UNAVAILABLE"
+
+
+class CodingRunnerUnavailableError(CapabilityUnavailableError):
+    """Bounded operator diagnostic; no path, distro name or native stderr."""
+
+    MESSAGES = {
+        "runner_assignment_missing": "Configure an explicit Linux coding runner.",
+        "runner_assignment_invalid": "The configured coding runner name is invalid.",
+        "runner_platform_unsupported": "The coding controller needs a supported Linux backend.",
+        "runner_workspace_mount_unavailable": (
+            "The assigned runner cannot read the verified workspace artifact. "
+            "Check the registered workspace mount and access before retrying."
+        ),
+    }
+
+    def __init__(self, reason_code: str) -> None:
+        if reason_code not in self.MESSAGES:
+            raise ValueError("Unknown coding runner diagnostic")
+        self.reason_code = reason_code
+        super().__init__(self.MESSAGES[reason_code])
+
+
+def coding_runner_assignment(platform: str, distribution: str | None) -> dict[str, Any]:
+    """Report assignment, never infer successful sandbox or model qualification."""
+    if platform == "win32":
+        if not distribution:
+            state = "runner_assignment_missing"
+        elif not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", distribution):
+            state = "runner_assignment_invalid"
+        else:
+            state = "explicit_assignment_unverified"
+    elif platform == "linux":
+        state = "native_linux_unverified"
+    else:
+        state = "runner_platform_unsupported"
+    return {
+        "state": state,
+        "blocked": state in CodingRunnerUnavailableError.MESSAGES,
+        "preflight_required": True,
+    }
+
+
+def coding_transport_failure(returncode: int, stderr: bytes) -> None:
+    if returncode == 3 and stderr.strip() == _MOUNT_UNAVAILABLE:
+        raise CodingRunnerUnavailableError("runner_workspace_mount_unavailable")
+    if returncode:
+        raise CapabilityUnavailableError("The assigned Linux workspace adapter failed")
 
 
 def package(path: Path, *, fixture: bool = False) -> str:
@@ -125,11 +179,11 @@ class CodingSandbox:
         with TemporaryDirectory(dir=sandbox.path("tmp")) as tmp:
             archive = Path(tmp) / "worker.pyz"
             digest = package(archive, fixture=operation in FIXTURE_OPS)
+            assignment = coding_runner_assignment(sys.platform, self.distribution)
+            if assignment["blocked"]:
+                raise CodingRunnerUnavailableError(assignment["state"])
             if sys.platform == "win32":
-                if not self.distribution or not re.fullmatch(
-                    r"[A-Za-z0-9_.-]{1,80}", self.distribution
-                ):
-                    raise CapabilityUnavailableError("This workspace has no assigned Linux runner")
+                assert self.distribution is not None
                 transport_env = windows_launcher_environment()
                 prefix = [
                     str(Path(transport_env["SystemRoot"]) / "System32" / "wsl.exe"),
@@ -170,8 +224,7 @@ class CodingSandbox:
                     capture_output=True,
                     timeout=200 if operation == "capture" else 60,
                 )
-                if response.returncode:
-                    raise CapabilityUnavailableError("The assigned Linux workspace adapter failed")
+                coding_transport_failure(response.returncode, response.stderr)
                 result = json.loads(response.stdout)
                 if result.get("error") == "timeout":
                     raise OperationTimeoutError("Workspace command timed out")

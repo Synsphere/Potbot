@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from collections.abc import Callable
 from threading import Event
 from typing import TYPE_CHECKING, Any
@@ -28,7 +29,7 @@ from potbot.domain.tasks import ContractSpec, DeliverableType, Requirement, Task
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.persistence.database import Database, RepositoryStore
 from potbot.tools.coding_linux import CHECKS
-from potbot.tools.coding_sandbox import CodingSandbox, portable
+from potbot.tools.coding_sandbox import CodingSandbox, coding_runner_assignment, portable
 from potbot.workspace_sandbox import load_workspace_sandbox
 
 if TYPE_CHECKING:
@@ -104,6 +105,7 @@ class HomeCoding:
             "principal": str(c.principal_id),
             "repositories": available,
             "models": self.models(),
+            "runner": coding_runner_assignment(sys.platform, self.distribution),
             "checks": list(CHECKS),
             "history": [{"id": str(x["id"]), "goal": x["goal"]} for x in history],
         }

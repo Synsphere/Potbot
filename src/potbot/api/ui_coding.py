@@ -11,10 +11,12 @@ from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from potbot.api.ui_operation_workbench import _body, _integer, _query
+from potbot.api.wire import error_response
 from potbot.controller.home_coding import HomeCoding
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
 from potbot.domain.operation_workbench import canonical_uuid
+from potbot.tools.coding_sandbox import CodingRunnerUnavailableError
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
@@ -96,7 +98,18 @@ def register_coding_routes(
         if p.pop("confirm", None) is not True:
             raise InvalidInputError("Confirm the coding action")
         if action == "preflight" and set(p) == {"repository", "tracked"}:
-            result = await run_in_threadpool(service.preflight, c, p["repository"], p["tracked"])
+            try:
+                result = await run_in_threadpool(
+                    service.preflight, c, p["repository"], p["tracked"]
+                )
+            except CodingRunnerUnavailableError as exc:
+                blocked = error_response(exc)
+                blocked.body["error"]["reason_code"] = exc.reason_code
+                return JSONResponse(
+                    blocked.body,
+                    status_code=blocked.status,
+                    headers={"Cache-Control": "private, no-store"},
+                )
             result = {
                 k: v for k, v in result.items() if k not in {"sandbox", "directory", "distribution"}
             }

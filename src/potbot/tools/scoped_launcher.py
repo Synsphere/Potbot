@@ -431,11 +431,21 @@ def _scope(
                 _validate_worker(request, fds)
                 if _cgroup_identity(leaf) != identity:
                     raise CapabilityUnavailableError("Scoped worker cgroup changed before exec")
-                from potbot.tools.browser_memory_limits import enforce_browser_memory
+                from potbot.tools.browser_memory_limits import (
+                    enforce_browser_memory,
+                    provision_browser_memory_controls,
+                )
 
-                # The privileged controller enforces the resident/swap ceiling
-                # before the child can enter the cgroup or reserve virtual memory.
-                enforce_browser_memory(cgroup_fd, tuple(request["argv"]))
+                # Only this root broker may take custody of the exact bound, empty
+                # browser leaf's kernel memory controls. The keeper remains delegated.
+                argv = tuple(request["argv"])
+                provision_browser_memory_controls(
+                    cgroup_fd, argv, delegated_uid=uid, delegated_gid=gid
+                )
+                # Enforce resident/swap ceilings before any child joins the leaf.
+                enforce_browser_memory(cgroup_fd, argv)
+                if _cgroup_identity(leaf) != identity:
+                    raise CapabilityUnavailableError("Scoped worker cgroup changed before exec")
                 spec = os.memfd_create("potbot-worker-command", os.MFD_CLOEXEC)
                 descriptors.callback(os.close, spec)
                 with os.fdopen(os.dup(spec), "wb") as writer:

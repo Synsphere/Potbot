@@ -86,3 +86,90 @@ def test_physical_limit_and_zero_swap_before_dispatch(tmp_path, monkeypatch):
             limits.enforce_browser_memory(fd, argv)
     finally:
         os.close(fd)
+
+
+def test_root_broker_provisions_only_two_controls_on_exact_empty_leaf(monkeypatch):
+    import stat
+    from types import SimpleNamespace
+
+    argv = limits.browser_virtual_launch(launch(), RECIPE).argv
+    owned = {
+        41: SimpleNamespace(
+            st_mode=stat.S_IFDIR | 0o755, st_dev=77, st_uid=1000, st_gid=69, st_ino=1
+        ),
+        43: SimpleNamespace(
+            st_mode=stat.S_IFREG | 0o644, st_dev=77, st_uid=1000, st_gid=69, st_ino=3
+        ),
+        44: SimpleNamespace(
+            st_mode=stat.S_IFREG | 0o644, st_dev=77, st_uid=1000, st_gid=69, st_ino=4
+        ),
+    }
+    operations = []
+    monkeypatch.setattr(limits, "_cgroup2_device", lambda: 77)
+    monkeypatch.setattr(limits, "_empty_bound_leaf", lambda fd: operations.append(("empty", fd)))
+
+    def open_control(name, flags, *, dir_fd):
+        assert dir_fd == 41
+        assert flags & limits.os.O_NOFOLLOW and flags & limits.os.O_CLOEXEC
+        operations.append(("open", name))
+        return {"memory.max": 43, "memory.swap.max": 44}[name]
+
+    def transfer(fd, uid, gid):
+        operations.append(("chown", fd, uid, gid))
+        owned[fd].st_uid, owned[fd].st_gid = uid, gid
+
+    # Replace the module's OS dependency only; changing the process-global os
+    # module can interfere with pytest capture and other unrelated file handles.
+    monkeypatch.setattr(
+        limits,
+        "os",
+        SimpleNamespace(
+            geteuid=lambda: 0,
+            O_RDONLY=os.O_RDONLY,
+            O_NOFOLLOW=0x10000,
+            O_CLOEXEC=0x20000,
+            fstat=lambda fd: owned[fd],
+            open=open_control,
+            fchown=transfer,
+            close=lambda fd: operations.append(("close", fd)),
+        ),
+    )
+    # ordinary commands never touch memory controls
+    limits.provision_browser_memory_controls(
+        41, launch().argv, delegated_uid=1000, delegated_gid=69
+    )
+    assert operations == []
+    limits.provision_browser_memory_controls(41, argv, delegated_uid=1000, delegated_gid=69)
+    assert operations == [
+        ("empty", 41),
+        ("open", "memory.max"),
+        ("chown", 43, 0, 0),
+        ("close", 43),
+        ("open", "memory.swap.max"),
+        ("chown", 44, 0, 0),
+        ("close", 44),
+        ("empty", 41),
+    ]
+    # A second validated call cannot transfer already root-owned files.
+    operations.clear()
+    limits.provision_browser_memory_controls(41, argv, delegated_uid=1000, delegated_gid=69)
+    assert not any(op[0] == "chown" for op in operations)
+    # Wrong device or writable/unexpected owner is never adopted.
+    for field, value in (("st_dev", 78), ("st_uid", 1001), ("st_mode", stat.S_IFREG | 0o666)):
+        current = getattr(owned[43], field)
+        setattr(owned[43], field, value)
+        operations.clear()
+        with pytest.raises(CapabilityUnavailableError):
+            limits.provision_browser_memory_controls(41, argv, delegated_uid=1000, delegated_gid=69)
+        assert not any(op[0] == "chown" for op in operations)
+        setattr(owned[43], field, current)
+    # If empty-leaf check fails, absolutely no memory control is opened.
+    operations.clear()
+
+    def populated(_):
+        raise CapabilityUnavailableError("not empty")
+
+    monkeypatch.setattr(limits, "_empty_bound_leaf", populated)
+    with pytest.raises(CapabilityUnavailableError, match="not empty"):
+        limits.provision_browser_memory_controls(41, argv, delegated_uid=1000, delegated_gid=69)
+    assert operations == []

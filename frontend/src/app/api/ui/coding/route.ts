@@ -41,8 +41,18 @@ async function coding(request: Request) {
   }
   try {
     const result = await upstream(config, path, { method: request.method, headers, body }, 75000);
-    if (!result.ok) return safeError(result.status === 409 ? "State changed. Reload before continuing." :
-      "Home declined the request. Check the workspace, local model role and Linux runner.", result.status);
+    if (!result.ok) {
+      if (result.status === 503 && path === "/v1/ui/coding/preflight") {
+        const blocked = await result.json().catch(() => null);
+        const reason = blocked?.error?.reason_code;
+        if (reason === "runner_assignment_missing" || reason === "runner_assignment_invalid")
+          return safeError("Configure an explicit verified Linux coding runner before retrying.", 503);
+        if (reason === "runner_workspace_mount_unavailable")
+          return safeError("The coding runner cannot read the registered workspace mount. Verify its workspace access before retrying.", 503);
+      }
+      return safeError(result.status === 409 ? "State changed. Reload before continuing." :
+        "Home declined the request. Check the workspace, local model role and Linux runner.", result.status);
+    }
     const data = await result.json();
     if (data.schema !== "potbot-coding/v1" || data.workspace !== config.workspaceId ||
         !UUID.test(data.principal) || (principal && principal !== data.principal) || (run && data.id !== run))

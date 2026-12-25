@@ -55,6 +55,18 @@ def request_coding(
         client.transport, "GET" if body is None else "POST", path, headers, body
     )
     if status != 200:
+        if status == 503 and action == "preflight":
+            try:
+                failure = _json(raw)
+                reason = failure["error"]["reason_code"]
+            except (TypeError, ValueError, KeyError):
+                reason = None
+            if reason in ("runner_assignment_missing", "runner_assignment_invalid"):
+                raise ScopeDeniedError("Configure an explicit verified Linux coding runner.")
+            if reason == "runner_workspace_mount_unavailable":
+                raise ScopeDeniedError(
+                    "The coding runner cannot read the registered workspace mount."
+                )
         raise ScopeDeniedError("Home declined this coding request")
     value = _json(raw)
     if (
@@ -139,6 +151,7 @@ def create_coding_widget(parent: Any = None) -> Any:
             self.key = ""
             self.action = ""
             self.has_models = False
+            self.runner_blocked = False
             layout = QVBoxLayout(self)
             self.status = QLabel("Coding uses an isolated candidate in this workspace.")
             self.status.setWordWrap(True)
@@ -295,10 +308,13 @@ def create_coding_widget(parent: Any = None) -> Any:
                         self.model.clear()
                         self.model.addItem("Automatic", "auto")
                         self.has_models = bool(value["models"])
+                        self.runner_blocked = value.get("runner", {}).get("blocked") is True
                         for model in value["models"]:
                             self.model.addItem(model, model)
                         self.status.setText(
-                            "Inspect a repository to begin."
+                            "Configure an explicit verified Linux coding runner."
+                            if self.runner_blocked
+                            else "Inspect a repository to begin."
                             if self.repo.count() and self.has_models
                             else "Requires a registered workspace repository and a qualified coding model."
                         )
@@ -346,7 +362,7 @@ def create_coding_widget(parent: Any = None) -> Any:
             self.history.setEnabled(not busy)
             self.form.setVisible(not self.run)
             self.form.setEnabled(not busy)
-            self.inspect.setEnabled(bool(self.repo.count()))
+            self.inspect.setEnabled(bool(self.repo.count()) and not self.runner_blocked)
             self.start.setEnabled(bool(self.preview) and self.has_models)
             active = self.run.get("jobState") in {"queued", "running", "cancelling"}
             waiting = self.run.get("jobState") == "succeeded" and self.run.get("stage") in {

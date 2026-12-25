@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./CodingPanel.module.css";
 
-type Catalog = { principal: string; repositories: { id: string; name: string }[]; models: string[]; checks: string[]; history: { id: string; goal: string }[] };
+type Catalog = { runner?: { state: string; blocked: boolean; preflight_required: boolean }; principal: string; repositories: { id: string; name: string }[]; models: string[]; checks: string[]; history: { id: string; goal: string }[] };
 type Preview = { repository: string; revision: string; digest: string; tracked: boolean; dirty: string[]; editable: string[] };
 type Evidence = { check: string; passed: boolean; output: string; exit: number; truncated: boolean };
 type Run = { id: string; job: string; jobState: string; recoverable?: boolean; stage: string; error?: string; pauseRequested: boolean;
@@ -109,10 +109,11 @@ export function CodingPanel({ workspace }: { workspace: string }) {
       {!run && catalog && <fieldset disabled={busy}>
         {!catalog.repositories.length && <p>Register a Git project under the active workspace’s repository folder.</p>}
         {!catalog.models.length && <p>No local model has the coding role in this workspace.</p>}
+        {catalog.runner?.blocked && <p role="alert">Coding runner unavailable: assign a verified Linux runner in the service and run preflight before coding.</p>}
         <label>Repository<select value={repo} onChange={e => {reset();setRepo(e.target.value);}}>
           {catalog.repositories.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
         <label><input type="checkbox" checked={tracked} onChange={e => {reset(); setTracked(e.target.checked);}}/> Include tracked edits instead of using the last commit</label>
-        <button disabled={!repo} onClick={() => {reset(); void request("preflight", {repository:repo,tracked});}}>Inspect revision</button>
+        <button disabled={!repo || catalog.runner?.blocked === true} onClick={() => {reset(); void request("preflight", {repository:repo,tracked});}}>Inspect revision</button>
         {preview && <pre>{preview.revision} · {preview.tracked ? "Tracked edits" : "Last commit"}{"\n"}{preview.dirty.join("\n") || "Clean working tree"}{"\n"}Editable files · {preview.editable.join(", ")}</pre>}
         <label>Task<textarea value={goal} maxLength={600} onChange={e => setGoal(e.target.value)} /></label>
         <label>Acceptance criteria<textarea value={acceptance} maxLength={400} onChange={e => setAcceptance(e.target.value)} /></label>
