@@ -52,7 +52,9 @@ def guest_defaults() -> tuple[str, ...]:
     )
 
 
-def valid_environment_options(options: tuple[str, ...], *, shared: bool) -> bool:
+def valid_environment_options(
+    options: tuple[str, ...], *, shared: bool, private_browser: bool = False
+) -> bool:
     """The backend cannot smuggle additional settings through an options file."""
     if options.count("--clearenv") != 1 or "--args" in options or "--unsetenv" in options:
         return False
@@ -89,12 +91,20 @@ def valid_environment_options(options: tuple[str, ...], *, shared: bool) -> bool
         "DISPLAY",
         "XAUTHORITY",
     }
+    if private_browser:
+        # Only the final exact-recipe/private-mount verifier sets this flag.
+        allowed = allowed | {"XDG_CONFIG_HOME"}
     entries = options[start + 1 :]
     return (
         bool(entries)
         and len(entries) % 3 == 0
         and all(
-            entries[i] == "--setenv" and entries[i + 1] in allowed
+            entries[i] == "--setenv"
+            and entries[i + 1] in allowed
+            and (
+                entries[i + 1] != "XDG_CONFIG_HOME"
+                or (private_browser and entries[i + 2] == "/home/.tmp/.potbot-browser-home/config")
+            )
             for i in range(0, len(entries), 3)
         )
     )

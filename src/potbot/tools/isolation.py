@@ -364,6 +364,12 @@ def require_isolated_launch(
     args = launch.argv
     fds = launch.pass_fds
     size = len(command)
+    options = args[12 : -size - 7]
+    private_browser = False
+    if "XDG_CONFIG_HOME" in options and shared:
+        from potbot.tools.browser_local_ipc import browser_private_environment_admitted
+
+        private_browser = browser_private_environment_admitted(options, command)
     if (
         len(args) < size + 19
         or args[0] not in {"/usr/bin/prlimit", "/bin/prlimit"}
@@ -385,7 +391,7 @@ def require_isolated_launch(
         != ("--seccomp", str(fds[0]), "--json-status-fd", str(status_fd), "--", *command)
         or "--" in args[7 : -size - 1]
         or "--share-net" in args[7 : -size - 1]
-        or not valid_environment_options(args[12 : -size - 7], shared=shared)
+        or not valid_environment_options(options, shared=shared, private_browser=private_browser)
     ):
         raise CapabilityUnavailableError(message)
 

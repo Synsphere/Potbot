@@ -1,0 +1,147 @@
+{
+  "scope": "observed native journal liveness and simple enum response regrade; no qualification",
+  "runs": {
+    "run448-nemotron4b-cpu-audio-report-v2": {
+      "manifest_sha256": "aa4baac4c097fb3619d15a3d5e392a1e72275aa5f640e8bfabe924e5cc0b5761",
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+      "checked_utc": 1798237753.9049284,
+      "worker_active_observation": true,
+      "phase": "inference_in_flight",
+      "planned": 575,
+      "verified_dispatches": 45,
+      "scored": 44,
+      "simple_enum_scores_regraded": 44,
+      "passed": 44,
+      "by_split": {
+        "screen": {
+          "scored": 12,
+          "passed": 12
+        },
+        "qualification": {
+          "scored": 32,
+          "passed": 32
+        }
+      },
+      "last_dispatch": {
+        "case": "audio-easy-v2-44",
+        "utc": 1798237749.727319
+      },
+      "last_scored": {
+        "case": "audio-easy-v2-43",
+        "utc": 1798237749.723954,
+        "passed": true
+      },
+      "unresolved": {
+        "case": "audio-easy-v2-44",
+        "utc": 1798237749.727319,
+        "age_s": 4.178,
+        "past_deadline": false
+      },
+      "report_lag": false,
+      "incomplete_tail": false,
+      "complete": false,
+      "qualification_verified": false,
+      "retry_authorized": false,
+      "deadline_s": 180,
+      "matching_resident_digest": true
+    },
+    "run450-qwen9b-gpu-audio-report-medium": {
+      "manifest_sha256": "6930e9edee6c4d9a29123e2635d9643dc033260841eb8aed07ecc1254acb8a00",
+      "model": "qwen3.5:9b-text-offload",
+      "artifact": "c288e603f3adb50d9312ce7a74b5ed0697b5319cb2b12bf266f25007e3147af4",
+      "checked_utc": 1798237754.1046374,
+      "worker_active_observation": true,
+      "phase": "waiting_admission",
+      "planned": 122,
+      "verified_dispatches": 0,
+      "scored": 0,
+      "simple_enum_scores_regraded": 0,
+      "passed": 0,
+      "by_split": {},
+      "last_dispatch": null,
+      "last_scored": null,
+      "unresolved": null,
+      "report_lag": false,
+      "incomplete_tail": false,
+      "complete": false,
+      "qualification_verified": false,
+      "retry_authorized": false,
+      "deadline_s": 300,
+      "matching_resident_digest": false
+    },
+    "run440-qwen9b-thinking-matched-easy-role": {
+      "manifest_sha256": "4c39a0e4e34fd461a39dbf5d0d43bf5a57d04ed571837264786b7746975e8fe6",
+      "model": "qwen3.5:9b-text-offload",
+      "artifact": "c288e603f3adb50d9312ce7a74b5ed0697b5319cb2b12bf266f25007e3147af4",
+      "checked_utc": 1798237754.2728717,
+      "worker_active_observation": false,
+      "phase": "requires_reconciliation",
+      "planned": 575,
+      "verified_dispatches": 10,
+      "scored": 9,
+      "simple_enum_scores_regraded": 9,
+      "passed": 7,
+      "by_split": {
+        "screen": {
+          "scored": 9,
+          "passed": 7
+        }
+      },
+      "last_dispatch": {
+        "case": "fresh-role-002-04",
+        "utc": 1798236159.3059812
+      },
+      "last_scored": {
+        "case": "fresh-role-001-07",
+        "utc": 1798236122.8432786,
+        "passed": false
+      },
+      "unresolved": {
+        "case": "fresh-role-002-04",
+        "utc": 1798236159.3059812,
+        "age_s": 1594.967,
+        "past_deadline": true
+      },
+      "report_lag": false,
+      "incomplete_tail": false,
+      "complete": false,
+      "qualification_verified": false,
+      "retry_authorized": false,
+      "deadline_s": 300,
+      "matching_resident_digest": false
+    },
+    "run449-gemma-e4b-gpu-audio-report-medium": {
+      "manifest_sha256": "c5fc98ac436550a38db7290ed0324f3f1d7e42f126e015057bd0fb77f7101586",
+      "model": "gemma4:e4b-text-offload",
+      "artifact": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4",
+      "checked_utc": 1798237754.4327908,
+      "worker_active_observation": false,
+      "phase": "requires_reconciliation",
+      "planned": 122,
+      "verified_dispatches": 1,
+      "scored": 0,
+      "simple_enum_scores_regraded": 0,
+      "passed": 0,
+      "by_split": {},
+      "last_dispatch": {
+        "case": "audio-medium-0",
+        "utc": 1798236594.2452562
+      },
+      "last_scored": null,
+      "unresolved": {
+        "case": "audio-medium-0",
+        "utc": 1798236594.2452562,
+        "age_s": 1160.188,
+        "past_deadline": true
+      },
+      "report_lag": false,
+      "incomplete_tail": false,
+      "complete": false,
+      "qualification_verified": false,
+      "retry_authorized": false,
+      "deadline_s": 300,
+      "matching_resident_digest": false
+    }
+  }
+}

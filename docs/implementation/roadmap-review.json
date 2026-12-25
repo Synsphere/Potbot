@@ -777,13 +777,13 @@
         {
           "path": "src/potbot/tools/isolation.py",
           "symbol": "require_isolated_launch",
-          "sha256": "a53b5da92b28aaff1f7542ebd7afce763f8acf3e787bf165b62ec0b8ce3c0d6e",
+          "sha256": "74716f703a7f6ef6b54855da3fca7d3a00b93557ba707a973149b5b8449973d2",
           "basis": "Admission and negative coverage for local isolation and dedicated remote provisioning. No physical remote host qualification."
         },
         {
           "path": "src/potbot/tools/sandbox_environment.py",
           "symbol": "checked_settings",
-          "sha256": "edd2035cb8d62e4269dba62678a13668036e3c19a191a2766e25a603e17265f2",
+          "sha256": "4a68e530eb22c57dac846da235b31d7fa8e59a95f107c3073998ace9d22c1292",
           "basis": "Every launch clears host state and isolates explicit guest settings. Synthetic markers cover repeated dispatch, child processes, approved credentials and interactive tools. Linux execution is required for runtime qualification."
         },
         {
@@ -8272,6 +8272,31 @@
           "families": [
             "evaluation",
             "models"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-native-benchmark-liveness/README.md",
+      "sha256": "4e5d6145379af05b6734373e4c65f3414ea302386416b3798dfa3ee91faa1d4c",
+      "families": [
+        "evaluation",
+        "recovery",
+        "models",
+        "reasoning"
+      ],
+      "disposition": "development_benchmark_evidence",
+      "assessment": "Read-only exact native dispatch/terminal wire identity, simple enum raw response regrade, outstanding ambiguity and report lag; four public-safe actual controller observations, no new qualification or retry authority.",
+      "narrative": [
+        {
+          "locator": "line:1-13",
+          "sha256": "d6dd8ebb85448aa555cabe797fbf5e871a46fffe97edead073061a5f0d356cc2",
+          "excerpt": "# Native qualification journal liveness\n\nA new read-only audit, `potbot.evaluation.native_benchmark_liveness`, checks exactly recorded native requests against t",
+          "families": [
+            "evaluation",
+            "recovery",
+            "models",
+            "reasoning"
           ]
         }
       ]
@@ -68361,6 +68386,33 @@
         }
       ],
       "sha256": "816ffbc6efd62e31a40d2a17c52a651485de81a6746b9c69da17cb7cc6f7b337"
+    },
+    {
+      "path": "docs/benchmarks/browser-private-environment-admission.md",
+      "sha256": "4b9f298f454245d7d63caf6198652acd21051eb980d89edb71f1bebbac739647",
+      "families": [
+        "sandbox",
+        "browser",
+        "tool-schema",
+        "native-remote-workspaces",
+        "stage-acceptance"
+      ],
+      "disposition": "implemented_unqualified",
+      "assessment": "Actual live prelaunch lease settled without worker or session; source reproduction and fixed exact private browser environment admission pass narrow regression. No new live browser success or permission grant inferred.",
+      "narrative": [
+        {
+          "locator": "line:1-23",
+          "sha256": "7cb1491ed39431e9b997439502cbf2c8c521e12fed6ff54828ae8c8b6b8d7d6b",
+          "excerpt": "# Controlled browser final environment admission\n\nAfter deploying the private AF_UNIX/profile mount correction, one real\noperator-selected controlled browser st",
+          "families": [
+            "sandbox",
+            "browser",
+            "tool-schema",
+            "native-remote-workspaces",
+            "stage-acceptance"
+          ]
+        }
+      ]
     },
     {
       "path": "docs/benchmarks/browser-private-local-ipc.md",

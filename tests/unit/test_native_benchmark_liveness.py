@@ -1,0 +1,200 @@
+import json
+
+import pytest
+
+from potbot.domain.serialization import content_hash
+from potbot.evaluation.native_benchmark_liveness import JournalAuditError, audit_native_journal
+
+
+def setup(tmp_path):
+    m = {
+        "model": "test-model",
+        "artifact": "a" * 64,
+        "system": "Test",
+        "schema": {"type": "object"},
+        "think": False,
+        "options": {"num_gpu": 0},
+        "cases": [
+            {"id": "a", "split": "screen", "request": "one", "expected": "accept"},
+            {"id": "b", "split": "qualification", "request": "two", "expected": "reject"},
+        ],
+    }
+    (tmp_path / "manifest.json").write_text(json.dumps(m))
+
+    def dispatch(i, t):
+        q = m["cases"][i]
+        req = {
+            "model": m["model"],
+            "messages": [
+                {"role": "system", "content": m["system"]},
+                {"role": "user", "content": q["request"]},
+            ],
+            "stream": False,
+            "think": False,
+            "keep_alive": "60s",
+            "format": m["schema"],
+            "options": m["options"],
+        }
+        return dict(
+            phase="dispatch", case=q["id"], split=q["split"], utc=t, wire_sha256=content_hash(req)
+        )
+
+    def terminal(i, t, passed=True):
+        q = m["cases"][i]
+        return dict(
+            phase="terminal",
+            case=q["id"],
+            split=q["split"],
+            utc=t,
+            passed=passed,
+            expected=q["expected"],
+            raw="private payload not returned in audit",
+        )
+
+    def journal(*rows):
+        (tmp_path / "journal.jsonl").write_bytes(
+            b"".join((json.dumps(x) + "\n").encode() for x in rows)
+        )
+
+    def report(complete, scored, passed):
+        (tmp_path / "report.json").write_text(
+            json.dumps(
+                {
+                    "complete": complete,
+                    "results": [{"split": "screen", "scored": scored, "passed": passed}],
+                }
+            )
+        )
+
+    return dispatch, terminal, journal, report
+
+
+def test_committed_scores_and_pending_case(tmp_path):
+    dispatch, terminal, journal, report = setup(tmp_path)
+    journal(dispatch(0, 10), terminal(0, 11), dispatch(1, 12))
+    report(False, 1, 1)
+    a = audit_native_journal(tmp_path, now=20, deadline_s=60, worker_active=True)
+    assert a["phase"] == "inference_in_flight" and a["scored"] == 1 and a["passed"] == 1
+    assert a["last_scored"] == {"case": "a", "utc": 11.0, "passed": True}
+    assert a["unresolved"]["age_s"] == 8 and a["unresolved"]["case"] == "b"
+    assert not a["retry_authorized"] and not a["qualification_verified"]
+    assert "private payload" not in json.dumps(a)
+
+
+def test_deadline_or_inactive_worker_never_permits_retry(tmp_path):
+    d, t, j, _ = setup(tmp_path)
+    j(d(0, 10))
+    for now, active in ((100, True), (12, False)):
+        a = audit_native_journal(tmp_path, now=now, deadline_s=60, worker_active=active)
+        assert (
+            a["phase"] == "requires_reconciliation"
+            and a["scored"] == 0
+            and not a["retry_authorized"]
+        )
+
+
+def test_report_can_lag_but_cannot_invent_receipts(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    r(False, 0, 0)
+    j(d(0, 10), t(0, 11))
+    a = audit_native_journal(tmp_path, now=12, deadline_s=60, worker_active=True)
+    assert a["report_lag"] and a["scored"] == 1 and a["phase"] == "waiting_between_cases"
+    r(False, 2, 2)
+    with pytest.raises(JournalAuditError, match="not backed"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+
+
+def test_complete_report_with_unresolved_dispatch_is_invalid(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    j(d(0, 10))
+    r(True, 0, 0)
+    with pytest.raises(JournalAuditError, match="complete report contradicts"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+
+
+def test_partial_tail_is_not_scored(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    j(d(0, 10), t(0, 11))
+    with (tmp_path / "journal.jsonl").open("ab") as f:
+        f.write(b'{"case":"b"')
+    a = audit_native_journal(tmp_path, now=12, deadline_s=60)
+    assert (
+        a["phase"] == "journal_tail_incomplete" and a["scored"] == 1 and not a["retry_authorized"]
+    )
+
+
+def test_tampered_hash_or_unpaired_terminal_rejected(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    bad = d(0, 10)
+    bad["wire_sha256"] = "b" * 64
+    j(bad)
+    with pytest.raises(JournalAuditError, match="wire identity"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+    j(t(0, 11))
+    with pytest.raises(JournalAuditError, match="no unique pending"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+    j(d(0, 10), d(1, 11))
+    with pytest.raises(JournalAuditError, match="overlapping"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+
+
+def test_terminal_early_stop_is_not_full_qualification(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    j(d(0, 10), t(0, 11, False))
+    r(True, 1, 0)
+    a = audit_native_journal(tmp_path, now=12, deadline_s=60, worker_active=False)
+    assert a["phase"] == "terminal" and a["complete"] and a["scored"] == 1
+    assert a["planned"] == 2 and not a["qualification_verified"]
+
+
+def test_absent_journal_waiting_admission(tmp_path):
+    setup(tmp_path)
+    a = audit_native_journal(tmp_path, now=12, deadline_s=60, worker_active=True)
+    assert a["phase"] == "waiting_admission" and a["scored"] == 0
+
+
+def test_malformed_case_id_and_invalid_report_counts(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    bad = d(0, 10)
+    bad["case"] = []
+    j(bad)
+    with pytest.raises(JournalAuditError, match="does not belong"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+    j(d(0, 10), t(0, 11))
+    r(False, 0, 1)
+    with pytest.raises(JournalAuditError, match="passes exceed"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)
+
+
+def test_simple_enum_score_regraded_and_tampering_rejected(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    manifest_path = tmp_path / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["schema"] = {
+        "type": "object",
+        "properties": {"decision": {"type": "string", "enum": ["accept", "reject"]}},
+    }
+    manifest_path.write_text(json.dumps(manifest))
+    row = d(0, 10)
+    request = {
+        "model": manifest["model"],
+        "messages": [
+            {"role": "system", "content": manifest["system"]},
+            {"role": "user", "content": "one"},
+        ],
+        "stream": False,
+        "think": False,
+        "keep_alive": "60s",
+        "format": manifest["schema"],
+        "options": manifest["options"],
+    }
+    row["wire_sha256"] = content_hash(request)
+    term = dict(t(0, 11), raw='{"decision":"accept"}', actual="accept", finish="stop")
+    j(row, term)
+    result = audit_native_journal(tmp_path, now=12, deadline_s=60)
+    assert result["simple_enum_scores_regraded"] == 1
+    term["raw"] = '{"decision":"reject"}'
+    term["actual"] = "reject"
+    j(row, term)
+    with pytest.raises(JournalAuditError, match="differs from recorded score"):
+        audit_native_journal(tmp_path, now=12, deadline_s=60)

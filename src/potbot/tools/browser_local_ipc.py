@@ -29,6 +29,65 @@ BROWSER_PRIVATE_ENV = (
 )
 
 
+def browser_private_environment_admitted(
+    options: tuple[str, ...], command: tuple[str, ...]
+) -> bool:
+    """Verify the exact private browser XDG exception at final dispatch.
+
+    The ordinary environment checker does not grant arbitrary XDG_CONFIG_HOME
+    access. This exception requires the fixed recipe, exact private tmpfs and
+    directory setup, no writable host bind, and no later HOME/cache override.
+    """
+    ro_targets = [options[i + 2] for i in range(len(options) - 2) if options[i] == "--ro-bind"]
+
+    def count_pair(key: str, value: str) -> int:
+        return sum(options[i : i + 2] == (key, value) for i in range(len(options) - 1))
+
+    workspace_private = ro_targets.count("/home") == 1 and count_pair("--tmpfs", "/home/.tmp") == 1
+    agent_private = (
+        "/home" not in ro_targets
+        and count_pair("--tmpfs", "/home") == 1
+        and count_pair("--dir", "/home/.tmp") == 1
+        and len(
+            [
+                path
+                for path in ro_targets
+                if path.startswith("/home/")
+                and path.count("/") == 2
+                and not path.removeprefix("/home/").startswith(".")
+            ]
+        )
+        == 1
+    )
+    if (
+        not controlled_browser_recipe(command)
+        or ro_targets.count("/") != 1
+        or not (workspace_private or agent_private)
+        or "--bind" in options
+        or any(k in options for k in ("--bind-try", "--dev-bind", "--dev-bind-try"))
+        or options.count("--clearenv") != 1
+        or sum(
+            options[i : i + len(BROWSER_PRIVATE_DIRS)] == BROWSER_PRIVATE_DIRS
+            for i in range(len(options) - len(BROWSER_PRIVATE_DIRS) + 1)
+        )
+        != 1
+    ):
+        return False
+    start = options.index("--clearenv")
+    values = options[start + 1 :]
+    if len(values) % 3 or any(values[i] != "--setenv" for i in range(0, len(values), 3)):
+        return False
+    pairs = [(values[i + 1], values[i + 2]) for i in range(0, len(values), 3)]
+    if pairs.count(("XDG_CONFIG_HOME", BROWSER_HOME + "/config")) != 1:
+        return False
+    if sum(name == "XDG_CONFIG_HOME" for name, _ in pairs) != 1:
+        return False
+    final = dict(pairs)
+    return (
+        final.get("HOME") == BROWSER_HOME and final.get("XDG_CACHE_HOME") == BROWSER_HOME + "/cache"
+    )
+
+
 def browser_mount_admission(
     args: list[str], command: tuple[str, ...], *, home_destination: str
 ) -> list[str]:
