@@ -83805,7 +83805,7 @@
         "evaluation"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Opt-in local supervised LoRA or full checkpoint training, artifact identity, holdout and operator constraints; not automatic deployment.",
+      "assessment": "Opt-in local supervised LoRA or full checkpoint training, artifact identity, holdout and operator constraints; not automatic deployment. Opt-in continual local retention, sealed candidates and independent exact-answer gate; no automatic server collection or deployment.",
       "narrative": [
         {
           "locator": "line:1-91",
@@ -83818,9 +83818,19 @@
           ]
         },
         {
-          "locator": "line:92-104",
-          "sha256": "45f7f6ce9bb4990b09a378949b593911110496baab37b9b120f7b8d7214d1600",
+          "locator": "line:92-105",
+          "sha256": "24de31b37cb25581d42f8da27d9f8a08c28e22fd77bf6c41be7607c855911865",
           "excerpt": "## Full-parameter checkpoint training (explicit opt-in)\n\nUse `\"method\": \"full\"` and `\"export\": \"checkpoint\"` together. This updates the\noriginal model's trainab",
+          "families": [
+            "training",
+            "models",
+            "evaluation"
+          ]
+        },
+        {
+          "locator": "line:106-243",
+          "sha256": "922e8d4cc3961e1e298105910cff3e8b1267f4c00cb7cf5503b2c03f629e4897",
+          "excerpt": "## Continual, verified-example training (explicit local opt-in)\n\nUse a dedicated private local store outside the checkout and source model tree.\nThe ledger stor",
           "families": [
             "training",
             "models",
@@ -83828,7 +83838,7 @@
           ]
         }
       ],
-      "sha256": "d7a6a0e7e5e3914c358c2ebe78866e35e7956b230a13f7832c9517b23a5500eb"
+      "sha256": "8028f3dfedb350124a07cc30b6b22662ddf49ea39cfc2b31b50ee44d9f4884af"
     },
     {
       "path": "docs/openai-compatible-service.md",

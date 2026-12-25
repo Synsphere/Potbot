@@ -102,3 +102,142 @@ This preflight is not an allocation guarantee: sequence lengths and batch
 sizes affect activation memory, and training can still run out of memory.
 QLoRA, optimizer resume and GGUF input are not available in full mode. The
 standalone output is an inference checkpoint, not resumable optimizer state.
+
+## Continual, verified-example training (explicit local opt-in)
+
+Use a dedicated private local store outside the checkout and source model tree.
+The ledger stores the full examples and evidence; protect its directory, SQLite
+database, backups and generated candidates with OS permissions (including Windows
+ACLs). No automatic collection of chats, production answers or user memory is
+enabled. Only a trusted operator or verifier may call the intake. The caller
+must have explicit permission to retain and train on those contents; model
+self-assessment, arbitrary outputs and unreviewed data are not evidence.
+
+Create an event document:
+
+```json
+{
+  "event_id": "review-001",
+  "prompt": "User: What is a quaver?\nAssistant:",
+  "completion": " An eighth note.",
+  "role": "reasoning",
+  "scope": "verified music terminology",
+  "difficulty": "simple",
+  "split": "train",
+  "lineage_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "verification": "human-reviewed",
+  "verifier": "operator",
+  "retention": "public-synthetic",
+  "source": "reviewed synthetic example"
+}
+```
+
+Replace the illustrative hashes with real independent source-family and verification
+evidence digests. The caller must use the same lineage for variants of the same
+source or question, and reserve prior benchmark/holdout lineages before retaining
+related training examples. The ledger rejects normalized prompt duplication across
+splits and any lineage crossing train, validation or qualification; it cannot
+discover arbitrary semantic paraphrases, authenticate a claimed human review,
+or reveal what was in a third-party model's original pretraining data. For a
+trusted deterministic verifier use `retain-checked-case` instead: the built-in
+adapter accepts a pinned `RoleCase` with its canonical JSON SHA-256, actual response,
+event ID, scope, difficulty, source and explicit `public-synthetic` permission.
+It rechecks only exact-text or exact-JSON **development** rubrics, never
+shape-only or held-out results. Call `Ledger.retain_checked_case` directly from
+the trusted verification process, or submit that same document via the CLI.
+This is not a background listener for unreviewed server events.
+
+Register each exact model/configuration and permitted local training method.
+`pin-base` hashes every file of a standalone checkpoint tree, including tokenizer
+files, or the original labelled corpus for the numeric classifier.
+
+```json
+{
+  "model": "my-local-model",
+  "base": "/absolute/path/to/local/checkpoint",
+  "base_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "backend": "transformers",
+  "supported_methods": ["lora", "qlora", "full"],
+  "method": "lora",
+  "role": "reasoning",
+  "scope": "verified music terminology",
+  "difficulty": "simple",
+  "recipe": {"device": "cuda", "precision": "fp16", "steps": 100},
+  "min_new_examples": 32,
+  "min_validation_examples": 8,
+  "enabled": true
+}
+```
+
+The configured method and its parameters are immutable in this registration.
+Other backends may be declared for capability inventory but are visibly
+unsupported until an executor and artifact verifier are implemented. Registration
+does not download weights, install packages or request paid services. Local
+Transformers LoRA, QLoRA and full training use the existing trainer; the original
+requirements and memory checks still apply. A missing local base or training
+environment is reported separately. The fixed CPU `linear-role` backend supports
+full retraining of the numeric ten-role classifier, using the pinned original
+`benchmarks/role-classifier/v5/train-combined.txt` and new independently retained
+classification examples. It uses the same four TF-IDF representations and
+balanced logistic regression family, exports numeric JSON without executable
+pickle, and rejects overlap with the original corpus. Set its recipe to `{}`,
+role to `classification`, and supported and selected method to `full` only.
+This is a new checkpoint, not continuation of the previous optimizer or reuse
+of its qualification. External paid training, encoder fine-tuning, existing
+adapter continuation, and GGUF training remain unimplemented.
+
+```text
+python -m potbot.training pin-base /absolute/path/to/local/checkpoint
+python -m potbot.training continual --store /private/training retain reviewed-event.json
+python -m potbot.training continual --store /private/training retain-checked-case checked-event.json
+python -m potbot.training continual --store /private/training register capability.json
+python -m potbot.training continual --store /private/training plan
+python -m potbot.training continual --store /private/training execute JOB_SHA256
+python -m potbot.training continual --store /private/training status
+python -m potbot.training continual --store /private/training cycle
+```
+
+Schedule `cycle` on the operator's existing training host if continual improvement
+is desired. It plans eligible jobs and executes queued candidates serially.
+`plan` alone does not train. The minimum new examples threshold applies per
+registered model, role, scope and difficulty; each new candidate retrains from
+the exact declared base plus the cumulative retained training split, and trains
+against a separate validation split. The immutable snapshot, including source
+and verifier provenance, excludes qualification examples. A job is marked
+running transactionally before executing. A runtime failure is terminal and
+partial artifacts cannot be used as completed candidates. A killed worker
+remains running; only after verifying that the process has actually stopped
+may an operator use `abandon JOB_SHA256`. No automatic replay of that job
+identity is performed. New evidence can trigger a fresh sealed snapshot.
+Do not edit the ledger or candidate files manually.
+
+After a candidate completes, the separate exact-answer evaluation interface
+requires a fresh qualification split with independent lineages at the fixed
+563 / 110 / 53 sample horizons. The frozen case export omits expected answers.
+A trusted evaluator submits one response per case, its identity, and the
+exact suite and artifact SHA-256 values. The gate computes the 95% Wilson
+lower bound against 99% / 95% / 90%; previously sealed qualification lineages
+are not recycled for the next candidate.
+
+```text
+python -m potbot.training continual --store /private/training seal-qualification JOB_SHA256
+python -m potbot.training continual --store /private/training record-qualification JOB_SHA256 evaluator-receipt.json
+```
+
+The receipt contains `artifact_sha256`, `suite_sha256`, `evaluator`, and a
+`responses` object mapping frozen case IDs to exact response strings. This
+local gate is appropriately scoped to exact-answer cases; it is not a
+replacement for the existing independently reviewed deployment-qualification
+pipeline, cannot authenticate inference merely from submitted bytes, and
+never changes routing. Promote only after the existing independent qualification
+and deployment admission gates validate the exact candidate and runtime.
+
+A recurring verifier can write a private trusted JSON event batch and run
+`cycle --events events.json --plan-only` (queue only), or omit `--plan-only`
+to train. The batch is a JSON array of `{"kind":"reviewed","event":{...}}` and
+`{"kind":"checked","event":{...}}` envelopes using the two intake schemas above.
+Previously retained events are idempotent; no batch file is deleted, and a
+conflicting event stops the cycle. Only the trusted verification side supplies
+this batch, not arbitrary model output. The host scheduler is responsible for
+invoking the cycle; no paid service or production server is started by it.

@@ -2928,12 +2928,12 @@
     },
     {
       "path": "docs/offline-model-training.md",
-      "sha256": "d7a6a0e7e5e3914c358c2ebe78866e35e7956b230a13f7832c9517b23a5500eb",
-      "bytes": 5473,
+      "sha256": "8028f3dfedb350124a07cc30b6b22662ddf49ea39cfc2b31b50ee44d9f4884af",
+      "bytes": 13218,
       "kind": "narrative_text",
-      "text_sha256": "d7a6a0e7e5e3914c358c2ebe78866e35e7956b230a13f7832c9517b23a5500eb",
-      "characters": 5473,
-      "lines": 104,
+      "text_sha256": "8028f3dfedb350124a07cc30b6b22662ddf49ea39cfc2b31b50ee44d9f4884af",
+      "characters": 13218,
+      "lines": 243,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38272,7 +38272,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "4b9b44c1e4d1014e8c399ad9ebf013efbf679b4e249dfd3a94cc98bbb1237c1c",
+  "review_sha256": "f49db755835b03e309d2f777b03c21dff827bdbd8a467760d4bac6bfb5562723",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -126321,9 +126321,20 @@
     },
     {
       "source": "docs/offline-model-training.md",
-      "locator": "line:92-104",
-      "sha256": "45f7f6ce9bb4990b09a378949b593911110496baab37b9b120f7b8d7214d1600",
+      "locator": "line:92-105",
+      "sha256": "24de31b37cb25581d42f8da27d9f8a08c28e22fd77bf6c41be7607c855911865",
       "excerpt": "## Full-parameter checkpoint training (explicit opt-in)\n\nUse `\"method\": \"full\"` and `\"export\": \"checkpoint\"` together. This updates the\noriginal model's trainab",
+      "review_families": [
+        "training",
+        "models",
+        "evaluation"
+      ]
+    },
+    {
+      "source": "docs/offline-model-training.md",
+      "locator": "line:106-243",
+      "sha256": "922e8d4cc3961e1e298105910cff3e8b1267f4c00cb7cf5503b2c03f629e4897",
+      "excerpt": "## Continual, verified-example training (explicit local opt-in)\n\nUse a dedicated private local store outside the checkout and source model tree.\nThe ledger stor",
       "review_families": [
         "training",
         "models",
