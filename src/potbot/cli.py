@@ -18,6 +18,11 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         return remote_workspace_main(args[1:])
 
+    if args and args[0] == "vision-benchmark":
+        from potbot.evaluation.pixelcue_qualification import main as vision_main
+
+        return vision_main(args[1:])
+
     if args and args[0] == "fixture":
         from potbot.evaluation.repository_fixture import main as fixture_main
 

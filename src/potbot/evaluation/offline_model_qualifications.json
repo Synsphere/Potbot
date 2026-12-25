@@ -2076,6 +2076,126 @@
         "training-v9-summary.json": "f67a10a0cf3ed30e1c58a190130085a71a47051f9c16b1653309724023a5cd14"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "synthesis",
+      "specialization": "synthesis:home-receipt-json-schema",
+      "difficulty": "simple",
+      "scope": "Home synthesizer exact synthetic completed/missing/download receipt observations with the fixed native JSON output schema",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "e1754b5714c58240a4424406fe1ffddebc0fb02ee8999388f4db0dd5b5f6ed3c",
+      "evidence_sha256": "323b576ab9146d6985a68d99f2f6a0292fc01a1300836fdc3674e63be8252f5b",
+      "runtime": {
+        "backend": "ollama",
+        "lane": "local",
+        "device": "GPU",
+        "port": 11455,
+        "native_generation": {
+          "context_tokens": 4096,
+          "cpu_threads": 2,
+          "gpu_layers": 99,
+          "think": false,
+          "seed": 839,
+          "qualification_output_tokens": 2048,
+          "qualification_timeout_seconds": 300,
+          "qualification_adapter": "qwen35-native-chat-v1",
+          "minimum_vram_fraction": 0.9
+        },
+        "response_contract": "home-receipt-json-schema-v1",
+        "response_schema_sha256": "7b614488282d7d30162816c56b63f3950de954f76615beebbe35d767b2cf0314",
+        "request_timeout_seconds": 120,
+        "screen": {
+          "passed": 12,
+          "case_count": 12
+        }
+      },
+      "limitations": [
+        "Fixed structured receipt-grounded Home synthesis contract only; not arbitrary free-text answer synthesis.",
+        "The raw model replies and exact request hashes were independently regraded; this offline receipt is not a live browser, tool or routing grant.",
+        "The output-schema constraint is part of the qualification; a generic model/role grant may not reuse it without matching the effective contract."
+      ],
+      "source_sha256": {
+        "run393-qwen4b-schema-simple-synthesis/manifest.json": "e1754b5714c58240a4424406fe1ffddebc0fb02ee8999388f4db0dd5b5f6ed3c",
+        "run393-qwen4b-schema-simple-synthesis/journal.jsonl": "323b576ab9146d6985a68d99f2f6a0292fc01a1300836fdc3674e63be8252f5b",
+        "run393-qwen4b-schema-simple-synthesis/report.json": "7ddd11e762887e7f7693a8cefe562c7868c3754c782d7ef9ad6dcbec415fe936",
+        "run393-qwen4b-schema-simple-synthesis/controller.py": "28b5d469a28b5296cb0e292dc47599df009a39e15092e73e6448907a79f8b064",
+        "benchmarks/evidence/2026-12-25-home-synthesis/run393-qwen4b-schema-simple-synthesis/manifest.json.gz": "53dca59e1749618ca78207910c140328902e7d9e045eaf776358a999d38e0e4c",
+        "benchmarks/evidence/2026-12-25-home-synthesis/run393-qwen4b-schema-simple-synthesis/journal.jsonl.gz": "9569796493fe7db1819184403dc138bacc697ce372cea57dff3b2a117e0dfca8",
+        "benchmarks/evidence/2026-12-25-home-synthesis/run393-qwen4b-schema-simple-synthesis/report.json.gz": "0a8e1f5938353b5e142c1fbaf0156b101134229cbfdcce9672f2e8396e61dea7",
+        "benchmarks/evidence/2026-12-25-home-synthesis/run393-qwen4b-schema-simple-synthesis/controller.py.gz": "33303bc88eb783582d607c35c726492fe53af5e345ea83478da74c896cb7b717"
+      },
+      "recorded": "2026-12-25"
+    },
+    {
+      "model": "gpt-oss:20b",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+      },
+      "role": "synthesis",
+      "specialization": "synthesis:home-receipt-json-schema-sorted-v1",
+      "difficulty": "complex",
+      "scope": "Explicit typed catalogue subject/revision, completed receipt projection, native JSON schema, deterministic receipt string order; independent fresh synthetic difficult synthesis.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "b68afaa4617b39dd56036298526b7042916f777548e89ff2f54ade58251375a0",
+      "evidence_sha256": "9a337297b6f381438760e8af4210f8266e4fc56420678d861cc0b44b764a94c7",
+      "runtime": {
+        "backend": "ollama",
+        "lane": "local",
+        "device": "mixed GPU/CPU",
+        "port": 11441,
+        "exact_native_profile": {
+          "num_ctx": 4096,
+          "num_thread": 2,
+          "num_gpu": 6,
+          "think": "low",
+          "seed": 839,
+          "max_output_tokens": 2048,
+          "minimum_vram_fraction": 0.08,
+          "native_api": true
+        },
+        "response_contract": "receipt-synthesis-sort-v1",
+        "adapter_sha256": "8fd7b892471ac7327c1ee62dbd13d874b06e31d0a4d4f1567d2ed5625f465322",
+        "raw_passed": 52,
+        "request_timeout_seconds": 120,
+        "screen": {
+          "passed": 12,
+          "case_count": 12
+        }
+      },
+      "limitations": [
+        "Qualified only for this explicit receipt schema, typed scope and exact generation profile, not arbitrary free-text synthesis.",
+        "The sorting adapter preserves all values and duplicates; malformed data is left for rejection. Raw and adapted scores are separate.",
+        "No live model, browser, or generic role grant; independent regrade of all 65 native requests and raw outputs."
+      ],
+      "source_sha256": {
+        "run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/manifest.json": "b68afaa4617b39dd56036298526b7042916f777548e89ff2f54ade58251375a0",
+        "run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/journal.jsonl": "9a337297b6f381438760e8af4210f8266e4fc56420678d861cc0b44b764a94c7",
+        "run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/report.json": "f70ca3476ae9998c33fdc1bd6a79d44b36b8761fbcb51526b575b5f718e1d06b",
+        "run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/controller.py": "0bc1e8d7935d19c053c223c75eed2308176f88c5928edcf31a1a9a71b31c8d54",
+        "run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/fresh_home_synthesis_bench.py": "b95bcdd327fcbbacfc0975e77e7b3a3d7bdfce59d0da1663e902e4eeb2cc8969",
+        "run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/preload.json": "df3a1419da1f070e716f7fe2741970852838b9aaaa6976ecac4a117bf2e4d24a",
+        "benchmarks/evidence/2026-12-25-receipt-sort-and-vision/run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/manifest.json.gz": "7b08e22aa83a04caaff2833c80c817f2a29a97a93f62f8e20be958e317a9ceaf",
+        "benchmarks/evidence/2026-12-25-receipt-sort-and-vision/run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/journal.jsonl.gz": "7139743377f5763b6fe2fb14a1d5ec7d5482c2363c9eb2af1c0e5004b59cf9ac",
+        "benchmarks/evidence/2026-12-25-receipt-sort-and-vision/run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/report.json.gz": "8643ec80ad13ca2d023067bc59e32e37840afbf872174db840cedce267241c89",
+        "benchmarks/evidence/2026-12-25-receipt-sort-and-vision/run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/controller.py.gz": "dbd4c0972c7216da7621ad5bcae0a9300b2fc4fa38ee11ec1ef408831bbedfc4",
+        "benchmarks/evidence/2026-12-25-receipt-sort-and-vision/run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/fresh_home_synthesis_bench.py.gz": "8e93c40a466dcaee8bbe2b2f71f7a5221825113c06291df7cec7bbb3653af163",
+        "benchmarks/evidence/2026-12-25-receipt-sort-and-vision/run401-gptoss20b-sorted-receipt-fresh-complex-synthesis/preload.json.gz": "a6faa3d5aff4b5e4cda5f1eb8526afdd236e79018aa37a3214fd631133c5ee44"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }

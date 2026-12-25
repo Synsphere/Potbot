@@ -304,3 +304,15 @@ the reusable exact vocabulary adapter, other development results and the
 v9 classifier's failed independent qualification (535/563).
 36 scoped qualifications cover 29/30 cells; only simple classification
 remains uncovered.
+
+## Structured Home synthesis (25 December)
+
+Qwen 3.5 4B, fixed native JSON schema and exact Home evidence packet, passed 12/12 screen and 563/563 independent simple synthesis cases (99.3223% Wilson lower bound). All original model replies, request hashes, case identities, scope and measured GPU placement were independently regraded. This qualifies synthesis:home-receipt-json-schema, not unschematized free-text synthesis or live browser execution. The same model's difficult typed-scope trial passed screening 11/12 but failed at 8/10 independent replies, reaching the early failure gate. Larger candidates are being tested.
+
+See [exact synthetic manifests, journals, retained failures and regrades](../../benchmarks/evidence/2026-12-25-home-synthesis/). The existing 36 configurations plus this earned scope cover 30/33 cells; simple classification, standard synthesis and complex synthesis remain open.
+
+## Receipt-order repair and typed visual preflight (25 December)
+
+GPT-OSS 20B failed the initial difficult receipt holdout after 32/34 correct raw answers; both misses contained the correct receipts in reverse order. The fresh, independent cohort used an exact output-sort adapter preserving every value and duplicate. Screen 12/12; qualification 53/53 (93.2418% Wilson lower bound), raw 52/53. This is a narrow offline synthesis qualification for the exact native profile, not a live model grant. 38 scoped configurations now cover 31/33 original role cells. See [the retained raw and adapted scores](../../benchmarks/evidence/2026-12-25-receipt-sort-and-vision/).
+
+A separate controller-only typed exact-label preflight passed all 726 synthetic cases and 36 cases based on genuine PixelCue OCR observations with simulated receipts. The OCR engine itself did not qualify, nor did the Qwen 2B or 4B action model pilots (6/12 and 5/12). The deterministic preflight does not establish general natural-language grounding, observation authenticity, or live operation.

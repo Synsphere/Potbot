@@ -1,0 +1,32 @@
+{
+  "suite": "home-browser-evidence-synthesis-v3-complex+typed-explicit-scope+native-json-schema-v1",
+  "difficulty": "complex",
+  "typed_scope": true,
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "profile": {
+    "context_tokens": 4096,
+    "cpu_threads": 2,
+    "gpu_layers": 99,
+    "think": false,
+    "seed": 839,
+    "qualification_output_tokens": 2048,
+    "qualification_timeout_seconds": 300,
+    "qualification_adapter": "qwen35-native-chat-v1",
+    "minimum_vram_fraction": 0.9
+  },
+  "screen": {
+    "scored": 12,
+    "passed": 11
+  },
+  "qualification": {
+    "scored": 10,
+    "passed": 8,
+    "lower_95": 0.4901624715366502,
+    "offline_qualified": false
+  },
+  "source_sha256": {
+    "manifest": "9dcc792bda036cfecce2dd59b38b3bf71d5fe5254761f7079fa425e14d39d62f",
+    "journal": "1741a007a508d9dcb0c67ac9311b17831379278bd6c8eadefc136ef8f7469f92"
+  }
+}

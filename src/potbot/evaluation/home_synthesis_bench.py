@@ -63,13 +63,19 @@ class SynthesisCase:
 
 
 def stage_cases(
-    *, split: Literal["screen", "qualification"], difficulty: str = "complex"
+    *,
+    split: Literal["screen", "qualification"],
+    difficulty: str = "complex",
+    seed_base: int | None = None,
 ) -> tuple[SynthesisCase, ...]:
     """Independent fixed-horizon cohorts, separate from the raw v1 development runs."""
     if split not in SPLIT_COUNTS or difficulty not in HORIZONS:
         raise InvalidInputError("Unknown synthesis split or difficulty")
     level = ("simple", "standard", "complex").index(difficulty)
-    rng = random.Random((128783 if split == "screen" else 6122503) + level * 1999)
+    rng = random.Random(
+        (seed_base if seed_base is not None else (128783 if split == "screen" else 6122503))
+        + level * 1999
+    )
     modes = (
         ("verified", "missing_receipt", "download_receipt")
         if difficulty == "simple"

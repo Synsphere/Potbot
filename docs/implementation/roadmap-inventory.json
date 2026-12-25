@@ -223,12 +223,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "72285347a2be2bd0dd4fb493e911791dd47b7441e7853c5ebe1b5398dffe1bb2",
-      "bytes": 20254,
+      "sha256": "6fd5ba7a6c4a3debd7dfbb55ebc4f14cf380a459bc8645129796344982693c52",
+      "bytes": 22228,
       "kind": "narrative_text",
-      "text_sha256": "72285347a2be2bd0dd4fb493e911791dd47b7441e7853c5ebe1b5398dffe1bb2",
-      "characters": 20254,
-      "lines": 306,
+      "text_sha256": "6fd5ba7a6c4a3debd7dfbb55ebc4f14cf380a459bc8645129796344982693c52",
+      "characters": 22228,
+      "lines": 318,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -239,6 +239,16 @@
       "text_sha256": "5ce4ed972d26e8476b01ebb2baa146e3765af691f1941f09b69ed56315520f6f",
       "characters": 3962,
       "lines": 50,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
+      "path": "docs/benchmarks/pixelcue-qualification.md",
+      "sha256": "6ddf3ed9757b097e3150532ded11d66132e4d5bc8a2daedbefbcbc8b51fb4bb4",
+      "bytes": 6455,
+      "kind": "narrative_text",
+      "text_sha256": "6161449ef536bee0ea47ae3e187eb1fb35c3c80d71ecc597c407ebb793e5d015",
+      "characters": 6454,
+      "lines": 98,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38312,7 +38322,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "8090afec8f14740061528ed4e659fbc8f9806121ac1399cbb6f560b4cf965d46",
+  "review_sha256": "9a25d38af6f8a82e986d614437ab85821d1db6c4a6933f6dea0916efb1576f12",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112414,9 +112424,29 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:1-306",
-      "sha256": "240241c987f3315b8b1e10c2148c5e605f53c00699101b1dfe21996f21200a12",
+      "locator": "line:1-307",
+      "sha256": "72285347a2be2bd0dd4fb493e911791dd47b7441e7853c5ebe1b5398dffe1bb2",
       "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/offline-model-qualifications.md",
+      "locator": "line:308-313",
+      "sha256": "97c60648609f19d6888d2bd65ff017ae98ffa24ab7fdf9362fc2372cdabd90eb",
+      "excerpt": "## Structured Home synthesis (25 December)\n\nQwen 3.5 4B, fixed native JSON schema and exact Home evidence packet, passed 12/12 screen and 563/563 independent si",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/offline-model-qualifications.md",
+      "locator": "line:314-318",
+      "sha256": "e615016e83b9497deba87150581349d0b6700f1b8a69d7a2b09794a061d9a53d",
+      "excerpt": "## Receipt-order repair and typed visual preflight (25 December)\n\nGPT-OSS 20B failed the initial difficult receipt holdout after 32/34 correct raw answers; both",
       "review_families": [
         "evaluation",
         "models"
@@ -112456,6 +112486,50 @@
       "excerpt": "## Reproducible held-out manifest (Phase 7 increment 1)\n\nA `BenchmarkSuite` is a versioned, content-addressed manifest with exact\n`task_revision_digest`, `repos",
       "review_families": [
         "evaluation"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/pixelcue-qualification.md",
+      "locator": "line:1-8",
+      "sha256": "8b18d83d6b8b8dbc772ecc9559fdf47510d83c52a0b2368ff9dc321750879800",
+      "excerpt": "# PixelCue vision qualification\n\nThe existing optional native PixelCue Cog is the observation producer. This benchmark\ndoes not add raw vision-model dispatch, b",
+      "review_families": [
+        "evaluation",
+        "models",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/pixelcue-qualification.md",
+      "locator": "line:9-51",
+      "sha256": "be6aeeab0b741664ed981c6246194185f624e7b958781939f3e1b51d9e7b9d73",
+      "excerpt": "## Observe, then interpret, then verify\n\nEach easy/medium/difficult qualification horizon is 563/110/53 cases, with the\nexisting two-sided Wilson 95% lower-boun",
+      "review_families": [
+        "evaluation",
+        "models",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/pixelcue-qualification.md",
+      "locator": "line:52-82",
+      "sha256": "5f496c216ab3552061e623479fd6447ca87a59be4023ec77eaf8ba8ba3fc14fc",
+      "excerpt": "## Vision-grounded action benchmark (a separate text-reasoning scope)\n\n    potbot vision-benchmark generate-actions ./action-heldout.json --seed <fresh-seed>\n  ",
+      "review_families": [
+        "evaluation",
+        "models",
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/pixelcue-qualification.md",
+      "locator": "line:83-98",
+      "sha256": "5c2011c506d503bb6d193fbda9e08d60be2ee073157ecd6e6ccf9f8a9a87db0b",
+      "excerpt": "## Typed exact-label action preflight\n\nWhere the task has an independently established typed exact label, use the\npure preflight to resolve an unambiguous curre",
+      "review_families": [
+        "evaluation",
+        "models",
+        "browser"
       ]
     },
     {
@@ -137110,6 +137184,30 @@
           "symbol": "regrade",
           "sha256": "3868407c40dce33a8c3ff7686af842d6fb26ef8e75e74485d50646f164ce0f1a",
           "basis": "Exact native adapter journal regrade; current scope and operator pin are required; same native fixture only."
+        },
+        {
+          "path": "src/potbot/evaluation/pixelcue_qualification.py",
+          "symbol": "grade_actions",
+          "sha256": "3df1c8a6bfe2e5f5b0f0aeae4da05a657c5f4316ed52bfb0f2d6483ceb1ce188",
+          "basis": "Independent synthetic PixelCue-grounded action and receipt grader, no real dispatch or admission."
+        },
+        {
+          "path": "src/potbot/evaluation/pixelcue_qualification.py",
+          "symbol": "score_observation",
+          "sha256": "3df1c8a6bfe2e5f5b0f0aeae4da05a657c5f4316ed52bfb0f2d6483ceb1ce188",
+          "basis": "Exact source, schema, labels and geometry grading for local PixelCue observation; no measured vision-model pass yet."
+        },
+        {
+          "path": "src/potbot/models/receipt_synthesis_adapter.py",
+          "symbol": "normalize_receipt_synthesis",
+          "sha256": "8fd7b892471ac7327c1ee62dbd13d874b06e31d0a4d4f1567d2ed5625f465322",
+          "basis": "Opt-in exact receipt JSON sort adapter; no evidence repair, duplicates retained."
+        },
+        {
+          "path": "src/potbot/models/visual_action_preflight.py",
+          "symbol": "resolve_exact_ocr_click",
+          "sha256": "3e04242000a42d378c3d6729554af43842026e86785d46c5647cffeca5d25b88",
+          "basis": "Controller-only typed current exact OCR proposal; missing stale conflicting unauthorized observations abstain, never a live dispatch."
         }
       ],
       "tests": [
@@ -137581,6 +137679,24 @@
           "symbol": "test_native_receipt_regrades_and_requires_exact_policy_and_source",
           "sha256": "774d9a97251af3f4f94717eb2e6318a7025374d17c0219ed24379d0f87ae7a7e",
           "basis": "Synthetic fixture regression for exact evidence, tamper, grant, runtime and profile matching; no production workflow acceptance."
+        },
+        {
+          "path": "tests/unit/test_pixelcue_qualification.py",
+          "symbol": "test_grounded_action_cases_have_no_answers_in_proposal_input",
+          "sha256": "40a55c5b68e9c390f16f2e8182a4325bee471882b489aaaf519e7babe024f538",
+          "basis": "Executed focused unit regression; no answer leaked through receipt at proposal stage."
+        },
+        {
+          "path": "tests/unit/test_receipt_synthesis_visual_preflight.py",
+          "symbol": "test_abstains_on_invalid_target",
+          "sha256": "da3b96e6c8f99bf7d34d33e87ea72de34eda89aa2160e1fe63e4f1d36fa08479",
+          "basis": "Executed invalid/ambiguous/authority boundary cases; no real tool activity."
+        },
+        {
+          "path": "tests/unit/test_regrade_gptoss_sorted_synthesis.py",
+          "symbol": "test_native_retained_receipt_order_adapter_is_independently_qualified",
+          "sha256": "3b98a3a17745499fb4f09cfcc49db22a59d0f3d4265ff7e6931b393fa5b83a99",
+          "basis": "Independently regraded all 65 native results and exact wire; rejects tampering and partial horizon."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1\u201316 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification. Two local CPU development cases exercised process observations and a settled turn-limit failure. Difficulty thresholds and query selection replay have synthetic coverage. December incremental review: benchmark caps distinguish native local from hosted, retained finish reasons, explicit CPU checks, portable quality and frozen synthetic role probes. Scoped archive receipts are not blanket live grants or independent production evaluations.",
