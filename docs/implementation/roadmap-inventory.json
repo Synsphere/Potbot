@@ -193,12 +193,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "e7745404516dd6aa0fa358f321608e77eb2fcfca08a5d7764519b7137f42146c",
-      "bytes": 15703,
+      "sha256": "d108256fed408f10bbea315a2d63402ab469174dd6749462eac9e0881b6159b8",
+      "bytes": 16508,
       "kind": "narrative_text",
-      "text_sha256": "e7745404516dd6aa0fa358f321608e77eb2fcfca08a5d7764519b7137f42146c",
-      "characters": 15703,
-      "lines": 234,
+      "text_sha256": "d108256fed408f10bbea315a2d63402ab469174dd6749462eac9e0881b6159b8",
+      "characters": 16508,
+      "lines": 247,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38272,7 +38272,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "caad05a34e6466b61b667f183cb0204e0ab4e17c1e036de7bdba2655342df684",
+  "review_sha256": "25e73ee09cf030835a6ecf655d08d57c182eeb5dcfdd6a1fcfcff5bf50f44b96",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112320,8 +112320,8 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:1-234",
-      "sha256": "a9d14a4379b62d1fdad5b337d0b03d9403bf9986daa31a584abaa9c7681fa078",
+      "locator": "line:1-247",
+      "sha256": "50f38d11363eda63d17d1259f5e9a57ea1b4e9e729cecc48a9e8dd6fa4e702ec",
       "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
       "review_families": [
         "evaluation",

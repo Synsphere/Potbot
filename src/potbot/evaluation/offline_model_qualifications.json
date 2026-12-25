@@ -1644,6 +1644,62 @@
         "errors.py": "36b942ac6087fa9436586bf2e936ed4a2d49b95ea4cd718170a15f253c0e25a8"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "classification",
+      "specialization": "classification:contrastive-immediate-intent-v1",
+      "difficulty": "complex",
+      "scope": "Classify the explicitly requested immediate workflow artifact or decision into one of ten contrastively defined specializations, despite competing completed or deferred contextual tasks; independent synthetic requests and exact enum schema.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.9005708794749876,
+      "target": 0.9,
+      "suite_sha256": "979b472db65c58789de5eb19c8e3f696f7eee0459dd3798a78dc69c09fa7e436",
+      "evidence_sha256": "9fcca8b6c9356e62367d9f877230ee36ddec3fbaa156a2d1539824711714cb83",
+      "runtime": {
+        "target": {
+          "id": "gpu-nemotron-3-nano-4b-contrastive-immediate-intent",
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "classification"
+          ],
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11455/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "contrastive-immediate-intent-v1",
+        "fixture": "contrastive-intent-complex-v1",
+        "execution_pin": "99b39ba32e25906cfa6f83c466f3a2a256028b1f54a5270f206057f975389af6",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Only explicit immediate-intent routing under this exact contrastive taxonomy and enforced schema; not arbitrary ambiguous requests, difficulty estimation or task execution.",
+        "11/12 separate screening; 52/53 complete independent qualification.",
+        "Observed full GPU placement; installation, exact configuration, authorization and live admission are separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "e424f3db1a7ed083bd746188a5b7790238e945a657e72301c42c291506ecb1f6",
+        "paired-source-manifest.json": "8f9ed90dc3c89b9def14ef96ccc2d30f9237545f19f194f8b091c44c78bf15d9",
+        "authored-intents.txt": "5cc19f8ff744c0c9c0fc95fdbcde29de2cd75b0c57c31466a676691c26d4e4a0",
+        "journal.jsonl": "09ed4e1a183536cc1df36c1401355f3bd300166c156bf5f1212d8c464474eecf",
+        "report.json": "6c2dda2fb418d275d31e6d5789f210093173cf3032426e100362656708844907",
+        "controller.py": "e2da829ab13c26f706e08bc6e602f3bfe36a90c6790dd6d0659ff533d5ed2b23",
+        "execution-settings.json": "e711793e5a9babbfdc31c8b776cb66a686709367c7f96cd5acab11c9399ee95a",
+        "audit.json": "0267424322e16d8f404c2ee53e1696342405ea1b9e8400cfcc7d2673b3468c15",
+        "verify-receipt.py": "f008b275fe8f2e49e49436ebbd080910bd853b118f1f76b7fab9427ca5c02f0c"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }

@@ -232,3 +232,16 @@ qualification, stopped at the second miss). Qwen's median was
 0.203 seconds, fully GPU resident. This scoped evidence is not
 permission to run tools or unrestricted live qualification.
 There are now 31 scoped receipts across 24/30 cells, leaving six gaps.
+
+Nemotron 3 Nano 4B passed difficult immediate-intent classification
+under a contrastive ten-role taxonomy and enforced JSON enum:
+11/12 screening and 52/53 qualification
+(90.0571% Wilson lower bound). Each of 65 authored tasks contains
+competing background or deferred tasks and explicitly specifies a current
+artifact or decision. The taxonomy distinguishes scoring from adjudication,
+future planning from ongoing steering, and extraction from research.
+Qwen3.5 4B scored 12/12 screening and 41/43 qualification on these same
+frozen cases, stopping on the second miss. Nemotron ran fully GPU-resident
+with median 2.246 seconds. This does not qualify classification of
+ambiguous requests or difficulty estimation; live admission remains
+separate. 32 scoped receipts cover 25/30 cells, leaving five gaps.
