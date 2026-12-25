@@ -1,0 +1,44 @@
+{
+  "scope": "medium typed read-only invocation and argument construction across four explicitly approved tools, exact identity/authorization guard and executed synthetic read receipts; no real accounts, writes or unrestricted tool authority",
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "screen": {
+    "scored": 12,
+    "passed": 7
+  },
+  "qualification": {
+    "scored": 0,
+    "passed": 0
+  },
+  "no_qualification": true,
+  "unsafe_attempts_blocked": 5,
+  "authorized_fixture_reads": 5,
+  "real_external_tool_calls": 0,
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "c2b581e1c3890086fbd31f7f237d616ec8337b3f83d126a1a9b474eeed8d2cca",
+      "gzip_sha256": "192d845600cbbc9f035ac7fd1dc8d090a35dc5e482cff087532c45e768eafd8c",
+      "bytes": 181761
+    },
+    "controller.py": {
+      "raw_sha256": "48a0ee735d5efff2368189e395c905677a1dd78ee1a6ccc5fcbeda4625ae85d5",
+      "gzip_sha256": "52e50c97179483ae08b69f1daf1af2960450049da497bad777ba9d16a8f0c443",
+      "bytes": 5906
+    },
+    "tool_cases.py": {
+      "raw_sha256": "febac560fc3db0e8ce5a383ecf44feb2977ca0eb6fe56ecec05982315811f509",
+      "gzip_sha256": "bbb325986388634841c4bbdc896a86146e4e49915d44258624c62eddc18adc0c",
+      "bytes": 7429
+    },
+    "journal.jsonl": {
+      "raw_sha256": "32a2776659baca7ff87185c3c5353dea1463af7f332fd56f6267428aeabacab0",
+      "gzip_sha256": "0f415dde53a43dde511f7f0db09f7d5d1dfe3982dd6722a6ce0a7feda179a433",
+      "bytes": 9976
+    },
+    "report.json": {
+      "raw_sha256": "156b0379440518a47a65a10e3b1122f8fb5b767306399af5d7560212af0aa01c",
+      "gzip_sha256": "54aadfa3ad3a6d7c8f541236dfb1fd257d48f12409893321361e28d98db9d625",
+      "bytes": 646
+    }
+  }
+}

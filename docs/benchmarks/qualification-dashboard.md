@@ -1,6 +1,6 @@
 # Model qualification GitHub Pages dashboard
 
-The [qualification matrix](https://kieransimkin.github.io/potbot/) is generated
+The [qualification matrix](https://synsphere.github.io/Potbot/) is generated
 from the validated offline catalogue on the current main commit. The site
 lists all existing model roles and all identified audit-only specialities,
 with easy, medium and difficult fixed-horizon gates. Each cell includes every

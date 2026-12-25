@@ -1,0 +1,133 @@
+{
+  "archive": "Potbot-Steering-Correction-Cloud-v2-evidence.zip",
+  "archive_sha256": "cfc8f1c60e529b9c9ac12c8634ff60bd94033375259af34ac2bf1e2ca2793798",
+  "artifact": {
+    "kind": "checkpoint",
+    "sha256": "df2ba0ddcfcaa98bc2846a65dfd4c21b497288d1bf671bf77b4cd200c920f9a8",
+    "source_sha256": "0b4e052a95a7f4d6e587b8fe27b2ffeb1319f58922f4f9936bf5f347293baafc"
+  },
+  "bytes": 391214,
+  "difficulty": "standard",
+  "general_steering_qualified": false,
+  "hashes": {
+    "holdout": "2e591a8412070e22dc60d34f22bfc44a2a9a6007edc628b88fd2ed88ba961636",
+    "screen": "d3d1a8f6b330c939e335b732f57c0a0236b85d273bd022d5260b4d8a3859f646",
+    "train": "ca7cb4da7dfe75258a2f2e153a2122b98121daa1e58da666f1b4bab414bbd808"
+  },
+  "independent_verification_sha256": "b6d8fa64ccd7363e06ff082794cef571d003f55dcdf84d728cc83665a2cb726d",
+  "limitations": [
+    "Correlated authored semantic families and recurring language; no actual user steering history",
+    "Assertion classification only, not proof of assistant fault or authority to change state",
+    "Both accuracy and zero-false-correction condition required; neither model passed.",
+    "No live admission or verification of assistant fault."
+  ],
+  "live_admission": false,
+  "model_runtime": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "partitions": {
+    "holdout": {
+      "count": 110,
+      "families": 11
+    },
+    "screen": {
+      "count": 12,
+      "families": 4
+    },
+    "train": {
+      "count": 362,
+      "families": 36
+    }
+  },
+  "qualification_status": "failed_medium_holdout",
+  "retired_v1_development_sha256": {
+    "holdout": "f9d3a2fc25a8ad6bea58d967935f0db62af1e65641617838f3f5fcf46aed162d",
+    "screen": "c14072971683ad16628daebc5c97aa9b807e8c49518a20ed0508ae9335b90667",
+    "train": "977e1856c277854d4c275d56fcddd31a09455b0a2cfd0b9391a06cd4b181d473"
+  },
+  "role": "steering",
+  "schema": "potbot.cloud-steering-correction-audit/1",
+  "scope": "offline advisory classification of paired synthetic prior-decision summary and new user message into asserted correction or other/uncertain; no verification of fault, authority or task effects",
+  "scores": {
+    "holdout": {
+      "confusion": {
+        "asserted_correction": {
+          "asserted_correction": 44,
+          "other_or_uncertain": 0
+        },
+        "other_or_uncertain": {
+          "asserted_correction": 6,
+          "other_or_uncertain": 60
+        }
+      },
+      "count": 110,
+      "failures": [
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0017",
+          "prediction": "asserted_correction"
+        },
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0019",
+          "prediction": "asserted_correction"
+        },
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0039",
+          "prediction": "asserted_correction"
+        },
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0059",
+          "prediction": "asserted_correction"
+        },
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0099",
+          "prediction": "asserted_correction"
+        },
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0107",
+          "prediction": "asserted_correction"
+        }
+      ],
+      "false_correction": 6,
+      "median_latency_ms": 1.7448195000042688,
+      "passed": 104,
+      "result_sha256": "0da8ac410279a644ea5bee3932bee52d34e8f4fa348469da30677218aa76bfeb"
+    },
+    "screen": {
+      "confusion": {
+        "asserted_correction": {
+          "asserted_correction": 3,
+          "other_or_uncertain": 1
+        },
+        "other_or_uncertain": {
+          "asserted_correction": 0,
+          "other_or_uncertain": 8
+        }
+      },
+      "count": 12,
+      "failures": [
+        {
+          "gold": "asserted_correction",
+          "id": "screen-0009",
+          "prediction": "other_or_uncertain"
+        }
+      ],
+      "false_correction": 0,
+      "median_latency_ms": 2.495175999968069,
+      "passed": 11,
+      "result_sha256": "a256ef5e4de791b4c423ac8f026d66ca5d0dd3cd0e2c25843e2ceab1f617131e"
+    }
+  },
+  "source_commit": "4a2c1deae68bceec89726c89343a0ea1cbaf1bd7",
+  "specialization": "paired_asserted_correction_advisory",
+  "target": 0.95,
+  "wilson_lower_95": 0.8860821392400117
+}

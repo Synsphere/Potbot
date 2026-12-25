@@ -809,6 +809,65 @@ def create_app(
         except Exception as error:
             return openai_error(error)
 
+    @app.post("/v1/reasoning/{run_id}/steering-case-studies/{case_id}/reviews", status_code=201)
+    async def review_steering_case(request: Request, run_id: str, case_id: str) -> JSONResponse:
+        """Record an authenticated human investigation opinion, never a training grant."""
+        try:
+            actor = context(request)
+            _queries(request, set())
+            if openai_compat is None or openai_compat.reasoning_investigator is None:
+                raise CompatibilityError("Live reasoning steering is not configured.", status=503)
+            inbox = openai_compat.reasoning_investigator.steering_inbox
+            if not getattr(inbox, "uses_context", False) or not hasattr(inbox, "review_case_study"):
+                raise CompatibilityError(
+                    "Durable correction investigation is not configured.", status=503
+                )
+            body = await openai_body(request)
+            if not isinstance(body, dict) or set(body) != {
+                "review_id",
+                "verdict",
+                "target_sequence",
+                "review_note",
+            }:
+                raise CompatibilityError(
+                    "Expected review_id, verdict, target_sequence and review_note."
+                )
+            result = await _call(inbox.review_case_study, actor, run_id, case_id, **body)
+            return JSONResponse(result, status_code=201, headers=_JSON_HEADERS)
+        except ScopeDeniedError:
+            return openai_error(CompatibilityError("Correction study not found.", status=404))
+        except InvalidInputError:
+            return openai_error(
+                CompatibilityError("Invalid correction review or target decision event.")
+            )
+        except Exception as error:
+            return openai_error(error)
+
+    @app.get("/v1/reasoning/{run_id}/steering-case-studies/{case_id}/reviews")
+    async def list_steering_case_reviews(
+        request: Request, run_id: str, case_id: str
+    ) -> JSONResponse:
+        try:
+            actor = context(request)
+            _queries(request, set())
+            if openai_compat is None or openai_compat.reasoning_investigator is None:
+                raise CompatibilityError("Live reasoning steering is not configured.", status=503)
+            inbox = openai_compat.reasoning_investigator.steering_inbox
+            if not getattr(inbox, "uses_context", False) or not hasattr(
+                inbox, "case_study_reviews"
+            ):
+                raise CompatibilityError(
+                    "Durable correction investigation is not configured.", status=503
+                )
+            result = await _call(inbox.case_study_reviews, actor, run_id, case_id)
+            return JSONResponse({"object": "list", "data": result}, headers=_JSON_HEADERS)
+        except ScopeDeniedError:
+            return openai_error(CompatibilityError("Correction study not found.", status=404))
+        except InvalidInputError:
+            return openai_error(CompatibilityError("Invalid correction study identity."))
+        except Exception as error:
+            return openai_error(error)
+
     @app.get("/v1/reasoning/{run_id}/steering")
     async def list_steering(request: Request, run_id: str) -> JSONResponse:
         try:

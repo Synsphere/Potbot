@@ -19,7 +19,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.records = load_catalogue()
 
     def test_bundled_scoped_records_without_installation(self):
-        self.assertEqual(len(self.records), 56)
+        self.assertEqual(len(self.records), 57)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -79,6 +79,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("context_memory_management", "standard", 110),
                 ("code_review", "standard", 110),
                 ("training_data_curation", "standard", 109),
+                ("steering", "standard", 110),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -188,7 +189,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 56)
+        self.assertEqual(len(result["entries"]), 57)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (

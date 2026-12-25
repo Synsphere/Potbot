@@ -85,3 +85,17 @@ def test_reasoning_tree_publishes_fenced_checkpoint_hook(tmp_path) -> None:
     assert len(emitted) == 2
     assert emitted[-1]["nodes"][0]["id"] == node.id
     assert emitted[-1]["events"][0]["type"] == "node.created"
+
+
+def test_case_review_migration_has_workspace_scoped_append_only_ledger():
+    revisions = application_migrations()
+    migration = next(m for m in revisions if m.version == 79)
+    assert migration.name == "steering_case_review_schema"
+    assert (
+        migration.workspace_tables
+        == migration.append_only_tables
+        == ("reasoning_correction_reviews",)
+    )
+    sql = "\n".join(migration.statements)
+    assert "reasoning_correction_review_bind" in sql and "observed_event_sequence" in sql
+    assert "current_setting('potbot.principal_id'" in sql

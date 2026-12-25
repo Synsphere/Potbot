@@ -859,14 +859,165 @@ class PostgresSteeringInbox:
             raise InvalidInputError("invalid case study page")
         with self.database.transaction(context) as conn:
             rows = conn.execute(
-                "SELECT c.value->'case_study' AS case_study FROM reasoning_runtime_steering s "
+                "SELECT c.value->'case_study' AS case_study, latest.verdict, latest.revision "
+                "FROM reasoning_runtime_steering s "
                 "CROSS JOIN LATERAL jsonb_array_elements(s.components) WITH ORDINALITY c(value,ordinal) "
-                "WHERE s.workspace_id=%s AND c.value ? 'case_study' "
+                "LEFT JOIN LATERAL (SELECT r.verdict,r.revision FROM reasoning_correction_reviews r "
+                "WHERE r.workspace_id=s.workspace_id AND r.run_id=s.run_id AND r.case_id=c.value->'case_study'->>'id' "
+                "ORDER BY r.revision DESC LIMIT 1) latest ON true "
+                "WHERE s.workspace_id=%s AND c.value ? 'case_study' AND (latest.verdict IS NULL OR latest.verdict='inconclusive') "
                 "ORDER BY s.created_at DESC,s.run_id,s.id,c.ordinal LIMIT %s OFFSET %s",
                 (context.workspace_id, limit + 1, offset),
             ).fetchall()
         return {
             "object": "list",
-            "data": [row["case_study"] for row in rows[:limit]],
+            "data": [
+                dict(
+                    row["case_study"],
+                    latest_review_verdict=row["verdict"],
+                    latest_review_revision=row["revision"],
+                )
+                if row["verdict"] is not None
+                else row["case_study"]
+                for row in rows[:limit]
+            ],
             "has_more": len(rows) > limit,
         }
+
+    @staticmethod
+    def _review_view(row: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "case_id": row["case_id"],
+            "run_id": row["run_id"].hex,
+            "review_id": row["review_id"],
+            "revision": row["revision"],
+            "reviewer_principal_id": str(row["reviewer_principal_id"]),
+            "verdict": row["verdict"],
+            "target_sequence": row["target_sequence"],
+            "target_event_type": row["target_event_type"],
+            "target_event_subject": row["target_event_subject"],
+            "target_event_sha256": row["target_event_sha256"],
+            "review_note": row["review_note"],
+            "created_at": row["created_at"].isoformat(),
+            "verified_fault": False,
+            "training_eligible": False,
+        }
+
+    def review_case_study(
+        self,
+        context: WorkspaceContext,
+        run_id: str,
+        case_id: str,
+        *,
+        review_id: str,
+        verdict: str,
+        target_sequence: int | None,
+        review_note: str,
+    ) -> dict[str, Any]:
+        """Append an explicit human opinion bound to a real prior decision event."""
+        if (
+            not isinstance(case_id, str)
+            or not re.fullmatch(r"[0-9a-f]{64}", case_id)
+            or not isinstance(review_id, str)
+            or not _KEY.fullmatch(review_id)
+            or verdict not in ("reviewer_concludes_fault", "reviewer_rejects_fault", "inconclusive")
+            or (
+                target_sequence is not None
+                and (type(target_sequence) is not int or target_sequence < 1)
+            )
+            or (verdict == "reviewer_concludes_fault" and target_sequence is None)
+            or not isinstance(review_note, str)
+            or not review_note.strip()
+            or len(review_note.encode()) > 2048
+        ):
+            raise InvalidInputError("invalid correction review")
+        run = _run_id(run_id)
+        with self.database.transaction(context) as conn:
+            source = _record(
+                conn.execute(
+                    "SELECT s.id,s.components FROM reasoning_runtime_steering s WHERE s.workspace_id=%s AND s.run_id=%s "
+                    "AND EXISTS (SELECT 1 FROM jsonb_array_elements(s.components) c WHERE c->'case_study'->>'id'=%s) "
+                    "FOR UPDATE",
+                    (context.workspace_id, run, case_id),
+                ).fetchone()
+            )
+            study = next(
+                c["case_study"]
+                for c in source["components"]
+                if c.get("case_study", {}).get("id") == case_id
+            )
+            if target_sequence is not None:
+                if target_sequence > study["observed_event_sequence"]:
+                    raise InvalidInputError("target event is later than the correction")
+                event = conn.execute(
+                    "SELECT type,data FROM reasoning_runtime_events WHERE workspace_id=%s AND run_id=%s AND sequence=%s",
+                    (context.workspace_id, run, target_sequence),
+                ).fetchone()
+                if (
+                    event is None
+                    or event["type"]
+                    not in (
+                        "node.completed",
+                        "node.rejected",
+                        "branch.assessed",
+                        "branch.pruned",
+                        "branch.reopened",
+                        "steering.responded",
+                    )
+                    or not event["data"].get("subject")
+                ):
+                    raise InvalidInputError("target must be a committed reasoning decision event")
+            previous = conn.execute(
+                "SELECT * FROM reasoning_correction_reviews WHERE workspace_id=%s AND run_id=%s AND case_id=%s AND review_id=%s",
+                (context.workspace_id, run, case_id, review_id),
+            ).fetchone()
+            if previous is not None:
+                if (
+                    previous["reviewer_principal_id"],
+                    previous["verdict"],
+                    previous["target_sequence"],
+                    previous["review_note"],
+                ) != (context.principal_id, verdict, target_sequence, review_note):
+                    raise InvalidInputError("correction review idempotency conflict")
+                return self._review_view(dict(previous))
+            latest = conn.execute(
+                "SELECT COALESCE(max(revision),0) AS revision FROM reasoning_correction_reviews WHERE workspace_id=%s AND run_id=%s AND case_id=%s",
+                (context.workspace_id, run, case_id),
+            ).fetchone()
+            result = conn.execute(
+                "INSERT INTO reasoning_correction_reviews (workspace_id,run_id,case_id,steering_id,review_id,revision,reviewer_principal_id,verdict,target_sequence,review_note) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING *",
+                (
+                    context.workspace_id,
+                    run,
+                    case_id,
+                    source["id"],
+                    review_id,
+                    latest["revision"] + 1,
+                    context.principal_id,
+                    verdict,
+                    target_sequence,
+                    review_note,
+                ),
+            ).fetchone()
+            return self._review_view(_record(result))
+
+    def case_study_reviews(
+        self, context: WorkspaceContext, run_id: str, case_id: str
+    ) -> list[dict[str, Any]]:
+        if not isinstance(case_id, str) or not re.fullmatch(r"[0-9a-f]{64}", case_id):
+            raise InvalidInputError("invalid correction case identity")
+        run = _run_id(run_id)
+        with self.database.transaction(context) as conn:
+            _record(
+                conn.execute(
+                    "SELECT s.id FROM reasoning_runtime_steering s WHERE s.workspace_id=%s AND s.run_id=%s AND EXISTS (SELECT 1 FROM jsonb_array_elements(s.components) c WHERE c->'case_study'->>'id'=%s)",
+                    (context.workspace_id, run, case_id),
+                ).fetchone()
+            )
+            rows = conn.execute(
+                "SELECT * FROM reasoning_correction_reviews WHERE workspace_id=%s AND run_id=%s AND case_id=%s ORDER BY revision LIMIT 257",
+                (context.workspace_id, run, case_id),
+            ).fetchall()
+        if len(rows) > 256:
+            raise InvalidInputError("case study review history exceeds page limit")
+        return [self._review_view(dict(row)) for row in rows]

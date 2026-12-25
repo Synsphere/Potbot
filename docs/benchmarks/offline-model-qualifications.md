@@ -395,3 +395,11 @@ The fresh medium debugging fixture has four screening-only and eight holdout-onl
 ### Medium advisory training-data curation (cloud-trained specialist)
 
 The v1 candidate failed at 102/110 with two unsafe inclusions. The second CPU-trained candidate retired v1 into development, trained on 326 unique synthetic notes and scored 12/12 screening and 109/110 fresh holdout, Wilson lower bound 95.0294%, zero unsafe inclusion. Its sole miss was a conservative hold. All numeric scores were independently reproduced. Advisory note classification only, no data intake or authority. Expanded matrix 45/90 and 56 scoped configurations after merge; apply the additive cloud evidence archive alongside the catalogue increment.
+
+### Medium advisory steering-correction classification (Nemotron Nano 4B)
+
+Native full-GPU thinking profile scored 12/12 screen and 110/110 medium holdout (96.6256% Wilson lower bound, zero false correction flags), matched against the frozen learner-v4 and Qwen4B text-only cohort. Scope is asserted prior-agent correction vs other, not verified reasoning fault, steering timing, or training-admission authority. Expanded matrix remains 45/90, now 57 scoped configurations. No live router/default changed.
+
+### Medium typed tool invocation development
+
+The fresh multi-tool fixture exercises four read-only contracts, including exact workspace/kind/revision/field checks and authorization refusals. The Qwen4B GPU native profile scored 7/12 and did not enter the holdout. Five proposed invalid reads were blocked by the independent guard, five authorized synthetic reads actually executed and two cases correctly abstained. No real external tool calls occurred. The exact wire, raw responses and local result digests are retained, with separate independent replay through `scripts/regrade_typed_invocation_medium.py`. Nemotron thinking is testing the matched cohort; deterministic preadmission filtering will be evaluated separately as a narrower scope, not generalized authorization competence.

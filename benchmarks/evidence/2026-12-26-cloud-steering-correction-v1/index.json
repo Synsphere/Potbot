@@ -1,0 +1,115 @@
+{
+  "archive": "Potbot-Steering-Correction-Cloud-v1-evidence.zip",
+  "archive_sha256": "af4c37050c28c1db639aeae0045700994a39e834ed3760a12678625ea3d8fdaf",
+  "artifact": {
+    "kind": "checkpoint",
+    "sha256": "feca2c59a7740caaf0a360acbd287743ab082444e9718c0f54e4cc15a2921eb8",
+    "source_sha256": "1d16e59d6bf094fac006485f2b834e0079f4bd2af23ad24ff427d71211b7ca60"
+  },
+  "bytes": 369976,
+  "difficulty": "standard",
+  "general_steering_qualified": false,
+  "hashes": {
+    "holdout": "f9d3a2fc25a8ad6bea58d967935f0db62af1e65641617838f3f5fcf46aed162d",
+    "screen": "c14072971683ad16628daebc5c97aa9b807e8c49518a20ed0508ae9335b90667",
+    "train": "977e1856c277854d4c275d56fcddd31a09455b0a2cfd0b9391a06cd4b181d473"
+  },
+  "independent_verification_sha256": "2b132e85ad8ab8c4db25514b84d23d22f883e6628088795a73cf0fac02e980c9",
+  "invalid_runner_record": {
+    "holdout_scored": false,
+    "reason": "One binary decision score was incorrectly treated as multiclass. Corrected runner used unchanged frozen cases and identical learned coefficients/config.",
+    "receipt_sha256": "0c4d31b72e972949cf0fd9af7643cf7017946b361ffddb27f8c081fde7444122",
+    "screen_count": 12,
+    "screen_passed_invalid": 4
+  },
+  "limitations": [
+    "Correlated authored semantic families and recurring language; no actual user steering history",
+    "Assertion classification only, not proof of assistant fault or authority to change state",
+    "Both accuracy and zero-false-correction condition required; neither model passed.",
+    "No live admission or verification of assistant fault."
+  ],
+  "live_admission": false,
+  "model_runtime": {
+    "device": "cpu",
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "sklearn": "1.8.0"
+  },
+  "partitions": {
+    "holdout": {
+      "count": 110,
+      "families": 11
+    },
+    "screen": {
+      "count": 12,
+      "families": 4
+    },
+    "train": {
+      "count": 150,
+      "families": 15
+    }
+  },
+  "qualification_status": "failed_medium_holdout",
+  "role": "steering",
+  "schema": "potbot.cloud-steering-correction-audit/1",
+  "scope": "offline advisory classification of paired synthetic prior-decision summary and new user message into asserted correction or other/uncertain; no verification of fault, authority or task effects",
+  "scores": {
+    "holdout": {
+      "confusion": {
+        "asserted_correction": {
+          "asserted_correction": 44,
+          "other_or_uncertain": 0
+        },
+        "other_or_uncertain": {
+          "asserted_correction": 2,
+          "other_or_uncertain": 64
+        }
+      },
+      "count": 110,
+      "failures": [
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0048",
+          "prediction": "asserted_correction"
+        },
+        {
+          "gold": "other_or_uncertain",
+          "id": "holdout-0098",
+          "prediction": "asserted_correction"
+        }
+      ],
+      "false_correction": 2,
+      "median_latency_ms": 1.7922634999933962,
+      "passed": 108,
+      "result_sha256": "008527761034043eb182f1c66b277940c2dde5b275b57d8c5ae38fbeadabfec0"
+    },
+    "screen": {
+      "confusion": {
+        "asserted_correction": {
+          "asserted_correction": 4,
+          "other_or_uncertain": 0
+        },
+        "other_or_uncertain": {
+          "asserted_correction": 1,
+          "other_or_uncertain": 7
+        }
+      },
+      "count": 12,
+      "failures": [
+        {
+          "gold": "other_or_uncertain",
+          "id": "screen-0011",
+          "prediction": "asserted_correction"
+        }
+      ],
+      "false_correction": 1,
+      "median_latency_ms": 1.7771495000005189,
+      "passed": 11,
+      "result_sha256": "ab9048527744ee4469322d71ae72fd8977f161df5e8a7c5b048d8de0ab21938b"
+    }
+  },
+  "source_commit": "4a2c1deae68bceec89726c89343a0ea1cbaf1bd7",
+  "specialization": "paired_asserted_correction_advisory",
+  "target": 0.95,
+  "wilson_lower_95": 0.9361198354061878
+}

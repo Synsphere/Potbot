@@ -1,0 +1,46 @@
+{
+  "run463-nemotron4b-thinking-gpu-steering-correction-medium": {
+    "scope": "medium synthetic steering correction recognition: asserted fault in the agent\u2019s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
+    "model": "nemotron-3-nano:4b-q4_K_M",
+    "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+    "screen": {
+      "scored": 12,
+      "passed": 12
+    },
+    "qualification": {
+      "scored": 110,
+      "passed": 110
+    },
+    "no_qualification": false,
+    "fixed_horizon_gate_met": true,
+    "false_correction_flags": 0,
+    "full_gpu_residency_verified": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "82c56ad79e5ab492518f56c32142aae5f4805985979bef51f7193ad1db90d96f",
+        "gzip_sha256": "75ce05d4c6e907859e2fd085f40b1d4f971e8a24ddcfdb7419cf0372a12ac980",
+        "bytes": 75025
+      },
+      "controller.py": {
+        "raw_sha256": "3ebfc707ef2652330a70c844d9120c36a22cb7b9f77d502f0d5256a128d01d6c",
+        "gzip_sha256": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+        "bytes": 5969
+      },
+      "journal.jsonl": {
+        "raw_sha256": "5b38d0d3a55db27a91b820cfc1ee1eae22c343dc9e0e5719090bc9559cb44e21",
+        "gzip_sha256": "105dff9bf095fb161ccad20f36ea037e2db14007b6523f0bfdf2de0394e714d1",
+        "bytes": 59992
+      },
+      "report.json": {
+        "raw_sha256": "99be9db88726f114829516556486999808679445371c3186e2908b07e03ec750",
+        "gzip_sha256": "43985d3c7f8d821e3bf6519568d7bfca887e168339c69300f0556fbaf7d897aa",
+        "bytes": 560
+      },
+      "matched-manifest.json": {
+        "raw_sha256": "690554712e05fd6b94223371e691933852a61983fd6052b6535d0a6fef155581",
+        "gzip_sha256": "4cb6db8f467b6c32acfb7180b98651d5f9e72b0dafd5dc4bf43bbb6deafbf34c",
+        "bytes": 74921
+      }
+    }
+  }
+}

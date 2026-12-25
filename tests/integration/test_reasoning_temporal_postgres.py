@@ -821,3 +821,130 @@ def test_correction_case_study_is_durable_scoped_and_not_a_decision(
     with pytest.raises(ReasoningDispatchInterrupted):
         owner.check_interrupt()
     assert inbox.case_studies(app_env.context, run) == [case]
+
+
+def test_case_study_review_binds_prior_decision_and_is_append_only(
+    app_env: Any, tmp_path: Path
+) -> None:
+    store, inbox, run, token, tree, _owner = _runtime(app_env, tmp_path)
+    node = _claim(tree)
+    dispatch = store.begin_dispatch(
+        app_env.context, run, token, node_id=node.id, kind="model", context_epoch=0
+    )
+    store.finish_dispatch(app_env.context, run, token, dispatch, outcome="completed")
+    tree.finish(node.id, node.claim_token, "fixture: alleged mistaken conclusion", tokens=1)
+    target = next(e for e in tree.events if e["type"] == "node.completed")
+    started = next(e for e in tree.events if e["type"] == "node.started")
+    record = inbox.submit(
+        app_env.context, run, request_id="source-review", prompt="Your conclusion is wrong."
+    )
+    case = record["case_studies"][0]
+    with pytest.raises(InvalidInputError):
+        inbox.review_case_study(
+            app_env.context,
+            run,
+            case["id"],
+            review_id="missing",
+            verdict="reviewer_concludes_fault",
+            target_sequence=None,
+            review_note="No target",
+        )
+    with pytest.raises(InvalidInputError, match="target event is later"):
+        inbox.review_case_study(
+            app_env.context,
+            run,
+            case["id"],
+            review_id="future",
+            verdict="reviewer_concludes_fault",
+            target_sequence=case["observed_event_sequence"] + 1,
+            review_note="Future event",
+        )
+    with pytest.raises(InvalidInputError, match="committed reasoning decision"):
+        inbox.review_case_study(
+            app_env.context,
+            run,
+            case["id"],
+            review_id="started",
+            verdict="reviewer_concludes_fault",
+            target_sequence=started["sequence"],
+            review_note="Only a started call",
+        )
+    first = inbox.review_case_study(
+        app_env.context,
+        run,
+        case["id"],
+        review_id="initial",
+        verdict="inconclusive",
+        target_sequence=None,
+        review_note="Need additional evidence",
+    )
+    assert first["revision"] == 1 and first["target_event_sha256"] is None
+    assert not first["verified_fault"] and not first["training_eligible"]
+    assert (
+        inbox.case_study_queue(app_env.context)["data"][0]["latest_review_verdict"]
+        == "inconclusive"
+    )
+    second = inbox.review_case_study(
+        app_env.context,
+        run,
+        case["id"],
+        review_id="confirmed",
+        verdict="reviewer_concludes_fault",
+        target_sequence=target["sequence"],
+        review_note="Reviewed the fixture conclusion against the source",
+    )
+    assert second["revision"] == 2 and second["target_event_subject"] == node.id
+    assert (
+        second["target_event_type"] == "node.completed" and len(second["target_event_sha256"]) == 64
+    )
+    assert not second["verified_fault"] and not second["training_eligible"]
+    assert inbox.case_study_queue(app_env.context)["data"] == []
+    assert inbox.case_studies(app_env.context, run) == [case]  # source never rewritten
+    assert inbox.case_study_reviews(app_env.context, run, case["id"]) == [first, second]
+    assert (
+        inbox.review_case_study(
+            app_env.context,
+            run,
+            case["id"],
+            review_id="confirmed",
+            verdict="reviewer_concludes_fault",
+            target_sequence=target["sequence"],
+            review_note="Reviewed the fixture conclusion against the source",
+        )
+        == second
+    )
+    with pytest.raises(InvalidInputError, match="idempotency conflict"):
+        inbox.review_case_study(
+            app_env.context,
+            run,
+            case["id"],
+            review_id="confirmed",
+            verdict="reviewer_rejects_fault",
+            target_sequence=target["sequence"],
+            review_note="Different opinion",
+        )
+    other = PostgresSteeringInbox(app_env.other_db)
+    with pytest.raises(ScopeDeniedError):
+        other.case_study_reviews(app_env.other_context, run, case["id"])
+    with pytest.raises(ScopeDeniedError):
+        other.review_case_study(
+            app_env.other_context,
+            run,
+            case["id"],
+            review_id="foreign",
+            verdict="inconclusive",
+            target_sequence=None,
+            review_note="Cross workspace",
+        )
+    # The RLS-scoped SQL role cannot mutate historical reviews directly.
+    import psycopg
+
+    with pytest.raises((psycopg.Error, ScopeDeniedError)):
+        with app_env.db.transaction(app_env.context) as conn:
+            conn.execute(
+                "UPDATE reasoning_correction_reviews SET review_note='changed' WHERE case_id=%s",
+                (case["id"],),
+            )
+    assert inbox.case_study_reviews(app_env.context, run, case["id"]) == [first, second]
+    tree.close("completed")
+    assert inbox.case_study_reviews(app_env.context, run, case["id"]) == [first, second]

@@ -199,6 +199,7 @@ def application_migrations(*, lineage: str = "main") -> tuple[SchemaMigration, .
         (76, "reasoning_parallel_fork_schema"),
         (77, "adjudication_role_schema"),
         (78, "synthesis_role_schema"),
+        (79, "steering_case_review_schema"),
     ):
         module = import_module(f"potbot.persistence.{module_name}")
         migrations.append(

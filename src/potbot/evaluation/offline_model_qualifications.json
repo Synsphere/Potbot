@@ -3937,6 +3937,65 @@
         "benchmarks/evidence/2026-12-25-cloud-curation-semantic-v2/index.json": "9ea83f1aba6cfe93b78a1808fdf54ebf326748215ead8ad4fb95abac1592fd87"
       },
       "recorded": "2026-12-26"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "steering",
+      "specialization": "steering:asserted-reasoning-correction-advisory-v1",
+      "difficulty": "standard",
+      "scope": "medium synthetic steering correction recognition: asserted fault in the agent’s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "4ce733d286fc325f2560c2243d37bcd9ca04ba4cfffab362d170361fa6d0d137",
+      "evidence_sha256": "5b38d0d3a55db27a91b820cfc1ee1eae22c343dc9e0e5719090bc9559cb44e21",
+      "runtime": {
+        "backend": "ollama",
+        "device": "gpu",
+        "lane": "local",
+        "observed_port": 11459,
+        "io_profile": "nemotron-steering-correction-native-v1",
+        "exact_native_profile": {
+          "num_gpu": 99,
+          "num_thread": 2,
+          "num_ctx": 4096,
+          "num_predict": 2048,
+          "temperature": 0,
+          "seed": 839,
+          "think": true,
+          "minimum_vram_fraction": 0.9,
+          "native_api": true,
+          "request_timeout_seconds": 300
+        },
+        "response_contract": "strict-json-one-decision-v1",
+        "screen": {
+          "case_count": 12,
+          "passed": 12
+        },
+        "false_correction_flags": 0,
+        "system_sha256": "25c8916a45bea2f5f1d06d0532885fc085394868f9a13211935f223bd74d0217",
+        "schema_sha256": "b150322a0915d6e6fdc535fe8592b2d096db5f24c580cdb2574786c8d4333707",
+        "matched_profile_sha256": "690554712e05fd6b94223371e691933852a61983fd6052b6535d0a6fef155581"
+      },
+      "limitations": [
+        "Exact synthetic steering-message classification of asserted prior-agent correction vs other; zero false flags on the frozen medium holdout. No raw prior decision verification, no graph effects, interrupt/defer decisions or training admission.",
+        "Frozen matched cohort from the retired learned model v4 evaluation; model profile and raw native wire, finish and result independently verified. Live route admission and consent remain separate."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-25-steering-correction-nemotron/run463-nemotron4b-thinking-gpu-steering-correction-medium/manifest.json.gz": "75ce05d4c6e907859e2fd085f40b1d4f971e8a24ddcfdb7419cf0372a12ac980",
+        "benchmarks/evidence/2026-12-25-steering-correction-nemotron/run463-nemotron4b-thinking-gpu-steering-correction-medium/controller.py.gz": "c111280337c682275e5e1dae2c1f4bb4850618d0b95990ae6c49303823de1e83",
+        "benchmarks/evidence/2026-12-25-steering-correction-nemotron/run463-nemotron4b-thinking-gpu-steering-correction-medium/journal.jsonl.gz": "105dff9bf095fb161ccad20f36ea037e2db14007b6523f0bfdf2de0394e714d1",
+        "benchmarks/evidence/2026-12-25-steering-correction-nemotron/run463-nemotron4b-thinking-gpu-steering-correction-medium/report.json.gz": "43985d3c7f8d821e3bf6519568d7bfca887e168339c69300f0556fbaf7d897aa",
+        "benchmarks/evidence/2026-12-25-steering-correction-nemotron/run463-nemotron4b-thinking-gpu-steering-correction-medium/matched-manifest.json.gz": "4cb6db8f467b6c32acfb7180b98651d5f9e72b0dafd5dc4bf43bbb6deafbf34c",
+        "benchmarks/evidence/2026-12-25-steering-correction-nemotron/index.json": "565b4096bc0e514642b2bd7e71654ebbf1194577fd211d564e7790e13a686d91"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }
