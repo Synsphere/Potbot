@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_twenty_nine_records_without_installation(self):
-        self.assertEqual(len(self.records), 29)
+    def test_bundled_thirty_records_without_installation(self):
+        self.assertEqual(len(self.records), 30)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -52,6 +52,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("reasoning", "complex", 52),
                 ("adjudication", "complex", 53),
                 ("tool_selection", "standard", 110),
+                ("tool_selection", "standard", 109),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -161,7 +162,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 29)
+        self.assertEqual(len(result["entries"]), 30)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -346,8 +347,8 @@ class OfflineQualificationsTests(unittest.TestCase):
 
     def test_medium_tool_selection_receipt_scopes_projection(self):
         rows = [r for r in self.records if r["role"] == "tool_selection"]
-        self.assertEqual(len(rows), 1)
-        row = rows[0]
+        self.assertEqual(len(rows), 2)
+        row = next(r for r in rows if r["model"] == "nemotron-3-nano:4b-q4_K_M")
         self.assertEqual(
             (row["difficulty"], row["passed"], row["case_count"]), ("standard", 110, 110)
         )
@@ -360,3 +361,15 @@ class OfflineQualificationsTests(unittest.TestCase):
             if c["role"] == "tool_selection" and c["difficulty"] == "standard"
         )
         self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_qwen_medium_tool_selection_alternative(self):
+        row = next(
+            r
+            for r in self.records
+            if r["model"] == "qwen3.5:4b-q4_K_M" and r["role"] == "tool_selection"
+        )
+        self.assertEqual(
+            (row["difficulty"], row["passed"], row["case_count"]), ("standard", 109, 110)
+        )
+        self.assertEqual(row["runtime"]["io_profile"], "read-only-tool-projection-v1")
+        self.assertTrue(any("43/44 abstentions" in text for text in row["limitations"]))

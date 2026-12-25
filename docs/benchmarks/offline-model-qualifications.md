@@ -208,3 +208,14 @@ This tests one capability satisfying two explicit fields versus partial
 alternatives; it does not qualify unrestricted tool selection, argument
 generation, tool execution or live admission. There are now 29 scoped
 receipts covering 23/30 cells, leaving seven gaps.
+
+Qwen3.5 4B also earned the same scoped medium read-only tool-selection
+qualification: screen 12/12, qualification 109/110 (95.0294% Wilson
+lower bound), 66/66 eligible capability choices and 43/44 abstentions.
+One false match selected a partial capability for the requested operating
+system and runtime. Median scored request time was 0.203 seconds versus
+1.187 for Nemotron on the identical suite, both fully GPU-resident.
+The exact no-thinking configuration and all 122 raw responses were
+independently verified. This is a second candidate in the same cell,
+not wider scope or automatic live admission. There are now 30 scoped
+receipts covering 23/30 cells, leaving seven gaps.
