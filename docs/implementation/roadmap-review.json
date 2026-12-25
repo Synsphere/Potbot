@@ -3277,8 +3277,8 @@
         {
           "path": "src/potbot/models/providers/client.py",
           "symbol": "HostedProviderClient",
-          "sha256": "687a5145be895eca304b7507224dbd6939b4cc19d2960f040cc6d5ab79ea7e46",
-          "basis": "inspected integration owner; not whole-requirement implementation proof Registered compatible services reuse bounded catalogue discovery and a single non-streaming Chat Completions route; mocked coverage is not live qualification.; 2026-12-24 incremental source review: Selects operator-pinned local runner and checks configured variant before model load/dispatch; hosted transport delegation retained. This is source evidence, not newly executed acceptance."
+          "sha256": "6f6c9bec80c4f15015581ace4f79d1e17507c1feb7431186f99c47a949f27c27",
+          "basis": "inspected integration owner; not whole-requirement implementation proof Registered compatible services reuse bounded catalogue discovery and a single non-streaming Chat Completions route; mocked coverage is not live qualification.; 2026-12-24 incremental source review: Selects operator-pinned local runner and checks configured variant before model load/dispatch; hosted transport delegation retained. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/controller/operation_checks.py",
@@ -3289,14 +3289,14 @@
         {
           "path": "src/potbot/models/hosted_policy.py",
           "symbol": "authorize",
-          "sha256": "31acdf870dc8fdad8a56dee0ec12f9b699d114731c72a06f93dfaded4c04fdd3",
-          "basis": "Potbot validates provider, protocol, local model identity and disclosure limits before dispatching the FlowProviders request.; 2026-12-24 incremental source review: Verifies local adapter variant when present after manifest pin check. This is source evidence, not newly executed acceptance."
+          "sha256": "b05c7fae4411eaee2f593f9f532a098bc990d54d99454415fa88377d3513985a",
+          "basis": "Potbot validates provider, protocol, local model identity and disclosure limits before dispatching the FlowProviders request.; 2026-12-24 incremental source review: Verifies local adapter variant when present after manifest pin check. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/models/providers/client.py",
           "symbol": "_local_events",
-          "sha256": "687a5145be895eca304b7507224dbd6939b4cc19d2960f040cc6d5ab79ea7e46",
-          "basis": "Potbot retains the local CPU transport. FlowProviders now owns remote request serialization.; 2026-12-24 incremental source review: Revalidates local variant immediately before dispatch and uses explicit runner. This is source evidence, not newly executed acceptance."
+          "sha256": "6f6c9bec80c4f15015581ace4f79d1e17507c1feb7431186f99c47a949f27c27",
+          "basis": "Potbot retains the local CPU transport. FlowProviders now owns remote request serialization.; 2026-12-24 incremental source review: Revalidates local variant immediately before dispatch and uses explicit runner. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/domain/model_routing.py",
@@ -3372,9 +3372,9 @@
         },
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
-          "sha256": "f79dc8c1faeb4284994661e703532418442fa9a8c97e76e6371cdaca21f3f6bf",
+          "sha256": "bd3ee39b3db5557e148dc46b4266c5ec81a556702ab004efa11e04ca91354cac",
           "symbol": "ollama_cpu_events",
-          "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline.; 2026-12-24 incremental source review: Uses selected runner for load, generation and residency readback rather than assuming default CPU. This is source evidence, not newly executed acceptance."
+          "basis": "Loopback checked model generation verifies the pinned manifest and CPU residency before settling reported usage. Source identity renewed at the local storage and startup resilience baseline.; 2026-12-24 incremental source review: Uses selected runner for load, generation and residency readback rather than assuming default CPU. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/models/hosted_catalog.py",
@@ -3397,8 +3397,8 @@
         {
           "path": "src/potbot/api/automatic_routing.py",
           "symbol": "AutomaticRouting",
-          "sha256": "935cfc4e05a3ef5f8df3094819b5714d20b5cb6f45590ad57e043b00fb1480d2",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Opt-in role/difficulty shortlists; checks portable evidence currentness, capacity, current runtime, grants and exact fork composite plus adjudicator evidence; not universal live approval. This is source evidence, not newly executed acceptance."
+          "sha256": "321290c8002bd2b0ad98eaf617cf5734c725426e83038897b9ce11ced81441d0",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Opt-in role/difficulty shortlists; checks portable evidence currentness, capacity, current runtime, grants and exact fork composite plus adjudicator evidence; not universal live approval. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/api/openai_compat.py",
@@ -3415,8 +3415,8 @@
         {
           "path": "src/potbot/evaluation/routing_discovery.py",
           "symbol": "Discovery",
-          "sha256": "8a99ec17210b0cb566989fd9c1320becf9f13cf8a413ff3469cc3abeda1111f8",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Enumerates configured local runners, checks actual GPU resident variants and current model/manifest; missing inventory is held. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Typed resident tag/digest pair set; admission and memory checks unchanged."
+          "sha256": "f8d8b1c311d5cc304275dc977e0c66ef66ed9aac8975c7cd31fdbabb60145283",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: Enumerates configured local runners, checks actual GPU resident variants and current model/manifest; missing inventory is held. This is source evidence, not newly executed acceptance. 24 December 2026 static type reconciliation: Typed resident tag/digest pair set; admission and memory checks unchanged.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/vibeflow.py",
@@ -3435,6 +3435,12 @@
           "symbol": "_execute",
           "sha256": "4281889215bb0599f44e695e3c12e3c8d6e25268d772fa9ede9ae41a246e6ab7",
           "basis": "Operator native request, job and artifact path with isolated protocol tests. Hosted accounts remain unqualified."
+        },
+        {
+          "path": "src/potbot/models/ollama_generation_profile.py",
+          "symbol": "LocalGenerationProfile",
+          "sha256": "bc958b06db76041ee44a3a655d796373a019994677f4fd6e0187abe92b758ba4",
+          "basis": "Pinned native Ollama sampling/decoding/resource profile; no automatic grants."
         }
       ],
       "tests": [
@@ -3567,8 +3573,8 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_newly_connected_hosted_model_and_key_replacement",
-          "sha256": "2c141061d570d7cbf3ea9c90eef29d78f3b3eda2465930b009b1f21ac31f2591",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "8efbcaeba61b0b500987826285647200121afebb2b0e2cbed98bc19d3e8b6e7e",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "tests/unit/test_vibeflow_pondles.py",
@@ -5339,8 +5345,8 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_operator_choices_explain_snapshot_and_preserve_scope",
-          "sha256": "2c141061d570d7cbf3ea9c90eef29d78f3b3eda2465930b009b1f21ac31f2591",
-          "basis": "Snapshot projection test covers eligible alternatives, holds, expiry, disabled routing and credential-free reads.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "8efbcaeba61b0b500987826285647200121afebb2b0e2cbed98bc19d3e8b6e7e",
+          "basis": "Snapshot projection test covers eligible alternatives, holds, expiry, disabled routing and credential-free reads.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "tests/unit/test_reasoning_route_report.py",
@@ -5667,8 +5673,8 @@
         {
           "path": "src/potbot/models/providers/ollama_cpu.py",
           "symbol": "ollama_cpu_chat_body",
-          "basis": "Owns the request payload used by both checked live generation and the workflow benchmark. Source identity renewed at the local storage and startup resilience baseline.; 2026-12-24 incremental source review: Uses explicit CPU options only for a CPU runner rather than imposing them on GPU. This is source evidence, not newly executed acceptance.",
-          "sha256": "f79dc8c1faeb4284994661e703532418442fa9a8c97e76e6371cdaca21f3f6bf"
+          "basis": "Owns the request payload used by both checked live generation and the workflow benchmark. Source identity renewed at the local storage and startup resilience baseline.; 2026-12-24 incremental source review: Uses explicit CPU options only for a CPU runner rather than imposing them on GPU. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged.",
+          "sha256": "bd3ee39b3db5557e148dc46b4266c5ec81a556702ab004efa11e04ca91354cac"
         },
         {
           "path": "src/potbot/evaluation/agentic_qualification_policy.py",
@@ -5787,8 +5793,8 @@
         {
           "path": "src/potbot/evaluation/routing_evidence.py",
           "symbol": "Evidence",
-          "sha256": "0ff25cb292a5d27fbe870f23badbbc1d2bd29fb2051e4170e5f8b6b021bd21cb",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Migration 69 scopes benchmark aggregates, daily budgets, leases and free-project bindings to the workspace and authenticated principal.; 2026-12-24 incremental source review: Portable quality separately tracks exact candidate and role/difficulty; memory evidence remains runner/profile-specific and no portable memory claim. This is source evidence, not newly executed acceptance."
+          "sha256": "ce48bbee7885cba77c80ddcc031c72b5489620914b601bfafc7e682062639205",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Migration 69 scopes benchmark aggregates, daily budgets, leases and free-project bindings to the workspace and authenticated principal.; 2026-12-24 incremental source review: Portable quality separately tracks exact candidate and role/difficulty; memory evidence remains runner/profile-specific and no portable memory claim. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/evaluation/routing_probes.py",
@@ -5799,14 +5805,20 @@
         {
           "path": "src/potbot/evaluation/routing_resources.py",
           "symbol": "RunnerObservation",
-          "sha256": "525446803d6a82c45e244ac76f61839f6ad5a6bcec0429e5e0366427b6f1cfb8",
-          "basis": "CPU benchmarks check available RAM before a claim, a cold load and a prompt. Auto can compare complete loaded-size and verified runner lifetime peaks within a parameter band. These observations leave whole-host and device high-water measurements unqualified."
+          "sha256": "33ed575368ecf813af49c38c576ec0fd6dbfa7319687cd8bd0c011a1c48f0b2d",
+          "basis": "CPU benchmarks check available RAM before a claim, a cold load and a prompt. Auto can compare complete loaded-size and verified runner lifetime peaks within a parameter band. These observations leave whole-host and device high-water measurements unqualified.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "src/potbot/evaluation/workflow_learning.py",
           "symbol": "compare_workflows",
           "sha256": "6319137e302e9db7603ce1c542176738514ba1b1fdbedb557ed0e4c9f8e362ad",
           "basis": "Matches fresh episodes across feedback and routing controls, counts failed work and vetoes resource wins with paired regressions."
+        },
+        {
+          "path": "src/potbot/evaluation/routing_native_receipts.py",
+          "symbol": "regrade",
+          "sha256": "f64c96596c20ca3b1f0c6da785b947d1489b61a4f400e8f0e97c61e8aa912767",
+          "basis": "Exact native adapter journal regrade; current scope and operator pin are required; same native fixture only."
         }
       ],
       "tests": [
@@ -6258,8 +6270,8 @@
         {
           "path": "tests/unit/test_automatic_routing.py",
           "symbol": "test_background_qualification_reorders_auto_and_resumes_without_duplicates",
-          "sha256": "2c141061d570d7cbf3ea9c90eef29d78f3b3eda2465930b009b1f21ac31f2591",
-          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Tests also exercise loss of residency, quota recovery, incomplete samples and the optional runner ceiling.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance."
+          "sha256": "8efbcaeba61b0b500987826285647200121afebb2b0e2cbed98bc19d3e8b6e7e",
+          "basis": "Automatic discovery and selection use bounded synthetic probes. Offline tests exercise dispatch and replacement. These checks do not certify general task reliability or change production grants. Tests also exercise loss of residency, quota recovery, incomplete samples and the optional runner ceiling.; 2026-12-24 incremental source review: The cited definition has identical AST to its recovered, hash-matched historical Git blob; other file changes do not expand this citation. This is source evidence, not newly executed acceptance.; 2026-12-25 source review: exact local generation profile, GPU/native evidence admission or associated test change; historical acceptance boundary unchanged."
         },
         {
           "path": "tests/integration/test_automatic_routing_postgres.py",
@@ -6272,6 +6284,12 @@
           "symbol": "test_all_stages_and_failures_count_but_regressions_veto_savings",
           "sha256": "228f2d93c4d1955f0d45aa982491aab27d618b7646030d4b21b120f2992215e8",
           "basis": "Offsetting quality gains cannot hide a regression on another case."
+        },
+        {
+          "path": "tests/unit/test_routing_native_receipts.py",
+          "symbol": "test_native_receipt_regrades_and_requires_exact_policy_and_source",
+          "sha256": "b8f5dfb2cfc24597e07b8cd12b8c69292266025b898f8f9320f0f6e337afc786",
+          "basis": "Synthetic fixture regression for exact evidence, tamper, grant, runtime and profile matching; no production workflow acceptance."
         }
       ],
       "assessment": "R6.6/R7 and deterministic benchmark/monitoring foundations exist. Authored synthetic success@k is not held-out model quality; imported benchmarks need license, independent oracle and exact source/runtime evidence. U04-Q follow-on: adds bounded independent typed equals, literal contains and length_equals assertions over verified normalized gateway output. Reports disclose booleans and safe reasons without expected/actual values or JSON pointers. U04-S follow-on: adds deterministic ranking recall fixtures, hard-negative constraint tests and independent task-report joins, preserving cost/latency/general-quality unknowns. U04-T follow-on: evaluates 1–16 predeclared literal JSON assertions over complete owned hosted text or typed Cog output, retaining binding, acceptance, output and evidence hashes. T05-A follow-on: verifies exact codepoint-safe UTF-8 quotes from authenticated retained source bytes and compares operator-grouped literal values with explicit freshness and unavailable-evidence reasons. R7.3-B adds source-pinned pure atomic references through the existing benchmark runner and a public synthetic-fixture provenance/leakage audit. It neither authenticates independent gold review nor qualifies an installed Cog, model or route. R7.3-C adds frozen anonymous reviewer task pairs, exact bundle admission before inference and complete retained-matrix calibration. Repeated verdicts and reversed positions count as one source task; declared self-model aliases are refused. Synthetic correctness and self-consistent gold do not authenticate a provider, independent oracle or deployed model. R7.3-D reuses the existing LocalHostProfile/DeploymentSpec preflight, binds exact target configuration and retains returned labels/origins. A known mismatch stops primary and derived requests with partial journals, observed charges and held admission reservations preserved; offline paired/reviewer quality excludes those rows. Short pytest IDs preserve the original oversized malformed-input tests on Windows. Real server identity/loading, protected independent gold, resource measurements and promotion remain separate. R7.3-E separates proposed gold and oracle controls from blind task/context review, reuses the existing duplicate-input and rubric owners, and blocks candidate experiments on missing, uncertain or conflicting declared answers. Exact reviewer identity, access isolation, representative protected data and actual model/worker quality remain unqualified. R7.3-F freezes the complete primary experiment and supporting input digests before runner dispatch, retains its exact plan, and audits all planned denominators without replay. Historical prior registration, independent gold, host resource measurement and live routing remain separately unqualified. R7.4-A adds policy-bound offline routing shadow analysis over the existing frozen experiment and paired evidence, with explicit independent runtime/promotion blockers and zero dispatch or routing mutations. R7.4-B adds versioned native generation controls, frozen grouped execution and finite hosted comparison over existing journals. Actual public synthetic local trials and separate format diagnostics do not qualify runtime routing. R7.4-C implements persistent baseline-only shadow admission and opt-in literal JSON prompt contracts; candidate execution and production routing qualification remain blocked. R7.4-D binds opt-in compiled shadow requests to their private input provenance and observed worker admission configuration; independently qualified model/server identity, canary and rollback remain unfinished. R7.4-E adds private terminal outcome snapshots, explicit reviewer disclosure and independently recorded regression fencing; model/server qualification, protected paired holdouts, canaries and qualified fallback remain unfinished. The opt-in benchmark payload rubric evaluates typed correctness through one complete JSON code block. The raw JSON rubric keeps its framing requirement. Synthetic timed success supplies no model routing or production qualification. Two local CPU development cases exercised process observations and a settled turn-limit failure. Difficulty thresholds and query selection replay have synthetic coverage. December incremental review: benchmark caps distinguish native local from hosted, retained finish reasons, explicit CPU checks, portable quality and frozen synthetic role probes. Scoped archive receipts are not blanket live grants or independent production evaluations.",
@@ -86710,12 +86728,32 @@
         "frontend"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Opt-in specialized routing requires exact scoped qualification and policy/availability, preserving default behavior.",
+      "assessment": "Opt-in specialized routing requires exact scoped qualification and policy/availability, preserving default behavior. Native GPU observation and exact reviewed same-runner adapter receipt admission are now implemented; production browser and custom contracts remain unqualified.",
       "narrative": [
         {
-          "locator": "line:1-29",
-          "sha256": "b3115da34af917eb40db24ff2f85ae2090ecb1e9e0fe401f3105bc2c2a523262",
+          "locator": "line:1-30",
+          "sha256": "64ed247c891e7ecf9ef85700a06da380b5a107b77593c33dadae1e9a4741f587",
           "excerpt": "# Specialist automatic routing (opt-in)\n \nThe automatic routing settings accept `specialized_routing: true`. Default\nbehaviour is unchanged when the setting is ",
+          "families": [
+            "models",
+            "evaluation",
+            "frontend"
+          ]
+        },
+        {
+          "locator": "line:31-62",
+          "sha256": "bba76b89f40bce09f90e8e2e01fb0e7958d9defba2882ec9bbbcce1bd58f775a",
+          "excerpt": "## Native generation profiles and GPU qualification\n\nAn exact local Ollama provider rule can include an optional operator-owned\ngeneration profile alongside its",
+          "families": [
+            "models",
+            "evaluation",
+            "frontend"
+          ]
+        },
+        {
+          "locator": "line:63-90",
+          "sha256": "6a1e1adc6ccf4b68b64a795478d81c56459e175d2795ef637c06d11fd86138d5",
+          "excerpt": "## Regrade retained exact native receipts\n\nThe optional `native_quality_trust` setting maps a bounded filename in the\nprivate `native-quality` directory beside ",
           "families": [
             "models",
             "evaluation",
@@ -86723,7 +86761,7 @@
           ]
         }
       ],
-      "sha256": "64ed247c891e7ecf9ef85700a06da380b5a107b77593c33dadae1e9a4741f587"
+      "sha256": "518e82813a0c017eb6eb62efe483ab342588e1484a9b071e7184c7581ed2dc08"
     },
     {
       "path": "docs/specialist-durable-routing.md",

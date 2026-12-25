@@ -30,6 +30,7 @@ from potbot.evaluation.routing_evidence import (
     Settings,
     ranked_choices,
 )
+from potbot.evaluation.routing_native_receipts import load_native_quality
 from potbot.evaluation.routing_portable_receipts import (
     load_portable_quality,
     route_runtime_identity,
@@ -264,6 +265,15 @@ class AutomaticRouting:
             self.candidates,
             self.settings,
         )
+        native, native_held = load_native_quality(
+            self.policy_path.with_name("native-quality"),
+            self.context,
+            self.candidates,
+            self.settings,
+            self.directory.policy,
+        )
+        portable.update(native)
+        portable_held.update(native_held)
         scores, attempt = self.evidence.inspect(
             self.candidates,
             reserve=idle and not self.stop.is_set(),
@@ -274,7 +284,11 @@ class AutomaticRouting:
             if version == self.version:
                 self.scores = scores
                 self.held = {
-                    **{k: v for k, v in self.held.items() if not k.startswith("portable:")},
+                    **{
+                        k: v
+                        for k, v in self.held.items()
+                        if not k.startswith(("portable:", "native:"))
+                    },
                     **portable_held,
                 }
                 self.state = "benchmarking" if attempt else ("watching" if idle else "busy")

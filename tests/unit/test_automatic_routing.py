@@ -1187,3 +1187,139 @@ def test_explicit_difficulty_overrides_prompt_estimate(rig, monkeypatch):
     monkeypatch.setattr(router.discovery, "current", lambda model, **kw: True)
     assert router.select(ACTOR, "reasoning", "short") == [TINY]
     assert router.select(ACTOR, "reasoning", "short", "difficult") == [BIG]
+
+
+def test_live_gpu_qualification_uses_pinned_generation_and_counts_receipt(rig, monkeypatch):
+    from potbot.models.ollama_generation_profile import LocalGenerationProfile
+    from potbot.models.ollama_runner import LocalOllamaRunner
+
+    service, start = rig
+    runner = LocalOllamaRunner(11455, "gpu")
+    profile = LocalGenerationProfile(4096, 2, 99, True, 839, 2048, 180)
+    rule = replace(
+        LOCAL,
+        model=BIG.name,
+        ollama_manifest_sha256=BIG.revision,
+        ollama_runner=runner,
+        ollama_generation=profile,
+    )
+    policy = HostedPolicy(False, (rule,))
+    assert HostedPolicy.from_dict(policy.to_dict()) == policy
+    captured = []
+    observations = []
+
+    def handle(request):
+        if request.url.port == 11438:
+            return httpx.Response(200, json={"models": []})
+        assert request.url.port == 11455
+        if request.url.path in ("/api/tags", "/api/ps"):
+            entry = tag(BIG)
+            entry["size_vram"] = entry["size"] // 2
+            return httpx.Response(200, json={"models": [entry]})
+        body = json.loads(request.content)
+        captured.append(body)
+        assert body["think"] is True
+        assert body["options"] == {
+            "num_ctx": 4096,
+            "num_thread": 2,
+            "num_gpu": 99,
+            "seed": 839,
+            "temperature": 0.0,
+            "num_predict": 2048,
+        }
+        answer = service.answers[body["messages"][-1]["content"]]
+        return httpx.Response(
+            200,
+            json={
+                "model": BIG.name,
+                "done": True,
+                "done_reason": "stop",
+                "prompt_eval_count": 8,
+                "eval_count": 120,
+                "message": {
+                    "role": "assistant",
+                    "content": answer,
+                    "thinking": "not public output",
+                },
+            },
+        )
+
+    monkeypatch.setattr(service, "handle", handle)
+    monkeypatch.setattr(
+        resources, "snapshot_ollama_process", lambda origin: observations.append(origin) or "runner"
+    )
+
+    def finish(origin, revision, before):
+        assert revision == BIG.revision and before == "runner"
+        observations.append(origin)
+        return SimpleNamespace(peak_rss_bytes=700 * MIB)
+
+    monkeypatch.setattr(resources, "finish_ollama_process_memory", finish)
+    auto = start({**SMALL, "measure_runner_memory": True}, policy)
+    assert auto.step()
+    scored = [s for s in auto.scores if s.total]
+    assert len(scored) == 1 and scored[0].passed == 1 and scored[0].total == 1
+    assert scored[0].loaded_samples == 1 and scored[0].runner_samples == 1
+    assert observations == [runner.origin, runner.origin]
+    assert len(captured) == 1
+    assert "not public output" not in service.ledger
+    changed = replace(rule, ollama_generation=replace(profile, seed=840))
+    changed_policy = HostedPolicy(False, (changed,))
+    old_candidate = local_candidates([tag(BIG)], policy, runner=runner)[0]
+    new_candidate = local_candidates([tag(BIG)], changed_policy, runner=runner)[0]
+    assert old_candidate.profile != new_candidate.profile
+    next_auto = start({**SMALL, "local_daily": 0}, changed_policy)
+    assert not next_auto.step()
+    assert not any(s.total for s in next_auto.scores)
+
+
+def test_gpu_observation_rejects_missing_or_wrong_residency():
+    from potbot.evaluation.agentic_ollama_measurements import capture_ollama_deployment
+    from potbot.models.ollama_runner import LocalOllamaRunner
+
+    observer = resources.RunnerObservation(PIN, False, LocalOllamaRunner(11455, "gpu"))
+    for digest, size, vram in [(PIN, 10, 0), (PIN, 10, None), (PIN, 10, 11), (BIG.revision, 10, 4)]:
+        sample = capture_ollama_deployment(
+            "sha256:" + digest, {}, {"size": size, "size_vram": vram}
+        )
+        assert sample is not None
+        with pytest.raises(InvalidInputError):
+            observer.observe(sample.to_dict(), True)
+    sample = capture_ollama_deployment("sha256:" + PIN, {}, {"size": 10, "size_vram": 4})
+    assert sample is not None
+    observer.observe(sample.to_dict(), True)
+    assert observer.readings() == (10, None)
+
+
+def test_pinned_native_generation_rejects_mismatch_and_never_exposes_thinking():
+    from potbot.models.ollama_generation_profile import LocalGenerationProfile
+    from potbot.models.ollama_runner import LocalOllamaRunner
+    from potbot.models.providers.ollama_cpu import ollama_cpu_chat_body, parse_ollama_cpu_completion
+
+    runner = LocalOllamaRunner(11455, "gpu")
+    profile = LocalGenerationProfile(4096, 2, 99, True, 839, 2048, 180)
+    rule = replace(LOCAL, ollama_runner=runner, ollama_generation=profile)
+    policy = HostedPolicy(False, (rule,))
+    request, _, _ = policy.request(
+        {"provider": "ollama", "model": TINY.name, "role": "reasoning"},
+        {"prompt": "Return 4", "max_output_tokens": 2048},
+    )
+    body = ollama_cpu_chat_body(request, runner, profile)
+    assert body["think"] and body["options"]["seed"] == 839
+    reply = {
+        "model": TINY.name,
+        "done": True,
+        "done_reason": "stop",
+        "prompt_eval_count": 10,
+        "eval_count": 150,
+        "message": {"role": "assistant", "thinking": "private", "content": "4"},
+    }
+    assert parse_ollama_cpu_completion(request, reply, profile)[0] == "4"
+    with pytest.raises(ProviderAPIError):
+        parse_ollama_cpu_completion(request, reply)
+    with pytest.raises(ProviderAPIError):
+        ollama_cpu_chat_body(replace(request, seed=1), runner, profile)
+    with pytest.raises(InvalidInputError):
+        HostedPolicy(False, (rule,), max_output_tokens=128)
+    with pytest.raises(InvalidInputError):
+        replace(rule, ollama_runner=None)

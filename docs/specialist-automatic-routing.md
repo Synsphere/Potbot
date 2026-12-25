@@ -27,3 +27,64 @@ Remaining integration: durable job graph/atomic and home coding policies,
 deployment-independent evidence receipts and cross-runner equivalence, and
 specialist non-generative backends. Existing runner-specific evidence isolation
 remains deliberately intact until equivalent configurations are established.
+
+## Native generation profiles and GPU qualification
+
+An exact local Ollama provider rule can include an optional operator-owned
+generation profile alongside its existing manifest and loopback runner:
+
+    "ollama_runner": {"port": 11455, "device": "gpu"},
+    "ollama_generation": {
+      "context_tokens": 4096, "cpu_threads": 2, "gpu_layers": 99,
+      "think": true, "seed": 839,
+      "qualification_output_tokens": 2048,
+      "qualification_timeout_seconds": 180
+    }
+
+The values are examples, not an assertion that any existing model has qualified
+this native contract. The profile is part of its route/evidence fingerprint.
+An explicit sampling mismatch fails before dispatch. Native thinking text is
+never emitted as assistant content, and its reported tokens still count.
+GPU probes require a preloaded matching manifest; a GPU deployment receipt
+must report positive bounded GPU residency on the exact configured runner.
+Optional process RSS comes from that same endpoint, not the CPU default.
+Previously the observer incorrectly rejected all nonzero VRAM receipts after
+successful GPU calls, so those calls could never increment scored qualification.
+
+Only the **live native suite** or the existing independently signed portable
+qualification mechanism admits a live route. The offline catalogue retains
+scoped results, including models not currently installed; it is not silently
+imported into broader reasoning or coding branches. Operator role grants and
+the opt-in specialized routing setting are still necessary. For an already
+running independent GPU benchmark, keep live automatic probing off that
+runner until its active cohort ends. Do not grant tool execution because a
+model earned a synthetic tool-selection qualification.
+
+## Regrade retained exact native receipts
+
+The optional `native_quality_trust` setting maps a bounded filename in the
+private `native-quality` directory beside the existing provider policy to an
+operator-reviewed SHA-256 of its exact receipt bundle. The receipt includes
+the original reviewed catalogue evidence ID, original manifest and journal
+text, original execution settings, recorded date and scoped exact runtime pin.
+The importer checks original source bytes against the bundled qualification
+catalogue, reconstructs every current native routing probe and adapter packet,
+regrades unique terminal replies and checks the confidence gate. It also
+reconstructs the actual live provider request body to reject differences in
+the profile, context, sampling or wire format. A receipt from a different
+runner, generation profile, fixture, model, policy role, workspace or runner
+version cannot grant selection. Only `fixture=routing` with the same native
+adapter contract is eligible for this path; custom records and tool tests must
+use their own exact workload integrations. The source date is bound to the
+reviewed catalogue. Imported results are reported as `native_regraded`, not
+as newly measured native calls. Native incorrect results, resource limits,
+availability, current residency, operator grants and revocation continue to
+take precedence. The signed portable-equivalence path remains unchanged.
+
+For example, the retained native Nemotron and Qwen numerical/candidate-routing
+qualification cohorts can be regraded without duplicating their completed
+inference. They must still be loaded on the matching approved runner before
+the live selector can use them. This change does not qualify a browser graph,
+enable external network access, grant a tool operation or bypass the browser
+lease and sandbox. A status page showing offline coverage is not proof that
+an interactive workflow can execute.

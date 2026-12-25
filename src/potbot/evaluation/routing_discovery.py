@@ -18,6 +18,7 @@ from uuid import uuid4
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.fork_benchmark import SYSTEM
 from potbot.evaluation.routing_evidence import Candidate, Evidence, Grade, Score
 from potbot.evaluation.routing_probes import ROLES, probe
 from potbot.evaluation.routing_resources import (
@@ -28,6 +29,7 @@ from potbot.evaluation.routing_resources import (
 )
 from potbot.models.hosted_catalog import HostedModelDirectory
 from potbot.models.hosted_policy import HostedPolicy, RateRule
+from potbot.models.model_io_adapters import adapt_input, adapt_output, contract_from_shape
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers import (
     HostedProviderClient,
@@ -129,7 +131,11 @@ def _local_profile(runner: LocalOllamaRunner) -> str:
 def _candidate_profile(runner: LocalOllamaRunner, rule: RateRule | None, digest: str) -> str:
     profile = _local_profile(runner)
     if rule is not None and rule.local_variant is not None:
-        return content_hash(["ollama-variant-v1", profile, rule.local_variant.public_view(digest)])
+        profile = content_hash(
+            ["ollama-variant-v1", profile, rule.local_variant.public_view(digest)]
+        )
+    if rule is not None and rule.ollama_generation is not None:
+        profile = content_hash(["ollama-generation-v1", profile, rule.ollama_generation.to_dict()])
     return profile
 
 
@@ -308,6 +314,25 @@ class Discovery:
                         return False
                     if runner.device == "gpu" and (m.name, m.revision) not in _resident(runner):
                         return False
+                    generation = rule.ollama_generation
+                    if generation and generation.minimum_vram_fraction is not None:
+                        resident = local_inventory(resident=True, runner=runner)
+                        matching = [
+                            row
+                            for row in resident
+                            if row.get("name") == m.name
+                            and str(row.get("digest", "")).removeprefix("sha256:") == m.revision
+                        ]
+                        if (
+                            len(matching) != 1
+                            or type(matching[0].get("size")) is not int
+                            or matching[0]["size"] <= 0
+                            or type(matching[0].get("size_vram")) is not int
+                            or not generation.minimum_vram_fraction * matching[0]["size"]
+                            <= matching[0]["size_vram"]
+                            <= matching[0]["size"]
+                        ):
+                            return False
                 return (
                     rule.ollama_manifest_sha256 == m.revision
                     and _candidate_profile(
@@ -351,22 +376,46 @@ class Discovery:
         ):
             raise ScopeDeniedError("Benchmark authority changed")
         selection = ProviderSelection(m.provider, m.name, rule.protocol)
+        runner = rule.ollama_runner or DEFAULT_OLLAMA_RUNNER
+        generation = rule.ollama_generation
+        adapter = generation.qualification_adapter if generation else None
+        adapted = (
+            adapt_input(
+                adapter, m.name, SYSTEM, question.prompt, contract_from_shape(question.structured)
+            )
+            if adapter
+            else None
+        )
         request, _, _ = policy.request(
             {"provider": m.provider, "model": m.name, "role": score.role},
             {
-                "prompt": question.prompt,
+                "prompt": adapted.user if adapted else question.prompt,
+                **({"system": adapted.system} if adapted else {}),
                 "temperature": 0,
-                "max_output_tokens": min(48, policy.max_output_tokens),
-                "timeout_seconds": min(60, policy.max_timeout_seconds),
-                "seed": 42 if selection.protocol not in ("messages", "responses") else None,
+                "max_output_tokens": min(
+                    generation.qualification_output_tokens if generation else 48,
+                    policy.max_output_tokens,
+                ),
+                "timeout_seconds": min(
+                    generation.qualification_timeout_seconds if generation else 60,
+                    policy.max_timeout_seconds,
+                ),
+                "seed": generation.seed
+                if generation
+                else (42 if selection.protocol not in ("messages", "responses") else None),
             },
         )
-        if question.structured is not None and selection.protocol in {
-            "responses",
-            "gemini",
-            "chat_completions",
-            "ollama_chat",
-        }:
+        if (
+            adapted is None
+            and question.structured is not None
+            and selection.protocol
+            in {
+                "responses",
+                "gemini",
+                "chat_completions",
+                "ollama_chat",
+            }
+        ):
             request = replace(request, response_format="json_object")
             policy.authorize(request)
         elif m.provider == "gemini" and m.name == "gemini-3.1-flash-lite":
@@ -407,8 +456,12 @@ class Discovery:
 
         settings = self.evidence.settings
         guard()
+        if m.local and runner.device == "gpu" and not self.current(m, live=True):
+            raise ProbeDeferred("gpu_model_not_preloaded")
         observation = (
-            RunnerObservation(m.revision, settings.measure_runner_memory) if m.local else None
+            RunnerObservation(m.revision, settings.measure_runner_memory, runner)
+            if m.local
+            else None
         )
         if observation and settings.maximum_runner_mib is not None and observation.before is None:
             raise ProbeDeferred("runner_unverified")
@@ -448,8 +501,21 @@ class Discovery:
             raise InvalidInputError("Unverified benchmark completion")
         elapsed = round((time.monotonic() - started) * 1000)
         loaded, peak = observation.readings() if observation else (None, None)
+        raw = "".join(text)
+        normalized = (
+            adapt_output(
+                adapter,
+                raw,
+                contract_from_shape(question.structured),
+                finish_reason=done.finish_reason,
+            )
+            if adapter
+            else raw
+        )
         return Grade(
-            done.finish_reason == "stop" and question.accepts("".join(text)),
+            done.finish_reason == "stop"
+            and normalized is not None
+            and question.accepts(normalized),
             done.usage.total_tokens,
             elapsed,
             loaded,

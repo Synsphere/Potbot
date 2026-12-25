@@ -35,6 +35,7 @@ class Settings:
     enabled: bool = True
     specialized_routing: bool = False
     portable_quality_trust: dict[str, str] = field(default_factory=dict)
+    native_quality_trust: dict[str, str] = field(default_factory=dict)
     minimum_available_ram_mib: int = 512
     measure_runner_memory: bool = False
     maximum_runner_mib: int | None = None
@@ -53,6 +54,15 @@ class Settings:
             if (
                 type(s.enabled) is not bool
                 or type(s.specialized_routing) is not bool
+                or not isinstance(s.native_quality_trust, dict)
+                or len(s.native_quality_trust) > 32
+                or any(
+                    not isinstance(k, str)
+                    or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\.json", k)
+                    or not isinstance(v, str)
+                    or not re.fullmatch(r"[0-9a-f]{64}", v)
+                    for k, v in s.native_quality_trust.items()
+                )
                 or not isinstance(s.portable_quality_trust, dict)
                 or len(s.portable_quality_trust) > 32
                 or any(

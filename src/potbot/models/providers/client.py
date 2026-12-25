@@ -36,6 +36,7 @@ from flowproviders.client import (
 from flowproviders.contracts import ProviderAPIError, ProviderEvent, ProviderRequest
 
 from potbot.domain.errors import DomainError
+from potbot.models.ollama_generation_profile import LocalGenerationProfile
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers.ollama_cpu import check_ollama_model, ollama_cpu_events
 
@@ -47,6 +48,7 @@ class HostedProviderClient(RemoteProviderClient):
         self,
         *args: Any,
         local_runner: Callable[[str], LocalOllamaRunner] | None = None,
+        local_generation: Callable[[str], LocalGenerationProfile | None] | None = None,
         verify_local_variant: Callable[[str, str | None], None] | None = None,
         **kwargs: Any,
     ) -> None:
@@ -54,6 +56,7 @@ class HostedProviderClient(RemoteProviderClient):
         self._local_runner = local_runner or (lambda _model: DEFAULT_OLLAMA_RUNNER)
 
         self._verify_local_variant = verify_local_variant
+        self._local_generation = local_generation or (lambda _model: None)
 
     def _check_variant(self, request: ProviderRequest) -> None:
         if self._verify_local_variant is None:
@@ -93,4 +96,5 @@ class HostedProviderClient(RemoteProviderClient):
             before_load=before_load,
             on_deployment=on_deployment,
             runner=self._local_runner(request.selection.model),
+            profile=self._local_generation(request.selection.model),
         )

@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterator
 from typing import TYPE_CHECKING, Any
 
 from potbot.domain.errors import InvalidInputError
+from potbot.models.ollama_generation_profile import LocalGenerationProfile
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers.contracts import (
     ProviderAPIError,
@@ -174,17 +175,35 @@ def check_ollama_model(
     )
 
 
+def _require_profile_residency(
+    resident: dict[str, Any] | None, profile: LocalGenerationProfile | None, *, dispatched: bool
+) -> None:
+    if profile is None or profile.minimum_vram_fraction is None:
+        return
+    if (
+        resident is None
+        or type(resident.get("size")) is not int
+        or resident["size"] <= 0
+        or type(resident.get("size_vram")) is not int
+        or not profile.minimum_vram_fraction * resident["size"]
+        <= resident["size_vram"]
+        <= resident["size"]
+    ):
+        raise ProviderAPIError("local_profile_residency_mismatch", dispatched=dispatched)
+
+
 def _prepare_model(
     client: httpx.Client,
     request: ProviderRequest,
     cancelled: Callable[[], bool],
     before_load: Callable[[], None] | None = None,
     runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER,
+    profile: LocalGenerationProfile | None = None,
 ) -> bool:
     _selection(
         client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled, runner=runner
     )
-    if _selection(
+    resident = _selection(
         client,
         request,
         "/api/ps",
@@ -192,7 +211,9 @@ def _prepare_model(
         cancelled,
         allow_unloaded=True,
         runner=runner,
-    ):
+    )
+    if resident:
+        _require_profile_residency(resident, profile, dispatched=False)
         if runner.device == "cpu":
             observe_cpu(request.ollama_manifest_sha256, load_ms=None)
         return True
@@ -216,7 +237,7 @@ def _prepare_model(
             "messages": [],
             "stream": False,
             "keep_alive": "5m",
-            "options": CPU_OPTIONS,
+            "options": _profile_options(runner, profile),
         },
     )
     message = loaded.get("message", {})
@@ -242,15 +263,33 @@ def _prepare_model(
     return False
 
 
+def _profile_options(
+    runner: LocalOllamaRunner, profile: LocalGenerationProfile | None
+) -> dict[str, int]:
+    if profile is None:
+        return dict(CPU_OPTIONS if runner.device == "cpu" else {"num_ctx": CONTEXT_TOKENS})
+    options = {"num_ctx": profile.context_tokens, "num_thread": profile.cpu_threads}
+    if runner.device == "cpu":
+        if profile.gpu_layers is not None:
+            raise ProviderAPIError("local_profile_device_mismatch", dispatched=False)
+        options["num_gpu"] = 0
+    elif profile.gpu_layers is not None:
+        options["num_gpu"] = profile.gpu_layers
+    return options
+
+
 def ollama_cpu_chat_body(
-    request: ProviderRequest, runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER
+    request: ProviderRequest,
+    runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER,
+    profile: LocalGenerationProfile | None = None,
 ) -> dict[str, Any]:
     """Build the generation payload shared by the workflow and its benchmark."""
     # UTF-8 bytes bound the candidate text conservatively. Keep headroom for
     # the pinned model's role formatting and requested completion.
+    context = profile.context_tokens if profile else CONTEXT_TOKENS
     if (
         len(request.prompt.encode()) + len(request.system.encode()) + request.max_output_tokens
-        > CONTEXT_TOKENS - 512
+        > context - 512
     ):
         raise ProviderAPIError("local_model_context_limit", dispatched=False)
     messages = [{"role": "user", "content": request.prompt}]
@@ -260,15 +299,24 @@ def ollama_cpu_chat_body(
         "temperature": DEFAULT_TEMPERATURE if request.temperature is None else request.temperature,
         "seed": DEFAULT_SEED if request.seed is None else request.seed,
     }
-    if request.top_p is not None:
+    if profile is not None:
+        if (
+            request.temperature not in (None, 0.0)
+            or request.seed not in (None, profile.seed)
+            or request.top_p is not None
+        ):
+            raise ProviderAPIError("local_profile_sampling_mismatch", dispatched=False)
+        sampling = {"temperature": 0.0, "seed": profile.seed}
+    elif request.top_p is not None:
         sampling["top_p"] = request.top_p
     body: dict[str, Any] = {
         "model": request.selection.model,
         "messages": messages,
         **GENERATION_SETTINGS,
+        **({"think": profile.think, "keep_alive": "60s"} if profile is not None else {}),
         "options": {
             **sampling,
-            **(CPU_OPTIONS if runner.device == "cpu" else {"num_ctx": CONTEXT_TOKENS}),
+            **_profile_options(runner, profile),
             "num_predict": request.max_output_tokens,
         },
     }
@@ -282,6 +330,7 @@ def ollama_cpu_chat_body(
 def parse_ollama_cpu_completion(
     request: ProviderRequest,
     result: dict[str, Any],
+    profile: LocalGenerationProfile | None = None,
 ) -> tuple[str, str, ProviderUsage]:
     """Use the same completion bounds for the workflow and its benchmark."""
     message = result.get("message")
@@ -293,11 +342,16 @@ def parse_ollama_cpu_completion(
         or reason not in ("stop", "length")
         or not isinstance(message, dict)
         or message.get("role") != "assistant"
-        or message.get("thinking") not in (None, "")
+        or (
+            message.get("thinking") not in (None, "")
+            and (
+                profile is None or not profile.think or not isinstance(message.get("thinking"), str)
+            )
+        )
         or not isinstance(text := message.get("content"), str)
         or type(prompt_tokens) is not int
         or type(output_tokens) is not int
-        or not 0 < prompt_tokens < CONTEXT_TOKENS
+        or not 0 < prompt_tokens < (profile.context_tokens if profile else CONTEXT_TOKENS)
         or not 0 <= output_tokens <= request.max_output_tokens
         or (output_tokens == 0 and bool(text))
     ):
@@ -320,9 +374,10 @@ def ollama_cpu_events(
     before_load: Callable[[], None] | None = None,
     on_deployment: Callable[[dict[str, Any], bool], None] | None = None,
     runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER,
+    profile: LocalGenerationProfile | None = None,
 ) -> Iterator[ProviderEvent]:
-    body = ollama_cpu_chat_body(request, runner)
-    preloaded = _prepare_model(client, request, cancelled, before_load, runner)
+    body = ollama_cpu_chat_body(request, runner, profile)
+    preloaded = _prepare_model(client, request, cancelled, before_load, runner, profile)
     if cancelled():
         raise ProviderAPIError("cancelled", dispatched=False)
     if before_dispatch is not None:
@@ -339,10 +394,11 @@ def ollama_cpu_events(
         data=body,
         runner=runner,
     )
-    text, reason, usage = parse_ollama_cpu_completion(request, result)
+    text, reason, usage = parse_ollama_cpu_completion(request, result, profile)
     resident = _selection(
         client, request, "/api/ps", deadline, cancelled, dispatched=True, runner=runner
     )
+    _require_profile_residency(resident, profile, dispatched=True)
     if on_deployment is not None and resident is not None:
         from potbot.evaluation.agentic_ollama_measurements import capture_ollama_deployment
 

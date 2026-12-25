@@ -1,4 +1,4 @@
-"""Transient host observations for idle CPU benchmarks.
+"""Transient host observations for pinned local CPU and GPU benchmarks.
 
 A resident allocation is reported by Ollama. The optional RSS high-water mark
 comes from the OS for the verified runner's lifetime, including earlier work.
@@ -20,7 +20,7 @@ from potbot.evaluation.agentic_ollama_process import (
     finish_ollama_process_memory,
     snapshot_ollama_process,
 )
-from potbot.models.providers.contracts import OLLAMA_CPU_ORIGIN
+from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 
 MIB = 1024**2
 
@@ -84,9 +84,12 @@ def spare_ram(reserve_mib: int) -> int | None:
 class RunnerObservation:
     """Discard all process identities and model paths at the point of use."""
 
-    def __init__(self, revision: str, measure: bool):
+    def __init__(
+        self, revision: str, measure: bool, runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER
+    ):
         self.revision = revision
-        self.before = snapshot_ollama_process(OLLAMA_CPU_ORIGIN) if measure else None
+        self.runner = runner
+        self.before = snapshot_ollama_process(runner.origin) if measure else None
         self.sample: OllamaDeploymentSample | None = None
 
     def observe(self, deployment: dict[str, Any], _preloaded: bool) -> None:
@@ -94,7 +97,15 @@ class RunnerObservation:
         if (
             self.sample is not None
             or sample.manifest_revision != "sha256:" + self.revision
-            or sample.loaded_model_vram_bytes != 0
+            or (self.runner.device == "cpu" and sample.loaded_model_vram_bytes != 0)
+            or (
+                self.runner.device == "gpu"
+                and (
+                    sample.loaded_model_vram_bytes is None
+                    or sample.loaded_model_size_bytes is None
+                    or not 0 < sample.loaded_model_vram_bytes <= sample.loaded_model_size_bytes
+                )
+            )
         ):
             raise InvalidInputError("Invalid benchmark deployment identity")
         self.sample = sample
@@ -103,7 +114,7 @@ class RunnerObservation:
         if self.sample is None:
             return None, None
         process = (
-            finish_ollama_process_memory(OLLAMA_CPU_ORIGIN, self.revision, self.before)
+            finish_ollama_process_memory(self.runner.origin, self.revision, self.before)
             if self.before is not None
             else None
         )
