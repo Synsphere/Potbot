@@ -4901,13 +4901,13 @@
         {
           "path": "src/potbot/tools/xpra_browser_control.py",
           "symbol": "BrowserControlChannel",
-          "sha256": "2a2e26915eec40ed80e06c01f65949f49c93d84428c5dd5ea1bdb41c431d51e9",
+          "sha256": "c4239de832c818e4b3ad14e91728a619f4b5d473bb2a5b3ea0f4cacf76db0d61",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran."
         },
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "11da0a43115fe0971014f4d2d4db237026da22e77a2450c1c9ac7b89c4516154",
+          "sha256": "79991f5ca7609728574241254d987d38a3d0646cc6613ed8cd2ffe12cb0ee3fb",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated. The private capture uses nine seconds inside the existing command deadline."
         },
         {
@@ -8251,6 +8251,31 @@
             "models",
             "training",
             "recovery"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-25-evidence-provenance/README.md",
+      "sha256": "2668ccf177d891ab2c344ad468ee559ca7f4e314abce56ffb4ed39202c56cdee",
+      "families": [
+        "evaluation",
+        "models",
+        "training",
+        "reasoning"
+      ],
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "assessment": "Public-safe benchmark and read-only migration preflight evidence; failed screens and provisional receipts are not qualifications.",
+      "narrative": [
+        {
+          "locator": "line:1-10",
+          "sha256": "b2b52b59b91dcff56ace6c99df6afffc072c5b788798c429c942e0fe97d11a1d",
+          "excerpt": "# Parallel model testing, 25 December 2026\n\nThese receipts are synthetic, public-safe screening evidence, not routing grants.\n\n- Medium evidence verification: l",
+          "families": [
+            "evaluation",
+            "models",
+            "training",
+            "reasoning"
           ]
         }
       ]
@@ -70385,6 +70410,35 @@
           "families": [
             "events",
             "durable"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "docs/image-transition-preflight.md",
+      "sha256": "10a57a931bc5b9995df02d12ff274ed2968b80ee4ea60c917c90ac1c085aff72",
+      "families": [
+        "sandbox",
+        "configuration",
+        "identity",
+        "artifacts",
+        "native-remote-workspaces",
+        "stage-acceptance"
+      ],
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "assessment": "Read-only signed-image transition preflight; activation and held-lease reconciliation are not performed.",
+      "narrative": [
+        {
+          "locator": "line:1-36",
+          "sha256": "bd64d6affa0eca29da220e473df78fc01201d211bf597a135b78084e5dac1244",
+          "excerpt": "# Read-only immutable image transition planning\n\nThe current workspace lease ledger binds one immutable image digest per\nworkspace. A same-workspace companion u",
+          "families": [
+            "sandbox",
+            "configuration",
+            "identity",
+            "artifacts",
+            "native-remote-workspaces",
+            "stage-acceptance"
           ]
         }
       ]

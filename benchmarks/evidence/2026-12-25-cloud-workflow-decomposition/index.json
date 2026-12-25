@@ -1,0 +1,92 @@
+{
+  "entries": [
+    {
+      "archive": "Potbot-Workflow-Decomposition-Cloud-v1-evidence.zip",
+      "archive_sha256": "1379a26c712ed261a3301cbb02db4ada427126d05cf5a0ba82da529224bc6193",
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "ea42acbe6208db4b699d7ae6bf29c919c0af6c2a37ba866317a683f656f64083",
+        "source_sha256": "c615c63d0bb4a188ab8feb488620b504fcd5b592a1f217fc325a6dc600c611a7"
+      },
+      "bytes": 180621,
+      "difficulty": "standard",
+      "general_workflow_decomposition_qualified": false,
+      "holdout": {
+        "count": 110,
+        "offline_fixture_gate_passed": true,
+        "passed": 110,
+        "result_sha256": "9d9191275dbaa93096d886fecd7eb3772370ebb7601b94620a5b9174a928dee6",
+        "scored": true,
+        "suite_sha256": "0322c2442155336e0bf046bf17a830b3665a141e6183bde2386cf678e9638965",
+        "target": 0.95,
+        "wilson_lower_95": 0.9662560647018357
+      },
+      "independent_verification_sha256": "4177b11d9b9740a334e1e86f4080497af2fbd36e11135732f35222dd67790d45",
+      "limitations": [
+        "Authored synthetic family variants are correlated; confidence bound applies only to declared fixture distribution.",
+        "No real workflow dispatch, tool effects, or live admission.",
+        "Complete structural validity is already measurable from visible requirements; deterministic controller validation can solve the task; no natural-language decomposition qualification."
+      ],
+      "live_admission": false,
+      "qualification_status": "audit_only_structured_candidate_selection",
+      "role": "workflow_decomposition",
+      "runtime": {
+        "device": "cpu",
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "sklearn": "1.8.0"
+      },
+      "scope": "select one complete candidate DAG under explicit declared operation and prerequisite constraints; no free-text plan generation or effect execution",
+      "screen": {
+        "count": 12,
+        "gate_passed": true,
+        "passed": 12
+      }
+    },
+    {
+      "archive": "Potbot-Workflow-Decomposition-Semantic-Cloud-v1-evidence.zip",
+      "archive_sha256": "3ecd74f077ba29dcaf839bde912bcd17e36f6ba4ac879e33bb58f75c633d3644",
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "0167bcde042797345464b148c140a78b7a8cd507c6feb8d430ef79a8fa508bd1",
+        "source_sha256": "f373370fb68c654402e662e9d93674c654f13ce9badfc898986951356cb2d844"
+      },
+      "bytes": 55041,
+      "difficulty": "standard",
+      "general_workflow_decomposition_qualified": false,
+      "holdout": {
+        "count": 0,
+        "frozen_suite_sha256": "27522bf838b5e7de373e4d26efeee72918e0e98f5da2c0d36923ada6118a3664",
+        "passed": 0,
+        "scored": false,
+        "target": 0.95
+      },
+      "independent_verification_sha256": "06cc22489e5d54a465b795c2f013dbcd9b386cb3d5d9051ff5f32e080a62b8ab",
+      "limitations": [
+        "Authored synthetic family variants are correlated; confidence bound applies only to declared fixture distribution.",
+        "No real workflow dispatch, tool effects, or live admission.",
+        "Candidate plans are structurally valid; task tests semantic relevance, order and completeness. Screen failed; frozen holdout remains unscored."
+      ],
+      "live_admission": false,
+      "qualification_status": "failed_screen",
+      "role": "workflow_decomposition",
+      "runtime": {
+        "device": "cpu",
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "sklearn": "1.8.0"
+      },
+      "scope": "semantic ranking of supplied valid linear DAGs from free-text goal; no known explicit required operations",
+      "screen": {
+        "count": 12,
+        "gate_passed": false,
+        "passed": 5,
+        "result_sha256": "b1b33e3c148ec47d4f3cd74ce7a5bf060829121ae25ad8b050b1b418e5a859f4",
+        "suite_sha256": "e329f9bf70288ef26057984571b14d6eb1e5f241c98f88391ceab699311aee58"
+      }
+    }
+  ],
+  "environment": "cloud CPU; no external inference or user-private data",
+  "schema": "potbot.cloud-workflow-decomposition-audit/1",
+  "source_commit": "932cce6c63134b5018c4227172692ad8a8ca453e"
+}

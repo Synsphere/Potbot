@@ -37,7 +37,7 @@ else:
 # Bumped independently from command IDs; a stale qualified image must fail
 # closed rather than let an ordinary state response imply readiness.
 STARTUP_PROTOCOL = "potbot-browser-startup/v1"
-STARTUP_TIMEOUT_SECONDS = 22.0
+STARTUP_TIMEOUT_SECONDS = 35.0
 STARTUP_PHASES = frozenset(
     {
         "egress",
@@ -407,7 +407,7 @@ class BrowserWorker:
         self.browser = await self.playwright.chromium.launch(
             headless=False,
             executable_path="/usr/bin/chromium",
-            timeout=15000,
+            timeout=25000,
             args=[
                 "--no-sandbox",
                 "--disable-dev-shm-usage",
@@ -838,7 +838,21 @@ async def serve(engine: str, stealth: bool) -> None:
     worker = BrowserWorker(engine, stealth)
     try:
         try:
-            await asyncio.wait_for(worker.start(), timeout=STARTUP_TIMEOUT_SECONDS)
+            # wait_for waits for cancellation to finish. Playwright startup can
+            # be stuck in transport cleanup, so emit the timeout receipt before
+            # waiting for it. The operator fences and terminates this worker.
+            startup = asyncio.create_task(worker.start())
+            done, _ = await asyncio.wait({startup}, timeout=STARTUP_TIMEOUT_SECONDS)
+            if startup not in done:
+                startup.cancel()
+
+                def consume_outcome(task: asyncio.Task[None]) -> None:
+                    if not task.cancelled():
+                        task.exception()
+
+                startup.add_done_callback(consume_outcome)
+                raise TimeoutError("startup deadline")
+            startup.result()
             if worker.startup_phase != "ready":
                 raise RuntimeError("browser initialization was incomplete")
         except Exception as exc:

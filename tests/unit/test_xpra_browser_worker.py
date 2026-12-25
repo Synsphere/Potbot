@@ -154,6 +154,55 @@ def test_startup_timeout_publishes_no_sensitive_error_or_command(monkeypatch):
     _startup_failure_fixture(monkeypatch, True)
 
 
+def test_startup_receipt_does_not_wait_for_playwright_cancellation(monkeypatch):
+    import io
+    import json
+    from types import SimpleNamespace
+
+    from potbot.tools import xpra_browser_worker as module
+
+    async def run():
+        worker = module.BrowserWorker("playwright", False)
+        cancellation_started = asyncio.Event()
+        release = asyncio.Event()
+        stdout = io.StringIO()
+        source = io.BytesIO(b'{"id":1,"command":{"op":"state"}}\n')
+
+        async def stuck():
+            worker.startup_phase = "chromium_launch"
+            try:
+                await asyncio.Future()
+            except asyncio.CancelledError:
+                cancellation_started.set()
+                # Simulate a driver that waits to terminate its transport.
+                await release.wait()
+                raise
+
+        async def close():
+            await cancellation_started.wait()
+
+        worker.start = stuck
+        worker.close = close
+        monkeypatch.setattr(module, "BrowserWorker", lambda *_: worker)
+        monkeypatch.setattr(module.sys, "stdin", SimpleNamespace(buffer=source))
+        monkeypatch.setattr(module.sys, "stdout", stdout)
+        monkeypatch.setattr(module, "STARTUP_TIMEOUT_SECONDS", 0.01)
+        serving = asyncio.create_task(module.serve("playwright", False))
+        try:
+            await asyncio.wait_for(cancellation_started.wait(), timeout=1)
+            assert json.loads(stdout.getvalue()) == module.startup_receipt(
+                "chromium_launch", code="timeout"
+            )
+            assert source.tell() == 0
+            await asyncio.wait_for(serving, timeout=1)
+        finally:
+            release.set()
+            await asyncio.sleep(0)
+            await serving
+
+    asyncio.run(run())
+
+
 def test_startup_checks_page_title_and_actual_cdp_document(monkeypatch):
     from types import SimpleNamespace
     from unittest.mock import AsyncMock, Mock

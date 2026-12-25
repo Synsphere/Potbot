@@ -64,8 +64,9 @@ test('authenticated BFF routes enforce workspace, origin, kinds and owned sessio
     assert.ok(url.startsWith('http://127.0.0.1:8765/v1/xpra/apps'));
     if(opts.method==='GET') return Response.json({workspaceId,configured:true,choices:[{kind:'terminal',title:'Shell'}],sessions:[sample]});
     if(url.endsWith('/terminate')) return Response.json({workspaceId,session:{...sample,state:'exited',exitCode:0}});
-    assert.equal(JSON.parse(opts.body).kind,'terminal');
-    return Response.json({workspaceId,session:sample},{status:201});
+    const kind = JSON.parse(opts.body).kind;
+    assert.ok(['terminal','controlled-browser'].includes(kind));
+    return Response.json({workspaceId,session:{...sample,kind}},{status:201});
   };
   const denied=await POST(new Request(origin+'/api/ui/xpra/apps',{method:'POST',headers:{...baseHeaders,origin:'https://evil.test'},body:'{"kind":"terminal"}'}));
   assert.equal(denied.status,403);assert.equal(called,0);
@@ -82,6 +83,11 @@ test('authenticated BFF routes enforce workspace, origin, kinds and owned sessio
   assert.equal(stopped.status,200);assert.equal((await stopped.json()).session.state,'exited');
   assert.equal(called,3);
   assert.deepEqual(timeouts, [7_000, 30_000, 30_000]);
+  const browser=await POST(new Request(origin+'/api/ui/xpra/apps',{method:'POST',headers:baseHeaders,body:'{"kind":"controlled-browser"}'}));
+  assert.equal(browser.status,201);
+  assert.equal((await browser.json()).session.kind,'controlled-browser');
+  assert.equal(called,4);
+  assert.deepEqual(timeouts, [7_000, 30_000, 30_000, 55_000]);
   assert.equal((await mutate(new Request(origin+'/api/ui/xpra/apps/bad/terminate',{method:'POST',headers:baseHeaders}),
     {params:Promise.resolve({sessionId:'bad',operation:'terminate'})})).status,400);
 });
