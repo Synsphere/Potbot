@@ -219,10 +219,19 @@ def _stage(
             if "model_requirement" in choice
             else None
         )
-        _require(
-            qualified["specialization"]
-            == (requirement.specialization if requirement is not None else node_roles(role)[0])
+        expected = requirement.specialization if requirement is not None else node_roles(role)[0]
+        # Before synthesis became an independent specialization, a frozen
+        # synthesizer route could record reasoning without an explicit step
+        # requirement. Preserve that historical *report* without reclassifying
+        # those receipts or permitting them to qualify a new synthesis route.
+        legacy_synthesis_mapping = (
+            role == "synthesizer"
+            and requirement is None
+            and qualified["specialization"] == "reasoning"
         )
+        _require(qualified["specialization"] == expected or legacy_synthesis_mapping)
+        if legacy_synthesis_mapping:
+            stage["legacy_specialization_mapping"] = True
         if requirement is not None:
             _require(
                 requirement.difficulty == "auto"

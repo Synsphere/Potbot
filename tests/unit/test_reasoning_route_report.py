@@ -317,3 +317,43 @@ def test_specialist_qualification_report_keeps_only_qualified_fallbacks():
     assert final["reason"] == "qualified_specialization"
     assert [p["model"] for p in final["fallbacks"]] == ["Demo Preview"]
     assert final["excluded"][0]["status"] == "not_qualified"
+    assert final["qualification"]["specialization"] == "reasoning"
+    assert final["legacy_specialization_mapping"] is True
+
+
+def test_new_synthesis_route_requires_exact_explicit_specialization():
+    row = _row(status="available")
+    choice = row["route_choices"]["stages"]["synthesizer"]
+    choice["learning"]["reason"] = "qualified_specialization"
+    choice["model_requirement"] = {"specialization": "synthesis", "difficulty": "complex"}
+    choice["qualification"] = {
+        "specialization": "synthesis",
+        "difficulty": "complex",
+        "ordered_policy_ids": [choice["selected_policy_id"]],
+    }
+    result = _read(row)["stages"][2]
+    assert result["qualification"]["specialization"] == "synthesis"
+    assert "legacy_specialization_mapping" not in result
+    # Historical reporting compatibility never permits reasoning evidence to
+    # represent an explicitly synthesis-qualified stage.
+    choice["qualification"]["specialization"] = "reasoning"
+    with pytest.raises(StateMismatchError):
+        _read(row)
+    choice["qualification"]["specialization"] = "synthesis"
+    choice["qualification"]["difficulty"] = "standard"
+    with pytest.raises(StateMismatchError):
+        _read(row)
+
+
+def test_current_implicit_synthesis_report_does_not_mark_legacy():
+    row = _row(status="available")
+    choice = row["route_choices"]["stages"]["synthesizer"]
+    choice["learning"]["reason"] = "qualified_specialization"
+    choice["qualification"] = {
+        "specialization": "synthesis",
+        "difficulty": "complex",
+        "ordered_policy_ids": [choice["selected_policy_id"]],
+    }
+    stage = _read(row)["stages"][2]
+    assert stage["qualification"]["specialization"] == "synthesis"
+    assert "legacy_specialization_mapping" not in stage
