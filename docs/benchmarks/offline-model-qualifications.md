@@ -196,3 +196,15 @@ and actual mixed GPU/CPU placement were rechecked. This qualifies the
 two-input joining contract only, not the constituent branch models,
 composite workflow performance, wider forks, or live admission.
 There are now 28 scoped receipts covering 22/30 cells, leaving eight gaps.
+
+Nemotron 3 Nano 4B earned medium conjunctive read-only tool-selection
+qualification with authoritative permission projection and an enforced
+per-case JSON schema. It scored 12/12 on a separate screen and 110/110
+on the complete independent qualification (96.6256% Wilson lower bound),
+including 66/66 direct eligible capability matches and 44/44 abstentions.
+All 122 distinct requests, request hashes, raw grades, eligibility
+snapshots and exact full-GPU deployment were independently rechecked.
+This tests one capability satisfying two explicit fields versus partial
+alternatives; it does not qualify unrestricted tool selection, argument
+generation, tool execution or live admission. There are now 29 scoped
+receipts covering 23/30 cells, leaving seven gaps.
