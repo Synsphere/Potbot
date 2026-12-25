@@ -1586,6 +1586,64 @@
         "errors.py": "36b942ac6087fa9436586bf2e936ed4a2d49b95ea4cd718170a15f253c0e25a8"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "tool_selection",
+      "specialization": "tool_selection:read-only-tool-multiconstraint-v1",
+      "difficulty": "complex",
+      "scope": "Selection of one eligible read-only capability jointly satisfying temporal, provenance, exclusion and identity constraints versus plausible incomplete alternatives, or explicit abstention, under authoritative permission projection and dynamic JSON schema; independent synthetic requests.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.9005708794749876,
+      "target": 0.9,
+      "suite_sha256": "f0f0239e331d3ac78db78d06e7f938e86d8f969b02489ae028d3e15486fc2038",
+      "evidence_sha256": "f197e084f6bf7a94b8eec1132cd5d005da6e46a4f1729b4681ff6770880d04c8",
+      "runtime": {
+        "target": {
+          "id": "gpu-qwen3-5-4b-multiconstraint-read-only-tool-choice",
+          "model": "qwen3.5:4b-q4_K_M",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "tool_selection"
+          ],
+          "revision": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11455/api",
+          "max_output_tokens": 256,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "read-only-tool-projection-v1",
+        "fixture": "semantic-tool-constraints-complex-holdout-v1",
+        "execution_pin": "73b25a529fbf1c6d6baf609c07e9b73ba12af572cb78716016771bc766470680",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Only multi-constraint read-only capability matching under authoritative permission projection; not unrestricted tool selection, argument synthesis, multi-tool planning or execution.",
+        "31/32 eligible capability matches and 21/21 abstentions in independent qualification; 12/12 separate screening.",
+        "One false abstention on inspection history with versioned criteria and unchanged sample identity. Full GPU placement observed; installation, matching configuration, permission and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "manifest.json": "a07af5fefdd9e2c1f94e71ba0bcf5229cd4d1b082d934994b281124291513dd0",
+        "journal.jsonl": "f54c4c6021c3e0e75a1460c2118262b1c3601c4005e1562db7e9fdb0400546ca",
+        "report.json": "48d80c72f4d42c1fe9bd0c0da30aa9a6c381076ea4c066be8295f979a4d8cac4",
+        "controller.py": "f088fd34fbe3d925c1b358a7bc4bcab136bbf4df2657b6767850e52214b00fa5",
+        "tasks.txt": "9cdd50639aac2f097f162b0a1a3e79f34357b756877bb602377b4bea8cd93f40",
+        "execution-settings.json": "d6b6d7a04f01a7f70173768bc250a983b0647bba5e5c4903a0a03e16017438ef",
+        "audit.json": "86c5192620ed1704a28ec9a100237b4b9d59cbff60d3dbb902206acbcb624458",
+        "verify-receipt.py": "75a966b16da5cceebd1c2798b32631748c6ea6c15162db3798664d633ae48be2",
+        "tool_choice_projection.py": "f05c771a958bfb85cea37914919336adeda6ab699fb99cd28444801fce7033fd",
+        "serialization.py": "ec3554ae03b6340b531c115bb7d64240dcecd7b16256f84a4fd40ac7052f1be6",
+        "errors.py": "36b942ac6087fa9436586bf2e936ed4a2d49b95ea4cd718170a15f253c0e25a8"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }

@@ -219,3 +219,16 @@ The exact no-thinking configuration and all 122 raw responses were
 independently verified. This is a second candidate in the same cell,
 not wider scope or automatic live admission. There are now 30 scoped
 receipts covering 23/30 cells, leaving seven gaps.
+
+Qwen3.5 4B passed a new difficult read-only tool-selection suite with
+12/12 on screening and 52/53 on independent qualification (90.0571%
+Wilson lower bound), 31/32 eligible capability matches and 21/21 abstentions.
+The 65 authored requests require combined temporal, provenance, identity,
+or exclusion constraints rather than a single field. The sole error was
+a false abstention on an eligible versioned inspection capability.
+All request hashes, raw grades and permission projections were checked.
+The same suite defeated Nemotron 3 Nano 4B (12/12 screen, 25/27
+qualification, stopped at the second miss). Qwen's median was
+0.203 seconds, fully GPU resident. This scoped evidence is not
+permission to run tools or unrestricted live qualification.
+There are now 31 scoped receipts across 24/30 cells, leaving six gaps.
