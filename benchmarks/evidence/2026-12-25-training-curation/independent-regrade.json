@@ -1,0 +1,53 @@
+{
+  "results": {
+    "run436": {
+      "all_screen_predictions_reproduced": true,
+      "errors": [
+        {
+          "actual": "holdout",
+          "expected": "review_required"
+        },
+        {
+          "actual": "eligible",
+          "expected": "exclude"
+        },
+        {
+          "actual": "exclude",
+          "expected": "eligible"
+        },
+        {
+          "actual": "exclude",
+          "expected": "eligible"
+        }
+      ],
+      "qualification_scored": 0,
+      "qualified": false,
+      "screen_passed": 8,
+      "screen_scored": 12,
+      "training_count": 72,
+      "weights_bytes": 21700
+    },
+    "run437": {
+      "all_screen_predictions_reproduced": true,
+      "errors": [
+        {
+          "actual": "review_required",
+          "expected": "holdout"
+        },
+        {
+          "actual": "eligible",
+          "expected": "review_required"
+        }
+      ],
+      "qualification_scored": 0,
+      "qualified": false,
+      "screen_passed": 10,
+      "screen_scored": 12,
+      "training_count": 132,
+      "weights_bytes": 34019
+    }
+  },
+  "same_holdout": true,
+  "scope": "bounded synthetic data curation triage, no qualification or live authority",
+  "unscored_holdout_count": 110
+}

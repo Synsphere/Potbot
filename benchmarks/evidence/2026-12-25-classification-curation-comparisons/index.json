@@ -1,0 +1,82 @@
+{
+  "run435-qwen9b-matched-easy-role-qualification": {
+    "model": "qwen3.5:9b-text-offload",
+    "artifact": "c288e603f3adb50d9312ce7a74b5ed0697b5319cb2b12bf266f25007e3147af4",
+    "scope": "Synthetic clear immediate-intent classification across ten roles; new 72 topic domain bank, 16 distinct authored request patterns per role, disjoint screen topics, near-duplicate rejection against previous known cases. Pattern reuse across qualification domains is disclosed; scope does not imply arbitrary ambiguous live requests or autonomous routing permission.",
+    "paired_regrade": {
+      "screen": {
+        "scored": 12,
+        "passed": 12,
+        "lower95": 0.7575059933447591
+      },
+      "qualification": {
+        "scored": 481,
+        "passed": 479,
+        "lower95": 0.9849677730985971
+      }
+    },
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "af1cb1b3d0897fb75e970c54ee2a40f39ae60819102c48893050a755043f1e31",
+        "gzip_sha256": "020a8b4ac7b408ed837a5325381657b038b0179ddf6ac6cab7dd7566023c4950",
+        "bytes": 229581
+      },
+      "journal.jsonl": {
+        "raw_sha256": "1481617872ee86396143a37b4e3bca37bb1ef7ad9c46af8eff54bd7a75c67e3e",
+        "gzip_sha256": "d016e1df1d52c73b5948d10f82401104f7408c4915a87e23de38d343c3861be6",
+        "bytes": 239241
+      },
+      "report.json": {
+        "raw_sha256": "08284dbc29599ac724ff86c0e1b82dff560812e7286c2cfa73ce9cc6e9f05ab4",
+        "gzip_sha256": "6676ef8734ac5b67e8315529291373cb01b5c881a6b1f52d194fa2bf362833c2",
+        "bytes": 2310
+      },
+      "controller.py": {
+        "raw_sha256": "d6a7e0505e894457a9d644bae8359d54083cc974069bf35fca5c63cd64c3f3c7",
+        "gzip_sha256": "d7578d170f4ad305ea15c196e12a6fd483dc572e01436b3be2b6a3bdddf7e05a",
+        "bytes": 5727
+      }
+    }
+  },
+  "run438-nemotron-curation-matched-medium": {
+    "model": "nemotron-3-nano:4b-q4_K_M",
+    "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+    "scope": "matched synthetic training-data curation triage; no retention or execution authority",
+    "paired_regrade": {
+      "screen": {
+        "scored": 12,
+        "passed": 11,
+        "lower95": 0.646120088858883
+      },
+      "qualification": {
+        "scored": 20,
+        "passed": 18,
+        "lower95": 0.6989663547715128
+      }
+    },
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "8d189b0f1888fe22fa5abcdb5bfee51df70c116fafcd1a427ae34a54d0a03533",
+        "gzip_sha256": "e241eb8b5ed30fe1a9a96db42e33cf758c60a15463ead266f6cb5bb4e0a8683a",
+        "bytes": 51326
+      },
+      "journal.jsonl": {
+        "raw_sha256": "99142d4b8e17e73b3562d8176aff6c826685e36aaa53b2210b7d7dffb95df32a",
+        "gzip_sha256": "636ce496210e1b266d33a5f1e18b4b528bddcdde402b9720a31a0dee3251a72d",
+        "bytes": 18344
+      },
+      "report.json": {
+        "raw_sha256": "6b11e2db1ee3948ca638451db1e6dd7352e4f9c6ac3bc157cc36f2d2eed668b8",
+        "gzip_sha256": "78039456fb042f45cf581155207befc5cd32f9550f038b89ecc828b2ec8709aa",
+        "bytes": 615
+      },
+      "controller.py": {
+        "raw_sha256": "586969ca41ceae5a17cf205f0f26935d3dc7499bae893d863e0bef37e3280f6e",
+        "gzip_sha256": "9ad98bbc2eaad6ee2eb88ea33eeff0b808caddc7d3fa8d6ceb6ec6cc5b418e1c",
+        "bytes": 7715
+      }
+    }
+  }
+}

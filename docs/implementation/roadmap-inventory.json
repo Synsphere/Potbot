@@ -38,6 +38,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "benchmarks/evidence/2026-12-25-classification-curation-comparisons/README.md",
+      "sha256": "e3f38c939b0c4045e5956fa724162d75b4153bad187d20aadaacb51dbafc9785",
+      "bytes": 2389,
+      "kind": "narrative_text",
+      "text_sha256": "e3f38c939b0c4045e5956fa724162d75b4153bad187d20aadaacb51dbafc9785",
+      "characters": 2389,
+      "lines": 22,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "benchmarks/evidence/2026-12-25-easy-adjudication/README.md",
       "sha256": "57688a39c641e171a975a2bfc8466b75a4c4251cdd6085511a6a1e5e3829c142",
       "bytes": 343,
@@ -38083,8 +38093,8 @@
     },
     {
       "path": ".github/workflows/qualification-pages.yml",
-      "sha256": "c090e41f980a8aa3b96765ee1a59815840e576403d69d1fdb5b9116de2e54884",
-      "bytes": 2259,
+      "sha256": "fe320cc0bf24ff34b9dfef799dea26c99a2cf890358ec2fd31eb98504820ff08",
+      "bytes": 2258,
       "kind": "narrative_text",
       "text_sha256": "fe320cc0bf24ff34b9dfef799dea26c99a2cf890358ec2fd31eb98504820ff08",
       "characters": 2258,
@@ -38412,7 +38422,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "fb203ff067c31814b6d51c956bf9bd191116a5d1d3c82d9a5a0e55f3058d5fdc",
+  "review_sha256": "683a8f000fa714e6178b1687f9d08590083cb6736fe6e89896731226b494126f",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -38849,6 +38859,30 @@
         "reasoning",
         "research",
         "tool-schema"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-classification-curation-comparisons/README.md",
+      "locator": "line:1-19",
+      "sha256": "b0987ccd4f865c021da0273d669ae2c00ef04f5d175078284255190d19a2a682",
+      "excerpt": "# Matched classification and curation comparisons\n\nThese synthetic test-only comparisons are retained as **negative qualification evidence**. No qualification r",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "benchmarks/evidence/2026-12-25-classification-curation-comparisons/README.md",
+      "locator": "line:20-22",
+      "sha256": "3d28dadbd6a323809a64fbf62a9c86587d1707f39a412d7d77475912f42d4bf7",
+      "excerpt": "## Actual music-project workloads\n\nThe public-safe aggregate records four direct-tool acceptance passes from real local inputs: typed StemLab metadata, release ",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "reasoning"
       ]
     },
     {

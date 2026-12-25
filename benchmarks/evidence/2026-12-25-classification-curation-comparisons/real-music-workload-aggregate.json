@@ -1,0 +1,61 @@
+{
+  "schema": "potbot.real-workload-acceptance.aggregate/v1",
+  "potbot_revision": "c9223dc8db882f03344dcf2c1486f2bf5b7dd744",
+  "scope": "Local actual operator-authorized music-project inputs; direct typed worker and deterministic extraction, not live model or sandboxed Cog qualification",
+  "workloads": [
+    {
+      "name": "master_metadata",
+      "status": "passed",
+      "stemlab_version": "1.18.1",
+      "worker_exit": 0,
+      "typed_response": true,
+      "independent_metadata_and_source_identity_verified": true,
+      "rejected_path_traversal": true,
+      "cpu_only": true
+    },
+    {
+      "name": "release_artifact_integrity",
+      "status": "passed",
+      "input_documents": 4,
+      "verified_extraction_segments": 3072,
+      "manifest_asset_count": 4,
+      "assets_verified_by_size_and_hash": 4,
+      "master_identity_matches_retained_analysis": true
+    },
+    {
+      "name": "retained_beat_clock_integrity",
+      "status": "passed",
+      "views": 2,
+      "event_rows_verified": 1649,
+      "downbeat_flags_verified": 421,
+      "clock_mappings_per_event": 2,
+      "artist_phase_approval": false,
+      "new_model_inference": false
+    },
+    {
+      "name": "public_release_page_reconciliation",
+      "status": "passed",
+      "http_status": 200,
+      "verified_text_segments": 16,
+      "title_match": true,
+      "release_date_match": true,
+      "presave_destination_match": true,
+      "anonymous_html_only": true,
+      "media_not_fetched": true
+    }
+  ],
+  "native_admission": {
+    "status": "blocked",
+    "reason": "No configured native Cog profile in live Windows service configuration or inspected managed WSL Potbot processes; no installed sealed StemLab operator executable detected. A pinned image, exact operation/profile, scoped route and grant must be verified before native dispatch.",
+    "live_services_listening": true,
+    "native_model_or_tool_job_dispatched": false
+  },
+  "side_effects": {
+    "source_modified": false,
+    "media_uploaded": false,
+    "publication_or_account_write": false,
+    "credentials_accessed": false,
+    "private_data_sent_to_external_model": false,
+    "public_html_get_count": 1
+  }
+}

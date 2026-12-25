@@ -1,0 +1,27 @@
+{
+  "files": {
+    "benchmarks/evidence/2026-12-25-training-curation/independent-regrade.json": "a1045fa8eb5a38620b946d4f3c2b6149d5901a103bac4a023955f95e36df3160",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/checkpoint.json.gz": "ced0656cb1c93e889ed4b99c39d1da0adb29529986140d44f303ea89ef351d3f",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/features.json.gz": "b84ade7a2b57e547303fc6b519be95466db437cdcc68af2fdd04c073238dc7c0",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/fresh-source.json.gz": "3217251c56dc9f23cb0168573e6c53b4d1d8d24473d91aa745dabb38ec2d473f",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/manifest.json.gz": "254650b4212826978233a756d37bf493fa1b7fc306352fc42ee0e0c408fd29f9",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/report.json.gz": "3a8f89f7993571e69d273d325140829f34b5d1acbbebe5efe80a8637a36e4afa",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/results.json.gz": "115e5cacbe911934ca666e988754f6a1b59e338c28abcc3168a7fd59123a1295",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/train-and-evaluate.py.gz": "2ec8d98319ffdb175c1031ed6b1dd7bc0dd9820b921c15a5d55b7cb9ece76281",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/train-source.json.gz": "4a75cc9ed6ae19af5f320537dc93c05dd69f36dd95d0f8be52594fefdd9d3ea4",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/training.json.gz": "589679ed8397bb3651d51f8d66c6d5e3472dd1ee76fc9c59d6c1d16f8f3ea8b5",
+    "benchmarks/evidence/2026-12-25-training-curation/run436/weights.npz.gz": "71354d5d7e5d9ea6829d104c280293b9d196af364653179afb0bf4a997acacee",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/checkpoint.json.gz": "e5c13a3ae6004243408b19210bacff5610ce4743f8c5508e01c1d9d112bbff5e",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/contrast.json.gz": "32d53d37fa31f9fb913ad6e4aa8679db08e62acb799ef16b2bd0ea2f421c8a78",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/features.json.gz": "abe321289811d8ec7165b62f430e44d2ae9b03f5575c5e8c9f745bd842826d17",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/fresh-source.json.gz": "3ae4e08c54a7ea617dc5b50f649fcfe7603777bd140ea5052327d73ce9a1ebdd",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/manifest.json.gz": "1bba633223d61148b8da958310341d25f53818209f202d6af4b336d6f3e16ef9",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/new-screen.json.gz": "af2fc5c9784b7b618ec9e618bdfa1068371933ca6c8ca76120488f68322b7a4f",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/report.json.gz": "ad52dda3f25eca7911edddd4c2fd2dab4bd1e56481e29504b4cc2bfa5d82d860",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/results.json.gz": "1e7c4487e532c7f3b0025fb0f789c674431becd16152ebf03eb3127787a493ea",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/train-and-evaluate.py.gz": "272931178b01d5c12cd49a590eebdc81fcb667937da6098297e6e0b218c6b499",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/train-source.json.gz": "55803ae4a73c93785feeea1160f2795169ebab4bb7c3d8d1afd478caf67bdfde",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/training.json.gz": "840986a5b5dec8eab09ab2839806a2110830c938de65ff79276f7e288f56038a",
+    "benchmarks/evidence/2026-12-25-training-curation/run437/weights.npz.gz": "a8a7205e65c569899b0917e3ba871080fdafe96cabd8cb4fe321a6f2a4bf802b"
+  }
+}
