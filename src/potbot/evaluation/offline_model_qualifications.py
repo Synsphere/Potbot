@@ -19,6 +19,30 @@ from typing import Any
 from potbot.domain.model_specialization import MODEL_ROLES
 
 SCHEMA = "potbot-offline-qualification-catalogue-v1"
+# Proposed audit-only specialities. Do not add these to MODEL_ROLES or the
+# live router without independent admission. Vision is owned by PixelCue.
+EXPANDED_AUDIT_ROLES = (
+    *MODEL_ROLES,
+    "free_text_synthesis",
+    "tool_invocation",
+    "browser_gui_operation",
+    "failure_recovery",
+    "context_memory_management",
+    "evidence_verification",
+    "workflow_decomposition",
+    "training_data_curation",
+    "ocr_text",
+    "ocr_spatial",
+    "object_detection",
+    "layout_understanding",
+    "semantic_vision",
+    "vision_grounded_action",
+    "document_understanding",
+    "audio_understanding",
+    "code_patch_generation",
+    "debugging",
+    "code_review",
+)
 POLICY = {"simple": (563, 0.99), "standard": (110, 0.95), "complex": (53, 0.90)}
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 REVISION = re.compile(r"[0-9a-f]{40}\Z")
@@ -183,14 +207,15 @@ def load_catalogue(path: Path | None = None) -> list[dict[str, Any]]:
     return validate_catalogue(json.loads(raw, object_pairs_hook=_unique))
 
 
-def coverage(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
+def coverage(rows: Sequence[dict[str, Any]], *, expanded: bool = False) -> dict[str, Any]:
     """Enumerate every specialization/difficulty, including absent deployments.
 
     A narrow qualification counts as evidence for that cell but never as an
     unrestricted role grant. No availability or routing checks are performed.
     """
+    roles = EXPANDED_AUDIT_ROLES if expanded else MODEL_ROLES
     cells = []
-    for role in MODEL_ROLES:
+    for role in roles:
         for difficulty, (horizon, target) in POLICY.items():
             matches = [
                 row for row in rows if row["role"] == role and row["difficulty"] == difficulty
@@ -223,7 +248,7 @@ def coverage(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     unmapped = [
         {"model": row["model"], "role": row["role"], "difficulty": row["difficulty"]}
         for row in rows
-        if row["role"] not in MODEL_ROLES
+        if row["role"] not in roles
     ]
     return {
         "cells": cells,
@@ -247,6 +272,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--coverage", action="store_true", help="List all role/difficulty cells and gaps"
     )
+    parser.add_argument(
+        "--expanded-coverage",
+        action="store_true",
+        help="List all 90 audit-only speciality/difficulty cells, including PixelCue",
+    )
     args = parser.parse_args(argv)
     try:
         rows = load_catalogue(args.catalogue)
@@ -259,7 +289,11 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "deployment_availability": "not_checked",
                 "live_admission": "separate_required",
                 "entries": rows,
-                **({"coverage": coverage(rows)} if args.coverage else {}),
+                **(
+                    {"coverage": coverage(rows, expanded=args.expanded_coverage)}
+                    if args.coverage or args.expanded_coverage
+                    else {}
+                ),
             },
             sort_keys=True,
         )

@@ -316,3 +316,23 @@ See [exact synthetic manifests, journals, retained failures and regrades](../../
 GPT-OSS 20B failed the initial difficult receipt holdout after 32/34 correct raw answers; both misses contained the correct receipts in reverse order. The fresh, independent cohort used an exact output-sort adapter preserving every value and duplicate. Screen 12/12; qualification 53/53 (93.2418% Wilson lower bound), raw 52/53. This is a narrow offline synthesis qualification for the exact native profile, not a live model grant. 38 scoped configurations now cover 31/33 original role cells. See [the retained raw and adapted scores](../../benchmarks/evidence/2026-12-25-receipt-sort-and-vision/).
 
 A separate controller-only typed exact-label preflight passed all 726 synthetic cases and 36 cases based on genuine PixelCue OCR observations with simulated receipts. The OCR engine itself did not qualify, nor did the Qwen 2B or 4B action model pilots (6/12 and 5/12). The deterministic preflight does not establish general natural-language grounding, observation authenticity, or live operation.
+
+## Medium typed receipt synthesis (25 December)
+
+GPT-OSS 20B completed a fresh 110-case independent medium holdout: screen 12/12 adapted (11/12 raw), qualification 110/110 adapted (106/110 raw), Wilson lower bound 96.6256%. The exact sorted receipt profile, native wire, all 122 raw/adapted responses and fixed test identity were independently verified. 39 scoped configurations cover 32/33 existing role cells; only simple classification remains. No live grant or generic synthesis qualification. [Retained evidence](../../benchmarks/evidence/2026-12-25-medium-synthesis-and-neural-ocr/).
+
+Qwen 4B difficult tool-argument simulation failed its screen (7/12, incorrectly abstaining on all five valid requests), no holdout or promotion. The stronger GPT-OSS candidate is queued separately.
+
+The proposed expanded 30-category audit matrix has 90 cells. PixelCue RapidOCR text and refined spatial each now pass all three difficulties, giving 38 covered cells including the 32 of 33 original text-model roles. Ten scoped vision configurations are preserved separately from live model roles. See the documented neural OCR holdout and exact evidence.
+The expanded audit-only coverage can be inspected using
+potbot offline-qualifications --expanded-coverage. It includes 30 categories
+and 90 difficulty cells, without adding new roles to the live router. The
+six qualified vision cells come from raw and refined PixelCue OCR evidence.
+
+The first trained recovery-cause classifier (500 authored synthetic training
+examples, 175405-byte numeric weights) scored 52/60 on a separate development
+phrase family. A second 800-example, 324377-byte checkpoint scored 60/60
+on a new development set but **did not qualify** on its fresh independent
+holdout (538/563 easy, 102/110 medium, 46/53 difficult). The full holdout is now
+retired from qualification, and the [raw training and failed evidence](../../benchmarks/evidence/2026-12-25-recovery-model-development/)
+is retained. Cause classification is not authority to retry a real action.

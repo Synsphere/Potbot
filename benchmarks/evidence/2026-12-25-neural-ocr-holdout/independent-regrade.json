@@ -1,0 +1,144 @@
+{
+  "scope": "fixed-horizon actual PixelCue CPU OCR; paired independently replayed geometric refinement; offline synthetic fixtures only",
+  "manifest_sha256": "4868acf0ca0b7586c1008f8c9ffbb34725b55776f491c556acf711029ff3c858",
+  "raw_identity_sha256": "403b220fe3076560b8fb0971069696317c1b567d5fc3c2c6b3568d28ec849adc",
+  "refined_identity_sha256": "96ab875f8530591c34ff3e1d0d24919c819eafb2ef19ce44565bb776043c3b1d",
+  "adapter_sha256": "e3bc9ff19fb1239a68f239be7570937afcb85610b388686f31cbd0264a85d590",
+  "verified_cases": 726,
+  "reports": {
+    "raw": {
+      "ocr": {
+        "tiers": [
+          {
+            "difficulty": "simple",
+            "cases": 563,
+            "observed": 563,
+            "passed": 563,
+            "wilson_lower_95": 0.9932230454196377,
+            "target": 0.99,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "standard",
+            "cases": 110,
+            "observed": 110,
+            "passed": 110,
+            "wilson_lower_95": 0.9662560647018357,
+            "target": 0.95,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "complex",
+            "cases": 53,
+            "observed": 53,
+            "passed": 53,
+            "wilson_lower_95": 0.932418011423458,
+            "target": 0.9,
+            "offline_gate_passed": true
+          }
+        ],
+        "evidence_sha256": "c82f0a2291bebeb5f815f6e0e9acc61a0764f091caf9d82d23cdc579a08f0e86"
+      },
+      "ocr_spatial": {
+        "tiers": [
+          {
+            "difficulty": "simple",
+            "cases": 563,
+            "observed": 563,
+            "passed": 295,
+            "wilson_lower_95": 0.48270209241818274,
+            "target": 0.99,
+            "offline_gate_passed": false
+          },
+          {
+            "difficulty": "standard",
+            "cases": 110,
+            "observed": 110,
+            "passed": 110,
+            "wilson_lower_95": 0.9662560647018357,
+            "target": 0.95,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "complex",
+            "cases": 53,
+            "observed": 53,
+            "passed": 24,
+            "wilson_lower_95": 0.3265757915292224,
+            "target": 0.9,
+            "offline_gate_passed": false
+          }
+        ],
+        "evidence_sha256": "c82f0a2291bebeb5f815f6e0e9acc61a0764f091caf9d82d23cdc579a08f0e86"
+      }
+    },
+    "refined": {
+      "ocr": {
+        "tiers": [
+          {
+            "difficulty": "simple",
+            "cases": 563,
+            "observed": 563,
+            "passed": 563,
+            "wilson_lower_95": 0.9932230454196377,
+            "target": 0.99,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "standard",
+            "cases": 110,
+            "observed": 110,
+            "passed": 110,
+            "wilson_lower_95": 0.9662560647018357,
+            "target": 0.95,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "complex",
+            "cases": 53,
+            "observed": 53,
+            "passed": 53,
+            "wilson_lower_95": 0.932418011423458,
+            "target": 0.9,
+            "offline_gate_passed": true
+          }
+        ],
+        "evidence_sha256": "9011fddd25583d5d3a77dc4c248ffe0aee70c74645385ea3f246acb0a84a9bd4"
+      },
+      "ocr_spatial": {
+        "tiers": [
+          {
+            "difficulty": "simple",
+            "cases": 563,
+            "observed": 563,
+            "passed": 563,
+            "wilson_lower_95": 0.9932230454196377,
+            "target": 0.99,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "standard",
+            "cases": 110,
+            "observed": 110,
+            "passed": 110,
+            "wilson_lower_95": 0.9662560647018357,
+            "target": 0.95,
+            "offline_gate_passed": true
+          },
+          {
+            "difficulty": "complex",
+            "cases": 53,
+            "observed": 53,
+            "passed": 53,
+            "wilson_lower_95": 0.932418011423458,
+            "target": 0.9,
+            "offline_gate_passed": true
+          }
+        ],
+        "evidence_sha256": "9011fddd25583d5d3a77dc4c248ffe0aee70c74645385ea3f246acb0a84a9bd4"
+      }
+    }
+  },
+  "live_admission": false,
+  "final_marker_reconciliation": "All 726 results and both final reports retained; final progress write used exclusive create and failed only after identity validation and report output. No inference repeated."
+}

@@ -247,3 +247,16 @@ def test_grounded_action_geometry_is_not_constant():
                 for row in observed["findings"]
             )
     assert len(centers) > 50
+
+
+def test_neural_score_kind_requires_explicit_pinned_profile(observation):
+    case, result, pin = observation
+    result["items"][0]["models"][0]["score_kind"] = "rapidocr_recognition_confidence"
+    assert not q.score_observation(case, result, pin, "ocr")
+    pin["configuration"] = {
+        "ocr_profile": "rapidocr",
+        "score_kind": "rapidocr_recognition_confidence",
+    }
+    assert q.score_observation(case, result, pin, "ocr")
+    pin["configuration"]["ocr_profile"] = "unknown"
+    assert not q.score_observation(case, result, pin, "ocr")

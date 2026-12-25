@@ -96,3 +96,22 @@ a model qualification or proof of real browser operation: OCR itself scored
 26/36 on baseline weights and 18/36 on tessdata_best, and text candidates
 scored 6/12 (Qwen 2B) and 5/12 (Qwen 4B) on the development action pilot.
 Retain the independent [evidence bundle](../../benchmarks/evidence/2026-12-25-receipt-sort-and-vision/).
+
+## Neural OCR development profile
+
+The companion PixelCue patch provides explicit CPU rapidocr and rapidocr-tight
+profiles with pinned PP-OCRv6 model files, preserving the default Tesseract engine.
+The Potbot benchmark-only --ocr-profile rapidocr or rapidocr-tight option selects
+the corresponding profile with downloads explicitly disabled. Neural recognition
+confidence is distinguished from Tesseract confidence; the sealed live tool schema
+and request authority are unchanged.
+
+The paired exploratory 36-image pilot measured 36/36 text recognition and 20/36
+raw spatial matches. A conservative foreground refinement on uniform backgrounds
+improved this development spatial cohort to 36/36 without changing labels or
+confidence. These are development scores, not qualification. An independent
+supported-runtime 726-image holdout is tracked separately.
+
+## Independent fixed-horizon neural OCR qualification
+
+The supported Python 3.13 CPU RapidOCR PP-OCRv6 candidate completed all 726 fresh controlled alphanumeric fixtures: raw text 563/563 easy, 110/110 medium, 53/53 difficult. Raw spatial was 295/563, 110/110, 24/53. The fixed, separately developed uniform-border foreground adapter was replayed on the entire independent cohort, preserving text and confidence and achieving 563/563, 110/110, 53/53 spatial matches. Both raw and adapted observations (all 1452 exact receipts), fixture manifest and independent regrade are retained in [the evidence bundle](../../benchmarks/evidence/2026-12-25-neural-ocr-holdout/). The Wilson gates are met for all six text/refined spatial cells; raw medium spatial and all raw text cells also qualify. No general scene understanding or live UI admission is inferred.

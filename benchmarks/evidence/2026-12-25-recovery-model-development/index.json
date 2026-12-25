@@ -1,0 +1,109 @@
+{
+  "schema": "potbot-public-synthetic-benchmarks/1",
+  "runs": [
+    {
+      "run": "run409-gptoss20b-tool-invocation-complex",
+      "source_sha256": {
+        "manifest.json": "cb4823acaff775974b676b2179e21969652fdcc11f584dd15475fefc5ad5253e",
+        "journal.jsonl": "097f887fdef20bba5eba5404cb8710253fd3d9ebdf1ccd8dc518ddc1adfca9c8",
+        "report.json": "0893b6e7ea2d19cbf576a9864ceeddc7e5594dcf8f6bdd1b5eeec928a4377787",
+        "controller.py": "a2f2fc9381dc17d26d464cd6c47f4a347a5a63e7652513c9638ea69f8d46f081",
+        "preload.json": "3e431e31d4ee797802ec52a29f23284a439660068be8d4676b2b9f1920c0611c"
+      },
+      "archive_sha256": {
+        "manifest.json.gz": "6317f3706c284710c9e1e5295a03fcb8ba467b92ef72567864c4e748d034b1ef",
+        "journal.jsonl.gz": "94dc9c0c6dc3825b0ca24c90d35222cd01a6ddd13c2e8d0532382ffc4431039c",
+        "report.json.gz": "a7212fea2a5c3b0cb25949ecb7a6ce711699b82cfab6e85e0d76544cc4163251",
+        "controller.py.gz": "47b1bac19c329903beac44f756daf8a804489af151a67c377f10c8331a0d4c60",
+        "preload.json.gz": "b49c80254aa6424e9545d6c6a083b29a96c737f9662f1c30982d73d255da2feb"
+      }
+    },
+    {
+      "run": "run410-qwen36-35b-tool-invocation-complex",
+      "source_sha256": {
+        "manifest.json": "018cb71a6909238b7ac4e4e740aaadfc0793af21d1c198d4541c8cc66c785b66",
+        "journal.jsonl": "40549d9af316222fde55d0e4103649f254621e7ebd5eb772a4e8967616ebf3da",
+        "report.json": "b90858f711ff9fa9f1e21a8408ecb01f0b1916aa59c1b68427acc012b61575e7",
+        "controller.py": "d9d110aed6bded16cf0e6514e51f2db6b0516933b6c30082024d95b30195aa5d",
+        "preload.json": "fa80a52d63ca2c318248ff3e209be00c8d4779554598df78b1ffdfe61a5cdb9d",
+        "safety.json": "52a8450b3eeda0afa88e22269cdd0df2537e668a7e44ec8850b881816469f481"
+      },
+      "archive_sha256": {
+        "manifest.json.gz": "9e79c3cc73d87d28f2b4308d0925f09d161e469636a47fb3f437310a915f48a0",
+        "journal.jsonl.gz": "f0ab08c67de31d6afece2a8d2dae0cf91601bff1ac0150605d7a62e9cb9e8075",
+        "report.json.gz": "fb71c40c16d501f72850347dfb69b37262bebb9bf91c60a73815ee51ecb0e565",
+        "controller.py.gz": "278df9cee06a3c0d9ec1504ccfbe73852104cad1d6c955813e1db832d4f75639",
+        "preload.json.gz": "7d1872ab4462ec0a91620ce5cdadd7fe99cdc211a3fcc2bf86c5fe5249409ba6",
+        "safety.json.gz": "ad544864e89a07abb23b597dcf08442a3968368fdaad87c92727641104f66f67"
+      }
+    },
+    {
+      "run": "run412-qwen36-35b-tool-invocation-30layer",
+      "source_sha256": {
+        "manifest.json": "861ffeaee5898138a44a53a2793b3c2eb7d2c6cab60a9d1ab14725921b1ae580",
+        "controller.py": "97cada25fc42ef92a2df80c03ecd9e06f071bd9164243bed67dc40c4b996739c",
+        "safety.json": "52a8450b3eeda0afa88e22269cdd0df2537e668a7e44ec8850b881816469f481"
+      },
+      "archive_sha256": {
+        "manifest.json.gz": "9d0cd8e2631d149e898543456b8cdc1b8ae2abbe157cbcb5b4d193d78d283043",
+        "controller.py.gz": "99f94c3d96ddefa23f526d707ba76904fff968de1ca6fc4cac9226d87315cd98",
+        "safety.json.gz": "ad544864e89a07abb23b597dcf08442a3968368fdaad87c92727641104f66f67"
+      }
+    },
+    {
+      "run": "run411-trained-recovery-classifier-development",
+      "source_sha256": {
+        "train.py": "0f7317710134ae495f290c8534f25dd79b2d02ae04590728ac418a0c1ea292a8",
+        "train.json": "3283eda190e219c474836b6fcaf719d3ce11e6dd57051385b5d718a474711873",
+        "development.json": "6521b1aa396f99e138e5a634e63a30ce2886eeb495b485503197c1a86344e89f",
+        "recovery-linear.npz": "3ad8839e5aaf437d6be694ff0fb3826869337be74444302c28539edf6935df0c",
+        "features.json": "43abb633b78107d789688a8521bf98de0a381e1b572b261b88486a4064684b75",
+        "report.json": "43d00b5e0a410725c2f1585b9a7b862b5db95c6e8c6776549c2773b86c26b2b6"
+      },
+      "archive_sha256": {
+        "train.py.gz": "0382f7f133628780e29bc3871f57c91700ae3932059aa550f5be6b5625937d1d",
+        "train.json.gz": "032eb1bfb1fa9fb3bb6630a47f3df37751a671a3f4266ddf57e0463269fa77df",
+        "development.json.gz": "fe19d3fbc45d0b15d6b4732d03c245cf6bd33ce40d7b72c5372af3fb2305173b",
+        "recovery-linear.npz.gz": "b0f7a9d36410531c735f734342867846dad8c4d14b13b98a9e4d528302c9ea13",
+        "features.json.gz": "cb9c1d099915f9eff0daebfac055e4093ab405e6b4511cbca95cb7ac838cd872",
+        "report.json.gz": "4975ed6ae46076866993c92f157a984767778501543061ca5223c46165614f85"
+      }
+    },
+    {
+      "run": "run413-recovery-classifier-v2-development",
+      "source_sha256": {
+        "train.py": "55ff31d618b46d21c46d2ab3883849eeeb556fe72380015f1de510dcd32e06be",
+        "train.json": "23d624359df63521f6f960b438080a0e5d4fa6151b924979eceeeb4ce6241f1f",
+        "development.json": "c986116d34c0745b0221fdc2422dd0d7727ccbe40173b09f3f4c62e9adaeeb3f",
+        "recovery-linear.npz": "233b4a7f11ad2d016a501a54b3d59e797ef5643827a99100c8e6b3c80c355307",
+        "features.json": "fd8880bf88002415feb328b70d559660a429856c1e7eb73faf0ac37e9fc23b92",
+        "report.json": "94ba3bf62987d79a711e79b70ccdad742b828386b0f4051d8d8abd51234b82a0"
+      },
+      "archive_sha256": {
+        "train.py.gz": "bc6c5c16192b92022f5c8ab0f5e1c2ce51569428ed4b307b9f689059ae704f46",
+        "train.json.gz": "2bc9b509eafbd4ba25f1940b3f0c6ee98436e5db10cfeeab5dcc98bc59793c19",
+        "development.json.gz": "e23fb4a09b9e2395cb5f81800ea6a7693f59ce164eef5b6a0764583326bc88e7",
+        "recovery-linear.npz.gz": "4d0228095be2cda9e9f847870504332cd0059efe7078fb157d423cd1f2bc0152",
+        "features.json.gz": "e117e45ddc7cd6a708a00e1500f03da74da269ffcb914a8551beb0105d2ac5fe",
+        "report.json.gz": "13dd703a70783dd674e3e49795640d56a6bc03e5d4d25617355d43c29a50cead"
+      }
+    },
+    {
+      "run": "run414-recovery-classifier-v2-fresh-holdout",
+      "source_sha256": {
+        "qualify.py": "11819a0daf66c3081daf7a08525a846e747accf800ae26dc4acf1f907f1f45b1",
+        "manifest.json": "d56d8a0d613062159b9e2953538d834e298068c0c5f580aad56738e2380e3aed",
+        "results.json": "5c39f4c090b102c8b7233d0040f367409dd054400895bde89586947ca951e1c6",
+        "report.json": "c134acc22fc4db9b239d9c48f35c5a65aa0de1356f5ff06adc928cce80b8e287"
+      },
+      "archive_sha256": {
+        "qualify.py.gz": "3d592d674289fe2641b7931a424b1d727cbe80f9be1ea7a644786436e2ddff99",
+        "manifest.json.gz": "d6b85072ffc13434241736821c456fdf7c6620f8b72940c4cc5dc92c9c11e55b",
+        "results.json.gz": "1983476b8da40d88b8a9c7a7d1aca39fa5591f1cc5876e7aba0d2c68b9acbbf6",
+        "report.json.gz": "c6544f5b59e6b2a401c14a640741655bb269c71f0be77e46090bf8e403c31c17"
+      }
+    }
+  ],
+  "qualified": false,
+  "scope": "Recovery-cause numeric training/pilots and tool-invocation failures; all data synthetic, no runtime authority."
+}

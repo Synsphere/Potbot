@@ -248,3 +248,15 @@ def test_pixelcue_download_default_reaches_native_api(tmp_path, monkeypatch, opt
 def test_pixelcue_download_option_requires_boolean(option):
     with pytest.raises(ValueError):
         validate_request(request(allow_downloads=option))
+
+
+def test_neural_compact_receipt_never_enters_live_schema():
+    value = report_fixture()
+    model = value["items"][0]["analysis"]["models"][0]
+    model["name"] = "ocr"
+    model["result"] = {"words": [{"text": "ABC", "confidence": 99, "box_xywh": [0, 0, 10, 10]}]}
+    model["score_kind"] = "rapidocr_recognition_confidence"
+    with pytest.raises(ValueError, match="benchmark-only"):
+        compact_result(value)
+    result = compact_result(value, benchmark_neural_ocr=True)
+    assert result["items"][0]["models"][0]["score_kind"] == "rapidocr_recognition_confidence"

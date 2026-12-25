@@ -193,6 +193,15 @@ def score_observation(case: dict[str, Any], result: Any, pin: dict[str, Any], la
         expected_kind = (
             "tesseract_confidence_divided_by_100" if profile == "ocr" else "detector_score"
         )
+        if profile == "ocr":
+            config = pin.get("configuration", {})
+            backend = config.get("ocr_profile", "document")
+            if backend not in {"document", "screen", "rapidocr", "rapidocr-tight"}:
+                return False
+            if backend in {"rapidocr", "rapidocr-tight"}:
+                expected_kind = "rapidocr_recognition_confidence"
+                if config.get("score_kind") != expected_kind:
+                    return False
         if (
             model["profile"] != profile
             or model["status"] != "completed"
@@ -290,6 +299,7 @@ def run(
     revision: str,
     version: str,
     models: Path,
+    ocr_profile: str = "document",
 ) -> None:
     """Run the actual existing CPU/offline PixelCue worker entry point on synthetic images."""
     suite_path = root / "suite.json"
@@ -308,6 +318,12 @@ def run(
         "max_edge": 1024,
         "profile": "ocr",
     }
+    if ocr_profile not in {"document", "rapidocr", "rapidocr-tight"}:
+        raise ValueError("Unknown offline OCR profile")
+    options = {}
+    if ocr_profile != "document":
+        config.update(ocr_profile=ocr_profile, score_kind="rapidocr_recognition_confidence")
+        options["benchmark_ocr_profile"] = ocr_profile
     pin = identity(artifacts, profile="ocr", revision=revision, version=version, config=config)
     output.mkdir(parents=True, exist_ok=False)
     save(output / "identity.json", pin)
@@ -334,6 +350,7 @@ def run(
             },
             home=root,
             models_dir=models,
+            **options,
         )
         # Keep raw compact worker output; scorer does not modify it.
         save(output / f"{case['id']}.json", result)
@@ -586,6 +603,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     runner.add_argument("--revision", required=True)
     runner.add_argument("--pixelcue-version", required=True)
     runner.add_argument("--models-dir", required=True, type=Path)
+    runner.add_argument(
+        "--ocr-profile", choices=("document", "rapidocr", "rapidocr-tight"), default="document"
+    )
     action_gen = sub.add_parser("generate-actions")
     action_gen.add_argument("manifest", type=Path)
     action_gen.add_argument("--seed", required=True)
@@ -619,6 +639,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             revision=args.revision,
             version=args.pixelcue_version,
             models=args.models_dir,
+            ocr_profile=args.ocr_profile,
         )
     return 0
 

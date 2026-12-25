@@ -1,0 +1,60 @@
+{
+  "schema": "potbot-neural-ocr-holdout-v1",
+  "artifacts": {
+    "suite.json.gz": {
+      "original_sha256": "4868acf0ca0b7586c1008f8c9ffbb34725b55776f491c556acf711029ff3c858",
+      "archive_sha256": "55e2f1c9788971ba0ff85bc27dcb277ff59d4e524005e00fc1a8340f2fe87969"
+    },
+    "raw-identity.json.gz": {
+      "original_sha256": "403b220fe3076560b8fb0971069696317c1b567d5fc3c2c6b3568d28ec849adc",
+      "archive_sha256": "e9d29bc11e3b4273ea185c12db9fdae38c8302bf6a3a31c435c0661ce9a10bef"
+    },
+    "raw-ocr-report.json.gz": {
+      "original_sha256": "d72ca6c5116395349a5b684b0bc854b40d7ab544c994ccc442c9b5c29c0bb6c0",
+      "archive_sha256": "8d36f53a3457c2d97832f9aacf0d21897dd3e59c5fd372db9ee626597ce87c0a"
+    },
+    "raw-ocr_spatial-report.json.gz": {
+      "original_sha256": "209bb2e48d01cec12dbbd37cf396a2de5d6241fa4aab0491b71eb802246a2808",
+      "archive_sha256": "28da7887ea6a03235609fcb246438831c669936b1b0752eff09ad15f01dd9056"
+    },
+    "raw-observations.jsonl.gz": {
+      "original_sha256": "9bf09e530c9fffdf2d7da13141e6dcee83061c244992083eb9ae4da3ea5ba87c",
+      "archive_sha256": "03be00efd8f9daa160dbd6355a9a582b582625474811028b5dca19a44a60a8d7"
+    },
+    "refined-identity.json.gz": {
+      "original_sha256": "96ab875f8530591c34ff3e1d0d24919c819eafb2ef19ce44565bb776043c3b1d",
+      "archive_sha256": "3fa5ce6c273dd1e16ac1dcbcba6fe49352ead6a1a3944f10543caaa20ba079bb"
+    },
+    "refined-ocr-report.json.gz": {
+      "original_sha256": "0e1ad05c01c50149252c9a8c0dc1792ef9b0c71fb5326da58c84115f99d62cf2",
+      "archive_sha256": "4204c998743e182eedeb2cdbe3d5f9500d9d05af94a8e1904562dc9867f88b7d"
+    },
+    "refined-ocr_spatial-report.json.gz": {
+      "original_sha256": "8c21ab06286ff7fcb27e8e4f6ee6e9d877d2475ee1a46b8bddacffd31bbe8562",
+      "archive_sha256": "5b4b1474aec67c30524be00584f1f1e427bc6f2c0a25ca072d4880bbd2387ab5"
+    },
+    "refined-observations.jsonl.gz": {
+      "original_sha256": "28236c51f05d7f7894b2d83c958a6c2492993c05a51fbdefbabe4120108997e4",
+      "archive_sha256": "880ef1ef976cc4eab138312223ca0840ad2cc167d28c38ec66a06ced4be7d8ed"
+    },
+    "foreground_geometry.py.gz": {
+      "original_sha256": "e3bc9ff19fb1239a68f239be7570937afcb85610b388686f31cbd0264a85d590",
+      "archive_sha256": "7b7563a1f040aa6ca9ea0393aa91d70769b68872c8044e443579e89bf90cf36e"
+    },
+    "raw-controller.py.gz": {
+      "original_sha256": "452a3236a6ad62b22ee5531918e246f78ae3b2e8502876569e420853b3a19474",
+      "archive_sha256": "aca5f31d615aeaf56ea14a3e6e182c5a2c7ef45a4448673b772e40668a1df518"
+    },
+    "refinement-controller.py.gz": {
+      "original_sha256": "a56a537c8d9288105e22683f5cae8a4cd19be202a182eb0f27075e752143e9fb",
+      "archive_sha256": "f13a7209b0e6f93911689645b3827bb41475f169070ca168a0a4caa1175737b7"
+    },
+    "independent-regrade.py.gz": {
+      "original_sha256": "96e971acfa9950413d969439624568e830c0f8e5f783483c18eb2ee11e6e5ab3",
+      "archive_sha256": "1d40a66dded760ce1ed9540fa9c2d8735cdda093db70d865b5962205405e8a79"
+    }
+  },
+  "source_seed": "rapidocr-ppocrv6-independent-qualification-20261225-1714-v1",
+  "scope": "fixed-horizon actual PixelCue CPU OCR; paired independently replayed geometric refinement; offline synthetic fixtures only",
+  "raw_and_refined_observations": 1452
+}

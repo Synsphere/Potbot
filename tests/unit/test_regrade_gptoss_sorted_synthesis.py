@@ -29,3 +29,19 @@ def test_native_retained_receipt_order_adapter_is_independently_qualified():
     rows[1]["normalized"] = "{}"
     with pytest.raises(ValueError, match="Independent raw/adapted score"):
         regrade(manifest, ("\n".join(json.dumps(x) for x in rows) + "\n").encode())
+
+
+def test_full_medium_retained_receipts_uses_110_case_gate():
+    evidence = (
+        ROOT
+        / "benchmarks/evidence/2026-12-25-medium-synthesis-and-neural-ocr/run403-gptoss20b-sorted-receipt-fresh-standard-synthesis"
+    )
+    manifest = gzip.decompress((evidence / "manifest.json.gz").read_bytes())
+    journal = gzip.decompress((evidence / "journal.jsonl.gz").read_bytes())
+    result = regrade(manifest, journal)
+    assert result["qualification"]["offline_qualified"]
+    assert result["qualification"]["passed"] == 110
+    assert result["qualification"]["raw_passed"] == 106
+    assert not regrade(manifest, b"\n".join(journal.splitlines()[:-2]) + b"\n")["qualification"][
+        "offline_qualified"
+    ]

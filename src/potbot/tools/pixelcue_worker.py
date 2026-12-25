@@ -100,7 +100,7 @@ def _findings(receipt: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
     return findings, int(data.get("total_detections", len(source)))
 
 
-def compact_result(report: dict[str, Any]) -> dict[str, Any]:
+def compact_result(report: dict[str, Any], *, benchmark_neural_ocr: bool = False) -> dict[str, Any]:
     """A bounded observation, not the raw measurements/embeddings or new authority."""
     items = []
     for item in report["items"]:
@@ -109,6 +109,16 @@ def compact_result(report: dict[str, Any]) -> dict[str, Any]:
         analysis = item["analysis"]
         models = []
         for receipt in analysis["models"]:
+            neural = receipt.get("score_kind") == "rapidocr_recognition_confidence"
+            if neural and (not benchmark_neural_ocr or receipt["name"] != "ocr"):
+                raise ValueError("Neural OCR is benchmark-only; live schema unchanged")
+            if (
+                benchmark_neural_ocr
+                and receipt["name"] == "ocr"
+                and receipt["status"] == "completed"
+                and not neural
+            ):
+                raise ValueError("Expected explicitly selected neural OCR confidence")
             findings, total = _findings(receipt) if receipt["status"] == "completed" else ([], 0)
             models.append(
                 {
@@ -124,7 +134,9 @@ def compact_result(report: dict[str, Any]) -> dict[str, Any]:
                     "findings": findings,
                     "total_findings": total,
                     "truncated": total > len(findings),
-                    "score_kind": "tesseract_confidence_divided_by_100"
+                    "score_kind": "rapidocr_recognition_confidence"
+                    if neural
+                    else "tesseract_confidence_divided_by_100"
                     if receipt["name"] == "ocr"
                     else "classifier_softmax"
                     if receipt["name"] == "mobilenet"
@@ -180,8 +192,17 @@ def encode_result(value: dict[str, Any]) -> bytes:
         selected["truncated"] = True
 
 
-def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> dict[str, Any]:
+def execute_request(
+    value: dict[str, Any], *, home: Path, models_dir: Path, benchmark_ocr_profile: str | None = None
+) -> dict[str, Any]:
     value = validate_request(value)
+    if benchmark_ocr_profile is not None and (
+        benchmark_ocr_profile not in {"rapidocr", "rapidocr-tight"}
+        or value["models"] != ["ocr"]
+        or value.get("allow_downloads") is not False
+    ):
+        raise ValueError("Neural OCR requires explicit offline OCR-only benchmark scope")
+    options = {} if benchmark_ocr_profile is None else {"ocr_profile": benchmark_ocr_profile}
     path = _source(home, value["path"])
     analyse_media = import_module("pixelcue.media_analysis").analyse_media
 
@@ -195,8 +216,9 @@ def execute_request(value: dict[str, Any], *, home: Path, models_dir: Path) -> d
             device="cpu",
             max_frames=value["max_frames"],
             max_edge=value["max_edge"],
+            **options,
         )
-    return compact_result(report)
+    return compact_result(report, benchmark_neural_ocr=benchmark_ocr_profile is not None)
 
 
 def _unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:

@@ -16,6 +16,11 @@ from scripts.regrade_home_synthesis import digest, read, require, unique, wire
 
 ARTIFACT = "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
 SUITE = "home-browser-evidence-synthesis-fresh-401-v1-complex+typed-explicit-scope+native-json-schema+receipt-sort-v1"
+STANDARD_SUITE = "home-browser-evidence-synthesis-fresh-403-v1-standard+typed-explicit-scope+native-json-schema+receipt-sort-v1"
+COHORTS = {
+    SUITE: ("complex", 9258107, 14672501, 53, 52),
+    STANDARD_SUITE: ("standard", 9258137, 14672531, 110, 109),
+}
 PROFILE = {
     "num_ctx": 4096,
     "num_thread": 2,
@@ -31,25 +36,27 @@ PROFILE = {
 def regrade(manifest_bytes: bytes, journal_bytes: bytes) -> dict:
     manifest = json.loads(manifest_bytes, object_pairs_hook=unique)
     require(
-        manifest["suite"] == SUITE
+        manifest["suite"] in COHORTS
         and manifest["model"] == "gpt-oss:20b"
         and manifest["artifact"] == ARTIFACT
         and manifest["profile"] == PROFILE,
         "Pinned profile",
     )
+    suite = manifest["suite"]
+    difficulty, screen_seed, qualifier_seed, horizon, minimum = COHORTS[suite]
     cases = [
         c
-        for split, seed in (("screen", 9258107), ("qualification", 14672501))
-        for c in stage_cases(split=split, difficulty="complex", seed_base=seed)
+        for split, seed in (("screen", screen_seed), ("qualification", qualifier_seed))
+        for c in stage_cases(split=split, difficulty=difficulty, seed_base=seed)
     ]
     old = {
         c.id
         for split in ("screen", "qualification")
-        for c in stage_cases(split=split, difficulty="complex")
+        for c in stage_cases(split=split, difficulty=difficulty)
     }
     require(
-        len(cases) == 65
-        and len({c.id for c in cases}) == 65
+        len(cases) == horizon + 12
+        and len({c.id for c in cases}) == horizon + 12
         and not old.intersection(c.id for c in cases),
         "Independent distinct cohort required",
     )
@@ -59,7 +66,9 @@ def regrade(manifest_bytes: bytes, journal_bytes: bytes) -> dict:
     require(manifest["cases"] == expected, "Fixture/wire does not match source")
     require(journal_bytes.endswith(b"\n"), "Partial journal tail")
     rows = [json.loads(line, object_pairs_hook=unique) for line in journal_bytes.splitlines()]
-    require(len(rows) % 2 == 0 and len(rows) <= 130, "Incomplete or duplicate dispatch")
+    require(
+        len(rows) % 2 == 0 and len(rows) <= 2 * (horizon + 12), "Incomplete or duplicate dispatch"
+    )
     counts = {"screen": [0, 0, 0], "qualification": [0, 0, 0]}
     last = 0.0
     for i, (dispatch, terminal) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
@@ -106,7 +115,7 @@ def regrade(manifest_bytes: bytes, journal_bytes: bytes) -> dict:
     n, raw, adapted = counts["qualification"]
     lower = _wilson_lower(adapted, n) if n else None
     return {
-        "suite": SUITE,
+        "suite": suite,
         "model": "gpt-oss:20b",
         "artifact": ARTIFACT,
         "profile": PROFILE,
@@ -119,8 +128,8 @@ def regrade(manifest_bytes: bytes, journal_bytes: bytes) -> dict:
             "lower_95": lower,
             "offline_qualified": screen_n == 12
             and screen_adapted >= 11
-            and n == 53
-            and adapted >= 52,
+            and n == horizon
+            and adapted >= minimum,
         },
         "source_sha256": {"manifest": digest(manifest_bytes), "journal": digest(journal_bytes)},
     }

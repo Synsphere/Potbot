@@ -1,0 +1,32 @@
+{
+  "suite": "home-browser-evidence-synthesis-fresh-403-v1-standard+typed-explicit-scope+native-json-schema+receipt-sort-v1",
+  "model": "gpt-oss:20b",
+  "artifact": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "profile": {
+    "num_ctx": 4096,
+    "num_thread": 2,
+    "num_gpu": 6,
+    "think": "low",
+    "seed": 839,
+    "max_output_tokens": 2048,
+    "minimum_vram_fraction": 0.08,
+    "native_api": true
+  },
+  "adapter": "receipt-synthesis-sort-v1",
+  "screen": {
+    "scored": 12,
+    "raw_passed": 11,
+    "passed": 12
+  },
+  "qualification": {
+    "scored": 110,
+    "raw_passed": 106,
+    "passed": 110,
+    "lower_95": 0.9662560647018374,
+    "offline_qualified": true
+  },
+  "source_sha256": {
+    "manifest": "0cfcf90c0635e44cfb606eed1a9a00c475799c8c156b5d9bae81662956406ebf",
+    "journal": "80cdc8780bea32c6d630de9e4898ecbf34862d1c64dcf186149bfd8e6acb09d2"
+  }
+}
