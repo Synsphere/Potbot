@@ -1760,6 +1760,80 @@
         "holdout-report.json": "216462f3251f016ce43ebc5ab17ce24ec3b2d0d7bc9ea1377241783003d1803a"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "gemma4:e4b-text-offload",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4"
+      },
+      "role": "adjudication",
+      "specialization": "adjudication:2-way:keyed-choice-json-packet-v1",
+      "difficulty": "standard",
+      "scope": "Adjudicate two competing untrusted candidate option IDs by independently solving an evidence-bound synthetic question with three uniquely namespaced answer IDs and strict JSON; both candidate answers are wrong in half of the frozen tasks.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206696,
+      "target": 0.95,
+      "suite_sha256": "cefb17dbea9fe77b6d5d19d0b93161cff9bd5755c517338d520fe0f307575f5f",
+      "evidence_sha256": "4df32b98c723ca69b60231c97f4056f57d90eefa4f1696c789dff6537bf93d1c",
+      "runtime": {
+        "target": {
+          "id": "gemma-e4b-keyed-choice-adjudication",
+          "model": "gemma4:e4b-text-offload",
+          "backend": "loopback_ollama_v1",
+          "roles": [
+            "judge"
+          ],
+          "revision": "sha256:a80149125009c64fea34d0d26dcc075254550db37dcd28761f6c2a2bb59e88f4",
+          "provider": null,
+          "base_url": "http://127.0.0.1:11453/api",
+          "max_output_tokens": 2048,
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "keyed-choice-json-packet-v1",
+        "fixture": "keyed-adjudication-medium-v1",
+        "execution_pin": "0a4110a4f0e2c33730e052a295dbde9dcdfa586707e03cea664a608b66ae1b1d",
+        "width": 2,
+        "join_profile": "keyed-choice-json-packet-v1"
+      },
+      "limitations": [
+        "Only the exact width-two keyed choice contract, not unrestricted adjudication, any qualified constituent branch combination, external actions, or wider forks.",
+        "Independent 12/12 screen and 109/110 complete holdout; exact raw JSON grammar, system prompt, sampler and model identity required.",
+        "Mixed CPU/GPU measured 20 GPU layers; live deployment, resource admission and authorization separate."
+      ],
+      "source_sha256": {
+        "comparison.json": "3f2f4d2f1ee3857f5a71c18b5f30bfa94f36087476df7103aa4b90bafea2faaa",
+        "run346-nemotron-keyed-medium-adjudication-holdout/audit.json": "ce1314f84e95237f0c8258d51c2be846cf540ae56dd8e5d7f41ffb84e7325261",
+        "run346-nemotron-keyed-medium-adjudication-holdout/authored-cases.txt": "f9608cf6430d6cddcd7e9c20d0fcaa1052d1630fd7a51694ebb4589d30d38c73",
+        "run346-nemotron-keyed-medium-adjudication-holdout/controller.py.txt": "556907466cda1cec2f62c35dcff9b981b42b19e6bd7381c05791bc1b74e42943",
+        "run346-nemotron-keyed-medium-adjudication-holdout/controller.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run346-nemotron-keyed-medium-adjudication-holdout/journal.jsonl": "1418522f3b57fd1238a7f7b1d22ef8f20fecac50057765bfbb0a3753b9508e14",
+        "run346-nemotron-keyed-medium-adjudication-holdout/manifest.json": "c3e6d47819699c64312c9dd812399a3392a391dfe9344cb6aaed4baf96e47b03",
+        "run346-nemotron-keyed-medium-adjudication-holdout/paired-source-manifest.json": "b41e08f395e4ed79b817e1963dfe4eb6d0fae55369709385c43dfdd565c5e6bd",
+        "run346-nemotron-keyed-medium-adjudication-holdout/report.json": "87923c222b7cd9bd9f9c0033aefc69307f91306d92aad9dd1f2ae2d3ce42dcfa",
+        "run346-nemotron-keyed-medium-adjudication-holdout/watchdog.stdout.log": "72baa39beef8a99fab5e54b119c00fb47a2115f58b8eaf0c99f0c8818ca56436",
+        "run347-gemma-keyed-medium-adjudication-holdout/audit.json": "37de2cd4c0604c5ed3fb76a3df863510030d61a113947af083c565e0ca7e102e",
+        "run347-gemma-keyed-medium-adjudication-holdout/authored-cases.txt": "f9608cf6430d6cddcd7e9c20d0fcaa1052d1630fd7a51694ebb4589d30d38c73",
+        "run347-gemma-keyed-medium-adjudication-holdout/controller.py.txt": "755798db8016ed1362a9c505c65a740206315b24cd9dc6d053964ef71f9e7821",
+        "run347-gemma-keyed-medium-adjudication-holdout/controller.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run347-gemma-keyed-medium-adjudication-holdout/execution-settings.json": "c576a73513ee17e9c3ee69b48710db81486754bb1cd9880453f88c2d8c0638e8",
+        "run347-gemma-keyed-medium-adjudication-holdout/journal.jsonl": "9db27548699a3eee6ce1fb6457be372da3c365d08e7b8700dbaf9efd83a55d9b",
+        "run347-gemma-keyed-medium-adjudication-holdout/manifest.json": "8826c36013a1c4446597645edb3e4da792e0b7f916006842e60d1095f931e4ad",
+        "run347-gemma-keyed-medium-adjudication-holdout/paired-source-manifest.json": "b41e08f395e4ed79b817e1963dfe4eb6d0fae55369709385c43dfdd565c5e6bd",
+        "run347-gemma-keyed-medium-adjudication-holdout/report.json": "697a7ecf3a48963589de9cab284ce463a5a0ed214ee6f031dbf57fbdb604d265",
+        "run347-gemma-keyed-medium-adjudication-holdout/watchdog.stdout.log": "81421bc5aa554381273e4a065fb5c0137417a1d192b55ac21196255920cfc581",
+        "run348-parallel-cpu-simple-role-pilot/cases.json": "043cbd6a67a5ec2b092a5b2cddd69bc699f4ec74e911c4a7faa84b5469e73bb5",
+        "run348-parallel-cpu-simple-role-pilot/controller.py.txt": "97c324bb3e76284773f240be8193604b25a4d25981a0d6b77413fd61c32603d2",
+        "run348-parallel-cpu-simple-role-pilot/controller.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "run348-parallel-cpu-simple-role-pilot/journal.jsonl": "3e77900d3d8da3cdf976403918274b401a94d32de8f421161bf9376a688ee43e",
+        "run348-parallel-cpu-simple-role-pilot/manifest.json": "01ff7d6bf8bf74c98e9b14741241b1adab16235c75a907ee997c824351f46b6f",
+        "run348-parallel-cpu-simple-role-pilot/qwen3.5-0.8b-report.json": "22875d7db896a266b1688cc8f28c81b323118ba0a28cbe657bd23d58bdc71e4d",
+        "run348-parallel-cpu-simple-role-pilot/qwen3.5-2b-report.json": "a0cecc00a76dfd553fc2e6d6bf3eecee1c2727f0a4933113019f91fded6a145d"
+      },
+      "recorded": "2026-12-25"
     }
   ]
 }

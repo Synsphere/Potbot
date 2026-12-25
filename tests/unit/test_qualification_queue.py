@@ -43,7 +43,7 @@ class QualificationQueueTests(unittest.TestCase):
         report = prepare_queue(trials, self.root, catalogue=self.catalogue)
         self.assertEqual(
             [e["role"] for e in report["entries"]],
-            ["tool_selection", "adjudication", "extraction", "reasoning", "coding"],
+            ["tool_selection", "extraction", "adjudication", "reasoning", "coding"],
         )
         # A covered broad extraction cell is not a live or fixture-wide grant.
         extraction = next(e for e in report["entries"] if e["role"] == "extraction")
@@ -54,6 +54,8 @@ class QualificationQueueTests(unittest.TestCase):
         judge = next(e for e in report["entries"] if e["role"] == "adjudication")
         self.assertEqual(judge["command"], "adjudicator-benchmark")
         self.assertEqual(json.loads(Path(judge["plan"]).read_text())["width"], 10)
+        self.assertTrue(judge["has_scoped_cell_evidence"])
+        # The two-way receipt is not admission for the ten-way trial.
         self.assertFalse(judge["live_graph_qualified"])
 
     def test_active_or_held_lane_does_not_launch_another_trial(self):

@@ -18,8 +18,8 @@ class OfflineQualificationsTests(unittest.TestCase):
     def setUp(self):
         self.records = load_catalogue()
 
-    def test_bundled_thirty_three_records_without_installation(self):
-        self.assertEqual(len(self.records), 33)
+    def test_bundled_thirty_four_records_without_installation(self):
+        self.assertEqual(len(self.records), 34)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -56,6 +56,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("tool_selection", "complex", 52),
                 ("classification", "complex", 52),
                 ("classification", "standard", 109),
+                ("adjudication", "standard", 109),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -165,7 +166,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 33)
+        self.assertEqual(len(result["entries"]), 34)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -207,9 +208,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 30)
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 26)
-        self.assertEqual(matrix["gaps"], 4)
-        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 1, "complex": 0})
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 27)
+        self.assertEqual(matrix["gaps"], 3)
+        self.assertEqual(matrix["gaps_by_difficulty"], {"simple": 3, "standard": 0, "complex": 0})
         cell = next(
             c for c in matrix["cells"] if c["role"] == "evaluation" and c["difficulty"] == "complex"
         )
@@ -224,7 +225,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         second = copy.deepcopy(self.records[0])
         second["model"] = "another-pinned-model"
         matrix = coverage([*self.records, second])
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 26)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 27)
         cell = next(
             c for c in matrix["cells"] if c["role"] == "reasoning" and c["difficulty"] == "simple"
         )
@@ -329,7 +330,9 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.assertEqual(cell["live_admission"], "separate_required")
 
     def test_gemma_difficult_adjudication_preserves_width_and_adapter(self):
-        rows = [r for r in self.records if r["role"] == "adjudication"]
+        rows = [
+            r for r in self.records if r["role"] == "adjudication" and r["difficulty"] == "complex"
+        ]
         self.assertEqual(len(rows), 1)
         row = rows[0]
         self.assertEqual(
@@ -424,5 +427,24 @@ class OfflineQualificationsTests(unittest.TestCase):
             c
             for c in coverage(self.records)["cells"]
             if c["role"] == "classification" and c["difficulty"] == "standard"
+        )
+        self.assertEqual(cell["live_admission"], "separate_required")
+
+    def test_gemma_medium_keyed_adjudication_scope(self):
+        row = next(
+            r
+            for r in self.records
+            if r["specialization"] == "adjudication:2-way:keyed-choice-json-packet-v1"
+        )
+        self.assertEqual(
+            (row["difficulty"], row["passed"], row["case_count"]), ("standard", 109, 110)
+        )
+        self.assertEqual(row["runtime"]["width"], 2)
+        self.assertEqual(row["runtime"]["join_profile"], "keyed-choice-json-packet-v1")
+        self.assertEqual(row["runtime"]["io_profile"], "keyed-choice-json-packet-v1")
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "adjudication" and c["difficulty"] == "standard"
         )
         self.assertEqual(cell["live_admission"], "separate_required")

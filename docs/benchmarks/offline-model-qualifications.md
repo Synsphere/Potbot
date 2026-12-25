@@ -259,3 +259,17 @@ can be checked with its verifier using the recorded dependencies.
 The 122 qualification cases are retired for future independent
 qualification. No deployment is automatically activated. There are now
 33 scoped records covering 26/30 cells, with four gaps remaining.
+
+Gemma E4B text-offload passed medium width-two keyed-choice adjudication
+(12/12 screening, 109/110 qualification, 95.0294% Wilson lower bound).
+The 122 independently authored synthetic questions use three uniquely
+namespaced option IDs; both candidate answers are wrong on half.
+Gemma passed 55/55 qualification cases where both candidate answers
+were wrong, and 54/55 where one was correct. On 48 matched observations,
+Gemma scored 47/48 versus Nemotron's 46/48.
+The scoped receipt is not a general join-model or live fork qualification.
+A parallel CPU-only development pilot yielded Qwen3.5 0.8B 13/40 and
+Qwen3.5 2B 34/40 on the same simple intent set, with no GPU residency.
+[Exact retained evidence](../../benchmarks/evidence/2026-12-25-keyed-adjudication/)
+includes request manifests, journals and independent regrades.
+34 scoped receipts cover 27/30 cells; three simple-level gaps remain.

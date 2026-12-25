@@ -68334,8 +68334,8 @@
       "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use.",
       "narrative": [
         {
-          "locator": "line:1-261",
-          "sha256": "5fb55a6a58198a6c5396b82b381d382b5846722ae99525ec30c57bba60c4ee3f",
+          "locator": "line:1-275",
+          "sha256": "265485b2aabb1df2f7902fc59caf74ebad754fe397c3da071e89104422f97f7d",
           "excerpt": "# Offline qualification catalogue\n\nAn earned model qualification is independent of installation availability.\n`potbot offline-qualifications` reports the bundle",
           "families": [
             "evaluation",
@@ -68343,7 +68343,7 @@
           ]
         }
       ],
-      "sha256": "16a3352ce4976a11f384e3f1948b2596125dfc781a5640100ab975e7f0b49876"
+      "sha256": "2732ec2b6b058638a76667375a4ac8909360df9aec74637e2ccb467720c78b53"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",
