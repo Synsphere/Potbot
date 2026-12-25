@@ -203,3 +203,37 @@ and join completed responses on exact case IDs before comparing. Never
 manufacture scores for missing or ambiguous attempts or alter receipts to
 fit an input schema. Keep private receipts and raw payloads outside the
 repository.
+
+## Repository benchmark evidence snapshot, 25 December 2026
+
+The [snapshot metadata](../../benchmarks/evidence/2026-12-25/snapshot.json),
+[run index](../../benchmarks/evidence/2026-12-25/run-index.csv) and
+[compressed results](../../benchmarks/evidence/2026-12-25/results.jsonl.gz)
+preserve the available Dragon qualification workspace evidence as of
+2026-12-25T06:38:24.1452500Z. This includes 327 run directories,
+3,874 source files and 45,174 source records
+with 0 unparsed records, including nested qualification
+queues, earlier development results, aborted and partial runs, screening,
+model/revision identities, generation settings, timing and recorded grades.
+The counts are source records, **not unique model answers**: retries,
+combined summaries and duplicated evidence can coexist.
+
+Each JSONL line records a relative source identifier, original SHA-256,
+source byte count, record count, and projected records in source order.
+Raw prompt, response, private configuration and other free-text strings
+are not published: their hashes establish provenance against private
+receipts. Numeric/Boolean results and safe identifiers are retained.
+The archive reflects available local receipts, including an in-progress
+run; it is not a complete claim about inaccessible remote logs. It does
+not grant a route or requalify any model. The separate
+[offline qualification catalogue](offline-model-qualifications.md) is
+authoritative about scoped model evidence.
+
+The snapshot is immutable; create a new dated directory for subsequent
+runs. From the repository root, verify the retained snapshot or create
+a new one from an explicitly authorized benchmark evidence directory:
+
+```sh
+python scripts/archive_benchmark_evidence.py --verify --destination benchmarks/evidence/2026-12-25
+python scripts/archive_benchmark_evidence.py --source PATH --destination benchmarks/evidence/NEW-DATE
+```

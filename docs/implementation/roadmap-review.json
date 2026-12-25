@@ -68213,9 +68213,20 @@
           ]
         },
         {
-          "locator": "line:176-205",
-          "sha256": "06ad2755cdfb8f6b755bbc4206b5968fac7b94c81cf1fe3ac6ee47ad5715db78",
+          "locator": "line:176-206",
+          "sha256": "195b87c059cbe60c09dab14e5e86fa4a475ed3261738e7de6d4cafd96496ea48",
           "excerpt": "## Refreshing after a specialist run\n\nKeep each base/adapter pair and execution profile separate. Record the\ncheckpoint/adapter identities, runtime and generati",
+          "families": [
+            "evaluation",
+            "models",
+            "training",
+            "reasoning"
+          ]
+        },
+        {
+          "locator": "line:207-239",
+          "sha256": "006dd1244205e2113fa89f72c1fc7ca19e3f75fbae7cd023cf4eb84a66ba0941",
+          "excerpt": "## Repository benchmark evidence snapshot, 25 December 2026\n\nThe [snapshot metadata](../../benchmarks/evidence/2026-12-25/snapshot.json),\n[run index](../../benc",
           "families": [
             "evaluation",
             "models",
@@ -68224,7 +68235,7 @@
           ]
         }
       ],
-      "sha256": "5eb0e24f646eba309cd66b99b69d05fbef5588cb74b9b2bdb2b036a236ebb97d"
+      "sha256": "1ebf03ecef3b4889c04a35e4d833a56156658f0748992bba57f6800612a615f1"
     },
     {
       "path": "docs/benchmarks/media/evidence-v3-research-comparison-2026-11-29.png",

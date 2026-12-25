@@ -139,12 +139,12 @@
     },
     {
       "path": "docs/benchmarks/local-model-qualification-results.md",
-      "sha256": "5eb0e24f646eba309cd66b99b69d05fbef5588cb74b9b2bdb2b036a236ebb97d",
-      "bytes": 10780,
+      "sha256": "1ebf03ecef3b4889c04a35e4d833a56156658f0748992bba57f6800612a615f1",
+      "bytes": 12666,
       "kind": "narrative_text",
-      "text_sha256": "5eb0e24f646eba309cd66b99b69d05fbef5588cb74b9b2bdb2b036a236ebb97d",
-      "characters": 10776,
-      "lines": 205,
+      "text_sha256": "1ebf03ecef3b4889c04a35e4d833a56156658f0748992bba57f6800612a615f1",
+      "characters": 12662,
+      "lines": 239,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38272,7 +38272,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "25e73ee09cf030835a6ecf655d08d57c182eeb5dcfdd6a1fcfcff5bf50f44b96",
+  "review_sha256": "fe7e17949e626b09e84e0ed1bc35aa01b3592357c4e2eb35c0c0f96fd85ffff6",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112281,9 +112281,21 @@
     },
     {
       "source": "docs/benchmarks/local-model-qualification-results.md",
-      "locator": "line:176-205",
-      "sha256": "06ad2755cdfb8f6b755bbc4206b5968fac7b94c81cf1fe3ac6ee47ad5715db78",
+      "locator": "line:176-206",
+      "sha256": "195b87c059cbe60c09dab14e5e86fa4a475ed3261738e7de6d4cafd96496ea48",
       "excerpt": "## Refreshing after a specialist run\n\nKeep each base/adapter pair and execution profile separate. Record the\ncheckpoint/adapter identities, runtime and generati",
+      "review_families": [
+        "evaluation",
+        "models",
+        "training",
+        "reasoning"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/local-model-qualification-results.md",
+      "locator": "line:207-239",
+      "sha256": "006dd1244205e2113fa89f72c1fc7ca19e3f75fbae7cd023cf4eb84a66ba0941",
+      "excerpt": "## Repository benchmark evidence snapshot, 25 December 2026\n\nThe [snapshot metadata](../../benchmarks/evidence/2026-12-25/snapshot.json),\n[run index](../../benc",
       "review_families": [
         "evaluation",
         "models",
