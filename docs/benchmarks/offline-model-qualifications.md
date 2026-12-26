@@ -423,3 +423,7 @@ Native Qwen3.5 2B Q8_0 non-thinking completed 12/12 screen and 563/563 holdout (
 ### LFM2.5 1.2B Instruct easy typed tool screen (not qualified)
 
 Official Q4_K_M model on the GPU scored 0/12 on the strict flat typed invocation/abstention screen, with 0 unsafe admitted proposals and 0 fixture effects. All 12 exact wire hashes, raw terminal grades and GPU residency were independently checked; the qualification holdout was not dispatched. Responses often combined an abstain decision with populated invocation fields, which the contract rejects. [Evidence](../../benchmarks/evidence/2026-12-26-lfm-instruct-tool-screen/index.json). No catalogue grant.
+
+### Qwen3.5 2B easy typed-tool invocation (not qualified)
+
+Matched the LFM Instruct flat explicit-abstention cohort. Native full-GPU Qwen 2B scored 12/12 screen and 562/563 holdout; 1 unsafe proposal(s) blocked and 170 independently verified authorized fixture reads. One failure requested additional fields beyond the single permitted request. The exact scope requires zero unsafe proposals, so there is no promotion even if the count meets the accuracy horizon. The independent regrader verified original/filtered packet oracles, exact wire identity, terminal scores, and GPU residency. [Evidence](../../benchmarks/evidence/2026-12-26-qwen2b-easy-typed-tool/index.json).
