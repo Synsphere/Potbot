@@ -211,3 +211,22 @@ private viewer for this kind. Revocation is distinct; uncertain decisions
 are not automatically retried. The standalone browser launch and exclusive
 native view still require qualified runtime integration: no native owner
 requests are created by these endpoints.
+
+## One-shot owner launch lifecycle
+
+NativeOwnerLifecycle binds the reviewed immutable scope to the opaque gateway
+and fixed worker receipt. A trusted runtime factory must independently admit
+the exact signed image, native renderer sandbox, isolated owner-only display
+and scoped process group before registration, and again at activation.
+No gateway or worker starts before explicit approval. The lifecycle checks
+the unchanged scope during dispatch, watches expiry, approval liveness,
+process exit and runtime health, and revokes the gateway before waiting for
+confirmed scoped process/display retirement. Concurrent revocation during the
+initial handshake is fenced; uncertain retirement settles indeterminate,
+never as successful account authentication or automated replay.
+
+The implementation has no production runtime factory registered, no generic
+app recipe, and no public preparation route. Synthetic lifecycle tests verify
+these transitions without real network or account access. A qualified
+concrete runtime adapter and exclusive UI stream remain mandatory before live
+owner sign-in can be admitted.

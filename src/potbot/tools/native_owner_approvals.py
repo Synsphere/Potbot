@@ -146,6 +146,24 @@ class NativeOwnerApprovalInbox:
                 if r.state in {"pending", "activating", "active"}
             ]
 
+    def settle_lifecycle(self, scope: NativeOwnerScope, *, clean: bool) -> None:
+        """Trusted runtime retirement only; never a receipt of account authentication."""
+        self._check_owner(scope.actor)
+        if type(clean) is not bool:
+            raise ScopeDeniedError("Native owner settlement requires cleanup evidence")
+        with self._lock:
+            candidates = [r for r in self._rows.values() if r.scope == scope]
+            if len(candidates) != 1:
+                return
+            row = candidates[0]
+            if row.state in {"pending", "activating", "active", "revoked", "expired"}:
+                if not clean:
+                    row.state = "indeterminate"
+                    row.revision += 1
+                elif row.state in {"pending", "activating", "active"}:
+                    row.state = "closed"
+                    row.revision += 1
+
     def decide(
         self,
         actor: WorkspaceContext,
