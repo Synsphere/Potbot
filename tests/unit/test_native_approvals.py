@@ -408,3 +408,131 @@ def test_private_view_unconfirmed_inventory_closes_after_bound(monkeypatch):
     panel.close()
     window.close()
     app.processEvents()
+
+
+def native_row():
+    return {
+        "mode": "owner-native-connect-v1",
+        "workspaceId": WORK,
+        "id": "9" * 32,
+        "sessionId": "8" * 32,
+        "accountId": str(uuid4()),
+        "taskSha256": "a" * 64,
+        "primaryHost": "fixture.example",
+        "hosts": ["fixture.example", "accounts.example"],
+        "tlsPort": 443,
+        "ownerOnly": True,
+        "opaqueTls": True,
+        "pathAndMethodRestrictions": False,
+        "remember": False,
+        "agentAccess": False,
+        "expiresAt": time.time() + 240,
+        "scopeSha256": "b" * 64,
+        "revision": 0,
+        "state": "pending",
+    }
+
+
+def native_inbox(row):
+    return {**inbox(ROW), "privateSignIns": [], "nativeOwnerSignIns": [row]}
+
+
+def test_native_owner_scope_review_never_reuses_legacy_approval():
+    raw = native_row()
+    active = {**raw, "state": "active", "revision": 1}
+    relay = Relay(native_inbox(raw), native_inbox(raw), active)
+    before = relay.client.inventory()
+    row = before.rows[0]
+    assert row.native_hosts == tuple(raw["hosts"]) and row.scope_digest == raw["scopeSha256"]
+    for decision in ("approve_always", "signin_approve", "approve"):
+        with pytest.raises(ApplicationError):
+            relay.client.decide(before, row, decision, confirmed=True)
+    with pytest.raises(ApplicationError):
+        relay.client.decide(before, row, "approve-opaque-host-scope", confirmed=False)
+    actual = relay.client.decide(before, row, "approve-opaque-host-scope", confirmed=True)
+    assert actual.state == "active"
+    assert [body for method, body in relay.calls if method == "POST"] == [
+        {
+            "decision": "approve-opaque-host-scope",
+            "revision": 0,
+            "scopeSha256": raw["scopeSha256"],
+            "confirm": True,
+        }
+    ]
+    with pytest.raises(ApplicationError):
+        relay.client.open(WORK, actual, confirmed=True)
+
+
+def test_native_owner_scope_change_refuses_before_dispatch():
+    raw = native_row()
+    relay = Relay(native_inbox(raw), native_inbox({**raw, "hosts": ["fixture.example"]}))
+    before = relay.client.inventory()
+    with pytest.raises(ApplicationError):
+        relay.client.decide(before, before.rows[0], "approve-opaque-host-scope", confirmed=True)
+    assert all(m == "GET" for m, _ in relay.calls)
+
+
+@pytest.mark.parametrize(
+    "altered",
+    [
+        {"remember": True},
+        {"agentAccess": True},
+        {"hosts": ["fixture.example", "*.example"]},
+        {"scopeSha256": "x"},
+        {"expiresAt": float("inf")},
+    ],
+)
+def test_native_owner_parser_rejects_unbounded_claims(altered):
+    from potbot.api.native_approvals import parse_native_owner
+
+    with pytest.raises(ApplicationError):
+        parse_native_owner({**native_row(), **altered}, WORK)
+
+
+def test_native_panel_shows_distinct_scope_and_never_opens_legacy_view(monkeypatch):
+    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+
+    from potbot.api.native_approvals import Inbox, parse_native_owner
+    from potbot.desktop_approvals import create_approvals_widget
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    raw = native_row()
+    row = parse_native_owner(raw, WORK)
+    observed = Inbox(WORK, (row,), ())
+    calls = []
+
+    def decide(inbox, selected, choice, *, confirmed):
+        calls.append((inbox, selected, choice, confirmed))
+        return replace(row, state="active", revision=1)
+
+    client = SimpleNamespace(inventory=lambda: observed, decide=decide)
+    monkeypatch.setattr(
+        "potbot.desktop_approvals.open_private_approval",
+        lambda *a: pytest.fail("must not open legacy view"),
+    )
+
+    def confirm(box):
+        assert "accounts.example" in box.text()
+        assert "paths and HTTP methods cannot be restricted" in box.text()
+        assert box.defaultButton() == box.button(QMessageBox.StandardButton.No)
+        return QMessageBox.StandardButton.Yes
+
+    monkeypatch.setattr(QMessageBox, "exec", confirm)
+    panel = create_approvals_widget(window, client=client)
+    window.setCentralWidget(panel)
+    panel.online = True
+    panel.display(observed)
+    assert not panel.always.isEnabled()
+    panel.confirm("always")
+    assert not calls
+    panel.confirm("approve")
+    deadline = time.monotonic() + 3
+    while not calls and time.monotonic() < deadline:
+        panel.tick()
+        app.processEvents()
+        time.sleep(0.01)
+    assert calls == [(observed, row, "approve-opaque-host-scope", True)]
+    assert panel.viewer is None
+    panel.close()
+    window.close()

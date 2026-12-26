@@ -31,3 +31,42 @@ test('remembered host rules are shown only in the private inbox, not tray metada
  const privateResult=await (await approvalInbox(get())).json();assert.deepEqual(privateResult.standing,standing);
  const notice=await (await approvalInbox(get(),true)).json();assert.equal(notice.count,0);assert.equal(notice.complete,true);assert.doesNotMatch(JSON.stringify(notice),/example.com/);
 });
+
+test('native owner exact scope appears in tray count only, no authority or names',async t=>{
+ withEnv(t);
+ const native={id:'6'.repeat(32),mode:'owner-native-connect-v1',workspaceId:ws,sessionId:'7'.repeat(32),
+ accountId:ws,taskSha256:'c'.repeat(64),primaryHost:'fixture.example',hosts:['fixture.example','accounts.example'],
+ tlsPort:443,ownerOnly:true,opaqueTls:true,pathAndMethodRestrictions:false,remember:false,agentAccess:false,
+ expiresAt:123456.25,scopeSha256:'d'.repeat(64),revision:0,state:'pending'};
+ globalThis.fetch=async url=>url.endsWith('browser-approvals')?Response.json({workspaceId:ws,items:[],nativeOwnerSignIns:[native]}):
+ Response.json({schema:'potbot-tool-upgrades-s11/v1',items:[]});
+ const d=await (await approvalInbox(get(),true)).json();
+ assert.equal(d.count,1);assert.equal(d.browserCount,1);assert.equal(d.complete,true);
+ assert.doesNotMatch(JSON.stringify(d),/fixture.example|accounts.example|scopeSha256/);
+ const detail=await (await approvalInbox(get())).json();assert.deepEqual(detail.nativeOwnerSignIns,[native]);
+});
+test('native owner proof uses its distinct route and digest; altered receipt rejected',async t=>{
+ withEnv(t);let calls=0,change=false;
+ const native={id,mode:'owner-native-connect-v1',workspaceId:ws,sessionId:'7'.repeat(32),
+ accountId:ws,taskSha256:'c'.repeat(64),primaryHost:'fixture.example',hosts:['fixture.example','accounts.example'],
+ tlsPort:443,ownerOnly:true,opaqueTls:true,pathAndMethodRestrictions:false,remember:false,agentAccess:false,
+ expiresAt:123456.25,scopeSha256:'d'.repeat(64),revision:1,state:'active'};
+ const body={confirm:true,decision:'approve-opaque-host-scope',revision:0,scopeSha256:native.scopeSha256};
+ globalThis.fetch=async(url,opt)=>{calls++;
+  if(url.endsWith('/v1/ui/setup/native-owner-approval-proof')){
+   assert.equal(opt.headers['X-Potbot-Setup-Token'],env.POTBOT_UI_SETUP_TOKEN);
+   assert.deepEqual(JSON.parse(opt.body),{id,...body});
+   return Response.json({workspaceId:ws,issued:123456,proof:'a'.repeat(64)});
+  }
+  assert.equal(url,'http://127.0.0.1:8766/v1/xpra/native-owner-approvals/'+id);
+  assert.equal(opt.headers['X-Potbot-Setup-Token'],undefined);
+  assert.deepEqual(JSON.parse(opt.body),body);
+  return Response.json({workspaceId:ws,result:{...native,scopeSha256:change?'e'.repeat(64):native.scopeSha256}});
+ };
+ assert.equal((await decideBrowserApproval(post({confirm:true,decision:body.decision,revision:0}),id)).status,400);
+ assert.equal(calls,0);
+ const ok=await decideBrowserApproval(post(body),id);
+ assert.equal(ok.status,200);assert.deepEqual(await ok.json(),native);
+ change=true;assert.equal((await decideBrowserApproval(post(body),id)).status,502);
+ assert.equal(calls,4);
+});

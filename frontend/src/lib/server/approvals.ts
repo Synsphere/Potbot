@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { browserApproval, standingBrowserApproval, revokedBrowserApproval, type BrowserApproval, type StandingBrowserApproval } from "../browser-approvals.ts";
-import { privateSignInApproval,type PrivateSignInApproval } from "../browser-approvals.ts";
+import { privateSignInApproval,type PrivateSignInApproval,nativeOwnerApproval,type NativeOwnerApproval } from "../browser-approvals.ts";
 import { upgradeListing, type UpgradeRecord } from "../tool-upgrades.ts";
 import { potbotConfigForRequest, upstream } from "./potbot.ts";
 import { xpraBridgeConfigForWorkspace } from "./xpra.ts";
@@ -13,7 +13,7 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
   if (new URL(request.url).search) return safeError("Unexpected approval query.", 400);
   const config = potbotConfigForRequest(request); if (!config) return safeError("Select an authorized workspace.", 503);
   let browsers: BrowserApproval[] = [], tools: UpgradeRecord[] = [], standing: StandingBrowserApproval[] = [];
-  let privateSignIns: PrivateSignInApproval[] = [];
+  let privateSignIns: PrivateSignInApproval[] = [], nativeOwnerSignIns:NativeOwnerApproval[]=[];
   const unavailable: string[] = [];
   const bridge = xpraBridgeConfigForWorkspace(config.workspaceId);
   await Promise.all([ (async () => {
@@ -21,7 +21,7 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
       if (!bridge) throw Error();
       const r = await fetch(`${bridge.base}/v1/xpra/browser-approvals`, {headers:{Authorization:`Bearer ${bridge.secret}`}, redirect:"error",cache:"no-store",signal:AbortSignal.timeout(7000)});
       if (!r.ok) throw Error();
-      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown;standing?:unknown;privateSignIns?:unknown};
+      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown;standing?:unknown;privateSignIns?:unknown;nativeOwnerSignIns?:unknown};
       if (raw.workspaceId !== config.workspaceId || !Array.isArray(raw.items) || raw.items.length>128) throw Error();
       const rows = raw.items.map(browserApproval); if (rows.some(x=>!x || x.state!=="pending")) throw Error();
       browsers = rows as BrowserApproval[];
@@ -37,6 +37,12 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
         if(parsed.some(x=>!x))throw Error();
         privateSignIns=parsed as PrivateSignInApproval[];
       }
+      if(raw.nativeOwnerSignIns!==undefined){
+        if(!Array.isArray(raw.nativeOwnerSignIns)||raw.nativeOwnerSignIns.length>64)throw Error();
+        const parsed=raw.nativeOwnerSignIns.map(x=>nativeOwnerApproval(x,config.workspaceId));
+        if(parsed.some(x=>!x||!['pending','activating','active'].includes(x.state)))throw Error();
+        nativeOwnerSignIns=parsed as NativeOwnerApproval[];
+      }
     } catch { unavailable.push("browser"); }
   })(), (async () => {
     try {
@@ -47,11 +53,11 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
   })() ]);
   if (noticesOnly) {
     // Tray receives aggregate metadata only. No action URLs or setup token.
-    const refs=[...browsers.map(x=>`browser:${x.id}:${x.revision}`),...privateSignIns.filter(x=>x.state==="pending").map(x=>`signin:${x.id}:${x.revision}`),...tools.map(x=>`tool:${x.id}:${x.revision}`)].sort();
-    return Response.json({schema:"potbot.approval-notices/v1",count:refs.length,browserCount:browsers.length+privateSignIns.filter(x=>x.state==="pending").length,toolCount:tools.length,
+    const refs=[...browsers.map(x=>`browser:${x.id}:${x.revision}`),...privateSignIns.filter(x=>x.state==="pending").map(x=>`signin:${x.id}:${x.revision}`),...nativeOwnerSignIns.filter(x=>x.state==="pending").map(x=>`native-owner:${x.id}:${x.revision}`),...tools.map(x=>`tool:${x.id}:${x.revision}`)].sort();
+    return Response.json({schema:"potbot.approval-notices/v1",count:refs.length,browserCount:browsers.length+privateSignIns.filter(x=>x.state==="pending").length+nativeOwnerSignIns.filter(x=>x.state==="pending").length,toolCount:tools.length,
       fingerprint:createHash("sha256").update(JSON.stringify(refs)).digest("hex"),complete:unavailable.length===0},{headers});
   }
-  return Response.json({workspaceId:config.workspaceId,browsers,tools,standing,privateSignIns,unavailable},{headers});
+  return Response.json({workspaceId:config.workspaceId,browsers,tools,standing,privateSignIns,nativeOwnerSignIns,unavailable},{headers});
 }
 export async function decideBrowserApproval(request: Request, id: string): Promise<Response> {
   const operator=requireOperator(request);if(operator instanceof Response)return operator;
@@ -62,17 +68,26 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
   const data=raw as Record<string,unknown>;
-  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","approve_always","decline","revoke","signin_approve","signin_decline","signin_revoke","signin_open"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
+  const native=["approve-opaque-host-scope","decline-native-owner","revoke-native-owner"].includes(String(data.decision));
+  const fields=native?"confirm,decision,revision,scopeSha256":"confirm,decision,revision";
+  if(Object.keys(data).sort().join(",")!==fields||data.confirm!==true||typeof data.decision!=="string"||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||
+    (native?(typeof data.scopeSha256!=="string"||!/^[a-f0-9]{64}$/.test(data.scopeSha256)):![ "approve","approve_always","decline","revoke","signin_approve","signin_decline","signin_revoke","signin_open"].includes(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
-    const grant=await upstream(config,"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
+    const grant=await upstream(config,native?"/v1/ui/setup/native-owner-approval-proof":"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
     if(!grant.ok)return safeError("Host operator authorization refused before the decision.",grant.status===403?403:503);
     const proof=await workbenchJSON(grant,4096) as {workspaceId?:unknown;issued?:unknown;proof?:unknown};
     if(proof.workspaceId!==bridge.workspaceId||!Number.isSafeInteger(proof.issued)||typeof proof.proof!=="string"||!/^[a-f0-9]{64}$/.test(proof.proof))return safeError("Invalid host approval proof; no decision sent.",502);
-    const r=await fetch(`${bridge.base}/v1/xpra/browser-approvals/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Approval-Time":String(proof.issued),"X-Potbot-Approval-Proof":proof.proof,"Content-Type":"application/json"},body:JSON.stringify(data)});
+    const r=await fetch(`${bridge.base}/v1/xpra/${native?"native-owner-approvals":"browser-approvals"}/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Approval-Time":String(proof.issued),"X-Potbot-Approval-Proof":proof.proof,"Content-Type":"application/json"},body:JSON.stringify(data)});
     if(r.status===403)return safeError("Operator setup authorization refused before the decision. The request remains pending; check credential service health.",403);
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
-    const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};
+    const result=await workbenchJSON(r,native?16384:4096) as {workspaceId?:unknown;result?:unknown};
     if(result.workspaceId!==bridge.workspaceId)return safeError("Invalid approval receipt; refresh.",502);
+    if(native){
+      const row=nativeOwnerApproval(result.result,bridge.workspaceId);
+      const state=data.decision==="approve-opaque-host-scope"?"active":data.decision==="decline-native-owner"?"declined":"revoked";
+      if(!row||row.id!==id||row.scopeSha256!==data.scopeSha256||row.state!==state||row.revision!==Number(data.revision)+1)return safeError("Invalid native owner approval receipt; refresh.",502);
+      return Response.json(row,{headers});
+    }
     if(data.decision==="signin_open"){
       const t=result.result as Record<string,unknown>|null;
       if(!t||t.approvalId!==id||t.workspaceId!==bridge.workspaceId||t.revision!==Number(data.revision)+1||

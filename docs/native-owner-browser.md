@@ -196,3 +196,18 @@ reused. The read endpoint returns only review metadata. No transport route
 creates a native request or launches a browser; the supervisor's inbox is
 empty until a trusted qualified exclusive launcher registers a request.
 The frontend notification and review adapter are still pending.
+
+## Native desktop review and tray aggregation
+
+The existing local operator approval relay now carries the separately typed
+native owner scope metadata and binds its decision to the dedicated host
+proof and bridge route. The tray receives only aggregate counts/fingerprints,
+never exact hosts, account references, scope digests or input credentials.
+The native Potbot approvals panel presents the complete host list, TLS/HTTP
+restriction limitations, account/task/session and expiry, with a default-No
+confirmation. It requires a refreshed unchanged scope and revision before
+dispatch. It never offers remembered approval or opens an intercepted legacy
+private viewer for this kind. Revocation is distinct; uncertain decisions
+are not automatically retried. The standalone browser launch and exclusive
+native view still require qualified runtime integration: no native owner
+requests are created by these endpoints.

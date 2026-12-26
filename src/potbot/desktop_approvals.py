@@ -116,6 +116,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             row = self.selected()
             idle = self.online and self.future is None
             private = row is not None and row.kind == "browser.private_signin"
+            native = row is not None and row.kind == "browser.native_owner"
             tool = row is not None and row.kind == "tool.activation"
             standing = row is not None and row.kind == "browser.standing"
             valid = bool(
@@ -126,7 +127,9 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 and ("tools" if tool else "browser") not in self.inbox.unavailable
             )
             self.approve.setText(
-                "Approve and open private browser"
+                "Approve one-time native sign-in"
+                if native
+                else "Approve and open private browser"
                 if private and row and row.state == "pending"
                 else "Open private browser"
                 if private
@@ -136,7 +139,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             )
             self.decline.setText(
                 "Revoke"
-                if standing or private and row and row.state == "active"
+                if standing or (private or native) and row and row.state in ("activating", "active")
                 else "Reject"
                 if tool
                 else "Decline"
@@ -158,6 +161,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 bool(
                     valid
                     and not private
+                    and not native
                     and not tool
                     and not standing
                     and row
@@ -172,11 +176,15 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                         row.state in ("pending", "awaiting_approval", "remembered")
                         or private
                         and row.state == "active"
+                        or native
+                        and row.state in ("activating", "active")
                     )
                 )
             )
             self.refresh.setEnabled(idle)
-            self.always.setVisible(bool(row and not private and not tool and not standing))
+            self.always.setVisible(
+                bool(row and not private and not native and not tool and not standing)
+            )
             self.close_view.setVisible(self.viewer is not None)
             self.close_view.setEnabled(self.viewer is not None)
             ticket = getattr(getattr(self.viewer, "server", None), "private_ticket", None)
@@ -201,6 +209,16 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 self.entry.clear()
             if row is None:
                 self.detail.setText("No selected approval.")
+            elif native:
+                self.detail.setText(
+                    f"Standalone private browser | {row.state}\nPrimary host: {row.scope}\n"
+                    f"Exact HTTPS hosts (port 443): {', '.join(row.native_hosts)}\n"
+                    f"Session {row.session} | Account reference {row.account}\nTask {row.task}\n"
+                    f"Expires {time.strftime('%H:%M:%S', time.localtime(row.expires))}\n"
+                    "Encrypted TLS is not intercepted; paths and HTTP methods cannot be restricted. "
+                    "Only you control the browser. No agent access, credential export, or remembered authorization. "
+                    "Authentication remains unverified until the independent handoff."
+                )
             elif private:
                 self.detail.setText(
                     f"{row.scope} | {row.state}\nAgent {row.agent} | Session {row.session}\n"
@@ -391,7 +409,20 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             ):
                 return
             private = row.kind == "browser.private_signin"
-            if row.kind == "tool.activation":
+            native = row.kind == "browser.native_owner"
+            if native and (action == "always" or action == "approve" and row.state != "pending"):
+                return
+            if native:
+                decision = (
+                    (
+                        "revoke-native-owner"
+                        if row.state in ("active", "activating")
+                        else "decline-native-owner"
+                    )
+                    if action == "decline"
+                    else "approve-opaque-host-scope"
+                )
+            elif row.kind == "tool.activation":
                 decision = "tool_reject" if action == "decline" else "tool_approve"
             elif row.kind == "browser.standing":
                 decision = "revoke"
@@ -420,7 +451,9 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 label = (
                     "Approve and open the original private browser"
                     if decision == "signin_approve"
-                    else decision.replace("_", " ").capitalize()
+                    else "Approve one-time owner-only HTTPS host scope"
+                    if decision == "approve-opaque-host-scope"
+                    else decision.replace("_", " ").replace("-", " ").capitalize()
                 )
                 box.setText(self.detail.text() + f"\n\n{label}?")
                 box.setStandardButtons(
@@ -520,6 +553,10 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                             self.inbox.unavailable,
                         )
                         self.begin_view(self.inbox.workspace, result)
+                    elif action == "approve-opaque-host-scope":
+                        self.status.setText(
+                            "Native owner scope approved; authentication remains unverified."
+                        )
                     elif action == "input":
                         self.status.setText(
                             "Input sent. Check the original page before another action."

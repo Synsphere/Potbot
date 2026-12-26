@@ -564,6 +564,7 @@ def create_app(
             rows = await asyncio.to_thread(apps.list_browser_approvals)
             standing = await asyncio.to_thread(apps.list_standing_browser_approvals)
             private_signins = await asyncio.to_thread(apps.list_private_signin_approvals)
+            native_owner_signins = await asyncio.to_thread(apps.list_native_owner_approvals)
         except DomainError:
             raise HTTPException(503, "Browser approval inbox unavailable") from None
         return JSONResponse(
@@ -572,6 +573,7 @@ def create_app(
                 "items": rows,
                 "standing": standing,
                 "privateSignIns": private_signins,
+                "nativeOwnerSignIns": native_owner_signins,
             },
             headers={"Cache-Control": "private, no-store"},
         )

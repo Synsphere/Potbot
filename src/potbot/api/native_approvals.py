@@ -37,7 +37,7 @@ class Approval:
     revision: int
     scope: str
     session: str = ""
-    expires: int = 0
+    expires: int | float = 0
     agent: str = ""
     account: str = ""
     task: str = ""
@@ -50,6 +50,8 @@ class Approval:
     suite: str = ""
     tests: tuple[tuple[str, str, int], ...] = ()
     identity_provider: str | None = None
+    native_hosts: tuple[str, ...] = ()
+    scope_digest: str = ""
 
 
 @dataclass(frozen=True)
@@ -66,6 +68,76 @@ class PrivateTicket:
     url: str = field(repr=False)
     input_token: str = field(repr=False)
     owner_control: bool = False
+
+
+def parse_native_owner(v: Any, workspace: str) -> Approval:
+    from potbot.domain.errors import DomainError
+    from potbot.tools.connect_policy import ConnectPolicy
+
+    require(
+        isinstance(v, dict)
+        and set(v)
+        == {
+            "mode",
+            "workspaceId",
+            "sessionId",
+            "accountId",
+            "taskSha256",
+            "primaryHost",
+            "hosts",
+            "tlsPort",
+            "ownerOnly",
+            "opaqueTls",
+            "pathAndMethodRestrictions",
+            "remember",
+            "agentAccess",
+            "expiresAt",
+            "id",
+            "scopeSha256",
+            "revision",
+            "state",
+        }
+    )
+    require(
+        v["mode"] == "owner-native-connect-v1"
+        and v["workspaceId"] == workspace
+        and matches(v["id"], _ID)
+        and matches(v["sessionId"], _ID)
+        and matches(v["accountId"], _UUID)
+        and matches(v["taskSha256"], r"[a-f0-9]{64}")
+        and matches(v["scopeSha256"], r"[a-f0-9]{64}")
+        and integer(v["revision"])
+        and type(v["expiresAt"]) in (int, float)
+        and 0 <= v["expiresAt"] <= time.time() + 600
+        and v["state"]
+        in ("pending", "activating", "active", "declined", "revoked", "expired", "indeterminate")
+        and type(v["hosts"]) is list
+        and v["primaryHost"] in v["hosts"]
+        and type(v["tlsPort"]) is int
+        and v["tlsPort"] == 443
+        and v["ownerOnly"] is True
+        and v["opaqueTls"] is True
+        and v["pathAndMethodRestrictions"] is False
+        and v["remember"] is False
+        and v["agentAccess"] is False
+    )
+    try:
+        ConnectPolicy(tuple(v["hosts"]))
+    except DomainError:
+        raise ApplicationError("Invalid native owner host scope. Refresh the list.") from None
+    return Approval(
+        v["id"],
+        "browser.native_owner",
+        v["state"],
+        v["revision"],
+        v["primaryHost"],
+        v["sessionId"],
+        v["expiresAt"],
+        account=v["accountId"],
+        task=v["taskSha256"],
+        native_hosts=tuple(v["hosts"]),
+        scope_digest=v["scopeSha256"],
+    )
 
 
 def parse_private(value: Any) -> Approval:
@@ -246,17 +318,18 @@ class Approvals:
         if input_token is not None:
             require(matches(input_token, _TOKEN))
             headers["X-Potbot-Private-Input"] = input_token
+        limit = 65536 if body is None else 16384 if "scopeSha256" in body else 4096
         status, raw = workbench_request(
             self.transport,
             "GET" if body is None else "POST",
             WEB_UI_URL + ("/api/ui/tools/upgrades" if tool else "/api/ui/approvals") + tail,
             headers,
             None if body is None else json.dumps(body).encode(),
-            response_limit=65536 if body is None else 4096,
+            response_limit=limit,
             mutation_timeout=25 if input_token else 190,
         )
         require(status == 200 and self.workspace() == workspace)
-        return _json(raw, response_limit=65536 if body is None else 4096)
+        return _json(raw, response_limit=limit)
 
     def inventory(self) -> Inbox:
         workspace = self.workspace()
@@ -264,12 +337,13 @@ class Approvals:
         require(isinstance(d, dict) and d.get("workspaceId") == workspace)
         rows = []
         for key, parser, limit in (
+            ("nativeOwnerSignIns", lambda v: parse_native_owner(v, workspace), 64),
             ("privateSignIns", parse_private, 64),
             ("browsers", parse_browser, 128),
             ("standing", parse_standing, 32),
             ("tools", lambda v: parse_tool(v, workspace), 64),
         ):
-            values = d.get(key)
+            values = d.get(key, [] if key == "nativeOwnerSignIns" else None)
             require(isinstance(values, list) and len(values) <= limit)
             rows.extend(parser(v) for v in values)
         unavailable = d.get("unavailable")
@@ -284,6 +358,11 @@ class Approvals:
         source = "tools" if row.kind == "tool.activation" else "browser"
         require(confirmed is True and row in observed.rows and source not in observed.unavailable)
         allowed = {
+            "browser.native_owner": {
+                "pending": {"approve-opaque-host-scope", "decline-native-owner"},
+                "activating": {"revoke-native-owner"},
+                "active": {"revoke-native-owner"},
+            },
             "browser.private_signin": {
                 "pending": {"signin_approve", "signin_decline"},
                 "active": {"signin_revoke"},
@@ -320,6 +399,25 @@ class Approvals:
                     revision=row.revision + 1,
                 )
             )
+            return parsed
+        if row.kind == "browser.native_owner":
+            data = self.request(
+                current.workspace,
+                "/" + row.id,
+                {
+                    "decision": decision,
+                    "revision": row.revision,
+                    "scopeSha256": row.scope_digest,
+                    "confirm": True,
+                },
+            )
+            parsed = parse_native_owner(data, current.workspace)
+            state = {
+                "approve-opaque-host-scope": "active",
+                "decline-native-owner": "declined",
+                "revoke-native-owner": "revoked",
+            }[decision]
+            require(parsed == replace(row, state=state, revision=row.revision + 1))
             return parsed
         if row.kind == "browser.standing":
             data = self.request(
