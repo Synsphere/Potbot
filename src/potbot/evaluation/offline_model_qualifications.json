@@ -4203,6 +4203,63 @@
         "benchmarks/evidence/2026-12-25-local-browser-gui/oracle.json": "e030d404e453cd1143db82d1ce38fcdc2fc1947a7a3f7e84b50ae797f5b8d82f"
       },
       "recorded": "2026-12-26"
+    },
+    {
+      "model": "qwen3.5:2b",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a"
+      },
+      "role": "code_review",
+      "specialization": "code_review:exact-execution-receipt-selection-v1",
+      "difficulty": "simple",
+      "scope": "Synthetic easy code-review evidence interpretation: select the existing candidate whose independently executed output sequence matches explicit expected outputs; actual test observations computed from candidate code; no pass labels exposed; correlated families, not unrestricted code review or tool authority",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "33d141d1337a2b30994a583fb1558f9462a5bda02954f0124e024cf001a4f0a9",
+      "evidence_sha256": "49ad9571b8dd02e4721f4a61a7c6bd9cbf7a388562c805627e76995d2f9777fe",
+      "runtime": {
+        "backend": "ollama",
+        "device": "gpu",
+        "lane": "local",
+        "observed_port": 11453,
+        "exact_native_profile": {
+          "num_gpu": 99,
+          "num_thread": 2,
+          "num_ctx": 2048,
+          "num_predict": 128,
+          "temperature": 0,
+          "seed": 839,
+          "think": false,
+          "minimum_vram_fraction": 0.9,
+          "native_api": true,
+          "request_timeout_seconds": 300
+        },
+        "response_contract": "strict-json-one-decision-v1",
+        "screen": {
+          "case_count": 12,
+          "passed": 12
+        },
+        "system_sha256": "b4323a5efa420501a9fd87abbf63daf9cd2a1a3d8af79b8b37be22412847a845",
+        "schema_sha256": "8921c2d9a4bb992d36d0c136727acd62bb5c65ee9022674d9c8c7861c04e5b91",
+        "manifest_sha256": "33d141d1337a2b30994a583fb1558f9462a5bda02954f0124e024cf001a4f0a9"
+      },
+      "limitations": [
+        "Synthetic selection using exact execution output receipts from ten repeated pure-Python fixture families, not arbitrary code review, patch generation, execution authority, or unrestricted live routing.",
+        "Independent raw native wire hashes, exact typed output comparisons, stop status and GPU residency verified at the full fixed horizon. Cases have distinct lineages but correlated authored families."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-26-code-review-qwen2b/manifest.json.gz": "9542cbd33950f91f9c3b6de7f2b887c3b3911caeec967826836db0724e493977",
+        "benchmarks/evidence/2026-12-26-code-review-qwen2b/journal.jsonl.gz": "6e53817d066fb31348a7b2c099a9975361bdec4462034dba18407273d82af736",
+        "benchmarks/evidence/2026-12-26-code-review-qwen2b/report.json.gz": "f2f0923fc1c48e9526134b02632e5b8a8e33762ec90420e58aaa3d92e5707da5",
+        "benchmarks/evidence/2026-12-26-code-review-qwen2b/controller.py.gz": "ee285c57acf8feac15a17ff0b112f0c34d6972b022232ed4cac86d11fa99732a",
+        "benchmarks/evidence/2026-12-26-code-review-qwen2b/fixture-generator.py.gz": "6d430a3a34e3769e35b807dc8e50b27a1c8a56e46638d66cfffdca8beaeaa8ba",
+        "benchmarks/evidence/2026-12-26-code-review-qwen2b/index.json": "26aa2811d85de7df953b550d3ee43d730fd3281053d1f27229ce367ad3ab0d7d"
+      },
+      "recorded": "2026-12-26"
     }
   ]
 }
