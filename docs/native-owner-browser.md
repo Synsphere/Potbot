@@ -230,3 +230,43 @@ app recipe, and no public preparation route. Synthetic lifecycle tests verify
 these transitions without real network or account access. A qualified
 concrete runtime adapter and exclusive UI stream remain mandatory before live
 owner sign-in can be admitted.
+
+## Exact signed-image native runtime plan
+
+The dedicated native owner launch plan uses the immutable pinned worker, a
+read-only signed rootfs, private tmpfs home, one exact X11 socket/authority,
+and the single private CONNECT socket. No agent home, model/tool cache,
+browser command interface, tracer or other host mount is admitted. The
+recipe fingerprint covers command shape, native seccomp source/profile,
+and the physical 2 GiB/zero-swap, virtual 96 GiB process ceilings; the
+metadata-only cgroup broker must independently enforce resident/swap limits.
+The normal browser/agent launcher and memory profiles are unchanged.
+
+Admission requires the operator-pinned digest of a complete qualification
+document, tied to the exact signed image, immutable worker, recipe, actual
+native renderer sandbox, exclusive display, metadata-only cgroup, opaque
+TLS, instrumentation absence and confirmed retirement. Zero external
+requests are used in that qualification. A previous overlay test or window
+alone cannot satisfy it. The plan validates the runtime pin and private
+capability ownership and returns only a fixed command and filter FDs;
+there is still no live dispatch or preparation endpoint. The dedicated
+metadata-only cgroup broker and exclusive viewer must be qualified before
+any actual sign-in can be admitted.
+
+## Metadata-only cgroup reservation
+
+The host-only native-owner cgroup primitive reserves a fresh UUID leaf under a
+root-owned, nondelegated `potbot-native-owner` subtree on the verified Linux
+cgroup-v2 mount. It checks all ancestors, binds descriptors to the original
+inodes, requires an empty recursive population, and read-checks at most 2 GiB
+resident memory, zero swap and 512 tasks before any launch can be considered.
+Tighter limits are never raised. Monitoring exposes only bounded numeric
+kernel resource metadata, not process IDs, command lines, browser content or
+trace data. No dispatch or public registration API exists. Retirement requires
+the trusted lifecycle to fence all future joins and reap the helper, then
+confirms recursive emptiness before removing its own leaf. A failed or
+unconfirmed retirement never retires the display or releases the fence.
+
+Unit tests exercise fail-closed parsing, controller limits and retirement with
+synthetic metadata. Real root-custodied cgroup admission, join-before-exec and
+renderer/display isolation must still be qualified on Linux before deployment.
