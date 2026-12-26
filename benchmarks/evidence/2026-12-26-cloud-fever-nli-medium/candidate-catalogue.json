@@ -1,0 +1,105 @@
+{
+  "schema": "potbot-offline-qualification-catalogue-v1",
+  "entries": [
+    {
+      "model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "c03cd208bf920b4fbbb182a0535859a566e8acc3477d2b536bf87b769978524b",
+        "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+      },
+      "role": "evidence_verification",
+      "specialization": "evidence_verification:binary-receipt-proposition-grounding-v1",
+      "difficulty": "standard",
+      "scope": "Binary support versus unsupported for a single proposition given one short frozen authored synthetic receipt or evidence statement. Native three-label entailment classification with neutral and contradiction both abstaining. Narrow offline advisory evidence-grounding only; no source authenticity, real tool completion, provenance, permissions or general verification.",
+      "protocol": "native_nli_argmax_binary_receipt_grounding_v1",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206696,
+      "target": 0.95,
+      "suite_sha256": "38edf5365553b50091a7ae151971eca15ab79f6eb7c09b016a98cfe7e714e720",
+      "evidence_sha256": "0326311d294e18c8979fd4ddb711757fcf89f484533fb14516ac342e27203afd",
+      "runtime": {
+        "backend": "transformers native sequence classifier",
+        "device": "cpu",
+        "lane": "cloud-offline",
+        "exact_native_profile": {
+          "checkpoint_format": "safetensors",
+          "decision": "argmax entailment is supported; neutral or contradiction unsupported",
+          "device": "CPU",
+          "dtype": "float32",
+          "interop_threads": 1,
+          "labels": {
+            "0": "entailment",
+            "1": "neutral",
+            "2": "contradiction"
+          },
+          "local_files_only": true,
+          "max_length": 512,
+          "pair_format": "native tokenizer(premise,hypothesis) then input_ids only, as official model-card NLI use case",
+          "threads": 2,
+          "trust_remote_code": false,
+          "weights_only": true
+        },
+        "runtime_versions": {
+          "python": "3.12.16",
+          "safetensors": "0.5.3",
+          "tokenizers": "0.21.4",
+          "torch": "2.7.1+cpu",
+          "transformers": "4.53.3"
+        },
+        "pinned_checkpoint_and_tokenizer_files": {
+          "README.md": "216c3ac9ea77beec4e35a347c8b4edc47fbb3465e7c2a00dc923ae7b975cf346",
+          "added_tokens.json": "cd0141b19e809eb963a8f8244fad72530233f729e1f6960d281e1fbb3537b2fb",
+          "config.json": "7f9d420b616691c5b575bab8839719aefbddc656d8e1316519414b097ce43e3d",
+          "model.safetensors": "c03cd208bf920b4fbbb182a0535859a566e8acc3477d2b536bf87b769978524b",
+          "special_tokens_map.json": "fcfbeb4e25cd37fb5b8030406394253b245230fd3b552750092bab7d24d827da",
+          "spm.model": "c679fbf93643d19aab7ee10c0b99e460bdbc02fedf34b92b05af343b4af586fd",
+          "tokenizer.json": "7aa118770f066a74530d161c7d0b994d0629cc0ff3a0df213f184192773f960a",
+          "tokenizer_config.json": "556a192d83e3edb45a09a6207095dd9295c3b2279062e5cc430feac4cb7a0817"
+        },
+        "checkpoint_loading": {
+          "error_msgs": [],
+          "mismatched_keys": [],
+          "missing_keys": [],
+          "unexpected_keys": []
+        },
+        "screen": {
+          "case_count": 12,
+          "passed": 11,
+          "false_support": 0,
+          "suite_sha256": "43ee2c6fdf937bce8c6dddb9d3504879b1de2aaa887c9587ed58e2cb2bb1d8c1"
+        },
+        "holdout": {
+          "false_support": 0,
+          "unresolved": 0,
+          "case_count": 110,
+          "passed": 109,
+          "suite_sha256": "38edf5365553b50091a7ae151971eca15ab79f6eb7c09b016a98cfe7e714e720"
+        },
+        "manifest_sha256": "2ec96f061fd06c9831752b7003f41be3ba2e92df3bd549f487d635f83a798184",
+        "holdout_custody_sha256": "4cf97b99bf3fb514b4e2e6bd0005e37eb86635d19ae3f3ebcc8334ecc5fc198b",
+        "source_method": "https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli/tree/b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7"
+      },
+      "limitations": [
+        "Exact authored synthetic binary single-proposition grounding; not the existing four-way typed provenance scope, general evidence verification, source authentication or permission/authority to execute tools. This is an expanded audit-only role, not a live provider grant.",
+        "Eleven correlated authored receipt families. The frozen 110-case holdout had never been dispatched by earlier candidates; models that failed screening did not touch it. Independent numeric regrade confirmed every raw logit, case identity, receipt and gate, including zero false support. Sole holdout miss was conservative abstention on row-range inclusion. The confidence interval applies to this finite fixture under the existing policy, not arbitrary production workloads."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/Potbot-cloud-FEVER-NLI-medium-20261226.zip": "5eef970417557c0e865279a5780b3ba5f6b419cbc18ce458f8c206968f2f1068",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/benchmark.py": "84dc7a7aa6d5374d18a3cd26a9f366cdc703d41f29e76c66f29c27bbe5cf7d06",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/frozen-holdout-custody.json": "4cf97b99bf3fb514b4e2e6bd0005e37eb86635d19ae3f3ebcc8334ecc5fc198b",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/holdout.json": "38edf5365553b50091a7ae151971eca15ab79f6eb7c09b016a98cfe7e714e720",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/holdout_cases.py": "e464f1fab900e078aa6354fb118d71d774dba4906c6ca9b9d41c07e99e9d6aad",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/independent-verification.json": "f411fef899354f91bbb3fef210ec083e59263b326f6442635deabacceab62723",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/journal.jsonl": "0326311d294e18c8979fd4ddb711757fcf89f484533fb14516ac342e27203afd",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/manifest.json": "2ec96f061fd06c9831752b7003f41be3ba2e92df3bd549f487d635f83a798184",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/report.json": "f2af226d4d01b9bb06680902ae5ba989e66e4479feb326f899349b9938e2cae5",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/screen.json": "43ee2c6fdf937bce8c6dddb9d3504879b1de2aaa887c9587ed58e2cb2bb1d8c1",
+        "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/verify.py": "eb2e97b191c1f0ab0e15e4c705fd86918c36fc9ca7f9e048de7f25bf3d166b75"
+      },
+      "recorded": "2026-12-26"
+    }
+  ]
+}

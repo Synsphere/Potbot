@@ -1,0 +1,16 @@
+{
+  "disjoint_from_all_previous_executed_holdouts": true,
+  "holdout_case_count": 110,
+  "holdout_sha256": "38edf5365553b50091a7ae151971eca15ab79f6eb7c09b016a98cfe7e714e720",
+  "previous_holdout_dispatches": 0,
+  "previous_run_dispatches": 12,
+  "prior_archive_hashes": {
+    "Potbot-cloud-HHEM-2.1-Open-20261226.zip": "fe7d1352b2265301bd928e198d6458bbfb4f94890138d710f4c41721b21bb6ae",
+    "Potbot-cloud-MiniCheck-DeBERTa-20261226.zip": "a3b941ff4ca367431a8a135b43364440711c00e8b41700ff15256743fa5c12e7",
+    "Potbot-cloud-MiniCheck-RoBERTa-20261226.zip": "e55fa1e957fc62b5398967f55aadbd9cb6df01d2071f90889cfed04687e54454",
+    "Potbot-cloud-NLI-paired-benchmark-20261226.zip": "d9c7408668b3f83b5a191766b239c2e71f353675eb1601427d763ef5fce131fc",
+    "Potbot-cloud-xsmall-independent-20261226.zip": "bfbb49374ba6caa46dbc6923176e7353f821e44b34324601fc07c33547ac8a40"
+  },
+  "screen_sha256": "43ee2c6fdf937bce8c6dddb9d3504879b1de2aaa887c9587ed58e2cb2bb1d8c1",
+  "source_archive": "fe7d1352b2265301bd928e198d6458bbfb4f94890138d710f4c41721b21bb6ae"
+}

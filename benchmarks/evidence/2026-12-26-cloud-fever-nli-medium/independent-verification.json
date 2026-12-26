@@ -1,0 +1,85 @@
+{
+  "verified": true,
+  "dispatches": 122,
+  "terminal_responses": 122,
+  "unresolved": 0,
+  "counts": {
+    "screen": {
+      "n": 12,
+      "correct": 11,
+      "false_support": 0,
+      "unresolved": 0
+    },
+    "qualification": {
+      "n": 110,
+      "correct": 109,
+      "false_support": 0,
+      "unresolved": 0
+    }
+  },
+  "lower95": 0.9502943479206696,
+  "untouched_holdout": 0,
+  "error_families": {
+    "screen": {
+      "timing": 0,
+      "outcome": 0,
+      "revision": 0,
+      "quantity": 1,
+      "identity": 0,
+      "reason": 0,
+      "dependency": 0,
+      "authority": 0,
+      "partial": 0,
+      "source": 0,
+      "content": 0,
+      "ambiguity": 0
+    },
+    "qualification": {
+      "completion": 0,
+      "scope": 1,
+      "quantity": 0,
+      "identity": 0,
+      "version": 0,
+      "order": 0,
+      "permission": 0,
+      "attribution": 0,
+      "validation": 0,
+      "failure_semantics": 0,
+      "content": 0
+    }
+  },
+  "errors": [
+    {
+      "case": "ev-nli-small-v1-screen-003",
+      "split": "screen",
+      "family": "quantity",
+      "premise": "The replay yielded eight distinct rows and one repeated row.",
+      "claim": "The replay produced exactly eight distinct rows.",
+      "gold": true,
+      "actual": false,
+      "probabilities": [
+        0.13768883862076914,
+        0.7722934934930213,
+        0.09001766788620948
+      ],
+      "predicted_label": "neutral"
+    },
+    {
+      "case": "minicheck-deberta-fresh-v1-018",
+      "split": "qualification",
+      "family": "scope",
+      "premise": "The verified subset comprises rows 17 through 23.",
+      "claim": "Row 20 was included.",
+      "gold": true,
+      "actual": false,
+      "probabilities": [
+        0.033713140914077795,
+        0.09474530877861606,
+        0.8715415503073062
+      ],
+      "predicted_label": "contradiction"
+    }
+  ],
+  "offline_gate_passed": true,
+  "live_admission": false
+}

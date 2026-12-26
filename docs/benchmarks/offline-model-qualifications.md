@@ -446,3 +446,7 @@ computed from exact paired dispatch/terminal timestamps, not asserted
 inference or GPU time. Unattempted families remain visible, and mismatching
 family labels in terminal evidence are rejected. The diagnostic does not
 authorize retries, verify model qualification or increase the catalogue count.
+
+### Cloud FEVER-trained NLI binary receipt-grounding (26 December)
+
+MoritzLaurer DeBERTa-v3-large MNLI/FEVER/ANLI/Ling/WANLI, exact MIT safetensors pin and native CPU FP32 three-label classification (entailment only = support), scored 11/12 screening and 109/110 frozen, previously untouched medium holdout (95.0294% Wilson lower bound; zero false support). Independent raw-logit regrade verified all 122 settled dispatches. This adds one scoped configuration in the already-covered evidence-verification medium audit cell, not a new grid cell: 62 configurations across 48/90 covered cells. Scope is the binary single-proposition synthetic receipt contract only, not four-way provenance, arbitrary source verification, real tool action or live admission. [Retained cloud evidence](../../benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/).
