@@ -72,6 +72,9 @@ class HomeServer(ViewerServer):
         self.connected = threading.Event()
         super().__init__(**kwargs)
 
+    def ticket_url(self) -> str:
+        return home_ticket(self.service, self.workspace)
+
     def handle(self, channel: Any) -> None:
         from websockets.sync.client import connect
         from websockets.typing import Origin, Subprotocol
@@ -80,7 +83,7 @@ class HomeServer(ViewerServer):
         try:
             if self.stopped.is_set():
                 return
-            url = home_ticket(self.service, self.workspace)
+            url = self.ticket_url()
             if self.stopped.is_set():
                 return
             with connect(
@@ -126,3 +129,32 @@ def open_home(parent: Any, service: Applications, workspace: str) -> Any:
     return create_window_stream(
         parent, workspace, "Home", epoch, factory, lambda: (None, {"guiEpoch": epoch})
     )
+
+
+def open_private_approval(parent: Any, service: Any, workspace: str, row: Any) -> Any:
+    """Use the existing offline Qt decoder on an exact private agent stream.
+
+    Ticket acquisition happens after native Qt decoder setup; both capabilities
+    stay in Python, and the decoder receives only its local frame relay.
+    """
+    epoch = secrets.token_hex(16)
+
+    class PrivateServer(HomeServer):
+        private_ticket: Any = None
+
+        def ticket_url(self) -> str:
+            require(self.private_ticket is not None)
+            return str(self.private_ticket.url)
+
+    server: Any = None
+
+    def factory(**kwargs: Any) -> PrivateServer:
+        nonlocal server
+        server = PrivateServer(service=service, workspace=workspace, **kwargs)
+        return server
+
+    def open_stream() -> tuple[Any, dict[str, Any]]:
+        server.private_ticket = service.open(workspace, row, confirmed=True)
+        return None, {"guiEpoch": epoch}
+
+    return create_window_stream(parent, workspace, "Private sign-in", epoch, factory, open_stream)

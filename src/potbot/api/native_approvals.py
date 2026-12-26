@@ -1,0 +1,430 @@
+"""Native operator review of exact browser and private sign-in approvals."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
+from typing import Any
+
+from potbot.api.native_applications import ApplicationError, local_workspace, require
+from potbot.api.workbench_transport import workbench_request
+from potbot.desktop_settings_client import Transport, _json, http_transport
+from potbot.desktop_state import WEB_UI_URL, XPRA_PORT
+from potbot.domain.operation_workbench import canonical_uuid
+
+_ID = r"[a-f0-9]{32}"
+_UUID = r"[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}"
+_HOST = r"[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])"
+_TOKEN = r"[A-Za-z0-9_-]{43}"
+
+
+def matches(value: Any, pattern: str) -> bool:
+    return isinstance(value, str) and re.fullmatch(pattern, value) is not None
+
+
+def integer(value: Any, high: int = 2**53 - 1) -> bool:
+    return type(value) is int and 0 <= value <= high
+
+
+@dataclass(frozen=True)
+class Approval:
+    id: str
+    kind: str
+    state: str
+    revision: int
+    scope: str
+    session: str = ""
+    expires: int = 0
+    agent: str = ""
+    account: str = ""
+    task: str = ""
+    paths: tuple[str, ...] = ()
+    posts: int = 0
+    read_after: bool = False
+    old_commit: str | None = None
+    new_commit: str = ""
+    evidence: str = ""
+    suite: str = ""
+    tests: tuple[tuple[str, str, int], ...] = ()
+
+
+@dataclass(frozen=True)
+class Inbox:
+    workspace: str
+    rows: tuple[Approval, ...]
+    unavailable: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class PrivateTicket:
+    workspace: str
+    approval: Approval
+    url: str = field(repr=False)
+    input_token: str = field(repr=False)
+
+
+def parse_private(value: Any) -> Approval:
+    required = {
+        "id",
+        "kind",
+        "state",
+        "revision",
+        "origin",
+        "sessionId",
+        "expiresAt",
+        "agentId",
+        "accountId",
+        "taskSha256",
+        "postPaths",
+        "maxPosts",
+        "readAfterSignIn",
+    }
+    require(isinstance(value, dict) and set(value) == required)
+    v = value
+    paths = v["postPaths"]
+    require(
+        v["kind"] == "browser.private_signin"
+        and matches(v["id"], _ID)
+        and matches(v["sessionId"], _ID)
+        and matches(v["origin"], "https://" + _HOST)
+        and matches(v["agentId"], _UUID)
+        and matches(v["accountId"], _UUID)
+        and matches(v["taskSha256"], r"[a-f0-9]{64}")
+        and integer(v["expiresAt"])
+        and integer(v["revision"])
+        and v["state"]
+        in ("pending", "activating", "active", "declined", "revoked", "expired", "indeterminate")
+        and isinstance(paths, list)
+        and len(paths) <= 16
+        and all(
+            isinstance(p, str)
+            and p.startswith("/")
+            and not p.startswith("//")
+            and not any(c in p for c in "? #%\\")
+            and all(ord(c) > 32 for c in p)
+            for p in paths
+        )
+        and integer(v["maxPosts"], 16)
+        and type(v["readAfterSignIn"]) is bool
+    )
+    return Approval(
+        v["id"],
+        v["kind"],
+        v["state"],
+        v["revision"],
+        v["origin"],
+        v["sessionId"],
+        v["expiresAt"],
+        v["agentId"],
+        v["accountId"],
+        v["taskSha256"],
+        tuple(paths),
+        v["maxPosts"],
+        v["readAfterSignIn"],
+    )
+
+
+def parse_browser(v: Any) -> Approval:
+    require(
+        isinstance(v, dict)
+        and set(v)
+        == {
+            "id",
+            "kind",
+            "state",
+            "revision",
+            "host",
+            "sessionId",
+            "expiresAt",
+            "approvedSessionId",
+            "browserTtlSeconds",
+        }
+    )
+    require(
+        v["kind"] == "browser.readonly_https"
+        and matches(v["id"], _ID)
+        and matches(v["host"], _HOST)
+        and "." in v["host"]
+        and matches(v["sessionId"], _ID)
+        and integer(v["revision"])
+        and integer(v["expiresAt"])
+        and v["browserTtlSeconds"] == 600
+        and v["state"]
+        in ("pending", "approved", "declined", "expired", "indeterminate", "launching")
+        and (v["approvedSessionId"] is None or matches(v["approvedSessionId"], _ID))
+    )
+    return Approval(
+        v["id"], v["kind"], v["state"], v["revision"], v["host"], v["sessionId"], v["expiresAt"]
+    )
+
+
+def parse_standing(v: Any) -> Approval:
+    require(
+        isinstance(v, dict)
+        and set(v) == {"id", "host", "revision"}
+        and matches(v["id"], _ID)
+        and matches(v["host"], _HOST)
+        and "." in v["host"]
+        and type(v["revision"]) is int
+        and v["revision"] == 0
+    )
+    return Approval(v["id"], "browser.standing", "remembered", v["revision"], v["host"])
+
+
+def parse_tool(v: Any, workspace: str) -> Approval:
+    require(isinstance(v, dict) and v.get("workspaceId") == workspace)
+    require(
+        matches(v.get("id"), _UUID)
+        and matches(v.get("slug"), r"[a-z][a-z0-9-]{1,62}")
+        and (v.get("oldCommit") is None or matches(v["oldCommit"], r"[a-f0-9]{40}"))
+        and matches(v.get("newCommit"), r"[a-f0-9]{40}")
+        and v["newCommit"] != v.get("oldCommit")
+        and matches(v.get("evidenceSha256"), r"[a-f0-9]{64}")
+        and matches(v.get("suiteSha256"), r"[a-f0-9]{64}")
+        and v.get("state") in ("awaiting_approval", "approved", "rejected")
+        and integer(v.get("revision"))
+        and integer(v.get("passedTests"), 16)
+        and 2 <= v["passedTests"]
+    )
+    tests = v.get("tests")
+    require(
+        isinstance(tests, list)
+        and len(tests) == v["passedTests"]
+        and all(
+            isinstance(x, dict)
+            and matches(x.get("name"), r"[a-z][a-z0-9_.-]{1,63}")
+            and x.get("kind") in ("smoke", "unit", "integration", "regression")
+            and integer(x.get("elapsedMs"), 180000)
+            and x.get("passed") is True
+            for x in tests
+        )
+    )
+    return Approval(
+        v["id"],
+        "tool.activation",
+        v["state"],
+        v["revision"],
+        v["slug"],
+        old_commit=v.get("oldCommit"),
+        new_commit=v["newCommit"],
+        evidence=v["evidenceSha256"],
+        suite=v["suiteSha256"],
+        tests=tuple((x["name"], x["kind"], x["elapsedMs"]) for x in tests),
+    )
+
+
+class Approvals:
+    def __init__(
+        self, workspace: Callable[[], str] = local_workspace, transport: Transport = http_transport
+    ) -> None:
+        self.workspace, self.transport = workspace, transport
+
+    def request(
+        self,
+        workspace: str,
+        tail: str = "",
+        body: dict[str, Any] | None = None,
+        *,
+        input_token: str | None = None,
+        tool: bool = False,
+    ) -> Any:
+        require(str(canonical_uuid(workspace)) == workspace and self.workspace() == workspace)
+        headers = {"X-Potbot-Workspace": workspace, "Accept": "application/json"}
+        if body is not None:
+            headers.update({"Origin": WEB_UI_URL, "Content-Type": "application/json"})
+        if input_token is not None:
+            require(matches(input_token, _TOKEN))
+            headers["X-Potbot-Private-Input"] = input_token
+        status, raw = workbench_request(
+            self.transport,
+            "GET" if body is None else "POST",
+            WEB_UI_URL + ("/api/ui/tools/upgrades" if tool else "/api/ui/approvals") + tail,
+            headers,
+            None if body is None else json.dumps(body).encode(),
+            response_limit=65536 if body is None else 4096,
+            mutation_timeout=25 if input_token else 190,
+        )
+        require(status == 200 and self.workspace() == workspace)
+        return _json(raw, response_limit=65536 if body is None else 4096)
+
+    def inventory(self) -> Inbox:
+        workspace = self.workspace()
+        d = self.request(workspace)
+        require(isinstance(d, dict) and d.get("workspaceId") == workspace)
+        rows = []
+        for key, parser, limit in (
+            ("privateSignIns", parse_private, 64),
+            ("browsers", parse_browser, 128),
+            ("standing", parse_standing, 32),
+            ("tools", lambda v: parse_tool(v, workspace), 64),
+        ):
+            values = d.get(key)
+            require(isinstance(values, list) and len(values) <= limit)
+            rows.extend(parser(v) for v in values)
+        unavailable = d.get("unavailable")
+        require(
+            isinstance(unavailable, list)
+            and all(x in ("browser", "tools") for x in unavailable)
+            and len({r.id for r in rows}) == len(rows)
+        )
+        return Inbox(workspace, tuple(rows), tuple(unavailable))
+
+    def decide(self, observed: Inbox, row: Approval, decision: str, *, confirmed: bool) -> Approval:
+        source = "tools" if row.kind == "tool.activation" else "browser"
+        require(confirmed is True and row in observed.rows and source not in observed.unavailable)
+        allowed = {
+            "browser.private_signin": {
+                "pending": {"signin_approve", "signin_decline"},
+                "active": {"signin_revoke"},
+            },
+            "browser.readonly_https": {"pending": {"approve", "approve_always", "decline"}},
+            "browser.standing": {"remembered": {"revoke"}},
+            "tool.activation": {"awaiting_approval": {"tool_approve", "tool_reject"}},
+        }
+        require(
+            decision in allowed.get(row.kind, {}).get(row.state, set())
+            and (row.expires == 0 or row.expires > time.time())
+        )
+        current = self.inventory()
+        require(
+            current.workspace == observed.workspace
+            and source not in current.unavailable
+            and row in current.rows
+        )
+        if row.kind == "tool.activation":
+            require(matches(row.id, _UUID))
+            outcome = decision.removeprefix("tool_")
+            data = self.request(
+                current.workspace,
+                "/" + row.id + "/" + outcome,
+                {"revision": row.revision, "evidenceSha256": row.evidence},
+                tool=True,
+            )
+            parsed = parse_tool(data, current.workspace)
+            require(
+                parsed
+                == replace(
+                    row,
+                    state="approved" if outcome == "approve" else "rejected",
+                    revision=row.revision + 1,
+                )
+            )
+            return parsed
+        if row.kind == "browser.standing":
+            data = self.request(
+                current.workspace,
+                "/" + row.id,
+                {"decision": "revoke", "revision": row.revision, "confirm": True},
+            )
+            require(
+                data
+                == {
+                    "id": row.id,
+                    "host": row.scope,
+                    "revision": row.revision + 1,
+                    "state": "revoked",
+                }
+            )
+            return replace(row, state="revoked", revision=row.revision + 1)
+        data = self.request(
+            current.workspace,
+            "/" + row.id,
+            {"decision": decision, "revision": row.revision, "confirm": True},
+        )
+        parsed = (parse_private if row.kind == "browser.private_signin" else parse_browser)(data)
+        state = {
+            "signin_approve": "active",
+            "signin_decline": "declined",
+            "signin_revoke": "revoked",
+            "approve": "approved",
+            "approve_always": "approved",
+            "decline": "declined",
+        }[decision]
+        require(
+            parsed.revision > row.revision
+            and (row.kind != "browser.private_signin" or parsed.revision == row.revision + 1)
+            and parsed == replace(row, state=state, revision=parsed.revision)
+        )
+        return parsed
+
+    def open(self, workspace: str, row: Approval, *, confirmed: bool) -> PrivateTicket:
+        require(
+            confirmed is True
+            and row.kind == "browser.private_signin"
+            and row.state == "active"
+            and row.expires > time.time()
+        )
+        # A second, separately scoped ticket follows only the explicit native
+        # Approve and open / Open selection. Never replay either POST.
+        current = self.inventory()
+        require(
+            current.workspace == workspace
+            and row in current.rows
+            and "browser" not in current.unavailable
+        )
+        d = self.request(
+            workspace,
+            "/" + row.id,
+            {"decision": "signin_open", "revision": row.revision, "confirm": True},
+        )
+        require(
+            isinstance(d, dict)
+            and set(d)
+            == {
+                "approvalId",
+                "workspaceId",
+                "agentId",
+                "sessionId",
+                "origin",
+                "revision",
+                "wsUrl",
+                "inputToken",
+            }
+        )
+        endpoint = f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/agent/ws?ticket="
+        require(
+            d["workspaceId"] == workspace
+            and d["approvalId"] == row.id
+            and d["agentId"] == row.agent
+            and d["sessionId"] == row.session
+            and d["origin"] == row.scope
+            and d["revision"] == row.revision + 1
+            and matches(d["wsUrl"], re.escape(endpoint) + _TOKEN)
+            and matches(d["inputToken"], _TOKEN)
+        )
+        return PrivateTicket(
+            workspace, replace(row, revision=d["revision"]), d["wsUrl"], d["inputToken"]
+        )
+
+    def input(self, ticket: PrivateTicket, event: dict[str, Any]) -> None:
+        require(ticket.approval.expires > time.time() and ticket.approval.posts > 0)
+        # Only explicit owner button presses, never clipboard or model input.
+        if set(event) == {"kind", "text"} and event["kind"] == "text":
+            require(isinstance(event["text"], str) and 0 < len(event["text"]) <= 128)
+        else:
+            require(
+                set(event) == {"kind", "key"}
+                and event["kind"] == "key"
+                and event["key"]
+                in (
+                    "Tab",
+                    "Enter",
+                    "Escape",
+                    "Backspace",
+                    "Delete",
+                    "Home",
+                    "End",
+                    "ArrowLeft",
+                    "ArrowRight",
+                    "ArrowUp",
+                    "ArrowDown",
+                    "Space",
+                )
+            )
+        if self.request(
+            ticket.workspace, "/private-input", event, input_token=ticket.input_token
+        ) != {"status": "sent"}:
+            raise ApplicationError("Private input outcome uncertain. Do not replay.")

@@ -1,0 +1,241 @@
+import json
+import time
+from dataclasses import replace
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from potbot.api.native_approvals import Approvals
+
+from potbot.api.native_applications import ApplicationError
+from potbot.desktop_state import WEB_UI_URL, XPRA_PORT
+
+WORK = str(uuid4())
+ROW = {
+    "id": "a" * 32,
+    "kind": "browser.private_signin",
+    "state": "pending",
+    "revision": 0,
+    "origin": "https://fixture.example",
+    "sessionId": "b" * 32,
+    "agentId": str(uuid4()),
+    "accountId": str(uuid4()),
+    "taskSha256": "c" * 64,
+    "postPaths": [],
+    "maxPosts": 0,
+    "readAfterSignIn": True,
+    "expiresAt": int(time.time()) + 300,
+}
+ACTIVE = {**ROW, "state": "active", "revision": 1}
+TICKET = {
+    "approvalId": ROW["id"],
+    "workspaceId": WORK,
+    "agentId": ROW["agentId"],
+    "sessionId": ROW["sessionId"],
+    "origin": ROW["origin"],
+    "revision": 2,
+    "wsUrl": f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/agent/ws?ticket=" + "A" * 43,
+    "inputToken": "B" * 43,
+}
+
+
+def inbox(row):
+    return {
+        "workspaceId": WORK,
+        "browsers": [],
+        "privateSignIns": [row],
+        "unavailable": [],
+        "tools": [],
+        "standing": [],
+    }
+
+
+class Relay:
+    def __init__(self, *responses):
+        self.responses = list(responses)
+        self.calls = []
+        self.client = Approvals(lambda: WORK, self.send)
+
+    def send(self, method, url, headers, body):
+        assert url.startswith(WEB_UI_URL + "/api/ui/approvals") or url.startswith(
+            WEB_UI_URL + "/api/ui/tools/upgrades"
+        )
+        assert headers["X-Potbot-Workspace"] == WORK
+        assert "Authorization" not in headers
+        if method == "POST":
+            assert headers["Origin"] == WEB_UI_URL
+        self.calls.append((method, json.loads(body) if body else None))
+        result = self.responses.pop(0)
+        if isinstance(result, int):
+            return result, b"{}"
+        return 200, json.dumps(result).encode()
+
+
+def test_approve_then_open_once_exact_original_browser():
+    relay = Relay(inbox(ROW), inbox(ROW), ACTIVE, inbox(ACTIVE), TICKET)
+    before = relay.client.inventory()
+    active = relay.client.decide(before, before.rows[0], "signin_approve", confirmed=True)
+    ticket = relay.client.open(WORK, active, confirmed=True)
+    assert ticket.approval.id == ROW["id"] and ticket.approval.revision == 2
+    assert ticket.approval.agent == ROW["agentId"]
+    assert TICKET["inputToken"] not in repr(ticket) and TICKET["wsUrl"] not in repr(ticket)
+    assert [body for method, body in relay.calls if method == "POST"] == [
+        {"decision": "signin_approve", "revision": 0, "confirm": True},
+        {"decision": "signin_open", "revision": 1, "confirm": True},
+    ]
+    with pytest.raises(ApplicationError):
+        relay.client.input(ticket, {"kind": "key", "key": "Enter"})
+
+
+def test_stale_or_unconfirmed_does_not_dispatch():
+    relay = Relay(inbox(ROW), inbox({**ROW, "revision": 1}))
+    before = relay.client.inventory()
+    with pytest.raises(ApplicationError):
+        relay.client.decide(before, before.rows[0], "signin_approve", confirmed=False)
+    with pytest.raises(ApplicationError):
+        relay.client.decide(before, before.rows[0], "signin_approve", confirmed=True)
+    assert all(m == "GET" for m, _ in relay.calls)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"agentId": str(uuid4())},
+        {"sessionId": "f" * 32},
+        {"workspaceId": str(uuid4())},
+        {"wsUrl": "ws://evil.example/v1/xpra/agent/ws?ticket=" + "A" * 43},
+        {"revision": 9},
+    ],
+)
+def test_foreign_private_ticket_rejected_without_retry(change):
+    relay = Relay(inbox(ACTIVE), inbox(ACTIVE), {**TICKET, **change})
+    row = relay.client.inventory().rows[0]
+    with pytest.raises(ApplicationError):
+        relay.client.open(WORK, row, confirmed=True)
+    assert sum(m == "POST" for m, _ in relay.calls) == 1
+
+
+def test_failed_approval_does_not_open():
+    relay = Relay(inbox(ROW), inbox(ROW), 409)
+    before = relay.client.inventory()
+    with pytest.raises(ApplicationError):
+        relay.client.decide(before, before.rows[0], "signin_approve", confirmed=True)
+    assert sum(m == "POST" for m, _ in relay.calls) == 1
+
+
+def test_native_panel_approval_reveals_and_opens_original(monkeypatch):
+    from potbot.api.native_approvals import Inbox, parse_private
+    from potbot.desktop_approvals import create_approvals_widget
+    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    row = parse_private(ROW)
+    active = replace(row, state="active", revision=1)
+    opened = []
+    signals = []
+    client = SimpleNamespace(
+        inventory=lambda: Inbox(WORK, (row,), ()), decide=lambda *args, **kwargs: active
+    )
+
+    class Viewer:
+        closed = False
+        docks = {}
+        server = SimpleNamespace(
+            private_ticket=None, connected=SimpleNamespace(is_set=lambda: False)
+        )
+
+        def close(self):
+            self.closed = True
+
+    monkeypatch.setattr(
+        "potbot.desktop_approvals.open_private_approval",
+        lambda parent, service, workspace, approved: (
+            opened.append((workspace, approved)) or Viewer()
+        ),
+    )
+    monkeypatch.setattr(QMessageBox, "exec", lambda self: QMessageBox.StandardButton.Yes)
+    panel = create_approvals_widget(window, client=client)
+    window.setCentralWidget(panel)
+    panel.pendingFound.connect(lambda: signals.append(True))
+    panel.online = True
+    panel.display(Inbox(WORK, (row,), ()))
+    assert signals == [True] and panel.approve.text() == "Approve and open private browser"
+    panel.confirm("approve")
+    deadline = time.monotonic() + 3
+    while not opened and time.monotonic() < deadline:
+        panel.tick()
+        app.processEvents()
+        time.sleep(0.01)
+    assert opened == [(WORK, active)]
+    assert panel.viewer is not None and not panel.text_button.isEnabled()
+    panel.close()
+    window.close()
+
+
+def test_native_tool_review_and_standing_revocation():
+    tool = {
+        "id": str(uuid4()),
+        "workspaceId": WORK,
+        "state": "awaiting_approval",
+        "revision": 0,
+        "slug": "fixture-tool",
+        "oldCommit": None,
+        "newCommit": "a" * 40,
+        "suiteSha256": "b" * 64,
+        "evidenceSha256": "c" * 64,
+        "passedTests": 2,
+        "tests": [
+            {"name": "smoke", "kind": "smoke", "elapsedMs": 1, "passed": True},
+            {"name": "unit-test", "kind": "unit", "elapsedMs": 2, "passed": True},
+        ],
+    }
+    standing = {"id": "e" * 32, "host": "fixture.example", "revision": 0}
+    snap = {**inbox(ROW), "tools": [tool], "standing": [standing]}
+    relay = Relay(
+        snap,
+        snap,
+        {**tool, "state": "approved", "revision": 1},
+        snap,
+        snap,
+        {**standing, "state": "revoked", "revision": 1},
+    )
+    before = relay.client.inventory()
+    row = next(x for x in before.rows if x.kind == "tool.activation")
+    assert relay.client.decide(before, row, "tool_approve", confirmed=True).state == "approved"
+    before = relay.client.inventory()
+    row = next(x for x in before.rows if x.kind == "browser.standing")
+    assert relay.client.decide(before, row, "revoke", confirmed=True).state == "revoked"
+    assert [b for m, b in relay.calls if m == "POST"] == [
+        {"revision": 0, "evidenceSha256": "c" * 64},
+        {"decision": "revoke", "revision": 0, "confirm": True},
+    ]
+
+
+def test_native_private_viewer_uses_exact_python_ticket(monkeypatch):
+    from potbot.api import home_viewer
+
+    relay = Relay(inbox(ACTIVE), inbox(ACTIVE), TICKET)
+    row = relay.client.inventory().rows[0]
+    server_holder = []
+
+    class FakeServer:
+        def __init__(self, **kwargs):
+            self.kwargs = kwargs
+
+    monkeypatch.setattr(home_viewer, "HomeServer", FakeServer)
+
+    def stream(parent, workspace, label, epoch, factory, open_stream):
+        assert workspace == WORK and label == "Private sign-in"
+        server = factory()
+        server_holder.append(server)
+        assert server.private_ticket is None
+        client, doc = open_stream()
+        assert client is None and doc == {"guiEpoch": epoch}
+        assert server.ticket_url() == TICKET["wsUrl"]
+        assert server.private_ticket.input_token == TICKET["inputToken"]
+        return "viewer"
+
+    monkeypatch.setattr(home_viewer, "create_window_stream", stream)
+    assert home_viewer.open_private_approval(None, relay.client, WORK, row) == "viewer"
+    assert len(server_holder) == 1 and sum(m == "POST" for m, _ in relay.calls) == 1

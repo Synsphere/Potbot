@@ -173,3 +173,22 @@ its own cleanup but never stop a replacement display. An unresolved prior
 application prevents replacement admission. Audit failures remain indeterminate;
 use the existing stopped-WSL recovery with independent quiescence evidence,
 never replay the original request.
+
+### Native Potbot desktop approval dock
+
+The native workspace now polls the existing exact approval inbox and reveals
+its Approvals dock for newly pending requests. The owner can review the exact
+scope, decline, approve one request, remember a read-only host, revoke a
+remembered host, or review a tested tool activation. No service bearer or
+setup credential enters the widget. A private sign-in uses one explicit
+**Approve and open private browser** decision; after verified approval,
+the native viewer requests its separate revision-bound, one-use ticket.
+
+The original agent's window uses the existing offline Qt Xpra decoder and
+local-only binary relay. The ticket and private input token stay in the Python
+process; only the owner may send explicit masked text or named keys. The UI
+does not accept input for zero-POST demonstrations. The native viewer is
+retired when the approval expires, connection is lost or the owner closes it.
+No automatic replay or claim of authentication. A native browser/OS passkey
+dialog and independent account verification remain separate work. The web
+approval inbox remains a fallback, not the primary native workflow.

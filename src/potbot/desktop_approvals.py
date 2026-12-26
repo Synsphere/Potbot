@@ -1,0 +1,440 @@
+"""Native Potbot approval dock and original private browser handoff."""
+
+from __future__ import annotations
+
+import time
+from concurrent.futures import Future, ThreadPoolExecutor
+from typing import Any
+
+from potbot.api.native_approvals import Approval, Approvals, Inbox
+
+from potbot.api.home_viewer import open_private_approval
+
+
+def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> Any:
+    from PySide6.QtCore import Qt, QTimer, Signal
+    from PySide6.QtWidgets import (
+        QComboBox,
+        QHBoxLayout,
+        QLabel,
+        QLineEdit,
+        QMessageBox,
+        QPushButton,
+        QVBoxLayout,
+        QWidget,
+    )
+
+    service = client or Approvals()
+
+    class Panel(QWidget):  # type: ignore[misc, unused-ignore]
+        pendingFound = Signal()
+
+        def __init__(self) -> None:
+            super().__init__(parent)
+            self.pool = ThreadPoolExecutor(max_workers=1)
+            self.future: Future[Any] | None = None
+            self.action = ""
+            self.online = False
+            self.generation = 0
+            self.request_generation = 0
+            self.inbox: Inbox | None = None
+            self.known: set[tuple[str, int]] = set()
+            self.viewer: Any = None
+            self.viewer_deadline = 0.0
+            self.warning = ""
+            self.poll = QTimer(self)
+            self.poll.timeout.connect(self.load)
+            self.poll.start(5000)
+            self.timer = QTimer(self)
+            self.timer.timeout.connect(self.tick)
+            self.timer.start(200)
+            layout = QVBoxLayout(self)
+            self.status = QLabel("Waiting for Potbot approvals.")
+            self.status.setWordWrap(True)
+            self.status.setTextFormat(Qt.TextFormat.PlainText)
+            layout.addWidget(self.status)
+            self.rows = QComboBox()
+            self.rows.currentIndexChanged.connect(self.controls)
+            layout.addWidget(self.rows)
+            self.detail = QLabel()
+            self.detail.setWordWrap(True)
+            self.detail.setTextFormat(Qt.TextFormat.PlainText)
+            layout.addWidget(self.detail)
+            buttons = QHBoxLayout()
+            self.refresh = QPushButton("Refresh approvals")
+            self.refresh.clicked.connect(self.load)
+            self.approve = QPushButton("Approve")
+            self.approve.clicked.connect(lambda: self.confirm("approve"))
+            self.always = QPushButton("Always approve exact read-only host")
+            self.always.clicked.connect(lambda: self.confirm("always"))
+            self.decline = QPushButton("Decline")
+            self.decline.clicked.connect(lambda: self.confirm("decline"))
+            layout.addWidget(self.refresh)
+            buttons.addWidget(self.approve, 1)
+            buttons.addWidget(self.decline)
+            layout.addLayout(buttons)
+            layout.addWidget(self.always)
+            self.close_view = QPushButton("Close private browser view")
+            self.close_view.clicked.connect(
+                lambda: self.end_view("Private view closed; sign-in unverified.")
+            )
+            layout.addWidget(self.close_view)
+            self.entry = QLineEdit()
+            self.entry.setEchoMode(QLineEdit.EchoMode.Password)
+            self.entry.setMaxLength(128)
+            self.entry.setPlaceholderText("Private text for focused page field")
+            self.entry.returnPressed.connect(self.send_text)
+            self.text_button = QPushButton("Send text")
+            self.text_button.clicked.connect(self.send_text)
+            entry = QHBoxLayout()
+            entry.addWidget(self.entry)
+            entry.addWidget(self.text_button)
+            layout.addLayout(entry)
+            keys = QHBoxLayout()
+            self.keys = []
+            for key in ("Tab", "Enter", "Escape", "Backspace", "ArrowUp", "ArrowDown"):
+                button = QPushButton(key)
+                button.clicked.connect(lambda _=False, k=key: self.send({"kind": "key", "key": k}))
+                self.keys.append(button)
+                keys.addWidget(button)
+            layout.addLayout(keys)
+            layout.addStretch(1)
+            self.controls()
+
+        def selected(self) -> Approval | None:
+            if self.inbox is None:
+                return None
+            return next((r for r in self.inbox.rows if r.id == self.rows.currentData()), None)
+
+        def controls(self) -> None:
+            row = self.selected()
+            idle = self.online and self.future is None
+            private = row is not None and row.kind == "browser.private_signin"
+            tool = row is not None and row.kind == "tool.activation"
+            standing = row is not None and row.kind == "browser.standing"
+            valid = bool(
+                idle
+                and row
+                and self.inbox
+                and (row.expires == 0 or row.expires > time.time())
+                and ("tools" if tool else "browser") not in self.inbox.unavailable
+            )
+            self.approve.setText(
+                "Approve and open private browser"
+                if private and row and row.state == "pending"
+                else "Open private browser"
+                if private
+                else "Approve tested activation"
+                if tool
+                else "Approve once"
+            )
+            self.decline.setText(
+                "Revoke"
+                if standing or private and row and row.state == "active"
+                else "Reject"
+                if tool
+                else "Decline"
+            )
+            self.approve.setEnabled(
+                bool(
+                    valid
+                    and row
+                    and self.viewer is None
+                    and not standing
+                    and (
+                        row.state in ("pending", "awaiting_approval")
+                        or private
+                        and row.state == "active"
+                    )
+                )
+            )
+            self.always.setEnabled(
+                bool(
+                    valid
+                    and not private
+                    and not tool
+                    and not standing
+                    and row
+                    and row.state == "pending"
+                )
+            )
+            self.decline.setEnabled(
+                bool(
+                    valid
+                    and row
+                    and (
+                        row.state in ("pending", "awaiting_approval", "remembered")
+                        or private
+                        and row.state == "active"
+                    )
+                )
+            )
+            self.refresh.setEnabled(idle)
+            self.always.setVisible(bool(row and not private and not tool and not standing))
+            self.close_view.setVisible(self.viewer is not None)
+            self.close_view.setEnabled(self.viewer is not None)
+            ticket = getattr(getattr(self.viewer, "server", None), "private_ticket", None)
+            connected = bool(
+                self.viewer
+                and not self.viewer.closed
+                and self.viewer.server.connected.is_set()
+                and any(d.isVisible() for d in self.viewer.docks.values())
+            )
+            can_input = bool(
+                idle
+                and connected
+                and ticket
+                and ticket.approval.posts > 0
+                and ticket.approval.expires > time.time()
+            )
+            for widget in (self.entry, self.text_button, *self.keys):
+                widget.setVisible(self.viewer is not None)
+                widget.setEnabled(can_input)
+            if not can_input:
+                self.entry.clear()
+            if row is None:
+                self.detail.setText("No selected approval.")
+            elif private:
+                self.detail.setText(
+                    f"{row.scope} | {row.state}\nAgent {row.agent} | Session {row.session}\n"
+                    f"Account reference {row.account} | Task {row.task}\n"
+                    f"Exact POST paths: {', '.join(row.paths) or 'none'}; maximum {row.posts}. "
+                    f"Read after independent account verification: {row.read_after}. "
+                    "No remembered sign-in authority; native passkey dialogs are not supported by page input."
+                )
+            elif tool:
+                self.detail.setText(
+                    f"{row.scope} | {row.state}\nOld commit: {row.old_commit or 'not installed'}"
+                    f"\nNew commit: {row.new_commit}\nEvidence: {row.evidence}\nSuite: {row.suite}"
+                    f"\n{len(row.tests)} passed tests: "
+                    + ", ".join(x[0] for x in row.tests)
+                    + "\nRelease checks and normal execution permissions still apply."
+                )
+            elif standing:
+                self.detail.setText(
+                    f"{row.scope} | Remembered read-only host\nRevoke future approval only; existing bounded browsers are unchanged."
+                )
+            else:
+                self.detail.setText(
+                    f"{row.scope} | {row.state}\nExact-host GET/HEAD only, up to ten minutes. "
+                    "No passwords, cookies, POST, direct network or replay."
+                )
+
+        def readiness(self, web: bool, xpra: bool) -> None:
+            online = web and xpra
+            if online == self.online:
+                return
+            self.generation += 1
+            self.online = online
+            if not online:
+                self.end_view("Connection unavailable; private view closed.")
+                self.inbox = None
+                self.rows.clear()
+            else:
+                self.load()
+            self.controls()
+
+        def submit(self, action: str, call: Any) -> None:
+            if not self.online or self.future is not None:
+                return
+            self.action, self.request_generation = action, self.generation
+            self.future = self.pool.submit(call)
+            self.controls()
+
+        def load(self) -> None:
+            if self.online and self.future is None:
+                self.submit("list", service.inventory)
+
+        def display(self, inbox: Inbox) -> None:
+            selection = self.rows.currentData()
+            self.inbox = inbox
+            self.rows.blockSignals(True)
+            self.rows.clear()
+            for row in inbox.rows:
+                self.rows.addItem(f"{row.scope} | {row.state}", row.id)
+            n = self.rows.findData(selection)
+            if n >= 0:
+                self.rows.setCurrentIndex(n)
+            self.rows.blockSignals(False)
+            pending = {
+                (r.id, r.revision)
+                for r in inbox.rows
+                if r.state in ("pending", "awaiting_approval")
+            }
+            new = pending - self.known
+            self.known = pending
+            if new:
+                first = next(r for r in inbox.rows if (r.id, r.revision) in new)
+                self.rows.setCurrentIndex(self.rows.findData(first.id))
+                self.pendingFound.emit()
+            self.status.setText(
+                self.warning
+                or (
+                    "Some approval sources unavailable."
+                    if inbox.unavailable
+                    else f"{len(pending)} pending approval(s)."
+                )
+            )
+            if self.viewer:
+                ticket = getattr(self.viewer.server, "private_ticket", None)
+                if ticket and not any(
+                    r.id == ticket.approval.id and r.state == "active" for r in inbox.rows
+                ):
+                    self.end_view("Private approval ended; view closed.")
+            self.controls()
+
+        def confirm(self, action: str) -> None:
+            row, inbox = self.selected(), self.inbox
+            if row is None or inbox is None or self.future is not None or not self.online:
+                return
+            private = row.kind == "browser.private_signin"
+            if row.kind == "tool.activation":
+                decision = "tool_reject" if action == "decline" else "tool_approve"
+            elif row.kind == "browser.standing":
+                decision = "revoke"
+            elif action == "always":
+                decision = "approve_always"
+            elif action == "decline":
+                decision = (
+                    ("signin_revoke" if row.state == "active" else "signin_decline")
+                    if private
+                    else "decline"
+                )
+            else:
+                decision = (
+                    ("signin_open" if row.state == "active" else "signin_approve")
+                    if private
+                    else "approve"
+                )
+            self.poll.stop()
+            try:
+                box = QMessageBox(self)
+                box.setTextFormat(Qt.TextFormat.PlainText)
+                box.setWindowTitle("Confirm exact Potbot approval")
+                label = (
+                    "Approve and open the original private browser"
+                    if decision == "signin_approve"
+                    else decision.replace("_", " ").capitalize()
+                )
+                box.setText(self.detail.text() + f"\n\n{label}?")
+                box.setStandardButtons(
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                )
+                box.setDefaultButton(QMessageBox.StandardButton.No)
+                if box.exec() != QMessageBox.StandardButton.Yes:
+                    return
+            finally:
+                self.poll.start(5000)
+            if (
+                self.inbox is not inbox
+                or self.selected() != row
+                or not self.online
+                or self.future is not None
+            ):
+                self.status.setText("Approval changed; review the refreshed request.")
+                return
+            self.warning = ""
+            if decision == "signin_open":
+                self.begin_view(inbox.workspace, row)
+            else:
+                if decision == "signin_revoke":
+                    self.end_view("Revoking private approval.")
+                self.status.setText("Recording exact owner decision; no automatic retry.")
+                self.submit(decision, lambda: service.decide(inbox, row, decision, confirmed=True))
+
+        def begin_view(self, workspace: str, row: Approval) -> None:
+            if self.viewer is not None:
+                return
+            try:
+                self.viewer = open_private_approval(parent, service, workspace, row)
+                self.viewer_deadline = time.monotonic() + 60
+                self.status.setText(
+                    "Opening original private browser in Potbot. Authentication unverified."
+                )
+            except Exception:
+                self.warning = (
+                    "Private view unavailable. Refresh before explicitly opening another view."
+                )
+                self.status.setText(self.warning)
+            self.controls()
+
+        def end_view(self, notice: str) -> None:
+            viewer, self.viewer = self.viewer, None
+            self.entry.clear()
+            if viewer is not None:
+                viewer.close()
+            self.status.setText(notice)
+            self.controls()
+
+        def send_text(self) -> None:
+            value = self.entry.text()
+            self.entry.clear()
+            if value:
+                self.send({"kind": "text", "text": value})
+
+        def send(self, event: dict[str, Any]) -> None:
+            ticket = getattr(getattr(self.viewer, "server", None), "private_ticket", None)
+            if not self.text_button.isEnabled() or not ticket:
+                return
+            self.submit("input", lambda: service.input(ticket, event))
+
+        def tick(self) -> None:
+            if self.future is not None and self.future.done():
+                future, self.future = self.future, None
+                action = self.action
+                try:
+                    result = future.result()
+                except Exception:
+                    if action == "input":
+                        self.end_view("Private input uncertain; view closed. Do not replay.")
+                    elif action != "list":
+                        self.warning = "Decision unconfirmed. Refresh; do not repeat automatically."
+                    else:
+                        self.warning = "Approval inbox unavailable. Refresh before deciding."
+                    self.status.setText(self.warning or "Private input uncertain; view closed.")
+                else:
+                    if self.request_generation != self.generation:
+                        self.warning = "Connection changed; review current state without replay."
+                    elif action == "list":
+                        self.display(result)
+                    elif action == "signin_approve":
+                        assert self.inbox is not None
+                        self.inbox = Inbox(
+                            self.inbox.workspace,
+                            tuple(result if r.id == result.id else r for r in self.inbox.rows),
+                            self.inbox.unavailable,
+                        )
+                        self.begin_view(self.inbox.workspace, result)
+                    elif action == "input":
+                        self.status.setText(
+                            "Input sent. Check the original page before another action."
+                        )
+                    else:
+                        self.status.setText("Exact decision recorded.")
+            if self.viewer is not None:
+                v = self.viewer
+                ticket = getattr(v.server, "private_ticket", None)
+                if v.closed or (ticket and ticket.approval.expires <= time.time()):
+                    self.end_view("Private view closed or expired; authentication unverified.")
+                elif time.monotonic() >= self.viewer_deadline and not v.docks:
+                    self.end_view(
+                        "Original private window did not appear; refresh before opening again."
+                    )
+                elif v.docks and v.server.connected.is_set():
+                    if self.viewer_deadline != float("inf"):
+                        v.show_windows()
+                        self.viewer_deadline = float("inf")
+                        self.status.setText(
+                            "Original private browser connected. Account verification remains separate."
+                        )
+            self.controls()
+
+        def closeEvent(self, event: Any) -> None:
+            self.online = False
+            self.poll.stop()
+            self.timer.stop()
+            self.end_view("Private view closed.")
+            self.pool.shutdown(wait=False, cancel_futures=True)
+            super().closeEvent(event)
+
+    return Panel()

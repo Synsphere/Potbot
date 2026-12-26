@@ -107,6 +107,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
+    from potbot.desktop_approvals import create_approvals_widget
+
     from potbot.api.native_applications import create_applications_widget
     from potbot.api.native_history import create_history_widget
     from potbot.api.native_operations_qt import create_operations_widget
@@ -159,6 +161,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                     "Checked research",
                     "Operations",
                     "Coding",
+                    "Approvals",
                 ]
             )
             navigation.setCurrentRow(0)
@@ -218,10 +221,32 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 "coding", "Coding", self.coding_panel, Qt.DockWidgetArea.RightDockWidgetArea
             )
             coding.hide()
+            self.approvals_panel = create_approvals_widget(self)
+            approvals = self._add_pane(
+                "approvals",
+                "Approvals",
+                self.approvals_panel,
+                Qt.DockWidgetArea.RightDockWidgetArea,
+            )
+            approvals.hide()
+
+            def reveal_approval() -> None:
+                self._reveal_pane(approvals)
+                navigation.setCurrentRow(11)
+                QApplication.alert(self, 0)
+                if self.isMinimized():
+                    self.showNormal()
+                self.raise_()
+                self.activateWindow()
+
+            self.approvals_panel.pendingFound.connect(reveal_approval)
 
             def select_panel(index: int) -> None:
                 if index in (0, 1):
                     self.history_panel.tabs.setCurrentIndex(index)
+                    return
+                if index == 11:
+                    self._reveal_pane(approvals)
                     return
                 if index == 10:
                     self._reveal_pane(coding)
@@ -247,7 +272,13 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
 
             def reopen_selected() -> None:
                 index = navigation.currentRow()
-                pane = {2: applications, 8: research_dock, 9: operations, 10: coding}.get(index)
+                pane = {
+                    2: applications,
+                    8: research_dock,
+                    9: operations,
+                    10: coding,
+                    11: approvals,
+                }.get(index)
                 if pane is None and 3 <= index <= 7:
                     pane = settings_dock
                 if pane is not None and not pane.isVisible():
@@ -377,6 +408,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 return
             self._closing = True
             self.applications_panel.end_view()
+            self.approvals_panel.close()
             self._layout_settings.setValue(_DOCK_LAYOUT_KEY, self.saveState(_DOCK_LAYOUT_VERSION))
             self._layout_settings.sync()
             self.timer.stop()
@@ -448,6 +480,7 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             self._settings_backend_ready = status.backend
             self.retry_button.setEnabled(self._starter is None or not self._starter.is_alive())
             self.applications_panel.readiness(status.web, status.xpra, status.xpra_detail)
+            self.approvals_panel.readiness(status.web, status.xpra)
 
         def _refresh(self) -> None:
             interrupt.dispatch(lease)
