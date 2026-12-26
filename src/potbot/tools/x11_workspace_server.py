@@ -627,6 +627,7 @@ def create_app(
                     "signin_approve",
                     "signin_decline",
                     "signin_revoke",
+                    "signin_open",
                 )
             ):
                 raise ValueError()
@@ -644,9 +645,19 @@ def create_app(
                 )
             except (ValueError, DomainError):
                 raise HTTPException(403, "Host approval proof invalid") from None
-            result = await asyncio.to_thread(
-                apps.decide_browser_approval, approval_id, data["revision"], data["decision"]
-            )
+            if data["decision"] == "signin_open":
+                if agent_streams is None:
+                    raise ValueError("private agent stream unavailable")
+                result = await asyncio.to_thread(
+                    apps.private_signin_approvals.open_private_window,
+                    approval_id,
+                    data["revision"],
+                    agent_streams,
+                )
+            else:
+                result = await asyncio.to_thread(
+                    apps.decide_browser_approval, approval_id, data["revision"], data["decision"]
+                )
         except (ValueError, TypeError, RuntimeError, OSError, DomainError):
             raise HTTPException(409, "Browser approval rejected, stale or indeterminate") from None
         return JSONResponse(
@@ -961,6 +972,50 @@ def create_app(
             raise HTTPException(404, "agent browser is unavailable") from None
         return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
 
+    @app.post("/v1/xpra/private-signin/input")
+    async def private_signin_input(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        if (
+            agent_streams is None
+            or request.query_params
+            or request.headers.get("origin") not in allowed_origins
+            or any(
+                len(request.headers.getlist(k)) != 1
+                for k in ("authorization", "origin", "x-potbot-private-input", "content-type")
+            )
+            or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
+        ):
+            raise HTTPException(403, "Private operator input required")
+        await run_in_threadpool(authenticate, authorization)
+        if operator_fence is not None and not await run_in_threadpool(operator_fence.healthy):
+            raise HTTPException(403, "Private operator unavailable")
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 2048:
+                raise HTTPException(413, "Private input too large")
+
+        def unique(items):
+            if len({k for k, _ in items}) != len(items):
+                raise ValueError()
+            return dict(items)
+
+        try:
+            event = json.loads(body, object_pairs_hook=unique)
+            result = await asyncio.to_thread(
+                agent_streams.private_input,
+                request.headers["x-potbot-private-input"],
+                event,
+            )
+            if result != {"status": "sent"}:
+                raise ValueError("Private input receipt invalid")
+        except (ValueError, TypeError, RuntimeError, OSError, DomainError):
+            raise HTTPException(
+                409, "Private input unavailable or indeterminate; do not replay"
+            ) from None
+        return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
+
     @app.websocket("/v1/xpra/agent/ws")
     async def agent_xpra_websocket(ws: WebSocket) -> None:
         # S42: only an exact single agent-stream ticket is admitted.
@@ -996,6 +1051,7 @@ def create_app(
             if not await run_in_threadpool(agent_streams.still_live, ticket):
                 return
             await ws.accept(subprotocol="binary" if "binary" in ws.scope["subprotocols"] else None)
+            await run_in_threadpool(agent_streams.activate_input, ticket)
 
             async def native_to_agent() -> None:
                 while True:
@@ -1039,6 +1095,8 @@ def create_app(
         ):
             pass
         finally:
+            if ticket is not None:
+                agent_streams.disable_input(ticket)
             # All frame pumps must finish before either socket is acknowledged
             # closed. Failure to prove closure leaves the viewer fence intact.
             for task in tasks:

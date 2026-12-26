@@ -55,6 +55,7 @@ class AgentStreamBinding:
     created_ns: int
     viewer: UUID | None = None
     private: _PrivateScope | None = field(default=None, repr=False)
+    input_token: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,6 +67,7 @@ class _Pending:
     inode: int
     created_ns: int
     private: _PrivateScope | None = field(default=None, repr=False)
+    input_token: str | None = field(default=None, repr=False)
 
 
 class AgentXpraTicketAuthority:
@@ -94,6 +96,7 @@ class AgentXpraTicketAuthority:
         self.lifetime, self.maximum = lifetime, maximum
         self._lock = threading.Lock()
         self._pending: dict[str, _Pending] = {}
+        self._private_inputs: dict[str, AgentStreamBinding] = {}
 
     def inventory(self) -> dict[str, object]:
         # Independently admitted service. This intentionally does not give
@@ -180,6 +183,7 @@ class AgentXpraTicketAuthority:
             if len(self._pending) >= self.maximum:
                 raise CapabilityUnavailableError("agent display ticket capacity reached")
             ticket = secrets.token_urlsafe(32)
+            input_token = secrets.token_urlsafe(32) if private else None
             self._pending[ticket] = _Pending(
                 now + self.lifetime,
                 agent_id,
@@ -188,6 +192,7 @@ class AgentXpraTicketAuthority:
                 candidate.inode,
                 candidate.created_ns,
                 private,
+                input_token,
             )
         return {
             "workspaceId": str(self.server.workspace_id),
@@ -195,7 +200,7 @@ class AgentXpraTicketAuthority:
             "expiresInSeconds": self.lifetime,
             "transport": "xpra-native-binary",
             "viewOnly": True,
-            **({"privateSignIn": True} if private is not None else {}),
+            **({"privateSignIn": True, "inputToken": input_token} if private is not None else {}),
         }
 
     def consume(self, ticket: str) -> AgentStreamBinding:
@@ -220,10 +225,45 @@ class AgentXpraTicketAuthority:
             viewer = self.apps.register_private_agent_stream(
                 value.agent_id, value.session_id, **value.private.kwargs()
             )
-        return replace(current, viewer=viewer)
+        return replace(current, viewer=viewer, input_token=value.input_token)
+
+    def activate_input(self, binding: AgentStreamBinding) -> None:
+        """Only the relay may enable input, after both transports connect."""
+        if binding.private is None:
+            return
+        if not binding.input_token or not self.still_live(binding):
+            raise ScopeDeniedError("private stream not live")
+        with self._lock:
+            self._private_inputs[binding.input_token] = binding
+
+    def disable_input(self, binding: AgentStreamBinding) -> None:
+        if binding.input_token:
+            with self._lock:
+                self._private_inputs.pop(binding.input_token, None)
+
+    def private_input(self, token: str, event: object) -> dict[str, str]:
+        if not isinstance(token, str) or not _TICKET.fullmatch(token):
+            raise ScopeDeniedError("invalid private input capability")
+        with self._lock:
+            binding = self._private_inputs.get(token)
+        if binding is None or binding.private is None or binding.viewer is None:
+            raise ScopeDeniedError("private input view unavailable")
+        if not self.still_live(binding):
+            self.disable_input(binding)
+            raise ScopeDeniedError("private input view no longer live")
+        # The supervisor independently validates the active lease, viewer,
+        # origin and event and serializes input with closure. No replay.
+        return self.apps.private_operator_browser_input(
+            binding.agent_id,
+            binding.session_id,
+            binding.viewer,
+            event,
+            **binding.private.kwargs(),
+        )
 
     def release(self, binding: AgentStreamBinding) -> None:
         """Trusted relay acknowledges actual closure, not a client message."""
+        self.disable_input(binding)
         if binding.viewer is not None:
             if binding.private is None:
                 self.apps.close_agent_stream(binding.session_id, binding.viewer)

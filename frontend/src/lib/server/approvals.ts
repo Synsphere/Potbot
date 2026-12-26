@@ -62,7 +62,7 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
   const data=raw as Record<string,unknown>;
-  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","approve_always","decline","revoke","signin_approve","signin_decline","signin_revoke"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
+  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","approve_always","decline","revoke","signin_approve","signin_decline","signin_revoke","signin_open"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
     const grant=await upstream(config,"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
     if(!grant.ok)return safeError("Host operator authorization refused before the decision.",grant.status===403?403:503);
@@ -73,6 +73,16 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
     const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};
     if(result.workspaceId!==bridge.workspaceId)return safeError("Invalid approval receipt; refresh.",502);
+    if(data.decision==="signin_open"){
+      const t=result.result as Record<string,unknown>|null;
+      if(!t||t.approvalId!==id||t.workspaceId!==bridge.workspaceId||t.revision!==Number(data.revision)+1||
+        t.privateSignIn!==true||t.viewOnly!==true||t.expiresInSeconds!==30||t.transport!=="xpra-native-binary"||
+        typeof t.ticket!=="string"||!/^[A-Za-z0-9_-]{43}$/.test(t.ticket)||
+        typeof t.inputToken!=="string"||!/^[A-Za-z0-9_-]{43}$/.test(t.inputToken))return safeError("Invalid private window receipt.",502);
+      const ws=new URL(bridge.publicWs);ws.pathname="/v1/xpra/agent/ws";ws.searchParams.set("ticket",t.ticket);
+      return Response.json({approvalId:id,workspaceId:bridge.workspaceId,agentId:t.agentId,sessionId:t.sessionId,
+        origin:t.origin,revision:t.revision,wsUrl:ws.toString(),inputToken:t.inputToken},{headers});
+    }
     if(String(data.decision).startsWith("signin_")){
       const row=privateSignInApproval(result.result);
       const state=data.decision==="signin_approve"?"active":data.decision==="signin_decline"?"declined":"revoked";

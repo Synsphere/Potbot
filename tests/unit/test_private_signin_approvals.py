@@ -141,3 +141,16 @@ def test_controller_request_pauses_agent_and_activates_only_after_owner_decision
         host.browser_command(
             app.id, {"op": "accessibility"}, lease_token=lease.token, actor_agent_id=agent
         )
+
+
+def test_open_proof_cannot_be_reused_for_approval():
+    actor = WorkspaceContext(uuid4(), uuid4())
+    identifier = uuid4().hex
+    proof = sign_browser_approval("a" * 44, actor.workspace_id, identifier, 1, "signin_open", 100)
+    verify_browser_approval(
+        "a" * 44, actor.workspace_id, identifier, 1, "signin_open", 100, proof, now=100
+    )
+    with pytest.raises(ScopeDeniedError):
+        verify_browser_approval(
+            "a" * 44, actor.workspace_id, identifier, 1, "signin_approve", 100, proof, now=100
+        )

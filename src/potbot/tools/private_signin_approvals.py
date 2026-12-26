@@ -30,6 +30,7 @@ class _Request:
     deadline: float
     activate: Callable = field(repr=False)
     cancel: Callable = field(repr=False)
+    open_window: Callable | None = field(default=None, repr=False)
     state: str = "pending"
     revision: int = 0
 
@@ -83,6 +84,7 @@ class PrivateSignInInbox:
         activate: Callable,
         cancel: Callable,
         on_pending: Callable | None = None,
+        open_window: Callable | None = None,
     ) -> dict:
         if (
             actor != WorkspaceContext(self.workspace, self.principal)
@@ -124,6 +126,7 @@ class PrivateSignInInbox:
                 deadline,
                 activate,
                 cancel,
+                open_window,
             )
             if on_pending is not None:
                 on_pending(row.identifier)
@@ -139,6 +142,35 @@ class PrivateSignInInbox:
                 for row in self._rows.values()
                 if row.state in {"pending", "activating", "active"}
             ]
+
+    def open_private_window(self, identifier: str, revision: int, authority) -> dict:
+        """Consume this exact owner decision before issuing a fresh stream ticket."""
+        with self._lock:
+            row = self._rows.get(identifier)
+            if row is None:
+                raise StateMismatchError("private sign-in request absent")
+            self._expire(row)
+            if (
+                type(revision) is not int
+                or row.revision != revision
+                or row.state != "active"
+                or row.open_window is None
+            ):
+                raise StateMismatchError("private window not admitted")
+            row.revision += 1
+        ticket = row.open_window(authority)
+        with self._lock:
+            self._expire(row)
+            if row.state != "active" or row.revision != revision + 1:
+                raise StateMismatchError("private window approval changed")
+            return {
+                "approvalId": row.identifier.hex,
+                "revision": row.revision,
+                "agentId": str(row.agent),
+                "sessionId": row.session,
+                "origin": row.origin,
+                **ticket,
+            }
 
     def decide(self, identifier: str, revision: int, decision: str) -> dict:
         if type(revision) is not int or decision not in {

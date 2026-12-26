@@ -85,6 +85,19 @@ class PrivateWindowTicketTest(unittest.TestCase):
                             current_origin=origin[0],
                         )
 
+                    def private_operator_browser_input(self, a, s, viewer, event, **kw):
+                        with c.private_input_operation(
+                            s,
+                            kw["lease_token"],
+                            kw["handoff"],
+                            viewer,
+                            agent_id=a,
+                            principal_id=kw["principal_id"],
+                            current_origin=origin[0],
+                        ):
+                            self.last_input = event
+                            return {"status": "sent"}
+
                     def close_private_agent_stream(self, s, handoff, viewer):
                         c.close_private_view(s, handoff, viewer)
 
@@ -116,6 +129,13 @@ class PrivateWindowTicketTest(unittest.TestCase):
                 self.assertNotIn(lease.token, repr(binding))
                 self.assertTrue(auth.still_live(binding))
                 with self.assertRaises(ScopeDeniedError):
+                    auth.private_input(ticket["inputToken"], {"kind": "key", "key": "Tab"})
+                auth.activate_input(binding)
+                self.assertEqual(
+                    auth.private_input(ticket["inputToken"], {"kind": "key", "key": "Tab"}),
+                    {"status": "sent"},
+                )
+                with self.assertRaises(ScopeDeniedError):
                     auth.consume(ticket["ticket"])
                 duplicate = auth.issue_private(agent, session, **kwargs)
                 with self.assertRaises(ScopeDeniedError):
@@ -126,6 +146,8 @@ class PrivateWindowTicketTest(unittest.TestCase):
                     with upstream:
                         origin[0] = "https://other.example.com"
                         self.assertFalse(auth.still_live(binding))
+                        with self.assertRaises(ScopeDeniedError):
+                            auth.private_input(ticket["inputToken"], {"kind": "key", "key": "Tab"})
                 auth.release(binding)
                 origin[0] = grant.origin
                 c.complete_private_sign_in(

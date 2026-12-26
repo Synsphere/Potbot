@@ -29,6 +29,7 @@ def _message(workspace: UUID, approval_id: str, revision: int, decision: str, is
             "signin_approve",
             "signin_decline",
             "signin_revoke",
+            "signin_open",
         )
         or type(issued) is not int
         or not 0 <= issued <= 2**53 - 1

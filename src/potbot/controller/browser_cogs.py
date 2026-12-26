@@ -263,6 +263,18 @@ class BrowserControlService:
                 transport_approval=approval,
             )
 
+        def open_window(authority):
+            handoff = self._login_handoffs.get(session)
+            if handoff is None:
+                raise StateMismatchError("private handoff unavailable")
+            return authority.issue_private(
+                reserved.owner_id,
+                session,
+                handoff=handoff,
+                principal_id=self.actor.principal_id,
+                lease_token=reserved.token,
+            )
+
         return self.apps.private_signin_approvals.request(
             actor=self.actor,
             agent=reserved.owner_id,
@@ -275,6 +287,7 @@ class BrowserControlService:
             read_after=read_after,
             activate=activate,
             cancel=lambda: self.fence(session),
+            open_window=open_window,
             on_pending=lambda request_id: self.apps.browser_leases.mark_pending_signin_request(
                 session, reserved.token, agent_id=reserved.owner_id, request_id=request_id
             ),
