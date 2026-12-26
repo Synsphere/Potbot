@@ -42,6 +42,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             self.viewer_deadline = 0.0
             self.warning = ""
             self.review_requested = False
+            self.scheduled_review: tuple[str, int] | None = None
             self.reviewing = False
             self.poll = QTimer(self)
             self.poll.timeout.connect(self.load)
@@ -261,6 +262,8 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 if self.viewer is not None and not self.viewer.closed:
                     self.viewer.show_windows()
                 return
+            if self.scheduled_review is not None:
+                return  # Native inventory has already queued this review.
             self.review_requested = True
             self.load()
 
@@ -301,10 +304,12 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 ):
                     self.end_view("Private approval ended; view closed.")
             self.controls()
-            if self.review_requested:
+            # A native inventory detection must work even if the tray or its
+            # notification callback is unavailable. Never approve from a notice.
+            if self.review_requested or new:
                 self.review_requested = False
                 eligible = [r for r in inbox.rows if r.state in ("pending", "awaiting_approval")]
-                if not eligible:
+                if not eligible and not new:
                     eligible = [
                         r
                         for r in inbox.rows
@@ -312,14 +317,26 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     ]
                 if len(eligible) == 1 and self.viewer is None:
                     self.rows.setCurrentIndex(self.rows.findData(eligible[0].id))
-                    QTimer.singleShot(
-                        0,
-                        lambda: (
-                            self.confirm("approve", notification=True)
-                            if self.approve.isEnabled()
-                            else None
-                        ),
-                    )
+                    key = (eligible[0].id, eligible[0].revision)
+                    if self.scheduled_review != key:
+                        self.scheduled_review = key
+
+                        def present() -> None:
+                            if self.scheduled_review != key:
+                                return
+                            self.scheduled_review = None
+                            selected = self.selected()
+                            if (
+                                self.inbox is inbox
+                                and selected is not None
+                                and (selected.id, selected.revision) == key
+                                and self.approve.isEnabled()
+                                and not self.reviewing
+                                and self.viewer is None
+                            ):
+                                self.confirm("approve", notification=True)
+
+                        QTimer.singleShot(0, present)
                 elif len(eligible) > 1:
                     self.status.setText(
                         "Multiple approvals pending; select the exact request to review."

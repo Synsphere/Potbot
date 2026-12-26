@@ -259,3 +259,67 @@ def test_interactive_ticket_only_with_nonzero_approved_submission():
     relay = Relay(inbox(ACTIVE), inbox(ACTIVE), result)
     with pytest.raises(ApplicationError):
         relay.client.open(WORK, relay.client.inventory().rows[0], confirmed=True)
+
+
+def test_native_inventory_prompts_without_tray_and_deduplicates(monkeypatch):
+    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+
+    from potbot.api.native_approvals import Inbox, parse_private
+    from potbot.desktop_approvals import create_approvals_widget
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    row = parse_private(ROW)
+    snapshot = Inbox(WORK, (row,), ())
+    opened = []
+    decisions = []
+    client = SimpleNamespace(
+        inventory=lambda: snapshot,
+        decide=lambda *args, **kwargs: decisions.append(args),
+    )
+
+    def decline(box):
+        opened.append(box.windowTitle())
+        return QMessageBox.StandardButton.No
+
+    monkeypatch.setattr(QMessageBox, "exec", decline)
+    panel = create_approvals_widget(window, client=client)
+    window.setCentralWidget(panel)
+    panel.online = True
+    panel.display(snapshot)
+    # Tray signal arriving before the queued native dialog must not duplicate it.
+    panel.review_notification()
+    app.processEvents()
+    assert opened == ["Confirm exact Potbot approval"]
+    assert decisions == []
+    panel.display(snapshot)
+    app.processEvents()
+    assert len(opened) == 1 and not decisions
+    panel.close()
+    window.close()
+
+
+def test_native_queued_prompt_does_not_review_replaced_selection(monkeypatch):
+    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+
+    from potbot.api.native_approvals import Inbox, parse_private
+    from potbot.desktop_approvals import create_approvals_widget
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    row = parse_private(ROW)
+    opened = []
+    client = SimpleNamespace(inventory=lambda: Inbox(WORK, (), ()))
+    monkeypatch.setattr(
+        QMessageBox, "exec", lambda box: opened.append(box) or QMessageBox.StandardButton.No
+    )
+    panel = create_approvals_widget(window, client=client)
+    window.setCentralWidget(panel)
+    panel.online = True
+    panel.display(Inbox(WORK, (row,), ()))
+    # No stale modal or decision if the request has disappeared before display.
+    panel.display(Inbox(WORK, (), ()))
+    app.processEvents()
+    assert not opened
+    panel.close()
+    window.close()
