@@ -101,6 +101,13 @@ def test_runtime_hands_exact_scope_to_operator_before_launch(monkeypatch, finali
 
     rig = finalized
     runtime = rig.runtime
+    from potbot.tools import managed_agent_displays
+
+    monkeypatch.setattr(
+        managed_agent_displays,
+        "managed_agent_context",
+        lambda paths, principal, env: (None, None, "Potbot"),
+    )
     for name in (*CUSTODY_ENVIRONMENT, REQUIRED_MARKER):
         monkeypatch.setenv(name, "nonempty-test-capability")
     monkeypatch.setenv("POTBOT_OPERATOR_CONTEXT_CONFIG", "/unrelated/ambient-scope.json")

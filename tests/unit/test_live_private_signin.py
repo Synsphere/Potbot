@@ -2,9 +2,9 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from potbot.tools.live_private_signin import LivePrivateSignInPreparation
 
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
+from potbot.tools.live_private_signin import LivePrivateSignInPreparation
 from tests.unit.test_s40_rebased_supervisor import service
 
 
@@ -107,3 +107,64 @@ def test_host_private_only_controller_cannot_dispatch_evidence():
     )
     with pytest.raises(ScopeDeniedError):
         control._authorize(actor, app.id, uuid4())
+
+
+def test_fresh_test_agent_requires_explicit_admission_and_host_generated_identity(monkeypatch):
+    from uuid import uuid5
+
+    from potbot.tools.private_signin_approvals import PrivateSignInInbox
+
+    host, app, _, _ = service()
+    host.private_signin_approvals = PrivateSignInInbox(host.workspace_id, host.principal_id)
+    request = uuid4()
+    enrolled = []
+
+    class Gateway:
+        def __init__(self, *args):
+            pass
+
+        def start(self):
+            pass
+
+        def close(self):
+            pass
+
+    expected = uuid5(host.workspace_id, "private-signin-test:" + request.hex)
+
+    def enroll(apps, agent, gid):
+        assert apps is host and agent == expected and gid == request
+        enrolled.append(agent)
+
+    # Stop after the enrollment, without starting a real browser.
+    host.agent_displays._agent = lambda a: None if a == expected else pytest.fail("wrong agent")
+
+    def stop(*args, **kwargs):
+        raise StateMismatchError("fixture stop")
+
+    monkeypatch.setattr(host, "start", stop)
+    command = {
+        "confirm": True,
+        "requestId": str(request),
+        "agentId": None,
+        "createAgent": True,
+        "accountId": str(uuid4()),
+        "url": "https://fixture.example.com/login",
+        "task": "Test",
+        "postPaths": [],
+        "maxPosts": 0,
+        "readAfterSignIn": False,
+    }
+    p = LivePrivateSignInPreparation(host, gateway_factory=Gateway)
+    with pytest.raises(ScopeDeniedError):
+        p.prepare(command)
+    assert not enrolled
+    p = LivePrivateSignInPreparation(host, gateway_factory=Gateway, enroll_agent=enroll)
+    with pytest.raises(ScopeDeniedError):
+        p.prepare({**command, "agentId": str(uuid4())})
+    assert not enrolled
+    with pytest.raises(StateMismatchError, match="fixture stop"):
+        p.prepare(command)
+    assert enrolled == [expected]
+    with pytest.raises(StateMismatchError, match="already attempted"):
+        p.prepare(command)
+    assert enrolled == [expected]

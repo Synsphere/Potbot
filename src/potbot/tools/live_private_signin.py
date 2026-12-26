@@ -7,7 +7,7 @@ import threading
 import time
 from collections.abc import Callable
 from urllib.parse import urlsplit
-from uuid import UUID
+from uuid import UUID, uuid5
 
 from potbot.controller.browser_cogs import BrowserControlService
 from potbot.domain.auth import WorkspaceContext
@@ -23,13 +23,16 @@ class LivePrivateSignInPreparation:
     No password, cookie, agent token or raw browser state leaves this class.
     """
 
-    def __init__(self, apps, *, gateway_factory: Callable | None = None):
+    def __init__(
+        self, apps, *, gateway_factory: Callable | None = None, enroll_agent: Callable | None = None
+    ):
         self.apps = apps
         if gateway_factory is None:
             from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
 
             gateway_factory = ApprovedBrowserGateway
         self.gateway_factory = gateway_factory
+        self.enroll_agent = enroll_agent
         self._lock = threading.Lock()
         self._used: set[str] = set()
 
@@ -45,16 +48,25 @@ class LivePrivateSignInPreparation:
             "maxPosts",
             "readAfterSignIn",
         }
-        if not isinstance(command, dict) or set(command) != keys or command["confirm"] is not True:
-            raise ScopeDeniedError("explicit private browser setup required")
-        request, agent, account = (UUID(command[k]) for k in ("requestId", "agentId", "accountId"))
-        if any(
-            str(v) != command[k]
-            for v, k in zip(
-                (request, agent, account), ("requestId", "agentId", "accountId"), strict=True
-            )
+        if (
+            not isinstance(command, dict)
+            or set(command) not in (keys, keys | {"createAgent"})
+            or command["confirm"] is not True
+            or type(command.get("createAgent", False)) is not bool
         ):
+            raise ScopeDeniedError("explicit private browser setup required")
+        request, account = (UUID(command[k]) for k in ("requestId", "accountId"))
+        if str(request) != command["requestId"] or str(account) != command["accountId"]:
             raise ScopeDeniedError("private browser identities invalid")
+        create = command.get("createAgent", False)
+        if create:
+            if command["agentId"] is not None or self.enroll_agent is None:
+                raise ScopeDeniedError("fresh agent creation must be explicitly admitted")
+            agent = uuid5(self.apps.workspace_id, "private-signin-test:" + request.hex)
+        else:
+            agent = UUID(command["agentId"])
+            if str(agent) != command["agentId"]:
+                raise ScopeDeniedError("private browser agent identity invalid")
         url = public_url(command["url"])
         origin = "https://" + str(urlsplit(url).hostname)
         task = command["task"]
@@ -74,7 +86,8 @@ class LivePrivateSignInPreparation:
             raise ScopeDeniedError("private agent display not configured")
         # The enrolled home and pinned image must already exist. Never create a
         # new agent identity or transfer another agent's browser here.
-        self.apps.agent_displays._agent(agent)
+        if not create:
+            self.apps.agent_displays._agent(agent)
         with self._lock:
             if request.hex in self._used or len(self._used) >= 128:
                 raise StateMismatchError(
@@ -84,6 +97,9 @@ class LivePrivateSignInPreparation:
         gateway = None
         session = None
         try:
+            if create:
+                self.enroll_agent(self.apps, agent, request)
+                self.apps.agent_displays._agent(agent)
             gateway = self.gateway_factory(origin.removeprefix("https://"), request.hex)
             gateway.start()
             launched = self.apps.start(

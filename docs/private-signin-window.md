@@ -55,3 +55,32 @@ not guess or widen a site's submission authority.
 Validation: 44 focused Python tests and full frontend TypeScript check,
 plus Ruff. Test setup uses a controlled supervisor and fake transport;
 actual installed browser and provider verification remain deployment tests.
+
+## Managed Windows/WSL installation
+
+The managed system-image startup now admits a bounded private agent display
+pool only after the authenticated operator is healthy. Workspace identity
+and name come from the already-scoped operator database; the display
+root is private, owned by the operator, and outside guest storage.
+If this capability cannot be admitted, ordinary operator Xpra remains
+available and a separate unavailability message is emitted.
+
+An empty agent registry is not a valid existing agent. On the live
+sign-in preparation form, explicitly select **Enroll new dedicated test
+agent** to create a new host-selected agent identity and canonical context
+through the installed lifecycle. The enrollment is tied to the setup
+request and not a broader credential or browser permission. Previously
+enrolled agents remain selectable; an indeterminate preparation is not
+retried. A separate private sign-in approval remains compulsory.
+
+Live deployment evidence, 26 December 2026: merged host 114e21f,
+signed system image beb2810 (digest b653a826…77b7), 15 OCI blobs and the
+two guest browser source SHA-256 hashes verified. The new signed image
+was activated on Dragon, sandbox smoke qualification passed, and UI,
+approval inbox, Xpra application and agent-inventory APIs returned 200.
+Workspace identity and configuration hashes unchanged. The installed
+generated policy lacked agentDisplays and the actual registry had zero
+agent homes before this correction; no provider sign-in was claimed.
+
+This correction passed 23 focused Windows tests, one POSIX-owner-only
+display-root test in WSL, the full frontend TypeScript check, and Ruff.

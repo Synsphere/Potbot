@@ -665,9 +665,20 @@ def create_app(
             headers={"Cache-Control": "private, no-store"},
         )
 
+    from potbot.tools.managed_agent_displays import enroll_live_test_agent
+
     from potbot.tools.live_private_signin import LivePrivateSignInPreparation
 
-    live_signin = LivePrivateSignInPreparation(apps) if apps is not None else None
+    live_signin = (
+        LivePrivateSignInPreparation(
+            apps,
+            enroll_agent=enroll_live_test_agent
+            if os.environ.get("POTBOT_MANAGED_WSL_XPRA") == "1"
+            else None,
+        )
+        if apps is not None
+        else None
+    )
 
     @app.post("/v1/xpra/private-signin/prepare")
     async def prepare_private_signin(

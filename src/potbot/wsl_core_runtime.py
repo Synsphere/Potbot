@@ -930,6 +930,7 @@ def _finalize_owned(args: argparse.Namespace) -> int:
             "python": str(Path(sys.executable).resolve()),
             "imageDigest": image_digest,
             "imageSource": image_source,
+            "imageVariant": variant,
             "qualificationSha256": qualification,
             "xpraBinary": str(xpra),
             "xpraSha256": args.xpra_sha256,
@@ -1457,6 +1458,28 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
         _core_stage("operator-health")
         _await_operator(operator, attachment, stopped)
         _check_core_stop(stopped)
+        if data.get("imageVariant", "system-v1") == "system-v1":
+            try:
+                from potbot.tools.managed_agent_displays import (
+                    managed_agent_context,
+                    managed_agent_display_spec,
+                )
+
+                _, _, workspace_name = managed_agent_context(paths, UUID(data["principalId"]), env)
+                current_policy = json.loads(policy.read_text(encoding="utf-8"))
+                current_policy["agentDisplays"] = managed_agent_display_spec(
+                    private, workspace_name
+                )
+                _write_private(policy, current_policy)
+                print("[Potbot WSL] Private agent Xpra displays admitted", flush=True)
+            except Exception:
+                # Ordinary operator Xpra must survive a missing agent capability;
+                # do not expose a private display or claim its readiness.
+                print(
+                    "[Potbot WSL] Private agent Xpra display admission unavailable",
+                    file=sys.stderr,
+                    flush=True,
+                )
         _core_stage("xpra-starting")
         xpra_env = dict(env)
         approval_key = os.environ.get("POTBOT_XPRA_APPROVAL_KEY")
