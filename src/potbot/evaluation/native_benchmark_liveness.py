@@ -67,7 +67,7 @@ def _sha(value: Any) -> str:
 
 
 def _request(manifest: dict, case: dict) -> dict:
-    """Exact wire contract used by the retained native text/typed-report controllers."""
+    """Exact wire contract for retained structured-output or native-tool controllers."""
     content = case.get("request", case.get("current_event"))
     options = manifest.get("options", manifest.get("profile"))
     if (
@@ -75,9 +75,31 @@ def _request(manifest: dict, case: dict) -> dict:
         or not isinstance(manifest.get("system"), str)
         or not isinstance(content, str)
         or not isinstance(options, dict)
-        or not isinstance(manifest.get("schema"), dict)
         or type(manifest.get("think")) is not bool
     ):
+        raise JournalAuditError("unsupported native request contract")
+    if "native_tools" in manifest:
+        tools = manifest["native_tools"]
+        if (
+            "schema" in manifest
+            or not isinstance(tools, list)
+            or not tools
+            or any(
+                not isinstance(tool, dict)
+                or tool.get("type") != "function"
+                or not isinstance(tool.get("function"), dict)
+                or not isinstance(tool["function"].get("name"), str)
+                or not tool["function"]["name"]
+                or not isinstance(tool["function"].get("parameters"), dict)
+                for tool in tools
+            )
+            or len({tool["function"]["name"] for tool in tools}) != len(tools)
+        ):
+            raise JournalAuditError("unsupported native tool request contract")
+        output_contract = {"tools": tools}
+    elif isinstance(manifest.get("schema"), dict):
+        output_contract = {"format": manifest["schema"]}
+    else:
         raise JournalAuditError("unsupported native request contract")
     return {
         "model": manifest["model"],
@@ -88,7 +110,7 @@ def _request(manifest: dict, case: dict) -> dict:
         "stream": False,
         "think": manifest["think"],
         "keep_alive": "60s",
-        "format": manifest["schema"],
+        **output_contract,
         "options": options,
     }
 
@@ -176,6 +198,9 @@ def audit_native_journal(
         planned[case["id"]] = case
     if not planned:
         raise JournalAuditError("empty native manifest")
+    if "native_tools" in manifest:
+        # Validate the declared transport even while waiting for admission.
+        _request(manifest, next(iter(planned.values())))
     report_path = directory / "report.json"
     try:
         report = _json(_read(report_path))

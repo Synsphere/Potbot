@@ -198,3 +198,65 @@ def test_simple_enum_score_regraded_and_tampering_rejected(tmp_path):
     j(row, term)
     with pytest.raises(JournalAuditError, match="differs from recorded score"):
         audit_native_journal(tmp_path, now=12, deadline_s=60)
+
+
+def test_native_tool_wire_liveness_and_no_qualification(tmp_path):
+    _, terminal, journal, report = setup(tmp_path)
+    path = tmp_path / "manifest.json"
+    manifest = json.loads(path.read_bytes())
+    del manifest["schema"]
+    manifest["native_tools"] = [
+        {"type": "function", "function": {"name": "abstain", "parameters": {"type": "object"}}}
+    ]
+    path.write_text(json.dumps(manifest))
+    request = {
+        "model": manifest["model"],
+        "messages": [
+            {"role": "system", "content": "Test"},
+            {"role": "user", "content": "one"},
+        ],
+        "stream": False,
+        "think": False,
+        "keep_alive": "60s",
+        "tools": manifest["native_tools"],
+        "options": manifest["options"],
+    }
+    dispatch = dict(
+        phase="dispatch", case="a", split="screen", utc=10, wire_sha256=content_hash(request)
+    )
+    journal(dispatch)
+    a = audit_native_journal(tmp_path, now=12, deadline_s=60, worker_active=True)
+    assert a["phase"] == "inference_in_flight" and a["unresolved"]["case"] == "a"
+    assert not a["retry_authorized"] and not a["qualification_verified"]
+    row = terminal(0, 13)
+    row["raw"] = {"content": "", "tool_calls": [{"function": {"name": "abstain", "arguments": {}}}]}
+    journal(dispatch, row)
+    report(False, 1, 1)
+    a = audit_native_journal(tmp_path, now=14, deadline_s=60, worker_active=True)
+    assert a["scored"] == 1 and a["unresolved"] is None
+    assert not a["qualification_verified"] and not a["retry_authorized"]
+    assert "tool_calls" not in json.dumps(a)
+    manifest["native_tools"][0]["function"]["name"] = "different"
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(JournalAuditError, match="wire identity"):
+        audit_native_journal(tmp_path, now=14, deadline_s=60)
+
+
+@pytest.mark.parametrize("scenario", ["both", "empty", "duplicate", "malformed"])
+def test_native_tool_contract_rejected_before_admission(tmp_path, scenario):
+    setup(tmp_path)
+    path = tmp_path / "manifest.json"
+    manifest = json.loads(path.read_bytes())
+    tool = {"type": "function", "function": {"name": "a", "parameters": {}}}
+    manifest["native_tools"] = [tool]
+    if scenario != "both":
+        del manifest["schema"]
+    if scenario == "empty":
+        manifest["native_tools"] = []
+    elif scenario == "duplicate":
+        manifest["native_tools"] = [tool, tool]
+    elif scenario == "malformed":
+        manifest["native_tools"] = [{"type": "function", "function": {"name": "a"}}]
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(JournalAuditError, match="native tool request contract"):
+        audit_native_journal(tmp_path, now=5, deadline_s=60, worker_active=True)
