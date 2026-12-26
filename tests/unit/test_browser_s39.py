@@ -7,7 +7,6 @@ import json
 import ssl
 
 import pytest
-
 from potbot.tools.browser_https_routes import (
     EgressDenied,
     RoutedResponse,
@@ -217,3 +216,168 @@ def test_duplicate_json_policy_keys_rejected(tmp_path):
     path.chmod(0o600)
     with pytest.raises(ValueError):
         server_readonly_required(path)
+
+
+@pytest.mark.parametrize("locations", [["/signin", "/done"], ["https://example.com/signin"]])
+def test_explicit_same_origin_redirects_are_brokered_and_final_url_is_real(locations):
+    from types import SimpleNamespace
+
+    from potbot.tools.browser_https_routes import RoutedNavigation
+
+    calls = []
+    context = FakeContext()
+    navigation = RoutedNavigation()
+
+    class Page:
+        main_frame = object()
+        url = ""
+
+        async def goto(self, url, **_):
+            self.url = url
+            route = FakeRoute(url)
+            route.request.frame = self.main_frame
+            route.request.is_navigation_request = lambda: True
+            await context.callback(route)
+            assert route.aborted is None and not route.continued
+            return SimpleNamespace(
+                status=route.fulfilled["status"], headers=route.fulfilled["headers"]
+            )
+
+    def fetch(url, method, **_):
+        calls.append((url, method))
+        if len(calls) <= len(locations):
+            return RoutedResponse(302, {"location": locations[len(calls) - 1]}, b"untrusted body")
+        return RoutedResponse(200, {"content-type": "text/html"}, b"final")
+
+    async def exercise():
+        await install_https_routes(context, SOCKET, TOKEN, fetch=fetch, navigation=navigation)
+        page = Page()
+        result = await navigation.goto(page, "https://example.com/")
+        assert result.status == 200 and "x-potbot-redirect-placeholder" not in result.headers
+        expected = "https://example.com/" + ("done" if len(locations) == 2 else "signin")
+        assert page.url == expected
+        assert len(calls) == len(locations) + 1
+        assert len(set(calls)) == len(calls)
+        assert all(method == "GET" for _, method in calls)
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize(
+    "location",
+    ["https://other.example/", "http://example.com/", "//127.0.0.1/", "https://example.com/"],
+)
+def test_redirect_does_not_cross_scope_or_repeat_origin_request(location):
+    from potbot.tools.browser_https_routes import RoutedNavigation
+
+    calls = []
+    context = FakeContext()
+    navigation = RoutedNavigation()
+
+    class Page:
+        main_frame = object()
+
+        async def goto(self, url, **_):
+            from types import SimpleNamespace
+
+            route = FakeRoute(url)
+            route.request.frame = self.main_frame
+            route.request.is_navigation_request = lambda: True
+            await context.callback(route)
+            assert not route.continued
+            if route.aborted:
+                raise RuntimeError("sandbox request denied")
+            return SimpleNamespace(
+                status=route.fulfilled["status"], headers=route.fulfilled["headers"]
+            )
+
+    def fetch(url, method, **_):
+        calls.append(url)
+        return RoutedResponse(302, {"location": location}, b"")
+
+    async def exercise():
+        await install_https_routes(context, SOCKET, TOKEN, fetch=fetch, navigation=navigation)
+        with pytest.raises(RuntimeError):
+            await navigation.goto(Page(), "https://example.com/")
+        assert calls == ["https://example.com/"]
+
+    asyncio.run(exercise())
+
+
+def test_unbound_redirect_never_fulfilled_as_native_3xx():
+    def fetch(*_, **__):
+        return RoutedResponse(302, {"location": "/redirect"}, b"")
+
+    async def exercise():
+        context = FakeContext()
+        await install_https_routes(context, SOCKET, TOKEN, fetch=fetch)
+        route = FakeRoute("https://example.com/")
+        await context.callback(route)
+        assert route.aborted == "blockedbyclient"
+        assert route.fulfilled is None and not route.continued
+
+    asyncio.run(exercise())
+
+
+def test_same_origin_redirect_hop_cap_and_shared_deadline():
+    from types import SimpleNamespace
+
+    from potbot.tools.browser_https_routes import RoutedNavigation
+
+    context = FakeContext()
+    navigation = RoutedNavigation()
+    calls = []
+
+    class Page:
+        main_frame = object()
+
+        async def goto(self, url, **_):
+            route = FakeRoute(url)
+            route.request.frame = self.main_frame
+            route.request.is_navigation_request = lambda: True
+            await context.callback(route)
+            return SimpleNamespace(
+                status=route.fulfilled["status"], headers=route.fulfilled["headers"]
+            )
+
+    def fetch(url, method, **_):
+        calls.append(url)
+        return RoutedResponse(302, {"location": f"/hop-{len(calls)}"}, b"")
+
+    async def exercise():
+        await install_https_routes(context, SOCKET, TOKEN, fetch=fetch, navigation=navigation)
+        with pytest.raises(EgressDenied, match="hop limit"):
+            await navigation.goto(Page(), "https://example.com/")
+        assert len(calls) == 5
+        assert len(set(calls)) == 5
+
+    asyncio.run(exercise())
+
+
+def test_redirect_from_unrelated_frame_is_not_followed():
+    from potbot.tools.browser_https_routes import RoutedNavigation
+
+    context = FakeContext()
+    navigation = RoutedNavigation()
+
+    class Page:
+        main_frame = object()
+
+        async def goto(self, url, **_):
+            route = FakeRoute(url)
+            route.request.frame = object()
+            route.request.is_navigation_request = lambda: True
+            await context.callback(route)
+            assert route.aborted == "blockedbyclient"
+            assert route.fulfilled is None
+            raise RuntimeError("unbound frame redirect")
+
+    def fetch(*_, **__):
+        return RoutedResponse(302, {"location": "/login"}, b"")
+
+    async def exercise():
+        await install_https_routes(context, SOCKET, TOKEN, fetch=fetch, navigation=navigation)
+        with pytest.raises(RuntimeError, match="unbound frame"):
+            await navigation.goto(Page(), "https://example.com/")
+
+    asyncio.run(exercise())

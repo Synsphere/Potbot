@@ -23,7 +23,6 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
-
 from potbot.tools.xpra_browser_worker import BrowserWorker, validate_startup_receipt
 from scripts.browser_display_readiness import wait_for_mapped_test_window
 from scripts.browser_rendered_runtime import binary_identity, selected_browser, selection_mode
@@ -439,3 +438,57 @@ def test_real_worker_stdio_rejects_duplicate_and_nonfinite_frames():
                         await process.wait()
 
     asyncio.run(scenario())
+
+
+def test_rendered_brokered_redirect_preserves_final_document():
+    """Exercise real Chromium with synthetic broker replies, never live networking."""
+    from potbot.tools.browser_https_routes import (
+        RoutedNavigation,
+        RoutedResponse,
+        install_https_routes,
+    )
+
+    _, engine, stealth, _ = profile()
+    calls = []
+
+    def synthetic_fetch(url, method, **_):
+        calls.append((url, method))
+        if url == "https://potbot.invalid/first":
+            return RoutedResponse(302, {"location": "/second"}, b"")
+        if url == "https://potbot.invalid/second":
+            return RoutedResponse(
+                200,
+                {"content-type": "text/html"},
+                b"<!doctype html><title>Verified destination</title><h1>Fixture</h1>",
+            )
+        raise RuntimeError("unexpected synthetic route")
+
+    async def exercise():
+        worker = BrowserWorker(engine, stealth)
+        try:
+            await worker.start()
+            relay = RoutedNavigation()
+            await install_https_routes(
+                worker.context,
+                "/home/.tmp/.potbot-connect/fixture.sock",
+                "t" * 44,
+                fetch=synthetic_fetch,
+                navigation=relay,
+            )
+            worker._navigation = relay
+            result = await worker.execute({"op": "navigate", "url": "https://potbot.invalid/first"})
+            assert result == {
+                "url": "https://potbot.invalid/second",
+                "title": "Verified destination",
+            }
+            assert worker.page.url == "https://potbot.invalid/second"
+            assert calls[:2] == [
+                ("https://potbot.invalid/first", "GET"),
+                ("https://potbot.invalid/second", "GET"),
+            ]
+            assert calls.count(("https://potbot.invalid/first", "GET")) == 1
+            assert calls.count(("https://potbot.invalid/second", "GET")) == 1
+        finally:
+            await worker.close()
+
+    asyncio.run(exercise())

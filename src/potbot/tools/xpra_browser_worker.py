@@ -24,13 +24,14 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 # The same verified module is packaged with the script in /opt/potbot.
 if TYPE_CHECKING:
-    from .browser_https_routes import install_https_routes, require_egress_config
+    from .browser_https_routes import RoutedNavigation, install_https_routes, require_egress_config
 else:
     _routes = (
         import_module(".browser_https_routes", __package__)
         if __package__
         else import_module("browser_https_routes")
     )
+    RoutedNavigation = _routes.RoutedNavigation
     install_https_routes = _routes.install_https_routes
     require_egress_config = _routes.require_egress_config
 
@@ -431,6 +432,7 @@ class BrowserWorker:
         self._capture_active = False
         self.capture_fenced = False
         self.startup_phase = "egress"
+        self._navigation: RoutedNavigation | None = None
 
     async def start(self) -> None:
         if self.capture_fenced:
@@ -474,7 +476,8 @@ class BrowserWorker:
             await Stealth().apply_stealth_async(self.context)
         self.startup_phase = "https_routes"
         if egress is not None:
-            await install_https_routes(self.context, *egress)
+            self._navigation = RoutedNavigation()
+            await install_https_routes(self.context, *egress, navigation=self._navigation)
         self.startup_phase = "page"
         self.page = await self.context.new_page()
         # Activate the newly launched window once, as part of startup. Capture
@@ -810,7 +813,10 @@ class BrowserWorker:
                 real = Path(unquote(urlsplit(url).path)).resolve(strict=True)
                 if not real.is_relative_to(Path("/home")) or not real.is_file():
                     raise ValueError("file outside workspace")
-            await self.page.goto(url, wait_until="domcontentloaded", timeout=8000)
+            if self._navigation is not None and url.startswith("https://"):
+                await self._navigation.goto(self.page, url)
+            else:
+                await self.page.goto(url, wait_until="domcontentloaded", timeout=8000)
             return {"url": _safe_url(self.page.url), "title": _clip(await self.page.title(), 200)}
         if op == "accessibility":
             return {"aria": await self._aria(24000)}

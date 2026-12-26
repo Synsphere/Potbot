@@ -19,7 +19,7 @@ import stat
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 MAX_BODY = 4 * 1024 * 1024
 MAX_HEADER = 4096
@@ -224,12 +224,104 @@ def require_egress_config(
     return sock, token
 
 
+# Playwright route handlers are not invoked again for browser-followed redirects.
+# A bounded explicit top-level navigation must therefore consume the redirect
+# inside the broker, never ask Chromium to follow it over direct networking.
+_REDIRECT_CODES = frozenset({301, 302, 303, 307, 308})
+_REDIRECT_MARKER = "x-potbot-redirect-placeholder"
+_REDIRECT_HEADERS = {
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+    _REDIRECT_MARKER: "1",
+}
+_MAX_REDIRECT_HOPS = 4
+
+
+class RoutedNavigation:
+    """One explicit GET navigation, same approved origin and bounded redirects.
+
+    A trusted route handler converts an admitted top-level redirect into a
+    private inert placeholder. The command then performs a fresh navigation to
+    the validated target through the same HTTPS broker, preserving the actual
+    final document URL. The placeholder is never reported as a page success.
+    """
+
+    def __init__(self) -> None:
+        self._active = False
+        self._frame: Any = None
+        self._expected: tuple[str, str] | None = None
+        self._next: str | None = None
+
+    def capture(self, request: Any, response: RoutedResponse) -> bool:
+        if (
+            not self._active
+            or response.status not in _REDIRECT_CODES
+            or request.method != "GET"
+            or not request.is_navigation_request()
+            or request.frame is not self._frame
+            or checked_target(request.url, "GET") != self._expected
+            or self._next is not None
+        ):
+            return False
+        location = response.headers.get("location")
+        if not isinstance(location, str) or not location or len(location) > 2048:
+            raise EgressDenied("missing or invalid navigation redirect")
+        target = urljoin(request.url, location)
+        origin, _ = checked_target(request.url, "GET")
+        next_origin, _ = checked_target(target, "GET")
+        if origin != next_origin:
+            raise EgressDenied("redirect requires a separately approved origin")
+        self._next = target
+        return True
+
+    async def goto(self, page: Any, url: str, *, timeout: float = 8.0) -> Any:
+        if self._active or not 0 < timeout <= 10:
+            raise EgressDenied("navigation is already active or unbounded")
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + timeout
+        visited: set[tuple[str, str]] = set()
+        self._frame = page.main_frame
+        self._active = True
+        try:
+            for hop in range(_MAX_REDIRECT_HOPS + 1):
+                expected = checked_target(url, "GET")
+                if expected in visited:
+                    raise EgressDenied("navigation redirect loop")
+                visited.add(expected)
+                self._expected, self._next = expected, None
+                remaining = deadline - loop.time()
+                if remaining <= 0:
+                    raise TimeoutError("navigation redirect deadline")
+                response = await page.goto(
+                    url, wait_until="domcontentloaded", timeout=max(1, int(remaining * 1000))
+                )
+                target = self._next
+                if target is None:
+                    if response is not None and response.headers.get(_REDIRECT_MARKER) is not None:
+                        raise EgressDenied("unexpected navigation redirect placeholder")
+                    return response
+                if (
+                    response is None
+                    or response.status != 200
+                    or response.headers.get(_REDIRECT_MARKER) != "1"
+                ):
+                    raise EgressDenied("navigation redirect was not confirmed")
+                if hop == _MAX_REDIRECT_HOPS:
+                    raise EgressDenied("navigation redirect hop limit")
+                url = target
+            raise AssertionError("unreachable")
+        finally:
+            self._active, self._frame, self._expected, self._next = False, None, None, None
+
+
 async def install_https_routes(
     context: Any,
     socket_path: str,
     token: str,
     *,
     fetch: Callable[..., RoutedResponse] = fetch_https,
+    navigation: RoutedNavigation | None = None,
 ) -> None:
     """Install before first page; any failure must abort, never route.continue_."""
     semaphore = asyncio.Semaphore(4)
@@ -255,7 +347,15 @@ async def install_https_routes(
                 or len(data.body) > MAX_BODY
             ):
                 raise EgressDenied("invalid broker response")
-            await route.fulfill(status=data.status, headers=data.headers, body=data.body)
+            if data.status in _REDIRECT_CODES:
+                if navigation is None or not navigation.capture(request, data):
+                    raise EgressDenied("unbound HTTPS redirect denied")
+                # A 3xx would bypass the route handler on its next hop. Return
+                # only this inert, internally marked document to the explicit
+                # command, which must confirm it before the next brokered GET.
+                await route.fulfill(status=200, headers=_REDIRECT_HEADERS, body=b"")
+            else:
+                await route.fulfill(status=data.status, headers=data.headers, body=data.body)
         except (Exception, asyncio.CancelledError):
             await route.abort("blockedbyclient")
 
