@@ -114,6 +114,7 @@ def _seccomp_fd(
     private_syn_unix: bool = False,
     private_model_ipc: bool = False,
     private_owner_browser_ipc: bool = False,
+    private_owner_chromium_nested: bool = False,
 ) -> int:
     """Default deny with optional explicit, namespace-confined X11 AF_UNIX IPC.
 
@@ -127,6 +128,9 @@ def _seccomp_fd(
     that explicit profile. No network capabilities or external routes are granted.
     The standalone owner browser has a distinct opt-in profile intended only
     for an independently qualified private namespace and opaque CONNECT proxy.
+    The separate nested Chromium variant additionally permits only the
+    browser's own nested user/PID/net namespaces; it cannot join another
+    namespace, mount filesystems or alter any existing profile.
     """
     if (
         sum(
@@ -142,6 +146,8 @@ def _seccomp_fd(
         > 1
     ):
         raise CapabilityUnavailableError("IPC profiles must not be combined")
+    if private_owner_chromium_nested and not private_owner_browser_ipc:
+        raise CapabilityUnavailableError("Nested Chromium requires its distinct owner IPC profile")
     library = ctypes.util.find_library("seccomp")
     if library is None or not hasattr(os, "memfd_create"):
         raise CapabilityUnavailableError("libseccomp and Linux memfd support are required")
@@ -169,6 +175,11 @@ def _seccomp_fd(
     fd = -1
     try:
         for name in _DENIED_SYSCALLS:
+            if private_owner_chromium_nested and name == "unshare":
+                # Chromium's namespace availability probe and its renderer
+                # capability drop use exactly unshare(CLONE_NEWUSER).
+                # Any other unary argument remains denied below.
+                continue
             if private_model_ipc and name in _PRIVATE_IPC_SYSCALLS:
                 continue
             if private_owner_browser_ipc and name in _PRIVATE_IPC_SYSCALLS:
@@ -390,7 +401,27 @@ def _seccomp_fd(
         clone = lib.seccomp_syscall_resolve_name(b"clone")
         if clone < 0:
             raise CapabilityUnavailableError("native clone policy is unavailable")
+        if private_owner_chromium_nested:
+            unshare = lib.seccomp_syscall_resolve_name(b"unshare")
+            only_newuser = _ArgumentComparison(0, 1, 0x10000000, 0)  # SCMP_CMP_NE
+            if (
+                unshare < 0
+                or lib.seccomp_rule_add_array(
+                    context, 0x00050001, unshare, 1, ctypes.byref(only_newuser)
+                )
+                != 0
+            ):
+                raise CapabilityUnavailableError("Nested Chromium unshare policy failed")
         for flag in _NAMESPACE_CLONE_FLAGS:
+            if private_owner_chromium_nested and flag in (
+                0x10000000,
+                0x20000000,
+                0x40000000,  # USER, PID, NET
+            ):
+                # These are *new nested* namespaces, never a join. Seccomp
+                # still denies setns, mount, ptrace and all other namespace
+                # flags, and the outer launch drops every initial capability.
+                continue
             comparison = _ArgumentComparison(0, 7, flag, flag)  # SCMP_CMP_MASKED_EQ
             if (
                 lib.seccomp_rule_add_array(context, 0x00050001, clone, 1, ctypes.byref(comparison))

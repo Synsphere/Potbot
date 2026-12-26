@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import secrets
+import select
 import shutil
 import socket
 import subprocess
@@ -37,11 +38,104 @@ def terminate(process: subprocess.Popen | None) -> None:
             process.wait(timeout=5)
 
 
+def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
+    """Read kernel metadata of only descendants of this synthetic fixture."""
+    parents: dict[int, int] = {}
+    for path in Path("/proc").iterdir():
+        if not path.name.isdecimal():
+            continue
+        try:
+            tail = (path / "stat").read_text().rsplit(")", 1)[1].split()
+            parents[int(path.name)] = int(tail[1])
+        except (OSError, ValueError, IndexError):
+            continue
+    descendants = {root_pid}
+    for _ in range(len(parents)):
+        update = {pid for pid, parent in parents.items() if parent in descendants} - descendants
+        if not update:
+            break
+        descendants.update(update)
+    bases = []
+    renderers = []
+    native_flags = True
+    browser_seen = False
+    renderer_seen = False
+    metadata_unavailable = False
+    for pid in descendants:
+        proc = Path("/proc") / str(pid)
+        try:
+            command = (proc / "cmdline").read_bytes()[:8192].split(b"\0")
+            if not command or Path(os.fsdecode(command[0])).name not in {"chromium", "chrome"}:
+                continue
+            if any(
+                flag in command
+                for flag in (
+                    b"--no-sandbox",
+                    b"--disable-namespace-sandbox",
+                    b"--disable-seccomp-filter-sandbox",
+                )
+            ):
+                native_flags = False
+            if b"--type=renderer" in command:
+                renderer_seen = True
+            elif not any(arg.startswith(b"--type=") for arg in command):
+                browser_seen = True
+            status = {
+                line.partition(":")[0]: line.partition(":")[2].strip()
+                for line in (proc / "status").read_text().splitlines()
+                if ":" in line
+            }
+            namespaces = tuple(
+                (proc / "ns" / part).stat().st_ino for part in ("user", "pid", "net")
+            )
+            record = (int(status.get("Seccomp_filters", "0")), status, namespaces)
+            if b"--type=renderer" in command:
+                renderers.append(record)
+            elif not any(arg.startswith(b"--type=") for arg in command):
+                bases.append(record)
+        except (OSError, ValueError):
+            metadata_unavailable = True
+            continue
+    nested = False
+    extra_filter = False
+    zero_caps = False
+    for base_filters, base_status, base_ns in bases:
+        for renderer_filters, renderer_status, renderer_ns in renderers:
+            if (
+                renderer_filters > base_filters > 0
+                and base_status.get("Seccomp") == "2"
+                and renderer_status.get("Seccomp") == "2"
+                and renderer_status.get("NoNewPrivs") == "1"
+                and all(a != b for a, b in zip(base_ns, renderer_ns, strict=True))
+                and int(renderer_status.get("CapEff", "1"), 16) == 0
+            ):
+                nested = extra_filter = zero_caps = True
+    return {
+        "browser_process_observed": browser_seen,
+        "renderer_process_observed": renderer_seen,
+        "renderer_kernel_metadata_unavailable": metadata_unavailable
+        or (renderer_seen and not renderers),
+        "no_browser_sandbox_disable_flags": native_flags,
+        "renderer_nested_user_pid_net": nested,
+        "renderer_additional_seccomp_filter": extra_filter,
+        "renderer_zero_effective_caps": zero_caps,
+        "native_browser_sandbox_verified": native_flags and nested and extra_filter and zero_caps,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rootfs", type=Path, required=True)
     parser.add_argument("--diagnose-startup", action="store_true")
+    parser.add_argument("--native-nesting", action="store_true")
+    parser.add_argument("--sandbox-status-output", type=Path)
     args = parser.parse_args()
+    if args.sandbox_status_output is not None and (
+        args.diagnose_startup
+        or args.sandbox_status_output.exists()
+        or not args.sandbox_status_output.parent.is_dir()
+    ):
+        parser.error("sandbox-status capture requires a new file and no other diagnostic mode")
     rootfs = args.rootfs.resolve(strict=True)
     for relative in ("usr/bin/chromium", "opt/potbot/browser/bin/python"):
         assert (rootfs / relative).is_file(), relative
@@ -103,6 +197,22 @@ else:
     phase = 'fixture_chromium_other_exit'
 print(json.dumps({'phase':phase}),flush=True)
 raise SystemExit(status)
+""",
+                encoding="utf8",
+            )
+        if args.sandbox_status_output is not None:
+            # Only an internal diagnostic page in an empty synthetic fixture.
+            # The production worker and owner UI never accept chrome:// URLs
+            # through the sign-in envelope or expose any debugging interface.
+            (code / "sandbox_status.py").write_text(
+                """import subprocess, worker
+original = subprocess.Popen
+def launch(*args, **kwargs):
+    if args and args[0][0]=='/usr/bin/chromium':
+        args=((*args[0][:-1], 'chrome://sandbox/'),*args[1:])
+    return original(*args, **kwargs)
+worker.subprocess.Popen=launch
+raise SystemExit(worker.main())
 """,
                 encoding="utf8",
             )
@@ -204,7 +314,10 @@ raise SystemExit(status)
                     check=True,
                     timeout=5,
                 )
-                fd = _seccomp_fd(private_owner_browser_ipc=True)
+                fd = _seccomp_fd(
+                    private_owner_browser_ipc=True,
+                    private_owner_chromium_nested=args.native_nesting,
+                )
                 try:
                     browser = subprocess.Popen(
                         [
@@ -265,6 +378,8 @@ raise SystemExit(status)
                             "/opt/potbot/browser/bin/python",
                             "/home/.tmp/.fixture/diagnostic.py"
                             if args.diagnose_startup
+                            else "/home/.tmp/.fixture/sandbox_status.py"
+                            if args.sandbox_status_output is not None
                             else "/home/.tmp/.fixture/worker.py",
                         ],
                         pass_fds=(fd,),
@@ -295,26 +410,66 @@ raise SystemExit(status)
                     ).encode()
                 )
                 browser.stdin.close()
-                # Native X window query only, on this empty fixture display.
+                # Do not terminate just because a window appears: Chromium
+                # can draw before the worker's separate startup receipt.
                 window = False
-                for _ in range(60):
+                assertion = {"native_browser_sandbox_verified": False}
+                raw = bytearray()
+                assert browser.stdout is not None
+                receipt_line = b'{"phase":"native_browser_process_started"}\n'
+                for _ in range(80):
+                    ready, _, _ = select.select([browser.stdout.fileno()], [], [], 0)
+                    if ready and len(raw) < 4096:
+                        raw.extend(os.read(browser.stdout.fileno(), 4096 - len(raw)))
                     if browser.poll() is not None:
                         break
-                    listing = subprocess.run(
-                        ["xwininfo", "-root", "-tree"],
+                    if not window:
+                        listing = subprocess.run(
+                            ["xwininfo", "-root", "-tree"],
+                            env=env,
+                            capture_output=True,
+                            timeout=3,
+                            check=False,
+                        )
+                        window = b"Chromium" in listing.stdout
+                    if window and receipt_line in raw:
+                        assertion = fixture_sandbox_evidence(browser.pid)
+                        if assertion["native_browser_sandbox_verified"]:
+                            break
+                    time.sleep(0.25)
+                status_captured = False
+                if args.sandbox_status_output is not None and window and receipt_line in raw:
+                    # Xpra screenshots only this disposable, owner-less fixture
+                    # display. Never run this against a private sign-in window.
+                    screenshot = fixture / "sandbox-status.png"
+                    time.sleep(1)
+                    result = subprocess.run(
+                        [
+                            "xpra",
+                            "screenshot",
+                            str(screenshot),
+                            f"socket:{sockets / 'protocol.sock'}",
+                        ],
                         env=env,
-                        capture_output=True,
-                        timeout=3,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        timeout=10,
                         check=False,
                     )
-                    if b"Chromium" in listing.stdout:
-                        window = True
-                        break
-                    time.sleep(0.25)
-                if browser.poll() is None:
+                    if (
+                        result.returncode == 0
+                        and screenshot.is_file()
+                        and screenshot.stat().st_size <= 8 * 1024 * 1024
+                    ):
+                        data = screenshot.read_bytes()
+                        if data.startswith(b"\x89PNG\r\n\x1a\n"):
+                            with args.sandbox_status_output.open("xb") as out:
+                                out.write(data)
+                            status_captured = True
+                intentional_stop = browser.poll() is None
+                if intentional_stop:
                     terminate(browser)
-                assert browser.stdout is not None
-                raw = browser.stdout.read(4096)
+                raw.extend(browser.stdout.read(max(0, 4096 - len(raw))))
                 # Only fixed worker phase rows are retained. No arbitrary
                 # browser process output is ever published.
                 phases = []
@@ -340,8 +495,13 @@ raise SystemExit(status)
                         {
                             "fixture_xpra": True,
                             "diagnostic_only": args.diagnose_startup,
+                            "sandbox_status_fixture_only": args.sandbox_status_output is not None,
+                            "sandbox_status_captured": status_captured,
+                            "native_nesting": args.native_nesting,
                             "native_process_started": "native_browser_process_started" in phases,
                             "native_window_observed": window,
+                            **assertion,
+                            "fixture_intentional_stop": intentional_stop,
                             "worker_phases": phases,
                             "worker_exit_status": browser.returncode,
                             "external_requests": 0,
@@ -354,7 +514,9 @@ raise SystemExit(status)
                     0
                     if window
                     and "native_browser_process_started" in phases
+                    and assertion["native_browser_sandbox_verified"]
                     and not args.diagnose_startup
+                    and args.sandbox_status_output is None
                     else 1
                 )
         finally:

@@ -11,6 +11,7 @@ import ctypes
 import errno
 import json
 import os
+import platform
 import socket
 import subprocess
 import sys
@@ -32,8 +33,12 @@ class SockProg(ctypes.Structure):
     _fields_ = [("len", ctypes.c_ushort), ("filter", ctypes.POINTER(SockFilter))]
 
 
-def apply_filter(owner: bool) -> None:
-    fd = _seccomp_fd(private_owner_browser_ipc=owner, private_browser_unix=not owner)
+def apply_filter(owner: bool, nested: bool) -> None:
+    fd = _seccomp_fd(
+        private_owner_browser_ipc=owner,
+        private_browser_unix=not owner,
+        private_owner_chromium_nested=nested,
+    )
     try:
         raw = os.read(fd, 32768)
     finally:
@@ -57,10 +62,41 @@ def denied(family: int, kind: int, proto: int = 0) -> None:
         raise AssertionError("forbidden socket was admitted")
 
 
-def inside(owner: bool, host: tuple[int, int]) -> None:
+def check_nested_namespace_creation(libc: ctypes.CDLL) -> None:
+    # Chromium uses clone(NEWUSER|NEWPID|NEWNET), then its own
+    # unprivileged user-namespace probe. Exercise only disposable child
+    # namespaces, not the host or the live browser. A kernel that does
+    # not support these operations fails this qualification.
+    child = os.fork()
+    if child == 0:
+        before = os.stat("/proc/self/ns/user").st_ino
+        result = libc.unshare(0x10000000)
+        os._exit(0 if result == 0 and os.stat("/proc/self/ns/user").st_ino != before else 1)
+    _, status = os.waitpid(child, 0)
+    assert os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0, "nested userns unavailable"
+    syscall = {"x86_64": 56, "aarch64": 220}.get(platform.machine().lower())
+    assert syscall is not None, "unqualified clone ABI"
+    libc.syscall.restype = ctypes.c_long
+    pid = libc.syscall(syscall, ctypes.c_ulong(0x70000000 | 17), 0, 0, 0, 0)
+    if pid == 0:
+        os._exit(0)
+    assert pid > 0, "nested user/PID/network namespace clone unavailable"
+    _, status = os.waitpid(pid, 0)
+    assert os.WIFEXITED(status) and os.WEXITSTATUS(status) == 0
+    # Reject mount namespace creation even under the experimental profile.
+    denied_pid = libc.syscall(syscall, ctypes.c_ulong(0x00020000 | 17), 0, 0, 0, 0)
+    if denied_pid == 0:
+        os._exit(1)
+    if denied_pid > 0:
+        os.waitpid(denied_pid, 0)
+        raise AssertionError("mount namespace clone unexpectedly allowed")
+    assert ctypes.get_errno() == errno.EPERM
+
+
+def inside(owner: bool, host: tuple[int, int], *, nested: bool = False) -> None:
     subprocess.run(["ip", "link", "set", "lo", "up"], check=True, timeout=10)
     verify_private_namespace(host)
-    apply_filter(owner)
+    apply_filter(owner, nested)
     pair = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
     for channel in pair:
         channel.close()
@@ -85,15 +121,28 @@ def inside(owner: bool, host: tuple[int, int]) -> None:
     libc = ctypes.CDLL(None, use_errno=True)
     assert libc.unshare(0) == -1 and ctypes.get_errno() == errno.EPERM
     assert libc.setns(-1, 0) == -1 and ctypes.get_errno() == errno.EPERM
+    assert libc.unshare(0x00020000) == -1 and ctypes.get_errno() == errno.EPERM
+    assert libc.unshare(0x40000000) == -1 and ctypes.get_errno() == errno.EPERM
+    assert libc.mount(None, None, None, 0, None) == -1 and ctypes.get_errno() == errno.EPERM
+    if nested:
+        check_nested_namespace_creation(libc)
+    else:
+        assert libc.unshare(0x10000000) == -1 and ctypes.get_errno() == errno.EPERM
     print(
         json.dumps(
             {
-                "profile": "native-owner" if owner else "existing-controlled",
+                "profile": "native-owner-nested"
+                if nested
+                else "native-owner"
+                if owner
+                else "existing-controlled",
                 "isolated_netns": True,
                 "tcp_loopback": owner,
                 "unix_ipc": True,
                 "udp_raw_packet_denied": True,
-                "namespace_syscalls_denied": True,
+                "namespace_syscalls_denied": not nested,
+                "namespace_join_and_mount_denied": True,
+                "nested_chromium_creation_verified": nested,
                 "external_requests": 0,
             },
             sort_keys=True,
@@ -103,16 +152,20 @@ def inside(owner: bool, host: tuple[int, int]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--inside", choices=("owner", "existing"))
+    parser.add_argument("--inside", choices=("owner", "existing", "nested"))
     parser.add_argument("--host-device", type=int)
     parser.add_argument("--host-inode", type=int)
     args = parser.parse_args()
     if args.inside:
         assert args.host_device is not None and args.host_inode is not None
-        inside(args.inside == "owner", (args.host_device, args.host_inode))
+        inside(
+            args.inside != "existing",
+            (args.host_device, args.host_inode),
+            nested=args.inside == "nested",
+        )
         return
     device, inode = network_namespace_identity()
-    for profile in ("owner", "existing"):
+    for profile in ("owner", "existing", "nested"):
         subprocess.run(
             [
                 "unshare",

@@ -85,6 +85,10 @@ def test_no_second_command_or_unbounded_envelope():
 
 
 def test_native_profile_is_separate():
+    with pytest.raises(CapabilityUnavailableError, match="distinct owner IPC profile"):
+        _seccomp_fd(private_owner_chromium_nested=True)
+    with pytest.raises(CapabilityUnavailableError, match="distinct owner IPC profile"):
+        _seccomp_fd(private_browser_unix=True, private_owner_chromium_nested=True)
     with pytest.raises(CapabilityUnavailableError, match="must not be combined"):
         _seccomp_fd(private_owner_browser_ipc=True, private_browser_unix=True)
     with pytest.raises(CapabilityUnavailableError, match="must not be combined"):

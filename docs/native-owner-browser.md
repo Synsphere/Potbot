@@ -128,3 +128,45 @@ relaxation of the generic tool sandbox. Qualify a distinct native-browser
 runtime that preserves Chromium's own sandbox (e.g. a dedicated owner-only
 Linux isolation boundary supporting safe nested browser sandbox namespaces),
 then wire the explicit owner grant and Xpra UI after acceptance.
+
+## Nested native Chromium qualification and one-shot host bridge
+
+The isolated Chromium startup failure was caused by incompatibility with
+native browser sandbox creation. Chromium's documented [namespace sandbox
+implementation](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/sandbox/linux/services/namespace_sandbox.cc)
+creates nested user, PID and network namespaces, and its
+[credentials implementation](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/sandbox/linux/services/credentials.cc)
+requires exactly `unshare(CLONE_NEWUSER)` for its capability probe.
+
+The **separately opt-in** `private_owner_chromium_nested` variant requires the
+native owner IPC profile and admits those new nested clone namespaces and only
+that unshare argument. It does not change either existing controlled/tool/model
+profiles or the previous stricter owner transport variant. Mount operations,
+namespace joins, other namespace creation, UDP, raw/packet sockets, ptrace,
+and pointer-based clone3 remain fenced; all outer mount, network, no-new-privs,
+capability and owner-exclusive profile checks remain mandatory.
+
+The real Linux synthetic namespace probe verified nested user namespace
+creation and combined user/PID/network namespace clone, ordinary loopback
+TCP/UNIX IPC, denied network/mount/namespace-join operations and no external
+requests. The original two profiles retain their previous denials. The
+real signed-rootfs Xpra fixture then observed a native Chromium window **and**
+the one-time startup receipt with browser sandbox-disabling flags absent.
+There was no actual provider access. The full fixture correctly remained
+unqualified because the separate renderer namespace/additional seccomp kernel
+attestation was not obtained. Do not infer a renderer attestation from a
+window or startup process alone. A synthetic-only `--sandbox-status-output`
+option can save an independent internal Chromium sandbox-status visual for
+review when resources permit; it never visits that page in the live owner
+sign-in flow and does not by itself qualify the workflow.
+
+`native_owner_browser_host.py` adds the dedicated, never-expanded native host
+gateway and one-time startup channel. The envelope uses a fresh exact host
+scope, host-measured network identity and private pipe, closes stdin after
+dispatch and accepts only the fixed startup receipt. Failure/uncertainty revokes
+the gateway and terminates the owned launch; the scoped supervisor must still
+reconcile its cgroup. The actual Linux synthetic host probe verified the valid
+receipt, invalid-receipt revocation and no replay, without launching a browser
+or making any external requests. The operator approval issuer, exclusive UI
+and relying-party handoff are still pending; nothing here exposes a generic
+native browser recipe or modifies existing browser permissions or live routing.
