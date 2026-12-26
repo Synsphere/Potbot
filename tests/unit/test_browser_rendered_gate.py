@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import importlib.util
 import json
 import subprocess
@@ -19,7 +20,7 @@ SPEC.loader.exec_module(GATE)
 
 def passing_report(profile="playwright", version="1.64.1"):
     root = ET.Element("testsuites")
-    suite = ET.SubElement(root, "testsuite", errors="0", failures="0", skipped="0", tests="5")
+    suite = ET.SubElement(root, "testsuite", errors="0", failures="0", skipped="0", tests="6")
     for name in sorted(GATE.EXPECTED_TESTS):
         case = ET.SubElement(
             suite, "testcase", name=name, classname="tests.browser.test_rendered_worker"
@@ -46,10 +47,33 @@ def encode(root):
     return ET.tostring(root, encoding="utf-8")
 
 
-def test_accepts_five_real_cases_with_explicit_profile_metadata():
+def test_accepts_six_real_cases_with_explicit_profile_metadata():
     result = GATE.validate_report(encode(passing_report()), "playwright")
-    assert result["test_count"] == 5
+    assert result["test_count"] == 6
     assert result["packages"] == {"playwright": "1.64.1"}
+
+
+def test_expected_cases_match_rendered_worker_source():
+    source = SCRIPT.parents[1] / "tests/browser/test_rendered_worker.py"
+    definitions = ast.parse(source.read_text(encoding="utf-8")).body
+    actual = {
+        node.name
+        for node in definitions
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        and node.name.startswith("test_")
+    }
+    assert actual == GATE.EXPECTED_TESTS
+
+
+def test_rejects_missing_redirect_case_even_with_six_reported_cases():
+    root = passing_report()
+    case = root.find(
+        "testsuite/testcase[@name='test_rendered_brokered_redirect_preserves_final_document']"
+    )
+    assert case is not None
+    case.set("name", "test_unrelated_browser_case")
+    with pytest.raises(ValueError, match="unexpected browser acceptance case"):
+        GATE.validate_report(encode(root), "playwright")
 
 
 @pytest.mark.parametrize("tag", ["failure", "error", "skipped"])
@@ -68,7 +92,7 @@ def test_rejects_counter_claims_that_do_not_match_success(attribute):
         GATE.validate_report(encode(root), "playwright")
 
 
-def test_rejects_duplicate_names_even_when_total_is_five():
+def test_rejects_duplicate_names_even_when_total_is_six():
     root = passing_report()
     cases = root.findall("testsuite/testcase")
     cases[1].set("name", cases[0].get("name"))

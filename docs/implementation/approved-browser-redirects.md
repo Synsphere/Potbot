@@ -22,3 +22,8 @@ enabled. A separate login authorization and native credential handoff
 are still required for actual authentication.
 
 Reference: https://playwright.dev/python/docs/api/class-page#page-route
+
+The rendered-worker receipt now requires all six named cases for each of
+the four pinned browser profiles, including the brokered redirect test.
+The checker rejects missing, duplicate or substituted cases, and a unit
+check compares the explicit allowlist with the actual test definitions.

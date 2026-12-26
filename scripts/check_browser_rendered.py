@@ -19,6 +19,7 @@ EXPECTED_TESTS = frozenset(
         "test_keyboard_pointer_cdp_and_exact_locator_rejection",
         "test_two_real_browser_contexts_do_not_share_form_or_picker_state",
         "test_real_worker_stdio_rejects_duplicate_and_nonfinite_frames",
+        "test_rendered_brokered_redirect_preserves_final_document",
     }
 )
 PROFILES = {
