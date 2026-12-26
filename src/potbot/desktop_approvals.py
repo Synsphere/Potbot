@@ -186,10 +186,11 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 and connected
                 and ticket
                 and ticket.approval.posts > 0
+                and not ticket.owner_control
                 and ticket.approval.expires > time.time()
             )
             for widget in (self.entry, self.text_button, *self.keys):
-                widget.setVisible(self.viewer is not None)
+                widget.setVisible(self.viewer is not None and not (ticket and ticket.owner_control))
                 widget.setEnabled(can_input)
             if not can_input:
                 self.entry.clear()
@@ -473,7 +474,9 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                         v.show_windows()
                         self.viewer_deadline = float("inf")
                         self.status.setText(
-                            "Original private browser connected. Account verification remains separate."
+                            "You have direct mouse and keyboard control of the original private browser."
+                            if ticket and ticket.owner_control
+                            else "Original private browser connected (read-only test). Authentication remains unverified."
                         )
             self.controls()
 

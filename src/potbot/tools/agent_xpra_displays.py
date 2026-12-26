@@ -65,6 +65,7 @@ class AgentXpraDisplay:
     agent_id: UUID
     home_name: str
     server: WorkspaceXServer
+    owner_control: bool = False
 
     @property
     def display(self) -> str:
@@ -163,12 +164,14 @@ class AgentXpraDisplayPool:
             raise ScopeDeniedError("agent home is not a real registered directory")
         return home
 
-    def acquire(self, agent_id: UUID) -> AgentXpraDisplay:
+    def acquire(self, agent_id: UUID, *, owner_control: bool = False) -> AgentXpraDisplay:
+        if type(owner_control) is not bool:
+            raise ScopeDeniedError("invalid private owner display mode")
         home = self._agent(agent_id)
         with self._lock:
             existing = self._displays.get(agent_id)
             if existing is not None:
-                if existing.home_name != home.directory:
+                if existing.home_name != home.directory or existing.owner_control != owner_control:
                     raise StateMismatchError("agent home changed during an active GUI display")
                 existing.server.environment()  # must be genuinely live
                 return existing
@@ -182,7 +185,7 @@ class AgentXpraDisplayPool:
             _private_directory(folder)
             # Display root is operator-owned, **not** under /home. Therefore a
             # different agent cannot read even the Xauthority cookie pathname.
-            server = self.server_factory(self.workspace_id, folder, readonly_mode=True)
+            server = self.server_factory(self.workspace_id, folder, readonly_mode=not owner_control)
             if self.gui_audit_factory is not None:
                 server.gui_audit_factory = lambda identity, run_id: self.gui_audit_factory(
                     identity, run_id, agent_id=agent_id, agent_registry=self.homes
@@ -193,7 +196,7 @@ class AgentXpraDisplayPool:
             except BaseException:
                 server.stop()
                 raise
-            selected = AgentXpraDisplay(agent_id, home.directory, server)
+            selected = AgentXpraDisplay(agent_id, home.directory, server, owner_control)
             self._displays[agent_id] = selected
             return selected
 
@@ -205,11 +208,16 @@ class AgentXpraDisplayPool:
             return display.server.environment()
 
     # S41: do not create or reassign a display for a viewing request.
-    def protocol_socket(self, agent_id: UUID) -> Path:
+    def protocol_socket(self, agent_id: UUID, *, owner_control: bool = False) -> Path:
         self._agent(agent_id)
         with self._lock:
             display = self._displays.get(agent_id)
-            if display is None or display.server.readonly_mode is not True:
+            if (
+                type(owner_control) is not bool
+                or display is None
+                or display.owner_control != owner_control
+                or display.server.readonly_mode is not (not owner_control)
+            ):
                 raise CapabilityUnavailableError("private readonly Xpra display is unavailable")
             display.server.environment()
             return display.server.xpra_protocol_socket
@@ -242,6 +250,7 @@ class AgentXpraDisplayPool:
         max_open_files: int = 256,
         gateway_override: Any = None,
         scoped_worker: bool = False,
+        owner_control: bool = False,
     ) -> IsolationLaunch:
         """Construct bwrap argv with no access to the shared /home or X cookie.
 
@@ -277,7 +286,19 @@ class AgentXpraDisplayPool:
             if not isinstance(gateway_override, ApprovedBrowserGateway) or gateway_override.expired:
                 raise ScopeDeniedError("agent sign-in gateway not admitted")
         gateway = gateway_override if gateway_override is not None else self.browser_gateway
-        display = self.acquire(agent_id)
+        if owner_control is not False:
+            from potbot.tools.browser_memory_limits import controlled_browser_recipe
+
+            if (
+                owner_control is not True
+                or gateway_override is None
+                or not scoped_worker
+                or not controlled_browser_recipe(argv)
+            ):
+                raise ScopeDeniedError("owner control requires a dedicated audited private browser")
+        display = (
+            self.acquire(agent_id, owner_control=True) if owner_control else self.acquire(agent_id)
+        )
         home = self._agent(agent_id)
         info = display.server.environment()
         x_socket = display.server.socket_path
@@ -487,6 +508,7 @@ class AgentXpraDisplayPool:
                     "workspace": str(self.workspace_id),
                     "home": home.directory,
                     "server_display": display.display,
+                    "owner_control": owner_control,
                     "socket_inode": x_socket.stat().st_ino,
                     "cookie_sha256": hashlib.sha256(content).hexdigest(),
                     "shared_home_hidden": True,

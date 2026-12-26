@@ -36,6 +36,7 @@ TICKET = {
     "revision": 2,
     "wsUrl": f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/agent/ws?ticket=" + "A" * 43,
     "inputToken": "B" * 43,
+    "ownerControl": False,
 }
 
 
@@ -244,3 +245,17 @@ def test_native_private_viewer_uses_exact_python_ticket(monkeypatch):
     monkeypatch.setattr(home_viewer, "create_window_stream", stream)
     assert home_viewer.open_private_approval(None, relay.client, WORK, row) == "viewer"
     assert len(server_holder) == 1 and sum(m == "POST" for m, _ in relay.calls) == 1
+
+
+def test_interactive_ticket_only_with_nonzero_approved_submission():
+    active = {**ACTIVE, "postPaths": ["/login"], "maxPosts": 1}
+    result = {**TICKET, "ownerControl": True}
+    relay = Relay(inbox(active), inbox(active), result)
+    row = relay.client.inventory().rows[0]
+    ticket = relay.client.open(WORK, row, confirmed=True)
+    assert ticket.owner_control
+    with pytest.raises(ApplicationError):
+        relay.client.input(ticket, {"kind": "key", "key": "Enter"})
+    relay = Relay(inbox(ACTIVE), inbox(ACTIVE), result)
+    with pytest.raises(ApplicationError):
+        relay.client.open(WORK, relay.client.inventory().rows[0], confirmed=True)

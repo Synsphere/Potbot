@@ -56,6 +56,7 @@ class AgentStreamBinding:
     viewer: UUID | None = None
     private: _PrivateScope | None = field(default=None, repr=False)
     input_token: str | None = field(default=None, repr=False)
+    owner_control: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -68,6 +69,7 @@ class _Pending:
     created_ns: int
     private: _PrivateScope | None = field(default=None, repr=False)
     input_token: str | None = field(default=None, repr=False)
+    owner_control: bool = False
 
 
 class AgentXpraTicketAuthority:
@@ -118,11 +120,16 @@ class AgentXpraTicketAuthority:
         ):
             raise InvalidInputError("invalid agent display identity")
         self.server.environment()
+        owner_control = False
         if private is None:
             socket = self.apps.agent_stream_socket(agent_id, session_id)
         else:
             socket, _ = self.apps.private_agent_stream_socket(
                 agent_id, session_id, **private.kwargs()
+            )
+            control = getattr(self.apps, "private_native_control", None)
+            owner_control = (
+                callable(control) and control(agent_id, session_id, **private.kwargs()) is True
             )
         if not isinstance(socket, Path) or socket.is_symlink():
             raise ScopeDeniedError("private Xpra protocol socket identity changed")
@@ -137,6 +144,7 @@ class AgentXpraTicketAuthority:
             info.st_ino,
             info.st_ctime_ns,
             private=private,
+            owner_control=owner_control,
         )
 
     @staticmethod
@@ -193,13 +201,14 @@ class AgentXpraTicketAuthority:
                 candidate.created_ns,
                 private,
                 input_token,
+                candidate.owner_control,
             )
         return {
             "workspaceId": str(self.server.workspace_id),
             "ticket": ticket,
             "expiresInSeconds": self.lifetime,
             "transport": "xpra-native-binary",
-            "viewOnly": True,
+            "viewOnly": not candidate.owner_control,
             **({"privateSignIn": True, "inputToken": input_token} if private is not None else {}),
         }
 
@@ -212,7 +221,11 @@ class AgentXpraTicketAuthority:
         if value is None or self.clock() >= value.expires_at:
             raise ScopeDeniedError("agent Xpra ticket expired or already used")
         current = self._binding(value.agent_id, value.session_id, value.private)
-        if (current.device, current.inode, current.created_ns) != (
+        if current.owner_control != value.owner_control or (
+            current.device,
+            current.inode,
+            current.created_ns,
+        ) != (
             value.device,
             value.inode,
             value.created_ns,
@@ -229,7 +242,7 @@ class AgentXpraTicketAuthority:
 
     def activate_input(self, binding: AgentStreamBinding) -> None:
         """Only the relay may enable input, after both transports connect."""
-        if binding.private is None:
+        if binding.private is None or binding.owner_control:
             return
         if not binding.input_token or not self.still_live(binding):
             raise ScopeDeniedError("private stream not live")
@@ -276,6 +289,21 @@ class AgentXpraTicketAuthority:
         try:
             if binding.viewer is None:
                 return False
+            if binding.owner_control:
+                if binding.private is None:
+                    return False
+                socket = self.apps.private_native_stream_socket(
+                    binding.agent_id, binding.session_id, binding.viewer, **binding.private.kwargs()
+                )
+                if socket != binding.socket or socket.is_symlink():
+                    return False
+                info = socket.lstat()
+                return (
+                    stat.S_ISSOCK(info.st_mode)
+                    and info.st_uid == self._uid()
+                    and (info.st_dev, info.st_ino, info.st_ctime_ns)
+                    == (binding.device, binding.inode, binding.created_ns)
+                )
             if binding.private is None:
                 live = self.apps.agent_stream_live(binding.session_id, binding.viewer)
             else:

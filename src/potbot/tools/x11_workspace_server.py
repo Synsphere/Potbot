@@ -1133,6 +1133,10 @@ def create_app(
                     data = message.get("bytes")
                     if not isinstance(data, bytes) or len(data) > 8 * 1024 * 1024:
                         return
+                    if ticket.owner_control and not await asyncio.to_thread(
+                        agent_streams.still_live, ticket
+                    ):
+                        return
                     await upstream.send(data)
 
             async def agent_to_native() -> None:

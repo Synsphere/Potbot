@@ -75,6 +75,9 @@ class HomeServer(ViewerServer):
     def ticket_url(self) -> str:
         return home_ticket(self.service, self.workspace)
 
+    def on_connected(self) -> None:
+        pass
+
     def handle(self, channel: Any) -> None:
         from websockets.sync.client import connect
         from websockets.typing import Origin, Subprotocol
@@ -103,6 +106,7 @@ class HomeServer(ViewerServer):
                 if self.stopped.is_set():
                     return
                 self.connected.set()
+                self.on_connected()
                 sender = threading.Thread(
                     target=forward, args=(channel, upstream, self.stopped), daemon=True
                 )
@@ -112,6 +116,7 @@ class HomeServer(ViewerServer):
             pass
         finally:
             self.connected.clear()
+            self.changed(False)
             self.connection = None
             self.stopped.set()
             channel.close()
@@ -145,6 +150,11 @@ def open_private_approval(parent: Any, service: Any, workspace: str, row: Any) -
         def ticket_url(self) -> str:
             require(self.private_ticket is not None)
             return str(self.private_ticket.url)
+
+        def on_connected(self) -> None:
+            require(self.private_ticket is not None)
+            self.input_enabled = self.private_ticket.owner_control is True
+            self.changed(self.input_enabled)
 
     server: Any = None
 

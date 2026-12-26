@@ -140,3 +140,44 @@ def test_symlinked_socket_rejected(fixture, tmp_path):
     apps.path = aliased
     with pytest.raises(ScopeDeniedError):
         AgentXpraTicketAuthority(server, apps).issue(apps.agent, apps.session)
+
+
+def test_owner_only_ticket_never_enables_page_rpc_and_fences_on_close(fixture):
+    server, apps, sock = fixture
+    principal = uuid4()
+    apps.principal_id = principal
+    apps.agent_stream_socket = lambda *a: (_ for _ in ()).throw(
+        ScopeDeniedError("no ordinary view")
+    )
+    apps.private_agent_stream_socket = lambda *a, **kw: (apps.path, "https://fixture.example")
+    apps.private_native_control = lambda *a, **kw: True
+    viewers = set()
+
+    def register(*a, **kw):
+        v = uuid4()
+        viewers.add(v)
+        return v
+
+    apps.register_private_agent_stream = register
+
+    def live(a, s, v, **kw):
+        if v not in viewers:
+            raise ScopeDeniedError("closed")
+        return apps.path
+
+    apps.private_native_stream_socket = live
+    apps.close_private_agent_stream = lambda s, h, v: viewers.discard(v)
+    auth = AgentXpraTicketAuthority(server, apps)
+    with pytest.raises(ScopeDeniedError):
+        auth.issue(apps.agent, apps.session)
+    ticket = auth.issue_private(
+        apps.agent, apps.session, handoff=uuid4(), principal_id=principal, lease_token="A" * 43
+    )
+    assert ticket["viewOnly"] is False
+    binding = auth.consume(ticket["ticket"])
+    assert binding.owner_control and auth.still_live(binding)
+    auth.activate_input(binding)
+    with pytest.raises(ScopeDeniedError):
+        auth.private_input(ticket["inputToken"], {"kind": "key", "key": "Tab"})
+    auth.release(binding)
+    assert not auth.still_live(binding)

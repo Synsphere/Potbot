@@ -497,3 +497,17 @@ def test_managed_agent_launch_passes_scoped_worker_flag_before_dispatch(monkeypa
     assert called[0]["scoped_worker"] is True
     assert "private-agent-mount-admission" in caplog.text
     assert "fixture pre-dispatch stop" not in caplog.text
+
+
+def test_owner_interactive_session_never_gets_ordinary_view():
+    host, app, agent, _ = service()
+    app.owner_control = True
+    host.backend.server = SimpleNamespace(readonly_mode=True)
+    host.agent_displays.protocol_socket = lambda *a, **kw: (_ for _ in ()).throw(
+        AssertionError("must not expose socket")
+    )
+    assert host.agent_display_inventory() == []
+    with pytest.raises(ScopeDeniedError):
+        host.agent_stream_socket(agent, app.id)
+    with pytest.raises(ScopeDeniedError):
+        host.start("controlled-browser", agent_id=agent, owner_control=True)

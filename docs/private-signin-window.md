@@ -204,3 +204,27 @@ notice is observed. This makes the actual Potbot confirmation the notification,
 rather than relying on a Windows toast activation. The tray's separate review
 button is only a fallback when native delivery is unavailable. The native
 confirmation stays foreground while awaiting an explicit owner decision.
+
+### Exclusive full native operator control
+
+A preparation requesting nonzero, exact login POST authority creates a
+dedicated owner-only interactive Xpra display. It is never listed or admitted
+through ordinary agent view tickets, even after a private stream closes.
+The one-use private ticket is issued only after the exact owner decision and
+excludes ordinary viewers and Cog calls. Its different mode is bound to the
+same display inode, agent, workspace, reservation and private handoff.
+
+The native Qt decoder enables normal mouse and keyboard input only after the
+owner stream connects. It provides actual Chromium window and dialog control;
+clipboard, file transfer, printing and unrelated application launch remain
+disabled. The host checks the active grant and stream identity on each relay
+packet. It does not query the document through CDP while human control is
+active, so native dialogs do not themselves block the liveness check. No
+page-input RPC is admitted for a raw-input owner stream. Closing or expiring
+the grant fences the stream; model use still requires independent account
+verification and authenticated transport sealing before resumption.
+
+Zero-POST preparation demonstrations retain the read-only display. DistroKid
+public login handler uses the exact path /api/loginCheck/ (with a query) and
+a separately hosted CAPTCHA; full operator input does not itself grant
+cross-origin network or verification authority.

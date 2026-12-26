@@ -64,6 +64,7 @@ class PrivateTicket:
     approval: Approval
     url: str = field(repr=False)
     input_token: str = field(repr=False)
+    owner_control: bool = False
 
 
 def parse_private(value: Any) -> Approval:
@@ -382,6 +383,7 @@ class Approvals:
                 "revision",
                 "wsUrl",
                 "inputToken",
+                "ownerControl",
             }
         )
         endpoint = f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/agent/ws?ticket="
@@ -394,13 +396,23 @@ class Approvals:
             and d["revision"] == row.revision + 1
             and matches(d["wsUrl"], re.escape(endpoint) + _TOKEN)
             and matches(d["inputToken"], _TOKEN)
+            and type(d["ownerControl"]) is bool
+            and d["ownerControl"] is (row.posts > 0)
         )
         return PrivateTicket(
-            workspace, replace(row, revision=d["revision"]), d["wsUrl"], d["inputToken"]
+            workspace,
+            replace(row, revision=d["revision"]),
+            d["wsUrl"],
+            d["inputToken"],
+            d["ownerControl"],
         )
 
     def input(self, ticket: PrivateTicket, event: dict[str, Any]) -> None:
-        require(ticket.approval.expires > time.time() and ticket.approval.posts > 0)
+        require(
+            ticket.approval.expires > time.time()
+            and ticket.approval.posts > 0
+            and not ticket.owner_control
+        )
         # Only explicit owner button presses, never clipboard or model input.
         if set(event) == {"kind", "text"} and event["kind"] == "text":
             require(isinstance(event["text"], str) and 0 < len(event["text"]) <= 128)

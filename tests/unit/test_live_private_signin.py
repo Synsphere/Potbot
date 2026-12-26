@@ -28,7 +28,8 @@ def test_live_private_setup_requests_without_authority_and_never_replays(monkeyp
 
     host.agent_displays._agent = lambda a: None if a == agent else pytest.fail("wrong agent")
 
-    def start(kind, *, agent_id, approved_gateway):
+    def start(kind, *, agent_id, approved_gateway, owner_control=False):
+        assert owner_control is True
         assert kind == "controlled-browser" and agent_id == agent
         app.approved_gateway = approved_gateway
         events.append("start")

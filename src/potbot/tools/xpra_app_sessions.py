@@ -376,6 +376,7 @@ class _App:
         self.audit: Any = None
         self.audit_complete: bool | None = None
         self.agent_id: UUID | None = None
+        self.owner_control = False
         # Display retirement is per application generation, not per agent ID.
         # Historical apps stay in inventory after a fresh display is admitted.
         self.agent_display_retired = False
@@ -866,8 +867,18 @@ class XpraApplicationSupervisor:
             return
 
     def start(
-        self, kind: str, *, agent_id: UUID | None = None, approved_gateway: Any = None
+        self,
+        kind: str,
+        *,
+        agent_id: UUID | None = None,
+        approved_gateway: Any = None,
+        owner_control: bool = False,
     ) -> dict[str, Any]:
+        if type(owner_control) is not bool or (
+            owner_control
+            and (agent_id is None or approved_gateway is None or kind != "controlled-browser")
+        ):
+            raise ScopeDeniedError("owner control is limited to dedicated private sign-in")
         if approved_gateway is not None:
             from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
 
@@ -958,6 +969,7 @@ class XpraApplicationSupervisor:
                         argv=self.recipes[kind].argv,
                         status_fd=write_fd,
                         scoped_worker=getattr(self.backend, "scoped_worker", False) is True,
+                        **({"owner_control": True} if owner_control else {}),
                         **(
                             {"gateway_override": approved_gateway}
                             if approved_gateway is not None
@@ -1078,6 +1090,7 @@ class XpraApplicationSupervisor:
                     raise CapabilityUnavailableError("sandbox application exited during admission")
                 app = _App(session_id.hex, self.recipes[kind], process, launch.identity)
                 app.agent_id = agent_id
+                app.owner_control = owner_control
                 app.approved_gateway = approved_gateway
                 app.audit = audit
                 if controlled_browser:
@@ -1109,6 +1122,7 @@ class XpraApplicationSupervisor:
                     # it is now stopped; never call this successful work.
                     temporary = _App(session_id.hex, self.recipes[kind], process, "")
                     temporary.agent_id = agent_id
+                    temporary.owner_control = owner_control
                     temporary.audit = audit
                     temporary.browser_control = browser_control
                     self._note_audit_fence(audit, "startup_failed")
@@ -1508,6 +1522,7 @@ class XpraApplicationSupervisor:
             for app in self._apps.values():
                 if (
                     app.agent_id is None
+                    or app.owner_control
                     or app.recipe.kind != "controlled-browser"
                     or app.process.poll() is not None
                     or app.indeterminate
@@ -1544,6 +1559,7 @@ class XpraApplicationSupervisor:
             app = self._get(identifier)
             if (
                 app.agent_id != agent_id
+                or app.owner_control
                 or app.recipe.kind != "controlled-browser"
                 or app.indeterminate
                 or app.process.poll() is not None
@@ -1596,7 +1612,73 @@ class XpraApplicationSupervisor:
                 )
             ):
                 raise ScopeDeniedError("private Xpra view authority changed")
-            return self.agent_displays.protocol_socket(agent_id), origin
+            socket = (
+                self.agent_displays.protocol_socket(agent_id, owner_control=True)
+                if app.owner_control
+                else self.agent_displays.protocol_socket(agent_id)
+            )
+            return socket, origin
+
+    def private_native_control(self, agent_id: UUID, identifier: str, **scope: Any) -> bool:
+        """Only the owning, live private handoff can return an interactive ticket."""
+        with self._lock:
+            app = self._get(identifier)
+            if not app.owner_control:
+                return False
+            grant = app.authenticated_transport
+            if (
+                app.agent_id != agent_id
+                or grant is None
+                or scope.get("principal_id") != self.principal_id
+                or grant[1] != scope.get("handoff")
+                or not self.browser_leases.private_sign_in_allowed(
+                    identifier,
+                    grant[1],
+                    principal_id=self.principal_id,
+                    current_origin=grant[0].login.origin,
+                )
+            ):
+                raise ScopeDeniedError("native owner control outside approved handoff")
+            return True
+
+    def private_native_stream_socket(
+        self,
+        agent_id: UUID,
+        identifier: str,
+        viewer: UUID,
+        *,
+        lease_token: str,
+        handoff: UUID,
+        principal_id: UUID,
+    ) -> Path:
+        """Live native owner stream, independent of CDP during browser dialogs."""
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        with self._lock:
+            app = self._get(identifier)
+            active = app.authenticated_transport
+            if (
+                not app.owner_control
+                or app.agent_id != agent_id
+                or app.indeterminate
+                or app.process.poll() is not None
+                or self._guard is None
+                or self._guard.fenced
+                or self._stop.is_set()
+                or active is None
+                or active[1] != handoff
+                or self.agent_displays is None
+                or self.browser_leases is None
+                or not self.browser_leases.private_view_live(
+                    identifier,
+                    handoff,
+                    viewer,
+                    principal_id=principal_id,
+                    current_origin=active[0].login.origin,
+                )
+            ):
+                raise ScopeDeniedError("native owner window no longer admitted")
+            return self.agent_displays.protocol_socket(agent_id, owner_control=True)
 
     def activate_browser_authenticated_transport(
         self,

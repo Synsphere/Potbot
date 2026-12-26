@@ -107,7 +107,10 @@ class LivePrivateSignInPreparation:
             gateway.start()
             phase = "private-browser-launch"
             launched = self.apps.start(
-                "controlled-browser", agent_id=agent, approved_gateway=gateway
+                "controlled-browser",
+                agent_id=agent,
+                approved_gateway=gateway,
+                **({"owner_control": True} if command["maxPosts"] > 0 else {}),
             )
             session = launched["id"]
             if launched.get("state") != "running":

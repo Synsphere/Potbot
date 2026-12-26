@@ -76,12 +76,12 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
     if(data.decision==="signin_open"){
       const t=result.result as Record<string,unknown>|null;
       if(!t||t.approvalId!==id||t.workspaceId!==bridge.workspaceId||t.revision!==Number(data.revision)+1||
-        t.privateSignIn!==true||t.viewOnly!==true||t.expiresInSeconds!==30||t.transport!=="xpra-native-binary"||
+        t.privateSignIn!==true||typeof t.viewOnly!=="boolean"||t.expiresInSeconds!==30||t.transport!=="xpra-native-binary"||
         typeof t.ticket!=="string"||!/^[A-Za-z0-9_-]{43}$/.test(t.ticket)||
         typeof t.inputToken!=="string"||!/^[A-Za-z0-9_-]{43}$/.test(t.inputToken))return safeError("Invalid private window receipt.",502);
       const ws=new URL(bridge.publicWs);ws.pathname="/v1/xpra/agent/ws";ws.searchParams.set("ticket",t.ticket);
       return Response.json({approvalId:id,workspaceId:bridge.workspaceId,agentId:t.agentId,sessionId:t.sessionId,
-        origin:t.origin,revision:t.revision,wsUrl:ws.toString(),inputToken:t.inputToken},{headers});
+        origin:t.origin,revision:t.revision,wsUrl:ws.toString(),inputToken:t.inputToken,ownerControl:!t.viewOnly},{headers});
     }
     if(String(data.decision).startsWith("signin_")){
       const row=privateSignInApproval(result.result);
