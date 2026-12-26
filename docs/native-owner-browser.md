@@ -1,0 +1,96 @@
+# Standalone owner-browser sign-in: opaque transport milestone
+
+Potbot's previously tested Google OAuth page reached identifier entry, but
+the next provider step failed. The observed generic Google error does not
+establish its cause. The intercepted HTTP path is unsuitable for Google
+OAuth: Google's [OAuth 2.0 policies](https://developers.google.com/identity/protocols/oauth2/policies)
+prohibit developer-controlled embedded user agents that can insert scripts,
+alter request routing, or access session cookies. Do not try to defeat that
+restriction by changing the browser fingerprint, reconstructing provider
+requests, or adding undocumented authentication endpoints to the intercepted
+browser.
+
+## Target boundary
+
+- Authentication is an explicit **owner-only** operation in a standalone,
+  normally configured Chromium process inside a dedicated sandbox. The browser
+  keeps its native certificate verification, redirects, cookies and request
+  semantics. No Playwright, CDP, JavaScript injection, virtual authenticator,
+  TLS termination or session-cookie access is admitted for this window.
+- Use a conventional HTTPS CONNECT proxy inside a fresh loopback-only
+  network namespace, forwarding opaque TLS to the existing operator-only
+  Unix gateway. The signed Chromium image and the gateway's existing exact
+  DNS resolution, public-address and expiry constraints remain mandatory.
+  The client cannot open a direct external socket. A TLS service sees the
+  actual browser, not a reconstituted browser request.
+- This requires a **new** explicit host-level native-browser approval. The
+  existing path-level private HTTP grant is not equivalent; the tunnel cannot
+  inspect or enforce method/path/body constraints inside encrypted TLS.
+  Use exact named hosts, no IPs or wildcards, an exclusive owner desktop,
+  bounded expiry and revocation. Never silently broaden an existing grant.
+- Keep the full browser profile and process in the sandbox, mounted privately
+  away from agent files and model-operated browsers. No profile export,
+  credentials, cookie copying, remote debugging, logging of private traffic,
+  or replay of a prior sign-in request. The owner may use tabs in the same
+  native browser profile, rather than copying sessions to other profiles.
+- After authentication, first revoke provider egress and independently
+  verify the relying-party account and the requested workload. Retain only
+  separately approved relying-party access through a qualified handoff
+  that cannot navigate or inspect the identity provider. An operator-owned
+  browser is not automatically an agent-controlled browser. If this cannot
+  be done without violating the provider's rules, stay operator-only and
+  report the limitation.
+
+## Delivered in this milestone
+
+`native_owner_browser.py` is a reusable, deliberately **unwired** transport
+and Chromium launch-plan component. It rejects host-network use, requires a
+new native-owner grant and loopback-only network namespace, strictly parses
+CONNECT handshakes, and connects only to the mounted Unix gateway. The
+operator bearer is generated for that private hop, never sent to a site.
+The TLS stream is relayed byte-for-byte, with no HTTP or certificate
+processing, no raw diagnostics, bounded headers, concurrency, byte count,
+deadline and shutdown. The launcher plan uses normal Chromium without
+remote-debugging, automation or TLS verification disabling flags.
+
+This milestone does NOT enable the native browser in the live installation.
+In particular it does not relax any existing seccomp policy or egress scope,
+reuse or export a private session, replace an operator's live browser, or
+claim Google sign-in is qualified.
+
+## Required integration and acceptance before enabling
+
+1. Add a separate authenticated operator approval/launch path with a clear
+   host-level scope summary; reject model callers and old path-based grants.
+2. Extend the trusted launcher with a distinct owner-native profile: new
+   netns with only loopback, no external routes, only AF_UNIX and narrowly
+   admitted loopback TCP stream creation, verified read-only root image,
+   private owner profile mount, no inherited host network descriptors,
+   gateway token inaccessible to agents, no accessible automation channel.
+   Test from the actual signed Linux image, not a host fallback.
+3. Launch the standalone Chromium binary in the exclusive Xpra owner view.
+   Test ordinary browsing and native popups in a synthetic HTTPS relying
+   party/identity-provider fixture; verify the native certificate and redirects,
+   blocked unapproved hosts, expired and revoked tunnels, absence of browser
+   instrumentation and privacy fences. Browser native passkey/MFA is user
+   controlled; never override provider protections.
+4. Verify account/task-specific relying-party handoff and independent receipt
+   before expanding any automation, without moving authentication material.
+   Authenticated retrieval remains unqualified until a user-driven real test
+   completes and the resulting data is verified.
+
+Only a successful test of the actual owner-controlled standalone browser,
+under its separately authorized scope, qualifies the integrated workflow.
+
+
+## Reproducing this milestone
+
+Run `pytest tests/unit/test_native_owner_browser.py`, with `cryptography`
+installed for the temporary-certificate fixture. On Linux, in an isolated
+fixture environment that can create a fresh network namespace (not an
+ordinary agent sandbox), run `python scripts/qualify_native_owner_proxy.py`.
+The latter refuses the parent namespace, creates a loopback-only test netns,
+uses one synthetic Unix gateway and an ephemeral certificate, blocks an
+unapproved host before the gateway, and checks hostname-verified TLS bytes
+through the real namespace-local listener. It requests no external service.
+This is not a live Chromium or Google account qualification.

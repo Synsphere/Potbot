@@ -343,3 +343,11 @@ existing strict local policy. Navigation rejections log only a fixed phase
 and reason category, never the URL, OAuth state, cookies or exception text.
 This is verified with synthetic TLS and rendered Chromium, not a live
 account authentication claim.
+
+## Standalone owner-browser transport
+
+Provider authentication must respect the provider's browser requirements; see
+[the standalone owner-browser design and first opaque transport milestone](native-owner-browser.md).
+The intercepted profile is not a qualification of Google OAuth. The new
+native-owner transport requires a distinct explicit grant and remains unwired
+until the isolated browser launcher and user-controlled handoff are qualified.
