@@ -51,7 +51,7 @@ class LivePrivateSignInPreparation:
         }
         if (
             not isinstance(command, dict)
-            or set(command) not in (keys, keys | {"createAgent"})
+            or not keys <= set(command) <= keys | {"createAgent", "identityProvider"}
             or command["confirm"] is not True
             or type(command.get("createAgent", False)) is not bool
         ):
@@ -80,8 +80,13 @@ class LivePrivateSignInPreparation:
         ):
             raise ScopeDeniedError("private browser task scope invalid")
         paths = tuple(command["postPaths"])
+        provider = command.get("identityProvider")
         AuthenticatedHTTPSPolicy(
-            origin, post_paths=paths, max_posts=command["maxPosts"], expires_unix=time.time() + 300
+            origin,
+            post_paths=paths,
+            max_posts=command["maxPosts"],
+            expires_unix=time.time() + 300,
+            identity_provider=provider,
         )
         if self.apps.agent_displays is None or self.apps.browser_leases is None:
             raise ScopeDeniedError("private agent display not configured")
@@ -110,7 +115,7 @@ class LivePrivateSignInPreparation:
                 "controlled-browser",
                 agent_id=agent,
                 approved_gateway=gateway,
-                **({"owner_control": True} if command["maxPosts"] > 0 else {}),
+                **({"owner_control": True} if command["maxPosts"] > 0 or provider else {}),
             )
             session = launched["id"]
             if launched.get("state") != "running":
@@ -150,6 +155,7 @@ class LivePrivateSignInPreparation:
                 post_paths=paths,
                 max_posts=command["maxPosts"],
                 read_after=command["readAfterSignIn"],
+                identity_provider=provider,
             )
             return result
         except BaseException as error:

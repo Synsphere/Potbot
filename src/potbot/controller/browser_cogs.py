@@ -263,6 +263,7 @@ class BrowserControlService:
         post_paths: tuple[str, ...],
         max_posts: int,
         read_after: bool,
+        identity_provider: str | None = None,
     ) -> dict:
         """Trusted host workflow proposal; it cannot grant credentials access."""
         if not isinstance(self.apps, XpraApplicationSupervisor) or session not in self.reservations:
@@ -301,6 +302,7 @@ class BrowserControlService:
             post_paths=post_paths,
             max_posts=max_posts,
             read_after=read_after,
+            identity_provider=identity_provider,
             activate=activate,
             cancel=lambda: self.fence(session),
             open_window=open_window,

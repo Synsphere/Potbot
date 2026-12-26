@@ -1735,6 +1735,16 @@ class XpraApplicationSupervisor:
                 self.browser_leases.require_private_grant(lease, handoff, approval.login)
                 if still_approved() is not True:
                     raise ScopeDeniedError("authenticated transport approval revoked")
+                if approval.identity_provider:
+                    from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
+
+                    if not app.owner_control or not isinstance(gateway, ApprovedBrowserGateway):
+                        raise ScopeDeniedError(
+                            "identity provider requires exclusive owner-controlled gateway"
+                        )
+                    gateway.admit_identity_provider(
+                        approval.identity_provider, approval.expires_unix
+                    )
                 app.authenticated_transport = (approval, handoff, still_approved)
                 sent = True
                 receipt = channel.call(
@@ -1746,6 +1756,11 @@ class XpraApplicationSupervisor:
                         "max_posts": approval.max_posts,
                         "expires_unix": approval.expires_unix,
                         "read_after_sign_in": approval.read_after_sign_in,
+                        **(
+                            {"identity_provider": approval.identity_provider}
+                            if approval.identity_provider
+                            else {}
+                        ),
                     },
                     allow_private_transport=True,
                 )
@@ -1753,6 +1768,8 @@ class XpraApplicationSupervisor:
                 if receipt != {"status": "activated"} or still_approved() is not True:
                     raise StateMismatchError("authenticated transport activation uncertain")
         except Exception:
+            if approval.identity_provider and hasattr(gateway, "seal_identity_provider"):
+                gateway.seal_identity_provider()
             if sent:
                 self.browser_leases.fence(identifier)
                 raise StateMismatchError(
@@ -1789,6 +1806,11 @@ class XpraApplicationSupervisor:
                 and (time.time() < approval.expires_unix and still_approved() is True)
             )
             try:
+                if approval.identity_provider:
+                    gateway = app.approved_gateway
+                    if gateway is None:
+                        raise ScopeDeniedError("private identity provider gateway missing")
+                    gateway.seal_identity_provider()
                 receipt = channel.call(
                     {
                         "op": "auth.transport.finish",

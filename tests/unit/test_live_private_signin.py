@@ -8,7 +8,8 @@ from potbot.tools.live_private_signin import LivePrivateSignInPreparation
 from tests.unit.test_s40_rebased_supervisor import service
 
 
-def test_live_private_setup_requests_without_authority_and_never_replays(monkeypatch):
+@pytest.mark.parametrize("provider", [None, "google-v1"])
+def test_live_private_setup_requests_without_authority_and_never_replays(monkeypatch, provider):
     host, app, agent, _ = service()
     from potbot.tools.private_signin_approvals import PrivateSignInInbox
 
@@ -60,6 +61,8 @@ def test_live_private_setup_requests_without_authority_and_never_replays(monkeyp
         "maxPosts": 1,
         "readAfterSignIn": True,
     }
+    if provider:
+        cmd.update(identityProvider=provider, postPaths=[], maxPosts=0)
     with pytest.raises(ScopeDeniedError):
         p.prepare({**cmd, "confirm": False})
     assert events == []
@@ -70,6 +73,13 @@ def test_live_private_setup_requests_without_authority_and_never_replays(monkeyp
         p.prepare(cmd)
     assert events == ["broker", "start", "navigate"]
     assert "token" not in result and "password" not in result
+    assert app.approved_gateway.policy.hosts == ("fixture.example.com",)
+    if provider:
+        # This is a pending request only. The Linux gateway test checks
+        # actual provider tunnel admission and sealing under owner authority.
+        assert result["identityProvider"] == provider
+        assert result["maxPosts"] == 0
+        return
     from potbot.controller.browser_login import LoginResolution, LoginResolver
 
     monkeypatch.setattr(

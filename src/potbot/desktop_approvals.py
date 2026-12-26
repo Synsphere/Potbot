@@ -201,7 +201,15 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     f"{row.scope} | {row.state}\nAgent {row.agent} | Session {row.session}\n"
                     f"Account reference {row.account} | Task {row.task}\n"
                     f"Exact POST paths: {', '.join(row.paths) or 'none'}; maximum {row.posts}. "
-                    f"Read after independent account verification: {row.read_after}. "
+                    + (
+                        "Google sign-in and CAPTCHA, including popups: accounts.google.com, "
+                        "www.gstatic.com, ssl.gstatic.com, www.google.com/recaptcha, "
+                        "recaptcha.google.com/recaptcha; maximum 24 provider submissions, "
+                        "only during this operator sign-in. "
+                        if row.identity_provider == "google-v1"
+                        else ""
+                    )
+                    + f"Read after independent account verification: {row.read_after}. "
                     "No remembered sign-in authority; native passkey dialogs are not supported by page input."
                 )
             elif tool:

@@ -33,6 +33,7 @@ class _Request:
     open_window: Callable | None = field(default=None, repr=False)
     state: str = "pending"
     revision: int = 0
+    identity_provider: str | None = None
 
     def public(self) -> dict:
         return {
@@ -49,6 +50,7 @@ class _Request:
             "expiresAt": int(self.deadline),
             "state": self.state,
             "revision": self.revision,
+            **({"identityProvider": self.identity_provider} if self.identity_provider else {}),
         }
 
 
@@ -85,6 +87,7 @@ class PrivateSignInInbox:
         cancel: Callable,
         on_pending: Callable | None = None,
         open_window: Callable | None = None,
+        identity_provider: str | None = None,
     ) -> dict:
         if (
             actor != WorkspaceContext(self.workspace, self.principal)
@@ -101,7 +104,11 @@ class PrivateSignInInbox:
         deadline = time.time() + 300
         try:
             AuthenticatedHTTPSPolicy(
-                origin, post_paths=post_paths, max_posts=max_posts, expires_unix=deadline
+                origin,
+                post_paths=post_paths,
+                max_posts=max_posts,
+                expires_unix=deadline,
+                identity_provider=identity_provider,
             )
         except (EgressDenied, TypeError, ValueError):
             raise ScopeDeniedError("invalid requested authenticated HTTPS scope") from None
@@ -127,6 +134,7 @@ class PrivateSignInInbox:
                 activate,
                 cancel,
                 open_window,
+                identity_provider=identity_provider,
             )
             if on_pending is not None:
                 on_pending(row.identifier)
@@ -223,7 +231,13 @@ class PrivateSignInInbox:
                 ("passkey", "browser_vault", "native_keystore"),
             )
             approval = AuthenticatedTransportGrant(
-                row.identifier, login, row.post_paths, row.max_posts, row.deadline, row.read_after
+                row.identifier,
+                login,
+                row.post_paths,
+                row.max_posts,
+                row.deadline,
+                row.read_after,
+                row.identity_provider,
             )
             row.activate(login, approval, still_approved)
             with self._lock:

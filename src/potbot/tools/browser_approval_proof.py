@@ -98,7 +98,7 @@ def sign_private_signin_preparation(
         or not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", key)
         or not isinstance(workspace, UUID)
         or not isinstance(command, dict)
-        or set(command) not in (fields, fields | {"createAgent"})
+        or not fields <= set(command) <= fields | {"createAgent", "identityProvider"}
         or command["confirm"] is not True
         or not isinstance(command["requestId"], str)
         or type(issued) is not int

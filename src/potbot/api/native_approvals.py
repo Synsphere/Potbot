@@ -49,6 +49,7 @@ class Approval:
     evidence: str = ""
     suite: str = ""
     tests: tuple[tuple[str, str, int], ...] = ()
+    identity_provider: str | None = None
 
 
 @dataclass(frozen=True)
@@ -83,7 +84,7 @@ def parse_private(value: Any) -> Approval:
         "maxPosts",
         "readAfterSignIn",
     }
-    require(isinstance(value, dict) and set(value) == required)
+    require(isinstance(value, dict) and set(value) in (required, required | {"identityProvider"}))
     v = value
     paths = v["postPaths"]
     require(
@@ -110,6 +111,7 @@ def parse_private(value: Any) -> Approval:
         )
         and integer(v["maxPosts"], 16)
         and type(v["readAfterSignIn"]) is bool
+        and v.get("identityProvider") in (None, "google-v1")
     )
     return Approval(
         v["id"],
@@ -125,6 +127,7 @@ def parse_private(value: Any) -> Approval:
         tuple(paths),
         v["maxPosts"],
         v["readAfterSignIn"],
+        identity_provider=v.get("identityProvider"),
     )
 
 
@@ -397,7 +400,7 @@ class Approvals:
             and matches(d["wsUrl"], re.escape(endpoint) + _TOKEN)
             and matches(d["inputToken"], _TOKEN)
             and type(d["ownerControl"]) is bool
-            and d["ownerControl"] is (row.posts > 0)
+            and d["ownerControl"] is (row.posts > 0 or row.identity_provider is not None)
         )
         return PrivateTicket(
             workspace,

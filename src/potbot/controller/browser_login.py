@@ -117,6 +117,7 @@ class AuthenticatedTransportGrant:
     max_posts: int
     expires_unix: float
     read_after_sign_in: bool
+    identity_provider: str | None = None
 
     def __post_init__(self) -> None:
         from potbot.tools.browser_https_routes import AuthenticatedHTTPSPolicy, EgressDenied
@@ -135,6 +136,7 @@ class AuthenticatedTransportGrant:
                 post_paths=self.post_paths,
                 max_posts=self.max_posts,
                 expires_unix=self.expires_unix,
+                identity_provider=self.identity_provider,
             )
         except (EgressDenied, TypeError, ValueError):
             raise ScopeDeniedError("invalid authenticated transport approval") from None

@@ -252,3 +252,34 @@ context across independently requested windows, retaining session state
 according to the sandbox lifecycle. The current patch neither shares
 credentials between independent browser contexts nor extends the login
 grant to arbitrary hosts, and does not change the signed image in place.
+
+### Single operator approval for Google identity-provider popup
+
+The optional, versioned `identityProvider: "google-v1"` preparation
+includes Google sign-in and reCAPTCHA in the same owner-reviewed transaction.
+Preparation remains exact-host read-only. After approval only, an exclusive
+operator-controlled broker temporarily adds the five named provider hosts;
+the browser route limits identity and challenge URL paths, denies unrelated
+origins, has a separate 24 POST provider budget, and never replays a form.
+The primary site's explicit POST paths and budget remain independent.
+The native and web reviews expose the scope. Google OAuth and GIS guidance:
+https://developers.google.com/identity/protocols/oauth2/web-server and
+https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid;
+reCAPTCHA resource hosts:
+https://developers.google.com/recaptcha/docs/faq/.
+
+All pages share the sandbox's one browser context. Identity popups may
+navigate between approved provider and primary origins; only declared
+GIS/challenge subframes are admitted, with static resources read-only.
+Cookie scope remains constrained; Google account cookies may use their
+normal google.com parent domain, static hosts receive no cookies.
+The existing native operator handles sign-in, consent and challenge UI.
+No automated challenge solving, external account authentication, or
+unrestricted browser egress is introduced. On verification or revocation
+the host removes provider CONNECT routes (including active relays) and
+the worker seals submissions and denies provider traffic before returning
+the original authenticated primary-site context to the sandbox.
+This is a candidate profile, not proven compatibility with Google's live
+login endpoints. Reload the original page after approval if its public
+read-only preparation blocked scripts. Any additional provider route
+requires a reviewed versioned scope, never silent expansion.

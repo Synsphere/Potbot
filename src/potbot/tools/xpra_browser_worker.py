@@ -313,7 +313,10 @@ def validate_command(
             else {"op", "approval", "retain_reads"}
         )
         if (
-            set(data) != expected
+            not (
+                set(data) == expected
+                or (op == "auth.transport.enable" and set(data) == expected | {"identity_provider"})
+            )
             or not isinstance(data["approval"], str)
             or not re.fullmatch(r"[0-9a-f]{32}", data["approval"])
         ):
@@ -326,6 +329,7 @@ def validate_command(
                 post_paths=tuple(data["post_paths"]),
                 max_posts=data["max_posts"],
                 expires_unix=data["expires_unix"],
+                identity_provider=data.get("identity_provider"),
             )
         elif type(data["retain_reads"]) is not bool:
             raise ValueError("invalid private transport close")
@@ -934,6 +938,7 @@ class BrowserWorker:
                 post_paths=tuple(data["post_paths"]),
                 max_posts=data["max_posts"],
                 expires_unix=data["expires_unix"],
+                identity_provider=data.get("identity_provider"),
             )
             self._private_transport = (data["approval"], policy, data["read_after_sign_in"])
             try:
@@ -960,6 +965,16 @@ class BrowserWorker:
             and self._private_transport_state in {"active", "read_only"}
         ):
             active[1].seal_posts()
+            if active[1].identity_provider and self.context is not None:
+                # Provider documents must not remain visible after the owner
+                # handoff. Same-origin relying-party windows stay open.
+                for page in tuple(self.context.pages):
+                    if (
+                        page is not self.page
+                        and _safe_url(page.url).startswith("https://")
+                        and _login_origin(page.url, document=True) != active[1].origin
+                    ):
+                        await page.close()
             self._private_transport_state = "read_only"
             return {"status": "read_only"}
         active[1].revoke()

@@ -133,6 +133,7 @@ class BrowserConnectGateway:
             ):
                 raise ValueError()
             ip = self.policy.resolve(authority, resolver=self.resolver)
+            host = authority.split(":", 1)[0]
         except PermissionError:
             client.sendall(
                 b"HTTP/1.1 407 Proxy Authentication Required\r\nConnection: close\r\n\r\n"
@@ -141,7 +142,7 @@ class BrowserConnectGateway:
         except (ValueError, UnicodeError, ScopeDeniedError, InvalidInputError):
             client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
             return
-        if self.expired:
+        if self.expired or host not in self.policy.hosts:
             client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
             return
         try:
@@ -150,7 +151,7 @@ class BrowserConnectGateway:
             client.sendall(b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n")
             return
         with upstream:
-            if self.expired:
+            if self.expired or host not in self.policy.hosts:
                 client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
                 return
             client.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
@@ -163,10 +164,10 @@ class BrowserConnectGateway:
                 deadline = min(deadline, self.deadline)
             for sock in sockets:
                 sock.setblocking(False)
-            while time.monotonic() < deadline and not self.expired:
+            while time.monotonic() < deadline and not self.expired and host in self.policy.hosts:
                 readable, _, _ = select.select(sockets, [], [], 0.5)
                 for source in readable:
-                    if self.expired:
+                    if self.expired or host not in self.policy.hosts:
                         return
                     chunk = source.recv(16384)
                     if not chunk:

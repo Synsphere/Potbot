@@ -371,6 +371,56 @@ _PRIVATE_HEADERS = 16 * 1024
 _PRIVATE_TYPES = {"application/x-www-form-urlencoded", "application/json"}
 
 
+# Versioned, opt-in transaction profile; no wildcard DNS or provider API access.
+GOOGLE_SIGNIN_PROFILE = "google-v1"
+GOOGLE_PROVIDER_POST_BUDGET = 24
+GOOGLE_PROVIDER_HOSTS = (
+    "accounts.google.com",
+    "www.gstatic.com",
+    "ssl.gstatic.com",
+    "www.google.com",
+    "recaptcha.google.com",
+)
+_GOOGLE_ACCOUNT_PATHS = (
+    "/o/oauth2/",
+    "/signin/",
+    "/v3/signin/",
+    "/v2/signin/",
+    "/gsi/",
+    "/_/signin/",
+    "/_/AccountsSignInUi/",
+)
+_GOOGLE_ACCOUNT_EXACT = {
+    "/ServiceLogin",
+    "/AccountChooser",
+    "/CheckCookie",
+    "/InteractiveLogin",
+    "/signin",
+}
+_GOOGLE_STATIC = {"www.gstatic.com", "ssl.gstatic.com"}
+_GOOGLE_CHALLENGE = {"www.google.com", "recaptcha.google.com"}
+
+
+def _google_route(host: str, path: str, method: str) -> str | None:
+    # Never accept encoded or dot-segment path aliases in provider scope.
+    if "%" in path or "\\" in path or any(p in {".", ".."} for p in path.split("/")):
+        return None
+    if host == "accounts.google.com":
+        if path in _GOOGLE_ACCOUNT_EXACT or path.startswith(_GOOGLE_ACCOUNT_PATHS):
+            return "identity"
+    elif host in _GOOGLE_STATIC:
+        if method in {"GET", "HEAD"} and path.startswith(
+            ("/accounts/", "/_/mss/", "/recaptcha/", "/gsi/")
+        ):
+            return "static"
+    elif host in _GOOGLE_CHALLENGE and path.startswith("/recaptcha/"):
+        if method in {"GET", "HEAD"} or path.startswith(
+            ("/recaptcha/api2/", "/recaptcha/enterprise/")
+        ):
+            return "challenge"
+    return None
+
+
 class AuthenticatedHTTPSPolicy:
     """Bounded host-issued private session authority; not a public host approval.
 
@@ -387,11 +437,14 @@ class AuthenticatedHTTPSPolicy:
         expires_unix: float,
         max_posts: int,
         clock: Callable[[], float] = time.time,
+        identity_provider: str | None = None,
     ) -> None:
         host, target = checked_target(origin, "GET")
         if (
             origin != "https://" + host
             or target != "/"
+            or identity_provider not in (None, GOOGLE_SIGNIN_PROFILE)
+            or (identity_provider is not None and host in GOOGLE_PROVIDER_HOSTS)
             or type(post_paths) is not tuple
             or len(post_paths) > 16
             or len(set(post_paths)) != len(post_paths)
@@ -417,7 +470,9 @@ class AuthenticatedHTTPSPolicy:
                 raise EgressDenied("invalid private HTTPS POST path")
         self.origin, self.host, self.post_paths = origin, host, frozenset(post_paths)
         self.expires_unix, self._clock = expires_unix, clock
-        self._posts, self._redirects = max_posts, 8
+        self.identity_provider = identity_provider
+        self._provider_posts = GOOGLE_PROVIDER_POST_BUDGET if identity_provider else 0
+        self._posts, self._redirects = max_posts, 16 if identity_provider else 8
         self._lock = threading.Lock()
         self._revoked = False
         self._post_sealed = False
@@ -425,7 +480,7 @@ class AuthenticatedHTTPSPolicy:
     def seal_posts(self) -> None:
         """Irreversibly close form submissions while retaining scoped reads."""
         with self._lock:
-            self._posts = 0
+            self._posts = self._provider_posts = 0
             self._post_sealed = True
 
     def revoke(self) -> None:
@@ -434,27 +489,105 @@ class AuthenticatedHTTPSPolicy:
 
     def target(self, url: str, method: str) -> tuple[str, str]:
         host, path = checked_target(url, "GET")
+        provider = host != self.host
         if (
-            host != self.host
-            or method not in {"GET", "HEAD", "POST"}
-            or (method == "POST" and urlsplit(url).path not in self.post_paths)
+            method not in {"GET", "HEAD", "POST"}
+            or (
+                provider
+                and (
+                    self.identity_provider != GOOGLE_SIGNIN_PROFILE
+                    or _google_route(host, urlsplit(url).path, method) is None
+                )
+            )
+            or (not provider and method == "POST" and urlsplit(url).path not in self.post_paths)
         ):
             raise EgressDenied("private HTTPS request outside approved scope")
         with self._lock:
             if (
                 self._revoked
                 or self._clock() >= self.expires_unix
-                or (method == "POST" and self._post_sealed)
+                or ((method == "POST" or provider) and self._post_sealed)
             ):
                 raise EgressDenied("private HTTPS authority expired, sealed or revoked")
         return host, path
 
-    def consume_post(self) -> None:
+    def consume_post(self, url: str | None = None) -> None:
+        provider = False
+        if url is not None:
+            host, _ = self.target(url, "POST")
+            provider = host != self.host
         with self._lock:
-            if self._revoked or self._clock() >= self.expires_unix or self._posts <= 0:
+            available = self._provider_posts if provider else self._posts
+            if (
+                self._revoked
+                or self._post_sealed
+                or self._clock() >= self.expires_unix
+                or available <= 0
+            ):
                 raise EgressDenied("private HTTPS form budget unavailable")
-            # No automatic replay, including on TLS/HTTP uncertainty.
-            self._posts -= 1
+            # Separate budgets; no automatic replay, including on TLS uncertainty.
+            if provider:
+                self._provider_posts -= 1
+            else:
+                self._posts -= 1
+
+    def origin_for(self, url: str) -> str:
+        host, _ = checked_target(url, "GET")
+        if host == self.host:
+            return self.origin
+        if self.identity_provider == GOOGLE_SIGNIN_PROFILE and host in GOOGLE_PROVIDER_HOSTS:
+            with self._lock:
+                if (
+                    not self._revoked
+                    and not self._post_sealed
+                    and self._clock() < self.expires_unix
+                ):
+                    return "https://" + host
+        raise EgressDenied("private HTTPS origin outside approved transaction")
+
+    def allows_frame(self, url: str, frame: Any, *, navigation: bool) -> bool:
+        # The original context check is performed by the route handler.
+        if frame is frame.page.main_frame:
+            return (
+                not navigation
+                or self.identity_provider is None
+                or urlsplit(url).hostname not in _GOOGLE_STATIC
+            )
+        if self.identity_provider != GOOGLE_SIGNIN_PROFILE:
+            return False
+        host = urlsplit(url).hostname or ""
+        kind = _google_route(host, urlsplit(url).path, "GET")
+        # Only declared GIS or CAPTCHA frames and their admitted resources.
+        if navigation and not (
+            kind == "challenge"
+            or (host == "accounts.google.com" and urlsplit(url).path.startswith("/gsi/"))
+        ):
+            return False
+        if not navigation:
+            frame_host = urlsplit(frame.url).hostname or ""
+            frame_kind = _google_route(frame_host, urlsplit(frame.url).path, "GET")
+            if frame_kind not in {"challenge", "identity"} or kind is None:
+                return False
+        try:
+            return self.origin_for(frame.page.main_frame.url) in {
+                self.origin,
+                "https://accounts.google.com",
+            }
+        except EgressDenied:
+            return False
+
+    def cookie_domain_allowed(self, host: str, domain: str) -> bool:
+        return domain == host or (
+            self.identity_provider == GOOGLE_SIGNIN_PROFILE
+            and host
+            in {
+                "accounts.google.com",
+                "www.google.com",
+                "recaptcha.google.com",
+                "search.google.com",
+            }
+            and domain == "google.com"
+        )
 
     def redirect(self, url: str, location: str) -> str:
         target = urljoin(url, location)
@@ -467,7 +600,12 @@ class AuthenticatedHTTPSPolicy:
 
 
 def _private_request_headers(
-    policy: AuthenticatedHTTPSPolicy, method: str, headers: dict[str, str], body: bytes
+    policy: AuthenticatedHTTPSPolicy,
+    method: str,
+    headers: dict[str, str],
+    body: bytes,
+    *,
+    url: str | None = None,
 ) -> dict[str, str]:
     if (
         type(body) is not bytes
@@ -476,6 +614,7 @@ def _private_request_headers(
         or type(headers) is not dict
     ):
         raise EgressDenied("private HTTPS request body denied")
+    destination = policy.origin_for(url or policy.origin)
     result: dict[str, str] = {}
     for name, value in headers.items():
         if not isinstance(name, str) or not isinstance(value, str):
@@ -489,17 +628,28 @@ def _private_request_headers(
             or any(ord(c) < 32 or ord(c) == 127 for c in value)
         ):
             raise EgressDenied("unsafe private HTTPS request header")
-        if lower == "origin" and value != policy.origin:
+        if lower == "origin" and policy.origin_for(value) != value:
             raise EgressDenied("private HTTPS submission origin denied")
         if lower == "referer":
-            policy.target(value, "GET")
-            # Do not pass identity provider state or query strings in Referer.
-            value = policy.origin + "/"
+            # Never pass OAuth state, code or query strings in Referer.
+            value = policy.origin_for(value) + "/"
+        if (
+            lower == "cookie"
+            and policy.identity_provider
+            and urlsplit(destination).hostname in _GOOGLE_STATIC
+        ):
+            continue
         result[lower] = value
     if sum(len(k) + len(v) for k, v in result.items()) > _PRIVATE_HEADERS:
         raise EgressDenied("private HTTPS request headers too large")
+    allowed_origins = {destination}
+    if policy.identity_provider == GOOGLE_SIGNIN_PROFILE and url is not None:
+        if destination == "https://accounts.google.com" and urlsplit(url).path.startswith("/gsi/"):
+            allowed_origins.add(policy.origin)
+        elif destination == policy.origin and urlsplit(url).path in policy.post_paths:
+            allowed_origins.add("https://accounts.google.com")
     if method == "POST" and (
-        result.get("origin") != policy.origin
+        result.get("origin") not in allowed_origins
         or result.get("content-type", "").split(";", 1)[0].strip().lower() not in _PRIVATE_TYPES
     ):
         raise EgressDenied("private HTTPS POST must be an approved same-origin form")
@@ -524,7 +674,7 @@ def fetch_authenticated_https(
     Cookies are generated/consumed by Chromium's normal cookie machinery.
     """
     host, target = policy.target(url, method)
-    selected = _private_request_headers(policy, method, headers, body)
+    selected = _private_request_headers(policy, method, headers, body, url=url)
     if (
         socket_path != "/home/.tmp/.potbot-connect/egress.sock"
         or not isinstance(token, str)
@@ -548,7 +698,7 @@ def fetch_authenticated_https(
             secure.settimeout(CONNECT_SECONDS)
             policy.target(url, method)
             if method == "POST":
-                policy.consume_post()
+                policy.consume_post(url)
             wire = [
                 f"{method} {target} HTTP/1.1",
                 f"Host: {host}",
@@ -581,9 +731,13 @@ def fetch_authenticated_https(
                         # Restrict cookie Domain to this exact admitted host.
                         # Explicit parent-domain credentials need a separate
                         # future shared-account scope, never automatic widening.
+                        if policy.identity_provider and host in _GOOGLE_STATIC:
+                            continue
                         for attr in value.split(";")[1:]:
                             name, _, domain = attr.strip().partition("=")
-                            if name.lower() == "domain" and domain.lstrip(".").lower() != host:
+                            if name.lower() == "domain" and not policy.cookie_domain_allowed(
+                                host, domain.lstrip(".").lower()
+                            ):
                                 raise EgressDenied("private cookie domain outside approved host")
                         cookies.append(value)
                     elif lower in result:
@@ -616,8 +770,8 @@ async def install_authenticated_https_routes(
     """Install only in an independently authorized private browser context.
 
     Public install_https_routes is unchanged. This private handler never
-    continues a direct browser request. Only top-level same-origin redirects
-    are supported: a fresh 200 document applies cookies, then initiates a
+    continues a direct browser request. Only admitted navigation redirects
+    are supported (same-origin by default, provider scope when explicitly approved): a fresh 200 document applies cookies, then initiates a
     new GET via an inert meta refresh, rather than forwarding a 3xx which
     could bypass Playwright interception. 307/308 are always refused.
     """
@@ -665,9 +819,9 @@ async def install_authenticated_https_routes(
                 return
             page = frame.page
             if (
-                frame is not page.main_frame
-                or page.context is not context
+                page.context is not context
                 or (bound_page is not None and page is not bound_page)
+                or not policy.allows_frame(req.url, frame, navigation=req.is_navigation_request())
             ):
                 raise EgressDenied("private HTTPS requires top-level document scope")
             headers = await req.all_headers()
