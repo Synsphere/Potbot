@@ -1,0 +1,66 @@
+"""Host-issued, short-lived proof of a confirmed exact browser approval."""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import re
+import time
+from uuid import UUID
+
+from potbot.domain.errors import ScopeDeniedError
+
+APPROVAL_KEY_ENV = "POTBOT_XPRA_APPROVAL_KEY"
+
+
+def _message(workspace: UUID, approval_id: str, revision: int, decision: str, issued: int) -> bytes:
+    if (
+        not isinstance(workspace, UUID)
+        or not isinstance(approval_id, str)
+        or not re.fullmatch(r"[a-f0-9]{32}", approval_id)
+        or type(revision) is not int
+        or not 0 <= revision <= 2**31 - 1
+        or decision not in ("approve", "decline")
+        or type(issued) is not int
+        or not 0 <= issued <= 2**53 - 1
+    ):
+        raise ScopeDeniedError("Invalid approval proof binding")
+    return f"potbot-browser-approval/v1|{workspace}|{approval_id}|{revision}|{decision}|{issued}".encode(
+        "ascii"
+    )
+
+
+def sign_browser_approval(
+    key: str | None, workspace: UUID, approval_id: str, revision: int, decision: str, issued: int
+) -> str:
+    if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", key):
+        raise ScopeDeniedError("Browser approval signing unavailable")
+    return hmac.new(
+        key.encode("ascii"),
+        _message(workspace, approval_id, revision, decision, issued),
+        hashlib.sha256,
+    ).hexdigest()
+
+
+def verify_browser_approval(
+    key: str | None,
+    workspace: UUID,
+    approval_id: str,
+    revision: int,
+    decision: str,
+    issued: int,
+    proof: str,
+    *,
+    now: int | None = None,
+) -> None:
+    current = int(time.time()) if now is None else now
+    if (
+        type(issued) is not int
+        or not current - 30 <= issued <= current + 3
+        or not isinstance(proof, str)
+        or not re.fullmatch(r"[a-f0-9]{64}", proof)
+    ):
+        raise ScopeDeniedError("Browser approval proof expired or malformed")
+    expected = sign_browser_approval(key, workspace, approval_id, revision, decision, issued)
+    if not hmac.compare_digest(expected, proof):
+        raise ScopeDeniedError("Browser approval proof does not match")

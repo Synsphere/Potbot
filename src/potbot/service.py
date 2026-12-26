@@ -697,12 +697,14 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     policy = config.provider_policy
     xpra_policy: Path | None = None
     xpra_token: str | None = None
+    xpra_approval_key: str | None = None
     xpra_home: Path | None = None
     pending: queue.Queue[tuple[bool, Any]] | None = None
     xpra_remote_command: tuple[str, ...] | None = None
     xpra_remote_environment: dict[str, str] | None = None
     if config.frontend_enabled:
         xpra_token = secrets.token_urlsafe(48)
+        xpra_approval_key = secrets.token_urlsafe(48)
         if os.name == "nt" and config.operator_manifest is None:
             # Home's Windows API and hosted jobs do not use the WSL operator.
             # Admit the bridge only after its signed preparation succeeds.
@@ -825,6 +827,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         commands["frontend"] = _service_command()[:2] + ["potbot.frontend_worker"]
     children: dict[str, subprocess.Popen[str]] = {}
     env = dict(os.environ)
+    env.pop("POTBOT_XPRA_APPROVAL_KEY", None)
     home_browser_grant = env.pop("POTBOT_HOME_BROWSER_GRANT_PATH", None)
     home_browser_artifacts = env.pop("POTBOT_HOME_BROWSER_ARTIFACT_ROOT", None)
     if (home_browser_grant is None) != (home_browser_artifacts is None):
@@ -924,11 +927,20 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     if xpra_token is not None:
         from potbot.core_runtime import frontend_bridge_environment
 
+        assert xpra_approval_key is not None
+        child_envs["api"] = {
+            **child_envs.get("api", env),
+            "POTBOT_XPRA_APPROVAL_KEY": xpra_approval_key,
+        }
         if xpra_remote_environment is not None:
-            child_envs["xpra"] = xpra_remote_environment
+            child_envs["xpra"] = {
+                **xpra_remote_environment,
+                "POTBOT_XPRA_APPROVAL_KEY": xpra_approval_key,
+            }
         elif pending is None:
             xpra_env = dict(env)
             xpra_env["POTBOT_XPRA_BRIDGE_TOKEN"] = xpra_token
+            xpra_env["POTBOT_XPRA_APPROVAL_KEY"] = xpra_approval_key
             xpra_env["POTBOT_GUI_AUDIT_REQUIRED"] = "1"
             child_envs["xpra"] = xpra_env
         if home_browser_grant is not None and home_browser_artifacts is not None:
@@ -972,7 +984,11 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
                 lease.check_stop()
                 if succeeded:
                     commands["xpra"] = list(prepared.command)
-                    child_envs["xpra"] = prepared.environment
+                    assert xpra_approval_key is not None
+                    child_envs["xpra"] = {
+                        **prepared.environment,
+                        "POTBOT_XPRA_APPROVAL_KEY": xpra_approval_key,
+                    }
                 else:
                     xpra_stage = "wsl-preparation-failed"
                     xpra_blocked = True

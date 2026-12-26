@@ -532,3 +532,48 @@ def test_combined_configuration_body_limit_applies_before_service_or_vault_write
     )
     assert rejected.status_code == 403
     assert credentials.store.items == {"api.setup_token": SETUP}
+
+
+def test_browser_approval_host_proof_requires_setup_and_exact_workspace(monkeypatch):
+    from potbot.tools.browser_approval_proof import APPROVAL_KEY_ENV, verify_browser_approval
+
+    key = "A" * 64
+    monkeypatch.setenv(APPROVAL_KEY_ENV, key)
+    client, _, _, calls = setup_app()
+    path = "/v1/ui/setup/browser-approval-proof"
+    body = {"id": "1" * 32, "decision": "approve", "revision": 0, "confirm": True}
+    for supplied in (headers(admin=False), headers(origin=False), headers(workspace=False)):
+        assert client.post(path, headers=supplied, json=body).status_code == 403
+    assert client.post(path, headers=headers(), json={**body, "confirm": False}).status_code == 403
+    result = client.post(path, headers=headers(), json=body)
+    assert result.status_code == 200
+    data = result.json()
+    assert set(data) == {"workspaceId", "issued", "proof"}
+    assert SETUP not in result.text and key not in result.text
+    workspace = calls[-1].workspace_id
+    assert data["workspaceId"] == str(workspace)
+    verify_browser_approval(key, workspace, body["id"], 0, "approve", data["issued"], data["proof"])
+    for bad in [
+        (uuid4(), body["id"], 0, "approve"),
+        (workspace, "2" * 32, 0, "approve"),
+        (workspace, body["id"], 1, "approve"),
+        (workspace, body["id"], 0, "decline"),
+    ]:
+        with pytest.raises(ScopeDeniedError):
+            verify_browser_approval(key, *bad, data["issued"], data["proof"])
+    with pytest.raises(ScopeDeniedError):
+        verify_browser_approval(
+            key,
+            workspace,
+            body["id"],
+            0,
+            "approve",
+            data["issued"],
+            data["proof"],
+            now=data["issued"] + 31,
+        )
+    monkeypatch.setenv(APPROVAL_KEY_ENV, "B" * 64)
+    with pytest.raises(ScopeDeniedError):
+        verify_browser_approval(
+            "B" * 64, workspace, body["id"], 0, "approve", data["issued"], data["proof"]
+        )

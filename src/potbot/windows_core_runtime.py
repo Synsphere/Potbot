@@ -983,6 +983,10 @@ def _run_owned_core(
         with _windows_database_connection(manager, custody_environment, application_dsn) as dsn:
             environment = _wsl_environment(custody_environment, token, dsn)
             _probe_wsl_database(manager, python, environment)
+            approval_key = os.environ.get("POTBOT_XPRA_APPROVAL_KEY")
+            if approval_key:
+                environment["POTBOT_XPRA_APPROVAL_KEY"] = approval_key
+                environment["WSLENV"] += ":POTBOT_XPRA_APPROVAL_KEY/u"
             print("POTBOT_CORE_STAGE=wsl-launch", flush=True)
             process = subprocess.Popen(
                 manager.command(

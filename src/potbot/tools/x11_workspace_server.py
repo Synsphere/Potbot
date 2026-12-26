@@ -389,6 +389,7 @@ def create_app(
     *,
     lifespan: Callable[[FastAPI], AbstractAsyncContextManager[None]] | None = None,
     home_browser_authorize: Callable[[str | None], None] | None = None,
+    browser_approval_key: str | None = None,
 ) -> FastAPI:
     """Private HTTP admission and one-use WebSocket relay to Xpra over AF_UNIX."""
     if not isinstance(token, str) or len(token) < 32 or "\n" in token:
@@ -572,23 +573,23 @@ def create_app(
         authenticate(authorization)
         if (
             apps is None
-            or home_browser_authorize is None
+            or browser_approval_key is None
             or request.query_params
             or request.headers.get("origin") not in allowed_origins
             or not all(
                 len(request.headers.getlist(k)) == 1
-                for k in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+                for k in (
+                    "authorization",
+                    "origin",
+                    "x-potbot-approval-time",
+                    "x-potbot-approval-proof",
+                    "content-type",
+                )
             )
             or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
             or not re.fullmatch(r"[a-f0-9]{32}", approval_id)
         ):
             raise HTTPException(403, "Explicit operator approval required")
-        try:
-            await asyncio.to_thread(
-                home_browser_authorize, request.headers.get("x-potbot-setup-token")
-            )
-        except DomainError:
-            raise HTTPException(403, "Operator setup permission required") from None
         body = bytearray()
         async for chunk in request.stream():
             body.extend(chunk)
@@ -610,6 +611,20 @@ def create_app(
                 or data["decision"] not in ("approve", "decline")
             ):
                 raise ValueError()
+            from potbot.tools.browser_approval_proof import verify_browser_approval
+
+            try:
+                verify_browser_approval(
+                    browser_approval_key,
+                    server.workspace_id,
+                    approval_id,
+                    data["revision"],
+                    data["decision"],
+                    int(request.headers["x-potbot-approval-time"]),
+                    request.headers["x-potbot-approval-proof"],
+                )
+            except (ValueError, DomainError):
+                raise HTTPException(403, "Host approval proof invalid") from None
             result = await asyncio.to_thread(
                 apps.decide_browser_approval, approval_id, data["revision"], data["decision"]
             )
@@ -1183,6 +1198,7 @@ def main(argv: list[str] | None = None) -> int:
             operator_fence,
             lifespan=lifespan,
             home_browser_authorize=authorize_home_setup,
+            browser_approval_key=os.environ.get("POTBOT_XPRA_APPROVAL_KEY"),
         )
         http_server = uvicorn.Server(
             uvicorn.Config(

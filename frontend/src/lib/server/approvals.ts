@@ -44,13 +44,17 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   if(!validOrigin(request,operator)||new URL(request.url).search||!/^[a-f0-9]{32}$/.test(id))return safeError("Untrusted approval decision.",403);
   const config=potbotConfigForRequest(request);const bridge=config&&xpraBridgeConfigForWorkspace(config.workspaceId);
   const setup=process.env.POTBOT_UI_SETUP_TOKEN;
-  if(!bridge||!setup||!/^[!-~]{32,4096}$/.test(setup))return safeError("Operator setup permission unavailable.",503);
+  if(!config||!bridge||!setup||!/^[!-~]{32,4096}$/.test(setup))return safeError("Operator setup permission unavailable.",503);
   let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
   const data=raw as Record<string,unknown>;
   if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","decline"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
-    const r=await fetch(`${bridge.base}/v1/xpra/browser-approvals/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify(data)});
+    const grant=await upstream(config,"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
+    if(!grant.ok)return safeError("Host operator authorization refused before the decision.",grant.status===403?403:503);
+    const proof=await workbenchJSON(grant,4096) as {workspaceId?:unknown;issued?:unknown;proof?:unknown};
+    if(proof.workspaceId!==bridge.workspaceId||!Number.isSafeInteger(proof.issued)||typeof proof.proof!=="string"||!/^[a-f0-9]{64}$/.test(proof.proof))return safeError("Invalid host approval proof; no decision sent.",502);
+    const r=await fetch(`${bridge.base}/v1/xpra/browser-approvals/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Approval-Time":String(proof.issued),"X-Potbot-Approval-Proof":proof.proof,"Content-Type":"application/json"},body:JSON.stringify(data)});
     if(r.status===403)return safeError("Operator setup authorization refused before the decision. The request remains pending; check credential service health.",403);
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
     const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};const row=browserApproval(result.result);

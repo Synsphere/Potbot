@@ -1421,6 +1421,10 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
         _await_operator(operator, attachment, stopped)
         _check_core_stop(stopped)
         _core_stage("xpra-starting")
+        xpra_env = dict(env)
+        approval_key = os.environ.get("POTBOT_XPRA_APPROVAL_KEY")
+        if approval_key:
+            xpra_env["POTBOT_XPRA_APPROVAL_KEY"] = approval_key
         xpra = subprocess.Popen(
             [
                 str(python),
@@ -1440,7 +1444,7 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
                 "--xpra-binary",
                 data["xpraBinary"],
             ],
-            env=env,
+            env=xpra_env,
             stdin=subprocess.DEVNULL,
         )
         _await_xpra(xpra, workspace, token, stopped)

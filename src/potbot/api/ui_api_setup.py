@@ -14,7 +14,9 @@ from __future__ import annotations
 import asyncio
 import hmac
 import json
+import os
 import threading
+import time
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
@@ -423,6 +425,32 @@ def register_api_setup_routes(
 
     def response(value: dict[str, Any]) -> JSONResponse:
         return JSONResponse(value, headers=_HEADERS)
+
+    @app.post("/v1/ui/setup/browser-approval-proof")
+    async def browser_approval_proof(request: Request) -> JSONResponse:
+        from potbot.tools.browser_approval_proof import APPROVAL_KEY_ENV, sign_browser_approval
+
+        if any(
+            len(request.headers.getlist(name)) != 1
+            for name in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+        ):
+            raise ScopeDeniedError("Explicit operator approval required")
+        identity = actor(request, mutating=True)
+        body = await _document(request, max_bytes=1024)
+        if set(body) != {"id", "decision", "revision", "confirm"} or body["confirm"] is not True:
+            raise ScopeDeniedError("Explicit exact approval required")
+        issued = int(time.time())
+        proof = sign_browser_approval(
+            os.environ.get(APPROVAL_KEY_ENV),
+            identity.workspace_id,
+            body["id"],
+            body["revision"],
+            body["decision"],
+            issued,
+        )
+        return response(
+            {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
+        )
 
     @app.get("/v1/ui/setup/apis")
     async def list_apis(request: Request) -> JSONResponse:
