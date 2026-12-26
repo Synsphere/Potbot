@@ -25,12 +25,26 @@ class FakeApps:
     def __init__(self, wid, agent, session, path):
         self.workspace_id, self.agent, self.session, self.path = wid, agent, session, path
         self.agent_displays = object()
+        self.active_viewers = {}
         self.running = True
 
     def agent_stream_socket(self, agent, session):
         if agent != self.agent or session != self.session or not self.running:
             raise ScopeDeniedError("not this agent browser")
         return self.path
+
+    def register_agent_stream(self, agent, session):
+        self.agent_stream_socket(agent, session)
+        viewer = uuid4()
+        self.active_viewers[viewer] = session
+        return viewer
+
+    def agent_stream_live(self, session, viewer):
+        return self.active_viewers.get(viewer) == session
+
+    def close_agent_stream(self, session, viewer):
+        if self.active_viewers.get(viewer) == session:
+            del self.active_viewers[viewer]
 
     def agent_display_inventory(self):
         return [

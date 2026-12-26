@@ -78,6 +78,8 @@ class BrowserSessionCoordinator:
         self._max = maximum
         self._lock = threading.RLock()
         self._slots: dict[str, _State] = {}
+        self._views: dict[str, set[UUID]] = {}
+        self._view_changed = threading.Condition(self._lock)
         self._generation: dict[str, int] = {}
         # Remember the authenticated holder after a voluntary release. A live
         # Chromium profile can contain its cookies, DOM and browsing history.
@@ -236,6 +238,54 @@ class BrowserSessionCoordinator:
                 if self._clock() >= state.lease.expires_at:
                     state.fenced = True
 
+    def ordinary_view_allowed(self, session: str) -> bool:
+        self._session(session)
+        with self._lock:
+            state = self._slots.get(session)
+            if state is None:
+                return True
+            return (
+                state.private_sign_in is None
+                and not state.fenced
+                and self._clock() < state.lease.expires_at
+            )
+
+    def open_ordinary_view(self, session: str) -> UUID:
+        """Register a relay before connecting its upstream socket."""
+        with self._view_changed:
+            if not self.ordinary_view_allowed(session):
+                raise ScopeDeniedError("ordinary Xpra viewing is paused")
+            if sum(len(views) for views in self._views.values()) >= 128:
+                raise ScopeDeniedError("ordinary Xpra viewer capacity reached")
+            identifier = uuid4()
+            self._views.setdefault(session, set()).add(identifier)
+            return identifier
+
+    def ordinary_view_live(self, session: str, viewer: UUID) -> bool:
+        with self._lock:
+            return viewer in self._views.get(session, set()) and self.ordinary_view_allowed(session)
+
+    def close_ordinary_view(self, session: str, viewer: UUID) -> None:
+        """Called only by trusted relay after both transports have closed."""
+        with self._view_changed:
+            viewers = self._views.get(session)
+            if viewers is not None:
+                viewers.discard(viewer)
+                if not viewers:
+                    self._views.pop(session)
+            self._view_changed.notify_all()
+
+    def wait_private_views_drained(self, session: str, handoff: UUID, *, seconds: float = 12) -> None:
+        """Do not start credentials UI while any prior ordinary viewer may see it."""
+        with self._view_changed:
+            if not self._view_changed.wait_for(lambda: not self._views.get(session), timeout=seconds):
+                raise ScopeDeniedError("ordinary Xpra viewers have not confirmed closure")
+            state = self._slots.get(session)
+            if state is None:
+                raise ScopeDeniedError("private sign-in browser retired")
+            self._live(state)
+            self._require_private(state, handoff)
+
     def begin_private_sign_in(
         self,
         session: str,
@@ -298,8 +348,8 @@ class BrowserSessionCoordinator:
         with self._lock:
             state = self._require(session, token, "agent", agent_id)
             self._require_private(state, handoff)
-            if state.inflight:
-                raise ScopeDeniedError("private sign-in command already in flight")
+            if state.inflight or self._views.get(session):
+                raise ScopeDeniedError("private sign-in awaits ordinary viewer closure")
             state.inflight = 1
             lease = state.lease
         try:
@@ -335,6 +385,7 @@ class BrowserSessionCoordinator:
                 return (
                     isinstance(grant, LoginGrant)
                     and pending.generation == state.lease.generation
+                    and not self._views.get(session)
                     and time.time() < grant.expires_unix
                     and exact_origin(current_origin, document=True) == grant.origin
                     and pending.still_granted() is True
@@ -439,3 +490,5 @@ class BrowserSessionCoordinator:
                 raise StateMismatchError("browser command remains in flight")
             self._slots.pop(session, None)
             self._last_holder.pop(session, None)
+            self._views.pop(session, None)
+            self._view_changed.notify_all()

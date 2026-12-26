@@ -88,5 +88,36 @@ class PrivateSignInTest(unittest.TestCase):
         self.assertFalse(self.allowed())
 
 
+    def test_ordinary_viewers_must_drain_before_private_rpc(self):
+        # New session: register an already-open ordinary relay before the
+        # private grant is requested, as well as an unrelated session viewer.
+        session = "b" * 32
+        original = self.c.reserve(session, owner_kind="agent", owner_id=self.agent)
+        viewer = self.c.open_ordinary_view(session)
+        other = self.c.open_ordinary_view("c" * 32)
+        from dataclasses import replace
+        grant = replace(self.grant, session=session, grant_id=uuid4())
+        handoff = self.c.begin_private_sign_in(
+            session, original.token, agent_id=self.agent, grant=grant,
+            still_granted=lambda: True,
+        )
+        self.assertFalse(self.c.ordinary_view_live(session, viewer))
+        self.assertTrue(self.c.ordinary_view_live("c" * 32, other))
+        with self.assertRaises(ScopeDeniedError):
+            self.c.open_ordinary_view(session)
+        with self.assertRaises(ScopeDeniedError):
+            self.c.wait_private_views_drained(session, handoff, seconds=0)
+        with self.assertRaises(ScopeDeniedError):
+            with self.c.private_operation(session, original.token, handoff, agent_id=self.agent):
+                self.fail("private RPC started before viewer closure")
+        self.c.close_ordinary_view(session, uuid4())
+        with self.assertRaises(ScopeDeniedError):
+            self.c.wait_private_views_drained(session, handoff, seconds=0)
+        self.c.close_ordinary_view(session, viewer)
+        self.c.wait_private_views_drained(session, handoff, seconds=0)
+        with self.c.private_operation(session, original.token, handoff, agent_id=self.agent):
+            pass
+
+
 if __name__ == "__main__":
     unittest.main()

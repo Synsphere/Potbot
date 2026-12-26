@@ -1203,10 +1203,14 @@ class XpraApplicationSupervisor:
                 or self._guard.fenced or self._stop.is_set() or self.browser_leases is None
             ):
                 raise ScopeDeniedError("private sign-in requires a live reserved agent browser")
-            return self.browser_leases.begin_private_sign_in(
+            handoff = self.browser_leases.begin_private_sign_in(
                 identifier, lease_token, agent_id=agent_id, grant=grant,
                 still_granted=still_granted,
             )
+        # Relay cleanup may need the supervisor lock. Wait outside it; the
+        # coordinator already rejects all new ordinary viewers and commands.
+        self.browser_leases.wait_private_views_drained(identifier, handoff)
+        return handoff
 
     def browser_login_command(
         self,
@@ -1430,6 +1434,7 @@ class XpraApplicationSupervisor:
                     or app.recipe.kind != "controlled-browser"
                     or app.process.poll() is not None
                     or app.indeterminate
+                    or not self.browser_leases.ordinary_view_allowed(app.id)
                 ):
                     continue
                 # A failed display-health check must not appear as a live view.
@@ -1467,9 +1472,25 @@ class XpraApplicationSupervisor:
                 or app.process.poll() is not None
                 or self._guard is None
                 or self._guard.fenced
+                or not self.browser_leases.ordinary_view_allowed(identifier)
             ):
                 raise ScopeDeniedError("agent display/session binding is not live")
             return self.agent_displays.protocol_socket(agent_id)
+
+    def register_agent_stream(self, agent_id: UUID, identifier: str) -> UUID:
+        """Host relay only; register before the actual Unix socket connection."""
+        with self._lock:
+            self.agent_stream_socket(agent_id, identifier)
+            return self.browser_leases.open_ordinary_view(identifier)
+
+    def agent_stream_live(self, identifier: str, viewer: UUID) -> bool:
+        return self.browser_leases is not None and self.browser_leases.ordinary_view_live(
+            identifier, viewer
+        )
+
+    def close_agent_stream(self, identifier: str, viewer: UUID) -> None:
+        if self.browser_leases is not None:
+            self.browser_leases.close_ordinary_view(identifier, viewer)
 
     def agent_sessions(self, agent_id: UUID) -> list[dict[str, Any]]:
         """Host-only reattachment inventory; no model or public HTTP exposure."""

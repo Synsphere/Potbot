@@ -30,7 +30,7 @@ import websockets
 from fastapi import FastAPI, Header, HTTPException, Request, WebSocket
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
-from starlette.websockets import WebSocketDisconnect
+from starlette.websockets import WebSocketDisconnect, WebSocketState
 from websockets.exceptions import InvalidHandshake
 
 if TYPE_CHECKING:
@@ -962,6 +962,9 @@ def create_app(
         ):
             await ws.close(code=4403)
             return
+        ticket = None
+        upstream = None
+        tasks: list[asyncio.Task[Any]] = []
         try:
             ticket = await run_in_threadpool(
                 agent_streams.consume, ws.query_params.get("ticket", "")
@@ -975,65 +978,68 @@ def create_app(
                 max_queue=4,
                 compression=None,
             )
-        except (OSError, RuntimeError, TimeoutError, DomainError, InvalidHandshake):
-            await ws.close(code=4403)
-            return
-        # Recheck after the connect syscall as well as before; the pathname
-        # must not have been rebound during WebSocket handshaking.
-        if not await run_in_threadpool(agent_streams.still_live, ticket):
-            await upstream.close()
-            await ws.close(code=4403)
-            return
-        await ws.accept(subprotocol="binary" if "binary" in ws.scope["subprotocols"] else None)
+            if not await run_in_threadpool(agent_streams.still_live, ticket):
+                return
+            await ws.accept(subprotocol="binary" if "binary" in ws.scope["subprotocols"] else None)
 
-        async def native_to_agent() -> None:
-            while True:
-                message = await ws.receive()
-                if message["type"] == "websocket.disconnect":
-                    return
-                data = message.get("bytes")
-                if not isinstance(data, bytes) or len(data) > 8 * 1024 * 1024:
-                    return
-                await upstream.send(data)
+            async def native_to_agent() -> None:
+                while True:
+                    message = await ws.receive()
+                    if message["type"] == "websocket.disconnect":
+                        return
+                    data = message.get("bytes")
+                    if not isinstance(data, bytes) or len(data) > 8 * 1024 * 1024:
+                        return
+                    await upstream.send(data)
 
-        async def agent_to_native() -> None:
-            async for packet in upstream:
-                if not isinstance(packet, bytes) or len(packet) > 8 * 1024 * 1024:
-                    return
-                await ws.send_bytes(packet)
+            async def agent_to_native() -> None:
+                async for packet in upstream:
+                    if not isinstance(packet, bytes) or len(packet) > 8 * 1024 * 1024:
+                        return
+                    await ws.send_bytes(packet)
 
-        async def check_owner() -> None:
-            # Tickets expire after admission; active relays also stop on agent
-            # process retirement, private socket replacement, or operator loss.
-            while True:
-                await asyncio.sleep(0.25)
-                if operator_fence is not None and not await asyncio.to_thread(
-                    operator_fence.healthy
-                ):
-                    return
-                if not await asyncio.to_thread(agent_streams.still_live, ticket):
-                    return
+            async def check_owner() -> None:
+                while True:
+                    await asyncio.sleep(0.25)
+                    if operator_fence is not None and not await asyncio.to_thread(
+                        operator_fence.healthy
+                    ):
+                        return
+                    if not await asyncio.to_thread(agent_streams.still_live, ticket):
+                        return
 
-        tasks = [
-            asyncio.create_task(native_to_agent()),
-            asyncio.create_task(agent_to_native()),
-            asyncio.create_task(check_owner()),
-        ]
-        try:
-            done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-            for task in pending:
-                task.cancel()
-            await asyncio.gather(*pending, return_exceptions=True)
-            for task in done:
-                task.exception()
-        except (WebSocketDisconnect, OSError, RuntimeError):
+            tasks = [
+                asyncio.create_task(native_to_agent()),
+                asyncio.create_task(agent_to_native()),
+                asyncio.create_task(check_owner()),
+            ]
+            await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+        except (WebSocketDisconnect, OSError, RuntimeError, TimeoutError, DomainError, InvalidHandshake):
             pass
         finally:
-            await upstream.close()
-            try:
-                await ws.close()
-            except (WebSocketDisconnect, RuntimeError):
-                pass
+            # All frame pumps must finish before either socket is acknowledged
+            # closed. Failure to prove closure leaves the viewer fence intact.
+            for task in tasks:
+                if not task.done():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            upstream_closed = upstream is None
+            if upstream is not None:
+                try:
+                    await upstream.close()
+                    await upstream.wait_closed()
+                    upstream_closed = True
+                except (OSError, RuntimeError, TimeoutError):
+                    pass
+            downstream_closed = ws.client_state == WebSocketState.DISCONNECTED
+            if not downstream_closed:
+                try:
+                    await ws.close(code=4403)
+                    downstream_closed = True
+                except (WebSocketDisconnect, RuntimeError):
+                    downstream_closed = ws.client_state == WebSocketState.DISCONNECTED
+            if ticket is not None and upstream_closed and downstream_closed:
+                await run_in_threadpool(agent_streams.release, ticket)
 
     @app.websocket("/v1/xpra/ws")
     async def websocket_bridge(ws: WebSocket) -> None:

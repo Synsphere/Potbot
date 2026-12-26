@@ -65,3 +65,16 @@ run outside the coordinator lock to avoid lock inversion with Xpra.
 The per-window human input stream and authenticated egress are still separate
 implementation and deployment milestones. No website login has been tested
 by this change.
+
+
+### View privacy barrier
+
+Ordinary agent-window streams register with the same session coordinator
+before connecting their Unix socket. A private sign-in pause prevents new
+tickets/relays, hides that session from ordinary view inventory, terminates
+existing frame relays, and waits for trusted closure acknowledgement of
+both transports before any private login RPC may start. No acknowledgement
+from a remote client can release the barrier. Timeouts preserve the fence.
+Unrelated agent windows remain available. The display itself is still
+read-only; a dedicated authenticated operator-only input stream with
+per-window origin checks remains required before collecting credentials.

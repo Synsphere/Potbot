@@ -15,7 +15,7 @@ import stat
 import threading
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -39,6 +39,7 @@ class AgentStreamBinding:
     device: int
     inode: int
     created_ns: int
+    viewer: UUID | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -151,10 +152,21 @@ class AgentXpraTicketAuthority:
             value.created_ns,
         ):
             raise ScopeDeniedError("private Xpra socket changed after ticket issuance")
-        return current
+        # Admission is atomic with the supervisor's private sign-in pause.
+        viewer = self.apps.register_agent_stream(value.agent_id, value.session_id)
+        return replace(current, viewer=viewer)
+
+    def release(self, binding: AgentStreamBinding) -> None:
+        """Trusted relay acknowledges actual closure, not a client message."""
+        if binding.viewer is not None:
+            self.apps.close_agent_stream(binding.session_id, binding.viewer)
 
     def still_live(self, binding: AgentStreamBinding) -> bool:
         try:
+            if binding.viewer is None or not self.apps.agent_stream_live(
+                binding.session_id, binding.viewer
+            ):
+                return False
             now = self._binding(binding.agent_id, binding.session_id)
             return (now.device, now.inode, now.created_ns) == (
                 binding.device,

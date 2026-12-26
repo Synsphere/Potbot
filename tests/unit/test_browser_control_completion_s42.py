@@ -29,12 +29,26 @@ class FakeApps:
     def __init__(self, workspace):
         self.workspace_id = workspace
         self.agent_displays = object()
+        self.active_viewers = {}
         self.bindings = {}
 
     def agent_stream_socket(self, agent, session):
         if (agent, session) not in self.bindings:
             raise ScopeDeniedError("session inaccessible")
         return self.bindings[agent, session]
+
+    def register_agent_stream(self, agent, session):
+        self.agent_stream_socket(agent, session)
+        viewer = uuid4()
+        self.active_viewers[viewer] = session
+        return viewer
+
+    def agent_stream_live(self, session, viewer):
+        return self.active_viewers.get(viewer) == session
+
+    def close_agent_stream(self, session, viewer):
+        if self.active_viewers.get(viewer) == session:
+            del self.active_viewers[viewer]
 
     def agent_display_inventory(self):
         return [
