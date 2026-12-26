@@ -116,3 +116,76 @@ def test_home_windows_share_stream_and_close_on_scope_loss(monkeypatch):
         host.close()
         host.deleteLater()
         app.processEvents()
+
+
+def test_private_native_hub_presents_two_independent_windows(monkeypatch):
+    import secrets
+    import time
+
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    monkeypatch.setenv("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu")
+    qt = pytest.importorskip("PySide6.QtWidgets")
+    pytest.importorskip("PySide6.QtWebEngineWidgets")
+    from potbot.desktop_remote_viewer import create_window_stream
+    from potbot.desktop_remote_viewer_server import ViewerServer
+
+    class FixtureServer(ViewerServer):
+        def __init__(self, **kwargs):
+            # Real packed hub and child-window JS, synthetic same-origin decoder
+            # only. No upstream account, private ticket, or real input.
+            kwargs["assets"].assets["xpra-html5/index.html"] = b"""<!doctype html><script>
+const channel=new URLSearchParams(location.search).get('potbot_channel');
+const sent=new Set();
+addEventListener('message',async e=>{
+ const d=e.data;if(e.source!==parent||e.origin!==location.origin||!d||
+ d.type!=='potbot:xpra-control'||d.channel!==channel||d.action!=='frame'||sent.has(d.id))return;
+ sent.add(d.id);const canvas=document.createElement('canvas');canvas.width=640;canvas.height=440;
+ const ctx=canvas.getContext('2d');ctx.fillStyle=d.id==='xwin-1'?'#ff0000':'#00ff00';ctx.fillRect(0,0,640,440);
+ const bitmap=await createImageBitmap(canvas);
+ parent.postMessage({type:'potbot:xpra',channel,action:'frame',id:d.id,generation:1,
+ sequence:1,full:true,x:0,y:0,width:640,height:440,surfaceWidth:640,surfaceHeight:440,bitmap},
+ location.origin,[bitmap]);
+});
+setTimeout(()=>{parent.postMessage({type:'potbot:xpra',channel,action:'ready'},location.origin);
+for(let i=1;i<=2;i++)parent.postMessage({type:'potbot:xpra',channel,action:'open',
+id:'xwin-'+i,generation:1,title:'Fixture '+i,width:640,height:440,x:20,y:20},location.origin)
+},400);</script>"""
+            super().__init__(**kwargs)
+
+    app = qt.QApplication.instance() or qt.QApplication([])
+    host = qt.QMainWindow()
+    host.setCentralWidget(qt.QWidget())
+    host.resize(800, 600)
+    host.show()
+    epoch = secrets.token_hex(16)
+    viewer = create_window_stream(
+        host, WORK, "Private sign-in", epoch, FixtureServer, lambda: (None, {"guiEpoch": epoch})
+    )
+    try:
+        deadline = time.monotonic() + 15
+        while len(viewer.docks) < 2 and time.monotonic() < deadline:
+            app.processEvents()
+            time.sleep(0.01)
+        assert len(viewer.docks) == 2
+        assert all(dock.isVisible() and dock.isFloating() for dock in viewer.docks.values())
+        assert len({dock.winId() for dock in viewer.docks.values()}) == 2
+        assert not viewer.pending
+        # Read only the known synthetic frame pixels, not any real browser page.
+        pixels = {}
+        expected = {"xwin-1": "[255,0,0,255]", "xwin-2": "[0,255,0,255]"}
+        deadline = time.monotonic() + 10
+        while pixels != expected and time.monotonic() < deadline:
+            for (identity, _generation), dock in viewer.docks.items():
+                dock.view.page().runJavaScript(
+                    "JSON.stringify(Array.from(document.querySelector('canvas')?.getContext('2d')"
+                    "?.getImageData(0,0,1,1)?.data || []))",
+                    lambda result, identity=identity: pixels.__setitem__(identity, result),
+                )
+            for _ in range(10):
+                app.processEvents()
+                time.sleep(0.01)
+        assert pixels == expected
+    finally:
+        viewer.close()
+        host.close()
+        app.processEvents()

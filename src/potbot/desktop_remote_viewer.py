@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import re
 import threading
 from dataclasses import replace
@@ -49,7 +50,10 @@ def create_window_stream(
         QWebEngineUrlRequestInterceptor,
     )
     from PySide6.QtWebEngineWidgets import QWebEngineView
-    from PySide6.QtWidgets import QDockWidget
+    from PySide6.QtWidgets import QApplication, QDockWidget
+
+    private = label == "Private sign-in"
+    log = logging.getLogger(__name__)
 
     class Events(QObject):  # type: ignore[misc, unused-ignore]
         opened = Signal(object)
@@ -168,8 +172,27 @@ def create_window_stream(
                     metadata = viewer.pending.pop(key)
                     dock.setWindowTitle(label + " · " + metadata["title"])
                     viewer.docks[key] = dock
+                    if private:
+                        # An interactive sign-in must be an independent visible
+                        # operator window, not a dock buried behind workspace panes.
+                        dock.setFloating(True)
+                        dock.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
+                        screen = parent.screen()
+                        if screen is not None:
+                            area = screen.availableGeometry()
+                            dock.resize(min(960, area.width()), min(720, area.height()))
+                            dock.move(area.center() - dock.rect().center())
                     dock.show()
+                    if private:
+                        dock.raise_()
+                        dock.activateWindow()
+                        QApplication.alert(dock, 0)
+                        log.warning(
+                            "Private viewer: native window presented (count=%d)", len(viewer.docks)
+                        )
                 except Exception:
+                    if private:
+                        log.warning("Private viewer: native window binding rejected")
                     for retained, existing in list(viewer.docks.items()):
                         if existing is dock:
                             viewer.docks.pop(retained)
@@ -203,6 +226,7 @@ def create_window_stream(
         def __init__(self) -> None:
             self.closed = False
             self.input_enabled = False
+            self.input_suspended = False
             self.pending: dict[Any, Any] = {}
             self.docks: dict[Any, Any] = {}
             self.events = Events(parent)
@@ -271,6 +295,8 @@ def create_window_stream(
                     return
                 self.events.opened.emit((remote, None))
             except Exception:
+                if private:
+                    log.warning("Private viewer: scoped stream preparation unavailable")
                 self.events.opened.emit((None, "unavailable"))
 
         def opened(self, response: Any) -> None:
@@ -290,6 +316,17 @@ def create_window_stream(
             if self.closed:
                 return
             self.input_enabled = enabled
+            self.apply_input()
+
+        def suspend_input(self, suspended: bool) -> None:
+            # Local suspension never changes the upstream grant, opens a ticket,
+            # or retries a mutation. Resumption is only for the same live viewer.
+            if not self.closed:
+                self.input_suspended = suspended
+                self.apply_input()
+
+        def apply_input(self) -> None:
+            enabled = self.input_enabled and not self.input_suspended
             self.page.runJavaScript(
                 "window.potbotInput?.(" + ("true" if enabled else "false") + ")"
             )
@@ -302,10 +339,16 @@ def create_window_stream(
             for dock in self.docks.values():
                 dock.show()
                 dock.raise_()
+                if private and dock.isFloating():
+                    dock.activateWindow()
 
         def transport_lost(self) -> None:
             if self.closed:
                 return
+            if private:
+                log.warning(
+                    "Private viewer: stream disconnected (native windows=%d)", len(self.docks)
+                )
             self.page.runJavaScript("window.potbotDisconnected?.()")
             if getattr(parent, "viewer", None) is self:
                 parent.viewer = None

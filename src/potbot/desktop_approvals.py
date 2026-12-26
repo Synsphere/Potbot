@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from typing import Any
@@ -24,6 +25,8 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
     )
 
     service = client or Approvals()
+    log = logging.getLogger(__name__)
+    inventory_grace_s = 10.0
 
     class Panel(QWidget):  # type: ignore[misc, unused-ignore]
         pendingFound = Signal()
@@ -40,6 +43,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             self.known: set[tuple[str, int]] = set()
             self.viewer: Any = None
             self.viewer_deadline = 0.0
+            self.inventory_paused_at: float | None = None
             self.warning = ""
             self.review_requested = False
             self.scheduled_review: tuple[str, int] | None = None
@@ -233,17 +237,33 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
 
         def readiness(self, web: bool, xpra: bool) -> None:
             online = web and xpra
+            if not xpra and self.viewer is not None:
+                self.end_view("Xpra unavailable; private view closed.")
             if online == self.online:
                 return
             self.generation += 1
             self.online = online
             if not online:
-                self.end_view("Connection unavailable; private view closed.")
+                if self.viewer is not None and xpra:
+                    # A short UI HTTP probe is not the live Xpra authority.
+                    # Pause all owner input immediately; only a fresh inventory
+                    # confirming the original grant may restore this same view.
+                    self.pause_inventory()
+                else:
+                    self.end_view("Connection unavailable; private view closed.")
                 self.inbox = None
                 self.rows.clear()
             else:
                 self.load()
             self.controls()
+
+        def pause_inventory(self) -> None:
+            if self.viewer is None or self.inventory_paused_at is not None:
+                return
+            self.viewer.suspend_input(True)
+            self.inventory_paused_at = time.monotonic()
+            self.status.setText("Approval inventory unavailable; private input paused.")
+            log.warning("Private viewer: inventory unavailable; input paused")
 
         def submit(self, action: str, call: Any) -> None:
             if not self.online or self.future is not None:
@@ -299,10 +319,22 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             )
             if self.viewer:
                 ticket = getattr(self.viewer.server, "private_ticket", None)
-                if ticket and not any(
-                    r.id == ticket.approval.id and r.state == "active" for r in inbox.rows
-                ):
-                    self.end_view("Private approval ended; view closed.")
+                if "browser" in inbox.unavailable:
+                    self.pause_inventory()
+                elif ticket:
+                    if inbox.workspace != ticket.workspace or not any(
+                        r == ticket.approval and r.state == "active" and r.expires > time.time()
+                        for r in inbox.rows
+                    ):
+                        self.end_view("Private approval ended; view closed.")
+                    elif (
+                        self.inventory_paused_at is not None
+                        and self.online
+                        and self.viewer.server.connected.is_set()
+                    ):
+                        self.inventory_paused_at = None
+                        self.viewer.suspend_input(False)
+                        log.warning("Private viewer: original approval reverified; input resumed")
             self.controls()
             # A native inventory detection must work even if the tray or its
             # notification callback is unavailable. Never approve from a notice.
@@ -434,8 +466,10 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
 
         def end_view(self, notice: str) -> None:
             viewer, self.viewer = self.viewer, None
+            self.inventory_paused_at = None
             self.entry.clear()
             if viewer is not None:
+                log.warning("Private viewer: %s", notice)
                 viewer.close()
             self.status.setText(notice)
             self.controls()
@@ -464,6 +498,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     elif action != "list":
                         self.warning = "Decision unconfirmed. Refresh; do not repeat automatically."
                     else:
+                        self.pause_inventory()
                         self.warning = "Approval inbox unavailable. Refresh before deciding."
                     self.status.setText(self.warning or "Private input uncertain; view closed.")
                 else:
@@ -490,11 +525,16 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 ticket = getattr(v.server, "private_ticket", None)
                 if v.closed or (ticket and ticket.approval.expires <= time.time()):
                     self.end_view("Private view closed or expired; authentication unverified.")
+                elif (
+                    self.inventory_paused_at is not None
+                    and time.monotonic() - self.inventory_paused_at >= inventory_grace_s
+                ):
+                    self.end_view("Approval inventory not confirmed; private view closed.")
                 elif time.monotonic() >= self.viewer_deadline and not v.docks:
                     self.end_view(
                         "Original private window did not appear; refresh before opening again."
                     )
-                elif v.docks and v.server.connected.is_set():
+                elif v.docks and v.server.connected.is_set() and self.inventory_paused_at is None:
                     if self.viewer_deadline != float("inf"):
                         v.show_windows()
                         self.viewer_deadline = float("inf")

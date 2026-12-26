@@ -323,3 +323,88 @@ def test_native_queued_prompt_does_not_review_replaced_selection(monkeypatch):
     assert not opened
     panel.close()
     window.close()
+
+
+def test_private_view_inventory_probe_pause_and_exact_reverification(monkeypatch):
+    import threading
+    from unittest.mock import Mock
+
+    from PySide6.QtWidgets import QApplication, QMainWindow
+
+    from potbot.api.native_approvals import Inbox, parse_private
+    from potbot.desktop_approvals import create_approvals_widget
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    row = replace(parse_private(ROW), state="active", revision=1, expires=int(time.time()) + 60)
+    snap = Inbox(WORK, (row,), ())
+    client = SimpleNamespace(inventory=lambda: snap)
+    panel = create_approvals_widget(window, client=client)
+    window.setCentralWidget(panel)
+    panel.online = True
+    connected = threading.Event()
+    connected.set()
+    viewer = SimpleNamespace(
+        closed=False,
+        docks={},
+        server=SimpleNamespace(
+            connected=connected,
+            private_ticket=SimpleNamespace(workspace=WORK, approval=row, owner_control=True),
+        ),
+        suspend_input=Mock(),
+        close=Mock(),
+        show_windows=Mock(),
+    )
+    panel.viewer = viewer
+    panel.viewer_deadline = time.monotonic() + 60
+    panel.readiness(False, True)
+    viewer.suspend_input.assert_called_once_with(True)
+    viewer.close.assert_not_called()
+    assert panel.viewer is viewer and not panel.online
+    panel.readiness(True, True)
+    # The health probe alone never restores input.
+    viewer.suspend_input.assert_called_once_with(True)
+    deadline = time.monotonic() + 3
+    while panel.inventory_paused_at is not None and time.monotonic() < deadline:
+        panel.tick()
+        app.processEvents()
+        time.sleep(0.01)
+    assert viewer.suspend_input.call_count == 2
+    viewer.suspend_input.assert_called_with(False)
+    assert panel.viewer is viewer
+    panel.readiness(True, False)
+    viewer.close.assert_called_once()
+    assert panel.viewer is None
+    panel.close()
+    window.close()
+
+
+def test_private_view_unconfirmed_inventory_closes_after_bound(monkeypatch):
+    import threading
+    from unittest.mock import Mock
+
+    from PySide6.QtWidgets import QApplication, QMainWindow
+
+    from potbot.desktop_approvals import create_approvals_widget
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    panel = create_approvals_widget(window, client=SimpleNamespace())
+    panel.online = True
+    viewer = SimpleNamespace(
+        closed=False,
+        docks={},
+        server=SimpleNamespace(connected=threading.Event(), private_ticket=None),
+        suspend_input=Mock(),
+        close=Mock(),
+    )
+    panel.viewer = viewer
+    panel.viewer_deadline = time.monotonic() + 60
+    panel.readiness(False, True)
+    panel.inventory_paused_at = time.monotonic() - 11
+    panel.tick()
+    viewer.close.assert_called_once()
+    assert panel.viewer is None
+    panel.close()
+    window.close()
+    app.processEvents()
