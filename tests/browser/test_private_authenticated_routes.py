@@ -304,3 +304,54 @@ def test_signin_preparation_commits_before_slow_script_finishes():
                 await browser.close()
 
     asyncio.run(exercise())
+
+
+def test_combined_csp_enforces_both_independent_policies_in_real_chromium():
+    from playwright.async_api import async_playwright
+
+    from potbot.tools.browser_https_routes import _preserve_csp
+
+    rp = "https://fixture.example"
+    scope = AuthenticatedHTTPSPolicy(
+        rp,
+        post_paths=(),
+        max_posts=0,
+        expires_unix=time.time() + 90,
+    )
+    headers = {"content-type": "text/html"}
+    _preserve_csp(
+        headers, "script-src 'unsafe-inline'; img-src 'none'", field_limit=4096, total_limit=16384
+    )
+    _preserve_csp(headers, "script-src 'none'; img-src 'self'", field_limit=4096, total_limit=16384)
+    seen = []
+
+    def fetch(url, method, **_):
+        seen.append((url, method))
+        assert url == rp + "/"
+        return RoutedResponse(
+            200,
+            headers,
+            b"<script>window.policyFailed=true</script><h1>Fixture</h1>"
+            b'<img id="image" src="/forbidden.png">',
+        )
+
+    async def exercise():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(headless=True)
+            try:
+                ctx = await browser.new_context(service_workers="block")
+                await install_authenticated_https_routes(
+                    ctx, "fixture-socket", "fixture-token", policy=scope, fetch=fetch
+                )
+                page = await ctx.new_page()
+                await page.goto(rp + "/")
+                assert await page.locator("h1").inner_text() == "Fixture"
+                assert await page.evaluate("window.policyFailed === undefined")
+                assert await page.locator("#image").evaluate(
+                    "(el) => el.complete && el.naturalWidth === 0"
+                )
+                assert seen == [(rp + "/", "GET")]
+            finally:
+                await browser.close()
+
+    asyncio.run(exercise())

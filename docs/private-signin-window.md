@@ -325,3 +325,21 @@ transport must still be inactive; public Cogs cannot request it. No old
 navigation or form submission is replayed. A failed attempt is fenced as
 before. Broker failures emit only aggregate fixed diagnostic labels, not
 hostnames, URLs, cookies, proxy tokens or raw exceptions.
+
+
+
+### Multiple content security policies
+
+A credential-free public probe of Google's OAuth authorization endpoint
+returned HTTP 302 with two Content-Security-Policy header fields. The
+broker formerly rejected this valid response as an ambiguous duplicate.
+Both HTTPS transports now serialize every CSP header into the bounded,
+comma-delimited CSP policy list defined by
+https://www.w3.org/TR/CSP/#serialized-policy-list .
+Chromium must enforce each policy; no policy is dropped or relaxed.
+Other ambiguous private response headers are still rejected and cookies
+remain separately validated. Inert redirect placeholders still use the
+existing strict local policy. Navigation rejections log only a fixed phase
+and reason category, never the URL, OAuth state, cookies or exception text.
+This is verified with synthetic TLS and rendered Chromium, not a live
+account authentication claim.

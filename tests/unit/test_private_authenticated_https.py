@@ -7,6 +7,7 @@ import threading
 import time
 
 import pytest
+
 from potbot.tools.browser_https_routes import (
     AuthenticatedHTTPSPolicy,
     EgressDenied,
@@ -143,6 +144,8 @@ def test_real_tls_cookie_bearing_post_and_multiple_set_cookies(tmp_path):
                     assert tls.recv(3) == b"a=b"
                     tls.sendall(
                         b"HTTP/1.1 303 See Other\r\nLocation: /account\r\n"
+                        b"Content-Security-Policy: script-src 'self'\r\n"
+                        b"Content-Security-Policy: script-src 'none'\r\n"
                         b"Set-Cookie: a=1; Secure; HttpOnly; Path=/\r\n"
                         b"Set-Cookie: b=2; Secure; HttpOnly; Path=/\r\nContent-Length: 0\r\n\r\n"
                     )
@@ -177,7 +180,25 @@ def test_real_tls_cookie_bearing_post_and_multiple_set_cookies(tmp_path):
             "b=2; Secure; HttpOnly; Path=/",
         ]
         assert result.headers["location"] == "/account"
+        assert result.headers["content-security-policy"] == "script-src 'self', script-src 'none'"
     finally:
         left.close()
         thread.join(8)
     assert not thread.is_alive() and not errors
+
+
+def test_csp_preserves_all_policies_and_fail_closed_bounds():
+    from potbot.tools.browser_https_routes import _preserve_csp
+
+    headers = {}
+    _preserve_csp(headers, "script-src 'self'", field_limit=128, total_limit=128)
+    _preserve_csp(headers, "script-src 'none'", field_limit=128, total_limit=128)
+    assert headers == {"content-security-policy": "script-src 'self', script-src 'none'"}
+    before = headers.copy()
+    for invalid in ("", "x" * 129, "default-src *\r\nX-Evil: 1", "x\u0090"):
+        with pytest.raises(EgressDenied):
+            _preserve_csp(headers, invalid, field_limit=128, total_limit=128)
+        assert headers == before
+    with pytest.raises(EgressDenied):
+        _preserve_csp(headers, "x" * 110, field_limit=128, total_limit=128)
+    assert headers == before

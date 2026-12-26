@@ -12,6 +12,7 @@ import asyncio
 import html
 import http.client
 import ipaddress
+import logging
 import os
 import re
 import socket
@@ -117,6 +118,29 @@ def _read_connect_header(sock: socket.socket) -> bytes:
     return header
 
 
+def _preserve_csp(
+    headers: dict[str, str], value: str, *, field_limit: int, total_limit: int
+) -> None:
+    """Preserve every enforceable policy in the CSP serialized-policy-list.
+
+    CSP3 explicitly allows multiple header fields and requires enforcing
+    every policy. The comma-separated serialization retains their
+    intersection; never discard or choose the less restrictive policy.
+    """
+    if (
+        not value.isascii()
+        or not value.strip()
+        or len(value) > field_limit
+        or any(ord(c) < 32 or ord(c) == 127 for c in value)
+    ):
+        raise EgressDenied("invalid content security policy header")
+    prior = headers.get("content-security-policy")
+    combined = value if prior is None else prior + ", " + value
+    if len(combined) > total_limit:
+        raise EgressDenied("content security policy header budget exceeded")
+    headers["content-security-policy"] = combined
+
+
 def fetch_https(
     url: str,
     method: str,
@@ -169,6 +193,9 @@ def fetch_https(
                 headers: dict[str, str] = {}
                 for key, value in reply.getheaders():
                     lower = key.lower()
+                    if lower == "content-security-policy":
+                        _preserve_csp(headers, value, field_limit=2048, total_limit=8192)
+                        continue
                     if (
                         lower in _HEADER_KEEP
                         and lower not in headers
@@ -800,7 +827,9 @@ def fetch_authenticated_https(
                         continue
                     if len(value) > 4096 or any(ord(c) < 32 or ord(c) == 127 for c in value):
                         raise EgressDenied("private HTTPS response header denied")
-                    if lower == "set-cookie":
+                    if lower == "content-security-policy":
+                        _preserve_csp(result, value, field_limit=4096, total_limit=_PRIVATE_HEADERS)
+                    elif lower == "set-cookie":
                         # Restrict cookie Domain to this exact admitted host.
                         # Explicit parent-domain credentials need a separate
                         # future shared-account scope, never automatic widening.
@@ -854,6 +883,7 @@ async def install_authenticated_https_routes(
     async def intercept(route: Any) -> None:
         nonlocal bootstrap_remaining
         req = route.request
+        phase = "scope"
         try:
             policy.target(req.url, req.method)
             # The approved sandbox owns one browser context. Its top-level
@@ -861,6 +891,7 @@ async def install_authenticated_https_routes(
             # single transaction budget. No other context, child frame or
             # worker gains authority. Retain the optional single-page fence
             # for callers that deliberately need it.
+            phase = "frame"
             try:
                 frame = req.frame
             except Exception:
@@ -897,8 +928,10 @@ async def install_authenticated_https_routes(
                 or not policy.allows_frame(req.url, frame, navigation=req.is_navigation_request())
             ):
                 raise EgressDenied("private HTTPS requires top-level document scope")
+            phase = "request"
             headers = await req.all_headers()
             body = req.post_data_buffer or b""
+            phase = "fetch"
             async with semaphore:
                 data = await asyncio.wait_for(
                     asyncio.to_thread(
@@ -920,6 +953,7 @@ async def install_authenticated_https_routes(
                 or len(data.body) > MAX_BODY
             ):
                 raise EgressDenied("invalid private HTTPS response")
+            phase = "redirect" if data.status in _REDIRECT_CODES else "deliver"
             if data.status in _REDIRECT_CODES:
                 if (
                     data.status not in {301, 302, 303}
@@ -945,7 +979,33 @@ async def install_authenticated_https_routes(
                 )
             else:
                 await route.fulfill(status=data.status, headers=data.headers, body=data.body)
-        except (Exception, asyncio.CancelledError):
+        except (Exception, asyncio.CancelledError) as error:
+            # Never log the request or arbitrary exception text. Only fixed
+            # broker-owned failure categories for top-level navigations.
+            categories = {
+                "ambiguous private HTTPS response header": "duplicate_header",
+                "invalid content security policy header": "invalid_csp",
+                "content security policy header budget exceeded": "csp_budget",
+                "private HTTPS response header denied": "response_header",
+                "private HTTPS response headers too large": "header_budget",
+                "private cookie domain outside approved host": "cookie_domain",
+                "private HTTPS request outside approved scope": "scope",
+                "private HTTPS authority expired, sealed or revoked": "expired",
+                "CONNECT gateway denied destination": "connect_denied",
+                "browser egress method or URL denied": "url_bound",
+                "private HTTPS redirect denied": "redirect_denied",
+            }
+            if req.is_navigation_request() and req.resource_type == "document":
+                reason = (
+                    categories.get(str(error), "policy_denial")
+                    if isinstance(error, EgressDenied)
+                    else "timeout"
+                    if isinstance(error, (TimeoutError, asyncio.CancelledError))
+                    else "transport_or_browser"
+                )
+                logging.getLogger(__name__).warning(
+                    "Private HTTPS navigation denied: phase=%s reason=%s", phase, reason
+                )
             await route.abort("blockedbyclient")
 
     await context.route("**/*", intercept)
