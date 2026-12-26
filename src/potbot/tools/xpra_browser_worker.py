@@ -38,7 +38,8 @@ else:
 # Bumped independently from command IDs; a stale qualified image must fail
 # closed rather than let an ordinary state response imply readiness.
 STARTUP_PROTOCOL = "potbot-browser-startup/v1"
-STARTUP_TIMEOUT_SECONDS = 35.0
+CHROMIUM_LAUNCH_TIMEOUT_SECONDS = 90
+STARTUP_TIMEOUT_SECONDS = 120.0
 STARTUP_PHASES = frozenset(
     {
         "egress",
@@ -452,7 +453,7 @@ class BrowserWorker:
         self.browser = await self.playwright.chromium.launch(
             headless=False,
             executable_path="/usr/bin/chromium",
-            timeout=25000,
+            timeout=CHROMIUM_LAUNCH_TIMEOUT_SECONDS * 1000,
             args=[
                 "--no-sandbox",
                 "--disable-dev-shm-usage",

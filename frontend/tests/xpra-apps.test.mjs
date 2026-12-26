@@ -87,7 +87,7 @@ test('authenticated BFF routes enforce workspace, origin, kinds and owned sessio
   assert.equal(browser.status,201);
   assert.equal((await browser.json()).session.kind,'controlled-browser');
   assert.equal(called,4);
-  assert.deepEqual(timeouts, [7_000, 30_000, 30_000, 55_000]);
+  assert.deepEqual(timeouts, [7_000, 30_000, 30_000, 165_000]);
   assert.equal((await mutate(new Request(origin+'/api/ui/xpra/apps/bad/terminate',{method:'POST',headers:baseHeaders}),
     {params:Promise.resolve({sessionId:'bad',operation:'terminate'})})).status,400);
 });

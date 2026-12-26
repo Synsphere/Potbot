@@ -18,6 +18,7 @@ def workbench_request(
     body: bytes | None,
     *,
     response_limit: int = MAX_RESPONSE,
+    mutation_timeout: int = 60,
 ) -> tuple[int, bytes]:
     if transport is not http_transport:
         return transport(method, url, headers, body)
@@ -29,7 +30,7 @@ def workbench_request(
         )
 
     if not read:
-        return send(60)
+        return send(mutation_timeout)
     try:
         response = send(20)
         if response[0] not in {502, 503, 504}:

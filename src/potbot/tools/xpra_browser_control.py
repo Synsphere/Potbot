@@ -28,9 +28,10 @@ from potbot.tools.xpra_browser_worker import (
 MAX_REQUEST = 4096
 MAX_REPLY = 1_500_000
 MAX_STARTUP_FRAME = 512
-# Includes operator admission and guest preparation, before guest's 35-second
-# startup deadline. The frontend permits 55 seconds, including bounded teardown.
-MAX_STARTUP_SECONDS = 45.0
+# Includes operator admission and guest preparation before the worker's bounded
+# 120-second deadline. Allow for audited cold Chromium startup on slow hosts.
+# The frontend permits 165 seconds, including bounded teardown.
+MAX_STARTUP_SECONDS = 150.0
 
 
 class BrowserStartupFailure(CapabilityUnavailableError):

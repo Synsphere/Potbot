@@ -142,3 +142,8 @@ initiation (including denial of ordinary calls, wrong origin and ambiguous
 controls). The Syn regression verifies explicit host-only admission still uses
 both signed exchanges. The current installed production rootfs has not been
 rebuilt, signed or qualified by this patch.
+
+
+### Audited cold startup budget
+
+A live cold-restart acceptance attempt reached the Chromium binary but expired while loading its libraries (startup phase `chromium_launch`, code `timeout`). The worker audit was complete; no navigation or sign-in occurred. Allow 90 seconds for Chromium launch, 120 for the whole guest startup, 150 for operator admission and handshake, 165 for the frontend proxy, and 175 for the native browser-start request. Ordinary application requests and browser commands retain their existing limits. An expired deadline still fails closed with an audited, non-replayable result; this is not a qualification or sign-in success. The updated guest worker must be shipped in a verified image before live retesting.

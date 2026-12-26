@@ -40,9 +40,9 @@ export async function appProxy(request: Request, op: "list" | "start" | "attach"
   const tail = op === "list" || op === "start" ? "" : `/${sessionId}/${op}`;
   const endpoint = `/v1/xpra/apps${tail}`;
   // Native startup and audited shutdown can outlast the interactive inventory deadline.
-  // Browser startup has its own bounded 45s handshake plus audited teardown.
+  // Browser startup has its own bounded 150s handshake plus audited teardown.
   // Do not increase budgets for ordinary application or command requests.
-  const timeout = op === "start" && kind === "controlled-browser" ? 55_000 :
+  const timeout = op === "start" && kind === "controlled-browser" ? 165_000 :
     op === "start" || op === "terminate" ? 30_000 : 7000;
   try {
     const response = await fetch(config.base + endpoint, {

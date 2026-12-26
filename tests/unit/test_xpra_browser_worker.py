@@ -241,3 +241,13 @@ def test_startup_checks_page_title_and_actual_cdp_document(monkeypatch):
         "DOM.getDocument",
     ]
     page.title.assert_awaited_once()
+
+
+def test_audited_cold_start_budget_layers():
+    from potbot.tools import xpra_browser_control as control
+    from potbot.tools import xpra_browser_worker as worker
+
+    assert worker.CHROMIUM_LAUNCH_TIMEOUT_SECONDS == 90
+    assert worker.STARTUP_TIMEOUT_SECONDS >= worker.CHROMIUM_LAUNCH_TIMEOUT_SECONDS + 30
+    assert control.MAX_STARTUP_SECONDS >= worker.STARTUP_TIMEOUT_SECONDS + 30
+    assert control.MAX_STARTUP_SECONDS <= 150

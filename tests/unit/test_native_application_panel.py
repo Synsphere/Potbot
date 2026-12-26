@@ -218,3 +218,28 @@ def test_slow_secret_service_keeps_one_child(monkeypatch, tmp_path):
     monkeypatch.setattr(runtime.subprocess, "run", probe)
     assert runtime._start_secret_service(tmp_path, {}, stopped) is child
     assert len(probes) == 56 and now[0] < 90
+
+
+@pytest.mark.parametrize("kind, expected", [("text-editor", 60), ("controlled-browser", 175)])
+def test_only_browser_start_gets_extended_mutation_budget(monkeypatch, kind, expected):
+    from potbot.api import native_applications as module
+    from potbot.api import workbench_transport as transport
+
+    app = {"kind": kind, "title": "Test application"}
+    inventory = {**LIST, "choices": [app]}
+    result = {"workspaceId": WORK, "session": {**SESSION, **app}}
+    calls = []
+
+    def send(method, url, headers, body, *, response_limit, timeout):
+        calls.append((method, timeout))
+        return (
+            (200, json.dumps(inventory).encode())
+            if method == "GET"
+            else (201, json.dumps(result).encode())
+        )
+
+    monkeypatch.setattr(transport, "http_transport", send)
+    client = module.Applications(lambda: WORK, send)
+    observed = client.inventory()
+    assert client.command(observed, "start", observed.choices[0], confirmed=True).app.kind == kind
+    assert calls == [("GET", 20), ("GET", 20), ("POST", expected)]

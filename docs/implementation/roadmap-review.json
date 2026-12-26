@@ -4901,13 +4901,13 @@
         {
           "path": "src/potbot/tools/xpra_browser_control.py",
           "symbol": "BrowserControlChannel",
-          "sha256": "4731691d40263454d3328bdb89f967e0069959b8f8e7e67538dbfa6c6f31e63d",
+          "sha256": "815e2108d50dde01b1d38701024f4d4bf41582f857bf928e0c0e4324d3d13aa0",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran."
         },
         {
           "path": "src/potbot/tools/xpra_browser_worker.py",
           "symbol": "BrowserWorker",
-          "sha256": "56f19cfe3c81d49d4bc056bc05e0123a3d3bcb625dc82156b257e0a5d4ff5604",
+          "sha256": "24ba4f6b665fb8a9b3bdeb20f36b5ab6d189732f02b74528c1a6190eb0c4e858",
           "basis": "17 November source review: S12 release/admission/status and migration changes or browser fencing; preserve this family's stated evidence boundary. Test source is not a claim that every acceptance ran. Playwright/stealth tries its private surface first; other profiles retain native view first. Only a completed engine capture-unavailable error permits one alternate path, within the unchanged six-second shared budget and unresolved-request fence. Real profile qualification remains separately gated. The private capture uses nine seconds inside the existing command deadline."
         },
         {
@@ -73342,7 +73342,7 @@
     },
     {
       "path": "docs/implementation/37-browser-cogs-and-evidence.md",
-      "sha256": "831766c6327655f5541d64768046b7d217b48c033f45b119e7b5abbe18681fdc",
+      "sha256": "aa9ff1434c629c05b4d0173de4f26c885556d6df5bebc929e0cb19e05578cb19",
       "families": [
         "browser"
       ],
@@ -73406,9 +73406,17 @@
           ]
         },
         {
-          "locator": "line:105-144",
-          "sha256": "e43bd858a0201f47d116566656590c700d104c189502dc56781411b084c881bb",
+          "locator": "line:105-146",
+          "sha256": "5d6d2a7a311c48eea2c61c6673c810f89c0e355bb9ce8c05d7fd8294e840a45e",
           "excerpt": "### Concrete private native passkey action and registered website credentials\n\nThe controlled Chromium worker now recognizes two *private host* operations,\n`aut",
+          "families": [
+            "browser"
+          ]
+        },
+        {
+          "locator": "line:147-149",
+          "sha256": "7091f642067c7fddd95facb0b2f1239301a9ec834d6d4cb30539efef7091a84a",
+          "excerpt": "### Audited cold startup budget\n\nA live cold-restart acceptance attempt reached the Chromium binary but expired while loading its libraries (startup phase `chro",
           "families": [
             "browser"
           ]

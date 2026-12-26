@@ -84,7 +84,14 @@ class Applications:
         self.workspace = workspace
         self.transport = transport
 
-    def _request(self, workspace: str, tail: str = "", body: bytes | None = None) -> dict[str, Any]:
+    def _request(
+        self,
+        workspace: str,
+        tail: str = "",
+        body: bytes | None = None,
+        *,
+        browser_start: bool = False,
+    ) -> dict[str, Any]:
         headers = {
             "Accept": "application/json",
             "X-Potbot-Workspace": str(canonical_uuid(workspace)),
@@ -98,6 +105,7 @@ class Applications:
             headers,
             body,
             response_limit=45000,
+            mutation_timeout=175 if browser_start else 60,
         )
         if status in (400, 403, 404, 409):
             raise ApplicationError(
@@ -144,7 +152,11 @@ class Applications:
         )
         if isinstance(target, Choice):
             require(action == "start" and target in observed.choices and target in current.choices)
-            data = self._request(current.workspace, body=json.dumps({"kind": target.kind}).encode())
+            data = self._request(
+                current.workspace,
+                body=json.dumps({"kind": target.kind}).encode(),
+                browser_start=target.kind == "controlled-browser",
+            )
             result = session(data.get("session"))
             require(result.app == target and all(item.id != result.id for item in current.sessions))
         else:
