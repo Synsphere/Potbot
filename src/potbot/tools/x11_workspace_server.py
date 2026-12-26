@@ -29,6 +29,7 @@ from uuid import UUID
 import websockets
 from fastapi import FastAPI, Header, HTTPException, Request, WebSocket
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from starlette.websockets import WebSocketDisconnect
 from websockets.exceptions import InvalidHandshake
 
@@ -476,7 +477,7 @@ def create_app(
     async def launch_app(
         request: Request, authorization: str | None = Header(default=None)
     ) -> JSONResponse:
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if apps is None:
             raise HTTPException(503, "qualified application launcher not configured")
         if int(request.headers.get("content-length", "0") or "0") > 2048:
@@ -491,7 +492,7 @@ def create_app(
         if not isinstance(data, dict) or set(data) != {"kind"} or not isinstance(data["kind"], str):
             raise HTTPException(400, "only an approved application kind may be submitted")
         try:
-            result = apps.start(data["kind"])
+            result = await run_in_threadpool(apps.start, data["kind"])
         except (ValueError, RuntimeError, DomainError, OSError):
             # Never expose sandbox roots, Xauthority, command paths or leases.
             raise HTTPException(409, "application admission rejected") from None
@@ -521,7 +522,7 @@ def create_app(
     async def browser_lease_update(
         session_id: str, request: Request, authorization: str | None = Header(default=None)
     ) -> JSONResponse:
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if apps is None:
             raise HTTPException(503, "browser reservations not configured")
         if int(request.headers.get("content-length", "0") or "0") > 400:
@@ -538,7 +539,9 @@ def create_app(
                 != ({"action"} if body.get("action") == "acquire" else {"action", "token"})
             ):
                 raise ValueError()
-            result = apps.browser_reservation(session_id, body["action"], body.get("token"))
+            result = await run_in_threadpool(
+                apps.browser_reservation, session_id, body["action"], body.get("token")
+            )
         except (ValueError, RuntimeError, DomainError, OSError):
             raise HTTPException(409, "reservation denied or fenced") from None
         return JSONResponse(
@@ -550,7 +553,7 @@ def create_app(
     async def browser_approvals(
         request: Request, authorization: str | None = Header(default=None)
     ) -> JSONResponse:
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if (
             apps is None
             or request.query_params
@@ -570,7 +573,7 @@ def create_app(
     async def browser_approval_decide(
         approval_id: str, request: Request, authorization: str | None = Header(default=None)
     ) -> JSONResponse:
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if (
             apps is None
             or browser_approval_key is None
@@ -646,7 +649,7 @@ def create_app(
     ) -> JSONResponse:
         if len(request.headers.getlist("authorization")) != 1:
             raise HTTPException(401, "Xpra service authentication required")
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if len(request.headers.getlist("x-potbot-setup-token")) != 1:
             raise HTTPException(403, "Operator setup permission required")
         if apps is None or home_browser_authorize is None or request.query_params:
@@ -738,7 +741,7 @@ def create_app(
         """Private graph bridge; existing Xpra service bearer AND agent lease required."""
         if len(request.headers.getlist("authorization")) != 1:
             raise HTTPException(401, "Xpra service authentication required")
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if apps is None or request.query_params:
             raise HTTPException(503, "Home browser unavailable")
         lease = request.headers.get("x-potbot-browser-lease")
@@ -854,7 +857,7 @@ def create_app(
     async def browser_command(
         session_id: str, request: Request, authorization: str | None = Header(default=None)
     ) -> JSONResponse:
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if apps is None:
             raise HTTPException(503, "qualified browser launcher not configured")
         if int(request.headers.get("content-length", "0") or "0") > 4096:
@@ -871,10 +874,11 @@ def create_app(
             raise HTTPException(409, "unapproved browser operation") from None
         try:
             lease_token = request.headers.get("x-potbot-browser-lease")
-            result = (
-                apps.browser_command(session_id, data, lease_token=lease_token)
-                if lease_token is not None
-                else apps.browser_command(session_id, data)
+            result = await run_in_threadpool(
+                apps.browser_command,
+                session_id,
+                data,
+                **({"lease_token": lease_token} if lease_token is not None else {}),
             )
         except (ValueError, RuntimeError, DomainError, OSError):
             # The operation may have completed just before a disconnect.
@@ -923,7 +927,7 @@ def create_app(
         request: Request,
         authorization: str | None = Header(default=None),
     ) -> JSONResponse:
-        authenticate(authorization)
+        await run_in_threadpool(authenticate, authorization)
         if agent_streams is None:
             raise HTTPException(503, "agent stream admission is not enabled")
         # Refuse arbitrary request bodies and hidden control parameters.
@@ -936,7 +940,7 @@ def create_app(
             agent_uuid = UUID(agent_id)
             if str(agent_uuid) != agent_id:
                 raise ValueError()
-            result = agent_streams.issue(agent_uuid, session_id)
+            result = await run_in_threadpool(agent_streams.issue, agent_uuid, session_id)
         except (ValueError, RuntimeError, DomainError, OSError):
             raise HTTPException(404, "agent browser is unavailable") from None
         return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
@@ -953,12 +957,14 @@ def create_app(
         if (
             ws.headers.get("origin") not in allowed_origins
             or agent_streams is None
-            or (operator_fence is not None and not operator_fence.healthy())
+            or (operator_fence is not None and not await run_in_threadpool(operator_fence.healthy))
         ):
             await ws.close(code=4403)
             return
         try:
-            ticket = agent_streams.consume(ws.query_params.get("ticket", ""))
+            ticket = await run_in_threadpool(
+                agent_streams.consume, ws.query_params.get("ticket", "")
+            )
             upstream = await websockets.unix_connect(
                 str(ticket.socket),
                 uri="ws://localhost/",
@@ -973,7 +979,7 @@ def create_app(
             return
         # Recheck after the connect syscall as well as before; the pathname
         # must not have been rebound during WebSocket handshaking.
-        if not agent_streams.still_live(ticket):
+        if not await run_in_threadpool(agent_streams.still_live, ticket):
             await upstream.close()
             await ws.close(code=4403)
             return
@@ -1033,14 +1039,14 @@ def create_app(
         if ws.headers.get("origin") not in allowed_origins:
             await ws.close(code=4403)
             return
-        if operator_fence is not None and not operator_fence.healthy():
+        if operator_fence is not None and not await run_in_threadpool(operator_fence.healthy):
             await ws.close(code=1013)
             return
-        if not server.consume_ticket(ws.query_params.get("ticket", "")):
+        if not await run_in_threadpool(server.consume_ticket, ws.query_params.get("ticket", "")):
             await ws.close(code=4403)
             return
         try:
-            unix_socket = str(server.xpra_protocol_socket)
+            unix_socket = await run_in_threadpool(lambda: str(server.xpra_protocol_socket))
             upstream = await websockets.unix_connect(
                 unix_socket,
                 uri="ws://localhost/",
