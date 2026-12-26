@@ -84,3 +84,27 @@ agent homes before this correction; no provider sign-in was claimed.
 
 This correction passed 23 focused Windows tests, one POSIX-owner-only
 display-root test in WSL, the full frontend TypeScript check, and Ruff.
+
+## Host-signed preparation authorization
+
+The Windows API validates the existing distinct native operator setup
+token. The Linux Xpra bridge receives only a short-lived, HMAC-signed
+preparation proof bound to the exact canonical command, owning workspace,
+request UUID and issue time. The proof is domain-separated from ordinary
+browser approvals and cannot authorize them. It binds the nominated
+agent, account reference, URL, task, POST paths, submission budget and
+authenticated-read choice. Expired, altered, foreign-workspace, token-only
+and missing proofs cannot launch an agent. The BFF never forwards the
+Windows setup credential to the WSL browser bridge.
+
+On Dragon, merged a00458d restarted with the verified beb2810 signed
+image and admitted the managed agent display pool. The first exact
+read-only DistroKid preparation returned HTTP 403 before enrolling any
+agent; the native registry remained empty. This correction removes the
+guest setup-vault lookup from this preparation route while retaining
+host-side validation. No previous request or account submission is
+replayed. Actual provider sign-in is not yet verified.
+
+Validation: 44 focused Python regressions, the patched native Linux
+HTTP bridge test (token-only and modified payload refused), two BFF
+tests, complete TypeScript check and Ruff.

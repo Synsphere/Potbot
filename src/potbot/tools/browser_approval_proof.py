@@ -74,3 +74,68 @@ def verify_browser_approval(
     expected = sign_browser_approval(key, workspace, approval_id, revision, decision, issued)
     if not hmac.compare_digest(expected, proof):
         raise ScopeDeniedError("Browser approval proof does not match")
+
+
+def sign_private_signin_preparation(
+    key: str | None, workspace: UUID, command: dict, issued: int
+) -> str:
+    """Bind the complete one-use preparation, not merely the request UUID."""
+    from potbot.domain.serialization import canonical_json
+
+    fields = {
+        "confirm",
+        "requestId",
+        "agentId",
+        "accountId",
+        "url",
+        "task",
+        "postPaths",
+        "maxPosts",
+        "readAfterSignIn",
+    }
+    if (
+        not isinstance(key, str)
+        or not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", key)
+        or not isinstance(workspace, UUID)
+        or not isinstance(command, dict)
+        or set(command) not in (fields, fields | {"createAgent"})
+        or command["confirm"] is not True
+        or not isinstance(command["requestId"], str)
+        or type(issued) is not int
+        or not 0 <= issued <= 2**53 - 1
+    ):
+        raise ScopeDeniedError("Invalid private sign-in preparation proof binding")
+    try:
+        uid = UUID(command["requestId"])
+        payload = canonical_json(command).encode("utf-8")
+        if str(uid) != command["requestId"] or len(payload) > 4096:
+            raise ValueError()
+    except (ValueError, TypeError, UnicodeError):
+        raise ScopeDeniedError("Invalid private sign-in preparation proof binding") from None
+    digest = hashlib.sha256(payload).hexdigest()
+    message = f"potbot-private-signin-prepare/v1|{workspace}|{uid}|{digest}|{issued}".encode(
+        "ascii"
+    )
+    return hmac.new(key.encode("ascii"), message, hashlib.sha256).hexdigest()
+
+
+def verify_private_signin_preparation(
+    key: str | None,
+    workspace: UUID,
+    command: dict,
+    issued: int,
+    proof: str,
+    *,
+    now: int | None = None,
+) -> None:
+    current = int(time.time()) if now is None else now
+    if (
+        type(issued) is not int
+        or not current - 30 <= issued <= current + 3
+        or not isinstance(proof, str)
+        or not re.fullmatch(r"[a-f0-9]{64}", proof)
+    ):
+        raise ScopeDeniedError("Private sign-in preparation proof expired or malformed")
+    expected = sign_private_signin_preparation(key, workspace, command, issued)
+    if not hmac.compare_digest(expected, proof):
+        raise ScopeDeniedError("Private sign-in preparation proof does not match")

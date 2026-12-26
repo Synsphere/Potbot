@@ -665,9 +665,8 @@ def create_app(
             headers={"Cache-Control": "private, no-store"},
         )
 
-    from potbot.tools.managed_agent_displays import enroll_live_test_agent
-
     from potbot.tools.live_private_signin import LivePrivateSignInPreparation
+    from potbot.tools.managed_agent_displays import enroll_live_test_agent
 
     live_signin = (
         LivePrivateSignInPreparation(
@@ -686,23 +685,23 @@ def create_app(
     ) -> JSONResponse:
         if (
             live_signin is None
-            or home_browser_authorize is None
+            or browser_approval_key is None
             or request.query_params
             or request.headers.get("origin") not in allowed_origins
             or any(
                 len(request.headers.getlist(k)) != 1
-                for k in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+                for k in (
+                    "authorization",
+                    "origin",
+                    "x-potbot-approval-time",
+                    "x-potbot-approval-proof",
+                    "content-type",
+                )
             )
             or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
         ):
             raise HTTPException(403, "Explicit operator setup required")
         await run_in_threadpool(authenticate, authorization)
-        try:
-            await run_in_threadpool(
-                home_browser_authorize, request.headers.get("x-potbot-setup-token")
-            )
-        except DomainError:
-            raise HTTPException(403, "Operator setup authorization refused") from None
         body = bytearray()
         async for chunk in request.stream():
             body.extend(chunk)
@@ -716,6 +715,18 @@ def create_app(
 
         try:
             command = json.loads(body, object_pairs_hook=unique)
+            from potbot.tools.browser_approval_proof import verify_private_signin_preparation
+
+            try:
+                verify_private_signin_preparation(
+                    browser_approval_key,
+                    server.workspace_id,
+                    command,
+                    int(request.headers["x-potbot-approval-time"]),
+                    request.headers["x-potbot-approval-proof"],
+                )
+            except (ValueError, DomainError):
+                raise HTTPException(403, "Host private sign-in preparation proof invalid") from None
             result = await asyncio.to_thread(live_signin.prepare, command)
         except (ValueError, TypeError, KeyError, OSError, RuntimeError, DomainError):
             raise HTTPException(

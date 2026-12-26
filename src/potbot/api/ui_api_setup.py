@@ -452,6 +452,28 @@ def register_api_setup_routes(
             {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
         )
 
+    @app.post("/v1/ui/setup/private-signin-proof")
+    async def private_signin_proof(request: Request) -> JSONResponse:
+        from potbot.tools.browser_approval_proof import (
+            APPROVAL_KEY_ENV,
+            sign_private_signin_preparation,
+        )
+
+        if any(
+            len(request.headers.getlist(name)) != 1
+            for name in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+        ):
+            raise ScopeDeniedError("Explicit operator setup required")
+        identity = actor(request, mutating=True)
+        body = await _document(request, max_bytes=4096)
+        issued = int(time.time())
+        proof = sign_private_signin_preparation(
+            os.environ.get(APPROVAL_KEY_ENV), identity.workspace_id, body, issued
+        )
+        return response(
+            {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
+        )
+
     @app.get("/v1/ui/setup/apis")
     async def list_apis(request: Request) -> JSONResponse:
         actor(request, mutating=False)
