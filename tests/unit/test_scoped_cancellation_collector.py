@@ -84,19 +84,19 @@ def _run(tmp_path: Path, monkeypatch, *, event: str, reply_lost: bool = False, a
 
 def test_proxy_eof_retains_collector_until_kernel_coverage(tmp_path, monkeypatch):
     calls, response = _run(tmp_path, monkeypatch, event="disconnect")
-    assert calls == [("worker-stopped", 5), ("coverage-then-close", 30)]
+    assert calls == [("worker-stopped", 5), ("coverage-then-close", 120)]
     assert response is None
 
 
 def test_lost_exit_reply_still_retains_collector(tmp_path, monkeypatch):
     calls, response = _run(tmp_path, monkeypatch, event="worker", reply_lost=True)
-    assert calls == [("worker-stopped", None), ("worker-stopped", 5), ("coverage-then-close", 30)]
+    assert calls == [("worker-stopped", None), ("worker-stopped", 5), ("coverage-then-close", 120)]
     assert response is None
 
 
 def test_normal_worker_exit_keeps_exact_exit_reply(tmp_path, monkeypatch):
     calls, response = _run(tmp_path, monkeypatch, event="worker")
-    assert calls == [("worker-stopped", None), ("coverage-then-close", 30)]
+    assert calls == [("worker-stopped", None), ("coverage-then-close", 120)]
     assert response == {"exit": 0}
 
 
@@ -105,7 +105,17 @@ def test_collector_loss_is_not_accepted_as_guest_completion(tmp_path, monkeypatc
         _run(tmp_path, monkeypatch, event="auditor")
 
 
-@pytest.mark.parametrize("audit_exit", [125, subprocess.TimeoutExpired("collector", 30)])
+@pytest.mark.parametrize("audit_exit", [125, subprocess.TimeoutExpired("collector", 120)])
 def test_collector_failure_or_timeout_remains_a_failure(tmp_path, monkeypatch, audit_exit):
     with pytest.raises((CapabilityUnavailableError, subprocess.TimeoutExpired)):
         _run(tmp_path, monkeypatch, event="disconnect", audit_exit=audit_exit)
+
+
+def test_late_accounting_has_bounded_post_exit_budget(tmp_path, monkeypatch):
+    calls, response = _run(tmp_path, monkeypatch, event="worker")
+    assert calls[0] == ("worker-stopped", None)
+    assert calls[1][0] == "coverage-then-close"
+    # Observed Dragon WSL tracee exit was over 43s before receipt failure.
+    # The guest is already stopped; only the auditor is given time to close.
+    assert 45 < calls[1][1] <= 120
+    assert response == {"exit": 0}

@@ -38,6 +38,9 @@ _WSL_INFRASTRUCTURE_PREFIXES = ("/mnt/wslg",)
 _MODULE = "potbot.tools.scoped_launcher"
 _PACKET = 128 * 1024
 _MAX_FDS = 8
+# Only the independent accounting process survives this post-exit window.
+# A stopped guest never gets extra execution authority or a success receipt.
+_POST_EXIT_COLLECTOR_RETENTION_SECONDS = 120
 
 
 def _peer(channel: socket.socket) -> tuple[int, int, int]:
@@ -352,8 +355,17 @@ def _finish_scoped_worker(
             # Keep TASKSTATS available for the controller's stop accounting.
             stop_owned_guest()
     # The controller reaps its proxy, seals traces, requests kernel coverage,
-    # then closes this collector. Retain the same bounded cleanup deadline.
-    if auditor.wait(timeout=30) != 0:
+    # then closes this collector. Trace sealing and durable receipt writes can
+    # exceed 30 seconds on a pressured WSL disk even after every tracee exits.
+    # Retain the passive auditor long enough to verify exact kernel coverage;
+    # a timeout still fails closed and the broker finally kills the auditor.
+    try:
+        audit_exit = auditor.wait(timeout=_POST_EXIT_COLLECTOR_RETENTION_SECONDS)
+    except subprocess.TimeoutExpired:
+        raise CapabilityUnavailableError(
+            "Scoped worker collector retention deadline exceeded"
+        ) from None
+    if audit_exit != 0:
         raise CapabilityUnavailableError("Scoped worker collector exited unsuccessfully")
 
 
