@@ -12,3 +12,22 @@ test('tray notices aggregate pending counts and expose no host or token',async t
 test('host verifies setup before issuing an exact proof; WSL receives no setup token',async t=>{withEnv(t);let calls=0;globalThis.fetch=async(url,opt)=>{calls++;if(url.endsWith('/v1/ui/setup/browser-approval-proof')){assert.equal(opt.headers['X-Potbot-Setup-Token'],env.POTBOT_UI_SETUP_TOKEN);assert.deepEqual(JSON.parse(opt.body),{id,confirm:true,decision:'approve',revision:0});return Response.json({workspaceId:ws,issued:123456,proof:'a'.repeat(64)});}assert.equal(url,'http://127.0.0.1:8766/v1/xpra/browser-approvals/'+id);assert.equal(opt.headers['X-Potbot-Setup-Token'],undefined);assert.equal(opt.headers['X-Potbot-Approval-Proof'],'a'.repeat(64));assert.equal(opt.headers['X-Potbot-Approval-Time'],'123456');assert.deepEqual(JSON.parse(opt.body),{confirm:true,decision:'approve',revision:0});return Response.json({workspaceId:ws,result:{...row,revision:2,state:'approved',approvedSessionId:'3'.repeat(32)}})};assert.equal((await decideBrowserApproval(post({confirm:false,decision:'approve',revision:0}),id)).status,400);assert.equal((await decideBrowserApproval(post({confirm:true,decision:'approve',revision:0},'https://evil.example'),id)).status,403);assert.equal(calls,0);const r=await decideBrowserApproval(post({confirm:true,decision:'approve',revision:0}),id);assert.equal(r.status,200);assert.equal((await r.json()).approvedSessionId,'3'.repeat(32));assert.equal(calls,2);});
 test('host authorization denial never dispatches the browser decision',async t=>{withEnv(t);let calls=0;globalThis.fetch=async url=>{calls++;assert.ok(url.endsWith('/v1/ui/setup/browser-approval-proof'));return new Response(null,{status:403})};const r=await decideBrowserApproval(post({confirm:true,decision:'approve',revision:0}),id);assert.equal(r.status,403);assert.match((await r.json()).error,/before the decision/);assert.equal(calls,1);});
 test('wrong-workspace proof is not forwarded',async t=>{withEnv(t);let calls=0;globalThis.fetch=async()=>{calls++;return Response.json({workspaceId:'wrong',issued:123456,proof:'a'.repeat(64)})};assert.equal((await decideBrowserApproval(post({confirm:true,decision:'approve',revision:0}),id)).status,502);assert.equal(calls,1);});
+
+test('always approve is separately proof-bound, and revocation uses an exact saved rule',async t=>{
+ withEnv(t);let expected='approve_always',calls=0;
+ globalThis.fetch=async (url,opt)=>{calls++;let body=JSON.parse(opt.body);
+  if(url.endsWith('/v1/ui/setup/browser-approval-proof')){assert.deepEqual(body,{id,confirm:true,decision:expected,revision:0});return Response.json({workspaceId:ws,issued:123456,proof:'a'.repeat(64)});}
+  assert.deepEqual(body,{confirm:true,decision:expected,revision:0});
+  return Response.json({workspaceId:ws,result:expected==='revoke'?{state:'revoked',id,host:'example.com',revision:1}:{...row,revision:2,state:'approved',approvedSessionId:'3'.repeat(32)}});
+ };
+ assert.equal((await decideBrowserApproval(post({confirm:true,decision:expected,revision:0}),id)).status,200);
+ expected='revoke';
+ assert.equal((await decideBrowserApproval(post({confirm:true,decision:expected,revision:0}),id)).status,200);
+ assert.equal(calls,4);
+});
+test('remembered host rules are shown only in the private inbox, not tray metadata',async t=>{
+ withEnv(t);const standing=[{id,host:'example.com',revision:0}];
+ globalThis.fetch=async url=>url.endsWith('browser-approvals')?Response.json({workspaceId:ws,items:[],standing}):Response.json({schema:'potbot-tool-upgrades-s11/v1',items:[]});
+ const privateResult=await (await approvalInbox(get())).json();assert.deepEqual(privateResult.standing,standing);
+ const notice=await (await approvalInbox(get(),true)).json();assert.equal(notice.count,0);assert.equal(notice.complete,true);assert.doesNotMatch(JSON.stringify(notice),/example.com/);
+});

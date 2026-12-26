@@ -409,6 +409,7 @@ class XpraApplicationSupervisor:
         popen: Callable[..., subprocess.Popen[bytes]] = subprocess.Popen,
         ai_monitor: Any = None,
         browser_leases: Any = None,
+        browser_standing: Any = None,
         browser_rpc: AbstractContextManager[SynBrowserRoute] | None = None,
         agent_displays: AgentXpraDisplayPool | None = None,
         gui_audit_factory: Callable[..., Any] | None = None,
@@ -427,7 +428,7 @@ class XpraApplicationSupervisor:
         self.workspace_id, self.principal_id = workspace_id, principal_id
         from potbot.tools.browser_approvals import BrowserApprovalInbox
 
-        self.browser_approvals = BrowserApprovalInbox()
+        self.browser_approvals = BrowserApprovalInbox(standing=browser_standing)
         self.recipes = {r.kind: r for r in recipes}
         self.backend, self.ledger, self.popen = backend, ledger, popen
         self.ai_monitor = ai_monitor
@@ -793,18 +794,30 @@ class XpraApplicationSupervisor:
             self.operator_attachment.require_healthy()
         return self.browser_approvals.list()
 
+    def list_standing_browser_approvals(self) -> list[dict[str, Any]]:
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        return self.browser_approvals.standing()
+
     def decide_browser_approval(
         self, identifier: str, revision: int, decision: str
     ) -> dict[str, Any]:
-        from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
-
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
+        if decision == "revoke":
+            return self.browser_approvals.revoke(identifier, revision)
         row = self.browser_approvals.decide(identifier, revision, decision)
         if decision == "decline":
             return row.public()
+        return self._launch_browser_approval(row)
+
+    def _launch_browser_approval(self, row: Any) -> dict[str, Any]:
+        from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
+
         gateway = None
         try:
+            if self._stop.is_set():
+                raise ScopeDeniedError("Browser supervisor is stopping")
             gateway = ApprovedBrowserGateway(row.host, row.id)
             gateway.start()
             session = self.start("controlled-browser", approved_gateway=gateway)
@@ -814,6 +827,13 @@ class XpraApplicationSupervisor:
                 gateway.close()
             self.browser_approvals.finish(row, None)
             raise
+
+    def _auto_launch_browser_approval(self, row: Any) -> None:
+        try:
+            self._launch_browser_approval(row)
+        except Exception:
+            # The exact claimed request is terminal/indeterminate. Never replay.
+            return
 
     def start(
         self, kind: str, *, agent_id: UUID | None = None, approved_gateway: Any = None
@@ -845,6 +865,8 @@ class XpraApplicationSupervisor:
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
         with self._lock:
+            if self._stop.is_set():
+                raise ScopeDeniedError("Application supervisor is stopping")
             self._settle()
             for previous in self._apps.values():
                 if previous.agent_id is not None and previous.process.poll() is not None:
@@ -1223,7 +1245,14 @@ class XpraApplicationSupervisor:
                 require_navigation_egress(command, policy)
             except ScopeDeniedError:
                 if actor_agent_id is None and self.browser_leases is not None:
-                    self.browser_approvals.request(identifier, command)
+                    remembered = self.browser_approvals.request(identifier, command)
+                    if remembered is not None:
+                        threading.Thread(
+                            target=self._auto_launch_browser_approval,
+                            args=(remembered,),
+                            daemon=True,
+                            name="potbot-standing-browser",
+                        ).start()
                 raise
 
         try:
@@ -1716,6 +1745,29 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
                 protected_mounts=tuple(paths.values())
                 + tuple(path for path in (ai_config, ai_past) if path is not None),
             )
+        browser_standing = None
+        if leases is not None:
+            from potbot.tools.browser_approvals import BrowserStandingStore
+
+            parent = path.resolve(strict=True).parent
+            private = parent / "browser-standing"
+            parent_info = parent.stat()
+            if (
+                parent_info.st_uid == os.getuid()
+                and not parent_info.st_mode & 0o077
+                and not any(
+                    private.is_relative_to(mount) or mount.is_relative_to(private)
+                    for mount in (
+                        *paths.values(),
+                        *(p for p in (ai_config, ai_past) if p is not None),
+                    )
+                )
+            ):
+                private.mkdir(mode=0o700, exist_ok=True)
+                if private.resolve(strict=True) == private:
+                    browser_standing = BrowserStandingStore(
+                        private / "approvals.json", server.workspace_id, principal
+                    )
         return XpraApplicationSupervisor(
             workspace_id=server.workspace_id,
             principal_id=principal,
@@ -1723,6 +1775,7 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
             backend=xbackend,
             ledger=ledger,
             browser_leases=leases,
+            browser_standing=browser_standing,
             browser_rpc=browser_rpc,
             agent_displays=pool,
             gui_audit_factory=gui_audit_factory,

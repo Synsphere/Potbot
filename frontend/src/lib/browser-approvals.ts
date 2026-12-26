@@ -15,3 +15,20 @@ export function browserApproval(value: unknown): BrowserApproval | null {
       !(x.approvedSessionId === null || typeof x.approvedSessionId === "string" && ID.test(x.approvedSessionId))) return null;
   return x as BrowserApproval;
 }
+
+export type StandingBrowserApproval = { id: string; host: string; revision: number };
+export function standingBrowserApproval(value: unknown): StandingBrowserApproval | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const x = value as Record<string, unknown>;
+  if (Object.keys(x).sort().join(",") !== "host,id,revision" ||
+      typeof x.id !== "string" || !ID.test(x.id) || typeof x.host !== "string" ||
+      !HOST.test(x.host) || !x.host.includes(".") || x.revision !== 0) return null;
+  return x as StandingBrowserApproval;
+}
+export function revokedBrowserApproval(value: unknown, id: string, revision: number): boolean {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const x = value as Record<string, unknown>;
+  return Object.keys(x).sort().join(",") === "host,id,revision,state" &&
+      x.id === id && x.state === "revoked" && x.revision === revision + 1 &&
+      typeof x.host === "string" && HOST.test(x.host) && x.host.includes(".");
+}

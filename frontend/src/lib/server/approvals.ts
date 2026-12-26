@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { browserApproval, type BrowserApproval } from "../browser-approvals.ts";
+import { browserApproval, standingBrowserApproval, revokedBrowserApproval, type BrowserApproval, type StandingBrowserApproval } from "../browser-approvals.ts";
 import { upgradeListing, type UpgradeRecord } from "../tool-upgrades.ts";
 import { potbotConfigForRequest, upstream } from "./potbot.ts";
 import { xpraBridgeConfigForWorkspace } from "./xpra.ts";
@@ -11,7 +11,7 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
   const operator = requireOperator(request); if (operator instanceof Response) return operator;
   if (new URL(request.url).search) return safeError("Unexpected approval query.", 400);
   const config = potbotConfigForRequest(request); if (!config) return safeError("Select an authorized workspace.", 503);
-  let browsers: BrowserApproval[] = [], tools: UpgradeRecord[] = [];
+  let browsers: BrowserApproval[] = [], tools: UpgradeRecord[] = [], standing: StandingBrowserApproval[] = [];
   const unavailable: string[] = [];
   const bridge = xpraBridgeConfigForWorkspace(config.workspaceId);
   await Promise.all([ (async () => {
@@ -19,10 +19,16 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
       if (!bridge) throw Error();
       const r = await fetch(`${bridge.base}/v1/xpra/browser-approvals`, {headers:{Authorization:`Bearer ${bridge.secret}`}, redirect:"error",cache:"no-store",signal:AbortSignal.timeout(7000)});
       if (!r.ok) throw Error();
-      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown};
+      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown;standing?:unknown};
       if (raw.workspaceId !== config.workspaceId || !Array.isArray(raw.items) || raw.items.length>128) throw Error();
       const rows = raw.items.map(browserApproval); if (rows.some(x=>!x || x.state!=="pending")) throw Error();
       browsers = rows as BrowserApproval[];
+      if(raw.standing!==undefined){
+        if(!Array.isArray(raw.standing)||raw.standing.length>32)throw Error();
+        const parsed=raw.standing.map(standingBrowserApproval);
+        if(parsed.some(x=>!x))throw Error();
+        standing=parsed as StandingBrowserApproval[];
+      }
     } catch { unavailable.push("browser"); }
   })(), (async () => {
     try {
@@ -37,7 +43,7 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
     return Response.json({schema:"potbot.approval-notices/v1",count:refs.length,browserCount:browsers.length,toolCount:tools.length,
       fingerprint:createHash("sha256").update(JSON.stringify(refs)).digest("hex"),complete:unavailable.length===0},{headers});
   }
-  return Response.json({workspaceId:config.workspaceId,browsers,tools,unavailable},{headers});
+  return Response.json({workspaceId:config.workspaceId,browsers,tools,standing,unavailable},{headers});
 }
 export async function decideBrowserApproval(request: Request, id: string): Promise<Response> {
   const operator=requireOperator(request);if(operator instanceof Response)return operator;
@@ -48,7 +54,7 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
   const data=raw as Record<string,unknown>;
-  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","decline"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
+  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","approve_always","decline","revoke"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
     const grant=await upstream(config,"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
     if(!grant.ok)return safeError("Host operator authorization refused before the decision.",grant.status===403?403:503);
@@ -57,8 +63,14 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
     const r=await fetch(`${bridge.base}/v1/xpra/browser-approvals/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Approval-Time":String(proof.issued),"X-Potbot-Approval-Proof":proof.proof,"Content-Type":"application/json"},body:JSON.stringify(data)});
     if(r.status===403)return safeError("Operator setup authorization refused before the decision. The request remains pending; check credential service health.",403);
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
-    const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};const row=browserApproval(result.result);
-    if(result.workspaceId!==bridge.workspaceId||!row||row.id!==id||row.state!==(data.decision==="approve"?"approved":"declined")||row.revision<=Number(data.revision))return safeError("Invalid approval receipt; refresh.",502);
+    const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};
+    if(result.workspaceId!==bridge.workspaceId)return safeError("Invalid approval receipt; refresh.",502);
+    if(data.decision==="revoke"){
+      if(!revokedBrowserApproval(result.result,id,Number(data.revision)))return safeError("Invalid revocation receipt; refresh.",502);
+      return Response.json(result.result,{headers});
+    }
+    const row=browserApproval(result.result);
+    if(!row||row.id!==id||row.state!==(data.decision==="decline"?"declined":"approved")||row.revision<=Number(data.revision))return safeError("Invalid approval receipt; refresh.",502);
     return Response.json(row,{headers});
   }catch{return safeError("Decision outcome unavailable; do not repeat it automatically.",503)}
 }

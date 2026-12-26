@@ -562,10 +562,11 @@ def create_app(
             raise HTTPException(503, "Browser approval inbox unavailable")
         try:
             rows = await asyncio.to_thread(apps.list_browser_approvals)
+            standing = await asyncio.to_thread(apps.list_standing_browser_approvals)
         except DomainError:
             raise HTTPException(503, "Browser approval inbox unavailable") from None
         return JSONResponse(
-            {"workspaceId": str(server.workspace_id), "items": rows},
+            {"workspaceId": str(server.workspace_id), "items": rows, "standing": standing},
             headers={"Cache-Control": "private, no-store"},
         )
 
@@ -611,7 +612,7 @@ def create_app(
                 or set(data) != {"decision", "revision", "confirm"}
                 or data["confirm"] is not True
                 or type(data["revision"]) is not int
-                or data["decision"] not in ("approve", "decline")
+                or data["decision"] not in ("approve", "approve_always", "decline", "revoke")
             ):
                 raise ValueError()
             from potbot.tools.browser_approval_proof import verify_browser_approval

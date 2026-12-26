@@ -27,3 +27,19 @@ The rendered-worker receipt now requires all six named cases for each of
 the four pinned browser profiles, including the brokered redirect test.
 The checker rejects missing, duplicate or substituted cases, and a unit
 check compares the explicit allowlist with the actual test definitions.
+
+## Remembered exact-host approvals
+
+The operator may select Always approve this host rather than Approve once.
+The proof binds the explicit decision to the exact pending request, workspace
+and revision. Only the operator-private, workspace/principal-bound store
+retains the hostname and opaque rule ID, no path or credential. A later
+operator-reserved navigation to that exact hostname claims one new bounded
+read-only browser without another approval prompt; the original navigation
+is still undispatched. Select the new session and navigate explicitly.
+Agent-owned browsers, other hosts, POST, cookies, passwords and verification
+remain outside this permission. Revoke future grants from Approvals; already
+issued ten-minute sessions retain their original lease and can be terminated
+separately. Expired, undispatched requests can be requested again; declined or
+indeterminate requests are not replayed. Corrupt or misplaced policy fails
+closed, and no existing approval becomes remembered automatically.
