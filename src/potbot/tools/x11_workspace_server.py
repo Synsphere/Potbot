@@ -665,6 +665,56 @@ def create_app(
             headers={"Cache-Control": "private, no-store"},
         )
 
+    from potbot.tools.live_private_signin import LivePrivateSignInPreparation
+
+    live_signin = LivePrivateSignInPreparation(apps) if apps is not None else None
+
+    @app.post("/v1/xpra/private-signin/prepare")
+    async def prepare_private_signin(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        if (
+            live_signin is None
+            or home_browser_authorize is None
+            or request.query_params
+            or request.headers.get("origin") not in allowed_origins
+            or any(
+                len(request.headers.getlist(k)) != 1
+                for k in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+            )
+            or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
+        ):
+            raise HTTPException(403, "Explicit operator setup required")
+        await run_in_threadpool(authenticate, authorization)
+        try:
+            await run_in_threadpool(
+                home_browser_authorize, request.headers.get("x-potbot-setup-token")
+            )
+        except DomainError:
+            raise HTTPException(403, "Operator setup authorization refused") from None
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 4096:
+                raise HTTPException(413, "Private browser setup too large")
+
+        def unique(items):
+            if len({k for k, _ in items}) != len(items):
+                raise ValueError()
+            return dict(items)
+
+        try:
+            command = json.loads(body, object_pairs_hook=unique)
+            result = await asyncio.to_thread(live_signin.prepare, command)
+        except (ValueError, TypeError, KeyError, OSError, RuntimeError, DomainError):
+            raise HTTPException(
+                409, "Private browser preparation rejected or indeterminate; do not replay"
+            ) from None
+        return JSONResponse(
+            {"workspaceId": str(server.workspace_id), "result": result},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
     # Setup is a distinct human/operator control-plane action, never a Cog
     # available to a reasoning model. Allocation permits one exact navigation.
     home_setup_lock = threading.RLock()

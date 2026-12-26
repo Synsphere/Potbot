@@ -240,6 +240,7 @@ class AgentXpraDisplayPool:
         cpu_seconds: int = 3600,
         max_file_bytes: int = 128 * 1024**2,
         max_open_files: int = 256,
+        gateway_override: Any = None,
     ) -> IsolationLaunch:
         """Construct bwrap argv with no access to the shared /home or X cookie.
 
@@ -258,6 +259,12 @@ class AgentXpraDisplayPool:
             or not 32 <= max_open_files <= 256
         ):
             raise ScopeDeniedError("agent browser limits must not exceed the approved envelope")
+        if gateway_override is not None:
+            from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
+
+            if not isinstance(gateway_override, ApprovedBrowserGateway) or gateway_override.expired:
+                raise ScopeDeniedError("agent sign-in gateway not admitted")
+        gateway = gateway_override if gateway_override is not None else self.browser_gateway
         display = self.acquire(agent_id)
         home = self._agent(agent_id)
         info = display.server.environment()
@@ -374,11 +381,10 @@ class AgentXpraDisplayPool:
                 args[matches[0]] = "--ro-bind"
             if is_browser:
                 args = browser_mount_admission(args, argv, home_destination=guest_home)
-            if self.browser_gateway is not None:
+            if gateway is not None:
                 # Broker ingress is UNIX only; only this agent's mount namespace
                 # gains one broker socket. The normal sandbox network remains
                 # private/denied. Tokens are FD-bound, not argv/env values.
-                gateway = self.browser_gateway
                 source = gateway.path
                 meta = source.lstat()
                 if (
@@ -472,11 +478,7 @@ class AgentXpraDisplayPool:
                     "cookie_sha256": hashlib.sha256(content).hexdigest(),
                     "shared_home_hidden": True,
                     "model_staging_hidden": True,
-                    "broker_inode": (
-                        self.browser_gateway.path.stat().st_ino
-                        if self.browser_gateway is not None
-                        else None
-                    ),
+                    "broker_inode": (gateway.path.stat().st_ino if gateway is not None else None),
                 }
             )
             os.close(old_fd)

@@ -855,7 +855,6 @@ class XpraApplicationSupervisor:
             if (
                 not isinstance(approved_gateway, ApprovedBrowserGateway)
                 or kind != "controlled-browser"
-                or agent_id is not None
                 or self.browser_leases is None
                 or not self.backend.server.readonly_mode
                 or approved_gateway.expired
@@ -932,7 +931,14 @@ class XpraApplicationSupervisor:
                 if agent_id is not None:
                     assert self.agent_displays is not None
                     launch = self.agent_displays.prepare(
-                        agent_id, argv=self.recipes[kind].argv, status_fd=write_fd
+                        agent_id,
+                        argv=self.recipes[kind].argv,
+                        status_fd=write_fd,
+                        **(
+                            {"gateway_override": approved_gateway}
+                            if approved_gateway is not None
+                            else {}
+                        ),
                     )
                 elif approved_gateway is not None:
                     launch = self.backend.prepare(
@@ -1591,7 +1597,9 @@ class XpraApplicationSupervisor:
         )
         if origin != approval.login.origin or time.time() >= approval.expires_unix:
             raise ScopeDeniedError("authenticated transport origin or expiry mismatch")
-        gateway = getattr(self.agent_displays, "browser_gateway", None)
+        with self._lock:
+            app = self._get(identifier)
+            gateway = app.approved_gateway or getattr(self.agent_displays, "browser_gateway", None)
         if (
             gateway is None
             or getattr(gateway, "expired", False)

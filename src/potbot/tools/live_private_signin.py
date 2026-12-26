@@ -1,0 +1,137 @@
+"""Owner-confirmed live sign-in preparation; no account credential authority."""
+
+from __future__ import annotations
+
+import hashlib
+import threading
+import time
+from collections.abc import Callable
+from urllib.parse import urlsplit
+from uuid import UUID
+
+from potbot.controller.browser_cogs import BrowserControlService
+from potbot.domain.auth import WorkspaceContext
+from potbot.domain.errors import ScopeDeniedError, StateMismatchError
+from potbot.tools.browser_https_routes import AuthenticatedHTTPSPolicy
+from potbot.tools.home_browser_bridge import public_url
+
+
+class LivePrivateSignInPreparation:
+    """Only trusted operator setup creates a fresh exact-host agent browser.
+
+    This creates a pending sign-in approval, not authenticated authority.
+    No password, cookie, agent token or raw browser state leaves this class.
+    """
+
+    def __init__(self, apps, *, gateway_factory: Callable | None = None):
+        self.apps = apps
+        if gateway_factory is None:
+            from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
+
+            gateway_factory = ApprovedBrowserGateway
+        self.gateway_factory = gateway_factory
+        self._lock = threading.Lock()
+        self._used: set[str] = set()
+
+    def prepare(self, command: dict) -> dict:
+        keys = {
+            "confirm",
+            "requestId",
+            "agentId",
+            "accountId",
+            "url",
+            "task",
+            "postPaths",
+            "maxPosts",
+            "readAfterSignIn",
+        }
+        if not isinstance(command, dict) or set(command) != keys or command["confirm"] is not True:
+            raise ScopeDeniedError("explicit private browser setup required")
+        request, agent, account = (UUID(command[k]) for k in ("requestId", "agentId", "accountId"))
+        if any(
+            str(v) != command[k]
+            for v, k in zip(
+                (request, agent, account), ("requestId", "agentId", "accountId"), strict=True
+            )
+        ):
+            raise ScopeDeniedError("private browser identities invalid")
+        url = public_url(command["url"])
+        origin = "https://" + str(urlsplit(url).hostname)
+        task = command["task"]
+        if (
+            not isinstance(task, str)
+            or not 1 <= len(task) <= 512
+            or not task.strip()
+            or type(command["postPaths"]) is not list
+            or type(command["readAfterSignIn"]) is not bool
+        ):
+            raise ScopeDeniedError("private browser task scope invalid")
+        paths = tuple(command["postPaths"])
+        AuthenticatedHTTPSPolicy(
+            origin, post_paths=paths, max_posts=command["maxPosts"], expires_unix=time.time() + 300
+        )
+        if self.apps.agent_displays is None or self.apps.browser_leases is None:
+            raise ScopeDeniedError("private agent display not configured")
+        # The enrolled home and pinned image must already exist. Never create a
+        # new agent identity or transfer another agent's browser here.
+        self.apps.agent_displays._agent(agent)
+        with self._lock:
+            if request.hex in self._used or len(self._used) >= 128:
+                raise StateMismatchError(
+                    "private browser setup already attempted or capacity reached"
+                )
+            self._used.add(request.hex)
+        gateway = None
+        session = None
+        try:
+            gateway = self.gateway_factory(origin.removeprefix("https://"), request.hex)
+            gateway.start()
+            launched = self.apps.start(
+                "controlled-browser", agent_id=agent, approved_gateway=gateway
+            )
+            session = launched["id"]
+            if launched.get("state") != "running":
+                raise StateMismatchError("private browser did not start")
+            reservation = self.apps.agent_browser_reservation(agent, session, ttl_seconds=300)
+            token = reservation["token"]
+            raw = self.apps.browser_command(
+                session, {"op": "navigate", "url": url}, lease_token=token, actor_agent_id=agent
+            )
+            # Read-only navigation receipt must remain within the exact host.
+            # A challenge or login page is not an authenticated result.
+            from potbot.controller.browser_login import exact_origin
+
+            if not isinstance(raw, dict) or exact_origin(raw.get("url"), document=True) != origin:
+                raise StateMismatchError("private browser navigation origin changed")
+            with self.apps.browser_leases.operation(
+                session, token, owner_kind="agent", owner_id=agent
+            ) as lease:
+                self.apps.browser_leases.require_inflight(lease)
+            control = BrowserControlService(
+                actor=WorkspaceContext(self.apps.workspace_id, self.apps.principal_id),
+                apps=self.apps,
+                artifacts=None,
+                policy=None,
+                approved_sessions=(session,),
+                reservations=(lease,),
+                private_login_only=True,
+            )
+            result = control.request_operator_sign_in(
+                session,
+                origin=origin,
+                account=account,
+                task_sha256=hashlib.sha256(task.encode("utf-8")).hexdigest(),
+                post_paths=paths,
+                max_posts=command["maxPosts"],
+                read_after=command["readAfterSignIn"],
+            )
+            return result
+        except BaseException:
+            if session is not None:
+                try:
+                    self.apps.fence_browser(session)
+                except Exception:
+                    pass
+            if gateway is not None:
+                gateway.close()
+            raise

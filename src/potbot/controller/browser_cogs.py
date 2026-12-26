@@ -46,12 +46,13 @@ class BrowserControlService:
         actor: WorkspaceContext,
         apps: XpraApplicationSupervisor | HomeBrowserTransport,
         artifacts: Any,
-        policy: ExecutionPolicy,
+        policy: ExecutionPolicy | None,
         approved_sessions: tuple[str, ...],
         allow_model_preview: bool = False,
         gallery: BrowserEvidenceGallery | None = None,
         reservations: tuple[BrowserLease, ...] = (),
         login_resolver: LoginResolver | None = None,
+        private_login_only: bool = False,
     ) -> None:
         if (
             not isinstance(actor, WorkspaceContext)
@@ -61,7 +62,20 @@ class BrowserControlService:
         ):
             raise ScopeDeniedError("browser control requires the owning operator workspace")
         if (
-            not isinstance(policy, ExecutionPolicy)
+            type(private_login_only) is not bool
+            or (
+                private_login_only
+                and (
+                    not isinstance(apps, XpraApplicationSupervisor)
+                    or artifacts is not None
+                    or policy is not None
+                    or gallery is not None
+                    or allow_model_preview
+                    or len(reservations) != 1
+                    or len(approved_sessions) != 1
+                )
+            )
+            or (not private_login_only and not isinstance(policy, ExecutionPolicy))
             or not isinstance(approved_sessions, tuple)
             or not 1 <= len(approved_sessions) <= 12
             or len(set(approved_sessions)) != len(approved_sessions)
@@ -74,7 +88,8 @@ class BrowserControlService:
         self.actor, self.apps, self.policy = actor, apps, policy
         self.approved_sessions = frozenset(approved_sessions)
         self.allow_model_preview = allow_model_preview
-        self.recorder = BrowserEvidenceRecorder(artifacts, actor)
+        self.recorder = None if private_login_only else BrowserEvidenceRecorder(artifacts, actor)
+        self.private_login_only = private_login_only
         if gallery is not None and not isinstance(gallery, BrowserEvidenceGallery):
             raise ScopeDeniedError("browser gallery is not an operator index")
         if (
@@ -132,7 +147,8 @@ class BrowserControlService:
 
     def _authorize(self, actor: WorkspaceContext, session: str, invocation_id: UUID) -> None:
         if (
-            actor != self.actor
+            self.private_login_only
+            or actor != self.actor
             or not isinstance(invocation_id, UUID)
             or (session not in self.approved_sessions)
         ):
@@ -470,6 +486,7 @@ class BrowserControlService:
         """
         session, cmd = validate_request(group, request)
         self._authorize(actor, session, invocation_id)
+        assert self.recorder is not None and self.policy is not None
         kind = {"observe": "observation", "act": "action", "pick": "action", "capture": "capture"}[
             group
         ]

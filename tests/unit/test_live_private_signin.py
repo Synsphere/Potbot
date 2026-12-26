@@ -1,0 +1,109 @@
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from potbot.tools.live_private_signin import LivePrivateSignInPreparation
+
+from potbot.domain.errors import ScopeDeniedError, StateMismatchError
+from tests.unit.test_s40_rebased_supervisor import service
+
+
+def test_live_private_setup_requests_without_authority_and_never_replays(monkeypatch):
+    host, app, agent, _ = service()
+    from potbot.tools.private_signin_approvals import PrivateSignInInbox
+
+    host.private_signin_approvals = PrivateSignInInbox(host.workspace_id, host.principal_id)
+    events = []
+
+    class Gateway:
+        def __init__(self, hostname, request):
+            self.policy = SimpleNamespace(hosts=(hostname,))
+            self.expired = False
+
+        def start(self):
+            events.append("broker")
+
+        def close(self):
+            events.append("close")
+
+    host.agent_displays._agent = lambda a: None if a == agent else pytest.fail("wrong agent")
+
+    def start(kind, *, agent_id, approved_gateway):
+        assert kind == "controlled-browser" and agent_id == agent
+        app.approved_gateway = approved_gateway
+        events.append("start")
+        return {"id": app.id, "state": "running"}
+
+    monkeypatch.setattr(host, "start", start)
+
+    def browser(session, cmd, **kw):
+        assert (
+            session == app.id
+            and kw["actor_agent_id"] == agent
+            and cmd == {"op": "navigate", "url": "https://fixture.example.com/login"}
+        )
+        events.append("navigate")
+        return {"url": "https://fixture.example.com/login"}
+
+    monkeypatch.setattr(host, "browser_command", browser)
+    host.agent_displays.protocol_socket = lambda _: __import__("pathlib").Path("fixture.sock")
+    p = LivePrivateSignInPreparation(host, gateway_factory=Gateway)
+    cmd = {
+        "confirm": True,
+        "requestId": str(uuid4()),
+        "agentId": str(agent),
+        "accountId": str(uuid4()),
+        "url": "https://fixture.example.com/login",
+        "task": "Retrieve test list",
+        "postPaths": ["/login"],
+        "maxPosts": 1,
+        "readAfterSignIn": True,
+    }
+    with pytest.raises(ScopeDeniedError):
+        p.prepare({**cmd, "confirm": False})
+    assert events == []
+    result = p.prepare(cmd)
+    assert result["state"] == "pending" and events == ["broker", "start", "navigate"]
+    assert host.private_signin_approvals.list() == [result]
+    with pytest.raises(StateMismatchError):
+        p.prepare(cmd)
+    assert events == ["broker", "start", "navigate"]
+    assert "token" not in result and "password" not in result
+    from potbot.controller.browser_login import LoginResolution, LoginResolver
+
+    monkeypatch.setattr(
+        LoginResolver, "resolve", lambda *args, **kwargs: LoginResolution("unavailable")
+    )
+
+    def channel(command, **options):
+        if command["op"] == "auth.transport.enable":
+            assert options == {"allow_private_transport": True}
+            events.append("transport")
+            return {"status": "activated"}
+        return {"url": "https://fixture.example.com/login"}
+
+    app.browser_control.call = channel
+    # Only this session's disposable gateway is admitted; no global host list.
+    host.agent_displays.browser_gateway = None
+    approved = host.decide_browser_approval(result["id"], result["revision"], "signin_approve")
+    assert approved["state"] == "active" and events[-1] == "transport"
+
+
+def test_host_private_only_controller_cannot_dispatch_evidence():
+    from potbot.controller.browser_cogs import BrowserControlService
+    from potbot.domain.auth import WorkspaceContext
+
+    host, app, agent, _ = service()
+    actor = WorkspaceContext(host.workspace_id, host.principal_id)
+    lease = host.browser_leases.reserve(app.id, owner_kind="agent", owner_id=agent)
+    control = BrowserControlService(
+        actor=actor,
+        apps=host,
+        artifacts=None,
+        policy=None,
+        approved_sessions=(app.id,),
+        reservations=(lease,),
+        private_login_only=True,
+    )
+    with pytest.raises(ScopeDeniedError):
+        control._authorize(actor, app.id, uuid4())
