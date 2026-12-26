@@ -622,15 +622,52 @@ async def install_authenticated_https_routes(
     could bypass Playwright interception. 307/308 are always refused.
     """
     semaphore = asyncio.Semaphore(1)
+    bootstrap_remaining = 8
 
     async def intercept(route: Any) -> None:
+        nonlocal bootstrap_remaining
         req = route.request
         try:
             policy.target(req.url, req.method)
-            # Deny frames and worker requests; credentials remain on the
-            # explicitly admitted top-level page.
-            if req.frame is not req.frame.page.main_frame or (
-                bound_page is not None and req.frame.page is not bound_page
+            # The approved sandbox owns one browser context. Its top-level
+            # windows and popups share that context's cookie store and the
+            # single transaction budget. No other context, child frame or
+            # worker gains authority. Retain the optional single-page fence
+            # for callers that deliberately need it.
+            try:
+                frame = req.frame
+            except Exception:
+                # Chromium may issue the popup's first navigation before
+                # Playwright exposes its frame. Never forward a frame-less
+                # request, even a cookie-bearing GET. An inert local document
+                # makes the frame observable before a new GET is considered.
+                # No response cookie, remote bytes, POST or body is replayed.
+                if (
+                    bound_page is not None
+                    or req.method != "GET"
+                    or not req.is_navigation_request()
+                    or req.resource_type != "document"
+                    or bootstrap_remaining <= 0
+                ):
+                    raise EgressDenied("private popup frame not yet admitted") from None
+                bootstrap_remaining -= 1
+                policy.target(req.url, "GET")
+                safe = html.escape(req.url, quote=True)
+                await route.fulfill(
+                    status=200,
+                    headers={
+                        "content-type": "text/html; charset=utf-8",
+                        "cache-control": "no-store",
+                        "content-security-policy": "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+                    },
+                    body=f'<!doctype html><meta http-equiv="refresh" content="0;url={safe}">',
+                )
+                return
+            page = frame.page
+            if (
+                frame is not page.main_frame
+                or page.context is not context
+                or (bound_page is not None and page is not bound_page)
             ):
                 raise EgressDenied("private HTTPS requires top-level document scope")
             headers = await req.all_headers()

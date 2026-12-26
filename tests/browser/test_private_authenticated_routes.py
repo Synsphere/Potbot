@@ -6,6 +6,7 @@ import time
 from urllib.parse import parse_qs
 
 import pytest
+
 from potbot.tools.browser_https_routes import (
     AuthenticatedHTTPSPolicy,
     RoutedResponse,
@@ -76,9 +77,53 @@ def test_rendered_private_redirect_preserves_cookies_and_never_replays_form():
                 assert [method for _, method in seen].count("POST") == 1
                 assert all(url.startswith(origin + "/") for url, _ in seen)
                 assert len(await ctx.cookies()) == 2
-                scope.revoke()
+                # A real secondary popup in the same sandbox context sees
+                # both authenticated HttpOnly cookies without copying them.
+                before_popup = len(seen)
+                async with page.expect_popup() as pending:
+                    await page.evaluate("(url) => window.open(url, '_blank')", origin + "/account")
+                popup = await pending.value
+                await popup.wait_for_load_state("domcontentloaded")
+                assert await popup.locator("h1").inner_text(timeout=8000) == "Authenticated fixture"
+                assert popup.context is ctx
+                assert seen[before_popup:] == [(origin + "/account", "GET")]
+                # An iframe must still never reach the authenticated fetch.
+                before_frame = len(seen)
+                await page.evaluate(
+                    """(url) => new Promise(resolve => {
+                    const frame = document.createElement('iframe');
+                    frame.onload = resolve;
+                    frame.src = url;
+                    document.body.appendChild(frame);
+                })""",
+                    origin + "/account",
+                )
+                assert len(seen) == before_frame
+                another = await ctx.new_page()
+                await another.goto(origin + "/account")
+                assert await another.locator("h1").inner_text() == "Authenticated fixture"
+                foreign = await browser.new_context(service_workers="block")
+                try:
+                    assert await foreign.cookies(origin) == []
+                finally:
+                    await foreign.close()
+                assert [method for _, method in seen].count("POST") == 1
+                scope.seal_posts()
+                await popup.goto(origin + "/account")
+                assert await popup.evaluate(
+                    """async (url) => {
+                    try { await fetch(url, {method: 'POST', body: 'a=b'}); return false; }
+                    catch { return true; }
+                }""",
+                    origin + "/login",
+                )
+                assert [method for _, method in seen].count("POST") == 1
                 with pytest.raises(Error, match="ERR_BLOCKED_BY_CLIENT"):
-                    await page.goto(origin + "/account", timeout=3000)
+                    await popup.goto("https://foreign.example/account", timeout=3000)
+                scope.revoke()
+                for view in (page, popup, another):
+                    with pytest.raises(Error, match="ERR_BLOCKED_BY_CLIENT"):
+                        await view.goto(origin + "/account", timeout=3000)
             finally:
                 await browser.close()
 

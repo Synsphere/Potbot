@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
+
 from potbot.controller.browser_login import AuthenticatedTransportGrant, LoginGrant
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError
@@ -23,6 +24,8 @@ def test_worker_excludes_transport_from_public_and_login_commands(monkeypatch):
     installed = []
 
     async def install(context, socket, token, *, policy, bound_page):
+        assert context is worker.context
+        assert bound_page is None  # sandbox context, not root window
         installed.append(policy)
 
     monkeypatch.setattr(module, "install_authenticated_https_routes", install)

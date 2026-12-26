@@ -31,7 +31,7 @@ The fixtures are not a live DistroKid or Google sign-in qualification.
 
 ## Live browser preparation
 
-Use Approvals → Prepare live private sign-in with an existing enrolled
+Use Approvals â†’ Prepare live private sign-in with an existing enrolled
 agent, opaque account reference, exact public HTTPS login URL and task.
 The operator confirms a fresh public read-only navigation first. The host
 creates a disposable exact-host CONNECT gateway mounted into that original
@@ -74,7 +74,7 @@ enrolled agents remain selectable; an indeterminate preparation is not
 retried. A separate private sign-in approval remains compulsory.
 
 Live deployment evidence, 26 December 2026: merged host 114e21f,
-signed system image beb2810 (digest b653a826…77b7), 15 OCI blobs and the
+signed system image beb2810 (digest b653a826â€¦77b7), 15 OCI blobs and the
 two guest browser source SHA-256 hashes verified. The new signed image
 was activated on Dragon, sandbox smoke qualification passed, and UI,
 approval inbox, Xpra application and agent-inventory APIs returned 200.
@@ -228,3 +228,27 @@ Zero-POST preparation demonstrations retain the read-only display. DistroKid
 public login handler uses the exact path /api/loginCheck/ (with a query) and
 a separately hosted CAPTCHA; full operator input does not itself grant
 cross-origin network or verification authority.
+
+### Sandbox-wide browser context (Wyndlet migration)
+
+The operator approves a sandbox browser sign-in, not a particular visible
+window. All top-level pages of its current Chromium context (original tab,
+secondary popup and new tabs) share the normal browser cookie store and
+the single approved transport budget. No credential state is exported or
+copied, and other contexts remain isolated. The root-page fence has been
+replaced by exact context membership; child frames and worker requests
+are still denied. POST sealing and revocation cover every page together.
+For a popup's initial GET issued before Chromium exposes a frame, the
+context route returns an inert local document and performs a new GET only
+after the top-level frame is observable. It never forwards the frame-less
+request or its cookies. This bootstrap is limited to eight attempts and
+cannot authorize a new origin or retry a POST.
+
+This is **same-context, same-origin** session sharing. Cross-origin identity
+provider and challenge resources still require a declared transaction scope,
+authorized together by the operator's single sign-in decision, not one
+click per popup. A later milestone must reuse the same sandbox-owned browser
+context across independently requested windows, retaining session state
+according to the sandbox lifecycle. The current patch neither shares
+credentials between independent browser contexts nor extends the login
+grant to arbitrary hosts, and does not change the signed image in place.

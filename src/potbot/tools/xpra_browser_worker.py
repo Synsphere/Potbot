@@ -938,8 +938,12 @@ class BrowserWorker:
             self._private_transport = (data["approval"], policy, data["read_after_sign_in"])
             try:
                 # Later route takes precedence; it aborts, never falls back.
+                # One operator approval belongs to the sandbox context, not
+                # the title/window that happened to initiate the transaction.
+                # Keep the exact origin, approval lifetime and POST budget;
+                # all top-level pages in this one context share them.
                 await install_authenticated_https_routes(
-                    self.context, *self._egress_config, policy=policy, bound_page=self.page
+                    self.context, *self._egress_config, policy=policy, bound_page=None
                 )
             except Exception:
                 policy.revoke()
