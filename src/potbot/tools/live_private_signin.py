@@ -124,14 +124,21 @@ class LivePrivateSignInPreparation:
             reservation = self.apps.agent_browser_reservation(agent, session, ttl_seconds=300)
             token = reservation["token"]
             phase = "public-read-only-navigation"
-            raw = self.apps.browser_command(
-                session, {"op": "navigate", "url": url}, lease_token=token, actor_agent_id=agent
+            raw = self.apps.prepare_signin_navigation(
+                session, url, lease_token=token, actor_agent_id=agent
             )
             # Read-only navigation receipt must remain within the exact host.
             # A challenge or login page is not an authenticated result.
             from potbot.controller.browser_login import exact_origin
 
-            if not isinstance(raw, dict) or exact_origin(raw.get("url"), document=True) != origin:
+            if (
+                not isinstance(raw, dict)
+                or raw.get("navigationCommitted") is not True
+                or type(raw.get("status")) is not int
+                or not 200 <= raw["status"] <= 599
+                or 300 <= raw["status"] <= 399
+                or exact_origin(raw.get("url"), document=True) != origin
+            ):
                 raise StateMismatchError("private browser navigation origin changed")
             with self.apps.browser_leases.operation(
                 session, token, owner_kind="agent", owner_id=agent
@@ -160,9 +167,10 @@ class LivePrivateSignInPreparation:
             return result
         except BaseException as error:
             logging.getLogger(__name__).warning(
-                "Private sign-in preparation failed: phase=%s exception=%s",
+                "Private sign-in preparation failed: phase=%s exception=%s broker=%s",
                 phase,
                 type(error).__name__,
+                gateway.diagnostics() if callable(getattr(gateway, "diagnostics", None)) else {},
             )
             if session is not None:
                 try:

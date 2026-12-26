@@ -236,3 +236,71 @@ def test_rendered_approved_cross_origin_popup_returns_shared_session(distrokid):
                 await browser.close()
 
     asyncio.run(exercise())
+
+
+def test_signin_preparation_commits_before_slow_script_finishes():
+    import threading
+
+    from playwright.async_api import async_playwright
+
+    from potbot.tools.browser_https_routes import RoutedNavigation, install_https_routes
+    from potbot.tools.xpra_browser_worker import BrowserWorker
+
+    rp = "https://fixture.example"
+    started = threading.Event()
+    release = threading.Event()
+    calls = []
+
+    def fetch(url, method, **_):
+        calls.append((url, method))
+        if url == rp + "/start":
+            return RoutedResponse(302, {"location": "/login"}, b"")
+        if url == rp + "/login":
+            return RoutedResponse(
+                200,
+                {"content-type": "text/html"},
+                b'<script src="/slow.js"></script><h1>Sign in</h1>',
+            )
+        if url == rp + "/slow.js":
+            started.set()
+            assert release.wait(12), "fixture was not released"
+            return RoutedResponse(200, {"content-type": "application/javascript"}, b"")
+        raise AssertionError("unexpected synthetic request")
+
+    async def exercise():
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch(headless=True, args=["--disable-gpu"])
+            try:
+                context = await browser.new_context(service_workers="block")
+                navigation = RoutedNavigation()
+                await install_https_routes(
+                    context,
+                    "fixture-socket",
+                    "fixture-token",
+                    fetch=fetch,
+                    navigation=navigation,
+                )
+                page = await context.new_page()
+                worker = BrowserWorker("playwright", False)
+                worker.page = page
+                worker._navigation = navigation
+                data = {"op": "navigate", "url": rp + "/start", "completion": "commit"}
+                with pytest.raises(ValueError):
+                    await worker.execute(data)
+                result = await asyncio.wait_for(worker.execute(data, allow_login=True), timeout=5)
+                assert result == {
+                    "url": rp + "/login",
+                    "status": 200,
+                    "navigationCommitted": True,
+                }
+                assert not release.is_set()
+                assert await asyncio.to_thread(started.wait, 5)
+                release.set()
+                assert await page.locator("h1").inner_text() == "Sign in"
+                assert calls.count((rp + "/start", "GET")) == 1
+                assert calls.count((rp + "/login", "GET")) == 1
+            finally:
+                release.set()
+                await browser.close()
+
+    asyncio.run(exercise())

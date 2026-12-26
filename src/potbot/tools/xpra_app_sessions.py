@@ -1252,6 +1252,33 @@ class XpraApplicationSupervisor:
             identifier, command, lease_token=lease_token, actor_agent_id=actor_agent_id
         )
 
+    def prepare_signin_navigation(
+        self, identifier: str, url: str, *, lease_token: str, actor_agent_id: UUID
+    ) -> dict[str, Any]:
+        """Host-only, pre-approval, exact already brokered read-only navigation."""
+        from potbot.tools.browser_https_routes import checked_target
+
+        host, _ = checked_target(url, "GET")
+        with self._lock:
+            app = self._get(identifier)
+            gateway = app.approved_gateway
+            if (
+                app.agent_id != actor_agent_id
+                or app.authenticated_transport is not None
+                or gateway is None
+                or gateway.expired
+                or gateway.policy.hosts != (host,)
+            ):
+                raise ScopeDeniedError("sign-in preparation requires its exact read-only broker")
+        # Only this fixed command is constructed with the host-only bit.
+        return self._browser_command(
+            identifier,
+            {"op": "navigate", "url": url, "completion": "commit"},
+            lease_token=lease_token,
+            actor_agent_id=actor_agent_id,
+            allow_login=True,
+        )
+
     def begin_browser_private_sign_in(
         self,
         identifier: str,

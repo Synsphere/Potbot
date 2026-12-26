@@ -308,3 +308,20 @@ The rendered Chromium journey uses synthetic responses and confirms the popup,
 callback, cookie isolation, shared primary-site session and route denials;
 it does not establish live account authentication. A new separately approved
 transaction on the updated signed browser image is required for a live retest.
+
+
+### Bounded pre-approval navigation
+
+Private sign-in preparation uses a host-only, commit-completion navigation
+on the original reserved agent browser. A confirmed HTTP document can be
+shown and the owner asked for an approval without waiting for every parser-
+blocking script to finish. The read-only broker still intercepts requests,
+the navigation still follows only bounded same-origin redirects, and the
+preparation checks a committed final exact origin and non-redirect response.
+The commit receipt is not authentication evidence or a claim about fully
+loaded content. Ordinary navigation still waits for DOM content and returns
+the title. Only the host constructs the commit-only command, and the
+transport must still be inactive; public Cogs cannot request it. No old
+navigation or form submission is replayed. A failed attempt is fenced as
+before. Broker failures emit only aggregate fixed diagnostic labels, not
+hostnames, URLs, cookies, proxy tokens or raw exceptions.

@@ -222,7 +222,7 @@ RULES = {
     "inspect.start": set(),
     "inspect.poll": set(),
     "inspect.stop": set(),
-    "navigate": {"url"},
+    "navigate": {"url", "completion"},
     "inspect.at": {"x", "y"},
     "input.pointer": {"action", "x", "y", "deltaY", "button"},
     "input.keyboard": {"action", "key", "text"},
@@ -376,6 +376,14 @@ def validate_command(
         if not _string(data["url"], 2048):
             raise ValueError("invalid browser URL")
         url = urlsplit(data["url"])
+        if "completion" in data and (
+            allow_login is not True
+            or data["completion"] != "commit"
+            or url.scheme != "https"
+            or url.query
+            or url.fragment
+        ):
+            raise ValueError("commit-only sign-in preparation is not admitted")
         if url.scheme == "file":
             if (
                 url.netloc
@@ -1020,6 +1028,15 @@ class BrowserWorker:
                 real = Path(unquote(urlsplit(url).path)).resolve(strict=True)
                 if not real.is_relative_to(Path("/home")) or not real.is_file():
                     raise ValueError("file outside workspace")
+            if data.get("completion") == "commit":
+                if self._navigation is None or self._private_transport_state != "inactive":
+                    raise ValueError("commit-only sign-in requires the read-only broker")
+                response = await self._navigation.goto(self.page, url, wait_until="commit")
+                return {
+                    "url": _safe_url(self.page.url),
+                    "navigationCommitted": True,
+                    "status": response.status,
+                }
             if self._navigation is not None and url.startswith("https://"):
                 await self._navigation.goto(self.page, url)
             else:

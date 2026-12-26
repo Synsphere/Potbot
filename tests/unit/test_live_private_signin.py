@@ -42,12 +42,23 @@ def test_live_private_setup_requests_without_authority_and_never_replays(monkeyp
         assert (
             session == app.id
             and kw["actor_agent_id"] == agent
-            and cmd == {"op": "navigate", "url": "https://fixture.example.com/login"}
+            and kw["allow_login"] is True
+            and cmd
+            == {
+                "op": "navigate",
+                "url": "https://fixture.example.com/login",
+                "completion": "commit",
+            }
         )
         events.append("navigate")
-        return {"url": "https://fixture.example.com/login"}
+        return {
+            "url": "https://fixture.example.com/login",
+            "navigationCommitted": True,
+            "status": 200,
+        }
 
-    monkeypatch.setattr(host, "browser_command", browser)
+    real_browser = host._browser_command
+    monkeypatch.setattr(host, "_browser_command", browser)
     host.agent_displays.protocol_socket = lambda _: __import__("pathlib").Path("fixture.sock")
     p = LivePrivateSignInPreparation(host, gateway_factory=Gateway)
     cmd = {
@@ -80,6 +91,7 @@ def test_live_private_setup_requests_without_authority_and_never_replays(monkeyp
         assert result["identityProvider"] == provider
         assert result["maxPosts"] == 0
         return
+    monkeypatch.setattr(host, "_browser_command", real_browser)
     from potbot.controller.browser_login import LoginResolution, LoginResolver
 
     monkeypatch.setattr(
@@ -179,3 +191,42 @@ def test_fresh_test_agent_requires_explicit_admission_and_host_generated_identit
     with pytest.raises(StateMismatchError, match="already attempted"):
         p.prepare(command)
     assert enrolled == [expected]
+
+
+def test_commit_navigation_is_host_only_and_requires_exact_readonly_gateway(monkeypatch):
+    from potbot.tools.xpra_browser_worker import validate_command
+
+    url = "https://fixture.example.com/login"
+    cmd = {"op": "navigate", "url": url, "completion": "commit"}
+    assert validate_command({"op": "navigate", "url": url})["url"] == url
+    with pytest.raises(ValueError):
+        validate_command(cmd)
+    assert validate_command(cmd, allow_login=True) == cmd
+    for bad in (
+        {**cmd, "completion": "domcontentloaded"},
+        {**cmd, "url": "http://fixture.example.com/login"},
+        {**cmd, "url": url + "?query=secret"},
+        {**cmd, "url": url + "#fragment"},
+    ):
+        with pytest.raises(ValueError):
+            validate_command(bad, allow_login=True)
+    host, app, agent, _ = service()
+    events = []
+    monkeypatch.setattr(host, "_browser_command", lambda *a, **kw: events.append((a, kw)) or {})
+    with pytest.raises(ScopeDeniedError):
+        host.prepare_signin_navigation(app.id, url, lease_token="lease", actor_agent_id=agent)
+    app.approved_gateway = SimpleNamespace(
+        expired=False, policy=SimpleNamespace(hosts=("fixture.example.com",))
+    )
+    with pytest.raises(ScopeDeniedError):
+        host.prepare_signin_navigation(
+            app.id, "https://other.example/login", lease_token="lease", actor_agent_id=agent
+        )
+    assert not events
+    host.prepare_signin_navigation(app.id, url, lease_token="lease", actor_agent_id=agent)
+    assert events == [
+        ((app.id, cmd), {"lease_token": "lease", "actor_agent_id": agent, "allow_login": True})
+    ]
+    app.authenticated_transport = object()
+    with pytest.raises(ScopeDeniedError):
+        host.prepare_signin_navigation(app.id, url, lease_token="lease", actor_agent_id=agent)

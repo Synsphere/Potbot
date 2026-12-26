@@ -278,8 +278,14 @@ class RoutedNavigation:
         self._next = target
         return True
 
-    async def goto(self, page: Any, url: str, *, timeout: float = 8.0) -> Any:
-        if self._active or not 0 < timeout <= 10:
+    async def goto(
+        self, page: Any, url: str, *, timeout: float = 8.0, wait_until: str = "domcontentloaded"
+    ) -> Any:
+        if (
+            self._active
+            or not 0 < timeout <= 10
+            or wait_until not in {"domcontentloaded", "commit"}
+        ):
             raise EgressDenied("navigation is already active or unbounded")
         loop = asyncio.get_running_loop()
         deadline = loop.time() + timeout
@@ -297,12 +303,19 @@ class RoutedNavigation:
                 if remaining <= 0:
                     raise TimeoutError("navigation redirect deadline")
                 response = await page.goto(
-                    url, wait_until="domcontentloaded", timeout=max(1, int(remaining * 1000))
+                    url, wait_until=wait_until, timeout=max(1, int(remaining * 1000))
                 )
                 target = self._next
                 if target is None:
                     if response is not None and response.headers.get(_REDIRECT_MARKER) is not None:
                         raise EgressDenied("unexpected navigation redirect placeholder")
+                    if wait_until == "commit" and (
+                        response is None
+                        or not 200 <= response.status <= 599
+                        or response.status in _REDIRECT_CODES
+                        or checked_target(page.url, "GET") != expected
+                    ):
+                        raise EgressDenied("navigation did not commit an exact scoped document")
                     return response
                 if (
                     response is None

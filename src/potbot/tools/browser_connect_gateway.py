@@ -71,8 +71,19 @@ class BrowserConnectGateway:
         self.deadline = deadline
         self.resolver, self.connect = resolver, connect
         self._slots = threading.BoundedSemaphore(8)
+        self._diagnostics_lock = threading.Lock()
+        self._diagnostics: dict[str, int] = {}
         self._server: _UnixServer | None = None
         self._thread: threading.Thread | None = None
+
+    def _count(self, category: str) -> None:
+        # Internal fixed labels only: never hostnames, URLs, headers or credentials.
+        with self._diagnostics_lock:
+            self._diagnostics[category] = min(2**31 - 1, self._diagnostics.get(category, 0) + 1)
+
+    def diagnostics(self) -> dict[str, int]:
+        with self._diagnostics_lock:
+            return dict(self._diagnostics)
 
     def start(self) -> None:
         if self._server is not None:
@@ -86,6 +97,9 @@ class BrowserConnectGateway:
                     return
                 try:
                     gateway._handle(self.request)
+                except OSError:
+                    # A timed-out/closed client cannot accept a denial response.
+                    gateway._count("client_or_relay_closed")
                 finally:
                     gateway._slots.release()
 
@@ -132,9 +146,17 @@ class BrowserConnectGateway:
                 - {"host", "proxy-authorization", "proxy-connection", "connection", "user-agent"}
             ):
                 raise ValueError()
-            ip = self.policy.resolve(authority, resolver=self.resolver)
+            try:
+                ip = self.policy.resolve(authority, resolver=self.resolver)
+            except (ScopeDeniedError, InvalidInputError) as error:
+                gateway_reason = (
+                    "dns_unavailable" if isinstance(error.__cause__, OSError) else "scope_denied"
+                )
+                self._count(gateway_reason)
+                raise
             host = authority.split(":", 1)[0]
         except PermissionError:
+            self._count("proxy_auth_denied")
             client.sendall(
                 b"HTTP/1.1 407 Proxy Authentication Required\r\nConnection: close\r\n\r\n"
             )
@@ -148,12 +170,14 @@ class BrowserConnectGateway:
         try:
             upstream = self.connect((ip, 443), timeout=6)
         except OSError:
+            self._count("upstream_connect_failed")
             client.sendall(b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n")
             return
         with upstream:
             if self.expired or host not in self.policy.hosts:
                 client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
                 return
+            self._count("tunnel_admitted")
             client.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
             if leftover:
                 upstream.sendall(leftover)

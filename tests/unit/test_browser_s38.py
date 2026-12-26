@@ -268,3 +268,34 @@ def test_gallery_http_uses_authenticated_actor_and_bounded_binary(tmp_path):
     assert response.content == picture
     assert response.headers["content-type"].startswith("image/jpeg")
     assert response.headers["x-content-type-options"] == "nosniff"
+
+
+def test_connect_diagnostics_are_fixed_labels_and_do_not_expand_scope(tmp_path):
+    def unavailable(*args, **kwargs):
+        raise OSError("fixture private diagnostic")
+
+    directory = tmp_path / "private"
+    directory.mkdir(mode=0o700)
+    proxy = BrowserConnectGateway(
+        directory / "proxy.sock",
+        policy=ConnectPolicy(("docs.example.org",)),
+        token="t" * 48,
+        resolver=unavailable,
+    )
+    proxy.start()
+    try:
+        for host in ("docs.example.org", "outside.example.org"):
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
+                sock.settimeout(3)
+                sock.connect(str(directory / "proxy.sock"))
+                sock.sendall(
+                    f"CONNECT {host}:443 HTTP/1.1\\r\\nHost: {host}:443\\r\\n".replace("\\r", "\r")
+                    .replace("\\n", "\n")
+                    .encode("ascii")
+                    + ("Proxy-Authorization: Bearer " + "t" * 48 + "\r\n\r\n").encode("ascii")
+                )
+                assert b"403 Forbidden" in sock.recv(1024)
+        assert proxy.diagnostics() == {"dns_unavailable": 1, "scope_denied": 1}
+        assert proxy.policy.hosts == ("docs.example.org",)
+    finally:
+        proxy.stop()
