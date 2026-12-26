@@ -172,10 +172,17 @@ def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
                     return fields
                 # Ignore no output only for recognized systemctl bus failures.
                 # Permission, unknown-unit states and malformed responses fail closed.
-                retryable = bool(result.returncode) and not fields and any(
-                    result.stderr.strip() == f"{prefix}: {reason}"
-                    for prefix in ("Failed to connect to bus", "Failed to connect to user scope bus")
-                    for reason in transient
+                retryable = (
+                    bool(result.returncode)
+                    and not fields
+                    and any(
+                        result.stderr.strip() == f"{prefix}: {reason}"
+                        for prefix in (
+                            "Failed to connect to bus",
+                            "Failed to connect to user scope bus",
+                        )
+                        for reason in transient
+                    )
                 )
             if not retryable or attempt == 5:
                 raise CapabilityUnavailableError("Cannot inspect legacy Potbot user service")

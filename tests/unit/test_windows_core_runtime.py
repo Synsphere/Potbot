@@ -652,7 +652,9 @@ def test_legacy_user_service_cold_bus_readiness(monkeypatch, scenario):
             raise runtime.subprocess.TimeoutExpired(command, 10)
         if scenario == "persistent" or (scenario == "bus-ready" and len(attempts) <= 2):
             return SimpleNamespace(
-                returncode=1, stdout="", stderr="Failed to connect to bus: No such file or directory\n"
+                returncode=1,
+                stdout="",
+                stderr="Failed to connect to bus: No such file or directory\n",
             )
         if scenario == "denied":
             return SimpleNamespace(
