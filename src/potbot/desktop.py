@@ -107,11 +107,12 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
-    from potbot.desktop_approvals import create_approvals_widget
+    from potbot.desktop_approval_notification import create_review_listener
 
     from potbot.api.native_applications import create_applications_widget
     from potbot.api.native_history import create_history_widget
     from potbot.api.native_operations_qt import create_operations_widget
+    from potbot.desktop_approvals import create_approvals_widget
     from potbot.desktop_checked_research import create_checked_research_widget
     from potbot.desktop_coding import create_coding_widget
     from potbot.desktop_settings import create_settings_widget, native_stylesheet
@@ -240,6 +241,12 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 self.activateWindow()
 
             self.approvals_panel.pendingFound.connect(reveal_approval)
+
+            def review_from_tray() -> None:
+                reveal_approval()
+                self.approvals_panel.review_notification()
+
+            self._approval_review_listener = create_review_listener(self, review_from_tray)
 
             def select_panel(index: int) -> None:
                 if index in (0, 1):
@@ -408,6 +415,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 return
             self._closing = True
             self.applications_panel.end_view()
+            if self._approval_review_listener is not None:
+                self._approval_review_listener.close()
             self.approvals_panel.close()
             self._layout_settings.setValue(_DOCK_LAYOUT_KEY, self.saveState(_DOCK_LAYOUT_VERSION))
             self._layout_settings.sync()

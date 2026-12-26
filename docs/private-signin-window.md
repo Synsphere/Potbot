@@ -192,3 +192,9 @@ retired when the approval expires, connection is lost or the owner closes it.
 No automatic replay or claim of authentication. A native browser/OS passkey
 dialog and independent account verification remain separate work. The web
 approval inbox remains a fallback, not the primary native workflow.
+
+The VibeFlow tray can request the native review dock over a same-user local
+Qt socket. The fixed request carries no authorization. Potbot refreshes the
+inbox and, when exactly one request is pending, shows that decision's native
+confirmation. Multiple requests require selection. Closing or refusing the
+confirmation never mints an approval or view ticket.

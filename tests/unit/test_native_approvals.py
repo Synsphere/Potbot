@@ -5,9 +5,9 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from potbot.api.native_approvals import Approvals
 
 from potbot.api.native_applications import ApplicationError
+from potbot.api.native_approvals import Approvals
 from potbot.desktop_state import WEB_UI_URL, XPRA_PORT
 
 WORK = str(uuid4())
@@ -123,10 +123,12 @@ def test_failed_approval_does_not_open():
     assert sum(m == "POST" for m, _ in relay.calls) == 1
 
 
-def test_native_panel_approval_reveals_and_opens_original(monkeypatch):
+@pytest.mark.parametrize("via_notification", [False, True])
+def test_native_panel_approval_reveals_and_opens_original(monkeypatch, via_notification):
+    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+
     from potbot.api.native_approvals import Inbox, parse_private
     from potbot.desktop_approvals import create_approvals_widget
-    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
 
     app = QApplication.instance() or QApplication([])
     window = QMainWindow()
@@ -161,7 +163,10 @@ def test_native_panel_approval_reveals_and_opens_original(monkeypatch):
     panel.online = True
     panel.display(Inbox(WORK, (row,), ()))
     assert signals == [True] and panel.approve.text() == "Approve and open private browser"
-    panel.confirm("approve")
+    if via_notification:
+        panel.review_notification()
+    else:
+        panel.confirm("approve")
     deadline = time.monotonic() + 3
     while not opened and time.monotonic() < deadline:
         panel.tick()

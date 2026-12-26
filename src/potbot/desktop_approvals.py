@@ -6,9 +6,8 @@ import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from typing import Any
 
-from potbot.api.native_approvals import Approval, Approvals, Inbox
-
 from potbot.api.home_viewer import open_private_approval
+from potbot.api.native_approvals import Approval, Approvals, Inbox
 
 
 def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> Any:
@@ -42,6 +41,8 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             self.viewer: Any = None
             self.viewer_deadline = 0.0
             self.warning = ""
+            self.review_requested = False
+            self.reviewing = False
             self.poll = QTimer(self)
             self.poll.timeout.connect(self.load)
             self.poll.start(5000)
@@ -245,6 +246,15 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             if self.online and self.future is None:
                 self.submit("list", service.inventory)
 
+        def review_notification(self) -> None:
+            """A tray click requests a fresh native confirmation, not approval."""
+            if self.reviewing or self.viewer is not None:
+                if self.viewer is not None and not self.viewer.closed:
+                    self.viewer.show_windows()
+                return
+            self.review_requested = True
+            self.load()
+
         def display(self, inbox: Inbox) -> None:
             selection = self.rows.currentData()
             self.inbox = inbox
@@ -282,10 +292,34 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 ):
                     self.end_view("Private approval ended; view closed.")
             self.controls()
+            if self.review_requested:
+                self.review_requested = False
+                eligible = [r for r in inbox.rows if r.state in ("pending", "awaiting_approval")]
+                if not eligible:
+                    eligible = [
+                        r
+                        for r in inbox.rows
+                        if r.kind == "browser.private_signin" and r.state == "active"
+                    ]
+                if len(eligible) == 1 and self.viewer is None:
+                    self.rows.setCurrentIndex(self.rows.findData(eligible[0].id))
+                    QTimer.singleShot(
+                        0, lambda: self.confirm("approve") if self.approve.isEnabled() else None
+                    )
+                elif len(eligible) > 1:
+                    self.status.setText(
+                        "Multiple approvals pending; select the exact request to review."
+                    )
 
         def confirm(self, action: str) -> None:
             row, inbox = self.selected(), self.inbox
-            if row is None or inbox is None or self.future is not None or not self.online:
+            if (
+                row is None
+                or inbox is None
+                or self.future is not None
+                or not self.online
+                or self.reviewing
+            ):
                 return
             private = row.kind == "browser.private_signin"
             if row.kind == "tool.activation":
@@ -307,6 +341,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     else "approve"
                 )
             self.poll.stop()
+            self.reviewing = True
             try:
                 box = QMessageBox(self)
                 box.setTextFormat(Qt.TextFormat.PlainText)
@@ -324,6 +359,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 if box.exec() != QMessageBox.StandardButton.Yes:
                     return
             finally:
+                self.reviewing = False
                 self.poll.start(5000)
             if (
                 self.inbox is not inbox
