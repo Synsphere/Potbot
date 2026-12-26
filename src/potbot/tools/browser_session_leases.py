@@ -52,6 +52,7 @@ class _State:
     inflight: int = 0
     fenced: bool = False
     private_sign_in: _PrivateSignIn | None = None
+    private_viewer: UUID | None = None
 
 
 class BrowserSessionCoordinator:
@@ -275,10 +276,14 @@ class BrowserSessionCoordinator:
                     self._views.pop(session)
             self._view_changed.notify_all()
 
-    def wait_private_views_drained(self, session: str, handoff: UUID, *, seconds: float = 12) -> None:
+    def wait_private_views_drained(
+        self, session: str, handoff: UUID, *, seconds: float = 12
+    ) -> None:
         """Do not start credentials UI while any prior ordinary viewer may see it."""
         with self._view_changed:
-            if not self._view_changed.wait_for(lambda: not self._views.get(session), timeout=seconds):
+            if not self._view_changed.wait_for(
+                lambda: not self._views.get(session), timeout=seconds
+            ):
                 raise ScopeDeniedError("ordinary Xpra viewers have not confirmed closure")
             state = self._slots.get(session)
             if state is None:
@@ -393,6 +398,99 @@ class BrowserSessionCoordinator:
         except Exception:
             return False
 
+    def open_private_view(
+        self,
+        session: str,
+        token: str,
+        handoff: UUID,
+        *,
+        agent_id: UUID,
+        principal_id: UUID,
+        current_origin: str,
+    ) -> UUID:
+        """Register at most one owner-only relay for this private handoff."""
+        with self._lock:
+            state = self._require(session, token, "agent", agent_id)
+            if state.private_viewer is not None or not self.private_sign_in_allowed(
+                session, handoff, principal_id=principal_id, current_origin=current_origin
+            ):
+                raise ScopeDeniedError("private Xpra view unavailable")
+            state.private_viewer = uuid4()
+            return state.private_viewer
+
+    @contextmanager
+    def private_input_operation(
+        self,
+        session: str,
+        token: str,
+        handoff: UUID,
+        viewer: UUID,
+        *,
+        agent_id: UUID,
+        principal_id: UUID,
+        current_origin: str,
+    ) -> Iterator[BrowserLease]:
+        """Reserve direct owner-only input, never signed/model browser RPC."""
+        with self._lock:
+            state = self._require(session, token, "agent", agent_id)
+            if (
+                state.inflight
+                or state.private_viewer != viewer
+                or not self.private_sign_in_allowed(
+                    session, handoff, principal_id=principal_id, current_origin=current_origin
+                )
+            ):
+                raise ScopeDeniedError("private input requires the active owner viewer")
+            state.inflight = 1
+            lease = state.lease
+        try:
+            yield lease
+        finally:
+            with self._lock:
+                state.inflight = 0
+                if self._clock() >= state.lease.expires_at:
+                    state.fenced = True
+
+    def require_private_input_inflight(
+        self, lease: BrowserLease, handoff: UUID, viewer: UUID
+    ) -> None:
+        with self._lock:
+            self.require_private_inflight(lease, handoff)
+            state = self._slots[lease.session_id]
+            if state.private_viewer != viewer:
+                raise ScopeDeniedError("private viewer disconnected during input")
+
+    def private_view_live(
+        self,
+        session: str,
+        handoff: UUID,
+        viewer: UUID,
+        *,
+        principal_id: UUID,
+        current_origin: str,
+    ) -> bool:
+        with self._lock:
+            state = self._slots.get(session)
+            return (
+                state is not None
+                and state.private_viewer == viewer
+                and self.private_sign_in_allowed(
+                    session, handoff, principal_id=principal_id, current_origin=current_origin
+                )
+            )
+
+    def close_private_view(self, session: str, handoff: UUID, viewer: UUID) -> None:
+        """Only relay close acknowledgement; expired/revoked grants may close."""
+        with self._lock:
+            state = self._slots.get(session)
+            if (
+                state is not None
+                and state.private_sign_in is not None
+                and state.private_sign_in.identifier == handoff
+                and state.private_viewer == viewer
+            ):
+                state.private_viewer = None
+
     def complete_private_sign_in(
         self,
         session: str,
@@ -428,6 +526,7 @@ class BrowserSessionCoordinator:
                 not allowed
                 or state is None
                 or state.inflight
+                or state.private_viewer is not None
                 or not self.private_sign_in_allowed(
                     session, handoff, principal_id=principal_id, current_origin=final_origin
                 )

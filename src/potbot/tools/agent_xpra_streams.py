@@ -15,7 +15,7 @@ import stat
 import threading
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -32,6 +32,20 @@ _TICKET = re.compile(r"[A-Za-z0-9_-]{43}\Z")
 
 
 @dataclass(frozen=True, slots=True)
+class _PrivateScope:
+    handoff: UUID
+    principal: UUID
+    lease_token: str = field(repr=False)
+
+    def kwargs(self) -> dict[str, Any]:
+        return {
+            "handoff": self.handoff,
+            "principal_id": self.principal,
+            "lease_token": self.lease_token,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class AgentStreamBinding:
     agent_id: UUID
     session_id: str
@@ -40,6 +54,7 @@ class AgentStreamBinding:
     inode: int
     created_ns: int
     viewer: UUID | None = None
+    private: _PrivateScope | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,6 +65,7 @@ class _Pending:
     device: int
     inode: int
     created_ns: int
+    private: _PrivateScope | None = field(default=None, repr=False)
 
 
 class AgentXpraTicketAuthority:
@@ -89,7 +105,9 @@ class AgentXpraTicketAuthority:
             "viewOnly": True,
         }
 
-    def _binding(self, agent_id: UUID, session_id: str) -> AgentStreamBinding:
+    def _binding(
+        self, agent_id: UUID, session_id: str, private: _PrivateScope | None = None
+    ) -> AgentStreamBinding:
         if (
             not isinstance(agent_id, UUID)
             or not isinstance(session_id, str)
@@ -97,14 +115,25 @@ class AgentXpraTicketAuthority:
         ):
             raise InvalidInputError("invalid agent display identity")
         self.server.environment()
-        socket = self.apps.agent_stream_socket(agent_id, session_id)
+        if private is None:
+            socket = self.apps.agent_stream_socket(agent_id, session_id)
+        else:
+            socket, _ = self.apps.private_agent_stream_socket(
+                agent_id, session_id, **private.kwargs()
+            )
         if not isinstance(socket, Path) or socket.is_symlink():
             raise ScopeDeniedError("private Xpra protocol socket identity changed")
         info = socket.lstat()
         if not stat.S_ISSOCK(info.st_mode) or info.st_uid != self._uid():
             raise ScopeDeniedError("private Xpra protocol socket is not operator-owned")
         return AgentStreamBinding(
-            agent_id, session_id, socket, info.st_dev, info.st_ino, info.st_ctime_ns
+            agent_id,
+            session_id,
+            socket,
+            info.st_dev,
+            info.st_ino,
+            info.st_ctime_ns,
+            private=private,
         )
 
     @staticmethod
@@ -114,7 +143,37 @@ class AgentXpraTicketAuthority:
         return os.getuid()
 
     def issue(self, agent_id: UUID, session_id: str) -> dict[str, object]:
-        candidate = self._binding(agent_id, session_id)
+        return self._issue(agent_id, session_id, None)
+
+    def issue_private(
+        self,
+        agent_id: UUID,
+        session_id: str,
+        *,
+        handoff: UUID,
+        principal_id: UUID,
+        lease_token: str,
+    ) -> dict[str, object]:
+        """Trusted host UI issuer only, never ordinary inventory/ticket API.
+
+        The host must already have an approved, drained private handoff. The
+        original reservation stays with the agent; the owner-only view cannot
+        make browser RPCs or grant additional egress.
+        """
+        if (
+            not isinstance(handoff, UUID)
+            or not isinstance(principal_id, UUID)
+            or principal_id != self.apps.principal_id
+            or not isinstance(lease_token, str)
+            or not 32 <= len(lease_token) <= 128
+        ):
+            raise ScopeDeniedError("private Xpra ticket is outside operator scope")
+        return self._issue(agent_id, session_id, _PrivateScope(handoff, principal_id, lease_token))
+
+    def _issue(
+        self, agent_id: UUID, session_id: str, private: _PrivateScope | None
+    ) -> dict[str, object]:
+        candidate = self._binding(agent_id, session_id, private)
         with self._lock:
             now = self.clock()
             self._pending = {k: v for k, v in self._pending.items() if v.expires_at > now}
@@ -128,6 +187,7 @@ class AgentXpraTicketAuthority:
                 candidate.device,
                 candidate.inode,
                 candidate.created_ns,
+                private,
             )
         return {
             "workspaceId": str(self.server.workspace_id),
@@ -135,6 +195,7 @@ class AgentXpraTicketAuthority:
             "expiresInSeconds": self.lifetime,
             "transport": "xpra-native-binary",
             "viewOnly": True,
+            **({"privateSignIn": True} if private is not None else {}),
         }
 
     def consume(self, ticket: str) -> AgentStreamBinding:
@@ -145,7 +206,7 @@ class AgentXpraTicketAuthority:
             value = self._pending.pop(ticket, None)
         if value is None or self.clock() >= value.expires_at:
             raise ScopeDeniedError("agent Xpra ticket expired or already used")
-        current = self._binding(value.agent_id, value.session_id)
+        current = self._binding(value.agent_id, value.session_id, value.private)
         if (current.device, current.inode, current.created_ns) != (
             value.device,
             value.inode,
@@ -153,21 +214,37 @@ class AgentXpraTicketAuthority:
         ):
             raise ScopeDeniedError("private Xpra socket changed after ticket issuance")
         # Admission is atomic with the supervisor's private sign-in pause.
-        viewer = self.apps.register_agent_stream(value.agent_id, value.session_id)
+        if value.private is None:
+            viewer = self.apps.register_agent_stream(value.agent_id, value.session_id)
+        else:
+            viewer = self.apps.register_private_agent_stream(
+                value.agent_id, value.session_id, **value.private.kwargs()
+            )
         return replace(current, viewer=viewer)
 
     def release(self, binding: AgentStreamBinding) -> None:
         """Trusted relay acknowledges actual closure, not a client message."""
         if binding.viewer is not None:
-            self.apps.close_agent_stream(binding.session_id, binding.viewer)
+            if binding.private is None:
+                self.apps.close_agent_stream(binding.session_id, binding.viewer)
+            else:
+                self.apps.close_private_agent_stream(
+                    binding.session_id, binding.private.handoff, binding.viewer
+                )
 
     def still_live(self, binding: AgentStreamBinding) -> bool:
         try:
-            if binding.viewer is None or not self.apps.agent_stream_live(
-                binding.session_id, binding.viewer
-            ):
+            if binding.viewer is None:
                 return False
-            now = self._binding(binding.agent_id, binding.session_id)
+            if binding.private is None:
+                live = self.apps.agent_stream_live(binding.session_id, binding.viewer)
+            else:
+                live = self.apps.private_agent_stream_live(
+                    binding.agent_id, binding.session_id, binding.viewer, **binding.private.kwargs()
+                )
+            if not live:
+                return False
+            now = self._binding(binding.agent_id, binding.session_id, binding.private)
             return (now.device, now.inode, now.created_ns) == (
                 binding.device,
                 binding.inode,

@@ -7,7 +7,6 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-
 from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_session_leases import BrowserSessionCoordinator
 from potbot.tools.xpra_app_sessions import AppRecipe, XpraApplicationSupervisor, _App
@@ -180,6 +179,7 @@ def test_host_only_clean_agent_stop_and_reattachment_inventory():
 
 def test_supervisor_private_sign_in_blocks_all_ordinary_agent_rpc():
     import time
+
     from potbot.controller.browser_login import LoginGrant
     from potbot.domain.auth import WorkspaceContext
 
@@ -187,8 +187,14 @@ def test_supervisor_private_sign_in_blocks_all_ordinary_agent_rpc():
     ticket = host.agent_browser_reservation(agent, app.id)["token"]
     actor = WorkspaceContext(host.workspace_id, host.principal_id)
     grant = LoginGrant(
-        uuid4(), actor, app.id, "https://login.example.com", uuid4(),
-        "a" * 64, time.time() + 300, ("passkey",),
+        uuid4(),
+        actor,
+        app.id,
+        "https://login.example.com",
+        uuid4(),
+        "a" * 64,
+        time.time() + 300,
+        ("passkey",),
     )
     active = [True]
 
@@ -199,8 +205,11 @@ def test_supervisor_private_sign_in_blocks_all_ordinary_agent_rpc():
 
     app.browser_control.call = private_channel
     handoff = host.begin_browser_private_sign_in(
-        app.id, lease_token=ticket, agent_id=agent,
-        grant=grant, still_granted=lambda: active[0],
+        app.id,
+        lease_token=ticket,
+        agent_id=agent,
+        grant=grant,
+        still_granted=lambda: active[0],
     )
     for op in ("state", "accessibility", "sample"):
         with pytest.raises(ScopeDeniedError):
@@ -208,24 +217,38 @@ def test_supervisor_private_sign_in_blocks_all_ordinary_agent_rpc():
     for wrong in (None, uuid4()):
         with pytest.raises(ScopeDeniedError):
             host.browser_login_command(
-                app.id, {"op": "state"}, lease_token=ticket,
-                actor_agent_id=agent, private_handoff=wrong,
+                app.id,
+                {"op": "state"},
+                lease_token=ticket,
+                actor_agent_id=agent,
+                private_handoff=wrong,
             )
     assert not app.browser_control.commands
-    assert host.browser_login_command(
-        app.id, {"op": "state"}, lease_token=ticket,
-        actor_agent_id=agent, private_handoff=handoff,
-    )["url"] == grant.origin + "/login"
+    assert (
+        host.browser_login_command(
+            app.id,
+            {"op": "state"},
+            lease_token=ticket,
+            actor_agent_id=agent,
+            private_handoff=handoff,
+        )["url"]
+        == grant.origin + "/login"
+    )
     active[0] = False
     with pytest.raises(ScopeDeniedError):
         host.browser_login_command(
-            app.id, {"op": "state"}, lease_token=ticket,
-            actor_agent_id=agent, private_handoff=handoff,
+            app.id,
+            {"op": "state"},
+            lease_token=ticket,
+            actor_agent_id=agent,
+            private_handoff=handoff,
         )
     assert len(app.browser_control.commands) == 1
 
+
 def test_controller_private_sign_in_requires_real_supervisor_fence_and_closure():
     import time
+
     from potbot.controller.browser_cogs import BrowserControlService
     from potbot.controller.browser_login import LoginGrant, LoginResolver
     from potbot.domain.auth import WorkspaceContext
@@ -236,20 +259,36 @@ def test_controller_private_sign_in_requires_real_supervisor_fence_and_closure()
     lease = host.browser_leases.reserve(app.id, owner_kind="agent", owner_id=agent)
     actor = WorkspaceContext(host.workspace_id, host.principal_id)
     grant = LoginGrant(
-        uuid4(), actor, app.id, "https://login.example.com", uuid4(),
-        "b" * 64, time.time() + 300, ("passkey",),
+        uuid4(),
+        actor,
+        app.id,
+        "https://login.example.com",
+        uuid4(),
+        "b" * 64,
+        time.time() + 300,
+        ("passkey",),
     )
+
     def channel(command, *, allow_login=False):
         app.browser_control.commands.append(command)
         return {"url": grant.origin + "/login"}
+
     app.browser_control.call = channel
     control = BrowserControlService(
-        actor=actor, apps=host, artifacts=Artifacts(), policy=policy(),
-        approved_sessions=(app.id,), reservations=(lease,),
+        actor=actor,
+        apps=host,
+        artifacts=Artifacts(),
+        policy=policy(),
+        approved_sessions=(app.id,),
+        reservations=(lease,),
         login_resolver=LoginResolver(connected=Browser(("passkey",), "verified"), native=None),
     )
     result = control.resolve_login_gate(
-        "login", grant, actor=actor, task_sha256=grant.task_sha256, still_granted=lambda: True,
+        "login",
+        grant,
+        actor=actor,
+        task_sha256=grant.task_sha256,
+        still_granted=lambda: True,
     )
     assert result.status == "verification_required"
     with pytest.raises(ScopeDeniedError):
@@ -258,10 +297,111 @@ def test_controller_private_sign_in_requires_real_supervisor_fence_and_closure()
         control.reconcile_login(grant, actor=actor, independently_verified=lambda: True)
     with pytest.raises(ScopeDeniedError):
         control.reconcile_login(
-            grant, actor=actor, independently_verified=lambda: True,
+            grant,
+            actor=actor,
+            independently_verified=lambda: True,
             private_input_closed=lambda: False,
         )
     control.reconcile_login(
-        grant, actor=actor, independently_verified=lambda: True, private_input_closed=lambda: True,
+        grant,
+        actor=actor,
+        independently_verified=lambda: True,
+        private_input_closed=lambda: True,
     )
-    assert host.browser_command(app.id, {"op": "state"}, lease_token=lease.token, actor_agent_id=agent)
+    assert host.browser_command(
+        app.id, {"op": "state"}, lease_token=lease.token, actor_agent_id=agent
+    )
+
+
+def test_private_xpra_stream_scope_uses_same_session_and_fresh_origin(tmp_path):
+    import time
+
+    from potbot.controller.browser_login import LoginGrant
+    from potbot.domain.auth import WorkspaceContext
+
+    host, app, agent, _ = service()
+    token = host.agent_browser_reservation(agent, app.id)["token"]
+    grant = LoginGrant(
+        uuid4(),
+        WorkspaceContext(host.workspace_id, host.principal_id),
+        app.id,
+        "https://login.example.com",
+        uuid4(),
+        "a" * 64,
+        time.time() + 300,
+        ("passkey",),
+    )
+    url = [grant.origin + "/login?private=never-return-to-ui"]
+    app.browser_control.call = lambda command, **kwargs: {"url": url[0]}
+    host.agent_displays.protocol_socket = lambda actual: tmp_path / "same-stream.sock"
+    handoff = host.begin_browser_private_sign_in(
+        app.id,
+        lease_token=token,
+        agent_id=agent,
+        grant=grant,
+        still_granted=lambda: True,
+    )
+    kwargs = dict(lease_token=token, handoff=handoff, principal_id=host.principal_id)
+    assert host.private_agent_stream_socket(agent, app.id, **kwargs) == (
+        tmp_path / "same-stream.sock",
+        grant.origin,
+    )
+    viewer = host.register_private_agent_stream(agent, app.id, **kwargs)
+    assert host.private_agent_stream_live(agent, app.id, viewer, **kwargs)
+    with pytest.raises(ScopeDeniedError):
+        host.agent_stream_socket(agent, app.id)
+    url[0] = "https://other.example.com/login"
+    assert not host.private_agent_stream_live(agent, app.id, viewer, **kwargs)
+    host.close_private_agent_stream(app.id, handoff, viewer)
+
+
+def test_private_operator_input_never_uses_syn_route_or_ordinary_api(tmp_path):
+    import time
+
+    from potbot.controller.browser_login import LoginGrant
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.tools.xpra_browser_worker import HOST_PRIVATE_INPUT
+
+    host, app, agent, _ = service()
+    token = host.agent_browser_reservation(agent, app.id)["token"]
+    grant = LoginGrant(
+        uuid4(),
+        WorkspaceContext(host.workspace_id, host.principal_id),
+        app.id,
+        "https://login.example.com",
+        uuid4(),
+        "a" * 64,
+        time.time() + 300,
+        ("passkey",),
+    )
+    private_events = []
+
+    def channel(command, **options):
+        if command["op"] == HOST_PRIVATE_INPUT:
+            assert options == {"allow_private_input": True}
+            private_events.append(command["event"]["kind"])
+            return {"status": "sent"}
+        return {"url": grant.origin + "/login"}
+
+    app.browser_control.call = channel
+    host.agent_displays.protocol_socket = lambda actual: tmp_path / "same.sock"
+    handoff = host.begin_browser_private_sign_in(
+        app.id,
+        lease_token=token,
+        agent_id=agent,
+        grant=grant,
+        still_granted=lambda: True,
+    )
+    kwargs = dict(lease_token=token, handoff=handoff, principal_id=host.principal_id)
+    viewer = host.register_private_agent_stream(agent, app.id, **kwargs)
+    event = {"kind": "text", "text": "fixture-only"}
+    with pytest.raises(ScopeDeniedError):
+        host.private_operator_browser_input(agent, app.id, uuid4(), event, **kwargs)
+    assert not private_events
+    assert host.private_operator_browser_input(agent, app.id, viewer, event, **kwargs) == {
+        "status": "sent"
+    }
+    assert private_events == ["text"]
+    host.close_private_agent_stream(app.id, handoff, viewer)
+    with pytest.raises(ScopeDeniedError):
+        host.private_operator_browser_input(agent, app.id, viewer, event, **kwargs)

@@ -138,6 +138,23 @@ COMMANDS = frozenset(
 )
 # These commands may ONLY cross the private, host-authorized login path.
 HOST_LOGIN_COMMANDS = frozenset({"auth.passkey.probe", "auth.passkey.begin"})
+HOST_PRIVATE_INPUT = "auth.operator.input"
+PRIVATE_KEYS = frozenset(
+    {
+        "Tab",
+        "Enter",
+        "Escape",
+        "Backspace",
+        "Delete",
+        "Home",
+        "End",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Space",
+    }
+)
 PASSKEY_BUTTONS = (
     "Sign in with a passkey",
     "Sign in with passkey",
@@ -242,6 +259,7 @@ def browser_operation_may_mutate(command: object) -> bool:
             "role.click",
             "role.fill",
             "auth.passkey.begin",
+            HOST_PRIVATE_INPUT,
             "inspect.start",
             "inspect.stop",
         }
@@ -257,11 +275,40 @@ def _string(value: Any, limit: int = 256) -> bool:
     return isinstance(value, str) and 0 < len(value) <= limit and "\x00" not in value
 
 
-def validate_command(data: Any, *, allow_login: bool = False) -> dict[str, Any]:
+def validate_command(
+    data: Any, *, allow_login: bool = False, allow_private_input: bool = False
+) -> dict[str, Any]:
     """Reject raw CDP writes, arbitrary scripts, out-of-bounds input and extra keys."""
     if not isinstance(data, dict) or not isinstance(data.get("op"), str):
         raise ValueError("invalid browser command")
     op = data["op"]
+    if op == HOST_PRIVATE_INPUT:
+        if allow_private_input is not True or set(data) != {"op", "origin", "event"}:
+            raise ValueError("private operator input is not admitted")
+        _login_origin(data["origin"])
+        event = data["event"]
+        if not isinstance(event, dict):
+            raise ValueError("invalid private operator input")
+        kind = event.get("kind")
+        if kind == "text":
+            text = event.get("text")
+            valid = (
+                set(event) == {"kind", "text"}
+                and isinstance(text, str)
+                and 1 <= len(text) <= 128
+                and all(ord(c) >= 32 and ord(c) != 127 for c in text)
+            )
+        elif kind == "key":
+            valid = set(event) == {"kind", "key"} and event.get("key") in PRIVATE_KEYS
+        elif kind == "click":
+            valid = set(event) == {"kind", "x", "y"} and all(
+                _number(event.get(k)) for k in ("x", "y")
+            )
+        else:
+            valid = False
+        if not valid:
+            raise ValueError("invalid private operator input")
+        return cast(dict[str, Any], data)
     if op in HOST_LOGIN_COMMANDS:
         if allow_login is not True or set(data) != {"op", "origin"}:
             raise ValueError("host login operation is not admitted")
@@ -790,11 +837,48 @@ class BrowserWorker:
         finally:
             await handle.dispose()
 
-    async def execute(self, data: dict[str, Any], *, allow_login: bool = False) -> dict[str, Any]:
-        data = validate_command(data, allow_login=allow_login)
+    async def _private_operator_input(self, data: dict[str, Any]) -> dict[str, str]:
+        """User-owned current document input, never ordinary model evidence."""
+        if _login_origin(self.page.url, document=True) != data["origin"] or self._picker:
+            raise ValueError("private input origin or interaction state changed")
+        event = data["event"]
+        # Do not type into another origin embedded in this page. Deliberately
+        # deny frames (including same-origin frames) until separately qualified.
+        if event["kind"] == "click":
+            allowed = await self.page.evaluate(
+                "([x,y]) => {const e = document.elementFromPoint(x,y);"
+                "return !!e && !e.closest('iframe,frame,object,embed') && "
+                "!(e.shadowRoot)}",
+                [event["x"], event["y"]],
+            )
+        else:
+            allowed = await self.page.evaluate(
+                "() => {const e = document.activeElement;"
+                "return !!e && !e.closest('iframe,frame,object,embed') && "
+                "!(e.shadowRoot)}"
+            )
+        if allowed is not True or _login_origin(self.page.url, document=True) != data["origin"]:
+            raise ValueError("private input target unavailable")
+        if event["kind"] == "click":
+            await self.page.mouse.click(event["x"], event["y"], button="left")
+        elif event["kind"] == "key":
+            await self.page.keyboard.press(event["key"])
+        else:
+            await self.page.keyboard.insert_text(event["text"])
+        # No DOM, values, key event, screenshot, URL or error text returned.
+        return {"status": "sent"}
+
+    async def execute(
+        self, data: dict[str, Any], *, allow_login: bool = False, allow_private_input: bool = False
+    ) -> dict[str, Any]:
+        data = validate_command(
+            data, allow_login=allow_login, allow_private_input=allow_private_input
+        )
         if self.capture_fenced:
             raise RuntimeError("browser capture is unresolved")
         op = data["op"]
+        if op == HOST_PRIVATE_INPUT:
+            return await self._private_operator_input(data)
         if op in HOST_LOGIN_COMMANDS:
             return await self._passkey_action(data)
         if op == "state":
@@ -994,9 +1078,11 @@ async def serve(engine: str, stealth: bool) -> None:
                 ):
                     raise ValueError("invalid worker envelope")
                 ident = request["id"]
-                command = validate_command(request["command"], allow_login=True)
+                command = validate_command(
+                    request["command"], allow_login=True, allow_private_input=True
+                )
                 value = await asyncio.wait_for(
-                    worker.execute(command, allow_login=True), timeout=12
+                    worker.execute(command, allow_login=True, allow_private_input=True), timeout=12
                 )
                 response = {"id": ident, "ok": True, "result": value}
             except Exception:

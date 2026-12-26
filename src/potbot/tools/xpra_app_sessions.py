@@ -1188,8 +1188,13 @@ class XpraApplicationSupervisor:
         )
 
     def begin_browser_private_sign_in(
-        self, identifier: str, *, lease_token: str, agent_id: UUID,
-        grant: object, still_granted: Callable[[], bool],
+        self,
+        identifier: str,
+        *,
+        lease_token: str,
+        agent_id: UUID,
+        grant: object,
+        still_granted: Callable[[], bool],
     ) -> UUID:
         """Trusted host only: pin the live agent browser before private login."""
         if self.operator_attachment is not None:
@@ -1197,14 +1202,22 @@ class XpraApplicationSupervisor:
         with self._lock:
             app = self._get(identifier)
             if (
-                app.agent_id != agent_id or app.recipe.kind != "controlled-browser"
-                or app.process.poll() is not None or app.indeterminate
-                or app.browser_control is None or self._guard is None
-                or self._guard.fenced or self._stop.is_set() or self.browser_leases is None
+                app.agent_id != agent_id
+                or app.recipe.kind != "controlled-browser"
+                or app.process.poll() is not None
+                or app.indeterminate
+                or app.browser_control is None
+                or self._guard is None
+                or self._guard.fenced
+                or self._stop.is_set()
+                or self.browser_leases is None
             ):
                 raise ScopeDeniedError("private sign-in requires a live reserved agent browser")
             handoff = self.browser_leases.begin_private_sign_in(
-                identifier, lease_token, agent_id=agent_id, grant=grant,
+                identifier,
+                lease_token,
+                agent_id=agent_id,
+                grant=grant,
                 still_granted=still_granted,
             )
         # Relay cleanup may need the supervisor lock. Wait outside it; the
@@ -1225,9 +1238,8 @@ class XpraApplicationSupervisor:
         from potbot.tools.xpra_browser_worker import HOST_LOGIN_COMMANDS, validate_command
 
         approved = validate_command(command, allow_login=True)
-        if (
-            approved["op"] not in HOST_LOGIN_COMMANDS
-            and not (approved == {"op": "state"} and private_handoff is not None)
+        if approved["op"] not in HOST_LOGIN_COMMANDS and not (
+            approved == {"op": "state"} and private_handoff is not None
         ):
             raise ScopeDeniedError("host login dispatch requires the exact login command")
         if actor_agent_id is not None and private_handoff is None:
@@ -1476,6 +1488,178 @@ class XpraApplicationSupervisor:
             ):
                 raise ScopeDeniedError("agent display/session binding is not live")
             return self.agent_displays.protocol_socket(agent_id)
+
+    def private_agent_stream_socket(
+        self,
+        agent_id: UUID,
+        identifier: str,
+        *,
+        lease_token: str,
+        handoff: UUID,
+        principal_id: UUID,
+    ) -> tuple[Path, str]:
+        """Host-only private view binding, same display, fresh origin readback."""
+        from potbot.controller.browser_login import exact_origin
+
+        if (
+            principal_id != self.principal_id
+            or self.browser_leases is None
+            or self.agent_displays is None
+        ):
+            raise ScopeDeniedError("private Xpra view requires owning operator")
+        raw = self.browser_login_command(
+            identifier,
+            {"op": "state"},
+            lease_token=lease_token,
+            actor_agent_id=agent_id,
+            private_handoff=handoff,
+        )
+        if not isinstance(raw.get("url"), str):
+            raise ScopeDeniedError("private Xpra view origin unavailable")
+        origin = exact_origin(raw["url"], document=True)
+        with self._lock:
+            app = self._get(identifier)
+            if (
+                app.agent_id != agent_id
+                or app.process.poll() is not None
+                or app.indeterminate
+                or self._guard is None
+                or self._guard.fenced
+                or self._stop.is_set()
+                or not self.browser_leases.private_sign_in_allowed(
+                    identifier, handoff, principal_id=principal_id, current_origin=origin
+                )
+            ):
+                raise ScopeDeniedError("private Xpra view authority changed")
+            return self.agent_displays.protocol_socket(agent_id), origin
+
+    def private_operator_browser_input(
+        self,
+        agent_id: UUID,
+        identifier: str,
+        viewer: UUID,
+        event: object,
+        *,
+        lease_token: str,
+        handoff: UUID,
+        principal_id: UUID,
+    ) -> dict[str, str]:
+        """Trusted operator UI only; credential events never enter Syn evidence.
+
+        This is a distinct local pipe path for the already admitted human
+        handoff. It is not callable by a Cog, public browser RPC or model.
+        """
+        from potbot.tools.xpra_browser_worker import HOST_PRIVATE_INPUT, validate_command
+
+        _, origin = self.private_agent_stream_socket(
+            agent_id,
+            identifier,
+            lease_token=lease_token,
+            handoff=handoff,
+            principal_id=principal_id,
+        )
+        command = validate_command(
+            {"op": HOST_PRIVATE_INPUT, "origin": origin, "event": event},
+            allow_private_input=True,
+        )
+        with self._lock:
+            app = self._get(identifier)
+            if (
+                app.agent_id != agent_id
+                or app.indeterminate
+                or app.process.poll() is not None
+                or app.browser_control is None
+                or self._stop.is_set()
+                or self._guard is None
+                or self._guard.fenced
+            ):
+                raise ScopeDeniedError("private input browser is not live")
+            channel = app.browser_control
+        dispatched = False
+        try:
+            with self.browser_leases.private_input_operation(
+                identifier,
+                lease_token,
+                handoff,
+                viewer,
+                agent_id=agent_id,
+                principal_id=principal_id,
+                current_origin=origin,
+            ) as lease:
+                if self.operator_attachment is not None:
+                    self.operator_attachment.require_healthy()
+                self.browser_leases.require_private_input_inflight(lease, handoff, viewer)
+                dispatched = True
+                # Never route raw operator keystrokes through the signed
+                # browser Cog exchange, its journal or preview pipeline.
+                result = channel.call(command, allow_private_input=True)
+                self.browser_leases.require_private_input_inflight(lease, handoff, viewer)
+                if result != {"status": "sent"}:
+                    raise StateMismatchError("private input receipt unavailable")
+                return {"status": "sent"}
+        except Exception:
+            if dispatched:
+                # Outcome may have mutated a form; never retry.
+                self.browser_leases.fence(identifier)
+                raise StateMismatchError("private input outcome is indeterminate") from None
+            raise
+
+    def register_private_agent_stream(
+        self,
+        agent_id: UUID,
+        identifier: str,
+        *,
+        lease_token: str,
+        handoff: UUID,
+        principal_id: UUID,
+    ) -> UUID:
+        _, origin = self.private_agent_stream_socket(
+            agent_id,
+            identifier,
+            lease_token=lease_token,
+            handoff=handoff,
+            principal_id=principal_id,
+        )
+        return self.browser_leases.open_private_view(
+            identifier,
+            lease_token,
+            handoff,
+            agent_id=agent_id,
+            principal_id=principal_id,
+            current_origin=origin,
+        )
+
+    def private_agent_stream_live(
+        self,
+        agent_id: UUID,
+        identifier: str,
+        viewer: UUID,
+        *,
+        lease_token: str,
+        handoff: UUID,
+        principal_id: UUID,
+    ) -> bool:
+        try:
+            _, origin = self.private_agent_stream_socket(
+                agent_id,
+                identifier,
+                lease_token=lease_token,
+                handoff=handoff,
+                principal_id=principal_id,
+            )
+            return self.browser_leases.private_view_live(
+                identifier,
+                handoff,
+                viewer,
+                principal_id=principal_id,
+                current_origin=origin,
+            )
+        except (OSError, RuntimeError, ValueError, ScopeDeniedError, StateMismatchError):
+            return False
+
+    def close_private_agent_stream(self, identifier: str, handoff: UUID, viewer: UUID) -> None:
+        if self.browser_leases is not None:
+            self.browser_leases.close_private_view(identifier, handoff, viewer)
 
     def register_agent_stream(self, agent_id: UUID, identifier: str) -> UUID:
         """Host relay only; register before the actual Unix socket connection."""

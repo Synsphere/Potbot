@@ -78,3 +78,41 @@ from a remote client can release the barrier. Timeouts preserve the fence.
 Unrelated agent windows remain available. The display itself is still
 read-only; a dedicated authenticated operator-only input stream with
 per-window origin checks remains required before collecting credentials.
+
+
+### Dedicated owner-only Xpra ticket
+
+The trusted host can now issue a distinct, one-use private sign-in window
+ticket after the original agent's viewer drain. It binds the original
+session, agent lease, operator principal and handoff, rechecks a fresh
+browser origin, and admits just one private viewer. Its socket is the same
+private display, not another browser or regular desktop profile. Ordinary
+tickets cannot gain this permission; existing token, path and full login URL
+never appear in the ticket response. Revocation/origin drift stops liveness,
+and verified resumption additionally requires that the actual private relay
+has acknowledged closure.
+
+This ticket remains host-only until the operator approval/request UI is
+wired. It is explicitly view-only because the pinned agent Xpra server
+still enforces readonly. The next step is a trusted per-window input gate;
+the current patch does not authorize credentials input or authenticated
+network requests. It does not claim a successful website login.
+
+
+### Private operator page-input capability
+
+The private owner window now has a host-only direct input capability for
+bounded page text, navigation keys and left-clicks. The original active
+viewer, agent lease, handoff, owning principal and fresh HTTPS origin must
+all match. The worker checks the actual document origin again immediately
+before dispatch and denies embedded frames; there is no untrusted CSS,
+arbitrary CDP or script entry. Input receipts contain only sent status.
+Raw operator events use the existing private process pipe, not Syn/model
+browser commands, evidence previews or journals; uncertain dispatch fences
+the session. The separate validator is inaccessible through ordinary
+browser and host passkey RPC validation.
+
+This is intentionally page input, not an OS authenticator or browser chrome
+control. The protected approval/UI entrypoint and authenticated egress still
+need wiring; native Xpra remains read-only. No actual account login or
+secret-bearing transport was exercised by tests.

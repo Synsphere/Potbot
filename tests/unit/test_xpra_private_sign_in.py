@@ -1,4 +1,5 @@
 """Host-side same-window sign-in lease contract; no credentials or network."""
+
 import time
 import unittest
 from uuid import uuid4
@@ -17,26 +18,40 @@ class PrivateSignInTest(unittest.TestCase):
         self.session = "a" * 32
         self.lease = self.c.reserve(self.session, owner_kind="agent", owner_id=self.agent)
         self.grant = LoginGrant(
-            uuid4(), WorkspaceContext(self.ws, self.principal), self.session,
-            "https://login.example.com", uuid4(), "a" * 64, time.time() + 300, ("passkey",)
+            uuid4(),
+            WorkspaceContext(self.ws, self.principal),
+            self.session,
+            "https://login.example.com",
+            uuid4(),
+            "a" * 64,
+            time.time() + 300,
+            ("passkey",),
         )
         self.active = True
         self.handoff = self.c.begin_private_sign_in(
-            self.session, self.lease.token, agent_id=self.agent, grant=self.grant,
+            self.session,
+            self.lease.token,
+            agent_id=self.agent,
+            grant=self.grant,
             still_granted=lambda: self.active,
         )
 
     def allowed(self, origin="https://login.example.com", principal=None):
         return self.c.private_sign_in_allowed(
-            self.session, self.handoff, principal_id=principal or self.principal,
+            self.session,
+            self.handoff,
+            principal_id=principal or self.principal,
             current_origin=origin,
         )
 
     def resume(self, verified=lambda: True, closed=lambda: True):
         self.c.complete_private_sign_in(
-            self.session, self.handoff, principal_id=self.principal,
+            self.session,
+            self.handoff,
+            principal_id=self.principal,
             current_origin=lambda: self.grant.origin,
-            independently_verified=verified, private_input_closed=closed,
+            independently_verified=verified,
+            private_input_closed=closed,
         )
 
     def test_same_session_original_agent_resumes_only_after_verification(self):
@@ -83,10 +98,10 @@ class PrivateSignInTest(unittest.TestCase):
         def revoke():
             self.active = False
             return True
+
         with self.assertRaises(ScopeDeniedError):
             self.resume(verified=revoke)
         self.assertFalse(self.allowed())
-
 
     def test_ordinary_viewers_must_drain_before_private_rpc(self):
         # New session: register an already-open ordinary relay before the
@@ -96,9 +111,13 @@ class PrivateSignInTest(unittest.TestCase):
         viewer = self.c.open_ordinary_view(session)
         other = self.c.open_ordinary_view("c" * 32)
         from dataclasses import replace
+
         grant = replace(self.grant, session=session, grant_id=uuid4())
         handoff = self.c.begin_private_sign_in(
-            session, original.token, agent_id=self.agent, grant=grant,
+            session,
+            original.token,
+            agent_id=self.agent,
+            grant=grant,
             still_granted=lambda: True,
         )
         self.assertFalse(self.c.ordinary_view_live(session, viewer))
@@ -117,6 +136,50 @@ class PrivateSignInTest(unittest.TestCase):
         self.c.wait_private_views_drained(session, handoff, seconds=0)
         with self.c.private_operation(session, original.token, handoff, agent_id=self.agent):
             pass
+
+    def test_single_owner_private_view_blocks_resume_until_closed(self):
+        with self.assertRaises(ScopeDeniedError):
+            self.c.open_private_view(
+                self.session,
+                self.lease.token,
+                self.handoff,
+                agent_id=self.agent,
+                principal_id=uuid4(),
+                current_origin=self.grant.origin,
+            )
+        view = self.c.open_private_view(
+            self.session,
+            self.lease.token,
+            self.handoff,
+            agent_id=self.agent,
+            principal_id=self.principal,
+            current_origin=self.grant.origin,
+        )
+        with self.assertRaises(ScopeDeniedError):
+            self.c.open_private_view(
+                self.session,
+                self.lease.token,
+                self.handoff,
+                agent_id=self.agent,
+                principal_id=self.principal,
+                current_origin=self.grant.origin,
+            )
+        self.assertTrue(
+            self.c.private_view_live(
+                self.session,
+                self.handoff,
+                view,
+                principal_id=self.principal,
+                current_origin=self.grant.origin,
+            )
+        )
+        with self.assertRaises(ScopeDeniedError):
+            self.resume()
+        self.c.close_private_view(self.session, self.handoff, uuid4())
+        with self.assertRaises(ScopeDeniedError):
+            self.resume()
+        self.c.close_private_view(self.session, self.handoff, view)
+        self.resume()
 
 
 if __name__ == "__main__":
