@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.domain.serialization import content_hash
+from potbot.evaluation.offline_model_qualifications import POLICY, _wilson
 
 MAX_INPUT = 32 * 1024 * 1024
 
@@ -159,6 +160,71 @@ def _check_simple_score(manifest: dict, case: dict, row: dict) -> bool:
     return True
 
 
+def _fixed_horizon_feasibility(
+    manifest: dict,
+    planned: dict,
+    dispatched: dict,
+    terminal: dict,
+    *,
+    incomplete_tail: bool,
+) -> dict[str, Any] | None:
+    """Diagnostic arithmetic only, for an explicitly pinned standard horizon.
+
+    An unresolved dispatch is not retryable and is never counted as an
+    available future success. Safety failures and provenance gates remain
+    independent even when the mathematical score is still reachable.
+    """
+    policy = manifest.get("policy")
+    if (
+        type(policy) is not dict
+        or set(policy) != {"screen", "holdout", "minimum"}
+        or any(type(n) is not int for n in policy.values())
+        or policy["screen"] != 12
+    ):
+        return None
+    horizon = policy["holdout"]
+    difficulty = next((d for d, (n, _) in POLICY.items() if n == horizon), None)
+    if difficulty is None:
+        return None
+    target = POLICY[difficulty][1]
+    minimum = next(n for n in range(horizon + 1) if _wilson(n, horizon) >= target)
+    if policy["minimum"] != minimum:
+        return None  # Nonstandard or stale policy; do not infer a gate.
+    screen_ids = {i for i, q in planned.items() if q["split"] == "screen"}
+    holdout_ids = {i for i, q in planned.items() if q["split"] == "qualification"}
+    if len(screen_ids) != 12 or len(holdout_ids) != horizon or len(planned) != 12 + horizon:
+        return None
+    scored = holdout_ids & terminal.keys()
+    passed = sum(terminal[i]["passed"] for i in scored)
+    held = (holdout_ids & dispatched.keys()) - terminal.keys()
+    remaining = holdout_ids - dispatched.keys()
+    # Never treat an incomplete journal tail as resume permission.
+    screen_complete = screen_ids <= terminal.keys()
+    screen_passed = sum(terminal[i]["passed"] for i in screen_ids & terminal.keys())
+    best_without_held = passed + len(remaining)
+    needed = max(0, minimum - passed)
+    return {
+        "difficulty": difficulty,
+        "horizon": horizon,
+        "minimum_passes": minimum,
+        "wilson_target": target,
+        "screen_scored": len(screen_ids & terminal.keys()),
+        "screen_passed": screen_passed,
+        "holdout_scored": len(scored),
+        "holdout_passed": passed,
+        "held_unresolved": len(held),
+        "never_dispatched": len(remaining),
+        "passes_needed_without_held": needed,
+        "additional_misses_allowed_without_held": max(0, len(remaining) - needed),
+        "best_lower_95_without_held": _wilson(best_without_held, horizon),
+        "worst_lower_95": _wilson(passed, horizon),
+        "mathematically_reachable_without_held": best_without_held >= minimum,
+        "screen_all_passed": screen_complete and screen_passed == 12,
+        "evidence_ambiguous": bool(dispatched.keys() - terminal.keys()) or incomplete_tail,
+        "diagnostic_only": True,
+    }
+
+
 def audit_native_journal(
     directory: Path,
     *,
@@ -182,6 +248,17 @@ def audit_native_journal(
     if worker_active is not None and type(worker_active) is not bool:
         raise JournalAuditError("worker_active must be boolean or unknown")
     manifest_raw = _read(directory / "manifest.json")
+    manifest_digest = hashlib.sha256(manifest_raw).hexdigest()
+    # Older development journals may have no sidecar. A present pin is
+    # authoritative, and must match the exact retained manifest bytes.
+    try:
+        pin = _read(directory / "manifest.sha256").decode("ascii").strip()
+    except FileNotFoundError:
+        pin = None
+    except UnicodeError as exc:
+        raise JournalAuditError("invalid manifest pin") from exc
+    if pin is not None and _sha(pin) != manifest_digest:
+        raise JournalAuditError("manifest pin differs from retained bytes")
     manifest = _json(manifest_raw)
     if not isinstance(manifest, dict) or not isinstance(manifest.get("cases"), list):
         raise JournalAuditError("manifest cases missing")
@@ -272,10 +349,13 @@ def audit_native_journal(
         else:
             raise JournalAuditError("unknown journal phase")
     split_counts: dict[str, dict[str, int]] = {}
+    split_prefix_passes: dict[str, list[int]] = {}
     for row in terminal.values():
         count = split_counts.setdefault(row["split"], {"scored": 0, "passed": 0})
         count["scored"] += 1
         count["passed"] += int(row["passed"])
+        prefix = split_prefix_passes.setdefault(row["split"], [0])
+        prefix.append(prefix[-1] + int(row["passed"]))
     # The denominator comes from the manifest, never the observed subset.
     # Duration is dispatch-to-terminal wall time, not GPU inference latency.
     coverage: dict[tuple[str, str | None], dict[str, Any]] = {}
@@ -343,6 +423,15 @@ def audit_native_journal(
                 report_lag |= recorded < actual[field]
             if row["passed"] > row["scored"]:
                 raise JournalAuditError("report passes exceed its scored cases")
+            # A lagging report must describe an actual chronological prefix,
+            # not just two individually plausible aggregate numbers.
+            prefix = split_prefix_passes.get(split, [0])
+            if prefix[row["scored"]] != row["passed"]:
+                raise JournalAuditError("report score differs from committed prefix")
+            if "horizon" in row:
+                planned_horizon = sum(case["split"] == split for case in planned.values())
+                if type(row["horizon"]) is not int or row["horizon"] != planned_horizon:
+                    raise JournalAuditError("report horizon differs from manifest")
         if set(split_counts) - seen:
             report_lag = True
         if complete and (pending is not None or incomplete_tail or report_lag):
@@ -376,7 +465,8 @@ def audit_native_journal(
     else:
         phase = "worker_status_unknown"
     return {
-        "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+        "manifest_sha256": manifest_digest,
+        "manifest_pin_verified": pin is not None,
         "model": manifest.get("model"),
         "artifact": artifact,
         "checked_utc": now,
@@ -388,6 +478,9 @@ def audit_native_journal(
         "simple_enum_scores_regraded": independently_regraded,
         "passed": sum(row["passed"] for row in terminal.values()),
         "by_split": split_counts,
+        "qualification_feasibility": _fixed_horizon_feasibility(
+            manifest, planned, dispatched, terminal, incomplete_tail=incomplete_tail
+        ),
         "coverage_by_family": sorted(
             coverage.values(), key=lambda count: (count["split"], count["family"] or "")
         ),

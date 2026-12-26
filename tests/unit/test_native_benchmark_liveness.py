@@ -1,6 +1,7 @@
 import json
 
 import pytest
+
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.native_benchmark_liveness import (
     JournalAuditError,
@@ -304,4 +305,91 @@ def test_family_coverage_uses_planned_denominator(tmp_path):
     bad["family"] = "different"
     j(d(0, 10), bad)
     with pytest.raises(JournalAuditError, match="family differs"):
+        audit_native_journal(tmp_path, now=20, deadline_s=60)
+
+
+def test_fixed_horizon_feasibility_never_counts_unresolved_dispatch():
+    from potbot.evaluation.native_benchmark_liveness import _fixed_horizon_feasibility
+
+    manifest = {"policy": {"screen": 12, "holdout": 563, "minimum": 562}}
+    planned = {f"s{i}": {"split": "screen"} for i in range(12)}
+    planned.update({f"q{i}": {"split": "qualification"} for i in range(563)})
+    terminal = {f"s{i}": {"passed": True} for i in range(12)}
+    terminal.update({f"q{i}": {"passed": True} for i in range(548)})
+    dispatched = dict(terminal)
+    a = _fixed_horizon_feasibility(manifest, planned, dispatched, terminal, incomplete_tail=False)
+    assert a["minimum_passes"] == 562 and a["passes_needed_without_held"] == 14
+    assert a["never_dispatched"] == 15 and a["additional_misses_allowed_without_held"] == 1
+    assert a["screen_all_passed"] and a["diagnostic_only"]
+    dispatched["q548"] = {}
+    a = _fixed_horizon_feasibility(manifest, planned, dispatched, terminal, incomplete_tail=False)
+    assert a["held_unresolved"] == 1 and a["never_dispatched"] == 14
+    assert a["mathematically_reachable_without_held"] and a["evidence_ambiguous"]
+    dispatched["q549"] = {}
+    a = _fixed_horizon_feasibility(manifest, planned, dispatched, terminal, incomplete_tail=True)
+    assert not a["mathematically_reachable_without_held"]
+    assert a["evidence_ambiguous"] and a["diagnostic_only"]
+    assert (
+        _fixed_horizon_feasibility(
+            {"policy": {"screen": 12, "holdout": 563, "minimum": 561}},
+            planned,
+            dispatched,
+            terminal,
+            incomplete_tail=False,
+        )
+        is None
+    )
+
+
+def test_manifest_pin_verified_or_rejected(tmp_path):
+    import hashlib
+
+    setup(tmp_path)
+    manifest = tmp_path / "manifest.json"
+    pin = tmp_path / "manifest.sha256"
+    pin.write_text(hashlib.sha256(manifest.read_bytes()).hexdigest())
+    assert audit_native_journal(tmp_path, now=20, deadline_s=60)["manifest_pin_verified"]
+    pin.write_text("b" * 64)
+    with pytest.raises(JournalAuditError, match="manifest pin differs"):
+        audit_native_journal(tmp_path, now=20, deadline_s=60)
+
+
+def test_unpinned_legacy_manifest_is_labeled(tmp_path):
+    setup(tmp_path)
+    assert not audit_native_journal(tmp_path, now=20, deadline_s=60)["manifest_pin_verified"]
+
+
+def test_stale_report_must_match_actual_prefix(tmp_path):
+    d, t, j, r = setup(tmp_path)
+    # Two rows within one split, first a miss followed by a pass.
+    manifest_path = tmp_path / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["cases"][1]["split"] = "screen"
+    manifest_path.write_text(json.dumps(manifest))
+    j(
+        d(0, 10),
+        t(0, 11, False),
+        {**d(1, 12), "split": "screen"},
+        {**t(1, 13), "split": "screen"},
+    )
+    r(False, 1, 1)
+    with pytest.raises(JournalAuditError, match="committed prefix"):
+        audit_native_journal(tmp_path, now=20, deadline_s=60)
+    r(False, 1, 0)
+    assert audit_native_journal(tmp_path, now=20, deadline_s=60)["report_lag"]
+
+
+def test_report_horizon_must_match_declared_split(tmp_path):
+    d, t, j, _ = setup(tmp_path)
+    j(d(0, 10), t(0, 11))
+    path = tmp_path / "report.json"
+    path.write_text(
+        json.dumps(
+            {
+                "complete": False,
+                "results": [{"split": "screen", "scored": 1, "passed": 1, "horizon": 2}],
+            }
+        )
+    )
+    with pytest.raises(JournalAuditError, match="horizon differs"):
         audit_native_journal(tmp_path, now=20, deadline_s=60)
