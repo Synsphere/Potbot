@@ -44,6 +44,85 @@ _MAX_EVENT_LINE = 65536
 _MAX_EVENT_ROWS = 2000000
 
 
+# Only readiness waits can be interrupted by a verified normal thread-group
+# exit without a syscall result. Do not generalize this to filesystem, network,
+# or other calls. The raw trace and the kernel's task identity must agree.
+_GROUP_WAIT = re.compile(
+    rb"^(?P<time>[0-9]{9,14}\.[0-9]+)\s+(?:poll|epoll_wait)\(.*"
+    rb"<unfinished \.\.\.>(?:\) = \?)?$"
+)
+_GROUP_EXIT = re.compile(rb"^(?P<time>[0-9]{9,14}\.[0-9]+)\s+exit_group\(0\)\s+=\s+\?$")
+_NORMAL_EXIT = re.compile(rb"^(?P<time>[0-9]{9,14}\.[0-9]+)\s+\+\+\+ exited with 0 \+\+\+$")
+_TRACE_TAIL_BYTES = 65536
+
+
+def trace_tail(raw: bytes, *, truncated: bool = False) -> bytes:
+    """Retain only the final two complete records; a partial line is not proof."""
+    if truncated:
+        _, separator, raw = raw.partition(b"\n")
+        if not separator:
+            return b""
+    return b"\n".join(raw.rstrip(b"\r\n").splitlines()[-2:])
+
+
+def read_trace_tail(path: Path) -> bytes:
+    """Read a bounded tail of an already sealed transcript."""
+    with path.open("rb") as stream:
+        size = stream.seek(0, os.SEEK_END)
+        start = max(0, size - _TRACE_TAIL_BYTES)
+        stream.seek(start)
+        return trace_tail(stream.read(_TRACE_TAIL_BYTES), truncated=start > 0)
+
+
+def normal_group_waits(nodes: Iterable[Mapping[str, Any]], tails: Mapping[int, bytes]) -> set[int]:
+    """Recompute normal group-exit proofs from sealed tails and kernel identities.
+
+    The task must be a directly traced CLONE_THREAD child of its kernel TGID.
+    Its final pending readiness wait must precede the leader's exit_group(0),
+    and both terminal records must be normal exits after that group call.
+    No syscall completion or file access is invented.
+    """
+    by_pid = {node["pid"]: node for node in nodes}
+    proved: set[int] = set()
+    for pid, node in by_pid.items():
+        if node.get("kind") != "thread" or node.get("exit") != {"state": "exited", "code": 0}:
+            continue
+        kernel = node.get("kernel_exit_resources", {})
+        if not isinstance(kernel, dict) or kernel.get("pid") != pid:
+            continue
+        tgid = kernel.get("tgid")
+        if type(tgid) is not int or tgid == pid or node.get("parent_pid") != tgid:
+            continue
+        leader = by_pid.get(tgid)
+        if leader is None or leader.get("exit") != {"state": "exited", "code": 0}:
+            continue
+        leader_kernel = leader.get("kernel_exit_resources", {})
+        if not isinstance(leader_kernel, dict) or (
+            leader_kernel.get("pid") != tgid or leader_kernel.get("tgid") != tgid
+        ):
+            continue
+        wait_lines, leader_lines = (
+            tails.get(pid, b"").splitlines(),
+            tails.get(tgid, b"").splitlines(),
+        )
+        if len(wait_lines) != 2 or len(leader_lines) != 2:
+            continue
+        wait = _GROUP_WAIT.fullmatch(wait_lines[0])
+        done = _NORMAL_EXIT.fullmatch(wait_lines[1])
+        group = _GROUP_EXIT.fullmatch(leader_lines[0])
+        leader_done = _NORMAL_EXIT.fullmatch(leader_lines[1])
+        if wait and done and group and leader_done:
+            # These timestamps share one strace clock. Equality is possible at
+            # microsecond resolution, so do not infer missing ordering.
+            if (
+                float(wait["time"])
+                <= float(group["time"])
+                <= min(float(done["time"]), float(leader_done["time"]))
+            ):
+                proved.add(pid)
+    return proved
+
+
 def _checked_trace(path: Path) -> int:
     match = _TRACE_NAME.fullmatch(path.name)
     if not match or path.is_symlink():

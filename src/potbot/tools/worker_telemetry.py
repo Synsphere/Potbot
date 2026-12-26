@@ -34,7 +34,14 @@ from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError
 from potbot.tools.scoped_launcher import ScopedWorkerLaunch
 from potbot.tools.scoped_taskstats import ScopedTaskstatsClient
 from potbot.tools.taskstats_exit import TaskstatsExitStream
-from potbot.tools.worker_audit import _TERMINAL, file_access_index, process_tree, write_process_tree
+from potbot.tools.worker_audit import (
+    _TERMINAL,
+    file_access_index,
+    normal_group_waits,
+    process_tree,
+    read_trace_tail,
+    write_process_tree,
+)
 
 _TRACE_LINE = re.compile(r"^\s*(?P<stamp>\d+\.\d+)\s+(?P<call>[A-Za-z_][A-Za-z_0-9]*)\(")
 _TRACE_RESUMED = re.compile(
@@ -400,6 +407,33 @@ def _trace_events(
         if terminally_interrupted:
             timing["terminally_interrupted_syscalls"] = terminally_interrupted
     return count
+
+
+def _reconcile_group_waits(
+    tree: dict[str, Any],
+    per_pid: dict[str, dict[str, int]],
+    integrity: dict[str, int],
+    tails: dict[int, bytes],
+) -> None:
+    """Remove exactly one pending-wait mismatch only after independent proof."""
+    if not tree["tree_complete"]:
+        return
+    proved = normal_group_waits(tree["nodes"], tails)
+    for node in tree["nodes"]:
+        pid = node["pid"]
+        counters = per_pid[str(pid)]
+        if (
+            pid in proved
+            and counters.get("unpaired_syscalls") == 1
+            and not counters.get("terminally_interrupted_syscalls")
+        ):
+            if integrity.get("unpaired_syscalls", 0) < 1:
+                raise CapabilityUnavailableError("inconsistent pending-wait accounting")
+            counters["unpaired_syscalls"] = 0
+            counters["terminally_interrupted_syscalls"] = 1
+            counters["group_exit_interrupted_syscalls"] = 1
+            node["syscall_lifetime"] = dict(counters)
+            integrity["unpaired_syscalls"] -= 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -1000,14 +1034,18 @@ class WorkerMonitorSession:
                     pid = int(path.suffix[1:])
                     per_calls: Counter[str] = Counter()
                     timing: dict[str, int] = {}
+                    task_integrity: dict[str, int] = {}
                     entries = _trace_events(
-                        path, pid, output, per_calls, integrity=integrity, timing=timing
+                        path, pid, output, per_calls, integrity=task_integrity, timing=timing
                     )
+                    for key, value in task_integrity.items():
+                        integrity[key] = integrity.get(key, 0) + value
                     event_count += entries
                     counts.update(per_calls)
                     per_pid[str(pid)] = {
                         "completed_syscalls": sum(per_calls.values()),
                         "file_events": entries,
+                        "unpaired_syscalls": task_integrity.get("unpaired_syscalls", 0),
                         **timing,
                     }
                 output.flush()
@@ -1036,6 +1074,15 @@ class WorkerMonitorSession:
                 syscall_lifetime=per_pid,
                 kernel_exit=kernel_lifetime,
             )
+            # Do not pardon any other unmatched syscall. Only one exact pending
+            # readiness wait per independently confirmed normal thread exit.
+            if tree["tree_complete"] and integrity.get("unpaired_syscalls", 0):
+                tails = {
+                    int(path.suffix[1:]): read_trace_tail(path)
+                    for path in traces
+                    if _PID.fullmatch(path.suffix[1:])
+                }
+                _reconcile_group_waits(tree, per_pid, integrity, tails)
             tree_index = write_process_tree(tree, self.path / "process-tree.jsonl")
             file_index = file_access_index(event_path, self.path / "file-index.jsonl")
             if not tree["tree_complete"]:

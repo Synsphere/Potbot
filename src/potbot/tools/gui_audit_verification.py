@@ -15,6 +15,8 @@ from pathlib import Path
 from typing import Any
 from uuid import UUID
 
+from potbot.tools.worker_audit import normal_group_waits, trace_tail
+
 _HEX = re.compile(r"[0-9a-f]{64}\Z")
 _TRACE = re.compile(r"trace\.([1-9][0-9]{0,9})\Z")
 _MODES = {"read", "write", "read_write", "metadata_read", "metadata_write", "execute"}
@@ -140,17 +142,32 @@ def _canonical_uuid(value: Any) -> UUID:
     return parsed
 
 
-def _terminal_syscalls(nodes: list[dict[str, Any]], receipt: dict[str, Any]) -> int:
+def _terminal_syscalls(
+    nodes: list[dict[str, Any]], receipt: dict[str, Any], *, group_waits: set[int] | None = None
+) -> int:
     """Verify separately counted non-returning calls against observed task deaths."""
     total = 0
+    declared_groups: set[int] = set()
     for node in nodes:
         counters = node.get("syscall_lifetime", {})
         if not isinstance(counters, dict):
             raise ValueError("invalid per-process syscall lifetime")
         count = _nonnegative(counters.get("terminally_interrupted_syscalls", 0))
-        if count > 1 or (count and (node.get("exit") or {}).get("state") != "signalled"):
+        group_count = _nonnegative(counters.get("group_exit_interrupted_syscalls", 0))
+        if group_count:
+            if (
+                group_count != 1
+                or count != 1
+                or node.get("pid") not in (group_waits or set())
+                or counters.get("unpaired_syscalls") != 0
+            ):
+                raise ValueError("interrupted syscall lacks independent group-exit proof")
+            declared_groups.add(node["pid"])
+        elif count > 1 or (count and (node.get("exit") or {}).get("state") != "signalled"):
             raise ValueError("interrupted syscall lacks an observed terminal signal")
         total += count
+    if declared_groups != (group_waits or set()):
+        raise ValueError("group-exit outcomes omitted or inconsistent")
     if _nonnegative(receipt.get("terminally_interrupted_syscalls", 0)) != total:
         raise ValueError("terminal syscall count differs from process records")
     if total and (
@@ -227,7 +244,6 @@ def _verify_child(
         }:
             raise ValueError("process has no observed exit")
         processes[pid] = parent
-    terminally_interrupted = _terminal_syscalls(nodes, receipt)
     roots = sorted(pid for pid, parent in processes.items() if parent is None)
     if len(roots) != 1 or tree_index.get("roots") != roots:
         raise ValueError("GUI process tree root differs")
@@ -245,6 +261,7 @@ def _verify_child(
         raise ValueError("kernel task-exit coverage mismatch")
     trace_pids: set[int] = set()
     trace_hash = hashlib.sha256()
+    tails: dict[int, bytes] = {}
     traces = sorted(
         (p for p in child.iterdir() if p.name.startswith("trace.")), key=lambda p: p.name
     )
@@ -256,7 +273,9 @@ def _verify_child(
         if pid in trace_pids:
             raise ValueError("duplicate GUI trace PID")
         trace_pids.add(pid)
-        trace_hash.update(_read_private(trace, maximum=_MAX_FILE_SIZE))
+        raw = _read_private(trace, maximum=_MAX_FILE_SIZE)
+        trace_hash.update(raw)
+        tails[pid] = trace_tail(raw[-65536:], truncated=len(raw) > 65536)
     if trace_pids != set(processes):
         raise ValueError("GUI trace PIDs differ from kernel exit accounting")
     expected_trace = receipt.get("trace_sha256")
@@ -266,6 +285,9 @@ def _verify_child(
         or trace_hash.hexdigest() != expected_trace
     ):
         raise ValueError("GUI raw syscall trace hash mismatch")
+    terminally_interrupted = _terminal_syscalls(
+        nodes, receipt, group_waits=normal_group_waits(nodes, tails)
+    )
     total_events = 0
     seen_files: set[tuple[int, str]] = set()
     for item in files:
