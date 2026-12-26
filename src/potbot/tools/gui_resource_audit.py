@@ -79,6 +79,14 @@ class GuiAuditHandle:
         with self._lock:
             return bool(self._started and self._finished is None and self._session.healthy)
 
+    @property
+    def trace_budget_near_limit(self) -> bool:
+        """A host-owned warning, never an exception to the hard audit ceiling."""
+        with self._lock:
+            return bool(
+                self._started and self._finished is None and self._session.trace_budget_near_limit
+            )
+
     def note_browser_startup(self, receipt: dict[str, Any]) -> None:
         with self._lock:
             self._session.note_browser_startup(receipt)

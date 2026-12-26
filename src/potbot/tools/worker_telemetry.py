@@ -716,6 +716,7 @@ class WorkerMonitorSession:
         self._browser_startup: dict[str, Any] | None = None
         self._processes: dict[str, dict[str, int]] = {}
         self._last_usage: dict[str, int] = {}
+        self._last_trace_bytes = 0
         self._started_at = time.time()
         self._start_pid: int | None = None
         # Register taskstats on all CPUs BEFORE spawning the first subprocess.
@@ -863,6 +864,8 @@ class WorkerMonitorSession:
                 "expired",
                 "indeterminate",
                 "startup_failed",
+                "approval_expired",
+                "trace_budget_draining",
             }
             and self._fence_reason is None
         ):
@@ -953,6 +956,11 @@ class WorkerMonitorSession:
             and self._kernel.healthy
         )
 
+    @property
+    def trace_budget_near_limit(self) -> bool:
+        """Reserve one third of the hard audit ceiling for clean shutdown."""
+        return 3 * self._last_trace_bytes >= 2 * self.config.max_trace_bytes
+
     def _sample(self) -> None:
         self._phase = "sample_collector"
         if self._kernel is None or not self._kernel.healthy:
@@ -1007,6 +1015,7 @@ class WorkerMonitorSession:
         _safe_write(self._live, live)
         self._phase = "sample_trace"
         total = sum(p.stat().st_size for p in self.path.glob("trace.*") if p.is_file())
+        self._last_trace_bytes = total
         if total > self.config.max_trace_bytes:
             raise CapabilityUnavailableError(
                 "complete syscall audit exceeds configured byte ceiling"

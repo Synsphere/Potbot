@@ -1,0 +1,507 @@
+diff --git a/docs/daemon.md b/docs/daemon.md
+index 2427695e2097977d6a556ca4b743e7f0053b627a..260251bcd41c2520e9d65406f3f19fac6aeb2702 100644
+--- a/docs/daemon.md
++++ b/docs/daemon.md
+@@ -56,10 +56,14 @@ timeout; forced termination is not a graceful shutdown.
+ 
+ ## REST contract v1
+ 
+-The daemon binds only `127.0.0.1`, with a literal loopback Host header. All
+-requests require `Authorization: Bearer <token>`. Browser Origin headers are
+-rejected. This is a trusted, single-operator local interface, not a multi-tenant
+-security sandbox. Do not forward, proxy or expose it to the LAN/internet. Keep
++The daemon binds only `127.0.0.1` by default. An explicit `--lan-address`
++may add a second listener on an assigned RFC1918 IPv4 address; its source peer
++CIDR is configured with `--lan-subnet` (default /24). Both listeners require a
++literal matching Host header and `Authorization: Bearer <token>`. Browser Origin
++headers are rejected. This is a trusted, single-operator interface, not a
++multi-tenant security sandbox. LAN mode uses plaintext HTTP; restrict it to
++trusted hosts, never expose it to the internet, and prefer an SSH tunnel over
++untrusted networks. See [Linux services](linux-services.md#optional-trusted-lan-listener). Keep
+ all workspace files, imported datasets, model weights and credentials trusted.
+ All external teacher calls still use FlowProviders. Hosted dispatch and model
+ downloads are disabled by default: opt in on daemon startup (`--allow-hosted`,
+diff --git a/docs/linux-services.md b/docs/linux-services.md
+index fa6fcf7d4fb3fd52c4afc2518f8e57eb0aeb3d17..f2ec80079a81955b8998f2350edddda87d663795 100644
+--- a/docs/linux-services.md
++++ b/docs/linux-services.md
+@@ -172,3 +172,33 @@ X read/live gates, preservation of operator settings, service relationships,
+ server. Actual boot with lingering, pretrained-model inference, CUDA and live
+ X API access require qualification on the target machine. This is a supervised
+ local deployment, not a production Internet-facing service.
++
++## Optional trusted LAN listener
++
++By default the service still listens only at `127.0.0.1`. To enable the same
++authenticated API on a private IPv4 interface, set these additional keys in
++`rest.json` (keep the other settings):
++
++```json
++"lan_address": "192.168.1.42",
++"lan_subnet": "192.168.1.0/24"
++```
++
++Replace the example address with an actual address assigned to the Linux host.
++The subnet is the allowed source-address range, not a bind address; it defaults
++to the interface's /24. Use a fixed DHCP reservation or static LAN address.
++`systemctl --user restart gobshite` applies the settings; the X worker retains
++its localhost connection. Old JSON files without these keys remain valid.
++The foreground and detached CLI accept `--lan-address` and `--lan-subnet`.
++Two separate listeners share one authenticated job service. No wildcard/public
++binding or forwarded-client headers are accepted. Native clients must use the
++literal listener address; `DaemonClient(host="192.168.1.42", ...)` is supported.
++
++**Security:** this is plaintext HTTP with a full-operator bearer token, not a
++public or multi-tenant service. Limit access with the host firewall to trusted
++LAN clients (e.g. `sudo ufw allow from 192.168.1.0/24 to 192.168.1.42 port 8765 proto tcp`
++if UFW is your existing firewall). Never forward this port through your router.
++On a shared or untrusted network, leave LAN mode disabled and use an SSH tunnel
++(`ssh -N -L 8765:127.0.0.1:8765 user@192.168.1.42`) or an appropriately secured
++VPN instead. The bot's existing token remains private on the host; only share
++its local REST API token with trusted operators, using a secure transfer.
+diff --git a/src/gobshite/cli.py b/src/gobshite/cli.py
+index 024ecfab71755a0d7a7c4345bfb56149f756af7b..3b266d4f890f17522bc03f6778ce6b883a8d9789 100644
+--- a/src/gobshite/cli.py
++++ b/src/gobshite/cli.py
+@@ -306,6 +306,8 @@ def build_parser():
+         else:
+             command.add_argument("--port", type=int, default=8765)
+             command.add_argument("--workspace", type=Path)
++            command.add_argument("--lan-address", help="Optional literal RFC1918 IPv4 address assigned to this host")
++            command.add_argument("--lan-subnet", help="Allowed private peer CIDR; default address /24")
+             command.add_argument("--allow-hosted", action="store_true", help="Allow explicitly authorised hosted jobs")
+             command.add_argument("--allow-downloads", action="store_true", help="Allow explicitly authorised weight downloads")
+     for name in ("daemon-status", "daemon-stop"):
+@@ -508,7 +510,8 @@ def main(argv=None):
+             if args.command == "serve":
+                 from .daemon import serve
+                 serve(settings, workspace=args.workspace, port=args.port, session=session,
+-                      allow_hosted=args.allow_hosted, allow_download=args.allow_downloads or args.download)
++                      allow_hosted=args.allow_hosted, allow_download=args.allow_downloads or args.download,
++                      lan_address=args.lan_address, lan_subnet=args.lan_subnet)
+             else:
+                 emit(batch_file(args.input, args.output, settings, session, max_jobs=args.max_jobs))
+         elif args.command == "prosody":
+diff --git a/src/gobshite/client.py b/src/gobshite/client.py
+index a61166098c18c0172388ff444380c08096e8bafd..60b6949e98825b33309704f08f241f35ab9d1632 100644
+--- a/src/gobshite/client.py
++++ b/src/gobshite/client.py
+@@ -1,4 +1,4 @@
+-"""Native daemon client: loopback only, no third-party dependencies or proxies."""
++"""Native daemon client: loopback by default, no third-party dependencies or proxies."""
+ from __future__ import annotations
+ 
+ import http.client
+@@ -9,7 +9,8 @@ import time
+ from urllib.parse import urlencode
+ from uuid import uuid4
+ 
+-from .daemon import TERMINAL, valid_port, valid_token
++from .daemon import TERMINAL, valid_port, valid_token, PRIVATE_V4
++from ipaddress import IPv4Address
+ 
+ 
+ class APIError(RuntimeError):
+@@ -19,7 +20,13 @@ class APIError(RuntimeError):
+ 
+ 
+ class DaemonClient:
+-    def __init__(self, *, port=8765, token=None, timeout=45):
++    def __init__(self, *, host="127.0.0.1", port=8765, token=None, timeout=45):
++        if not isinstance(host,str):
++            raise ValueError("Expected literal IPv4 host")
++        ip = IPv4Address(host)
++        if str(ip) != "127.0.0.1" and not any(ip in net for net in PRIVATE_V4):
++            raise ValueError("Client host must be loopback or RFC1918 IPv4")
++        self.host = str(ip)
+         self.port = valid_port(port)
+         self.token = valid_token(token if token is not None else os.environ.get('GOBSHITE_API_TOKEN', ''))
+         self.timeout = timeout
+@@ -30,7 +37,7 @@ class DaemonClient:
+             headers['Content-Type'] = 'application/octet-stream' if binary else 'application/json'
+             if not binary:
+                 data = json.dumps(data, ensure_ascii=False, allow_nan=False).encode('utf-8')
+-        conn = http.client.HTTPConnection('127.0.0.1', self.port, timeout=self.timeout)
++        conn = http.client.HTTPConnection(self.host, self.port, timeout=self.timeout)
+         try:
+             conn.request(method, path, body=data, headers=headers)
+             response = conn.getresponse()
+diff --git a/src/gobshite/daemon.py b/src/gobshite/daemon.py
+index 6f2b67c83fda02d2e34cd020d92655f91dd10e3b..32e903926475f47db932c96c66b6fdbc6d4f7398 100644
+--- a/src/gobshite/daemon.py
++++ b/src/gobshite/daemon.py
+@@ -7,6 +7,7 @@ from datetime import datetime, timezone
+ import gc
+ import hashlib
+ import hmac
++import ipaddress
+ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+ import json
+ import os
+@@ -62,6 +63,24 @@ def valid_port(port):
+     return port
+ 
+ 
++PRIVATE_V4 = tuple(ipaddress.IPv4Network(s) for s in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))
++
++
++def lan_config(address=None, subnet=None):
++    """Explicit RFC1918 interface and peer subnet; no wildcard or DNS."""
++    if address is None:
++        if subnet is not None:
++            raise ValueError('LAN subnet requires a LAN address')
++        return None, None
++    if not isinstance(address, str) or (subnet is not None and not isinstance(subnet,str)):
++        raise ValueError('Expected literal private IPv4 interface address')
++    ip = ipaddress.IPv4Address(address)
++    net = ipaddress.IPv4Network(subnet if subnet is not None else f'{ip}/24', strict=subnet is not None)
++    if not any(net.subnet_of(private) for private in PRIVATE_V4) or ip not in net or ip in (net.network_address, net.broadcast_address):
++        raise ValueError('LAN interface must be a usable address inside an RFC1918 subnet')
++    return str(ip), str(net)
++
++
+ def workspace_identity(root):
+     # The same directory may have different path spellings (notably /var vs
+     # /private/var and decomposed Unicode on macOS). Use filesystem identity.
+@@ -147,6 +166,7 @@ class JobService:
+             self.settings = settings
+             self.session = session or Session()
+             self.allow_hosted, self.allow_download = allow_hosted, allow_download
++            self.lan_address = self.lan_subnet = None
+             self.gate = threading.RLock()
+             self.changed = threading.Condition(self.gate)
+             self.stopping = False
+@@ -222,7 +242,8 @@ class JobService:
+         alive = self.worker is not None and self.worker.is_alive()
+         return {'status': 'stopping' if self.stopping else 'ready' if alive else 'degraded', 'version': __version__, 'api_version': 1,
+                 'worker_alive': alive,
+-                'workspace_id': workspace_identity(self.root), 'local_only': True,
++                'workspace_id': workspace_identity(self.root), 'local_only': self.lan_address is None,
++                'lan_address': self.lan_address, 'lan_subnet': self.lan_subnet,
+                 'model_loaded': self.session.backend is not None, 'jobs': counts,
+                 'default_model': asdict(self.settings),
+                 'allow_hosted': self.allow_hosted, 'allow_download': self.allow_download}
+@@ -441,10 +462,33 @@ class ServiceServer(ThreadingHTTPServer):
+     daemon_threads = True
+     request_queue_size = 32
+ 
+-    def __init__(self, address, handler):
+-        self.slots = threading.BoundedSemaphore(32)
++    def __init__(self, address, handler, *, peer_subnet='127.0.0.1/32', slots=None):
++        self.slots = slots or threading.BoundedSemaphore(32)
++        self.peer_subnet = ipaddress.IPv4Network(peer_subnet)
++        self.secondary = None
++        self.primary = self
+         super().__init__(address, handler)
+ 
++    def verify_request(self, request, client_address):
++        return ipaddress.IPv4Address(client_address[0]) in self.peer_subnet
++
++    def serve_forever(self, poll_interval=.5):
++        if self.secondary is None:
++            return super().serve_forever(poll_interval)
++        # Both listeners share a single service, worker, queue and slot budget.
++        thread = threading.Thread(target=self.secondary.serve_forever, name='gobshite-lan-http')
++        thread.start()
++        try:
++            super().serve_forever(poll_interval)
++        finally:
++            self.secondary.shutdown()
++            thread.join()
++
++    def server_close(self):
++        if self.secondary is not None:
++            self.secondary.server_close()
++        super().server_close()
++
+     def process_request(self, request, client_address):
+         if not self.slots.acquire(blocking=False):
+             try:
+@@ -468,11 +512,14 @@ class ServiceServer(ThreadingHTTPServer):
+         pass  # Never log request bodies, auth headers or tracebacks from HTTP.
+ 
+ 
+-def make_server(workspace, settings=None, *, token, port=8765, session=None, allow_hosted=False, allow_download=False):
++def make_server(workspace, settings=None, *, token, port=8765, session=None, allow_hosted=False, allow_download=False,
++                lan_address=None, lan_subnet=None):
+     expected = ('Bearer ' + valid_token(token)).encode('ascii')
+     valid_port(port)
++    lan_address, lan_subnet = lan_config(lan_address, lan_subnet)
+     service = JobService(workspace, settings or ModelSettings(), session=session,
+                          allow_hosted=allow_hosted, allow_download=allow_download)
++    service.lan_address, service.lan_subnet = lan_address, lan_subnet
+ 
+     class Handler(BaseHTTPRequestHandler):
+         server_version = 'GobshiteDaemon/1'
+@@ -499,8 +546,8 @@ def make_server(workspace, settings=None, *, token, port=8765, session=None, all
+             self.wfile.write(data)
+ 
+         def authenticate(self):
+-            if self.headers.get_all('Host') != [f'127.0.0.1:{self.server.server_port}'] or self.headers.get('Origin') is not None:
+-                self.reply(403, {'error': 'loopback native clients only'}); return False
++            if self.headers.get_all('Host') != [f'{self.server.server_address[0]}:{self.server.server_port}'] or self.headers.get('Origin') is not None:
++                self.reply(403, {'error': 'literal listener Host and native clients only'}); return False
+             auth = self.headers.get_all('Authorization') or []
+             if len(auth) != 1 or not hmac.compare_digest(auth[0].encode('utf-8'), expected):
+                 self.reply(401, {'error': 'unauthorised'}); return False
+@@ -611,7 +658,7 @@ def make_server(workspace, settings=None, *, token, port=8765, session=None, all
+                     try:
+                         self.reply(202, {'status': 'stopping', 'current_job': 'allowed to finish', 'queued_jobs': 'retained'})
+                     finally:
+-                        threading.Thread(target=drain_then_shutdown, args=(self.server,), daemon=True).start()
++                        threading.Thread(target=drain_then_shutdown, args=(self.server.primary,), daemon=True).start()
+                     return
+                 self.reply(404, {'error': 'not found'})
+             except UnsupportedMedia as exc:
+@@ -667,11 +714,19 @@ def make_server(workspace, settings=None, *, token, port=8765, session=None, all
+     class UnsupportedMedia(ValueError):
+         pass
+ 
++    server = None
+     try:
+         server = ServiceServer(('127.0.0.1', port), Handler)
+         server.service = service
++        if lan_address is not None:
++            server.secondary = ServiceServer((lan_address, server.server_port), Handler,
++                                             peer_subnet=lan_subnet, slots=server.slots)
++            server.secondary.service = service
++            server.secondary.primary = server
+         service.start()
+     except BaseException:
++        if server is not None:
++            server.server_close()
+         service.close()
+         raise
+     return server
+@@ -685,9 +740,11 @@ def drain_then_shutdown(server):
+     server.shutdown()
+ 
+ 
+-def serve(settings, *, workspace=None, port=8765, session=None, allow_hosted=False, allow_download=False):
++def serve(settings, *, workspace=None, port=8765, session=None, allow_hosted=False, allow_download=False,
++          lan_address=None, lan_subnet=None):
+     server = make_server(workspace or default_workspace(), settings, token=os.environ.get('GOBSHITE_API_TOKEN', ''),
+-                         port=port, session=session, allow_hosted=allow_hosted, allow_download=allow_download)
++                         port=port, session=session, allow_hosted=allow_hosted, allow_download=allow_download,
++                         lan_address=lan_address, lan_subnet=lan_subnet)
+     old_handler = None
+     if threading.current_thread() is threading.main_thread():
+         def terminate(_signum, _frame):
+@@ -696,6 +753,8 @@ def serve(settings, *, workspace=None, port=8765, session=None, allow_hosted=Fal
+         old_handler = signal.signal(signal.SIGTERM, terminate)
+     try:
+         print(f'Gobshite daemon listening at http://127.0.0.1:{server.server_port}', flush=True)
++        if server.secondary is not None:
++            print(f'Private LAN listener http://{server.secondary.server_address[0]}:{server.server_port} (peers {server.service.lan_subnet}; unencrypted HTTP)', flush=True)
+         server.serve_forever()
+     except KeyboardInterrupt:
+         pass
+diff --git a/src/gobshite/daemon_control.py b/src/gobshite/daemon_control.py
+index 1e71bc603c0b371504b133b3f04396cc7cea6c49..1b6067382b7263ad0fb0c0524815d8539ddccc98 100644
+--- a/src/gobshite/daemon_control.py
++++ b/src/gobshite/daemon_control.py
+@@ -9,12 +9,13 @@ import time
+ from uuid import uuid4
+ 
+ from .client import DaemonClient, APIError
+-from .daemon import default_workspace, initialise_workspace, workspace_identity, valid_token, valid_port
++from .daemon import default_workspace, initialise_workspace, workspace_identity, valid_token, valid_port, lan_config
+ 
+ 
+ def start(args):
+     valid_token(os.environ.get('GOBSHITE_API_TOKEN', ''))
+     port = valid_port(args.port)
++    lan_address, lan_subnet = lan_config(args.lan_address, args.lan_subnet)
+     if port == 0:
+         raise ValueError('Detached daemon requires a fixed nonzero port')
+     root, state = initialise_workspace(args.workspace or default_workspace())
+@@ -27,11 +28,14 @@ def start(args):
+     except APIError as exc:
+         raise RuntimeError('Port already serves an unauthorised or different service') from exc
+     if current is not None:
+-        if current.get('workspace_id') == expected and current.get('status') == 'ready':
++        if (current.get('workspace_id') == expected and current.get('status') == 'ready'
++                and (current.get('lan_address'),current.get('lan_subnet')) == (lan_address,lan_subnet)):
+             return {'status': 'already-running', 'port': port, 'workspace': str(root)}
+         raise RuntimeError('Port already occupied by a different or stopping daemon')
+     argv = [sys.executable, '-P', '-u', '-m', 'gobshite', 'serve', '--workspace', str(root), '--port', str(port),
+             '--model', args.model, '--max-tokens', str(args.max_tokens), '--seed', str(args.seed), '--device', args.device]
++    if lan_address:
++        argv += ['--lan-address', lan_address, '--lan-subnet', lan_subnet]
+     for name in ('adapter', 'revision', 'pronunciations'):
+         value = getattr(args, name)
+         if value is not None:
+@@ -54,7 +58,8 @@ def start(args):
+             raise RuntimeError(f'Daemon exited with code {child.returncode}; inspect {log}')
+         try:
+             health = client.health()
+-            if health.get('workspace_id') == expected and health.get('status') == 'ready':
++            if (health.get('workspace_id') == expected and health.get('status') == 'ready'
++                    and (health.get('lan_address'),health.get('lan_subnet')) == (lan_address,lan_subnet)):
+                 return {'status': 'ready', 'port': port, 'workspace': str(root), 'log': str(log)}
+         except (OSError, APIError):
+             pass
+diff --git a/src/gobshite/linux_service.py b/src/gobshite/linux_service.py
+index ef17ffcfbfc4dca7511bd91a9cf3d2e9466e30b4..14a8e3904393ebb26ac22d6c2ff9db422d4243ce 100644
+--- a/src/gobshite/linux_service.py
++++ b/src/gobshite/linux_service.py
+@@ -13,7 +13,7 @@ import tempfile
+ import time
+ 
+ from .client import APIError, DaemonClient
+-from .daemon import valid_token, workspace_identity
++from .daemon import valid_token, workspace_identity, lan_config
+ from .workbench import ModelSettings
+ from .xbot import numeric_id, parser as bot_parser
+ 
+@@ -77,7 +77,7 @@ def initial_configs(config, data):
+             'model': 'google/flan-t5-small', 'revision': None, 'adapter': None,
+             'device': 'cpu', 'quantize': False, 'max_tokens': 256, 'seed': 42,
+             'pronunciations': None, 'download': False, 'allow_downloads': False,
+-            'allow_hosted': False}
++            'allow_hosted': False, 'lan_address': None, 'lan_subnet': None}
+     bot = {'account_id': None, 'state_dir': str(data / 'xbot'),
+            'access_token_file': str(config / 'x-access-token'), 'allow_api_reads': False,
+            'live': False, 'approval_reference_file': str(config / 'x-approval-reference'),
+@@ -87,14 +87,14 @@ def initial_configs(config, data):
+     return rest, bot
+ 
+ 
+-def json_config(path, allowed):
++def json_config(path, allowed, *, optional=()):
+     try:
+         value = json.loads(private_text(path))
+     except json.JSONDecodeError:
+         raise ValueError(f'Invalid JSON configuration: {path}') from None
+-    if not isinstance(value, dict) or set(value) != set(allowed):
++    if not isinstance(value, dict) or set(value)-set(allowed) or set(allowed)-set(value)-set(optional):
+         raise ValueError(f'Unexpected or missing configuration fields: {path}')
+-    return value
++    return {**{k:allowed[k] for k in optional}, **value}
+ 
+ 
+ def absolute_path(value, label):
+@@ -119,7 +119,7 @@ def integer(value, lo, hi, label):
+ 
+ 
+ def rest_args(config, data):
+-    rest = json_config(config / 'rest.json', initial_configs(config, data)[0])
++    rest = json_config(config / 'rest.json', initial_configs(config, data)[0], optional=('lan_address','lan_subnet'))
+     root = absolute_path(rest['workspace'], 'workspace')
+     port = integer(rest['port'], 1, 65535, 'port')
+     settings = ModelSettings(**{k: rest[k] for k in ('model', 'revision', 'adapter', 'device', 'quantize', 'max_tokens', 'seed', 'download')})
+@@ -128,6 +128,9 @@ def rest_args(config, data):
+     model = str(Path(settings.model).expanduser()) if settings.model.startswith(('/', '~')) else settings.model
+     args = ['serve', f'--workspace={root}', f'--port={port}', f'--model={model}',
+             f'--device={settings.device}', f'--max-tokens={settings.max_tokens}', f'--seed={settings.seed}']
++    address, subnet = lan_config(rest['lan_address'],rest['lan_subnet'])
++    if address is not None:
++        args += [f'--lan-address={address}',f'--lan-subnet={subnet}']
+     if settings.revision:
+         args.append(f'--revision={settings.revision}')
+     for name in ('adapter', 'pronunciations'):
+@@ -249,7 +252,7 @@ def wait_ready(root, port, *, timeout=60, client=None):
+         except OSError:
+             pass
+         else:
+-            if health.get('workspace_id') != expected or health.get('api_version') != 1 or health.get('local_only') is not True:
++            if health.get('workspace_id') != expected or health.get('api_version') != 1 or type(health.get('local_only')) is not bool:
+                 raise ValueError('Wrong or incompatible REST daemon on configured port')
+             if health.get('status') == 'ready' and health.get('worker_alive') is True:
+                 return
+diff --git a/tests/test_lan.py b/tests/test_lan.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c7f948be6795f380f371e71b5f48c20a6bb2e665
+--- /dev/null
++++ b/tests/test_lan.py
+@@ -0,0 +1,90 @@
++"""Explicit private-address listener and shared loopback service."""
++import http.client
++import json
++import socket
++import threading
++
++import pytest
++
++from gobshite.client import APIError, DaemonClient
++from gobshite.daemon import lan_config, make_server, Lease
++from test_daemon import TOKEN, done
++
++
++def test_lan_config():
++    assert lan_config() == (None,None)
++    assert lan_config('192.168.1.42') == ('192.168.1.42','192.168.1.0/24')
++    assert lan_config('10.0.0.5','10.0.0.0/28') == ('10.0.0.5','10.0.0.0/28')
++    for ip,cidr in [(None,'192.168.1.0/24'),('0.0.0.0',None),('8.8.8.8',None),('127.0.0.1',None),('192.168.1.0',None),('192.168.1.255',None),('192.168.1.42','192.168.2.0/24'),('192.168.1.42','0.0.0.0/0'),('192.168.1.42','192.168.1.42/24'),('localhost',None)]:
++        with pytest.raises(ValueError):
++            lan_config(ip,cidr)
++    for host in ('8.8.8.8','example.org','0.0.0.0'):
++        with pytest.raises(ValueError): DaemonClient(host=host,token=TOKEN)
++
++
++def private_interface():
++    candidates=[]
++    try:
++        candidates.extend(socket.gethostbyname_ex(socket.gethostname())[2])
++    except OSError:
++        pass
++    # UDP connect selects a route, but sends no packet.
++    try:
++        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as s:
++            s.connect(('192.0.2.1',9)); candidates.append(s.getsockname()[0])
++    except OSError:
++        pass
++    for address in candidates:
++        try:
++            lan_config(address)
++            with socket.socket() as s: s.bind((address,0))
++            return address
++        except (OSError,ValueError):
++            pass
++    pytest.skip('No bindable RFC1918 IPv4 interface')
++
++
++def test_real_dual_listener(owned_tmp):
++    address=private_interface()
++    server=make_server(owned_tmp,token=TOKEN,port=0,lan_address=address)
++    thread=threading.Thread(target=server.serve_forever);thread.start()
++    try:
++        local=DaemonClient(port=server.server_port,token=TOKEN)
++        remote=DaemonClient(host=address,port=server.server_port,token=TOKEN)
++        assert local.health()==remote.health()
++        assert local.health()['local_only'] is False
++        assert remote.health()['lan_address']==address
++        job=remote.submit('styles');assert local.wait(job['id'],timeout=15,interval=.05)['status']=='succeeded'
++        assert local.result(job['id'])==remote.result(job['id'])
++        with pytest.raises(APIError) as e: DaemonClient(host=address,port=server.server_port,token='x'*40).health()
++        assert e.value.status==401
++        for extra in ({'Host':'127.0.0.1:'+str(server.server_port)},{'Origin':'https://example.org'}):
++            conn=http.client.HTTPConnection(address,server.server_port,timeout=3)
++            try:
++                conn.request('GET','/health',headers={'Authorization':'Bearer '+TOKEN,**extra})
++                response=conn.getresponse();assert response.status==403;response.read()
++            finally:conn.close()
++        assert not server.secondary.verify_request(None,('8.8.8.8',12345))
++        assert not server.verify_request(None,(address,12345))
++        assert server.secondary.verify_request(None,(address,12345))
++        assert remote.shutdown()['status']=='stopping'
++        thread.join(10); assert not thread.is_alive()
++    finally:
++        if thread.is_alive():server.shutdown();thread.join(10)
++        server.server_close();server.service.close()
++    with Lease(owned_tmp/'.gobshite'/'daemon.lock'):pass
++
++
++def test_existing_linux_config_and_lan_opt_in(owned_tmp):
++    import sys
++    if sys.platform!='linux':pytest.skip('Linux deployment')
++    from test_linux_services import setup,edit_json
++    from gobshite.linux_service import rest_args,write_atomic
++    config,data,_=setup(owned_tmp)
++    p=config/'rest.json';old=json.loads(p.read_text());old.pop('lan_address');old.pop('lan_subnet');write_atomic(p,json.dumps(old))
++    assert not any(a.startswith('--lan-') for a in rest_args(config,data)[0])
++    edit_json(p,lan_address='192.168.1.42')
++    args,_,_=rest_args(config,data)
++    assert '--lan-address=192.168.1.42' in args and '--lan-subnet=192.168.1.0/24' in args
++    edit_json(p,lan_subnet='0.0.0.0/0')
++    with pytest.raises(ValueError):rest_args(config,data)

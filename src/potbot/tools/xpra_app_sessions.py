@@ -652,6 +652,49 @@ class XpraApplicationSupervisor:
                 # A diagnostic failure must never prevent the fail-closed stop.
                 pass
 
+    @staticmethod
+    def _browser_drain_reason(app: _App) -> str | None:
+        """Choose a clean stop before the per-session scope or audit budget fails."""
+        if app.recipe.kind != "controlled-browser" or app.process.poll() is not None:
+            return None
+        if app.approved_gateway is not None and app.approved_gateway.expired:
+            return "approval_expired"
+        if app.audit is not None and getattr(app.audit, "trace_budget_near_limit", False) is True:
+            return "trace_budget_draining"
+        return None
+
+    def _drain_browser(self, app: _App, reason: str) -> bool:
+        """Called only under a healthy shared guard and the supervisor lock.
+
+        An expired approval or a trace headroom warning is not a lost audit.
+        Retire the exact browser while the collector remains healthy. If this
+        cannot be proven clean, the caller must retain the shared-group fence.
+        """
+        self._note_audit_fence(app.audit, reason)
+        if self.browser_leases is not None:
+            self.browser_leases.fence(app.id)
+        try:
+            self._terminate(app, graceful=True)
+            self._settle()
+        except Exception:
+            app.indeterminate = True
+            return False
+        clean = (
+            app.process.poll() is not None
+            and not app.indeterminate
+            and (app.audit is None or app.audit_complete is True)
+        )
+        if clean and self.browser_leases is not None:
+            try:
+                self.browser_leases.retired(app.id, process_stopped=True)
+            except StateMismatchError:
+                # A command still unwinding retains its fenced reservation.
+                # Never clear it or allow replay on an ended browser.
+                pass
+        if not clean:
+            app.indeterminate = True
+        return clean
+
     def _watch(self) -> None:
         while not self._stop.wait(0.25):
             with self._lock:
@@ -699,8 +742,21 @@ class XpraApplicationSupervisor:
                     ),
                 )
                 reason = next((label for failed, label in reasons if failed), None)
+                if reason is None:
+                    for app in tuple(self._apps.values()):
+                        drain_reason = self._browser_drain_reason(app)
+                        if drain_reason is None:
+                            continue
+                        if not self._drain_browser(app, drain_reason):
+                            # The workspace is still shared. We cannot claim
+                            # isolation after an incomplete stop or lost audit.
+                            reason, lost_audit = "audit_lost", True
+                            break
+                        if self._guard is None:
+                            break
                 if reason is not None:
-                    for app in self._apps.values():
+                    for identifier in tuple(self._group_ids):
+                        app = self._apps[identifier]
                         if app.process.poll() is None:
                             self._note_audit_fence(app.audit, reason)
                         if (
