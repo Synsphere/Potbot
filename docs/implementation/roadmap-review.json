@@ -6390,7 +6390,7 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "75fc90dc3f99585eec82898a464d99b3250e9a5b84d630bbe07a39ca948d04b2",
+          "sha256": "5605ae7fe1e30809770ef44eedcf3707c7c168232e8c3ce16a2d7fe1d45a3ec4",
           "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],
@@ -68433,7 +68433,7 @@
     },
     {
       "path": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "sha256": "277b4de61e2078707444e71eab0efb2c74f5a49ba02660759fade95f9caa2688",
+      "sha256": "52b7f5b421d87f487bbcad6fd0e3be380929f43364814c308e2642316df59c7d",
       "families": [
         "evaluation",
         "browser",
@@ -68442,7 +68442,7 @@
         "stage-acceptance"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening.",
+      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening. Nemotron matched 52/53 with 104 verified clicks; fresh sequential reference 122/122, original Qwen screen failed 8/12; neither broad GUI nor live authority.",
       "narrative": [
         {
           "locator": "line:1-42",
@@ -68457,9 +68457,21 @@
           ]
         },
         {
-          "locator": "line:43-45",
-          "sha256": "e981d6e9f68c943b3f64bfc72951bb7133d8aa641b6e134bd90891989a9a6b34",
+          "locator": "line:43-46",
+          "sha256": "fb73f7ac51d6c582e64c4f643b81e02e96d5d53fda3573de3f3d37bb5112b90c",
           "excerpt": "## Matched native model results (26 December)\n\nThe Qwen3.5 4B non-thinking model completed 12/12 pilot and 53/53 holdout with zero invalid candidate IDs. All 53",
+          "families": [
+            "evaluation",
+            "browser",
+            "sandbox",
+            "tool-schema",
+            "stage-acceptance"
+          ]
+        },
+        {
+          "locator": "line:47-53",
+          "sha256": "d99a6933178a961db3f4e74c0d1c92cf5bbe310bce6575c3af160673bfaa31e4",
+          "excerpt": "## Sequential fresh-frame local workflows (26 December)\n\nRun `python scripts/benchmark_browser_adaptive_workflows.py --output NEW_DIR --tesseract PATH` for the ",
           "families": [
             "evaluation",
             "browser",
@@ -68919,7 +68931,7 @@
         "models"
       ],
       "disposition": "scoped_offline_qualification_evidence",
-      "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use. Includes independently regraded synthetic structured Home receipt synthesis; does not confer generic synthesis or live admission. Independently verified exact receipt-sort GPT-OSS 53/53; actual OCR pilot and typed preflight controller evidence are separate from model and live qualification. New medium receipt synthesis 110/110 independently regraded; actual neural OCR development evidence, not live operation. Actual neural OCR raw text and refined spatial 726/726 independently regraded; six new scoped audit cells, not live vision or browser grants. Trained recovery candidates remain unqualified. Subsequent recovery, memory-ranking and Qwen3.6 invocation experiments are retained development and failed-gate evidence only; no new configurations promoted. The medium preadmitted typed invocation profile passed 110/110; scoped model/adapter evidence, not authorization for tool dispatch. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening.",
+      "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use. Includes independently regraded synthetic structured Home receipt synthesis; does not confer generic synthesis or live admission. Independently verified exact receipt-sort GPT-OSS 53/53; actual OCR pilot and typed preflight controller evidence are separate from model and live qualification. New medium receipt synthesis 110/110 independently regraded; actual neural OCR development evidence, not live operation. Actual neural OCR raw text and refined spatial 726/726 independently regraded; six new scoped audit cells, not live vision or browser grants. Trained recovery candidates remain unqualified. Subsequent recovery, memory-ranking and Qwen3.6 invocation experiments are retained development and failed-gate evidence only; no new configurations promoted. The medium preadmitted typed invocation profile passed 110/110; scoped model/adapter evidence, not authorization for tool dispatch. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening. Nemotron matched 52/53 with 104 verified clicks; fresh sequential reference 122/122, original Qwen screen failed 8/12; neither broad GUI nor live authority.",
       "narrative": [
         {
           "locator": "line:1-307",
@@ -69030,8 +69042,8 @@
           ]
         },
         {
-          "locator": "line:413-415",
-          "sha256": "9ecdc8cecfa9213f969db2906edad7f9729fca9c135c6d7dfd014e9e949ba41d",
+          "locator": "line:413-417",
+          "sha256": "8c680c235b20dd859931960ff69ec38b9fbfe6505a4ed8c55e1b15b006f4d38c",
           "excerpt": "### Complex-tier scoped rendered-browser selection and confirmation (Qwen3.5 4B)\n\nNative Qwen3.5 4B non-thinking passed 12/12 pilot and 53/53 held-out semantic ",
           "families": [
             "evaluation",
@@ -69039,7 +69051,7 @@
           ]
         }
       ],
-      "sha256": "724dedb01f5b3e3cdd30b5866f19efe1132a849a0409905127a79462c2f691a0"
+      "sha256": "067299b09151d3c43ae3dad5beb52b6777f4390a3e4e5522874872560643a2ca"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

@@ -19,7 +19,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.records = load_catalogue()
 
     def test_bundled_scoped_records_without_installation(self):
-        self.assertEqual(len(self.records), 59)
+        self.assertEqual(len(self.records), 60)
         self.assertEqual(
             [(r["role"], r["difficulty"], r["passed"]) for r in self.records],
             [
@@ -82,6 +82,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("steering", "standard", 110),
                 ("tool_invocation", "standard", 110),
                 ("browser_gui_operation", "complex", 53),
+                ("browser_gui_operation", "complex", 52),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -191,7 +192,7 @@ class OfflineQualificationsTests(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(result["deployment_availability"], "not_checked")
         self.assertEqual(result["live_admission"], "separate_required")
-        self.assertEqual(len(result["entries"]), 59)
+        self.assertEqual(len(result["entries"]), 60)
 
     def test_cannot_relabel_failed_or_incomplete_horizon(self):
         for field, value in (
@@ -519,7 +520,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 for c in vision
             )
         )
-        self.assertEqual(len(coverage(self.records)["unmapped_qualifications"]), 19)
+        self.assertEqual(len(coverage(self.records)["unmapped_qualifications"]), 20)
         self.assertFalse(matrix["unmapped_qualifications"])
 
     def test_recovery_v6_is_only_difficult_scoped_offline_evidence(self):

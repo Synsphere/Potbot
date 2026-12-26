@@ -413,3 +413,5 @@ Qwen3.5 4B full-GPU native non-thinking with the flat explicit-abstention adapte
 ### Complex-tier scoped rendered-browser selection and confirmation (Qwen3.5 4B)
 
 Native Qwen3.5 4B non-thinking passed 12/12 pilot and 53/53 held-out semantic decisions (93.2418% Wilson lower bound), with 53/53 actual admitted Chromium replays and 106 trusted viewport clicks after model unload. Independent raw wire, screenshot pins, baseline and actual effect receipts regraded. Granite 4.2 3B on the identical cohort stopped at 5/12 (three malformed/out-of-scope proposals, zero actual clicks); not qualified. This is a correlated synthetic two-step palette/label family, not unrestricted browser GUI, PixelCue or live Xpra competence. Expanded coverage 47/90, 59 scoped configurations.
+
+Nemotron 3 Nano 4B native thinking is a second scoped browser candidate: 12/12 pilot, 52/53 holdout (90.0571% Wilson lower bound), 52 verified replay effects and 104 trusted clicks, one incorrect in-scope proposal not executed; no malformed/out-of-scope proposal. Scope unchanged. Expanded coverage remains 47/90, 60 configurations.

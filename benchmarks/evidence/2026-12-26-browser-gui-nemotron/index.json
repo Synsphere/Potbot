@@ -1,0 +1,47 @@
+{
+  "manifest.json": {
+    "raw_sha256": "3cbe48a177d4734335c415f288fdb49c450b69993960987253c5ec8860edbbb7",
+    "gzip_sha256": "8c57c65c3eaf81597575449c307fea390fdc9a2655232578bd085d37fd5ca6b2",
+    "bytes": 1198
+  },
+  "benchmark_browser_gui.py": {
+    "raw_sha256": "7c15f5d6fd1dcfee30bd64c5de989caca07b9b704a16bbb329649b3bb94b6775",
+    "gzip_sha256": "a5342e2a97a02667cfaaddeaa4c2dd83117016973264a52405756e0ae915064e",
+    "bytes": 13892
+  },
+  "benchmark_browser_gui_cohort.py": {
+    "raw_sha256": "c761f06c8ea2f6823e527048e9de1a0cd5f693277f33e63419bcebe6799a5095",
+    "gzip_sha256": "c20e9adf43deadf6cb898f53f2b897de59a574d074d451b793ae376536cc8d4a",
+    "bytes": 7204
+  },
+  "browser_gui_model_controller.py": {
+    "raw_sha256": "be745e4d0b802999bc966352e172e4bf5f11c977bcae04153ef87f32e676d926",
+    "gzip_sha256": "edb08e75f963bc204d7446afecd45ebecc26879f259aa51861f03d8e2a8b58d3",
+    "bytes": 18230
+  },
+  "model-facing-suite.json": {
+    "raw_sha256": "ee0aa6bdc32d706e91ae1c9e0d1a0b7dacb4108e927e2b1ce8ab91fcbfab024d",
+    "gzip_sha256": "cb9c38ecda44af55772377f8e0d977e5c340685d5fde2ff907dce82d9b7e43a0",
+    "bytes": 127941
+  },
+  "oracle.json": {
+    "raw_sha256": "e030d404e453cd1143db82d1ce38fcdc2fc1947a7a3f7e84b50ae797f5b8d82f",
+    "gzip_sha256": "3d9d2c2eea3292fc84b20aec0d8542831cd4a606f00a7ea0885f6dc28e2cec6e",
+    "bytes": 16631
+  },
+  "journal.jsonl": {
+    "raw_sha256": "42660a90f2baa47c7195c06bddb9022bf05a7144b40788532d256b667d169492",
+    "gzip_sha256": "b5fe66a9718a4c77606ce26759b8cc271e8607537790ff28aa910c541431adf6",
+    "bytes": 30721
+  },
+  "report.json": {
+    "raw_sha256": "0aba7cbc489f32087719aafa035e1034b299121194cd129e5e05c2d8220ce8da",
+    "gzip_sha256": "06e57937f89e17e40c569ccdc593ea465246c9cd54a318987ce98e608409d9b8",
+    "bytes": 540
+  },
+  "replay-journal.jsonl": {
+    "raw_sha256": "1f05ca992a95e237d78d1d1568052e1e503f0722615dedb3cb8d97785961be9e",
+    "gzip_sha256": "29e0c4c6f8e2c4407a108d63c8bca8abbd9f7396cdaf655dc1435036e19ca2fc",
+    "bytes": 9308
+  }
+}

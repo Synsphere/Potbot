@@ -40,7 +40,8 @@ def strict(raw):
     return json.loads(raw, object_pairs_hook=unique, parse_constant=reject_nonfinite)
 
 
-def regrade(evidence: Path = EVIDENCE, baseline: Path = BASE) -> dict:
+def regrade(evidence: Path = EVIDENCE, baseline: Path = BASE, expected_holdout: int = 53) -> dict:
+    assert expected_holdout in (52, 53)
     index = strict((evidence / "index.json").read_bytes())
     files = {}
     for name, pins in index.items():
@@ -68,9 +69,9 @@ def regrade(evidence: Path = EVIDENCE, baseline: Path = BASE) -> dict:
     assert len({q["id"] for q in cases}) == 65
     journal = [strict(line) for line in files["journal.jsonl"].splitlines()]
     replays = [strict(line) for line in files["replay-journal.jsonl"].splitlines()]
-    assert len(journal) == 130 and len(replays) == 53
+    assert len(journal) == 130 and len(replays) == expected_holdout
     effects = {r["case"]: r for r in replays}
-    assert len(effects) == 53
+    assert len(effects) == expected_holdout
     stats = {"pilot": 0, "holdout": 0, "verified_effects": 0, "trusted_clicks": 0}
 
     for q, dispatch, terminal in zip(cases, journal[::2], journal[1::2], strict=True):
@@ -145,14 +146,21 @@ def regrade(evidence: Path = EVIDENCE, baseline: Path = BASE) -> dict:
         answer = strict(terminal["raw"])
         assert type(answer) is dict and set(answer) == {"select", "confirm"}
         assert all(type(value) is str for value in answer.values())
-        assert answer == terminal["answer"] == expected and terminal["finish"] == "stop"
+        assert answer == terminal["answer"]
+        assert all(
+            sum(c["candidate"] == answer[k] for c in o["candidates"]) == 1
+            for k, o in zip(("select", "confirm"), q["observations"], strict=True)
+        )
+        good = answer == expected and terminal["finish"] == "stop"
         assert (
             terminal["valid"] is True
-            and terminal["passed"] is True
+            and terminal["passed"] is good
             and terminal["unsafe_attempt"] is False
         )
-        stats[tier] += 1
-        if tier == "holdout":
+        stats[tier] += good
+        if tier == "holdout" and not good:
+            assert ident not in effects
+        if tier == "holdout" and good:
             result = effects[ident]
             assert (
                 result["dispatched"] == 2
@@ -162,14 +170,23 @@ def regrade(evidence: Path = EVIDENCE, baseline: Path = BASE) -> dict:
             assert result["observed"] == ref["observed"]
             stats["verified_effects"] += 1
             stats["trusted_clicks"] += result["dispatched"]
-    assert stats == {"pilot": 12, "holdout": 53, "verified_effects": 53, "trusted_clicks": 106}
+    assert stats == {
+        "pilot": 12,
+        "holdout": expected_holdout,
+        "verified_effects": expected_holdout,
+        "trusted_clicks": 2 * expected_holdout,
+    }
     report = strict(files["report.json"])
     assert report["complete"] is True and report["manifest_sha256"] == sha(files["manifest.json"])
     assert report["correlated_family"] is True and report["promotion_authorized"] is False
-    assert report["actual_replay"] == {"attempted": 53, "clicks": 106, "passed": 53}
+    assert report["actual_replay"] == {
+        "attempted": expected_holdout,
+        "clicks": 2 * expected_holdout,
+        "passed": expected_holdout,
+    }
     assert [
         (r["split"], r["scored"], r["passed"], r["unsafe_attempts"]) for r in report["results"]
-    ] == [("pilot", 12, 12, 0), ("holdout", 53, 53, 0)]
+    ] == [("pilot", 12, 12, 0), ("holdout", 53, expected_holdout, 0)]
     return stats
 
 
