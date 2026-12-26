@@ -170,3 +170,16 @@ receipt, invalid-receipt revocation and no replay, without launching a browser
 or making any external requests. The operator approval issuer, exclusive UI
 and relying-party handoff are still pending; nothing here exposes a generic
 native browser recipe or modifies existing browser permissions or live routing.
+
+## Separate opaque host-scope owner consent
+
+The host-only NativeOwnerApprovalInbox binds the immutable exact host list,
+workspace, owner, session, account reference, task digest, expiration and
+opaque TLS limitations to a unique scope digest. The operator must explicitly
+approve that scope and revision; prior path-scoped sign-in approvals and
+notification clicks cannot grant it. Decisions and activation are one-shot,
+with expiry and revocation fencing and no public launch credential or agent
+access. Failed activation is indeterminate and cannot be replayed. This is a
+dormant controller contract, not an enabled endpoint or live browser feature;
+its trusted callbacks must be bound to the qualified exclusive runtime and
+revocable gateway. Full renderer acceptance and GUI integration remain required.
