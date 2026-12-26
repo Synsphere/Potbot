@@ -627,3 +627,54 @@ def test_retire_legacy_user_service(monkeypatch, scenario):
     assert calls == (
         [["disable", "--now", "potbot.service"]] if scenario in {"legacy", "failed-stop"} else []
     )
+
+
+@pytest.mark.skipif(os.name != "posix", reason="Linux-only WSL runtime module")
+@pytest.mark.parametrize(
+    "scenario", ["bus-ready", "timeout-ready", "persistent", "denied", "malformed"]
+)
+def test_legacy_user_service_cold_bus_readiness(monkeypatch, scenario):
+    from types import SimpleNamespace
+
+    from potbot import wsl_core_runtime as runtime
+
+    service = SimpleNamespace(pw_uid=1000, pw_name="synoperator", pw_dir="/home/synoperator")
+    attempts = []
+    delays = []
+    mutations = []
+
+    def show(command, **kwargs):
+        attempts.append(command[-3:])
+        assert command[-3:-1] == ["show", "potbot.service"]
+        assert kwargs["timeout"] == 10
+        assert kwargs["env"]["LC_ALL"] == "C"
+        if scenario == "timeout-ready" and len(attempts) == 1:
+            raise runtime.subprocess.TimeoutExpired(command, 10)
+        if scenario == "persistent" or (scenario == "bus-ready" and len(attempts) <= 2):
+            return SimpleNamespace(
+                returncode=1, stdout="", stderr="Failed to connect to bus: No such file or directory\n"
+            )
+        if scenario == "denied":
+            return SimpleNamespace(
+                returncode=1, stdout="", stderr="Failed to connect to bus: Permission denied\n"
+            )
+        if scenario == "malformed":
+            return SimpleNamespace(returncode=0, stdout="LoadState=error\n", stderr="")
+        return SimpleNamespace(
+            returncode=0,
+            stdout="LoadState=loaded\nActiveState=inactive\nUnitFileState=disabled\n",
+            stderr="",
+        )
+
+    monkeypatch.setattr(runtime.subprocess, "run", show)
+    monkeypatch.setattr(runtime.time, "sleep", delays.append)
+    monkeypatch.setattr(runtime, "_run", lambda *args, **kwargs: mutations.append(args))
+    if scenario in {"persistent", "denied", "malformed"}:
+        with pytest.raises(runtime.CapabilityUnavailableError):
+            runtime._retire_legacy_user_service(service)
+    else:
+        runtime._retire_legacy_user_service(service)
+    count = {"bus-ready": 3, "timeout-ready": 2, "persistent": 6, "denied": 1, "malformed": 1}
+    assert len(attempts) == count[scenario]
+    assert delays == [2] * (count[scenario] - 1)
+    assert not mutations

@@ -133,24 +133,54 @@ def _retire_legacy_user_service(service: pwd.struct_passwd) -> None:
     ]
 
     def query() -> dict[str, str]:
-        result = subprocess.run(
-            command
-            + [
-                "show",
-                "potbot.service",
-                "--property=LoadState,ActiveState,UnitFileState,FragmentPath,ExecStart",
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=30,
-        )
-        fields = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
-        if fields.get("LoadState") == "not-found":
-            return fields
-        if result.returncode or fields.get("LoadState") != "loaded":
-            raise CapabilityUnavailableError("Cannot inspect legacy Potbot user service")
-        return fields
+        # A cold WSL boot can expose the service identity before its user
+        # D-Bus manager accepts calls. Retry only the read-only transport
+        # operation; never assume the legacy unit is absent or retry disable.
+        transient = {
+            "No such file or directory",
+            "Connection refused",
+            "Connection reset by peer",
+            "Transport endpoint is not connected",
+            "Connection timed out",
+            "No medium found",
+            "Host is down",
+        }
+        query_command = command + [
+            "show",
+            "potbot.service",
+            "--property=LoadState,ActiveState,UnitFileState,FragmentPath,ExecStart",
+        ]
+        for attempt in range(6):
+            try:
+                result = subprocess.run(
+                    query_command,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=10,
+                    env={**os.environ, "LC_ALL": "C"},
+                )
+            except subprocess.TimeoutExpired:
+                retryable = True
+            else:
+                fields = dict(
+                    line.split("=", 1) for line in result.stdout.splitlines() if "=" in line
+                )
+                if fields.get("LoadState") == "not-found":
+                    return fields
+                if not result.returncode and fields.get("LoadState") == "loaded":
+                    return fields
+                # Ignore no output only for recognized systemctl bus failures.
+                # Permission, unknown-unit states and malformed responses fail closed.
+                retryable = bool(result.returncode) and not fields and any(
+                    result.stderr.strip() == f"{prefix}: {reason}"
+                    for prefix in ("Failed to connect to bus", "Failed to connect to user scope bus")
+                    for reason in transient
+                )
+            if not retryable or attempt == 5:
+                raise CapabilityUnavailableError("Cannot inspect legacy Potbot user service")
+            time.sleep(2)
+        raise AssertionError("unreachable legacy service inspection")
 
     fields = query()
     if fields.get("LoadState") == "not-found":
