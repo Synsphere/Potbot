@@ -51,6 +51,7 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","decline"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
     const r=await fetch(`${bridge.base}/v1/xpra/browser-approvals/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if(r.status===403)return safeError("Operator setup authorization refused before the decision. The request remains pending; check credential service health.",403);
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
     const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};const row=browserApproval(result.result);
     if(result.workspaceId!==bridge.workspaceId||!row||row.id!==id||row.state!==(data.decision==="approve"?"approved":"declined")||row.revision<=Number(data.revision))return safeError("Invalid approval receipt; refresh.",502);

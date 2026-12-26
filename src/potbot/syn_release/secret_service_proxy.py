@@ -204,6 +204,9 @@ def _build_interfaces() -> tuple[type[Any], type[Any], type[Any], type[Any]]:
 
         @method(name="GetSecret")
         async def get_secret(self, session: "o") -> "(oayays)":
+            return await self._read_secret(session)
+
+        async def _read_secret(self, session: str) -> list[Any]:
             if session not in self.state.sessions:
                 raise _error("Unknown Secret Service session")
             try:
@@ -272,6 +275,9 @@ def _build_interfaces() -> tuple[type[Any], type[Any], type[Any], type[Any]]:
 
         @method(name="SearchItems")
         async def search_items(self, attributes: "a{ss}") -> "ao":
+            return await self._search_items(attributes)
+
+        async def _search_items(self, attributes: dict[str, str]) -> list[str]:
             try:
                 service, account = _keyring_identity(dict(attributes))
                 accounts = await asyncio.to_thread(secret_search, service, account)
@@ -342,7 +348,7 @@ def _build_interfaces() -> tuple[type[Any], type[Any], type[Any], type[Any]]:
 
         @method(name="SearchItems")
         async def search_items(self, attributes: "a{ss}") -> "aoao":
-            paths = await self.collection.search_items(attributes)
+            paths = await self.collection._search_items(attributes)
             return [paths, []]
 
         @method(name="Unlock")
@@ -363,7 +369,7 @@ def _build_interfaces() -> tuple[type[Any], type[Any], type[Any], type[Any]]:
                 if entry is None:
                     continue
                 interface, _record = entry
-                results[path] = await interface.get_secret(session)
+                results[path] = await interface._read_secret(session)
             return results
 
         @method(name="ReadAlias")
