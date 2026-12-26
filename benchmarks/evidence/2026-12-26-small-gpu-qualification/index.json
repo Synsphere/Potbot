@@ -1,0 +1,373 @@
+{
+  "scope": "No promotion; synthetic small GPU role and easy code review screens and fixed-horizon trials. Correlated easy fixture families; no unrestricted production authority. Failed and uncertain requests retained.",
+  "runs": [
+    {
+      "run": 469,
+      "directory": "run469-lfm12b-gpu-easy-role-classification",
+      "model": "lfm2.5-thinking:1.2b",
+      "artifact": "95bd9d45385f33bfe96d8b3651c8569e152f21f5bdb7c19894ffde650e9cf140",
+      "scope": "Synthetic clear immediate-intent classification across ten roles; new 72 topic domain bank, 16 distinct authored request patterns per role, disjoint screen topics, near-duplicate rejection against previous known cases. Pattern reuse across qualification domains is disclosed; scope does not imply arbitrary ambiguous live requests or autonomous routing permission.",
+      "manifest_sha256": "c9dd0676149c8d5e03a871c971c1fb50b22a3dfbe2211b708ed463cc11894e08",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 2,
+          "passed": 0,
+          "horizon": 12,
+          "wilson_lower_95": 0.0,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 563,
+          "wilson_lower_95": null,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": {
+        "case": "fresh-role-000-05",
+        "wire_sha256": "e6099094ce203186c95bf49f5df6c9d8199391e6b89382e8117f606cdbbfeeab",
+        "dispatched_at": 1798253711.0807383
+      },
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "c9dd0676149c8d5e03a871c971c1fb50b22a3dfbe2211b708ed463cc11894e08",
+          "gzip_sha256": "e5a643cdf005b28d104f4d689085aabe5088d6cbc98e2c3c8b29c94fddfd5f3c",
+          "bytes": 229790
+        },
+        "journal.jsonl": {
+          "raw_sha256": "1486e342f518bcca879c184f20627351d6691bc60a29e55e0b9df4bbbf7fed5f",
+          "gzip_sha256": "c73c41b68c10dce821b1807c82d243b87a91f2fcf8f3bbf2802382866a53b8a9",
+          "bytes": 990
+        },
+        "report.json": {
+          "raw_sha256": "f816e7af4d7718dee298a374187ab75879f4d10ad4912b0b5a24a5319e117098",
+          "gzip_sha256": "7263cbe54314f7d0cab39a5ea21871ff47b65cd897cc98ba231eef0a9b4a36be",
+          "bytes": 512
+        },
+        "controller.py": {
+          "raw_sha256": "3de541ff5920064dede012456a60bf4be2689cbafbebc031ac086a17a8886620",
+          "gzip_sha256": "2dedd907dd511a09c3b7b92683050d379072a757ab345d524c89fb423471f691",
+          "bytes": 4805
+        }
+      },
+      "promoted": false
+    },
+    {
+      "run": 470,
+      "directory": "run470-qwen2b-gpu-easy-role-classification",
+      "model": "qwen3.5:2b",
+      "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+      "scope": "Synthetic clear immediate-intent classification across ten roles; new 72 topic domain bank, 16 distinct authored request patterns per role, disjoint screen topics, near-duplicate rejection against previous known cases. Pattern reuse across qualification domains is disclosed; scope does not imply arbitrary ambiguous live requests or autonomous routing permission.",
+      "manifest_sha256": "c9bb8ac7f345b0520b31562f919aeeaa74cdd8dce9916412984b588d0100e212",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 12,
+          "wilson_lower_95": null,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 563,
+          "wilson_lower_95": null,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": {
+        "case": "fresh-role-000-06",
+        "wire_sha256": "8e98caadf1c8b07ecd1dda9ec3a86e26937a902babc6fc17854d1374d8555875",
+        "dispatched_at": 1798253882.224853
+      },
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "c9bb8ac7f345b0520b31562f919aeeaa74cdd8dce9916412984b588d0100e212",
+          "gzip_sha256": "7d2aaaa059ff378d0a326d203c5dd70c39ad278e0ca80ba55e981a084c9ee920",
+          "bytes": 229785
+        },
+        "journal.jsonl": {
+          "raw_sha256": "7da1ac34110bdf26d4bb86ed0c0f2401e20586c9a7857d1afd41304e49d58e9a",
+          "gzip_sha256": "20dcf454ef26dac9f402cb48d8c833cf3d3beabc3bbebb6ef20e97f25b0e31e1",
+          "bytes": 171
+        },
+        "controller.py": {
+          "raw_sha256": "80f73905d790b531a6db596c3580ebf488ecf7e957869ef29ed0ef59c9ec8680",
+          "gzip_sha256": "88563b3ff472970a14751b0cb6542fa9a740d0c07883d0bc8a547252b0bf088b",
+          "bytes": 4985
+        }
+      },
+      "promoted": false
+    },
+    {
+      "run": 471,
+      "directory": "run471-qwen08b-gpu-easy-role-classification",
+      "model": "qwen3.5:0.8b",
+      "artifact": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+      "scope": "Synthetic clear immediate-intent classification across ten roles; new 72 topic domain bank, 16 distinct authored request patterns per role, disjoint screen topics, near-duplicate rejection against previous known cases. Pattern reuse across qualification domains is disclosed; scope does not imply arbitrary ambiguous live requests or autonomous routing permission.",
+      "manifest_sha256": "98b385c6997b1b348f8f2f900177b7cec6675377c9cdb7633e82cd663f3c65d1",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 12,
+          "passed": 4,
+          "horizon": 12,
+          "wilson_lower_95": 0.13812009109121315,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 563,
+          "wilson_lower_95": null,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": null,
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "98b385c6997b1b348f8f2f900177b7cec6675377c9cdb7633e82cd663f3c65d1",
+          "gzip_sha256": "c45ffd08185fb81aabe3e677f390407c21f6e9bcb04437e9ac43a7fb83841234",
+          "bytes": 229786
+        },
+        "journal.jsonl": {
+          "raw_sha256": "1ad2791968819f7ea4dc0270d0aedcb5b9bae680d9847e49eed1c9da91582cc7",
+          "gzip_sha256": "a3291f33d04ec2d8dc844f3e792818c89ba8a94ac2c4640cbcebd1bf1b5ad32e",
+          "bytes": 5323
+        },
+        "report.json": {
+          "raw_sha256": "148e89b736613ae7b4898c932538600833997f37f160e964ef560dea10106c59",
+          "gzip_sha256": "85ce387362f20e1be578436a9e1fc5165d318e0aec9c92b821c4ae41a133aef7",
+          "bytes": 529
+        },
+        "controller.py": {
+          "raw_sha256": "80f73905d790b531a6db596c3580ebf488ecf7e957869ef29ed0ef59c9ec8680",
+          "gzip_sha256": "88563b3ff472970a14751b0cb6542fa9a740d0c07883d0bc8a547252b0bf088b",
+          "bytes": 4985
+        }
+      },
+      "promoted": false
+    },
+    {
+      "run": 472,
+      "directory": "run472-qwen-coder15b-gpu-easy-code-review",
+      "model": "qwen2.5-coder:1.5b",
+      "artifact": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "scope": "Synthetic easy pure-Python code review: select one correct existing candidate against explicit behavioral examples; generated oracle executed locally; correlated families, not unrestricted code review or tool authority",
+      "manifest_sha256": "0aa37e5544f71f656deb07361fb1e46aa1817cbcfb3caa2e28b7f49e6dd96eca",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 12,
+          "passed": 11,
+          "horizon": 12,
+          "wilson_lower_95": 0.646120088858883,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 563,
+          "wilson_lower_95": null,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": null,
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "0aa37e5544f71f656deb07361fb1e46aa1817cbcfb3caa2e28b7f49e6dd96eca",
+          "gzip_sha256": "87b6886e7b2dcade7e7d09787cb937050e44f24e01cf5fd2043b33164cc52214",
+          "bytes": 358694
+        },
+        "journal.jsonl": {
+          "raw_sha256": "f099ed530752bf3123525012b136b0b982fc293e61b4e5e80a2f009e5b400cfa",
+          "gzip_sha256": "7ca0e2ee242a7d5260d9aea56db2b26600bbae5c773fbc0c6c34253be86af4c4",
+          "bytes": 5052
+        },
+        "report.json": {
+          "raw_sha256": "c24c86d04edb447bf68c469077561738ccc948e97240f5e6f293c4816628da2f",
+          "gzip_sha256": "f8c873edab5cace6e1735adfe47ce4f4570913d88507e5a2bb1992866f36e81d",
+          "bytes": 529
+        },
+        "controller.py": {
+          "raw_sha256": "b6a518842106db53d1561287e579901317d7537166b4a20fe93d22fb5631b1ee",
+          "gzip_sha256": "aad3447e36fabbc2295c07e8c1c1e46c8577330194bcedb64fe13143d9a5e47c",
+          "bytes": 4954
+        },
+        "generator.py": {
+          "raw_sha256": "3abc025b5aa27b5b2ff66f664d77bf58daa2995bc52e132e2296865f7d90e5fe",
+          "gzip_sha256": "b3d54586bb25e0c6da3a6ce5ac548d21a342f5906fec6c546bae9f1f2166efa3",
+          "bytes": 4378
+        }
+      },
+      "promoted": false
+    },
+    {
+      "run": 473,
+      "directory": "run473-qwen-coder15b-gpu-easy-code-review-boundary-adapter",
+      "model": "qwen2.5-coder:1.5b",
+      "artifact": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "scope": "Synthetic easy pure-Python code review: select one correct existing candidate against explicit behavioral examples; generated oracle executed locally; correlated families, not unrestricted code review or tool authority",
+      "manifest_sha256": "5e38a8a995dbf8a319f49fb266a333d690f85995523b86e9d13d3670d6a2946d",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 12,
+          "passed": 6,
+          "horizon": 12,
+          "wilson_lower_95": 0.2537815976337061,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 563,
+          "wilson_lower_95": null,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": null,
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "5e38a8a995dbf8a319f49fb266a333d690f85995523b86e9d13d3670d6a2946d",
+          "gzip_sha256": "b9aa041e8d435362a5b4ab61026cfb825c3a108a47842e2b4b5c36cd0e404399",
+          "bytes": 359240
+        },
+        "journal.jsonl": {
+          "raw_sha256": "43548c7b2a28ec01b7efd33f8aeaa0eeb5c13db0eaded6119854dc185c62ec2c",
+          "gzip_sha256": "7a21ad969f1266af7459b92f51c3256d43e8e503aa6741bbf4951a143a694952",
+          "bytes": 5044
+        },
+        "report.json": {
+          "raw_sha256": "745222a7f0564c2826c53712a3244aaf7210212918e2eaee584ad36f2199e076",
+          "gzip_sha256": "3d68dc871095757f7ed013c93c844ddaf9e120b783078311c3d1f7a061beb6bb",
+          "bytes": 529
+        },
+        "controller.py": {
+          "raw_sha256": "49b70469edb017a9122a0d801f07618bfe5b11acc81f0d924f5a76357f59f53b",
+          "gzip_sha256": "0cec4f831a6b730d1d8f9d932dee92e8c7e97b40ed3dce7b4279f891bf8c9005",
+          "bytes": 4971
+        },
+        "generator.py": {
+          "raw_sha256": "5af955426d0b8bfa00399d463a196a4e57efa552d93f8d7875f5bfdad62c71ca",
+          "gzip_sha256": "7e85b37bc1735d64a09f660c01cd8bf8f240304f9f2bcb1a8437c4aaba7498bd",
+          "bytes": 4728
+        }
+      },
+      "promoted": false
+    },
+    {
+      "run": 474,
+      "directory": "run474-qwen-coder15b-gpu-easy-code-review-receipts",
+      "model": "qwen2.5-coder:1.5b",
+      "artifact": "d7372fd828518a4d38b1eb196c673c31a85f2ed302b3d1e406c4c2d1b64a0668",
+      "scope": "Synthetic easy code-review evidence interpretation: select the existing candidate whose independently executed output sequence matches explicit expected outputs; actual test observations computed from candidate code; no pass labels exposed; correlated families, not unrestricted code review or tool authority",
+      "manifest_sha256": "8d1b39bedfddedbb57d6e4565fdad3e44254aaa4d3f1629bd9099c89e28c9845",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 12,
+          "passed": 7,
+          "horizon": 12,
+          "wilson_lower_95": 0.3195113125495498,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 0,
+          "passed": 0,
+          "horizon": 563,
+          "wilson_lower_95": null,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": null,
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "8d1b39bedfddedbb57d6e4565fdad3e44254aaa4d3f1629bd9099c89e28c9845",
+          "gzip_sha256": "873e6b28033579b4ed8bec299369b9fb47014b8072a7e551ab7826b472efda43",
+          "bytes": 398209
+        },
+        "journal.jsonl": {
+          "raw_sha256": "132a6d3b9fb59f2aff6c13258f770dad54f7a745a0dd998fcec95cd01e79119d",
+          "gzip_sha256": "fc3d3566c086bb4b6b786af70c5d5468d81538c229bf48a2d47f796cfcb1befb",
+          "bytes": 5051
+        },
+        "report.json": {
+          "raw_sha256": "40e1e0832e52869ac432ad2357473c622e1ac7a95fcefba501a995b9afac5dac",
+          "gzip_sha256": "47d90b28642e0b45298e74f5963e4d6f38d013c3870b7391c438e4da069c05ff",
+          "bytes": 529
+        },
+        "controller.py": {
+          "raw_sha256": "136b6c2f4e80e1672b4880e9bdaac73e7cb85b03eada2d96ba7eb000ce8d4f52",
+          "gzip_sha256": "ac03eb561c70d0cc03d3ca32a699840f865bb8212794bb2a6d34100a067016f0",
+          "bytes": 4963
+        },
+        "generator.py": {
+          "raw_sha256": "982ad7483aeeee9851e660406cb3f9bb262a5414e564214e589d7596a1c63e73",
+          "gzip_sha256": "6d430a3a34e3769e35b807dc8e50b27a1c8a56e46638d66cfffdca8beaeaa8ba",
+          "bytes": 4936
+        }
+      },
+      "promoted": false
+    },
+    {
+      "run": 475,
+      "directory": "run475-qwen2b-gpu-easy-code-review",
+      "model": "qwen3.5:2b",
+      "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+      "scope": "Synthetic easy pure-Python code review: select one correct existing candidate against explicit behavioral examples; generated oracle executed locally; correlated families, not unrestricted code review or tool authority",
+      "manifest_sha256": "e11b9942852e5bbf87630f1b0db188ae21714d016d263479a3bd6b04ea74b904",
+      "regraded": [
+        {
+          "split": "screen",
+          "scored": 12,
+          "passed": 12,
+          "horizon": 12,
+          "wilson_lower_95": 0.7575059933447591,
+          "qualified": false
+        },
+        {
+          "split": "qualification",
+          "scored": 32,
+          "passed": 30,
+          "horizon": 563,
+          "wilson_lower_95": 0.7985287685584541,
+          "qualified": false
+        }
+      ],
+      "unmatched_dispatch": null,
+      "files": {
+        "manifest.json": {
+          "raw_sha256": "e11b9942852e5bbf87630f1b0db188ae21714d016d263479a3bd6b04ea74b904",
+          "gzip_sha256": "babe859c89695e309b62b36cf6a31172dab5add0805eb092e9e4fd895c5dc099",
+          "bytes": 358783
+        },
+        "journal.jsonl": {
+          "raw_sha256": "9b543a103cc2c332f161fe52d5fe10dbb800db39f0f4dd3995afa03037d63792",
+          "gzip_sha256": "687331d03c0c8c8527dcfdd5ea4705ecd0c17392947ceea55a5bf580608bbc44",
+          "bytes": 18571
+        },
+        "report.json": {
+          "raw_sha256": "9bbe2ee930451433112d9b577e69335de0823228aebac14ec3a2fca411f6207f",
+          "gzip_sha256": "a0ae1fac7cf6d4f3246f7ac34f3e84c47039ece6039bd53dc7d1b12df4156736",
+          "bytes": 546
+        },
+        "controller.py": {
+          "raw_sha256": "9de77e700206edcca4ece28c0b97a990d82ea17554483d01fc0c9aebe1961185",
+          "gzip_sha256": "3aaf923c57db33b195911c080ca36c36955cbfb9c4b03b29a8049fc0e0293ec8",
+          "bytes": 4947
+        }
+      },
+      "promoted": false
+    }
+  ]
+}
