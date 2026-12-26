@@ -13,7 +13,7 @@ import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 
@@ -38,11 +38,20 @@ class BrowserLease:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class _PrivateSignIn:
+    identifier: UUID
+    grant: object
+    generation: int
+    still_granted: Callable[[], bool]
+
+
 @dataclass(slots=True)
 class _State:
     lease: BrowserLease
     inflight: int = 0
     fenced: bool = False
+    private_sign_in: _PrivateSignIn | None = None
 
 
 class BrowserSessionCoordinator:
@@ -182,6 +191,8 @@ class BrowserSessionCoordinator:
     ) -> None:
         with self._lock:
             state = self._require(session, token, owner_kind, owner_id)
+            if state.private_sign_in is not None:
+                raise ScopeDeniedError("private sign-in must be reconciled before lease release")
             if state.inflight:
                 raise StateMismatchError("cannot release a browser while its command is in flight")
             del self._slots[session]
@@ -209,6 +220,10 @@ class BrowserSessionCoordinator:
     ) -> Iterator[BrowserLease]:
         with self._lock:
             state = self._require(session, token, owner_kind, owner_id)
+            if state.private_sign_in is not None:
+                # Scope denial is known undispatched. Do not terminate an
+                # active sign-in merely because a sleeping agent polls.
+                raise ScopeDeniedError("browser is paused for private operator sign-in")
             if state.inflight:
                 raise StateMismatchError("concurrent command on the same browser is denied")
             state.inflight = 1
@@ -220,6 +235,116 @@ class BrowserSessionCoordinator:
                 state.inflight = 0
                 if self._clock() >= state.lease.expires_at:
                     state.fenced = True
+
+    def begin_private_sign_in(
+        self,
+        session: str,
+        token: str,
+        *,
+        agent_id: UUID,
+        grant: object,
+        still_granted: Callable[[], bool],
+    ) -> UUID:
+        """Host-only handoff admission; does not confer Xpra input or egress."""
+        from potbot.controller.browser_login import LoginGrant
+
+        if (
+            not isinstance(grant, LoginGrant)
+            or grant.session != session
+            or grant.actor.workspace_id != self.workspace_id
+            or grant.actor.principal_id != self.principal_id
+            or time.time() >= grant.expires_unix
+            or not callable(still_granted)
+        ):
+            raise ScopeDeniedError("private sign-in grant scope mismatch")
+        with self._lock:
+            state = self._require(session, token, "agent", agent_id)
+            if state.inflight or state.private_sign_in is not None:
+                raise ScopeDeniedError("browser cannot enter a second or concurrent sign-in")
+            try:
+                allowed = still_granted() is True
+            except Exception:
+                allowed = False
+            if not allowed:
+                raise ScopeDeniedError("private sign-in grant unavailable")
+            state.private_sign_in = _PrivateSignIn(
+                uuid4(), grant, state.lease.generation, still_granted
+            )
+            return state.private_sign_in.identifier
+
+    def private_sign_in_allowed(
+        self, session: str, handoff: UUID, *, principal_id: UUID, current_origin: str
+    ) -> bool:
+        """For a trusted per-window input broker, not a public or Cog operation."""
+        from potbot.controller.browser_login import LoginGrant, exact_origin
+
+        try:
+            with self._lock:
+                state = self._slots.get(session)
+                if state is None or principal_id != self.principal_id:
+                    return False
+                self._live(state)
+                pending = state.private_sign_in
+                if pending is None or pending.identifier != handoff:
+                    return False
+                grant = pending.grant
+                return (
+                    isinstance(grant, LoginGrant)
+                    and pending.generation == state.lease.generation
+                    and time.time() < grant.expires_unix
+                    and exact_origin(current_origin, document=True) == grant.origin
+                    and pending.still_granted() is True
+                )
+        except Exception:
+            return False
+
+    def complete_private_sign_in(
+        self,
+        session: str,
+        handoff: UUID,
+        *,
+        principal_id: UUID,
+        current_origin: Callable[[], str],
+        independently_verified: Callable[[], bool],
+        private_input_closed: Callable[[], bool],
+    ) -> None:
+        """Resume only original agent after host verification and input closure.
+
+        The callbacks are installed by the trusted host, never from the model
+        or an HTTP request. Verification must attest the exact account/task
+        and same session without reading credentials into ordinary evidence.
+        """
+        with self._lock:
+            try:
+                allowed = (
+                    self.private_sign_in_allowed(
+                        session, handoff, principal_id=principal_id, current_origin=current_origin()
+                    )
+                    and private_input_closed() is True
+                    and independently_verified() is True
+                    and private_input_closed() is True
+                    and self.private_sign_in_allowed(
+                        session, handoff, principal_id=principal_id, current_origin=current_origin()
+                    )
+                )
+            except Exception:
+                allowed = False
+            if not allowed:
+                raise ScopeDeniedError("private sign-in remains unresolved")
+            self._slots[session].private_sign_in = None
+
+    def cancel_private_sign_in(self, session: str, handoff: UUID, *, principal_id: UUID) -> None:
+        """Preserve the fence; terminate/reconcile rather than reuse uncertain state."""
+        with self._lock:
+            state = self._slots.get(session)
+            if (
+                principal_id != self.principal_id
+                or state is None
+                or state.private_sign_in is None
+                or state.private_sign_in.identifier != handoff
+            ):
+                raise ScopeDeniedError("private sign-in cancellation scope mismatch")
+            state.fenced = True
 
     def require_fence_owner(self, session: str, token: str, agent_id: UUID) -> None:
         """Authenticate a termination, even if the exact reservation has expired."""

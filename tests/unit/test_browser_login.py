@@ -210,7 +210,7 @@ def test_scope_revocation_and_browser_origin_change_after_probe():
     assert [e[:2] for e in browser.events] == [("probe", "passkey")]
 
 
-def test_host_gate_blocks_ordinary_cog_until_independent_verification():
+def test_host_gate_blocks_ordinary_cog_until_independent_verification(monkeypatch):
     actor = WorkspaceContext(uuid4(), uuid4())
     g = grant(actor)
     apps, artifacts = Apps(actor), Artifacts()
@@ -224,8 +224,9 @@ def test_host_gate_blocks_ordinary_cog_until_independent_verification():
         approved_sessions=(SESSION,),
         login_resolver=LoginResolver(connected=browser, native=None),
     )
+    active = [True]
     result = service.resolve_login_gate(
-        "login", g, actor=actor, task_sha256=TASK, still_granted=lambda: True
+        "login", g, actor=actor, task_sha256=TASK, still_granted=lambda: active[0]
     )
     assert result.status == "user_presence" and not artifacts.records
     with pytest.raises(ScopeDeniedError):
@@ -233,6 +234,29 @@ def test_host_gate_blocks_ordinary_cog_until_independent_verification():
     with pytest.raises(ScopeDeniedError):
         service.reconcile_login(g, actor=actor, independently_verified=lambda: False)
     assert not artifacts.records
+    from dataclasses import replace
+
+    for forged in (replace(g, account=uuid4()), replace(g, task_sha256="b" * 64)):
+        with pytest.raises(ScopeDeniedError):
+            service.reconcile_login(forged, actor=actor, independently_verified=lambda: True)
+    active[0] = False
+    with pytest.raises(ScopeDeniedError):
+        service.reconcile_login(g, actor=actor, independently_verified=lambda: True)
+    active[0] = True
+
+    def revoked_during_readback():
+        active[0] = False
+        return True
+
+    with pytest.raises(ScopeDeniedError):
+        service.reconcile_login(g, actor=actor, independently_verified=revoked_during_readback)
+    active[0] = True
+    with monkeypatch.context() as clock:
+        clock.setattr("potbot.controller.browser_cogs.time.time", lambda: g.expires_unix)
+        with pytest.raises(ScopeDeniedError):
+            service.reconcile_login(g, actor=actor, independently_verified=lambda: True)
+    with pytest.raises(ScopeDeniedError):
+        service.dispatch("observe", request({"op": "state"}), uuid4(), actor)
     service.reconcile_login(g, actor=actor, independently_verified=lambda: True)
     assert (
         service.dispatch("observe", request({"op": "state"}), uuid4(), actor)["status"]

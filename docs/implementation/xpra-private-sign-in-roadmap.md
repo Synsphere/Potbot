@@ -1,0 +1,50 @@
+# Same-window private sign-in
+
+An authentication challenge must pause the original agent and open its actual
+Xpra browser window for the owner to sign in, never a different browser or
+profile. The public GET/HEAD approval remains separate and never authorizes
+authentication.
+
+## Sequence and acceptance criteria
+
+1. Request explicit, expiring operator permission bound to workspace, agent,
+   session, RP origin, account and task. This is not a remembered public host
+   rule. Check registered passkey availability; absent or locked goes to handoff.
+2. Reserve the current agent browser without transferring the lease or profile.
+   Pause all ordinary RPCs (including DOM, screenshots, typing and evidence)
+   at the supervisor coordinator; cancel/timeout fences until retirement.
+3. Open that exact Xpra window for the owner. A protected per-window input
+   grant must admit only that operator, browser generation and approved origin.
+   During private input, disable all model capture, other viewers, logs,
+   clipboard and keystroke recording. Do not use a workspace-wide input toggle.
+   The operator may complete native login, MFA and consent.
+4. A distinct authenticated HTTPS session capability is required for real
+   cookies, form submission and identity-provider redirects. Keep the current
+   public read-only gateway unchanged; independently approve exact additional
+   origins. Do not open arbitrary direct networking or copy credentials/cookies
+   from another profile. Deploy a signed image implementing the scoped
+   authenticated transport and test with a disposable identity provider first.
+5. Revoke the human input stream, independently verify identity/account and
+   task on the same session, check the original grant again and resume only
+   the original agent with its unchanged generation. New side-effecting
+   operations still require their normal approvals.
+6. Offer an explicit passkey enrollment only after successful account sign-in
+   and operator consent. Use the actual website WebAuthn ceremony and an
+   OS/native authenticator or appropriately isolated agent-owned authenticator.
+   The agent's keystore binds a protected credential reference to RP ID,
+   workspace, agent and account; private signing key remains in authenticator
+   custody, never export existing passkeys or expose credentials to the model.
+   Native presence/verification and provider policy remain authoritative.
+   Verify enrollment with an independent subsequent assertion; support
+   revocation, expiry and recovery.
+
+## This milestone
+
+Host-side session coordinator now has a private sign-in pause/admission
+contract and original-agent-only verified completion. This is necessary
+but not sufficient: it does not start an Xpra stream or supply authenticated
+egress, an authenticator backend, or live account verification. Keep the UI
+read-only until those trusted components are wired; no external-tab fallback
+pretends to be the same session. Tests exercise cross-principal and origin
+denial, blocked ordinary operations, revocation/expiry, failed verification,
+closed input requirement, cancellation and preservation of original lease.

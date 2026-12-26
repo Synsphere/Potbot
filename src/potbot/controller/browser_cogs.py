@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 from collections.abc import Callable
 from typing import Any
 from uuid import UUID
@@ -122,7 +123,7 @@ class BrowserControlService:
         self.artifacts = artifacts
         self._lock = threading.RLock()
         self._wire_lock = threading.RLock()
-        self._login_pending: dict[str, UUID] = {}
+        self._login_pending: dict[str, tuple[LoginGrant, Callable[[], bool]]] = {}
         # The bounded invocation map survives evidence/journal failures. It is
         # also the only source of session identity for post-dispatch fencing.
         self._seen: dict[UUID, str] = {}
@@ -257,7 +258,7 @@ class BrowserControlService:
             with self._lock:
                 if grant.session in self._fenced or grant.session in self._login_pending:
                     raise StateMismatchError("Browser login session is fenced or pending")
-                self._login_pending[grant.session] = grant.grant_id
+                self._login_pending[grant.session] = (grant, still_granted)
             # Keep ordinary dispatch blocked on any exception or nonverified
             # result. A host must reconcile or replace this session.
             if self.login_resolver is None:
@@ -287,15 +288,35 @@ class BrowserControlService:
         from potbot.controller.browser_login import exact_origin
 
         with self._wire_lock, self._lock:
+            pending = self._login_pending.get(grant.session)
             if (
                 actor != self.actor
                 or actor != grant.actor
-                or self._login_pending.get(grant.session) != grant.grant_id
+                or pending is None
+                or pending[0] != grant
                 or grant.session in self._fenced
-                or exact_origin(self._current_login_url(grant.session), document=True)
-                != grant.origin
-                or independently_verified() is not True
             ):
+                raise ScopeDeniedError("Browser login outcome remains unresolved")
+
+            def current_authority() -> bool:
+                return (
+                    time.time() < grant.expires_unix
+                    and pending[1]() is True
+                    and exact_origin(self._current_login_url(grant.session), document=True)
+                    == grant.origin
+                )
+
+            # Account/task identity, expiry and revocation remain binding
+            # throughout independent verification, including user-presence waits.
+            try:
+                verified = (
+                    current_authority()
+                    and independently_verified() is True
+                    and current_authority()
+                )
+            except Exception:
+                raise ScopeDeniedError("Browser login outcome remains unresolved") from None
+            if not verified:
                 raise ScopeDeniedError("Browser login outcome remains unresolved")
             self._login_pending.pop(grant.session)
 
