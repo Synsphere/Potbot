@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { browserApproval, standingBrowserApproval, revokedBrowserApproval, type BrowserApproval, type StandingBrowserApproval } from "../browser-approvals.ts";
+import { privateSignInApproval,type PrivateSignInApproval } from "../browser-approvals.ts";
 import { upgradeListing, type UpgradeRecord } from "../tool-upgrades.ts";
 import { potbotConfigForRequest, upstream } from "./potbot.ts";
 import { xpraBridgeConfigForWorkspace } from "./xpra.ts";
@@ -12,6 +13,7 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
   if (new URL(request.url).search) return safeError("Unexpected approval query.", 400);
   const config = potbotConfigForRequest(request); if (!config) return safeError("Select an authorized workspace.", 503);
   let browsers: BrowserApproval[] = [], tools: UpgradeRecord[] = [], standing: StandingBrowserApproval[] = [];
+  let privateSignIns: PrivateSignInApproval[] = [];
   const unavailable: string[] = [];
   const bridge = xpraBridgeConfigForWorkspace(config.workspaceId);
   await Promise.all([ (async () => {
@@ -19,7 +21,7 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
       if (!bridge) throw Error();
       const r = await fetch(`${bridge.base}/v1/xpra/browser-approvals`, {headers:{Authorization:`Bearer ${bridge.secret}`}, redirect:"error",cache:"no-store",signal:AbortSignal.timeout(7000)});
       if (!r.ok) throw Error();
-      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown;standing?:unknown};
+      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown;standing?:unknown;privateSignIns?:unknown};
       if (raw.workspaceId !== config.workspaceId || !Array.isArray(raw.items) || raw.items.length>128) throw Error();
       const rows = raw.items.map(browserApproval); if (rows.some(x=>!x || x.state!=="pending")) throw Error();
       browsers = rows as BrowserApproval[];
@@ -28,6 +30,12 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
         const parsed=raw.standing.map(standingBrowserApproval);
         if(parsed.some(x=>!x))throw Error();
         standing=parsed as StandingBrowserApproval[];
+      }
+      if(raw.privateSignIns!==undefined){
+        if(!Array.isArray(raw.privateSignIns)||raw.privateSignIns.length>64)throw Error();
+        const parsed=raw.privateSignIns.map(privateSignInApproval);
+        if(parsed.some(x=>!x))throw Error();
+        privateSignIns=parsed as PrivateSignInApproval[];
       }
     } catch { unavailable.push("browser"); }
   })(), (async () => {
@@ -39,11 +47,11 @@ export async function approvalInbox(request: Request, noticesOnly = false): Prom
   })() ]);
   if (noticesOnly) {
     // Tray receives aggregate metadata only. No action URLs or setup token.
-    const refs=[...browsers.map(x=>`browser:${x.id}:${x.revision}`),...tools.map(x=>`tool:${x.id}:${x.revision}`)].sort();
-    return Response.json({schema:"potbot.approval-notices/v1",count:refs.length,browserCount:browsers.length,toolCount:tools.length,
+    const refs=[...browsers.map(x=>`browser:${x.id}:${x.revision}`),...privateSignIns.filter(x=>x.state==="pending").map(x=>`signin:${x.id}:${x.revision}`),...tools.map(x=>`tool:${x.id}:${x.revision}`)].sort();
+    return Response.json({schema:"potbot.approval-notices/v1",count:refs.length,browserCount:browsers.length+privateSignIns.filter(x=>x.state==="pending").length,toolCount:tools.length,
       fingerprint:createHash("sha256").update(JSON.stringify(refs)).digest("hex"),complete:unavailable.length===0},{headers});
   }
-  return Response.json({workspaceId:config.workspaceId,browsers,tools,standing,unavailable},{headers});
+  return Response.json({workspaceId:config.workspaceId,browsers,tools,standing,privateSignIns,unavailable},{headers});
 }
 export async function decideBrowserApproval(request: Request, id: string): Promise<Response> {
   const operator=requireOperator(request);if(operator instanceof Response)return operator;
@@ -54,7 +62,7 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
   const data=raw as Record<string,unknown>;
-  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","approve_always","decline","revoke"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
+  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","approve_always","decline","revoke","signin_approve","signin_decline","signin_revoke"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
     const grant=await upstream(config,"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
     if(!grant.ok)return safeError("Host operator authorization refused before the decision.",grant.status===403?403:503);
@@ -65,6 +73,12 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
     const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};
     if(result.workspaceId!==bridge.workspaceId)return safeError("Invalid approval receipt; refresh.",502);
+    if(String(data.decision).startsWith("signin_")){
+      const row=privateSignInApproval(result.result);
+      const state=data.decision==="signin_approve"?"active":data.decision==="signin_decline"?"declined":"revoked";
+      if(!row||row.id!==id||row.state!==state||row.revision<=Number(data.revision))return safeError("Invalid private sign-in receipt; refresh.",502);
+      return Response.json(row,{headers});
+    }
     if(data.decision==="revoke"){
       if(!revokedBrowserApproval(result.result,id,Number(data.revision)))return safeError("Invalid revocation receipt; refresh.",502);
       return Response.json(result.result,{headers});

@@ -430,6 +430,9 @@ class XpraApplicationSupervisor:
         from potbot.tools.browser_approvals import BrowserApprovalInbox
 
         self.browser_approvals = BrowserApprovalInbox(standing=browser_standing)
+        from potbot.tools.private_signin_approvals import PrivateSignInInbox
+
+        self.private_signin_approvals = PrivateSignInInbox(workspace_id, principal_id)
         self.recipes = {r.kind: r for r in recipes}
         self.backend, self.ledger, self.popen = backend, ledger, popen
         self.ai_monitor = ai_monitor
@@ -795,6 +798,11 @@ class XpraApplicationSupervisor:
             self.operator_attachment.require_healthy()
         return self.browser_approvals.list()
 
+    def list_private_signin_approvals(self) -> list[dict]:
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        return self.private_signin_approvals.list()
+
     def list_standing_browser_approvals(self) -> list[dict[str, Any]]:
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
@@ -805,6 +813,8 @@ class XpraApplicationSupervisor:
     ) -> dict[str, Any]:
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
+        if decision in {"signin_approve", "signin_decline", "signin_revoke"}:
+            return self.private_signin_approvals.decide(identifier, revision, decision)
         if decision == "revoke":
             return self.browser_approvals.revoke(identifier, revision)
         row = self.browser_approvals.decide(identifier, revision, decision)
@@ -1196,6 +1206,7 @@ class XpraApplicationSupervisor:
         agent_id: UUID,
         grant: object,
         still_granted: Callable[[], bool],
+        request_id: UUID | None = None,
     ) -> UUID:
         """Trusted host only: pin the live agent browser before private login."""
         if self.operator_attachment is not None:
@@ -1220,6 +1231,7 @@ class XpraApplicationSupervisor:
                 agent_id=agent_id,
                 grant=grant,
                 still_granted=still_granted,
+                request_id=request_id,
             )
         # Relay cleanup may need the supervisor lock. Wait outside it; the
         # coordinator already rejects all new ordinary viewers and commands.

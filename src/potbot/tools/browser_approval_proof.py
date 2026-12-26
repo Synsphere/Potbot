@@ -20,7 +20,16 @@ def _message(workspace: UUID, approval_id: str, revision: int, decision: str, is
         or not re.fullmatch(r"[a-f0-9]{32}", approval_id)
         or type(revision) is not int
         or not 0 <= revision <= 2**31 - 1
-        or decision not in ("approve", "approve_always", "decline", "revoke")
+        or decision
+        not in (
+            "approve",
+            "approve_always",
+            "decline",
+            "revoke",
+            "signin_approve",
+            "signin_decline",
+            "signin_revoke",
+        )
         or type(issued) is not int
         or not 0 <= issued <= 2**53 - 1
     ):

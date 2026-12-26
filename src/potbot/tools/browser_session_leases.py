@@ -53,6 +53,7 @@ class _State:
     fenced: bool = False
     private_sign_in: _PrivateSignIn | None = None
     private_viewer: UUID | None = None
+    pending_signin_request: UUID | None = None
 
 
 class BrowserSessionCoordinator:
@@ -194,7 +195,7 @@ class BrowserSessionCoordinator:
     ) -> None:
         with self._lock:
             state = self._require(session, token, owner_kind, owner_id)
-            if state.private_sign_in is not None:
+            if state.private_sign_in is not None or state.pending_signin_request is not None:
                 raise ScopeDeniedError("private sign-in must be reconciled before lease release")
             if state.inflight:
                 raise StateMismatchError("cannot release a browser while its command is in flight")
@@ -223,7 +224,7 @@ class BrowserSessionCoordinator:
     ) -> Iterator[BrowserLease]:
         with self._lock:
             state = self._require(session, token, owner_kind, owner_id)
-            if state.private_sign_in is not None:
+            if state.private_sign_in is not None or state.pending_signin_request is not None:
                 # Scope denial is known undispatched. Do not terminate an
                 # active sign-in merely because a sleeping agent polls.
                 raise ScopeDeniedError("browser is paused for private operator sign-in")
@@ -291,6 +292,25 @@ class BrowserSessionCoordinator:
             self._live(state)
             self._require_private(state, handoff)
 
+    def mark_pending_signin_request(
+        self,
+        session: str,
+        token: str,
+        *,
+        agent_id: UUID,
+        request_id: UUID,
+    ) -> None:
+        with self._lock:
+            state = self._require(session, token, "agent", agent_id)
+            if (
+                not isinstance(request_id, UUID)
+                or state.inflight
+                or state.private_sign_in is not None
+                or state.pending_signin_request is not None
+            ):
+                raise ScopeDeniedError("private sign-in already pending or command in flight")
+            state.pending_signin_request = request_id
+
     def begin_private_sign_in(
         self,
         session: str,
@@ -299,6 +319,7 @@ class BrowserSessionCoordinator:
         agent_id: UUID,
         grant: object,
         still_granted: Callable[[], bool],
+        request_id: UUID | None = None,
     ) -> UUID:
         """Host-only handoff admission; does not confer Xpra input or egress."""
         from potbot.controller.browser_login import LoginGrant
@@ -314,14 +335,22 @@ class BrowserSessionCoordinator:
             raise ScopeDeniedError("private sign-in grant scope mismatch")
         with self._lock:
             state = self._require(session, token, "agent", agent_id)
-            if state.inflight or state.private_sign_in is not None:
-                raise ScopeDeniedError("browser cannot enter a second or concurrent sign-in")
+            if (
+                state.inflight
+                or state.private_sign_in is not None
+                or (
+                    state.pending_signin_request is not None
+                    and state.pending_signin_request != request_id
+                )
+            ):
+                raise ScopeDeniedError("browser cannot enter a second or unapproved sign-in")
             try:
                 allowed = still_granted() is True
             except Exception:
                 allowed = False
             if not allowed:
                 raise ScopeDeniedError("private sign-in grant unavailable")
+            state.pending_signin_request = None
             state.private_sign_in = _PrivateSignIn(
                 uuid4(), grant, state.lease.generation, still_granted
             )

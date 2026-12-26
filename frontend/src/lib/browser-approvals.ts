@@ -32,3 +32,24 @@ export function revokedBrowserApproval(value: unknown, id: string, revision: num
       x.id === id && x.state === "revoked" && x.revision === revision + 1 &&
       typeof x.host === "string" && HOST.test(x.host) && x.host.includes(".");
 }
+
+
+export type PrivateSignInApproval = {id:string;kind:"browser.private_signin";agentId:string;sessionId:string;
+  origin:string;accountId:string;taskSha256:string;postPaths:string[];maxPosts:number;readAfterSignIn:boolean;
+  expiresAt:number;state:string;revision:number};
+export function privateSignInApproval(value:unknown):PrivateSignInApproval|null {
+  if(!value||typeof value!=="object"||Array.isArray(value))return null;
+  const x=value as Record<string,unknown>;
+  const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+  if(Object.keys(x).sort().join(",")!=="accountId,agentId,expiresAt,id,kind,maxPosts,origin,postPaths,readAfterSignIn,revision,sessionId,state,taskSha256"||
+    x.kind!=="browser.private_signin"||typeof x.id!=="string"||!ID.test(x.id)||
+    typeof x.sessionId!=="string"||!ID.test(x.sessionId)||typeof x.agentId!=="string"||!uuid.test(x.agentId)||
+    typeof x.accountId!=="string"||!uuid.test(x.accountId)||typeof x.taskSha256!=="string"||!/^[a-f0-9]{64}$/.test(x.taskSha256)||
+    typeof x.origin!=="string"||!/^https:\/\/[a-z0-9.-]+$/.test(x.origin)||
+    !Array.isArray(x.postPaths)||x.postPaths.length>16||x.postPaths.some(p=>typeof p!=="string"||!p.startsWith("/")||p.startsWith("//")||/[?#%\\\x00-\x20]/.test(p))||
+    !Number.isSafeInteger(x.maxPosts)||Number(x.maxPosts)<0||Number(x.maxPosts)>16||
+    typeof x.readAfterSignIn!=="boolean"||!Number.isSafeInteger(x.expiresAt)||Number(x.expiresAt)<0||
+    !Number.isSafeInteger(x.revision)||Number(x.revision)<0||typeof x.state!=="string"||
+    !["pending","activating","active","declined","revoked","expired","indeterminate"].includes(x.state))return null;
+  return x as PrivateSignInApproval;
+}

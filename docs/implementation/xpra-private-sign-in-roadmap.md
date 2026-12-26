@@ -172,3 +172,20 @@ routing on expiry or denial. Verified reconciliation seals all POSTs before
 agent resumption, and cookie-bearing reads remain only when expressly
 approved within the bounded expiry. A signed compatible worker and operator
 approval/UI issuance remain necessary before a live test.
+
+
+### Private account sign-in approval inbox
+
+The trusted reserved-agent controller can register an exact proposed sign-in
+with no initial credential or network permission. Its owner-only approval
+card displays the origin, account reference, task digest, exact form paths,
+attempt budget, expiry and requested read-after permission. A distinct
+one-time HMAC-bound decision mints the original login and network grants and
+activates the same private browser. Public host/always-approve decisions
+cannot authorize this action. Revocation invalidates the callback and fences
+the original browser. The tray notices pending sign-in requests.
+
+This milestone supplies approval admission, not an authenticated website
+receipt. The private-window ticket and input panel must still be connected
+to the owner-facing approval flow, and a trusted host workflow must invoke
+the request method when it detects an actual login gate.

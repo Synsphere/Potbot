@@ -563,10 +563,16 @@ def create_app(
         try:
             rows = await asyncio.to_thread(apps.list_browser_approvals)
             standing = await asyncio.to_thread(apps.list_standing_browser_approvals)
+            private_signins = await asyncio.to_thread(apps.list_private_signin_approvals)
         except DomainError:
             raise HTTPException(503, "Browser approval inbox unavailable") from None
         return JSONResponse(
-            {"workspaceId": str(server.workspace_id), "items": rows, "standing": standing},
+            {
+                "workspaceId": str(server.workspace_id),
+                "items": rows,
+                "standing": standing,
+                "privateSignIns": private_signins,
+            },
             headers={"Cache-Control": "private, no-store"},
         )
 
@@ -612,7 +618,16 @@ def create_app(
                 or set(data) != {"decision", "revision", "confirm"}
                 or data["confirm"] is not True
                 or type(data["revision"]) is not int
-                or data["decision"] not in ("approve", "approve_always", "decline", "revoke")
+                or data["decision"]
+                not in (
+                    "approve",
+                    "approve_always",
+                    "decline",
+                    "revoke",
+                    "signin_approve",
+                    "signin_decline",
+                    "signin_revoke",
+                )
             ):
                 raise ValueError()
             from potbot.tools.browser_approval_proof import verify_browser_approval
@@ -1014,7 +1029,14 @@ def create_app(
                 asyncio.create_task(check_owner()),
             ]
             await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        except (WebSocketDisconnect, OSError, RuntimeError, TimeoutError, DomainError, InvalidHandshake):
+        except (
+            WebSocketDisconnect,
+            OSError,
+            RuntimeError,
+            TimeoutError,
+            DomainError,
+            InvalidHandshake,
+        ):
             pass
         finally:
             # All frame pumps must finish before either socket is acknowledged

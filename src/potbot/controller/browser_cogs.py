@@ -237,6 +237,49 @@ class BrowserControlService:
             raise ScopeDeniedError("Browser login origin unavailable")
         return raw["url"]
 
+    def request_operator_sign_in(
+        self,
+        session: str,
+        *,
+        origin: str,
+        account: UUID,
+        task_sha256: str,
+        post_paths: tuple[str, ...],
+        max_posts: int,
+        read_after: bool,
+    ) -> dict:
+        """Trusted host workflow proposal; it cannot grant credentials access."""
+        if not isinstance(self.apps, XpraApplicationSupervisor) or session not in self.reservations:
+            raise ScopeDeniedError("private sign-in needs a reserved original agent")
+        reserved = self.reservations[session]
+
+        def activate(login, approval, still_approved):
+            self.resolve_login_gate(
+                "login",
+                login,
+                actor=self.actor,
+                task_sha256=task_sha256,
+                still_granted=still_approved,
+                transport_approval=approval,
+            )
+
+        return self.apps.private_signin_approvals.request(
+            actor=self.actor,
+            agent=reserved.owner_id,
+            session=session,
+            origin=origin,
+            account=account,
+            task_sha=task_sha256,
+            post_paths=post_paths,
+            max_posts=max_posts,
+            read_after=read_after,
+            activate=activate,
+            cancel=lambda: self.fence(session),
+            on_pending=lambda request_id: self.apps.browser_leases.mark_pending_signin_request(
+                session, reserved.token, agent_id=reserved.owner_id, request_id=request_id
+            ),
+        )
+
     def resolve_login_gate(
         self,
         gate: Gate,
@@ -245,6 +288,7 @@ class BrowserControlService:
         actor: WorkspaceContext,
         task_sha256: str,
         still_granted: Callable[[], bool],
+        transport_approval: object | None = None,
     ) -> LoginResolution:
         """Trusted host entrypoint only, not a registered/LLM-callable Cog.
 
@@ -278,6 +322,21 @@ class BrowserControlService:
                     agent_id=reserved.owner_id,
                     grant=grant,
                     still_granted=still_granted,
+                    request_id=getattr(transport_approval, "approval_id", None),
+                )
+            if transport_approval is not None:
+                if reserved is None:
+                    raise ScopeDeniedError(
+                        "authenticated transport requires private agent reservation"
+                    )
+                self.apps.activate_browser_authenticated_transport(
+                    grant.session,
+                    agent_id=reserved.owner_id,
+                    lease_token=reserved.token,
+                    handoff=self._login_handoffs[grant.session],
+                    principal_id=actor.principal_id,
+                    approval=transport_approval,
+                    still_approved=still_granted,
                 )
             # Keep ordinary dispatch blocked on any exception or nonverified
             # result. A host must reconcile or replace this session.
