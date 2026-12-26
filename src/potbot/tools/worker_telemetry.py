@@ -58,7 +58,8 @@ _STRACE_FLAGS = ("-f", "-ff", "-q", "-ttt", "-T", "-yy", "-s", "4096")
 _STRACE_PID_NAMESPACE = "--pidns-translation"
 _MAX_TRACE = 256 * 1024 * 1024  # Per worker; never silently drop audit events.
 _MAX_JSON = 96 * 1024
-_GUI_STARTUP_TIMEOUT = 8.0
+# Allow the already audited child to schedule and emit its first trace under load.
+_GUI_STARTUP_TIMEOUT = 25.0
 
 
 def _private_root(path: Path) -> Path:
@@ -756,6 +757,18 @@ class WorkerMonitorSession:
             raise
 
     def command(self, argv: tuple[str, ...], *, pass_fds: tuple[int, ...] = ()) -> tuple[str, ...]:
+        try:
+            return self._prepare_command(argv, pass_fds=pass_fds)
+        except BaseException as exc:
+            # Finalization must not replace a pre-dispatch connection fault
+            # with sample_collector merely because no collector was registered.
+            self._record_fault(exc, self._phase)
+            raise
+
+    def _prepare_command(
+        self, argv: tuple[str, ...], *, pass_fds: tuple[int, ...]
+    ) -> tuple[str, ...]:
+        self._phase = "prepare_executable_pins"
         # Requalify hashes at launch, not merely when the monitor was created.
         for executable, expected in (
             (self.config.strace, self.config.strace_sha256),
@@ -768,6 +781,7 @@ class WorkerMonitorSession:
                     )
         if self._kernel is not None:
             raise CapabilityUnavailableError("worker taskstats registration already dispatched")
+        self._phase = "prepare_cgroup"
         try:
             if _cgroup_populated(self.cgroup):
                 raise CapabilityUnavailableError("worker cgroup already contains tasks")
@@ -775,15 +789,20 @@ class WorkerMonitorSession:
             raise CapabilityUnavailableError("worker cgroup population cannot be verified") from exc
         collector: TaskstatsExitStream | ScopedTaskstatsClient
         if self.config.scoped_launcher is not None:
+            self._phase = "prepare_launcher_allocation"
             self._scoped_launch = ScopedWorkerLaunch(self.config.scoped_launcher, self.worker_id)
+            self._phase = "prepare_collector_registration"
             collector = self._scoped_launch.collector
             collector.open(self.cgroup)
         elif self.config.scoped_taskstats is None:
+            self._phase = "prepare_collector_registration"
             collector = TaskstatsExitStream()
             collector.open()
         else:
+            self._phase = "prepare_collector_registration"
             collector = self.config.scoped_taskstats
             collector.open(self.cgroup)
+        self._phase = "prepare_collector_health"
         # Both collectors must be live before we return an executable command.
         if not collector.healthy:
             collector.close()
@@ -812,7 +831,8 @@ class WorkerMonitorSession:
         if self._fault is None:
             self._fault = type(error).__name__
             self._fault_phase = phase
-            self._fault_errno = error.errno if isinstance(error, OSError) else None
+            source = error if isinstance(error, OSError) else error.__cause__
+            self._fault_errno = source.errno if isinstance(source, OSError) else None
 
     def note_browser_startup(self, receipt: dict[str, Any]) -> None:
         """Record only the host-validated closed startup protocol, not browser output."""
@@ -1285,7 +1305,7 @@ def _psi(resource: str) -> dict[str, float]:
 
 
 def _composite_load(cpu_fraction: float, pressure: dict[str, dict[str, float]]) -> float:
-    """0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ100% aggregate saturation from busy CPU or Linux scheduler stalls.
+    """0ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã¢â‚¬Å“100% aggregate saturation from busy CPU or Linux scheduler stalls.
 
     PSI reports time stalled (CPU contention, memory reclaim or I/O latency).
     Use max rather than sum to avoid double-counting correlated bottlenecks.

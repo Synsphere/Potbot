@@ -20,6 +20,7 @@ from typing import Any
 from uuid import UUID
 
 from potbot.domain.errors import CapabilityUnavailableError
+from potbot.tools.connection_backoff import retry_before_dispatch, transient_connection_error
 from potbot.tools.sandbox_environment import launcher_environment
 from potbot.tools.scoped_taskstats import (
     ScopedTaskstatsClient,
@@ -38,6 +39,12 @@ _WSL_INFRASTRUCTURE_PREFIXES = ("/mnt/wslg",)
 _MODULE = "potbot.tools.scoped_launcher"
 _PACKET = 128 * 1024
 _MAX_FDS = 8
+# Allocation includes systemd activation, namespace creation and executable
+# imports. The broker must outlive the collector handshake and proxy startup.
+_LAUNCH_CONNECT_SECONDS = 12.0
+_LAUNCH_ALLOCATION_SECONDS = 35.0
+_LAUNCH_PROXY_SECONDS = 55.0
+_LAUNCH_REQUEST_SECONDS = 15.0
 # Only the independent accounting process survives this post-exit window.
 # A stopped guest never gets extra execution authority or a success receipt.
 _POST_EXIT_COLLECTOR_RETENTION_SECONDS = 120
@@ -86,21 +93,52 @@ def check_endpoint(path: Path) -> None:
         ) from exc
 
 
+def _connect_launcher(endpoint: Path) -> socket.socket:
+    """Retry socket activation before sending any allocation request."""
+
+    def attempt(remaining: float) -> socket.socket:
+        check_endpoint(endpoint)
+        channel = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+        try:
+            channel.settimeout(min(2.0, remaining))
+            channel.connect(str(endpoint))
+            if _peer(channel)[1] != 0:
+                raise CapabilityUnavailableError("Scoped worker launcher has an untrusted owner")
+            return channel
+        except BaseException:
+            channel.close()
+            raise
+
+    def retryable(error: BaseException) -> bool:
+        # check_endpoint wraps OSError; only a missing endpoint may be retried.
+        if isinstance(error, CapabilityUnavailableError):
+            return isinstance(error.__cause__, FileNotFoundError)
+        return transient_connection_error(error)
+
+    try:
+        return retry_before_dispatch(attempt, budget=_LAUNCH_CONNECT_SECONDS, retryable=retryable)
+    except (OSError, ValueError) as exc:
+        raise CapabilityUnavailableError("Scoped worker launcher connection unavailable") from exc
+
+
 class ScopedWorkerLaunch:
     """Allocate a per-run auditor and carry the sandbox launch over its control socket."""
 
     def __init__(self, endpoint: Path, worker_id: UUID, *, probe: bool = False) -> None:
-        check_endpoint(endpoint)
-        self.channel = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+        self.channel = _connect_launcher(endpoint)
         try:
-            self.channel.settimeout(8)
-            self.channel.connect(str(endpoint))
-            if _peer(self.channel)[1] != 0:
-                raise CapabilityUnavailableError("Scoped worker launcher has an untrusted owner")
+            # From here on, exactly one allocation is sent. A lost reply is
+            # indeterminate; do not resend or create a second auditor.
+            deadline = time.monotonic() + _LAUNCH_ALLOCATION_SECONDS
+            self.channel.settimeout(_LAUNCH_ALLOCATION_SECONDS)
             request: dict[str, Any] = {"worker_id": str(worker_id)}
             if probe:
                 request["probe"] = True
             _send(self.channel, request)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("scoped launcher allocation deadline")
+            self.channel.settimeout(remaining)
             with ExitStack() as resources:
                 response, fds = _receive(self.channel, resources, 1)
                 if set(response) != {"pid_namespace"} or len(fds) != 1:
@@ -423,7 +461,7 @@ def _scope(
             second.close()
             _send(channel, {"pid_namespace": os.readlink("/proc/self/ns/pid")}, (first.fileno(),))
             first.close()
-            channel.settimeout(12)
+            channel.settimeout(_LAUNCH_PROXY_SECONDS)
             if probe:
                 request, _ = _receive(channel, resources)
                 if (
@@ -537,7 +575,7 @@ def _accept(
     ):
         if _peer(channel)[1:] != (uid, gid):
             raise CapabilityUnavailableError("Scoped worker launch peer is not the configured user")
-        channel.settimeout(5)
+        channel.settimeout(_LAUNCH_REQUEST_SECONDS)
         request, _ = _receive(channel, resources)
         probe = set(request) == {"worker_id", "probe"} and request["probe"] is True
         if not probe and set(request) != {"worker_id"}:

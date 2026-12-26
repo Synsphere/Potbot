@@ -5,7 +5,6 @@ import struct
 from types import SimpleNamespace
 
 import pytest
-
 from potbot.tools import xpra_seamless as module
 
 
@@ -41,8 +40,10 @@ def test_authority_rejects_foreign_duplicate_or_truncated_records(tmp_path, suff
         session._display_authority_records()
 
 
-@pytest.mark.parametrize("status", [1, 0])
-def test_readiness_updates_stale_cookie_and_verifies_setup_reply(tmp_path, monkeypatch, status):
+@pytest.mark.parametrize("status, transient", [(1, False), (0, False), (1, True)])
+def test_readiness_updates_stale_cookie_and_verifies_setup_reply(
+    tmp_path, monkeypatch, status, transient
+):
     monkeypatch.setattr(module.os, "getuid", lambda: 1000, raising=False)
     session = module.XpraSeamlessSession(tmp_path, ":411", tmp_path / "authority")
     local = (b"fixture", b"411", b"MIT-MAGIC-COOKIE-1", b"a" * 16)
@@ -82,6 +83,9 @@ def test_readiness_updates_stale_cookie_and_verifies_setup_reply(tmp_path, monke
 
         def connect(self, path):
             assert path == "/tmp/.X11-unix/X411"
+            if transient and "busy" not in calls:
+                calls.append("busy")
+                raise TimeoutError
 
         def sendall(self, setup):
             assert setup.startswith(b"l\0") and setup.endswith(local[3])
@@ -98,4 +102,26 @@ def test_readiness_updates_stale_cookie_and_verifies_setup_reply(tmp_path, monke
     else:
         with pytest.raises(module.XpraSessionError, match="authentication was not confirmed"):
             session._confirm_display_authority()
-    assert calls == ["merge", "setup"]
+    assert calls == (["merge", "busy", "setup"] if transient else ["merge", "setup"])
+
+
+@pytest.mark.skipif(os.name != "posix", reason="Unix socket readiness fixture")
+def test_overloaded_protocol_socket_is_never_considered_stale(monkeypatch, tmp_path):
+    class Probe:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+        def settimeout(self, _):
+            pass
+
+        def connect(self, _):
+            raise TimeoutError
+
+    monkeypatch.setattr(module.socket, "socket", lambda *_: Probe())
+    path = tmp_path / "socket"
+    assert not module.XpraSeamlessSession._protocol_accepting(path, startup=True)
+    with pytest.raises(TimeoutError):
+        module.XpraSeamlessSession._protocol_accepting(path)

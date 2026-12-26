@@ -7,6 +7,7 @@ is exposed to our authenticated gateway; it is never mounted in the sandbox.
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import os
 import re
@@ -21,6 +22,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, BinaryIO
 from uuid import UUID, uuid4
+
+from potbot.tools.connection_backoff import retry_before_dispatch, transient_connection_error
 
 # Cold, audited Xorg startup can take over a minute on contended storage.
 # The WSL bridge shares this budget and allows another 30s for its HTTP bind.
@@ -228,27 +231,37 @@ class XpraSeamlessSession:
         name, cookie = local[2], local[3]
         request = b"l\0" + struct.pack("<HHHHH", 11, 0, len(name), len(cookie), 0)
         request += name + b"\0" * (-len(name) % 4) + cookie + b"\0" * (-len(cookie) % 4)
-        try:
+
+        def probe(remaining: float) -> None:
             before = self.x_socket.lstat()
             if not stat.S_ISSOCK(before.st_mode) or before.st_uid != os.getuid():
                 raise ValueError("unowned X socket")
-            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
-                probe.settimeout(2)
-                probe.connect(os.fspath(self.x_socket))
-                probe.sendall(request)
+            deadline = time.monotonic() + min(2.0, remaining)
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+                connection.settimeout(min(2.0, remaining))
+                connection.connect(os.fspath(self.x_socket))
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError
+                connection.settimeout(remaining)
+                connection.sendall(request)
                 reply = b""
-                deadline = time.monotonic() + 2
                 while len(reply) < 8:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
                         raise TimeoutError
-                    probe.settimeout(remaining)
-                    data = probe.recv(8 - len(reply))
+                    connection.settimeout(remaining)
+                    data = connection.recv(8 - len(reply))
                     if not data:
-                        raise ValueError("short setup response")
+                        raise ConnectionResetError(errno.ECONNRESET, "short setup response")
                     reply += data
                 if reply[0] != 1 or not os.path.samestat(before, self.x_socket.lstat()):
                     raise ValueError("X11 authentication rejected")
+
+        try:
+            # X11 setup is a disposable readiness probe, not a GUI action.
+            # Never retry an actual authentication rejection or changed owner.
+            retry_before_dispatch(probe, budget=8.0)
         except (OSError, ValueError):
             raise XpraSessionError("workspace X11 authentication was not confirmed") from None
 
@@ -306,13 +319,19 @@ class XpraSeamlessSession:
             raise XpraSessionError("Xpra network policy could not be verified") from None
 
     @staticmethod
-    def _protocol_accepting(path: Path) -> bool:
+    def _protocol_accepting(path: Path, *, startup: bool = False) -> bool:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
             connection.settimeout(0.15)
             try:
                 connection.connect(os.fspath(path))
             except (ConnectionRefusedError, FileNotFoundError):
                 return False
+            except OSError as error:
+                # A pressured socket is not evidence of an inactive socket:
+                # only the startup poll may wait and try it again.
+                if startup and transient_connection_error(error):
+                    return False
+                raise
         return True
 
     def _reconcile_dead_protocol_sockets(self) -> None:
@@ -422,6 +441,7 @@ class XpraSeamlessSession:
             if self._gui_audit is not None:
                 self._gui_audit.started(self._process.pid)
             deadline = time.monotonic() + self.startup_timeout
+            poll_delay = 0.1
             while time.monotonic() < deadline:
                 if not self.running:
                     raise XpraSessionError("Xpra exited before its display was ready")
@@ -429,7 +449,7 @@ class XpraSeamlessSession:
                 if (
                     len(sockets) == 1
                     and self.x_socket.is_socket()
-                    and self._protocol_accepting(sockets[0])
+                    and self._protocol_accepting(sockets[0], startup=True)
                 ):
                     self._verify_no_tcp_listener()
                     self._confirm_display_authority()
@@ -437,7 +457,8 @@ class XpraSeamlessSession:
                     metadata = owned.lstat()
                     self._last_owned_socket = (owned, metadata.st_dev, metadata.st_ino)
                     return
-                time.sleep(0.1)
+                time.sleep(min(poll_delay, max(0.0, deadline - time.monotonic())))
+                poll_delay = min(poll_delay * 2, 1.0)
             raise XpraSessionError("Xpra display and protocol socket startup timed out")
         except Exception:
             self.stop()

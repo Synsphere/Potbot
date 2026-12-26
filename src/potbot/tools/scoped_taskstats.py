@@ -14,6 +14,7 @@ import select
 import socket
 import struct
 import threading
+import time
 from dataclasses import asdict, fields
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,11 @@ from potbot.tools.taskstats_exit import ExitAccounting, TaskstatsExitStream
 _PROFILE = "potbot.scoped-taskstats/1"
 _PACKET_LIMIT = 128 * 1024
 _BATCH_LIMIT = 128
+# Registration is a pre-dispatch exchange. Its bounded retries and delayed
+# namespace scheduling must fit inside the broker's proxy wait.
+_OPEN_REPLY_SECONDS = 25.0
+_OPEN_REQUEST_SECONDS = 30.0
+_ACCOUNTING_REPLY_SECONDS = 12.0
 _RECORD_LIMIT = 100_000
 _FIELDS = {field.name for field in fields(ExitAccounting)}
 
@@ -115,14 +121,22 @@ class ScopedTaskstatsClient:
                 if not re.fullmatch(r"pid:\[\d+\]", pid_namespace):
                     raise CapabilityUnavailableError("Invalid scoped TASKSTATS PID namespace")
                 self._binding["pid_namespace"] = pid_namespace
-            channel.settimeout(4)
+            channel.settimeout(_OPEN_REPLY_SECONDS)
         except BaseException:
             channel.close()
             raise
 
-    def _exchange(self, op: str, **values: Any) -> dict[str, Any]:
+    def _exchange(
+        self, op: str, *, timeout: float = _ACCOUNTING_REPLY_SECONDS, **values: Any
+    ) -> dict[str, Any]:
         try:
+            deadline = time.monotonic() + timeout
+            self._channel.settimeout(timeout)
             _send(self._channel, {**self._binding, "op": op, **values})
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("scoped TASKSTATS reply deadline")
+            self._channel.settimeout(remaining)
             answer = _receive(self._channel)
             if answer.pop("op", None) != op or any(
                 answer.pop(key, None) != value for key, value in self._binding.items()
@@ -142,11 +156,14 @@ class ScopedTaskstatsClient:
                         "Scoped TASKSTATS cgroup does not match its run"
                     )
                 identity = _cgroup_identity(cgroup)
-                if self._exchange("open", cgroup=identity) != {"cgroup": identity}:
+                if self._exchange("open", timeout=_OPEN_REPLY_SECONDS, cgroup=identity) != {
+                    "cgroup": identity
+                }:
                     raise CapabilityUnavailableError(
                         "Scoped TASKSTATS did not acknowledge its cgroup"
                     )
                 self._opened = True
+                self._channel.settimeout(_ACCOUNTING_REPLY_SECONDS)
             except BaseException:
                 self._closed = True
                 self._channel.close()
@@ -233,7 +250,7 @@ def serve_scoped_taskstats(
             controller_pid is not None and not 1 < controller_pid < 2**31
         ):
             raise CapabilityUnavailableError("Invalid scoped TASKSTATS launch binding")
-        channel.settimeout(15)
+        channel.settimeout(_OPEN_REQUEST_SECONDS)
         request = _receive(channel)
         identity = _cgroup_identity(cgroup)
         if request != {**binding, "op": "open", "cgroup": identity}:
@@ -241,7 +258,7 @@ def serve_scoped_taskstats(
         stream.open()
         if not stream.healthy:
             raise CapabilityUnavailableError("Scoped TASKSTATS registration did not stay live")
-        channel.settimeout(4)
+        channel.settimeout(_ACCOUNTING_REPLY_SECONDS)
         _send(channel, {**binding, "op": "open", "cgroup": identity})
         protected = {1, os.getpid()}
         if controller_pid is not None:
@@ -272,7 +289,12 @@ def serve_scoped_taskstats(
                 channel,
                 {**binding, "op": "coverage", "records": [asdict(records[pid]) for pid in pids]},
             )
-        raise CapabilityUnavailableError("Scoped TASKSTATS listener lost during worker run")
+        # The collector cannot reconnect after a worker might have started:
+        # doing so could hide exit events lost between connections.
+        raise CapabilityUnavailableError(
+            "Scoped TASKSTATS listener lost during worker run"
+            + (f" ({stream.failure_kind})" if stream.failure_kind else "")
+        )
     finally:
         channel.close()
         if not closed:

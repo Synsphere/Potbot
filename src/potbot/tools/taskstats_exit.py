@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from potbot.domain.errors import CapabilityUnavailableError
+from potbot.tools.connection_backoff import retry_before_dispatch, transient_connection_error
 
 # UAPI: linux/netlink.h, linux/genetlink.h, linux/taskstats.h (64-bit Linux).
 _NLMSG = struct.Struct("=IHHII")
@@ -316,6 +317,12 @@ class TaskstatsExitStream:
                 and self._thread.is_alive()
             )
 
+    @property
+    def failure_kind(self) -> str | None:
+        """Only a closed exception type, never kernel payload or path."""
+        with self._lock:
+            return self._failure
+
     def _next(self) -> int:
         self._sequence += 1
         return self._sequence
@@ -337,9 +344,13 @@ class TaskstatsExitStream:
         self._sock.sendto(packet, (0, 0))
         return sequence
 
-    def _recv_init(self, sequence: int) -> bytes:
+    def _recv_init(self, sequence: int, deadline: float) -> bytes:
         assert self._sock is not None
         while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("taskstats initialization deadline")
+            self._sock.settimeout(remaining)
             raw, _anc, flags, sender = self._sock.recvmsg(_MAX_DATAGRAM)
             if flags & socket.MSG_TRUNC or sender[0] != 0:
                 raise CapabilityUnavailableError(
@@ -366,21 +377,34 @@ class TaskstatsExitStream:
             raise CapabilityUnavailableError("taskstats collector already initialized")
         if os.name != "posix" or not hasattr(socket, "AF_NETLINK"):
             raise CapabilityUnavailableError("kernel taskstats requires Linux generic netlink")
+
+        def retryable(error: BaseException) -> bool:
+            # _open_once closes its uncommitted socket. No child has run;
+            # a new socket has its own registration and no lost trace events.
+            return isinstance(error, CapabilityUnavailableError) and (
+                error.__cause__ is not None and transient_connection_error(error.__cause__)
+            )
+
+        retry_before_dispatch(self._open_once, budget=15.0, attempts=4, retryable=retryable)
+
+    def _open_once(self, remaining: float) -> None:
         sock: socket.socket | None = None
+        deadline = time.monotonic() + min(5.0, remaining)
+        self._start_wall = time.time()
         try:
             sock = socket.socket(
                 socket.AF_NETLINK, socket.SOCK_RAW, 16
             )  # NETLINK_GENERIC from linux/netlink.h
             sock.bind((0, 0))
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, _MAX_DATAGRAM * 8)
-            sock.settimeout(2.0)
+            sock.settimeout(min(5.0, remaining))
             self._sock = sock
             family_seq = self._send(
                 _GENL_ID_CTRL,
                 _CTRL_CMD_GETFAMILY,
                 _pack_attr(_CTRL_ATTR_FAMILY_NAME, b"TASKSTATS\0"),
             )
-            raw = self._recv_init(family_seq)
+            raw = self._recv_init(family_seq, deadline)
             family = 0
             for kind, _flags, _seq, _sender, payload in _netlink_messages(raw):
                 if kind != _GENL_ID_CTRL or len(payload) < _GENL.size:
@@ -398,7 +422,7 @@ class TaskstatsExitStream:
                 _pack_attr(_TASKSTATS_CMD_ATTR_REGISTER_CPUMASK, self._cpus.encode() + b"\0"),
                 acknowledge=True,
             )
-            self._recv_init(seq)
+            self._recv_init(seq, deadline)
             self._registered = True
             sock.settimeout(None)
             self._thread = threading.Thread(
@@ -445,7 +469,7 @@ class TaskstatsExitStream:
                     self._failure = self._failure or "listener_exited_unexpectedly"
 
     def coverage(
-        self, traced_pids: set[int], *, deadline_seconds: float = 2.0
+        self, traced_pids: set[int], *, deadline_seconds: float = 6.0
     ) -> dict[int, ExitAccounting]:
         """Wait for exit events, reject missing/duplicate or reused task identifiers."""
         if not traced_pids or any(
