@@ -737,6 +737,20 @@ class WorkerMonitorSession:
                     "started_at": self._started_at,
                 },
             )
+            # The active index is durable membership, not a second heartbeat.
+            # One canonical live receipt is sufficient; publishing the same
+            # sample twice added a second synchronous fsync per 200ms poll.
+            _safe_write(
+                self._active_live,
+                {
+                    "schema": 2,
+                    "kind": "active-worker-index",
+                    "workspace_id": str(workspace_id),
+                    "worker_id": str(self.worker_id),
+                    "agent_id": str(agent_id),
+                    "identity_kind": identity_kind,
+                },
+            )
         except BaseException:
             self.cgroup.rmdir()
             raise
@@ -971,8 +985,6 @@ class WorkerMonitorSession:
             live["browser_startup"] = self._browser_startup
         self._phase = "sample_live_receipt"
         _safe_write(self._live, live)
-        self._phase = "sample_active_receipt"
-        _safe_write(self._active_live, live)
         self._phase = "sample_trace"
         total = sum(p.stat().st_size for p in self.path.glob("trace.*") if p.is_file())
         if total > self.config.max_trace_bytes:
@@ -1176,8 +1188,6 @@ class WorkerMonitorSession:
             state["browser_startup"] = self._browser_startup
         try:
             _safe_write(self._live, state)
-            if not released:
-                _safe_write(self._active_live, state)
             # Commit a positive receipt only after recursive cgroup release.
             if lifetime is not None:
                 lifetime.update(audit_complete=complete, audit_failure=self._fault)
@@ -1186,6 +1196,41 @@ class WorkerMonitorSession:
             self._fault = self._fault or "audit_receipt_write_failed"
             return False
         return complete
+
+
+def _read_active_receipt(workspace: Path, filename: Path) -> dict[str, Any]:
+    """Resolve a durable v2 index to its canonical worker receipt, fail closed.
+
+    Legacy inline v1 markers remain readable during rolling upgrades. V2 has
+    no arbitrary path, no guest data, and never counts as fresh by itself.
+    """
+    marker = _safe_read(filename)
+    if marker.get("schema") == 1:
+        return marker
+    fields = {"schema", "kind", "workspace_id", "worker_id", "agent_id", "identity_kind"}
+    if (
+        set(marker) != fields
+        or marker.get("schema") != 2
+        or marker.get("kind") != "active-worker-index"
+        or marker.get("workspace_id") != workspace.name
+        or marker.get("worker_id") != filename.stem
+    ):
+        raise ScopeDeniedError("invalid active worker index")
+    worker = marker["worker_id"]
+    try:
+        if str(UUID(worker)) != worker or str(UUID(marker["agent_id"])) != marker["agent_id"]:
+            raise ValueError("noncanonical worker or agent")
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise ScopeDeniedError("invalid active worker identity") from exc
+    if marker["identity_kind"] not in {"agent", "principal"}:
+        raise ScopeDeniedError("invalid active worker kind")
+    canonical = _private_root(workspace / worker) / "live.json"
+    item = _safe_read(canonical)
+    if item.get("schema") != 1 or any(
+        item.get(k) != marker[k] for k in ("workspace_id", "worker_id", "agent_id", "identity_kind")
+    ):
+        raise ScopeDeniedError("active index no longer matches canonical receipt")
+    return item
 
 
 @dataclass
@@ -1240,7 +1285,7 @@ def _psi(resource: str) -> dict[str, float]:
 
 
 def _composite_load(cpu_fraction: float, pressure: dict[str, dict[str, float]]) -> float:
-    """0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“100% aggregate saturation from busy CPU or Linux scheduler stalls.
+    """0ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ100% aggregate saturation from busy CPU or Linux scheduler stalls.
 
     PSI reports time stalled (CPU contention, memory reclaim or I/O latency).
     Use max rather than sum to avoid double-counting correlated bottlenecks.
@@ -1343,7 +1388,11 @@ class OperatorTelemetryReader:
                 )
                 for filename in candidates[: 1024 if active.is_dir() else 256]:
                     try:
-                        item = _safe_read(filename)
+                        item = (
+                            _read_active_receipt(workspace, filename)
+                            if active.is_dir()
+                            else _safe_read(filename)
+                        )
                     except (OSError, ValueError, ScopeDeniedError):
                         continue
                     if (

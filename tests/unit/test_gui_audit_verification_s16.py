@@ -255,3 +255,24 @@ def test_read_only_recovery_never_mutates_evidence(tmp_path):
     before = {p.name: p.read_bytes() for p in fix[-1].iterdir() if p.is_file()}
     inspect_recovery(fix[0], fix[1])
     assert {p.name: p.read_bytes() for p in fix[-1].iterdir() if p.is_file()} == before
+
+
+def test_recovery_v2_marker_preserves_unreconciled_membership(tmp_path):
+    fix = fixture(tmp_path)
+    child = fix[-1]
+    identity = json.loads((child / "identity.json").read_text())
+    active = child.parent / ".active"
+    active.mkdir(mode=0o700)
+    marker = active / (child.name + ".json")
+    data = {
+        "schema": 2,
+        "kind": "active-worker-index",
+        **{
+            key: identity[key] for key in ("workspace_id", "worker_id", "agent_id", "identity_kind")
+        },
+    }
+    _write(marker, data)
+    assert inspect_recovery(fix[0], fix[1])["counts"] == {"unreconciled_active": 1}
+    _write(marker, {**data, "worker_id": str(uuid4())})
+    with pytest.raises(ValueError, match="durable active index"):
+        inspect_recovery(fix[0], fix[1])

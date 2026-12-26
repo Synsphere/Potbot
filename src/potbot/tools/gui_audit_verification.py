@@ -395,13 +395,26 @@ def inspect_recovery(audit_root: Path, workspace_id: UUID, *, limit: int = 512) 
     workspace = _private_directory(_private_directory(Path(audit_root)) / str(workspace_id))
     active_directory = workspace / ".active"
     active_names = set()
+    active_v2: dict[str, dict[str, Any]] = {}
     if active_directory.exists():
         _private_directory(active_directory)
         for marker in active_directory.iterdir():
             if not marker.name.endswith(".json"):
                 raise ValueError("unexpected active monitor marker")
             _canonical_uuid(marker.name[:-5])
-            _document(marker, 65536)
+            document = _document(marker, 65536)
+            if document.get("schema") == 2:
+                if (
+                    set(document)
+                    != {"schema", "kind", "workspace_id", "worker_id", "agent_id", "identity_kind"}
+                    or document.get("kind") != "active-worker-index"
+                    or document.get("workspace_id") != str(workspace_id)
+                    or document.get("worker_id") != marker.name[:-5]
+                    or document.get("identity_kind") not in {"agent", "principal"}
+                ):
+                    raise ValueError("invalid durable active index")
+                _canonical_uuid(document.get("agent_id"))
+                active_v2[marker.name[:-5]] = document
             active_names.add(marker.name[:-5])
     entries: list[dict[str, Any]] = []
     counts: dict[str, int] = {}
@@ -424,6 +437,12 @@ def inspect_recovery(audit_root: Path, workspace_id: UUID, *, limit: int = 512) 
             if kind not in {"principal", "agent"}:
                 raise ValueError("unknown GUI audit kind")
             if child.name in active_names:
+                marker = active_v2.get(child.name)
+                if marker is not None and any(
+                    identity.get(key) != marker[key]
+                    for key in ("workspace_id", "worker_id", "agent_id", "identity_kind")
+                ):
+                    raise ValueError("active index has different worker identity")
                 status = "unreconciled_active"
             elif not (child / "lifetime.json").exists():
                 status = "missing_receipt"

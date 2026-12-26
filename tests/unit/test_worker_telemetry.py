@@ -458,3 +458,95 @@ def test_browser_startup_receipt_accepts_only_closed_diagnostic_schema():
     session.note_browser_startup(failure)
     session.note_browser_startup(startup_receipt("ready"))
     assert session._browser_startup == failure
+
+
+def test_stable_index_resolves_fresh_canonical_receipt(tmp_path):
+    from uuid import uuid4
+
+    from potbot.tools.worker_telemetry import _read_active_receipt, _safe_write
+
+    workspace, worker, agent = map(str, (uuid4(), uuid4(), uuid4()))
+    home = tmp_path / workspace
+    active = home / ".active"
+    canonical = home / worker
+    active.mkdir(parents=True, mode=0o700)
+    canonical.mkdir(mode=0o700)
+    common = {
+        "workspace_id": workspace,
+        "worker_id": worker,
+        "agent_id": agent,
+        "identity_kind": "agent",
+    }
+    marker = active / f"{worker}.json"
+    _safe_write(marker, {"schema": 2, "kind": "active-worker-index", **common})
+    original = marker.read_bytes()
+    with pytest.raises(OSError):
+        _read_active_receipt(home, marker)  # Index alone proves no live sample.
+    for sample in (10, 20):
+        live = {"schema": 1, **common, "state": "running", "usage": {"cpu_usec": sample}}
+        _safe_write(canonical / "live.json", live)
+        assert _read_active_receipt(home, marker) == live
+        assert marker.read_bytes() == original
+    _safe_write(canonical / "live.json", {**live, "worker_id": str(uuid4())})
+    with pytest.raises(ScopeDeniedError, match="canonical receipt"):
+        _read_active_receipt(home, marker)
+
+
+def test_stable_index_refuses_redirected_worker(tmp_path):
+    from uuid import uuid4
+
+    from potbot.tools.worker_telemetry import _read_active_receipt, _safe_write
+
+    workspace, worker, agent = map(str, (uuid4(), uuid4(), uuid4()))
+    home = tmp_path / workspace
+    active = home / ".active"
+    active.mkdir(parents=True, mode=0o700)
+    foreign = tmp_path / "foreign"
+    foreign.mkdir(mode=0o700)
+    (home / worker).symlink_to(foreign, target_is_directory=True)
+    marker = active / f"{worker}.json"
+    _safe_write(
+        marker,
+        {
+            "schema": 2,
+            "kind": "active-worker-index",
+            "workspace_id": workspace,
+            "worker_id": worker,
+            "agent_id": agent,
+            "identity_kind": "agent",
+        },
+    )
+    with pytest.raises(ScopeDeniedError):
+        _read_active_receipt(home, marker)
+
+
+def test_periodic_sample_has_one_durable_write(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from uuid import uuid4
+
+    from potbot.tools import worker_telemetry as module
+
+    writes = []
+    monkeypatch.setattr(module, "_safe_write", lambda path, value: writes.append((path, value)))
+    monkeypatch.setattr(module, "_cgroup_usage", lambda _: {"cpu_usec": 1})
+    monitor = SimpleNamespace(
+        _kernel=SimpleNamespace(healthy=True),
+        cgroup=tmp_path,
+        _scoped_launch=True,
+        _processes={},
+        workspace_id=uuid4(),
+        agent_id=uuid4(),
+        worker_id=uuid4(),
+        identity_kind="agent",
+        _start_pid=123,
+        _startup_confirmed=True,
+        _browser_startup=None,
+        _live=tmp_path / "live.json",
+        path=tmp_path,
+        config=SimpleNamespace(max_trace_bytes=100),
+    )
+    module.WorkerMonitorSession._sample(monitor)
+    assert len(writes) == 1 and writes[0][0] == monitor._live
+    assert writes[0][1]["state"] == "running"
+    assert writes[0][1]["usage"]["cpu_usec"] == 1
+    assert monitor._phase == "sample_trace"
