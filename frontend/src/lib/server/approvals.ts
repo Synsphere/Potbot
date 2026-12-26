@@ -1,0 +1,59 @@
+import { createHash } from "node:crypto";
+import { browserApproval, type BrowserApproval } from "../browser-approvals.ts";
+import { upgradeListing, type UpgradeRecord } from "../tool-upgrades.ts";
+import { potbotConfigForRequest, upstream } from "./potbot.ts";
+import { xpraBridgeConfigForWorkspace } from "./xpra.ts";
+import { boundedJSON, requireOperator, safeError, validOrigin } from "./security.ts";
+import { workbenchJSON } from "./operation-workbench.ts";
+
+const headers = { "Cache-Control": "private, no-store" };
+export async function approvalInbox(request: Request, noticesOnly = false): Promise<Response> {
+  const operator = requireOperator(request); if (operator instanceof Response) return operator;
+  if (new URL(request.url).search) return safeError("Unexpected approval query.", 400);
+  const config = potbotConfigForRequest(request); if (!config) return safeError("Select an authorized workspace.", 503);
+  let browsers: BrowserApproval[] = [], tools: UpgradeRecord[] = [];
+  const unavailable: string[] = [];
+  const bridge = xpraBridgeConfigForWorkspace(config.workspaceId);
+  await Promise.all([ (async () => {
+    try {
+      if (!bridge) throw Error();
+      const r = await fetch(`${bridge.base}/v1/xpra/browser-approvals`, {headers:{Authorization:`Bearer ${bridge.secret}`}, redirect:"error",cache:"no-store",signal:AbortSignal.timeout(7000)});
+      if (!r.ok) throw Error();
+      const raw = await workbenchJSON(r, 65536) as {workspaceId?:unknown;items?:unknown};
+      if (raw.workspaceId !== config.workspaceId || !Array.isArray(raw.items) || raw.items.length>128) throw Error();
+      const rows = raw.items.map(browserApproval); if (rows.some(x=>!x || x.state!=="pending")) throw Error();
+      browsers = rows as BrowserApproval[];
+    } catch { unavailable.push("browser"); }
+  })(), (async () => {
+    try {
+      const r=await upstream(config,"/v1/ui/tools/upgrades",{},7000); if(!r.ok)throw Error();
+      const x=upgradeListing(await workbenchJSON(r,65536),config.workspaceId); if(!x)throw Error();
+      tools=x.items.filter(row=>row.state==="awaiting_approval");
+    } catch { unavailable.push("tools"); }
+  })() ]);
+  if (noticesOnly) {
+    // Tray receives aggregate metadata only. No action URLs or setup token.
+    const refs=[...browsers.map(x=>`browser:${x.id}:${x.revision}`),...tools.map(x=>`tool:${x.id}:${x.revision}`)].sort();
+    return Response.json({schema:"potbot.approval-notices/v1",count:refs.length,browserCount:browsers.length,toolCount:tools.length,
+      fingerprint:createHash("sha256").update(JSON.stringify(refs)).digest("hex"),complete:unavailable.length===0},{headers});
+  }
+  return Response.json({workspaceId:config.workspaceId,browsers,tools,unavailable},{headers});
+}
+export async function decideBrowserApproval(request: Request, id: string): Promise<Response> {
+  const operator=requireOperator(request);if(operator instanceof Response)return operator;
+  if(!validOrigin(request,operator)||new URL(request.url).search||!/^[a-f0-9]{32}$/.test(id))return safeError("Untrusted approval decision.",403);
+  const config=potbotConfigForRequest(request);const bridge=config&&xpraBridgeConfigForWorkspace(config.workspaceId);
+  const setup=process.env.POTBOT_UI_SETUP_TOKEN;
+  if(!bridge||!setup||!/^[!-~]{32,4096}$/.test(setup))return safeError("Operator setup permission unavailable.",503);
+  let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
+  const data=raw as Record<string,unknown>;
+  if(Object.keys(data).sort().join(",")!=="confirm,decision,revision"||data.confirm!==true||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||!["approve","decline"].includes(String(data.decision)))return safeError("Explicit exact approval required.",400);
+  try {
+    const r=await fetch(`${bridge.base}/v1/xpra/browser-approvals/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
+    const result=await workbenchJSON(r,4096) as {workspaceId?:unknown;result?:unknown};const row=browserApproval(result.result);
+    if(result.workspaceId!==bridge.workspaceId||!row||row.id!==id||row.state!==(data.decision==="approve"?"approved":"declined")||row.revision<=Number(data.revision))return safeError("Invalid approval receipt; refresh.",502);
+    return Response.json(row,{headers});
+  }catch{return safeError("Decision outcome unavailable; do not repeat it automatically.",503)}
+}

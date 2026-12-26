@@ -159,7 +159,12 @@ class XpraSandboxLaunchBackend:
             raise ScopeDeniedError("Xpra display does not belong to the pinned workspace")
 
     def prepare(
-        self, *, argv: tuple[str, ...], status_fd: int, browser_egress: bool = False
+        self,
+        *,
+        argv: tuple[str, ...],
+        status_fd: int,
+        browser_egress: bool = False,
+        gateway_override: Any = None,
     ) -> IsolationLaunch:
         from potbot.tools.shared_workspace_isolation import SharedWorkspaceBubblewrapBackend
         from potbot.tools.workspace_supervision import validate_runtime_pin
@@ -259,10 +264,10 @@ class XpraSandboxLaunchBackend:
                 str(socket_path),
                 "/home/.tmp/.X11-unix/" + socket_path.name,
             ]
-            if browser_egress and self.browser_gateway is not None:
+            gateway = gateway_override if gateway_override is not None else self.browser_gateway
+            if browser_egress and gateway is not None:
                 if not self.server.readonly_mode:
                     raise ScopeDeniedError("networked browsers need Xpra readonly input")
-                gateway = self.browser_gateway
                 source = gateway.path
                 metadata = source.lstat()
                 if (
@@ -325,10 +330,18 @@ class XpraSandboxLaunchBackend:
                     "socket": str(socket_path),
                     "socket_inode": socket_path.stat().st_ino,
                     "authority_digest": hashlib.sha256(auth.read_bytes()).hexdigest(),
-                    "browser_egress": browser_egress and self.browser_gateway is not None,
+                    "browser_egress": browser_egress and gateway is not None,
+                    **(
+                        {
+                            "browser_approval_id": gateway_override.approval_id,
+                            "browser_approval_hosts": list(gateway_override.policy.hosts),
+                        }
+                        if gateway_override is not None
+                        else {}
+                    ),
                     "broker_inode": (
-                        self.browser_gateway.path.stat().st_ino
-                        if browser_egress and self.browser_gateway is not None
+                        gateway.path.stat().st_ino
+                        if browser_egress and gateway is not None
                         else None
                     ),
                 }
@@ -362,6 +375,7 @@ class _App:
         self.audit: Any = None
         self.audit_complete: bool | None = None
         self.agent_id: UUID | None = None
+        self.approved_gateway: Any = None
 
     def view(self) -> AppView:
         exit_code = self.process.poll()
@@ -411,6 +425,9 @@ class XpraApplicationSupervisor:
         if not recipes or len(recipes) > 12 or len({r.kind for r in recipes}) != len(recipes):
             raise InvalidInputError("app recipes must be a bounded operator allowlist")
         self.workspace_id, self.principal_id = workspace_id, principal_id
+        from potbot.tools.browser_approvals import BrowserApprovalInbox
+
+        self.browser_approvals = BrowserApprovalInbox()
         self.recipes = {r.kind: r for r in recipes}
         self.backend, self.ledger, self.popen = backend, ledger, popen
         self.ai_monitor = ai_monitor
@@ -475,6 +492,9 @@ class XpraApplicationSupervisor:
         # Finalize stopped tracees before releasing the shared workspace lease.
         for identifier in self._group_ids:
             app = self._apps[identifier]
+            if app.process.poll() is not None and app.approved_gateway is not None:
+                app.approved_gateway.close()
+                app.approved_gateway = None
             if app.audit is None or app.audit_complete is not None or app.process.poll() is None:
                 continue
             try:
@@ -534,6 +554,9 @@ class XpraApplicationSupervisor:
 
     def _terminate(self, app: _App, *, graceful: bool = False) -> None:
         proc = app.process
+        if app.approved_gateway is not None:
+            app.approved_gateway.close()
+            app.approved_gateway = None
         if graceful and proc.poll() is None and app.audit is not None:
             cgroup = app.audit.scoped_cgroup
             if cgroup is not None:
@@ -697,7 +720,50 @@ class XpraApplicationSupervisor:
     def choices(self) -> list[dict[str, str]]:
         return [{"kind": r.kind, "title": r.title} for r in self.recipes.values()]
 
-    def start(self, kind: str, *, agent_id: UUID | None = None) -> dict[str, Any]:
+    def list_browser_approvals(self) -> list[dict[str, Any]]:
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        return self.browser_approvals.list()
+
+    def decide_browser_approval(
+        self, identifier: str, revision: int, decision: str
+    ) -> dict[str, Any]:
+        from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
+
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        row = self.browser_approvals.decide(identifier, revision, decision)
+        if decision == "decline":
+            return row.public()
+        gateway = None
+        try:
+            gateway = ApprovedBrowserGateway(row.host, row.id)
+            gateway.start()
+            session = self.start("controlled-browser", approved_gateway=gateway)
+            return self.browser_approvals.finish(row, session["id"])
+        except BaseException:
+            if gateway is not None:
+                gateway.close()
+            self.browser_approvals.finish(row, None)
+            raise
+
+    def start(
+        self, kind: str, *, agent_id: UUID | None = None, approved_gateway: Any = None
+    ) -> dict[str, Any]:
+        if approved_gateway is not None:
+            from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
+
+            if (
+                not isinstance(approved_gateway, ApprovedBrowserGateway)
+                or kind != "controlled-browser"
+                or agent_id is not None
+                or self.browser_leases is None
+                or not self.backend.server.readonly_mode
+                or approved_gateway.expired
+            ):
+                raise ScopeDeniedError(
+                    "Browser approval is outside the admitted readonly operator session"
+                )
         if not isinstance(kind, str) or kind not in self.recipes:
             raise ScopeDeniedError("application kind is not on the operator allowlist")
         if agent_id is not None and (
@@ -766,6 +832,13 @@ class XpraApplicationSupervisor:
                     assert self.agent_displays is not None
                     launch = self.agent_displays.prepare(
                         agent_id, argv=self.recipes[kind].argv, status_fd=write_fd
+                    )
+                elif approved_gateway is not None:
+                    launch = self.backend.prepare(
+                        argv=self.recipes[kind].argv,
+                        status_fd=write_fd,
+                        browser_egress=True,
+                        gateway_override=approved_gateway,
                     )
                 else:
                     launch = (
@@ -874,6 +947,7 @@ class XpraApplicationSupervisor:
                     raise CapabilityUnavailableError("sandbox application exited during admission")
                 app = _App(session_id.hex, self.recipes[kind], process, launch.identity)
                 app.agent_id = agent_id
+                app.approved_gateway = approved_gateway
                 app.audit = audit
                 if controlled_browser:
                     assert browser_control is not None
@@ -1076,10 +1150,16 @@ class XpraApplicationSupervisor:
             channel = app.browser_control
         from potbot.tools.managed_browser_egress import require_navigation_egress
 
-        gateway = getattr(self.backend, "browser_gateway", None)
+        gateway = app.approved_gateway or getattr(self.backend, "browser_gateway", None)
 
         def require_egress() -> None:
-            require_navigation_egress(command, gateway.policy if gateway is not None else None)
+            policy = gateway.policy if gateway is not None and not gateway.expired else None
+            try:
+                require_navigation_egress(command, policy)
+            except ScopeDeniedError:
+                if actor_agent_id is None and self.browser_leases is not None:
+                    self.browser_approvals.request(identifier, command)
+                raise
 
         try:
             if self.browser_leases is None:

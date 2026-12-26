@@ -545,6 +545,81 @@ def create_app(
             headers={"Cache-Control": "private, no-store"},
         )
 
+    @app.get("/v1/xpra/browser-approvals")
+    async def browser_approvals(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        authenticate(authorization)
+        if (
+            apps is None
+            or request.query_params
+            or len(request.headers.getlist("authorization")) != 1
+        ):
+            raise HTTPException(503, "Browser approval inbox unavailable")
+        try:
+            rows = await asyncio.to_thread(apps.list_browser_approvals)
+        except DomainError:
+            raise HTTPException(503, "Browser approval inbox unavailable") from None
+        return JSONResponse(
+            {"workspaceId": str(server.workspace_id), "items": rows},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
+    @app.post("/v1/xpra/browser-approvals/{approval_id}")
+    async def browser_approval_decide(
+        approval_id: str, request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        authenticate(authorization)
+        if (
+            apps is None
+            or home_browser_authorize is None
+            or request.query_params
+            or request.headers.get("origin") not in allowed_origins
+            or not all(
+                len(request.headers.getlist(k)) == 1
+                for k in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+            )
+            or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
+            or not re.fullmatch(r"[a-f0-9]{32}", approval_id)
+        ):
+            raise HTTPException(403, "Explicit operator approval required")
+        try:
+            await asyncio.to_thread(
+                home_browser_authorize, request.headers.get("x-potbot-setup-token")
+            )
+        except DomainError:
+            raise HTTPException(403, "Operator setup permission required") from None
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 1024:
+                raise HTTPException(413, "Browser approval decision too large")
+
+        def unique(items: list[tuple[str, Any]]) -> dict[str, Any]:
+            if len({k for k, _ in items}) != len(items):
+                raise ValueError()
+            return dict(items)
+
+        try:
+            data = json.loads(body, object_pairs_hook=unique)
+            if (
+                not isinstance(data, dict)
+                or set(data) != {"decision", "revision", "confirm"}
+                or data["confirm"] is not True
+                or type(data["revision"]) is not int
+                or data["decision"] not in ("approve", "decline")
+            ):
+                raise ValueError()
+            result = await asyncio.to_thread(
+                apps.decide_browser_approval, approval_id, data["revision"], data["decision"]
+            )
+        except (ValueError, TypeError, RuntimeError, OSError, DomainError):
+            raise HTTPException(409, "Browser approval rejected, stale or indeterminate") from None
+        return JSONResponse(
+            {"workspaceId": str(server.workspace_id), "result": result},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
     # Setup is a distinct human/operator control-plane action, never a Cog
     # available to a reasoning model. Allocation permits one exact navigation.
     home_setup_lock = threading.RLock()

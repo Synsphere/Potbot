@@ -45,6 +45,7 @@ class BrowserConnectGateway:
         token: str,
         resolver: Callable[..., Sequence[Any]] = socket.getaddrinfo,
         connect: Callable[..., socket.socket] = socket.create_connection,
+        deadline: float | None = None,
     ) -> None:
         path = Path(socket_path).absolute()
         if (
@@ -67,6 +68,7 @@ class BrowserConnectGateway:
         ):
             raise ScopeDeniedError("CONNECT gateway socket parent must be operator-private")
         self.path, self.policy, self.token = path, policy, token
+        self.deadline = deadline
         self.resolver, self.connect = resolver, connect
         self._slots = threading.BoundedSemaphore(8)
         self._server: _UnixServer | None = None
@@ -95,6 +97,9 @@ class BrowserConnectGateway:
         self._thread.start()
 
     def _handle(self, client: socket.socket) -> None:
+        if self.expired:
+            client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
+            return
         client.settimeout(8)
         data = bytearray()
         while b"\r\n\r\n" not in data and len(data) < _MAX_HEADER:
@@ -136,23 +141,33 @@ class BrowserConnectGateway:
         except (ValueError, UnicodeError, ScopeDeniedError, InvalidInputError):
             client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
             return
+        if self.expired:
+            client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
+            return
         try:
             upstream = self.connect((ip, 443), timeout=6)
         except OSError:
             client.sendall(b"HTTP/1.1 502 Bad Gateway\r\nConnection: close\r\n\r\n")
             return
         with upstream:
+            if self.expired:
+                client.sendall(b"HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n")
+                return
             client.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
             if leftover:
                 upstream.sendall(leftover)
             sockets = [client, upstream]
             totals = {client: 0, upstream: len(leftover)}
             deadline = time.monotonic() + _MAX_SECONDS
+            if self.deadline is not None:
+                deadline = min(deadline, self.deadline)
             for sock in sockets:
                 sock.setblocking(False)
-            while time.monotonic() < deadline:
+            while time.monotonic() < deadline and not self.expired:
                 readable, _, _ = select.select(sockets, [], [], 0.5)
                 for source in readable:
+                    if self.expired:
+                        return
                     chunk = source.recv(16384)
                     if not chunk:
                         return
@@ -166,6 +181,10 @@ class BrowserConnectGateway:
                         destination.sendall(chunk)
                     finally:
                         destination.setblocking(False)
+
+    @property
+    def expired(self) -> bool:
+        return self.deadline is not None and time.monotonic() >= self.deadline
 
     def stop(self) -> None:
         server, self._server = self._server, None

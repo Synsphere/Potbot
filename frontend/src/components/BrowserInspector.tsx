@@ -120,6 +120,7 @@ export function BrowserInspector() {
     {readonly && <p role="status">Native Xpra input is read-only. Capture a screenshot, then inspect its pixels or use reserved semantic controls.</p>}
     {picker && <p role="status">Picker active: click the target in the native Chromium Xpra window. The page element is highlighted by DevTools.</p>}
     <p role="status">{status}</p>
+    <p><a href={`/approvals?workspace=${encodeURIComponent(workspace.id)}`} target="_blank" rel="noopener noreferrer">Review pending browser approvals</a>. A blocked network navigation can request a new read-only browser; it is never replayed automatically.</p>
     {preview && <>
       <label htmlFor="browser-frame-action">Screenshot interaction (lease-controlled)</label>
       <select id="browser-frame-action" value={frameAction} onChange={e => setFrameAction(e.target.value as "inspect" | "click")}>
