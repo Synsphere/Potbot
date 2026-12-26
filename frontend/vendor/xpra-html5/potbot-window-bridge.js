@@ -11,10 +11,16 @@
   const native = new URLSearchParams(location.search).get("potbot_native") === "1";
   let FRAME_MS = native ? Math.floor(1000 / 60) : 34;
   let xpra = null, live = true, nextGeneration = 0, nativeInput = false;
+  let pressedMask = 0;
+  const buttonMasks = [1, 4, 2, 8, 16];
   function inputMode(enabled) {
     nativeInput = enabled;
     if (!native || !xpra) return;
-    if (!enabled && xpra.connected) xpra.release_keys();
+    if (!enabled && xpra.connected) {
+      xpra.release_keys();
+      xpra.release_buttons?.();
+      pressedMask = 0;
+    }
     // Root remains authoritative. The decoder must also learn about an
     // acknowledged lease after its initial read-only server hello.
     xpra.server_readonly = !enabled;
@@ -232,7 +238,7 @@
       markFull(state); requestFrame(win); return;
     }
     if (command.action === "focus") { xpra.set_focus(win); return; }
-    if (command.action === "blur") { xpra.release_keys(); return; }
+    if (command.action === "blur") { xpra.release_keys(); xpra.release_buttons?.(undefined, win); pressedMask = 0; return; }
     if (command.action === "resize") {
       const w = command.width, h = command.height;
       if (!Number.isSafeInteger(w) || !Number.isSafeInteger(h) ||
@@ -262,10 +268,27 @@
     const x = command.x, y = command.y;
     if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y) ||
         x < 0 || y < 0 || x >= win.w || y >= win.h) return;
-    const rect = win.canvas.getBoundingClientRect();
-    const props = { bubbles: true, clientX: rect.left + x, clientY: rect.top + y,
-      button: Number.isSafeInteger(command.button) ? command.button : 0,
-      buttons: command.pressed ? 1 : 0 };
+    // The decoder's #screen is intentionally styled left:-22000px.
+    // Xpra's getMouse() consumes page coordinates, then multiplies by the
+    // client scale and subtracts window.get_internal_geometry() for relative
+    // coordinates. Never derive input from the invisible decoder's DOM rect.
+    const geometry = win.get_internal_geometry();
+    const scale = Number.isFinite(xpra.scale) && xpra.scale > 0 ? xpra.scale : 1;
+    if (!Number.isSafeInteger(geometry.x) || !Number.isSafeInteger(geometry.y)) return;
+    const scrollX = globalThis.scrollX || 0, scrollY = globalThis.scrollY || 0;
+    if (native && (!nativeInput || xpra.server_readonly)) return;
+    let button = 0;
+    if (command.action === "button") {
+      if (!Number.isSafeInteger(command.button) || command.button < 0 ||
+          command.button > 4 || typeof command.pressed !== "boolean") return;
+      button = command.button;
+      if (command.pressed) pressedMask |= buttonMasks[button];
+      else pressedMask &= ~buttonMasks[button];
+    }
+    const props = { bubbles: true, cancelable: true,
+      clientX: (geometry.x + x) / scale - scrollX,
+      clientY: (geometry.y + y) / scale - scrollY,
+      button, buttons: pressedMask };
     if (command.action === "wheel") {
       if (!Number.isFinite(command.deltaY) || Math.abs(command.deltaY) > 1000) return;
       xpra.on_mousescroll(new WheelEvent("wheel", {...props, deltaY: command.deltaY}), win);

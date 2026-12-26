@@ -82,7 +82,7 @@ test('native Xpra control adapter handles input, metadata, resize and safe close
   }
   const win=Object.assign(new XpraWindow(),{wid:42,title:'XBill',w:480,h:320,x:1,y:2,
     canvas:{width:480,height:320,getBoundingClientRect:()=>({left:0,top:0})},
-    resize_counter:0});
+    resize_counter:0,get_internal_geometry(){return {x:this.x,y:this.y,w:this.w,h:this.h};}});
   class XpraClient {
     id_to_window={};connected=true;
     _new_window(wid){win.client=this;this.id_to_window[wid]=win;}

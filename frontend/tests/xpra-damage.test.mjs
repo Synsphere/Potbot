@@ -85,7 +85,7 @@ test('pinned Xpra adapter sends only cropped windows, throttles correctly and co
   }
   const createWindow=wid=>Object.assign(new Window(),{wid,title:'XBill',w:100,h:70,x:0,y:0,
     canvas:{width:100,height:70,getBoundingClientRect:()=>({left:0,top:0})},
-    resize_counter:0});
+    resize_counter:0,get_internal_geometry(){return {x:this.x,y:this.y,w:this.w,h:this.h};}});
   let win=createWindow(42);
   class Client {
     id_to_window={};connected=true;server_is_desktop=false;
