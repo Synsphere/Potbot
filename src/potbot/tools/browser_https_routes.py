@@ -22,7 +22,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, urljoin, urlsplit, urlunsplit
 
 MAX_BODY = 4 * 1024 * 1024
 MAX_HEADER = 4096
@@ -373,6 +373,9 @@ _PRIVATE_TYPES = {"application/x-www-form-urlencoded", "application/json"}
 
 # Versioned, opt-in transaction profile; no wildcard DNS or provider API access.
 GOOGLE_SIGNIN_PROFILE = "google-v1"
+DISTROKID_GOOGLE_SIGNIN_PROFILE = "distrokid-google-v1"
+_DISTROKID_ORIGIN = "https://distrokid.com"
+_DISTROKID_AUTH_HOST = "auth.distrokid.com"
 GOOGLE_PROVIDER_POST_BUDGET = 24
 GOOGLE_PROVIDER_HOSTS = (
     "accounts.google.com",
@@ -399,6 +402,45 @@ _GOOGLE_ACCOUNT_EXACT = {
 }
 _GOOGLE_STATIC = {"www.gstatic.com", "ssl.gstatic.com"}
 _GOOGLE_CHALLENGE = {"www.google.com", "recaptcha.google.com"}
+
+
+def identity_provider_hosts(profile: str, primary_host: str) -> tuple[str, ...]:
+    if profile == GOOGLE_SIGNIN_PROFILE:
+        return GOOGLE_PROVIDER_HOSTS
+    if profile == DISTROKID_GOOGLE_SIGNIN_PROFILE and primary_host == "distrokid.com":
+        return (*GOOGLE_PROVIDER_HOSTS, _DISTROKID_AUTH_HOST)
+    raise EgressDenied("unrecognized identity provider scope")
+
+
+def _distrokid_oauth_route(url: str, method: str) -> bool:
+    """Permit only GET navigation for the explicitly approved Google OAuth intermediary."""
+    if method not in {"GET", "HEAD"}:
+        return False
+    target = urlsplit(url)
+    if target.hostname != _DISTROKID_AUTH_HOST:
+        return False
+    if target.path == "/oauth2/idpresponse":
+        return True
+    if target.path != "/oauth2/authorize":
+        return False
+    try:
+        query = parse_qs(target.query, keep_blank_values=True, max_num_fields=32)
+        callbacks = query.get("redirect_uri", [])
+        if query.get("identity_provider") != ["Google"] or len(callbacks) != 1:
+            return False
+        host, _ = checked_target(callbacks[0], "GET")
+        callback = urlsplit(callbacks[0])
+        return (
+            host == "distrokid.com"
+            and callback.netloc == host
+            and not callback.fragment
+            and callback.path.startswith("/signin/")
+            and "%" not in callback.path
+            and "\\" not in callback.path
+            and not any(part in {".", ".."} for part in callback.path.split("/"))
+        )
+    except (EgressDenied, ValueError):
+        return False
 
 
 def _google_route(host: str, path: str, method: str) -> str | None:
@@ -443,7 +485,11 @@ class AuthenticatedHTTPSPolicy:
         if (
             origin != "https://" + host
             or target != "/"
-            or identity_provider not in (None, GOOGLE_SIGNIN_PROFILE)
+            or identity_provider
+            not in (None, GOOGLE_SIGNIN_PROFILE, DISTROKID_GOOGLE_SIGNIN_PROFILE)
+            or (
+                identity_provider == DISTROKID_GOOGLE_SIGNIN_PROFILE and origin != _DISTROKID_ORIGIN
+            )
             or (identity_provider is not None and host in GOOGLE_PROVIDER_HOSTS)
             or type(post_paths) is not tuple
             or len(post_paths) > 16
@@ -471,6 +517,9 @@ class AuthenticatedHTTPSPolicy:
         self.origin, self.host, self.post_paths = origin, host, frozenset(post_paths)
         self.expires_unix, self._clock = expires_unix, clock
         self.identity_provider = identity_provider
+        self._provider_hosts = (
+            identity_provider_hosts(identity_provider, host) if identity_provider else ()
+        )
         self._provider_posts = GOOGLE_PROVIDER_POST_BUDGET if identity_provider else 0
         self._posts, self._redirects = max_posts, 16 if identity_provider else 8
         self._lock = threading.Lock()
@@ -495,8 +544,14 @@ class AuthenticatedHTTPSPolicy:
             or (
                 provider
                 and (
-                    self.identity_provider != GOOGLE_SIGNIN_PROFILE
-                    or _google_route(host, urlsplit(url).path, method) is None
+                    host not in self._provider_hosts
+                    or (
+                        _google_route(host, urlsplit(url).path, method) is None
+                        and not (
+                            self.identity_provider == DISTROKID_GOOGLE_SIGNIN_PROFILE
+                            and _distrokid_oauth_route(url, method)
+                        )
+                    )
                 )
             )
             or (not provider and method == "POST" and urlsplit(url).path not in self.post_paths)
@@ -535,7 +590,7 @@ class AuthenticatedHTTPSPolicy:
         host, _ = checked_target(url, "GET")
         if host == self.host:
             return self.origin
-        if self.identity_provider == GOOGLE_SIGNIN_PROFILE and host in GOOGLE_PROVIDER_HOSTS:
+        if host in self._provider_hosts:
             with self._lock:
                 if (
                     not self._revoked
@@ -547,13 +602,18 @@ class AuthenticatedHTTPSPolicy:
 
     def allows_frame(self, url: str, frame: Any, *, navigation: bool) -> bool:
         # The original context check is performed by the route handler.
+        if (
+            self.identity_provider == DISTROKID_GOOGLE_SIGNIN_PROFILE
+            and urlsplit(url).hostname == _DISTROKID_AUTH_HOST
+        ):
+            return navigation and frame is frame.page.main_frame
         if frame is frame.page.main_frame:
             return (
                 not navigation
                 or self.identity_provider is None
                 or urlsplit(url).hostname not in _GOOGLE_STATIC
             )
-        if self.identity_provider != GOOGLE_SIGNIN_PROFILE:
+        if self.identity_provider is None:
             return False
         host = urlsplit(url).hostname or ""
         kind = _google_route(host, urlsplit(url).path, "GET")
@@ -578,7 +638,7 @@ class AuthenticatedHTTPSPolicy:
 
     def cookie_domain_allowed(self, host: str, domain: str) -> bool:
         return domain == host or (
-            self.identity_provider == GOOGLE_SIGNIN_PROFILE
+            self.identity_provider is not None
             and host
             in {
                 "accounts.google.com",
@@ -643,7 +703,7 @@ def _private_request_headers(
     if sum(len(k) + len(v) for k, v in result.items()) > _PRIVATE_HEADERS:
         raise EgressDenied("private HTTPS request headers too large")
     allowed_origins = {destination}
-    if policy.identity_provider == GOOGLE_SIGNIN_PROFILE and url is not None:
+    if policy.identity_provider is not None and url is not None:
         if destination == "https://accounts.google.com" and urlsplit(url).path.startswith("/gsi/"):
             allowed_origins.add(policy.origin)
         elif destination == policy.origin and urlsplit(url).path in policy.post_paths:

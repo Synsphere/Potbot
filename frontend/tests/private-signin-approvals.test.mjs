@@ -11,4 +11,8 @@ test("private sign-in approval cannot be treated as remembered public host",()=>
   assert.equal(privateSignInApproval({...row,origin:"http://fixture.example"}),null);
   assert.equal(privateSignInApproval({...row,postPaths:["//other.example"]}),null);
   assert.equal(privateSignInApproval({...row,token:"leak"}),null);
+  const scoped={...row, origin:"https://distrokid.com", identityProvider:"distrokid-google-v1"};
+  assert.deepEqual(privateSignInApproval(scoped),scoped);
+  assert.equal(privateSignInApproval({...scoped,origin:"https://other.example"}),null);
+  assert.equal(privateSignInApproval({...scoped,identityProvider:"arbitrary"}),null);
 });

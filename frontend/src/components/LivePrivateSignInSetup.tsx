@@ -17,7 +17,7 @@ export function LivePrivateSignInSetup({workspaceId,onPrepared}:{workspaceId:str
   inFlight.current=true;setBusy(true);setNotice("Preparing the real agent browser; startup may take two minutes.");
   try{
    const r=await fetch("/api/ui/approvals/prepare-signin",{method:"POST",credentials:"same-origin",headers:{"X-Potbot-Workspace":workspaceId,"Content-Type":"application/json"},
-    body:JSON.stringify({confirm:true,requestId:crypto.randomUUID(),agentId:createAgent?null:agent,createAgent,accountId:account,url,task,postPaths,maxPosts:postPaths.length?Number(budget):0,readAfterSignIn:readAfter,...(google?{identityProvider:"google-v1"}:{})})});
+    body:JSON.stringify({confirm:true,requestId:crypto.randomUUID(),agentId:createAgent?null:agent,createAgent,accountId:account,url,task,postPaths,maxPosts:postPaths.length?Number(budget):0,readAfterSignIn:readAfter,...(google?{identityProvider:origin==="https://distrokid.com"?"distrokid-google-v1":"google-v1"}:{})})});
    if(!r.ok||!privateSignInApproval(await r.json()))throw Error();
    await onPrepared();setNotice("Original agent browser prepared. Review the separate private sign-in approval below.");
   }catch{setNotice("Preparation outcome unconfirmed. Refresh the inbox and application inventory; do not repeat the request automatically.");}
@@ -33,7 +33,7 @@ export function LivePrivateSignInSetup({workspaceId,onPrepared}:{workspaceId:str
    <label>Exact HTTPS login page <input required type="url" value={url} onChange={e=>setUrl(e.target.value)} disabled={busy}/></label><br/>
    <label>Task (no credentials) <input required maxLength={512} value={task} onChange={e=>setTask(e.target.value)} disabled={busy}/></label><br/>
    <label>Exact same-origin authentication POST paths (one per line; blank means none) <textarea value={paths} onChange={e=>setPaths(e.target.value)} disabled={busy}/></label><br/>
-   <label><input type="checkbox" checked={google} onChange={e=>setGoogle(e.target.checked)} disabled={busy}/> Include Google sign-in and its CAPTCHA in the same approval (24 provider POSTs maximum)</label><br/>
+   <label><input type="checkbox" checked={google} onChange={e=>setGoogle(e.target.checked)} disabled={busy}/> Include Google sign-in and its CAPTCHA in the same approval (24 provider POSTs maximum; DistroKid additionally requests its two exact OAuth intermediary GET/HEAD endpoints)</label><br/>
    <label>Maximum POST submissions <input type="number" min={1} max={16} value={budget} onChange={e=>setBudget(e.target.value)} disabled={busy}/></label><br/>
    <label><input type="checkbox" checked={readAfter} onChange={e=>setReadAfter(e.target.checked)} disabled={busy}/> Allow authenticated reads after independent verification</label><br/>
    <button disabled={busy||!workspaceId||(!createAgent&&!uuid.test(agent))||!uuid.test(account)}>Prepare read-only browser and request sign-in</button>

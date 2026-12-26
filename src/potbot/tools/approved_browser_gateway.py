@@ -26,21 +26,16 @@ class ApprovedBrowserGateway(BrowserConnectGateway):
         )
 
     def admit_identity_provider(self, profile: str, expires_unix: float) -> None:
-        from potbot.tools.browser_https_routes import GOOGLE_PROVIDER_HOSTS, GOOGLE_SIGNIN_PROFILE
+        from potbot.tools.browser_https_routes import identity_provider_hosts
 
-        if (
-            profile != GOOGLE_SIGNIN_PROFILE
-            or self.expired
-            or self.policy.hosts != (self._primary_host,)
-        ):
+        hosts = identity_provider_hosts(profile, self._primary_host)
+        if self.expired or self.policy.hosts != (self._primary_host,):
             raise ValueError("identity provider not admitted")
         remaining = expires_unix - time.time()
         if not 0 < remaining <= 600:
             raise ValueError("identity provider expiry")
         self.deadline = min(self.deadline or float("inf"), time.monotonic() + remaining)
-        self.policy = ConnectPolicy(
-            tuple(dict.fromkeys((self._primary_host, *GOOGLE_PROVIDER_HOSTS)))
-        )
+        self.policy = ConnectPolicy(tuple(dict.fromkeys((self._primary_host, *hosts))))
 
     def seal_identity_provider(self) -> None:
         self.policy = ConnectPolicy((self._primary_host,))

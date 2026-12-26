@@ -211,7 +211,13 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                         "www.gstatic.com, ssl.gstatic.com, www.google.com/recaptcha, "
                         "recaptcha.google.com/recaptcha; maximum 24 provider submissions, "
                         "only during this operator sign-in. "
-                        if row.identity_provider == "google-v1"
+                        if row.identity_provider in ("google-v1", "distrokid-google-v1")
+                        else ""
+                    )
+                    + (
+                        "DistroKid OAuth intermediary: auth.distrokid.com/oauth2/authorize "
+                        "and /oauth2/idpresponse; GET/HEAD only. "
+                        if row.identity_provider == "distrokid-google-v1"
                         else ""
                     )
                     + f"Read after independent account verification: {row.read_after}. "

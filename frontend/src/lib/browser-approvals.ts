@@ -36,14 +36,15 @@ export function revokedBrowserApproval(value: unknown, id: string, revision: num
 
 export type PrivateSignInApproval = {id:string;kind:"browser.private_signin";agentId:string;sessionId:string;
   origin:string;accountId:string;taskSha256:string;postPaths:string[];maxPosts:number;readAfterSignIn:boolean;
-  expiresAt:number;state:string;revision:number;identityProvider?:"google-v1"};
+  expiresAt:number;state:string;revision:number;identityProvider?:"google-v1"|"distrokid-google-v1"};
 export function privateSignInApproval(value:unknown):PrivateSignInApproval|null {
   if(!value||typeof value!=="object"||Array.isArray(value))return null;
   const x=value as Record<string,unknown>;
   const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
   const keys=Object.keys(x).sort().join(",");
   if(!["accountId,agentId,expiresAt,id,kind,maxPosts,origin,postPaths,readAfterSignIn,revision,sessionId,state,taskSha256","accountId,agentId,expiresAt,id,identityProvider,kind,maxPosts,origin,postPaths,readAfterSignIn,revision,sessionId,state,taskSha256"].includes(keys)||
-    (x.identityProvider!==undefined&&x.identityProvider!=="google-v1")||
+    (x.identityProvider!==undefined&&x.identityProvider!=="google-v1"&&x.identityProvider!=="distrokid-google-v1")||
+    (x.identityProvider==="distrokid-google-v1"&&x.origin!=="https://distrokid.com")||
     x.kind!=="browser.private_signin"||typeof x.id!=="string"||!ID.test(x.id)||
     typeof x.sessionId!=="string"||!ID.test(x.sessionId)||typeof x.agentId!=="string"||!uuid.test(x.agentId)||
     typeof x.accountId!=="string"||!uuid.test(x.accountId)||typeof x.taskSha256!=="string"||!/^[a-f0-9]{64}$/.test(x.taskSha256)||

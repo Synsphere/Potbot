@@ -283,3 +283,28 @@ This is a candidate profile, not proven compatibility with Google's live
 login endpoints. Reload the original page after approval if its public
 read-only preparation blocked scripts. Any additional provider route
 requires a reviewed versioned scope, never silent expansion.
+
+
+### DistroKid Google sign-in intermediary
+
+The DistroKid sign-in screen was observed navigating to
+`https://auth.distrokid.com/oauth2/authorize` when the owner clicked Google.
+The separate `identityProvider: "distrokid-google-v1"` profile is valid only
+for `https://distrokid.com`. The owner sees both the Google hosts and the
+additional exact intermediary endpoints before approving. The existing
+`google-v1` and remembered read-only approvals are unchanged.
+
+The intermediary allows only top-level GET/HEAD navigation to
+`/oauth2/authorize` (Google identity provider, one HTTPS DistroKid `/signin/`
+return URL) and `/oauth2/idpresponse` (the documented OAuth callback for
+Cognito custom domains). See the AWS authorization and federation endpoint
+documentation:
+https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html
+and https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints.html.
+No extra POST routes, token API, parent-domain cookies for the intermediary,
+background requests, other subdomains, or persistent permission are admitted.
+Sealing or revocation removes the intermediary together with the Google scope.
+The rendered Chromium journey uses synthetic responses and confirms the popup,
+callback, cookie isolation, shared primary-site session and route denials;
+it does not establish live account authentication. A new separately approved
+transaction on the updated signed browser image is required for a live retest.

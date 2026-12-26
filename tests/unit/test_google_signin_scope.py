@@ -159,3 +159,101 @@ def test_linux_broker_scope_shrinks():
     assert set(gateway.policy.hosts) == {"fixture.example", *GOOGLE_PROVIDER_HOSTS}
     gateway.seal_identity_provider()
     assert gateway.policy.hosts == ("fixture.example",)
+    gateway._primary_host = "distrokid.com"
+    gateway.policy = ConnectPolicy(("distrokid.com",))
+    gateway.admit_identity_provider("distrokid-google-v1", time.time() + 60)
+    assert set(gateway.policy.hosts) == {
+        "distrokid.com",
+        "auth.distrokid.com",
+        *GOOGLE_PROVIDER_HOSTS,
+    }
+    gateway.seal_identity_provider()
+    assert gateway.policy.hosts == ("distrokid.com",)
+
+
+def test_distrokid_oauth_intermediary_is_explicit_exact_and_ephemeral():
+    from potbot.tools.browser_https_routes import identity_provider_hosts
+
+    rp = "https://distrokid.com"
+    auth = "https://auth.distrokid.com"
+    profile = "distrokid-google-v1"
+    authorize = (
+        auth
+        + "/oauth2/authorize?identity_provider=Google&redirect_uri=https%3A%2F%2Fdistrokid.com%2Fsignin%2Fsocial&state=fixture"
+    )
+    callback = auth + "/oauth2/idpresponse?code=fixture&state=fixture"
+
+    def policy(p):
+        return AuthenticatedHTTPSPolicy(
+            rp,
+            post_paths=("/api/loginCheck/",),
+            max_posts=1,
+            expires_unix=time.time() + 90,
+            identity_provider=p,
+        )
+
+    p = policy(profile)
+    assert p.target(authorize, "GET")[0] == "auth.distrokid.com"
+    assert p.redirect(authorize, IDP + "/o/oauth2/v2/auth") == IDP + "/o/oauth2/v2/auth"
+    assert p.redirect(LOGIN, callback) == callback
+    assert (
+        p.redirect(callback, rp + "/signin/social?code=fixture")
+        == rp + "/signin/social?code=fixture"
+    )
+    assert p.origin_for(authorize) == auth
+    from types import SimpleNamespace
+
+    page = SimpleNamespace()
+    frame = SimpleNamespace(page=page)
+    page.main_frame = frame
+    child = SimpleNamespace(page=page)
+    assert p.allows_frame(authorize, frame, navigation=True)
+    assert not p.allows_frame(authorize, frame, navigation=False)
+    assert not p.allows_frame(authorize, child, navigation=True)
+    assert not p.cookie_domain_allowed("auth.distrokid.com", "distrokid.com")
+    assert identity_provider_hosts(profile, "distrokid.com") == (
+        *GOOGLE_PROVIDER_HOSTS,
+        "auth.distrokid.com",
+    )
+    for url, method in (
+        (authorize, "POST"),
+        (callback, "POST"),
+        (auth + "/oauth2/token", "GET"),
+        (auth + "/oauth2/%61uthorize", "GET"),
+        (authorize.replace("Google", "Facebook"), "GET"),
+        (authorize.replace("distrokid.com%2Fsignin", "foreign.example%2Fsignin"), "GET"),
+        (authorize + "&identity_provider=Google", "GET"),
+        ("https://other.distrokid.com/oauth2/authorize", "GET"),
+    ):
+        with pytest.raises(EgressDenied):
+            p.target(url, method)
+    with pytest.raises(EgressDenied):
+        policy(PROFILE).target(authorize, "GET")
+    with pytest.raises(EgressDenied):
+        scope(identity_provider=profile)
+    with pytest.raises(EgressDenied):
+        identity_provider_hosts(profile, "fixture.example")
+    p.seal_posts()
+    with pytest.raises(EgressDenied):
+        p.target(authorize, "GET")
+    assert p.target(rp + "/account", "GET")
+
+
+def test_distrokid_native_approval_scope_is_bound():
+    actor = WorkspaceContext(uuid4(), uuid4())
+    inbox = PrivateSignInInbox(actor.workspace_id, actor.principal_id)
+    row = inbox.request(
+        actor=actor,
+        agent=uuid4(),
+        session="a" * 32,
+        origin="https://distrokid.com",
+        account=uuid4(),
+        task_sha="b" * 64,
+        post_paths=("/api/loginCheck/",),
+        max_posts=1,
+        read_after=True,
+        identity_provider="distrokid-google-v1",
+        activate=lambda *args: None,
+        cancel=lambda: None,
+    )
+    assert parse_private(row).identity_provider == "distrokid-google-v1"

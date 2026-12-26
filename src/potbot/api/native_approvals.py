@@ -111,7 +111,11 @@ def parse_private(value: Any) -> Approval:
         )
         and integer(v["maxPosts"], 16)
         and type(v["readAfterSignIn"]) is bool
-        and v.get("identityProvider") in (None, "google-v1")
+        and v.get("identityProvider") in (None, "google-v1", "distrokid-google-v1")
+        and (
+            v.get("identityProvider") != "distrokid-google-v1"
+            or v["origin"] == "https://distrokid.com"
+        )
     )
     return Approval(
         v["id"],

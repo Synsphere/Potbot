@@ -130,14 +130,27 @@ def test_rendered_private_redirect_preserves_cookies_and_never_replays_form():
     asyncio.run(exercise())
 
 
-def test_rendered_approved_cross_origin_popup_returns_shared_session():
+@pytest.mark.parametrize("distrokid", [False, True])
+def test_rendered_approved_cross_origin_popup_returns_shared_session(distrokid):
     from playwright.async_api import Error, async_playwright
 
-    rp = "https://fixture.example"
+    rp = "https://distrokid.com" if distrokid else "https://fixture.example"
     idp = "https://accounts.google.com"
+    auth = "https://auth.distrokid.com"
+    idp_start = idp + "/o/oauth2/v2/auth?state=fixture"
+    auth_start = (
+        auth + "/oauth2/authorize?identity_provider=Google&"
+        "redirect_uri=https%3A%2F%2Fdistrokid.com%2Fsignin%2Fsocial&state=fixture"
+    )
+    auth_callback = auth + "/oauth2/idpresponse?code=fixture"
+    final_callback = rp + ("/signin/social?code=fixture" if distrokid else "/callback?code=fixture")
     seen = []
     scope = AuthenticatedHTTPSPolicy(
-        rp, post_paths=(), max_posts=0, expires_unix=time.time() + 90, identity_provider="google-v1"
+        rp,
+        post_paths=(),
+        max_posts=0,
+        expires_unix=time.time() + 90,
+        identity_provider="distrokid-google-v1" if distrokid else "google-v1",
     )
 
     def fetch(url, method, *, policy, headers, body, **_):
@@ -147,9 +160,11 @@ def test_rendered_approved_cross_origin_popup_returns_shared_session():
             return RoutedResponse(
                 200,
                 {"content-type": "text/html"},
-                b"<button onclick=\"window.open('https://accounts.google.com/o/oauth2/v2/auth?state=fixture')\">Sign in</button>",
+                f"<button onclick=\"window.open('{auth_start if distrokid else idp_start}')\">Sign in</button>".encode(),
             )
-        if url == idp + "/o/oauth2/v2/auth?state=fixture":
+        if distrokid and url == auth_start:
+            return RoutedResponse(302, {"location": idp_start}, b"")
+        if url == idp_start:
             return RoutedResponse(
                 200,
                 {"content-type": "text/html"},
@@ -161,12 +176,15 @@ def test_rendered_approved_cross_origin_popup_returns_shared_session():
             return RoutedResponse(
                 303,
                 {
-                    "location": rp + "/callback?code=fixture",
+                    "location": auth_callback if distrokid else final_callback,
                     "set-cookie": "provider=fixture; Domain=google.com; Secure; HttpOnly; Path=/",
                 },
                 b"",
             )
-        if url == rp + "/callback?code=fixture":
+        if distrokid and url == auth_callback:
+            assert "provider=" not in headers.get("cookie", "")
+            return RoutedResponse(302, {"location": final_callback}, b"")
+        if url == final_callback:
             assert "provider=" not in headers.get("cookie", "")
             return RoutedResponse(
                 200,
@@ -197,13 +215,18 @@ def test_rendered_approved_cross_origin_popup_returns_shared_session():
                     await page.locator("button").click()
                 popup = await pending.value
                 await popup.locator("button").click(timeout=8000, no_wait_after=True)
-                await popup.wait_for_url(rp + "/callback?code=fixture", timeout=8000)
+                await popup.wait_for_url(final_callback, timeout=8000)
+                if distrokid:
+                    assert (auth_start, "GET") in seen and (auth_callback, "GET") in seen
                 assert await popup.locator("h1").inner_text() == "Signed in"
                 assert [method for _, method in seen].count("POST") == 1
                 await page.goto(rp + "/account")
                 assert await page.locator("h1").inner_text() == "Shared session"
                 with pytest.raises(Error, match="ERR_BLOCKED_BY_CLIENT"):
                     await popup.goto(idp + "/ManageAccount", timeout=3000)
+                if distrokid:
+                    with pytest.raises(Error, match="ERR_BLOCKED_BY_CLIENT"):
+                        await popup.goto(auth + "/oauth2/token", timeout=3000)
                 scope.seal_posts()
                 with pytest.raises(Error, match="ERR_BLOCKED_BY_CLIENT"):
                     await popup.goto(idp + "/o/oauth2/v2/auth", timeout=3000)
