@@ -1074,8 +1074,16 @@ class XpraApplicationSupervisor:
             if app.agent_id != actor_agent_id:
                 raise ScopeDeniedError("browser belongs to a different agent or operator")
             channel = app.browser_control
+        from potbot.tools.managed_browser_egress import require_navigation_egress
+
+        gateway = getattr(self.backend, "browser_gateway", None)
+
+        def require_egress() -> None:
+            require_navigation_egress(command, gateway.policy if gateway is not None else None)
+
         try:
             if self.browser_leases is None:
+                require_egress()
                 return (
                     channel.call(command, allow_login=True)
                     if allow_login
@@ -1089,6 +1097,7 @@ class XpraApplicationSupervisor:
                 owner_kind="agent" if actor_agent_id is not None else "operator",
                 owner_id=actor_agent_id or self.principal_id,
             ) as lease:
+                require_egress()
                 if self._browser_route is None:
                     return (
                         channel.call(command, allow_login=True)

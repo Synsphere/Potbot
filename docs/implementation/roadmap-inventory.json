@@ -38522,7 +38522,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "0250e113f57c7b3bc134b965d20493ac35e38d2aab91217fefdc7f17f51dfed8",
+  "review_sha256": "fbc24565c6f9b1d9aa0539c3528603d018b724f463c746ab82aa818d1d748824",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -137164,7 +137164,7 @@
         {
           "path": "src/potbot/tools/xpra_app_sessions.py",
           "symbol": "start",
-          "sha256": "8faa8f317804bccef2c5661073fff99b3a200fb3fa696385a5e0bf3e286855f6",
+          "sha256": "c36435b9bfda8410116e49b4dc4c3ccc98a6f4bf4c3343607d4ca2a23bda4f85",
           "basis": "Reviewed supervised fixed recipe path requires the pinned scoped audit before expanded nonresident address allowance."
         }
       ],

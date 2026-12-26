@@ -4943,7 +4943,7 @@
         {
           "path": "src/potbot/tools/xpra_app_sessions.py",
           "symbol": "start",
-          "sha256": "8faa8f317804bccef2c5661073fff99b3a200fb3fa696385a5e0bf3e286855f6",
+          "sha256": "c36435b9bfda8410116e49b4dc4c3ccc98a6f4bf4c3343607d4ca2a23bda4f85",
           "basis": "Reviewed supervised fixed recipe path requires the pinned scoped audit before expanded nonresident address allowance."
         }
       ],

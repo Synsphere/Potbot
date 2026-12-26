@@ -838,6 +838,8 @@ def _finalize_owned(args: argparse.Namespace) -> int:
             "schema": schema,
         },
     )
+    from potbot.tools.managed_browser_egress import managed_browser_egress
+
     policy = private / "xpra-apps.json"
     _write_private(
         policy,
@@ -858,6 +860,7 @@ def _finalize_owned(args: argparse.Namespace) -> int:
             },
             "browserLeases": True,
             "strictXpraInput": True,
+            **managed_browser_egress(workspace),
             "recipes": [
                 {
                     "kind": "terminal",
