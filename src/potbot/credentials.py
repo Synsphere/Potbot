@@ -103,6 +103,7 @@ def _validate_service_credential(name: str) -> None:
         raise InvalidInputError("Unknown service credential name.")
 
 
+_BROWSER_LOGIN_NAME = re.compile(r"browser_login\.[a-f0-9]{64}\Z")
 _MCP_TOKEN_NAME = re.compile(r"mcp\.oauth\.[a-f0-9]{64}\Z")
 _REMOTE_SSH_NAME = re.compile(
     r"remote_nodes\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.ssh\Z"
@@ -228,6 +229,7 @@ class CredentialStore:
         if (
             name not in _NAMES
             and not _MCP_TOKEN_NAME.fullmatch(name)
+            and not _BROWSER_LOGIN_NAME.fullmatch(name)
             and not _REMOTE_SSH_NAME.fullmatch(name)
             and not _is_provider_credential(name)
             and not _is_provider_options(name)

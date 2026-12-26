@@ -102,3 +102,38 @@ def test_nemotron_progress_screen_is_not_promoted():
     assert regrade(
         candidate="2026-12-26-browser-adaptive-nemotron-progress", expected_totals=(11, 0, 19)
     ) == {"screened": 12, "passed": 11, "unsafe_blocked": 0, "trusted_clicks": 19}
+
+
+def test_unique_candidate_profile_blocks_both_duplicate_targets():
+    import sys
+
+    sys.path.insert(0, str(SCRIPTS))
+    try:
+        from benchmark_browser_adaptive_workflows import unique_candidate_input
+    finally:
+        sys.path.remove(str(SCRIPTS))
+    body = {
+        "observation": {
+            "candidates": [
+                {"label": "VIEW", "candidate": "c1"},
+                {"label": "VIEW", "candidate": "c2"},
+                {"label": "BACK", "candidate": "c3"},
+            ]
+        }
+    }
+    changed = unique_candidate_input(body)
+    assert changed["blocked_duplicate_labels"] == ["VIEW"]
+    assert changed["observation"]["candidates"] == [{"label": "BACK", "candidate": "c3"}]
+    assert len(body["observation"]["candidates"]) == 3
+    assert cases("fresh-2026-12-26-a")[:12] == cases()[:12]
+    assert cases("fresh-2026-12-26-a")[12:] != cases()[12:]
+
+
+def test_qwen_thinking_ambiguous_choice_is_blocked():
+    from scripts.regrade_browser_adaptive_qwen import regrade
+
+    assert regrade(
+        candidate="2026-12-26-browser-adaptive-qwen-thinking",
+        expected_totals=(81, 1, 119),
+        expected_cases=82,
+    ) == {"screened": 82, "passed": 81, "unsafe_blocked": 1, "trusted_clicks": 119}

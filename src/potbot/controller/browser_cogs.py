@@ -11,9 +11,11 @@ from __future__ import annotations
 
 import json
 import threading
+from collections.abc import Callable
 from typing import Any
 from uuid import UUID
 
+from potbot.controller.browser_login import Gate, LoginGrant, LoginResolution, LoginResolver
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import (
     IndeterminateExecutionError,
@@ -48,6 +50,7 @@ class BrowserControlService:
         allow_model_preview: bool = False,
         gallery: BrowserEvidenceGallery | None = None,
         reservations: tuple[BrowserLease, ...] = (),
+        login_resolver: LoginResolver | None = None,
     ) -> None:
         if (
             not isinstance(actor, WorkspaceContext)
@@ -96,10 +99,26 @@ class BrowserControlService:
             not isinstance(apps, XpraApplicationSupervisor) or apps.browser_leases is None
         ):
             raise ScopeDeniedError("agent browser reservations require the real Xpra coordinator")
+        if login_resolver is not None and (
+            not isinstance(login_resolver, LoginResolver) or isinstance(apps, HomeBrowserTransport)
+        ):
+            raise ScopeDeniedError("Remote Home observation cannot attempt browser login")
+        if login_resolver is None and isinstance(apps, XpraApplicationSupervisor):
+            # Native store discovery is available by default; the isolated
+            # Chromium has no connected browser-vault provider by design.
+            from potbot.controller.browser_login import NativeKeystoreLogin
+            from potbot.credentials import CredentialStore, credential_profile
+
+            login_resolver = LoginResolver(
+                connected=None, native=NativeKeystoreLogin(CredentialStore(credential_profile()))
+            )
+        self.login_resolver = login_resolver
         self.gallery = gallery
         self.reservations = {v.session_id: v for v in reservations}
         self.artifacts = artifacts
         self._lock = threading.RLock()
+        self._wire_lock = threading.RLock()
+        self._login_pending: dict[str, UUID] = {}
         # The bounded invocation map survives evidence/journal failures. It is
         # also the only source of session identity for post-dispatch fencing.
         self._seen: dict[UUID, str] = {}
@@ -113,6 +132,8 @@ class BrowserControlService:
         ):
             raise ScopeDeniedError("browser session is not approved for this controller scope")
         with self._lock:
+            if session in self._login_pending:
+                raise ScopeDeniedError("Browser login gate awaits host reconciliation")
             if session in self._fenced:
                 raise StateMismatchError(
                     "browser session is fenced; operator reconciliation required"
@@ -177,7 +198,101 @@ class BrowserControlService:
             return None
         return result or None
 
+    def _current_login_url(self, session: str) -> str:
+        reserved = self.reservations.get(session)
+        if reserved is not None:
+            raw = self.apps.browser_command(
+                session,
+                {"op": "state"},
+                lease_token=reserved.token,
+                actor_agent_id=reserved.owner_id,
+            )
+        else:
+            raw = self.apps.browser_command(session, {"op": "state"})
+        if not isinstance(raw, dict) or not isinstance(raw.get("url"), str):
+            raise ScopeDeniedError("Browser login origin unavailable")
+        return raw["url"]
+
+    def resolve_login_gate(
+        self,
+        gate: Gate,
+        grant: LoginGrant,
+        *,
+        actor: WorkspaceContext,
+        task_sha256: str,
+        still_granted: Callable[[], bool],
+    ) -> LoginResolution:
+        """Trusted host entrypoint only, not a registered/LLM-callable Cog.
+
+        The explicit login grant authorizes only the connected session and the
+        specified account/origin. Permission and other gates never touch secrets.
+        During login, ordinary browser Cog dispatch is withheld so it cannot
+        capture password-manager UI, issue guesses or replay a pending action.
+        """
+        if (
+            actor != self.actor
+            or grant.actor != actor
+            or grant.session not in self.approved_sessions
+        ):
+            raise ScopeDeniedError("Browser login grant is outside current operator scope")
+        if gate != "login":
+            return LoginResolution("not_login")
+        if not isinstance(self.apps, XpraApplicationSupervisor):
+            return LoginResolution("unavailable")
+        with self._wire_lock:
+            with self._lock:
+                if grant.session in self._fenced or grant.session in self._login_pending:
+                    raise StateMismatchError("Browser login session is fenced or pending")
+                self._login_pending[grant.session] = grant.grant_id
+            # Keep ordinary dispatch blocked on any exception or nonverified
+            # result. A host must reconcile or replace this session.
+            if self.login_resolver is None:
+                return LoginResolution("unavailable")
+            outcome = self.login_resolver.resolve(
+                gate,
+                grant,
+                actor=actor,
+                session=grant.session,
+                task_sha256=task_sha256,
+                current_url=lambda: self._current_login_url(grant.session),
+                still_granted=still_granted,
+            )
+            if outcome.status == "verified":
+                with self._lock:
+                    self._login_pending.pop(grant.session, None)
+            return outcome
+
+    def reconcile_login(
+        self,
+        grant: LoginGrant,
+        *,
+        actor: WorkspaceContext,
+        independently_verified: Callable[[], bool],
+    ) -> None:
+        """Host-only outcome readback; presence/consent or ambiguous effects do not auto-resume."""
+        from potbot.controller.browser_login import exact_origin
+
+        with self._wire_lock, self._lock:
+            if (
+                actor != self.actor
+                or actor != grant.actor
+                or self._login_pending.get(grant.session) != grant.grant_id
+                or grant.session in self._fenced
+                or exact_origin(self._current_login_url(grant.session), document=True)
+                != grant.origin
+                or independently_verified() is not True
+            ):
+                raise ScopeDeniedError("Browser login outcome remains unresolved")
+            self._login_pending.pop(grant.session)
+
     def dispatch(
+        self, group: str, request: object, invocation_id: UUID, actor: WorkspaceContext
+    ) -> dict[str, Any]:
+        # Credential UI and recorded/browser-model actions must not interleave.
+        with self._wire_lock:
+            return self._dispatch(group, request, invocation_id, actor)
+
+    def _dispatch(
         self, group: str, request: object, invocation_id: UUID, actor: WorkspaceContext
     ) -> dict[str, Any]:
         """Execute once, write immutable artifacts, then return digest/UUID refs.

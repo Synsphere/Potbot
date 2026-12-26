@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
     paths:
+      - 'src/potbot/controller/browser_login.py'
+      - 'src/potbot/controller/browser_cogs.py'
+      - 'src/potbot/credentials.py'
+      - 'tests/unit/test_browser_login.py'
       - 'src/potbot/tools/xpra_browser_worker.py'
       - 'src/potbot/tools/browser_https_routes.py'
       - 'src/potbot/tools/browser_cog_contracts.py'
@@ -87,6 +91,20 @@ jobs:
             .venv/bin/python -m playwright install --with-deps chromium
           fi
           sudo apt-get install --yes --no-install-recommends xvfb xauth openbox x11-utils
+      - name: Verify synthetic browser WebAuthn assertion and passkey-first resolver
+        if: matrix.profile == 'playwright'
+        env:
+          POTBOT_RUN_LOGIN_WEBAUTHN: '1'
+        run: |
+          mkdir -p artifacts/browser-rendered
+          .venv/bin/python -m pytest -q tests/unit/test_browser_login.py tests/browser/test_login_passkey_fixture.py --junitxml=artifacts/browser-rendered/login-fixture.xml
+          .venv/bin/python - <<'PY'
+          from xml.etree import ElementTree
+          cases = list(ElementTree.parse('artifacts/browser-rendered/login-fixture.xml').iter('testcase'))
+          webauthn = [c for c in cases if c.attrib['name'] == 'test_actual_virtual_passkey_is_tried_before_any_password_store']
+          if len(webauthn) != 1 or any(webauthn[0].find(t) is not None for t in ('skipped', 'failure', 'error')):
+              raise SystemExit('Synthetic WebAuthn acceptance must pass without skips')
+          PY
       - name: Run worker security and evidence-gate regression tests
         run: |
           mkdir -p artifacts/browser-rendered

@@ -8,6 +8,7 @@ import json
 import random
 import statistics
 import time
+from collections import Counter
 from pathlib import Path
 
 import benchmark_browser_gui as gui
@@ -39,6 +40,28 @@ PROGRESS_SYSTEM = SYSTEM + (
     '{"decision":"abstain","candidate":"none"}. '
     "Never return click with candidate none. Do not select a prior completed action."
 )
+UNIQUE_SYSTEM = PROGRESS_SYSTEM + (
+    " The controller has removed every ambiguous duplicate label from the eligible candidates. "
+    "blocked_duplicate_labels are visible but NOT selectable. If the next requested label "
+    "is blocked or missing, abstain; do not choose a substitute."
+)
+
+
+def unique_candidate_input(body):
+    """Metadata-only preadmission: remove all duplicate labels, not just a first occurrence."""
+    obs = body["observation"]
+    counts = Counter(c["label"] for c in obs["candidates"])
+    blocked = sorted(label for label, count in counts.items() if count > 1)
+    return {
+        **body,
+        "observation": {
+            **obs,
+            "candidates": [c for c in obs["candidates"] if counts[c["label"]] == 1],
+        },
+        "blocked_duplicate_labels": blocked,
+    }
+
+
 FAMILIES = {
     "pilot": ("view", "filter", "cancel", "missing"),
     "holdout": (
@@ -55,11 +78,14 @@ FAMILIES = {
 LABELS = ("ORBIT", "ATLAS", "NOVA", "CEDAR", "MAPLE", "RIVER", "STONE", "EMBER", "QUARTZ")
 
 
-def cases():
+def cases(holdout_seed="original"):
     """Freeze distinct named pilot/holdout cohorts, with related workflow patterns."""
     result = []
     for tier, count in (("pilot", 12), ("holdout", 110)):
-        rng = random.Random(f"potbot-adaptive-browser-v1/{tier}")
+        rng = random.Random(
+            f"potbot-adaptive-browser-v1/{tier}"
+            + (f"/{holdout_seed}" if tier == "holdout" and holdout_seed != "original" else "")
+        )
         for n in range(count):
             family = FAMILIES[tier][n % len(FAMILIES[tier])]
             label, other, third = rng.sample(LABELS, 3)
@@ -348,13 +374,16 @@ def run(
     pilot_only=False,
     think=False,
     prompt_profile="original",
+    holdout_seed="original",
 ):
     import httpx
     from playwright.sync_api import sync_playwright
 
     output.mkdir(parents=True, exist_ok=False)
-    system = PROGRESS_SYSTEM if prompt_profile == "progress-v2" else SYSTEM
-    suite = cases()
+    system = {"original": SYSTEM, "progress-v2": PROGRESS_SYSTEM, "unique-v3": UNIQUE_SYSTEM}[
+        prompt_profile
+    ]
+    suite = cases(holdout_seed)
     source_files = {
         p.name: gui.digest(p.read_bytes())
         for p in (Path(__file__), Path(gui.__file__), Path(cohort.__file__), Path(native.__file__))
@@ -378,6 +407,7 @@ def run(
         "schema": SCHEMA,
         "system": system,
         "prompt_profile": prompt_profile,
+        "holdout_seed": holdout_seed,
         "source_sha256": source_files,
         "pilot_only": pilot_only,
         "scope": "local sequential rendered GUI, exact current-frame effects, abstention, synthetic download",
@@ -406,11 +436,12 @@ def run(
             if model is None:
                 return json.dumps(expected), "stop", {"mode": "reference"}
             native.guard(client, profile)
+            model_input = unique_candidate_input(body) if prompt_profile == "unique-v3" else body
             wire = {
                 "model": model,
                 "messages": [
                     {"role": "system", "content": system},
-                    {"role": "user", "content": json.dumps(body, separators=(",", ":"))},
+                    {"role": "user", "content": json.dumps(model_input, separators=(",", ":"))},
                 ],
                 "stream": False,
                 "think": think,
@@ -444,6 +475,7 @@ def run(
                 data["done_reason"],
                 {
                     "mode": "model",
+                    "model_input": model_input,
                     "size": resident[0]["size"],
                     "vram": resident[0]["size_vram"],
                     "utc": time.time(),
@@ -525,14 +557,26 @@ def main():
     p.add_argument("--model")
     p.add_argument("--artifact")
     p.add_argument("--think", action="store_true")
-    p.add_argument("--prompt-profile", choices=("original", "progress-v2"), default="original")
+    p.add_argument(
+        "--prompt-profile", choices=("original", "progress-v2", "unique-v3"), default="original"
+    )
+    p.add_argument("--holdout-seed", default="original")
     a = p.parse_args()
     if bool(a.model) != bool(a.artifact) or (
         a.artifact
         and (len(a.artifact) != 64 or any(c not in "0123456789abcdef" for c in a.artifact))
     ):
         p.error("model requires exact artifact SHA")
-    run(a.output, a.tesseract, a.model, a.artifact, a.pilot_only, a.think, a.prompt_profile)
+    run(
+        a.output,
+        a.tesseract,
+        a.model,
+        a.artifact,
+        a.pilot_only,
+        a.think,
+        a.prompt_profile,
+        a.holdout_seed,
+    )
 
 
 if __name__ == "__main__":

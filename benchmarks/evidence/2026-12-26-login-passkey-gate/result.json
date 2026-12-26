@@ -1,0 +1,17 @@
+{
+  "schema": "potbot.login-gate-local-acceptance/1",
+  "base": "434668a",
+  "scope": "synthetic virtual authenticator ONLY in test; actual WebAuthn challenge/origin/rp hash and ECDSA signature verified using local Chromium WebCrypto; no real account or stored browser credential inspected",
+  "passkey_fixture_passed": true,
+  "unit_regression_passed": 177,
+  "final_focused_passed": 31,
+  "connected_browser_native_vault": "metadata-only trusted adapter contract tested; actual installed browser manager adapter not qualified",
+  "native_keystore": "exact account-scoped lookup tested with synthetic backend; no production secret read",
+  "source_sha256": {
+    "src/potbot/controller/browser_login.py": "a2e34034f5aa78cd8af8842320e6b18627837ba7c6d107628554fe5bc8b37806",
+    "src/potbot/controller/browser_cogs.py": "67931b6ba74070664e51a8c2a99df27a68c500b4a9363ade5c21faadadb07933",
+    "src/potbot/credentials.py": "e55679c436204e0298734e72808d33dabd3d84ae2ee0af221dcefd99098e913e",
+    "tests/unit/test_browser_login.py": "c80a95b8fc66bf5e5ae2cd0b2c35508971ac5cfabd64800ea673d8d1edaa9ff5",
+    "tests/browser/test_login_passkey_fixture.py": "ac2fde4bdbac56ff5676d9bef5e34e2a0241bb61da02192486009f3b4209f184"
+  }
+}

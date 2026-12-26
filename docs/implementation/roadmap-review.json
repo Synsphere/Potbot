@@ -68433,7 +68433,7 @@
     },
     {
       "path": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "sha256": "e71c3ae942327cbf531b674172cad2431822c8d76a16f34d3f033437d140bb9d",
+      "sha256": "281a55d5cc881b5243aee268e2554f8fd98b0da168ebf002f6bd66bcf4ae1555",
       "families": [
         "evaluation",
         "browser",
@@ -68442,7 +68442,7 @@
         "stage-acceptance"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening. Nemotron matched 52/53 with 104 verified clicks; fresh sequential reference 122/122, original Qwen screen failed 8/12; neither broad GUI nor live authority. Actual rendered Chromium commands through sealed Cogs and real PostgreSQL artifacts/events passed in a disposable headless test; original coding sandbox/Xpra/live qualification remains separate.",
+      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening. Nemotron matched 52/53 with 104 verified clicks; fresh sequential reference 122/122, original Qwen screen failed 8/12; neither broad GUI nor live authority. Actual rendered Chromium commands through sealed Cogs and real PostgreSQL artifacts/events passed in a disposable headless test; original coding sandbox/Xpra/live qualification remains separate. Host-scoped passkey/native browser vault and keystore ordering, actual synthetic WebAuthn verification and fresh GUI reference regrade; native browser-manager deployment remains unqualified.",
       "narrative": [
         {
           "locator": "line:1-42",
@@ -68481,8 +68481,8 @@
           ]
         },
         {
-          "locator": "line:57-61",
-          "sha256": "1035c3c654e2d189c74be0b2d201fca83f6ee43c3262c2fdbea075f9a9571f87",
+          "locator": "line:57-65",
+          "sha256": "b2a6f985ec581aa6e4c825108f82d73e7419ec864251b510d56c58883fbe3903",
           "excerpt": "## Actual rendered Cog/controller acceptance\n\nThe opt-in `tests/integration/test_browser_rendered_cog.py` now connects the real sealed Cog registry, controller ",
           "families": [
             "evaluation",
@@ -73342,16 +73342,17 @@
     },
     {
       "path": "docs/implementation/37-browser-cogs-and-evidence.md",
-      "sha256": "d4bffb513fb083a8a3354838410bc31f1f1495fb1bb00b8b436d5a1b356a7414",
+      "sha256": "59123acca31355ce484a5d192e3401e3773d4695fedd9c2ad274df6bf50f6c08",
       "families": [
         "browser"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Visible Xpra Chromium, admitted browser Cogs, private displays, evidence/gallery and bounded capture recovery have implementations. Rendered fixture acceptance and production Xpra/kernel/network/provenance are independent gates.",
+      "assessment": "Visible Xpra Chromium, admitted browser Cogs, private displays, evidence/gallery and bounded capture recovery have implementations. Rendered fixture acceptance and production Xpra/kernel/network/provenance are independent gates. Host-scoped passkey/native browser vault and keystore ordering, actual synthetic WebAuthn verification and fresh GUI reference regrade; native browser-manager deployment remains unqualified.",
       "narrative": [
         {
           "locator": "line:1-4",
           "sha256": "fa05fceb20cdd4bed636de4ac509bcef78a6ec82dea2380f75b50cd8f67da7fa",
+          "excerpt": "# S37 \u2014 Agent browser Cogs and durable evidence\n\n**Status:** source-level patch, offline checks only. Base commit: `68d65e25f647652b4b4119495779ea8fb57e4cae`. T",
           "families": [
             "browser"
           ]
@@ -73359,6 +73360,7 @@
         {
           "locator": "line:5-19",
           "sha256": "9ed1e44516829917c5ccd360e095dba708d17a0b10edd587c607aeed305613ef",
+          "excerpt": "## Architecture\n\n```\nAuthenticated workspace/principal + admitted task\n  -> sealed SYN browser Cog (observe, act, pick, capture)\n  -> ExecutionCogRuntime / exis",
           "families": [
             "browser"
           ]
@@ -73366,6 +73368,7 @@
         {
           "locator": "line:20-32",
           "sha256": "fcc2f526e5afcc76442a2e21ccbe5815005ea0c6852aeab3f7f72112058bb602",
+          "excerpt": "## Cogs and semantic types\n\n| Cog ref suffix | SYN input type suffix | Effects | Allowed methods |\n|---|---|---|---|\n| `browser-observe-v1` | `browser-observe-r",
           "families": [
             "browser"
           ]
@@ -73373,6 +73376,7 @@
         {
           "locator": "line:33-36",
           "sha256": "7cc22c2c1d26775b3e20c5127f06e928f842825a4247ea417880fd7cf1860dc0",
+          "excerpt": "## Durable evidence\n\nEvery successful browser call stores a JSON observation and a separate JSON manifest with workspace, principal, session, invocation, policy",
           "families": [
             "browser"
           ]
@@ -73380,13 +73384,23 @@
         {
           "locator": "line:37-40",
           "sha256": "01f4ef506c2871522860b2ab7bf862acc905f587207c8248c1a1b0a33e3f8dc9",
+          "excerpt": "## Indeterminate action protection\n\nPrior worker behavior merged preflight rejection and post-click automation exceptions into the same ordinary failed response",
           "families": [
             "browser"
           ]
         },
         {
-          "locator": "line:41-52",
-          "sha256": "3d05fcf8b9078218c904134d05290a037a8e77436d5692669f510cc4299bb88d",
+          "locator": "line:41-53",
+          "sha256": "eee9aca0e3aed5f62d98cab46e0689f02062779df2cd577beb9ab590002bf460",
+          "excerpt": "## Acceptance commands\n\n```bash\nPYTHONPATH=src python3 -m pytest -q tests/unit/test_browser_cogs_s37.py \\\n  tests/unit/test_xpra_browser_control.py tests/unit/t",
+          "families": [
+            "browser"
+          ]
+        },
+        {
+          "locator": "line:54-103",
+          "sha256": "d8894220b036728b69d57b25cc93c4240e6261beb8e96e19ab2d47050186b01e",
+          "excerpt": "## Host-controlled authentication gate recovery\n\nAuthentication is distinct from permission denial, consent, MFA, CAPTCHA and\nunknown gates. Only an explicitly ",
           "families": [
             "browser"
           ]
@@ -98683,7 +98697,7 @@
       },
       {
         "path": ".github/workflows/browser-rendered-acceptance.yml",
-        "sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
+        "sha256": "92e65dba9377989f00cb962bdb35f4821103fd082dc69673112b4fa9ded711ec",
         "name": "Browser rendered worker acceptance",
         "state": "active",
         "scope": [
@@ -98694,7 +98708,8 @@
           "Exercise real pixels, accessibility, picker, input and worker pipes",
           "Require every rendered case and exact image package pins",
           "Retain synthetic rendered-worker evidence, not production browser data",
-          "Retains validated before/after and two cold-start viewport JPEGs from each synthetic profile; all four profiles and five rendered cases remain required."
+          "Retains validated before/after and two cold-start viewport JPEGs from each synthetic profile; all four profiles and five rendered cases remain required.",
+          "Synthetic test-only virtual WebAuthn assertion and login-source ordering; no live authenticator or browser vault qualification"
         ],
         "latest_inspected_run": {
           "id": 41524516835,

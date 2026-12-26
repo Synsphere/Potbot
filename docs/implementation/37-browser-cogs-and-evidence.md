@@ -50,3 +50,54 @@ PYTHONPATH=src python3 -m compileall -q src/potbot
 These source-level tests do not qualify a host. Live gates still required: operator-only Xpra in qualified Bubblewrap + S36 monitoring, exact browser window/source-picker inspection, accessibility role click, screenshot readback through real PostgreSQL/ArtifactStore, cross-workspace rejection, and deterministic failure injection after a click which proves **zero automatic retries**. A content hash is not proof that a screenshot equals the Xpra's damage stream; pixel equivalence requires a real host fixture. Browser internet access remains network-denied until a separately qualified proxy exists.
 
 Future work: controlled external network proxy, durable operator event gallery with scoped image retrieval, browser-session reservations for concurrent agents, richer DOM/source-map inspection and production-host adversarial qualification.
+
+## Host-controlled authentication gate recovery
+
+Authentication is distinct from permission denial, consent, MFA, CAPTCHA and
+unknown gates. Only an explicitly approved login gate allows credential
+discovery. The host issues a short-lived one-use grant binding the authenticated
+workspace/principal, browser session, exact HTTPS origin (not a suffix), approved
+account, task digest and allowed sources. The host controller rechecks the
+current origin and grant before each native operation. The model cannot mint a
+grant or call the login resolver as a Cog.
+
+The fixed source order is:
+
+1. Existing passkeys mediated by the connected browser's official native
+   credential UI or OS authenticator.
+2. The same connected browser's native/password-manager vault, via the
+   approved native autofill/sign-in UI.
+3. The Potbot profile-scoped native OS keystore, using a separately registered
+   opaque account slot hashed over workspace, principal, account and exact
+   origin. No provider API keys or arbitrary credential search are used.
+
+`NativeCredentialManagerBridge` is the metadata-only adapter contract for an
+installed trusted browser-native connector. It requires exact scope on every
+receipt and rejects extra fields, including a credential value. The adapter
+must implement native UI mediation and independent authenticated-account
+readback before returning verified. The isolated Chromium profile does not
+have access to a user's connected browser password manager; without an installed
+native bridge the source is explicitly unsupported, not a claim of inspecting
+the user's actual vault. Potbot's default native lookup checks only a previously
+registered account slot. If a secret exists without a private fill integration,
+it offers host handoff rather than returning or dispatching the password.
+No SQLite database scraping, DPAPI export, credential ID extraction,
+virtual authenticators in production, login brute force or plaintext fallback.
+
+An observed user-presence/biometric prompt pauses. A submitted, denied or
+uncertain outcome cannot trigger automatic password fallback or repeat.
+Only a certified undispatched unavailable result may proceed to another approved
+source. Normal model browser action, capture and observation are blocked while
+a login is pending; trusted host reconciliation must independently verify
+the outcome before resuming. This entrypoint is intentionally not part of the
+public browser Cog schema or the remote Home read-only browser transport.
+Native password-manager connector wiring and real platform-authenticator
+qualification remain separate deployment requirements.
+
+A disposable test-only Chromium virtual authenticator performs actual WebAuthn
+registration and assertion with correct challenge, origin, RP hash, presence/
+verification flags and WebCrypto ECDSA signature verification. The resolver
+chooses the passkey before any password lookup. It does not install virtual
+authenticators or bypass user presence on real browser sessions. Native browser
+vault ordering, scope mismatch, secret-bearing reply rejection, explicit
+abstention and host gating have deterministic contract tests.

@@ -1,0 +1,42 @@
+{
+  "manifest.json": {
+    "raw_sha256": "3582a1b357ba7fbc51c3bdb5ba507f11022b80885f9fe041a65aaaddc3334917",
+    "gzip_sha256": "04a23f8be6489095bd0ce8cde55372cb86489844d2eb3250d2fac1409ea22e3e",
+    "bytes": 37703
+  },
+  "journal.jsonl": {
+    "raw_sha256": "1113d371db21baa8b6413b5286180042fc7ab643f4d7d13980c42a098014b8aa",
+    "gzip_sha256": "a64c9ae6bd8cdce69b8c222d7acb085167dc0064504f30ac5ffef4216c8059fb",
+    "bytes": 188692
+  },
+  "report.json": {
+    "raw_sha256": "2cf16250a52741f00930fce7a36718790ec5e80997ce247575455b54fcdfdd48",
+    "gzip_sha256": "4a2ca3c5fcbf77fb33c277a10b4445b63d993ea76c2cdac73b93157c1a772126",
+    "bytes": 17030
+  },
+  "benchmark_browser_adaptive_workflows.py": {
+    "raw_sha256": "79b9aa639b1da642756d568dbaa93fd76a18dd0a4b9d150502b406f4184ef86a",
+    "gzip_sha256": "ca2b02efc43b94c1ff064d357ed0a0443caaaa180003eb4fbfdb678ec68eca7f",
+    "bytes": 21269
+  },
+  "benchmark_browser_gui.py": {
+    "raw_sha256": "7c15f5d6fd1dcfee30bd64c5de989caca07b9b704a16bbb329649b3bb94b6775",
+    "gzip_sha256": "a5342e2a97a02667cfaaddeaa4c2dd83117016973264a52405756e0ae915064e",
+    "bytes": 13892
+  },
+  "benchmark_browser_gui_cohort.py": {
+    "raw_sha256": "c761f06c8ea2f6823e527048e9de1a0cd5f693277f33e63419bcebe6799a5095",
+    "gzip_sha256": "c20e9adf43deadf6cb898f53f2b897de59a574d074d451b793ae376536cc8d4a",
+    "bytes": 7204
+  },
+  "browser_gui_model_controller.py": {
+    "raw_sha256": "be745e4d0b802999bc966352e172e4bf5f11c977bcae04153ef87f32e676d926",
+    "gzip_sha256": "edb08e75f963bc204d7446afecd45ebecc26879f259aa51861f03d8e2a8b58d3",
+    "bytes": 18230
+  },
+  "screens.json": {
+    "raw_sha256": "35c0e6db046046becd46b4e7b511b430469769b95c47fbf3ecddf5b82c46cdfe",
+    "gzip_sha256": "b7ae98b57c214fa93b0ce1837c22eafac16512c300e1d6972c4420921a0342b3",
+    "bytes": 14930
+  }
+}

@@ -219,12 +219,12 @@
     },
     {
       "path": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "sha256": "e71c3ae942327cbf531b674172cad2431822c8d76a16f34d3f033437d140bb9d",
-      "bytes": 8007,
+      "sha256": "281a55d5cc881b5243aee268e2554f8fd98b0da168ebf002f6bd66bcf4ae1555",
+      "bytes": 8884,
       "kind": "narrative_text",
-      "text_sha256": "e71c3ae942327cbf531b674172cad2431822c8d76a16f34d3f033437d140bb9d",
-      "characters": 8007,
-      "lines": 61,
+      "text_sha256": "281a55d5cc881b5243aee268e2554f8fd98b0da168ebf002f6bd66bcf4ae1555",
+      "characters": 8884,
+      "lines": 65,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -1171,12 +1171,12 @@
     },
     {
       "path": "docs/implementation/37-browser-cogs-and-evidence.md",
-      "sha256": "d4bffb513fb083a8a3354838410bc31f1f1495fb1bb00b8b436d5a1b356a7414",
-      "bytes": 5450,
+      "sha256": "59123acca31355ce484a5d192e3401e3773d4695fedd9c2ad274df6bf50f6c08",
+      "bytes": 8594,
       "kind": "narrative_text",
-      "text_sha256": "d4bffb513fb083a8a3354838410bc31f1f1495fb1bb00b8b436d5a1b356a7414",
-      "characters": 5448,
-      "lines": 52,
+      "text_sha256": "59123acca31355ce484a5d192e3401e3773d4695fedd9c2ad274df6bf50f6c08",
+      "characters": 8592,
+      "lines": 103,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37943,12 +37943,12 @@
     },
     {
       "path": ".github/workflows/browser-rendered-acceptance.yml",
-      "sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
-      "bytes": 6110,
+      "sha256": "92e65dba9377989f00cb962bdb35f4821103fd082dc69673112b4fa9ded711ec",
+      "bytes": 7232,
       "kind": "narrative_text",
-      "text_sha256": "fedda866f9df1181d97155f12f6880e74d8bcc68fd683fbe3261c97338b6feee",
-      "characters": 6110,
-      "lines": 137,
+      "text_sha256": "92e65dba9377989f00cb962bdb35f4821103fd082dc69673112b4fa9ded711ec",
+      "characters": 7232,
+      "lines": 155,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38522,7 +38522,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "99c9daf670e4ab547e9d297750728a07b9bf2f6a05f7c61ff13982496bc808fa",
+  "review_sha256": "48e9b0b2e55e26005bcab36ce6b2aaf33eb7f979b7675a9210e038a26a2f1040",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112542,8 +112542,8 @@
     },
     {
       "source": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "locator": "line:57-61",
-      "sha256": "1035c3c654e2d189c74be0b2d201fca83f6ee43c3262c2fdbea075f9a9571f87",
+      "locator": "line:57-65",
+      "sha256": "b2a6f985ec581aa6e4c825108f82d73e7419ec864251b510d56c58883fbe3903",
       "excerpt": "## Actual rendered Cog/controller acceptance\n\nThe opt-in `tests/integration/test_browser_rendered_cog.py` now connects the real sealed Cog registry, controller ",
       "review_families": [
         "evaluation",
@@ -116951,9 +116951,18 @@
     },
     {
       "source": "docs/implementation/37-browser-cogs-and-evidence.md",
-      "locator": "line:41-52",
-      "sha256": "3d05fcf8b9078218c904134d05290a037a8e77436d5692669f510cc4299bb88d",
+      "locator": "line:41-53",
+      "sha256": "eee9aca0e3aed5f62d98cab46e0689f02062779df2cd577beb9ab590002bf460",
       "excerpt": "## Acceptance commands\n\n```bash\nPYTHONPATH=src python3 -m pytest -q tests/unit/test_browser_cogs_s37.py \\\n  tests/unit/test_xpra_browser_control.py tests/unit/t",
+      "review_families": [
+        "browser"
+      ]
+    },
+    {
+      "source": "docs/implementation/37-browser-cogs-and-evidence.md",
+      "locator": "line:54-103",
+      "sha256": "d8894220b036728b69d57b25cc93c4240e6261beb8e96e19ab2d47050186b01e",
+      "excerpt": "## Host-controlled authentication gate recovery\n\nAuthentication is distinct from permission denial, consent, MFA, CAPTCHA and\nunknown gates. Only an explicitly ",
       "review_families": [
         "browser"
       ]
