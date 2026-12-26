@@ -163,3 +163,13 @@ confirming the real WSL mount preflight, the audited flag forwarding, and
 denial of an unmonitored scoped launch. The registered live test agent
 is retained for a new explicitly admitted attempt; no prior operation
 or credential submission is replayed.
+
+### Repeat private sign-in preparation after expiration
+
+A completed application remains in the operator's historical inventory. Its
+private display is retired once for that application, even when the same agent
+later receives a new display. A reservation that is still unwinding may retry
+its own cleanup but never stop a replacement display. An unresolved prior
+application prevents replacement admission. Audit failures remain indeterminate;
+use the existing stopped-WSL recovery with independent quiescence evidence,
+never replay the original request.

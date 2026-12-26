@@ -376,6 +376,10 @@ class _App:
         self.audit: Any = None
         self.audit_complete: bool | None = None
         self.agent_id: UUID | None = None
+        # Display retirement is per application generation, not per agent ID.
+        # Historical apps stay in inventory after a fresh display is admitted.
+        self.agent_display_retired = False
+        self.agent_cleanup_complete = False
         self.approved_gateway: Any = None
         self.authenticated_transport: Any = None
 
@@ -600,7 +604,7 @@ class XpraApplicationSupervisor:
 
     def _retire_agent_display(self, app: _App) -> None:
         """Retire only after the application process is demonstrably stopped."""
-        if app.agent_id is None or self.agent_displays is None:
+        if app.agent_id is None or self.agent_displays is None or app.agent_cleanup_complete:
             return
         if app.process.poll() is None:
             app.indeterminate = True
@@ -614,9 +618,23 @@ class XpraApplicationSupervisor:
             app.indeterminate = True
             return
         try:
-            self.agent_displays.retire(app.agent_id, process_stopped=True)
+            if not app.agent_display_retired:
+                # An old stopped app must never retire a replacement display.
+                # The supervisor lock serializes admission and retirement.
+                if any(
+                    other is not app
+                    and other.agent_id == app.agent_id
+                    and other.process.poll() is None
+                    for other in self._apps.values()
+                ):
+                    raise StateMismatchError("replacement agent display is still live")
+                self.agent_displays.retire(app.agent_id, process_stopped=True)
+                # Record this before clearing the reservation: a delayed
+                # in-flight command can prevent reservation retirement.
+                app.agent_display_retired = True
             if self.browser_leases is not None:
                 self.browser_leases.retired(app.id, process_stopped=True)
+            app.agent_cleanup_complete = True
         except Exception:
             app.indeterminate = True  # operator reconciliation required
 
@@ -883,9 +901,11 @@ class XpraApplicationSupervisor:
                 if previous.agent_id is not None and previous.process.poll() is not None:
                     self._retire_agent_display(previous)
             if agent_id is not None and any(
-                a.agent_id == agent_id and a.process.poll() is None for a in self._apps.values()
+                a.agent_id == agent_id
+                and (a.process.poll() is None or not a.agent_cleanup_complete)
+                for a in self._apps.values()
             ):
-                raise StateMismatchError("agent already has a live private browser")
+                raise StateMismatchError("agent has a live or unreconciled private browser")
             if sum(a.process.poll() is None for a in self._apps.values()) >= self.max_apps:
                 raise StateMismatchError("workspace application capacity reached")
             first = self._guard is None
@@ -1070,7 +1090,9 @@ class XpraApplicationSupervisor:
                     retired = [
                         key
                         for key, old in self._apps.items()
-                        if key not in self._group_ids and old.process.poll() is not None
+                        if key not in self._group_ids
+                        and old.process.poll() is not None
+                        and (old.agent_id is None or old.agent_cleanup_complete)
                     ]
                     for key in retired[: len(self._apps) - 200]:
                         del self._apps[key]

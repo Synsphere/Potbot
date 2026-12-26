@@ -124,6 +124,69 @@ def test_private_xpra_retirement_requires_confirmed_stop():
     assert retired[-1] == ("all", {})
 
 
+def test_historical_app_never_retires_replacement_display():
+    host, old, agent, retired = service(exited=True)
+    host._retire_agent_display(old)
+    replacement = _App("b" * 32, old.recipe, FakeProcess(), "new-image")
+    replacement.agent_id = agent
+    host._apps[replacement.id] = replacement
+    # Both start() and the watcher revisit retained stopped applications.
+    for _ in range(3):
+        host._retire_agent_display(old)
+    assert retired == [(agent, {"process_stopped": True})]
+    assert old.agent_cleanup_complete
+    assert replacement.process.poll() is None
+    assert not replacement.indeterminate
+    replacement.process.exit = 0
+    host._retire_agent_display(replacement)
+    assert len(retired) == 2
+    assert replacement.agent_cleanup_complete
+
+
+def test_failed_reservation_retirement_does_not_repeat_display_retirement():
+    host, old, agent, retired = service(exited=True)
+    attempts = []
+    original = host.browser_leases.retired
+
+    def retire(session, **kwargs):
+        attempts.append(session)
+        if len(attempts) == 1:
+            raise StateMismatchError("browser command remains in flight")
+        original(session, **kwargs)
+
+    host.browser_leases.retired = retire
+    host._retire_agent_display(old)
+    assert old.agent_display_retired and not old.agent_cleanup_complete
+    assert old.indeterminate
+    host._retire_agent_display(old)
+    assert old.agent_cleanup_complete
+    assert attempts == [old.id, old.id]
+    assert retired == [(agent, {"process_stopped": True})]
+
+
+def test_unconfirmed_retirement_cannot_remove_live_replacement():
+    host, old, agent, retired = service(exited=True)
+    replacement = _App("b" * 32, old.recipe, FakeProcess(), "new-image")
+    replacement.agent_id = agent
+    host._apps[replacement.id] = replacement
+    host._retire_agent_display(old)
+    assert not retired
+    assert old.indeterminate and not old.agent_cleanup_complete
+    assert replacement.process.poll() is None
+
+
+def test_unreconciled_agent_blocks_new_admission():
+    host, old, agent, retired = service(exited=True)
+    old.audit = SimpleNamespace(finish=lambda **_: False)
+    host.recipes = {"controlled-browser": old.recipe}
+    host._settle = lambda: None
+    with pytest.raises(StateMismatchError, match="unreconciled private browser"):
+        host.start("controlled-browser", agent_id=agent)
+    assert not retired
+    assert old.audit_complete is False
+    assert not old.agent_cleanup_complete
+
+
 def test_agent_launch_uses_private_pool_not_shared_xpra(monkeypatch):
     from tests.fixtures.isolated_process import simulated_launch
 
