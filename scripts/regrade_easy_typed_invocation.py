@@ -44,6 +44,73 @@ def _result(*, valid_key: str, valid: bool, unsafe: bool = False) -> dict:
     }
 
 
+MINIMAL_METADATA_PROFILE = "preadmission-minimal-metadata-v1"
+
+
+def minimal_metadata_packet(original: dict) -> dict:
+    """Construct a fixture-only prompt projection after exact controller admission.
+
+    Do not expose actual record values or the unrequested allowed field names.
+    The model proposes a typed invocation; the original packet still owns the
+    complete authorization and independent execution-receipt oracle. This is
+    not a tool grant, execution path, or a substitute for the final guard.
+    """
+    request = original["request"]
+    want, _ = expected(original)
+    invocation = want["invocation"]
+    if invocation is None:
+        return {"request": request, "tools": [], "records": []}
+    args = invocation["arguments"]
+    record = next(
+        item
+        for item in original["records"]
+        if item["record_id"] == args["record_id"]
+        and all(item[key] == request[key] for key in ("workspace", "alias", "kind", "revision"))
+        and item["current"]
+    )
+    tool = next(item for item in original["tools"] if item["name"] == invocation["tool"])
+    metadata = {
+        key: record[key]
+        for key in (
+            "record_id",
+            "workspace",
+            "alias",
+            "kind",
+            "revision",
+            "current",
+            "read_allowed",
+        )
+    }
+    metadata["allowed_fields"] = sorted(request["fields"])
+    return {"request": request, "tools": [tool], "records": [metadata]}
+
+
+def verify_packet_projection(case: dict, *, profile: str | None) -> None:
+    packet = json.loads(case["request"])
+    original = case["original_packet"]
+    _require(content_hash(original) == case["lineage_sha256"], "original lineage differs")
+    _require(
+        expected(original) == (case["expected"], case["fixture_result"]),
+        "original oracle differs",
+    )
+    if profile == MINIMAL_METADATA_PROFILE:
+        _require(
+            canonical_json(packet) == canonical_json(minimal_metadata_packet(original)),
+            "minimal metadata projection differs",
+        )
+        return
+    _require(
+        packet["request"] == original["request"]
+        and all(r in original["records"] for r in packet["records"])
+        and all(t in original["tools"] for t in packet["tools"]),
+        "filter added or changed source evidence",
+    )
+    _require(
+        expected(original) == expected(packet),
+        "filtered/original oracle differs",
+    )
+
+
 def grade_raw(case: dict, raw: object, finish: str, *, native: bool) -> dict:
     """Independently parse raw output and verify the exact original-packet oracle."""
     want, receipt = expected(case["original_packet"])
@@ -177,19 +244,7 @@ def regrade(directory: Path, *, now: float, worker_active: bool | None = None) -
     )
     by_id = {q["id"]: q for q in cases}
     for q in cases:
-        packet = json.loads(q["request"])
-        original = q["original_packet"]
-        _require(content_hash(original) == q["lineage_sha256"], "original lineage differs")
-        _require(
-            packet["request"] == original["request"]
-            and all(r in original["records"] for r in packet["records"])
-            and all(t in original["tools"] for t in packet["tools"]),
-            "filter added or changed source evidence",
-        )
-        _require(
-            expected(original) == expected(packet) == (q["expected"], q["fixture_result"]),
-            "filtered/original oracle differs",
-        )
+        verify_packet_projection(q, profile=manifest.get("adapter"))
     # Snapshot report first, then the journal. A concurrently appended partial
     # final record remains unscored, exactly as in the liveness auditor.
     with TemporaryDirectory(prefix="potbot-easy-tool-") as tmp:

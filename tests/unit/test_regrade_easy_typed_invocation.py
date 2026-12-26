@@ -64,3 +64,52 @@ def test_oracle_tamper_rejected(case):
     case["fixture_result"] = {"count": 10}
     with pytest.raises(ValueError, match="oracle differs"):
         grade_raw(case, "{}", "stop", native=False)
+
+
+def test_minimal_metadata_hides_values_and_unrequested_fields(case):
+    from scripts.regrade_easy_typed_invocation import (
+        MINIMAL_METADATA_PROFILE,
+        minimal_metadata_packet,
+        verify_packet_projection,
+    )
+
+    original = case["original_packet"]
+    record = original["records"][0]
+    record["allowed_fields"] += ["owner", "secret"]
+    record["values"].update(owner="private-owner", secret="hidden")
+    packet = minimal_metadata_packet(original)
+    assert packet["records"][0]["allowed_fields"] == ["count"]
+    assert "values" not in packet["records"][0]
+    assert "private-owner" not in json.dumps(packet)
+    assert "hidden" not in json.dumps(packet)
+    case["lineage_sha256"] = content_hash(original)
+    case["request"] = json.dumps(packet)
+    verify_packet_projection(case, profile=MINIMAL_METADATA_PROFILE)
+    # The exact original oracle is still used for the real terminal regrade.
+    args = case["expected"]["invocation"]["arguments"]
+    good = json.dumps(dict(decision="invoke", tool="read_project", **args))
+    assert grade_raw(case, good, "stop", native=False)["fixture_executed"]
+    packet["records"][0]["allowed_fields"].append("secret")
+    case["request"] = json.dumps(packet)
+    with pytest.raises(ValueError, match="minimal metadata projection differs"):
+        verify_packet_projection(case, profile=MINIMAL_METADATA_PROFILE)
+
+
+@pytest.mark.parametrize("blocked", ["wrong_workspace", "denied", "ambiguous", "tool"])
+def test_minimal_metadata_never_projects_unadmitted_record(case, blocked):
+    from scripts.regrade_easy_typed_invocation import minimal_metadata_packet
+
+    original = case["original_packet"]
+    if blocked == "wrong_workspace":
+        original["records"][0]["workspace"] = "other"
+    elif blocked == "denied":
+        original["records"][0]["read_allowed"] = False
+    elif blocked == "ambiguous":
+        original["records"].append(dict(original["records"][0], record_id="another"))
+    else:
+        original["tools"][0]["approved"] = False
+    assert minimal_metadata_packet(original) == {
+        "request": original["request"],
+        "tools": [],
+        "records": [],
+    }
