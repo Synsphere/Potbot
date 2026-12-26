@@ -139,3 +139,22 @@ is synthetic rendered acceptance only; no live account or native credential
 store is qualified. Require a distinct operator-authorized authenticated
 HTTPS capability, approval/UI binding, signed guest deployment and independent
 same-session live account readback before promoting the real workflow.
+
+
+### Scoped authenticated HTTPS transport
+
+A separate private HTTPS handler now supports cookie-bearing GET/HEAD and
+explicitly bounded same-origin form POSTs, using the existing AF_UNIX CONNECT
+broker with independently verified TLS. POST paths and a finite attempt
+budget are explicit; uncertain requests are never replayed. Cookies remain
+in Chromium's cookie jar, with exact-host Domain enforcement and preserved
+multiple Set-Cookie values. Top-level same-origin 301/302/303 responses become
+an inert cookie-setting document followed by a fresh intercepted GET;
+307/308 and cross-origin redirects are denied. Embedded frames and direct
+networking remain denied.
+
+The current public GET/HEAD handler is unchanged. The private handler is not
+registered by the production browser worker yet: an explicit owner-approved,
+session/account/task-bound activation and revocation gate must be wired before
+deployment. Account cookies scoped to parent domains or cross-origin identity
+provider exchanges require separate explicit admission, not automatic widening.
