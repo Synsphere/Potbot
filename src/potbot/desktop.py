@@ -107,11 +107,10 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
             "The native desktop requires the locked PySide6-Essentials runtime."
         ) from error
 
-    from potbot.desktop_approval_notification import create_review_listener
-
     from potbot.api.native_applications import create_applications_widget
     from potbot.api.native_history import create_history_widget
     from potbot.api.native_operations_qt import create_operations_widget
+    from potbot.desktop_approval_notification import create_review_listener
     from potbot.desktop_approvals import create_approvals_widget
     from potbot.desktop_checked_research import create_checked_research_widget
     from potbot.desktop_coding import create_coding_widget
@@ -237,6 +236,8 @@ def _run_desktop(lease: InstanceLease, interrupt: _DesktopInterrupt) -> int:
                 QApplication.alert(self, 0)
                 if self.isMinimized():
                     self.showNormal()
+                elif not self.isVisible():
+                    self.show()
                 self.raise_()
                 self.activateWindow()
 

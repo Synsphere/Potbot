@@ -304,14 +304,19 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 if len(eligible) == 1 and self.viewer is None:
                     self.rows.setCurrentIndex(self.rows.findData(eligible[0].id))
                     QTimer.singleShot(
-                        0, lambda: self.confirm("approve") if self.approve.isEnabled() else None
+                        0,
+                        lambda: (
+                            self.confirm("approve", notification=True)
+                            if self.approve.isEnabled()
+                            else None
+                        ),
                     )
                 elif len(eligible) > 1:
                     self.status.setText(
                         "Multiple approvals pending; select the exact request to review."
                     )
 
-        def confirm(self, action: str) -> None:
+        def confirm(self, action: str, *, notification: bool = False) -> None:
             row, inbox = self.selected(), self.inbox
             if (
                 row is None
@@ -344,6 +349,8 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             self.reviewing = True
             try:
                 box = QMessageBox(self)
+                if notification:
+                    box.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
                 box.setTextFormat(Qt.TextFormat.PlainText)
                 box.setWindowTitle("Confirm exact Potbot approval")
                 label = (
@@ -356,6 +363,11 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
                 )
                 box.setDefaultButton(QMessageBox.StandardButton.No)
+                if notification:
+                    box.setWindowModality(Qt.WindowModality.ApplicationModal)
+                    box.show()
+                    box.raise_()
+                    box.activateWindow()
                 if box.exec() != QMessageBox.StandardButton.Yes:
                     return
             finally:

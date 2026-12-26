@@ -198,3 +198,9 @@ Qt socket. The fixed request carries no authorization. Potbot refreshes the
 inbox and, when exactly one request is pending, shows that decision's native
 confirmation. Multiple requests require selection. Closing or refusing the
 confirmation never mints an approval or view ticket.
+
+The tray first delivers a focus-only native review request as soon as a new
+notice is observed. This makes the actual Potbot confirmation the notification,
+rather than relying on a Windows toast activation. The tray's separate review
+button is only a fallback when native delivery is unavailable. The native
+confirmation stays foreground while awaiting an explicit owner decision.
