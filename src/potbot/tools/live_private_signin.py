@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import threading
 import time
 from collections.abc import Callable
@@ -96,20 +97,25 @@ class LivePrivateSignInPreparation:
             self._used.add(request.hex)
         gateway = None
         session = None
+        phase = "agent-enrollment"
         try:
             if create:
                 self.enroll_agent(self.apps, agent, request)
                 self.apps.agent_displays._agent(agent)
+            phase = "read-only-broker"
             gateway = self.gateway_factory(origin.removeprefix("https://"), request.hex)
             gateway.start()
+            phase = "private-browser-launch"
             launched = self.apps.start(
                 "controlled-browser", agent_id=agent, approved_gateway=gateway
             )
             session = launched["id"]
             if launched.get("state") != "running":
                 raise StateMismatchError("private browser did not start")
+            phase = "agent-browser-reservation"
             reservation = self.apps.agent_browser_reservation(agent, session, ttl_seconds=300)
             token = reservation["token"]
+            phase = "public-read-only-navigation"
             raw = self.apps.browser_command(
                 session, {"op": "navigate", "url": url}, lease_token=token, actor_agent_id=agent
             )
@@ -123,6 +129,7 @@ class LivePrivateSignInPreparation:
                 session, token, owner_kind="agent", owner_id=agent
             ) as lease:
                 self.apps.browser_leases.require_inflight(lease)
+            phase = "private-signin-request"
             control = BrowserControlService(
                 actor=WorkspaceContext(self.apps.workspace_id, self.apps.principal_id),
                 apps=self.apps,
@@ -142,7 +149,12 @@ class LivePrivateSignInPreparation:
                 read_after=command["readAfterSignIn"],
             )
             return result
-        except BaseException:
+        except BaseException as error:
+            logging.getLogger(__name__).warning(
+                "Private sign-in preparation failed: phase=%s exception=%s",
+                phase,
+                type(error).__name__,
+            )
             if session is not None:
                 try:
                     self.apps.fence_browser(session)

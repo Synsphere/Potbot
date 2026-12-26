@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import secrets
@@ -918,6 +919,7 @@ class XpraApplicationSupervisor:
             audit = None
             browser_control: BrowserControlChannel | None = None
             session_id = uuid4()
+            phase = "launch-admission"
             try:
                 controlled_browser = kind == "controlled-browser"
                 if controlled_browser:
@@ -930,10 +932,12 @@ class XpraApplicationSupervisor:
                     startup_deadline = time.monotonic() + MAX_STARTUP_SECONDS
                 if agent_id is not None:
                     assert self.agent_displays is not None
+                    phase = "private-agent-mount-admission"
                     launch = self.agent_displays.prepare(
                         agent_id,
                         argv=self.recipes[kind].argv,
                         status_fd=write_fd,
+                        scoped_worker=getattr(self.backend, "scoped_worker", False) is True,
                         **(
                             {"gateway_override": approved_gateway}
                             if approved_gateway is not None
@@ -956,6 +960,7 @@ class XpraApplicationSupervisor:
                         and getattr(self.backend, "browser_gateway", None) is not None
                         else self.backend.prepare(argv=self.recipes[kind].argv, status_fd=write_fd)
                     )
+                phase = "qualified-launch-contract"
                 require_isolated_launch(launch, self.recipes[kind].argv, write_fd, shared=True)
                 expanded_browser_memory = (
                     controlled_browser and getattr(self.backend, "scoped_worker", False) is True
@@ -970,6 +975,7 @@ class XpraApplicationSupervisor:
                     launch = browser_virtual_launch(launch, self.recipes[kind].argv)
                 argv = launch.argv
                 launch_fds = launch.pass_fds
+                phase = "gui-audit-admission"
                 if self.gui_audit_factory is not None:
                     if agent_id is not None:
                         assert self.agent_displays is not None
@@ -989,6 +995,7 @@ class XpraApplicationSupervisor:
                     # Transfer the sandbox status FD through the scoped monitor.
                     argv = audit.command(argv, pass_fds=launch_fds)
                     launch_fds = (*launch_fds, *audit.launch_fds)
+                phase = "process-dispatch"
                 process = self.popen(
                     argv,
                     stdin=subprocess.PIPE if controlled_browser else subprocess.DEVNULL,
@@ -1068,7 +1075,12 @@ class XpraApplicationSupervisor:
                     for key in retired[: len(self._apps) - 200]:
                         del self._apps[key]
                 return app.view().document()
-            except BaseException:
+            except BaseException as error:
+                logging.getLogger(__name__).warning(
+                    "Xpra application admission failed: phase=%s exception=%s",
+                    phase,
+                    type(error).__name__,
+                )
                 if process is not None:
                     # A child that exited during admission may already have
                     # mutated the home. Preserve an uncertain receipt even if

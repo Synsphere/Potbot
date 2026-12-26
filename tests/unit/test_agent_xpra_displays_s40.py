@@ -277,3 +277,53 @@ def test_supervisor_adapter_rejects_foreign_agent_and_mount_overrides(tmp_path: 
     ):
         with pytest.raises(ScopeDeniedError):
             backend.prepare(**{**options, **mutation})
+
+
+def test_scoped_agent_browser_requires_audited_launcher_and_forwards_flag(tmp_path):
+    from potbot.tools.browser_memory_limits import controlled_browser_recipe
+
+    pool = object.__new__(AgentXpraDisplayPool)
+    argv = (
+        "/opt/potbot/browser/bin/python",
+        "/opt/potbot/browser_worker.py",
+        "--engine",
+        "playwright",
+    )
+    assert controlled_browser_recipe(argv)
+    pool.gui_audit_factory = None
+    with pytest.raises(ScopeDeniedError, match="not audited"):
+        pool.prepare(uuid4(), argv=argv, status_fd=7, scoped_worker=True)
+    pool.gui_audit_factory = SimpleNamespace(config=SimpleNamespace(scoped_launcher=object()))
+    home = tmp_path / "home"
+    home.mkdir()
+    root = tmp_path / "operator"
+    root.mkdir(mode=0o700)
+    cookie = root / "Xauthority"
+    cookie.write_bytes(b"cookie")
+    cookie.chmod(0o600)
+    sock = socket.socket(socket.AF_UNIX)
+    sock.bind(str(root / "X500"))
+    pool.runtime = SimpleNamespace(home=home, model_staging=None, ai_config_dir=None)
+    pool.workspace_id, pool.browser_gateway = uuid4(), None
+    pool.root = root
+    pool._agent = lambda _: SimpleNamespace(directory="agent", uid=420, gid=69)
+    pool.acquire = lambda _: SimpleNamespace(
+        server=SimpleNamespace(
+            socket_path=root / "X500", auth_file=cookie, environment=lambda: {"DISPLAY": ":500"}
+        ),
+        display=":500",
+    )
+    seen = []
+
+    class Backend:
+        def prepare(self, **kwargs):
+            seen.append(kwargs["scoped_worker"])
+            raise StateMismatchError("fixture admission stop")
+
+    pool.backend = Backend()
+    try:
+        with pytest.raises(StateMismatchError, match="fixture admission stop"):
+            pool.prepare(uuid4(), argv=argv, status_fd=7, scoped_worker=True)
+        assert seen == [True]
+    finally:
+        sock.close()

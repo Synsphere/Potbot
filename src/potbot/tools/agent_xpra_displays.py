@@ -241,6 +241,7 @@ class AgentXpraDisplayPool:
         max_file_bytes: int = 128 * 1024**2,
         max_open_files: int = 256,
         gateway_override: Any = None,
+        scoped_worker: bool = False,
     ) -> IsolationLaunch:
         """Construct bwrap argv with no access to the shared /home or X cookie.
 
@@ -259,6 +260,17 @@ class AgentXpraDisplayPool:
             or not 32 <= max_open_files <= 256
         ):
             raise ScopeDeniedError("agent browser limits must not exceed the approved envelope")
+        if type(scoped_worker) is not bool:
+            raise ScopeDeniedError("agent scoped launch flag invalid")
+        if scoped_worker:
+            from potbot.tools.browser_memory_limits import controlled_browser_recipe
+
+            factory = getattr(self, "gui_audit_factory", None)
+            if (
+                not controlled_browser_recipe(argv)
+                or getattr(getattr(factory, "config", None), "scoped_launcher", None) is None
+            ):
+                raise ScopeDeniedError("agent browser scoped launcher is not audited")
         if gateway_override is not None:
             from potbot.tools.approved_browser_gateway import ApprovedBrowserGateway
 
@@ -296,6 +308,7 @@ class AgentXpraDisplayPool:
             cpu_seconds=cpu_seconds,
             max_file_bytes=max_file_bytes,
             max_open_files=max_open_files,
+            scoped_worker=scoped_worker,
         )
         from potbot.tools.browser_local_ipc import (
             BROWSER_PRIVATE_DIRS,

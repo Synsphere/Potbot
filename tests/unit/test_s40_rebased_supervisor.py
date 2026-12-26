@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
+
 from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_session_leases import BrowserSessionCoordinator
 from potbot.tools.xpra_app_sessions import AppRecipe, XpraApplicationSupervisor, _App
@@ -405,3 +406,31 @@ def test_private_operator_input_never_uses_syn_route_or_ordinary_api(tmp_path):
     host.close_private_agent_stream(app.id, handoff, viewer)
     with pytest.raises(ScopeDeniedError):
         host.private_operator_browser_input(agent, app.id, viewer, event, **kwargs)
+
+
+def test_managed_agent_launch_passes_scoped_worker_flag_before_dispatch(monkeypatch, caplog):
+    host, app, agent, _ = service(exited=True)
+    host._apps = {}
+    host._group_ids = set()
+    host.max_apps = 4
+    host._settle = lambda: None
+    host.backend = SimpleNamespace(
+        server=SimpleNamespace(environment=lambda: {"DISPLAY": ":410"}),
+        runtime=SimpleNamespace(image_digest="a" * 64),
+        scoped_worker=True,
+    )
+    host.recipes = {"controlled-browser": app.recipe}
+    called = []
+
+    def prepare(agent_id, **kwargs):
+        called.append(kwargs)
+        assert agent_id == agent
+        raise StateMismatchError("fixture pre-dispatch stop")
+
+    host.agent_displays.prepare = prepare
+    host.popen = lambda *args, **kwargs: pytest.fail("must not dispatch")
+    with pytest.raises(StateMismatchError, match="fixture pre-dispatch stop"):
+        host.start("controlled-browser", agent_id=agent)
+    assert called[0]["scoped_worker"] is True
+    assert "private-agent-mount-admission" in caplog.text
+    assert "fixture pre-dispatch stop" not in caplog.text

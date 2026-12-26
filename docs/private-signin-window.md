@@ -137,3 +137,29 @@ Validation: 27 Windows-compatible tests, an actual isolated Linux
 fixture checking nine canonical hashes, rejection of nonempty recovery,
 exact empty reconciliation and new agent-home provisioning. Provider
 authentication is still unverified.
+
+## Audited private agent browser launch
+
+The live Dragon attempt on 6853d5e verified all nine installed skeleton
+hashes, completed real agent-home provisioning and context registration,
+and started private Xpra display :411. The private browser preparation
+then returned 409 before a Chromium session was registered. The private
+Xpra log recorded readiness and retirement. The installed WSL preflight
+was independently exercised: with scoped_worker=False it denied Windows
+shared filesystem visibility; with scoped_worker=True the same host
+preflight passed. The agent display path had omitted this flag even
+though the outer supervisor uses the installed audited scoped launcher.
+
+The flag is now propagated only from that supervisor. The pool refuses
+it without an audited scoped-launcher configuration and the exact
+controlled-browser recipe. Existing process supervision and physical
+memory cgroup requirements remain in force. The unscoped generic agent
+backend retains its existing denial. Startup failure diagnostics emit
+only fixed phase codes and exception class, not input, credentials, URL
+parameters, raw exception details, or browser content.
+
+Validation: 23 focused Windows regressions and an actual Linux fixture
+confirming the real WSL mount preflight, the audited flag forwarding, and
+denial of an unmonitored scoped launch. The registered live test agent
+is retained for a new explicitly admitted attempt; no prior operation
+or credential submission is replayed.
