@@ -62,6 +62,10 @@ RUN python3 -m venv --copies /opt/potbot/browser \
          playwright==1.64.1 patchright==1.64.2 playwright-stealth==2.0.3
 COPY src/potbot/tools/xpra_browser_worker.py /opt/potbot/browser_worker.py
 COPY src/potbot/tools/browser_https_routes.py /opt/potbot/browser_https_routes.py
+# Standalone owner runtime: no agent recipe is enabled by this image content.
+COPY src/potbot/tools/native_owner_browser_worker.py /opt/potbot/native_owner_browser_worker.py
+COPY src/potbot/tools/native_owner_browser.py src/potbot/tools/connect_policy.py /opt/potbot/potbot/tools/
+COPY src/potbot/domain/errors.py /opt/potbot/potbot/domain/
 COPY sandbox/clients/context_client.py /opt/potbot/context_client.py
 # Diagnostic worker: exercised only by explicit host qualification.
 COPY sandbox/qualification/worker_probe.py /usr/local/libexec/potbot-worker-probe

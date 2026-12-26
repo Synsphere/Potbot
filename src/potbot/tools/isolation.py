@@ -113,6 +113,7 @@ def _seccomp_fd(
     private_browser_unix: bool = False,
     private_syn_unix: bool = False,
     private_model_ipc: bool = False,
+    private_owner_browser_ipc: bool = False,
 ) -> int:
     """Default deny with optional explicit, namespace-confined X11 AF_UNIX IPC.
 
@@ -124,6 +125,8 @@ def _seccomp_fd(
     its own private network namespace and a filesystem without host sockets;
     Unix/TCP streams and namespace-local route-query netlink are admitted by
     that explicit profile. No network capabilities or external routes are granted.
+    The standalone owner browser has a distinct opt-in profile intended only
+    for an independently qualified private namespace and opaque CONNECT proxy.
     """
     if (
         sum(
@@ -133,6 +136,7 @@ def _seccomp_fd(
                 private_browser_unix,
                 private_syn_unix,
                 private_model_ipc,
+                private_owner_browser_ipc,
             )
         )
         > 1
@@ -166,6 +170,8 @@ def _seccomp_fd(
     try:
         for name in _DENIED_SYSCALLS:
             if private_model_ipc and name in _PRIVATE_IPC_SYSCALLS:
+                continue
+            if private_owner_browser_ipc and name in _PRIVATE_IPC_SYSCALLS:
                 continue
             if private_syn_unix and name in _PRIVATE_IPC_SYSCALLS:
                 continue
@@ -245,6 +251,67 @@ def _seccomp_fd(
                         != 0
                     ):
                         raise CapabilityUnavailableError("debugger IPC rule compilation failed")
+        if private_owner_browser_ipc:
+            # This profile is not an admission by itself. The owner launch
+            # must prove a fresh loopback-only netns, no inherited host
+            # network FDs, restricted mounts and zero capabilities. Permit
+            # only native AF_UNIX browser IPC, TCP streams and local
+            # NETLINK_ROUTE queries; no UDP, raw Internet sockets, packet
+            # sockets or arbitrary socket families.
+            def owner_one(comparison: _ArgumentComparison) -> tuple[_ArgumentComparison, ...]:
+                return (comparison,)
+
+            owner_rules: list[tuple[_ArgumentComparison, ...]] = [
+                owner_one(_ArgumentComparison(0, 2, 1, 0)),
+                owner_one(_ArgumentComparison(0, 6, 16, 0)),
+                *(
+                    owner_one(_ArgumentComparison(0, 4, family, 0))
+                    for family in (*range(3, 10), *range(11, 16))
+                ),
+            ]
+            for family in (2, 10):
+                owner_rules.extend(
+                    (_ArgumentComparison(0, 4, family, 0), _ArgumentComparison(1, 7, 15, kind))
+                    for kind in range(16)
+                    if kind != 1
+                )
+                owner_rules.extend(
+                    [
+                        (_ArgumentComparison(0, 4, family, 0), _ArgumentComparison(2, 6, 6, 0)),
+                        *(
+                            (
+                                _ArgumentComparison(0, 4, family, 0),
+                                _ArgumentComparison(2, 4, protocol, 0),
+                            )
+                            for protocol in range(1, 6)
+                        ),
+                    ]
+                )
+            owner_rules.extend(
+                (_ArgumentComparison(0, 4, 16, 0), _ArgumentComparison(1, 7, 15, kind))
+                for kind in range(16)
+                if kind not in (2, 3)
+            )
+            owner_rules.append((_ArgumentComparison(0, 4, 16, 0), _ArgumentComparison(2, 1, 0, 0)))
+            owner_pair_rules = [owner_one(_ArgumentComparison(0, 1, 1, 0))]
+            for syscall, owner_rule_set in (
+                (b"socket", owner_rules),
+                (b"socketpair", owner_pair_rules),
+            ):
+                number = lib.seccomp_syscall_resolve_name(syscall)
+                if number < 0:
+                    raise CapabilityUnavailableError("Native owner browser IPC syscall unavailable")
+                for comparisons in owner_rule_set:
+                    array = (_ArgumentComparison * len(comparisons))(*comparisons)
+                    if (
+                        lib.seccomp_rule_add_array(
+                            context, 0x00050001, number, len(comparisons), array
+                        )
+                        != 0
+                    ):
+                        raise CapabilityUnavailableError(
+                            "Native owner browser IPC rule compilation failed"
+                        )
         if private_model_ipc:
             # Gloo calls getifaddrs even for a singleton loopback engine. Permit
             # NETLINK_ROUTE only within the caller's private net/user namespace;

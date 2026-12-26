@@ -94,3 +94,37 @@ uses one synthetic Unix gateway and an ephemeral certificate, blocks an
 unapproved host before the gateway, and checks hostname-verified TLS bytes
 through the real namespace-local listener. It requests no external service.
 This is not a live Chromium or Google account qualification.
+
+## Native worker and outer-isolation milestone
+
+The one-shot `native_owner_browser_worker.py` now accepts only a separate
+owner-only launch envelope via a private pipe, verifies a private loopback
+netns, non-root UID, empty capabilities, no-new-privileges, seccomp and
+private tmpfs profile, then launches uninstrumented Chromium. It closes stdin
+and gives Chromium no browser-control channel or gateway credential. A fixed
+startup event means only a surviving process, not a qualified window or login.
+The signed image contains the worker but does not register a public app recipe
+or enable a native sign-in route.
+
+The distinct `private_owner_browser_ipc` seccomp gate admits native TCP streams
+inside an explicitly verified loopback netns plus local Unix and route-query
+netlink IPC. Existing controlled-browser, tool and model profiles are unchanged;
+namespace joins/creation, raw/packet sockets and UDP remain denied. The
+`python scripts/qualify_native_owner_isolation.py` fixture applied both filters
+in separate real Linux network namespaces: owner loopback TCP and Unix IPC
+worked, existing controlled-browser TCP remained denied, and both rejected
+UDP, raw/packet and namespace syscalls. Zero external requests.
+
+`python scripts/qualify_native_owner_xpra.py --rootfs <verified-system-rootfs>`
+starts a disposable Xpra instance and attempts a native Chromium launch using
+the real signed image and new worker. On the tested Dragon image, the owner
+runtime admitted the worker, but Chromium exited before opening a window.
+The separate `--diagnose-startup` synthetic-only run identified its native
+sandbox as unavailable. The fixture fails correctly; the real browser/OAuth
+workflow is **not qualified**. The diagnostic uses fixed classifications of
+its disposable browser output, never live browser data. Do not make this
+pass with `--no-sandbox`, a host fallback, a remote debugging interface or a
+relaxation of the generic tool sandbox. Qualify a distinct native-browser
+runtime that preserves Chromium's own sandbox (e.g. a dedicated owner-only
+Linux isolation boundary supporting safe nested browser sandbox namespaces),
+then wire the explicit owner grant and Xpra UI after acceptance.
