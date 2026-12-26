@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+from collections import Counter
 from pathlib import Path
 
 from scripts.regrade_browser_gui_model import canonical, sha, strict
@@ -31,8 +32,9 @@ def regrade(
     candidate="2026-12-26-browser-adaptive-qwen-original",
     expected_totals=(8, 4, 20),
     expected_cases=12,
+    reference_name="2026-12-26-browser-adaptive-reference",
 ):
-    reference = read(root / "2026-12-26-browser-adaptive-reference")
+    reference = read(root / reference_name)
     files = read(root / candidate)
     manifest = strict(files["manifest.json"])
     base = strict(reference["manifest.json"])
@@ -86,6 +88,15 @@ def regrade(
                     ],
                 },
             }
+            if manifest.get("prompt_profile") == "unique-v3":
+                counts = Counter(c["label"] for c in body["observation"]["candidates"])
+                body["observation"]["candidates"] = [
+                    c for c in body["observation"]["candidates"] if counts[c["label"]] == 1
+                ]
+                body["blocked_duplicate_labels"] = sorted(
+                    label for label, count in counts.items() if count > 1
+                )
+                assert t["model_input"] == body
             wire = {
                 "model": manifest["model"],
                 "messages": [

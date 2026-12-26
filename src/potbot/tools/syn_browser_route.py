@@ -40,10 +40,14 @@ class SynBrowserRoute(DirectedRpcRoute):
         self,
         command: object,
         execute: Callable[[object], dict[str, Any]],
+        *,
+        allow_login: bool = False,
     ) -> dict[str, Any]:
         try:
             payload = json.dumps(
-                validate_command(command), separators=(",", ":"), allow_nan=False
+                validate_command(command, allow_login=allow_login),
+                separators=(",", ":"),
+                allow_nan=False,
             ).encode("ascii")
         except (ValueError, TypeError) as exc:
             raise InvalidInputError("invalid controlled-browser operation") from exc

@@ -1,0 +1,21 @@
+{
+  "schema": "potbot.host-passkey-worker-local/1",
+  "base": "e9d0f12",
+  "unit_regressions_passed": 220,
+  "actual_synthetic_webauthn_passed": 2,
+  "scope": "host-only private passkey affordance using local synthetic Chromium virtual credential, exact origin and unique button, signed Syn route unit contract, test-only authenticator; no real credential extraction, installed rootfs or native connected password-vault qualification",
+  "linux_only_xpra_control_suite": "not run locally: fcntl unavailable on Windows; CI remains required",
+  "source_sha256": {
+    "src/potbot/controller/browser_login.py": "1bbbb2d2f712503c1dd1eb4e82fad0a079d113f5e82f1092fd1cfe083eea0097",
+    "src/potbot/controller/browser_cogs.py": "8f44f49200f417b1d8badf90f180aa640babfbaa35f45196598d743b0616f4e9",
+    "src/potbot/credentials.py": "60b4990d214d97cc35ecb70dd51b0578a05e89664401d3bf751f8e3f51485e66",
+    "src/potbot/tools/xpra_browser_worker.py": "56f19cfe3c81d49d4bc056bc05e0123a3d3bcb625dc82156b257e0a5d4ff5604",
+    "src/potbot/tools/xpra_browser_control.py": "4731691d40263454d3328bdb89f967e0069959b8f8e7e67538dbfa6c6f31e63d",
+    "src/potbot/tools/syn_browser_route.py": "8e0106c3bba5d36f108462eaa02ca8826169ae0a7c3116cae2b29b8f078fabfa",
+    "src/potbot/tools/xpra_app_sessions.py": "8faa8f317804bccef2c5661073fff99b3a200fb3fa696385a5e0bf3e286855f6",
+    "tests/unit/test_browser_login.py": "5ace6e74c25359bec2500141b5afa4f86a05f8ab6f32efa7861de07f6cf63b5a",
+    "tests/unit/test_browser_adaptive_workflows.py": "48c2a6de82afae1af2f5c63c024b432a3a2ef3c0f61c0b9c836bdad5a465b614",
+    "tests/unit/test_syn_browser_route.py": "637615e79e83d9a1bd3e96d1aaf6a2820ad25a29831034dc30b9077843f08d79",
+    "tests/browser/test_login_passkey_fixture.py": "f4d100f1f743059199f667f8040d0ba34cf75f19fde9924df52066c923be943a"
+  }
+}

@@ -101,8 +101,10 @@ jobs:
           .venv/bin/python - <<'PY'
           from xml.etree import ElementTree
           cases = list(ElementTree.parse('artifacts/browser-rendered/login-fixture.xml').iter('testcase'))
-          webauthn = [c for c in cases if c.attrib['name'] == 'test_actual_virtual_passkey_is_tried_before_any_password_store']
-          if len(webauthn) != 1 or any(webauthn[0].find(t) is not None for t in ('skipped', 'failure', 'error')):
+          names = {'test_actual_virtual_passkey_is_tried_before_any_password_store',
+                   'test_private_worker_passkey_affordance_triggers_native_webauthn'}
+          webauthn = [c for c in cases if c.attrib['name'] in names]
+          if len(webauthn) != 2 or {c.attrib['name'] for c in webauthn} != names or any(c.find(t) is not None for c in webauthn for t in ('skipped', 'failure', 'error')):
               raise SystemExit('Synthetic WebAuthn acceptance must pass without skips')
           PY
       - name: Run worker security and evidence-gate regression tests

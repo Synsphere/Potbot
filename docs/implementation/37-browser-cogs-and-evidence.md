@@ -101,3 +101,44 @@ chooses the passkey before any password lookup. It does not install virtual
 authenticators or bypass user presence on real browser sessions. Native browser
 vault ordering, scope mismatch, secret-bearing reply rejection, explicit
 abstention and host gating have deterministic contract tests.
+
+### Concrete private native passkey action and registered website credentials
+
+The controlled Chromium worker now recognizes two *private host* operations,
+`auth.passkey.probe` and `auth.passkey.begin`. Ordinary browser API,
+app-understanding and sealed Cog validation still deny them. The default local
+controller adapter asks the admitted browser session for a unique, visible,
+enabled, exact-label passkey sign-in affordance at the exact approved HTTPS
+origin. It checks WebAuthn browser capability but does not claim to enumerate or
+prove existence of a saved passkey. If present, it may click the specific
+current element through the private worker pipe under the existing exclusive
+browser reservation and signed Syn exchange; an absent/ambiguous control is an
+explicit undispatched refusal. Navigation or uncertain action fences normally.
+The result is a native credential ceremony awaiting user presence or
+independent readback, never a guessed successful login. No model can request
+these private operations through the general browser Cog contract.
+
+A connected host-native password manager can still be registered with the
+strict `NativeCredentialManagerBridge` adapter; the isolated Chromium
+profile itself has no access to Chrome/Edge's saved credential vault.
+It must not scrape Chromium's on-disk password database or circumvent its
+native UI. Real connected password-manager deployment remains a distinct
+integration requirement. Potbot now also supports explicitly registered native
+website credentials via interactive operator CLI:
+
+`potbot credentials browser-login-set --workspace WORKSPACE_UUID --principal PRINCIPAL_UUID --origin https://login.example.com --account ACCOUNT_UUID`
+
+The same scope arguments apply to `browser-login-status` and
+`browser-login-delete`. The value is prompted twice in a hidden terminal,
+not accepted as an argument or exposed by a display command. It is stored only
+in the existing native provider/profile namespace and bound to the same opaque
+slot checked during login recovery. Actual secure autofill from that vault
+remains an operator handoff unless a separately qualified private fill adapter
+is present; the password is not passed to ordinary Cog logging.
+
+The opt-in rendered tests independently verify a synthetic WebAuthn assertion
+with a test-only virtual authenticator, and the new actual private worker
+initiation (including denial of ordinary calls, wrong origin and ambiguous
+controls). The Syn regression verifies explicit host-only admission still uses
+both signed exchanges. The current installed production rootfs has not been
+rebuilt, signed or qualified by this patch.

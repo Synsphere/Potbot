@@ -120,9 +120,11 @@ class BrowserControlChannel:
                 self._fenced = True
                 raise BrowserStartupFailure(startup_receipt("handshake", code=code)) from None
 
-    def call(self, command: object, *, timeout: float = 18) -> dict[str, Any]:
+    def call(
+        self, command: object, *, timeout: float = 18, allow_login: bool = False
+    ) -> dict[str, Any]:
         try:
-            approved = validate_command(command)
+            approved = validate_command(command, allow_login=allow_login)
         except (ValueError, TypeError) as exc:
             raise InvalidInputError("invalid controlled-browser operation") from exc
         with self._lock:

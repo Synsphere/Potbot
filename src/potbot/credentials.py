@@ -555,6 +555,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     for name in ("service-set", "service-delete"):
         command = commands.add_parser(name)
         command.add_argument("--name", required=True)
+    for name in ("browser-login-status", "browser-login-set", "browser-login-delete"):
+        command = commands.add_parser(
+            name, help="manage one explicit website account in the native vault"
+        )
+        command.add_argument("--workspace", required=True)
+        command.add_argument("--principal", required=True)
+        command.add_argument("--origin", required=True)
+        command.add_argument("--account", required=True)
     for name in ("set", "delete"):
         command = commands.add_parser(name)
         command.add_argument("--purpose", choices=tuple(_PURPOSE_ENV), default="application")
@@ -584,6 +592,30 @@ def main(argv: Sequence[str] | None = None) -> int:
                 flush=True,
             )
             return 0
+        elif args.command in {"browser-login-status", "browser-login-set", "browser-login-delete"}:
+            from uuid import UUID
+
+            from potbot.controller.browser_login import login_vault_slot
+            from potbot.domain.auth import WorkspaceContext
+
+            try:
+                actor = WorkspaceContext(UUID(args.workspace), UUID(args.principal))
+                slot = login_vault_slot(actor, args.origin, UUID(args.account))
+            except (ValueError, TypeError):
+                raise InvalidInputError(
+                    "Use explicit workspace, principal and account UUIDs."
+                ) from None
+            if args.command == "browser-login-set":
+                value = _hidden_prompt("Website account credential (hidden; native vault only): ")
+                confirm = _hidden_prompt("Confirm website account credential (hidden): ")
+                if not hmac.compare_digest(value.encode(), confirm.encode()):
+                    raise InvalidInputError("Credential confirmation does not match.")
+                store.set(slot, value)
+                result = {"saved": True}
+            elif args.command == "browser-login-delete":
+                result = {"deleted": store.delete(slot)}
+            else:
+                result = {"configured": store.get(slot) is not None}
         elif args.command == "service-set":
             _validate_service_credential(args.name)
             value = _hidden_prompt(f"Value for {args.name} (hidden): ")

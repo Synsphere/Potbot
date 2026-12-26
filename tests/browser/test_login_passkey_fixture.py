@@ -158,3 +158,74 @@ def test_actual_virtual_passkey_is_tried_before_any_password_store():
             assert events == [("probe", "passkey"), ("attempt", "passkey")]
         finally:
             browser.close()
+
+
+def test_private_worker_passkey_affordance_triggers_native_webauthn():
+    import asyncio
+
+    from playwright.async_api import async_playwright
+
+    from potbot.tools.xpra_browser_worker import BrowserWorker
+
+    async def exercise():
+        worker = BrowserWorker("playwright", False)
+        try:
+            worker.playwright = await async_playwright().start()
+            worker.browser = await worker.playwright.chromium.launch(
+                headless=True, args=["--disable-gpu", "--disable-background-networking"]
+            )
+            worker.context = await worker.browser.new_context(service_workers="block")
+
+            async def route(r):
+                if r.request.url == ORIGIN + "/":
+                    await r.fulfill(status=200, content_type="text/html", body=HTML)
+                else:
+                    await r.abort()
+
+            await worker.context.route("**/*", route)
+            worker.page = await worker.context.new_page()
+            await worker.page.goto(ORIGIN + "/")
+            worker.cdp = await worker.context.new_cdp_session(worker.page)
+            await worker.cdp.send("WebAuthn.enable")
+            await worker.cdp.send(
+                "WebAuthn.addVirtualAuthenticator",
+                {
+                    "options": {
+                        "protocol": "ctap2",
+                        "transport": "internal",
+                        "hasResidentKey": True,
+                        "hasUserVerification": True,
+                        "isUserVerified": True,
+                        "automaticPresenceSimulation": True,
+                    }
+                },
+            )
+            registered = await worker.page.evaluate("window.register()")
+            probe = {"op": "auth.passkey.probe", "origin": ORIGIN}
+            begin = {"op": "auth.passkey.begin", "origin": ORIGIN}
+            with pytest.raises(ValueError):
+                await worker.execute(begin)
+            assert await worker.execute(probe, allow_login=True) == {"status": "available"}
+            with pytest.raises(ValueError):
+                await worker.execute(
+                    {**begin, "origin": "https://different.example.com"}, allow_login=True
+                )
+            # The same label twice is refused, with no assertion or click.
+            await worker.page.evaluate(
+                "document.body.append(document.querySelector('button').cloneNode(true))"
+            )
+            assert await worker.execute(begin, allow_login=True) == {"status": "unavailable"}
+            assert await worker.page.evaluate("window.assertion===undefined")
+            await worker.page.evaluate("document.querySelectorAll('button')[1].remove()")
+            assert await worker.execute(begin, allow_login=True) == {"status": "user_presence"}
+            await worker.page.wait_for_function("window.assertion !== undefined")
+            received = await worker.page.evaluate("window.assertion")
+            assert received["id"] == registered["id"]
+            assert json.loads(bytes(received["client"]))["origin"] == ORIGIN
+            assert bytes(received["auth"])[:32] == hashlib.sha256(b"login.example.com").digest()
+            # The worker does not claim sign-in verified; the existing fixture
+            # above separately verifies the signature with WebCrypto.
+        finally:
+            await worker.close()
+
+    asyncio.run(exercise())

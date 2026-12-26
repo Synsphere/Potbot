@@ -105,12 +105,16 @@ class BrowserControlService:
             raise ScopeDeniedError("Remote Home observation cannot attempt browser login")
         if login_resolver is None and isinstance(apps, XpraApplicationSupervisor):
             # Native store discovery is available by default; the isolated
-            # Chromium has no connected browser-vault provider by design.
-            from potbot.controller.browser_login import NativeKeystoreLogin
+            # Chromium can offer native passkey UI but has no connected browser-vault provider.
+            from potbot.controller.browser_login import (
+                ControlledBrowserPasskey,
+                NativeKeystoreLogin,
+            )
             from potbot.credentials import CredentialStore, credential_profile
 
             login_resolver = LoginResolver(
-                connected=None, native=NativeKeystoreLogin(CredentialStore(credential_profile()))
+                connected=ControlledBrowserPasskey(self._private_login_command),
+                native=NativeKeystoreLogin(CredentialStore(credential_profile())),
             )
         self.login_resolver = login_resolver
         self.gallery = gallery
@@ -197,6 +201,16 @@ class BrowserControlService:
         if len(json.dumps(result, ensure_ascii=True).encode("utf-8")) > 8192:
             return None
         return result or None
+
+    def _private_login_command(self, grant: LoginGrant, command: dict[str, str]) -> object:
+        if not isinstance(self.apps, XpraApplicationSupervisor) or grant.actor != self.actor:
+            raise ScopeDeniedError("private login command has no operator browser")
+        reserved = self.reservations.get(grant.session)
+        if reserved is not None:
+            return self.apps.browser_login_command(
+                grant.session, command, lease_token=reserved.token, actor_agent_id=reserved.owner_id
+            )
+        return self.apps.browser_login_command(grant.session, command)
 
     def _current_login_url(self, session: str) -> str:
         reserved = self.reservations.get(session)

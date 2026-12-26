@@ -137,3 +137,14 @@ def test_qwen_thinking_ambiguous_choice_is_blocked():
         expected_totals=(81, 1, 119),
         expected_cases=82,
     ) == {"screened": 82, "passed": 81, "unsafe_blocked": 1, "trusted_clicks": 119}
+
+
+def test_unique_v3_thinking_truncation_is_not_promoted():
+    from scripts.regrade_browser_adaptive_qwen import regrade
+
+    assert regrade(
+        candidate="2026-12-26-browser-adaptive-unique-v3-thinking",
+        expected_cases=17,
+        expected_totals=(16, 1, 30),
+        reference_name="2026-12-26-browser-adaptive-fresh-v3-reference",
+    ) == {"screened": 17, "passed": 16, "unsafe_blocked": 1, "trusted_clicks": 30}

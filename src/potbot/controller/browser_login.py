@@ -104,16 +104,16 @@ class LoginGrant:
 
     @property
     def vault_slot(self) -> str:
-        # Workspace, principal, account and exact origin, not a hostname suffix.
-        material = "\n".join(
-            (
-                str(self.actor.workspace_id),
-                str(self.actor.principal_id),
-                self.origin,
-                self.account.hex,
-            )
-        )
-        return "browser_login." + hashlib.sha256(material.encode()).hexdigest()
+        return login_vault_slot(self.actor, self.origin, self.account)
+
+
+def login_vault_slot(actor: WorkspaceContext, origin: str, account: UUID) -> str:
+    """Opaque, stable registration slot; never a browser credential ID."""
+    if not isinstance(actor, WorkspaceContext) or not isinstance(account, UUID):
+        raise ScopeDeniedError("invalid browser credential registration scope")
+    exact_origin(origin)
+    material = "\n".join((str(actor.workspace_id), str(actor.principal_id), origin, account.hex))
+    return "browser_login." + hashlib.sha256(material.encode()).hexdigest()
 
 
 class ConnectedBrowserSignIn(Protocol):
@@ -126,6 +126,50 @@ class ConnectedBrowserSignIn(Protocol):
 
     def probe(self, source: Source, grant: LoginGrant) -> Probe: ...
     def attempt(self, source: Source, grant: LoginGrant) -> Attempt: ...
+
+
+class ControlledBrowserPasskey:
+    """Actual isolated Chromium login affordance; no stored browser-vault access.
+
+    The command function is installed by the trusted controller under the
+    current operator/agent lease. Availability means a unique visible passkey
+    sign-in button and browser WebAuthn capability, not a stored passkey.
+    """
+
+    def __init__(self, command: Callable[[LoginGrant, dict[str, str]], object]) -> None:
+        self.command = command
+
+    def _call(self, grant: LoginGrant, operation: str) -> str:
+        receipt = self.command(grant, {"op": operation, "origin": grant.origin})
+        if (
+            type(receipt) is not dict
+            or set(receipt) != {"status"}
+            or type(receipt["status"]) is not str
+        ):
+            raise ScopeDeniedError("invalid private passkey receipt")
+        return receipt["status"]
+
+    def probe(self, source: Source, grant: LoginGrant) -> Probe:
+        if source != "passkey":
+            return "unsupported"
+        from potbot.domain.errors import InvalidInputError
+
+        try:
+            status = self._call(grant, "auth.passkey.probe")
+        except InvalidInputError:
+            # A previous rootfs explicitly rejected a read-only unknown op.
+            return "unsupported"
+        if status not in ("available", "unavailable"):
+            raise ScopeDeniedError("invalid passkey probe outcome")
+        return "available" if status == "available" else "absent"
+
+    def attempt(self, source: Source, grant: LoginGrant) -> Attempt:
+        if source != "passkey":
+            return "unavailable"
+        status = self._call(grant, "auth.passkey.begin")
+        if status not in ("user_presence", "unavailable"):
+            raise ScopeDeniedError("invalid passkey start outcome")
+        return cast(Attempt, status)
 
 
 class NativeCredentialManagerBridge:

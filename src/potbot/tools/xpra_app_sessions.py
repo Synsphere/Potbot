@@ -1022,6 +1022,41 @@ class XpraApplicationSupervisor:
         lease_token: str | None = None,
         actor_agent_id: UUID | None = None,
     ) -> dict[str, Any]:
+        return self._browser_command(
+            identifier, command, lease_token=lease_token, actor_agent_id=actor_agent_id
+        )
+
+    def browser_login_command(
+        self,
+        identifier: str,
+        command: object,
+        *,
+        lease_token: str | None = None,
+        actor_agent_id: UUID | None = None,
+    ) -> dict[str, Any]:
+        """Host-only call from a checked LoginGrant; never a public HTTP/Cog route."""
+        from potbot.tools.xpra_browser_worker import HOST_LOGIN_COMMANDS, validate_command
+
+        approved = validate_command(command, allow_login=True)
+        if approved["op"] not in HOST_LOGIN_COMMANDS:
+            raise ScopeDeniedError("host login dispatch requires the exact login command")
+        return self._browser_command(
+            identifier,
+            approved,
+            lease_token=lease_token,
+            actor_agent_id=actor_agent_id,
+            allow_login=True,
+        )
+
+    def _browser_command(
+        self,
+        identifier: str,
+        command: object,
+        *,
+        lease_token: str | None = None,
+        actor_agent_id: UUID | None = None,
+        allow_login: bool = False,
+    ) -> dict[str, Any]:
         """Read/control only the Chromium belonging to an admitted app session."""
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
@@ -1041,7 +1076,11 @@ class XpraApplicationSupervisor:
             channel = app.browser_control
         try:
             if self.browser_leases is None:
-                return channel.call(command)  # legacy operator-only profile
+                return (
+                    channel.call(command, allow_login=True)
+                    if allow_login
+                    else channel.call(command)
+                )  # legacy operator-only profile
             if lease_token is None:
                 raise ScopeDeniedError("browser requires its current exclusive reservation")
             with self.browser_leases.operation(
@@ -1051,7 +1090,11 @@ class XpraApplicationSupervisor:
                 owner_id=actor_agent_id or self.principal_id,
             ) as lease:
                 if self._browser_route is None:
-                    return channel.call(command)
+                    return (
+                        channel.call(command, allow_login=True)
+                        if allow_login
+                        else channel.call(command)
+                    )
 
                 def require_live() -> None:
                     self.browser_leases.require_inflight(lease)
@@ -1069,11 +1112,21 @@ class XpraApplicationSupervisor:
 
                 def execute(delivered: object) -> dict[str, Any]:
                     require_live()
-                    result = channel.call(delivered)
+                    if allow_login and delivered != command:
+                        raise ScopeDeniedError("host login command changed in transit")
+                    result = (
+                        channel.call(delivered, allow_login=True)
+                        if allow_login
+                        else channel.call(delivered)
+                    )
                     require_live()
                     return result
 
-                result = self._browser_route.call(command, execute)
+                result = (
+                    self._browser_route.call(command, execute, allow_login=True)
+                    if allow_login
+                    else self._browser_route.call(command, execute)
+                )
                 require_live()
                 return result
         except StateMismatchError:

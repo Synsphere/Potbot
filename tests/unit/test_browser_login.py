@@ -277,3 +277,71 @@ def test_native_browser_bridge_fails_closed_on_secret_or_wrong_session():
         LoginResolver(connected=NativeCredentialManagerBridge(bad_reply), native=None), grant()
     )
     assert out.status == "uncertain" and "password" not in json.dumps(out.public())
+
+
+def test_private_passkey_commands_are_not_public_or_cog_operations():
+    from potbot.domain.errors import InvalidInputError
+    from potbot.tools.browser_cog_contracts import validate_request
+    from potbot.tools.xpra_browser_worker import browser_operation_may_mutate, validate_command
+
+    for op in ("auth.passkey.probe", "auth.passkey.begin"):
+        command = {"op": op, "origin": ORIGIN}
+        with pytest.raises(ValueError):
+            validate_command(command)
+        with pytest.raises((InvalidInputError, ScopeDeniedError)):
+            validate_request("act", request(command))
+        assert validate_command(command, allow_login=True) == command
+        assert browser_operation_may_mutate(command) is (op == "auth.passkey.begin")
+        with pytest.raises(ValueError):
+            validate_command({**command, "origin": ORIGIN + "/login"}, allow_login=True)
+
+
+def test_concrete_passkey_adapter_uses_private_host_commands_and_pauses():
+    from potbot.controller.browser_login import ControlledBrowserPasskey
+
+    calls = []
+
+    def command(g, action):
+        calls.append(action)
+        return {"status": "available" if action["op"].endswith("probe") else "user_presence"}
+
+    g = grant()
+    out = call(LoginResolver(connected=ControlledBrowserPasskey(command), native=None), g)
+    assert out.status == "user_presence" and out.attempted_source == "passkey"
+    assert calls == [
+        {"op": "auth.passkey.probe", "origin": ORIGIN},
+        {"op": "auth.passkey.begin", "origin": ORIGIN},
+    ]
+
+
+def test_website_credential_cli_never_accepts_or_returns_plaintext(monkeypatch, capsys):
+    import potbot.credentials as credentials
+    from potbot.controller.browser_login import login_vault_slot
+
+    g = grant()
+    backend = Keyring()
+    store = CredentialStore("fixture", backend=backend)
+    monkeypatch.setattr(credentials, "native_backend", lambda: backend)
+    monkeypatch.setattr(credentials, "_hidden_prompt", lambda _: "SYNTHETIC-PASSWORD")
+    args = [
+        "--profile",
+        "fixture",
+        "--workspace",
+        str(g.actor.workspace_id),
+        "--principal",
+        str(g.actor.principal_id),
+        "--origin",
+        g.origin,
+        "--account",
+        str(g.account),
+    ]
+
+    def run(command):
+        return credentials.main(args[:2] + [command] + args[2:])
+
+    assert run("browser-login-set") == 0
+    assert store.get(login_vault_slot(g.actor, g.origin, g.account)) == "SYNTHETIC-PASSWORD"
+    assert run("browser-login-status") == 0
+    assert run("browser-login-delete") == 0
+    assert store.get(g.vault_slot) is None
+    assert "SYNTHETIC-PASSWORD" not in capsys.readouterr().out

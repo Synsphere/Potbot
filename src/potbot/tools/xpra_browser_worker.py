@@ -14,6 +14,7 @@ import binascii
 import hashlib
 import json
 import os
+import re
 import sys
 from collections import deque
 from importlib import import_module
@@ -133,6 +134,44 @@ COMMANDS = frozenset(
         "sample",
     }
 )
+# These commands may ONLY cross the private, host-authorized login path.
+HOST_LOGIN_COMMANDS = frozenset({"auth.passkey.probe", "auth.passkey.begin"})
+PASSKEY_BUTTONS = (
+    "Sign in with a passkey",
+    "Sign in with passkey",
+    "Use a passkey",
+    "Continue with a passkey",
+)
+
+
+def _login_origin(value: object, *, document: bool = False) -> str:
+    if (
+        type(value) is not str
+        or not 1 <= len(value) <= 2048
+        or not value.isascii()
+        or any(c.isspace() or ord(c) < 32 or c == chr(92) for c in value)
+    ):
+        raise ValueError("invalid login origin")
+    p = urlsplit(value)
+    host = p.hostname
+    port = p.port
+    if (
+        p.scheme != "https"
+        or not host
+        or p.username is not None
+        or p.password is not None
+        or not re.fullmatch(
+            r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+", host
+        )
+        or (port is not None and not 1 <= port <= 65535)
+    ):
+        raise ValueError("invalid login origin")
+    result = f"https://{host}" + (f":{port}" if port not in (None, 443) else "")
+    if not document and result != value:
+        raise ValueError("invalid login origin")
+    return result
+
+
 CDP_READ = frozenset(
     {
         "DOM.getDocument",
@@ -200,6 +239,7 @@ def browser_operation_may_mutate(command: object) -> bool:
             "input.keyboard",
             "role.click",
             "role.fill",
+            "auth.passkey.begin",
             "inspect.start",
             "inspect.stop",
         }
@@ -215,11 +255,16 @@ def _string(value: Any, limit: int = 256) -> bool:
     return isinstance(value, str) and 0 < len(value) <= limit and "\x00" not in value
 
 
-def validate_command(data: Any) -> dict[str, Any]:
+def validate_command(data: Any, *, allow_login: bool = False) -> dict[str, Any]:
     """Reject raw CDP writes, arbitrary scripts, out-of-bounds input and extra keys."""
     if not isinstance(data, dict) or not isinstance(data.get("op"), str):
         raise ValueError("invalid browser command")
     op = data["op"]
+    if op in HOST_LOGIN_COMMANDS:
+        if allow_login is not True or set(data) != {"op", "origin"}:
+            raise ValueError("host login operation is not admitted")
+        _login_origin(data["origin"])
+        return cast(dict[str, Any], data)
     if (
         op not in COMMANDS
         or set(data) - {"op"} - RULES[op]
@@ -703,11 +748,51 @@ class BrowserWorker:
             raise ValueError("render sample is not a bounded JPEG")
         return image
 
-    async def execute(self, data: dict[str, Any]) -> dict[str, Any]:
-        data = validate_command(data)
+    async def _passkey_action(self, data: dict[str, Any]) -> dict[str, Any]:
+        """Native sign-in affordance only, never read or enumerate credentials."""
+        origin = data["origin"]
+        if _login_origin(self.page.url, document=True) != origin:
+            raise ValueError("login origin changed")
+        matches = []
+        for name in PASSKEY_BUTTONS:
+            locator = self.page.get_by_role("button", name=name, exact=True)
+            count = await locator.count()
+            if count > 1:
+                return {"status": "unavailable"}
+            if count == 1 and await locator.is_visible() and await locator.is_enabled():
+                matches.append(locator)
+        if len(matches) != 1:
+            return {"status": "unavailable"}
+        # Fixed capability check only, NOT proof of a previously saved passkey.
+        capable = await self.page.evaluate(
+            "() => typeof PublicKeyCredential === 'function' && !!navigator.credentials"
+        )
+        if capable is not True:
+            return {"status": "unavailable"}
+        if data["op"] == "auth.passkey.probe":
+            return {"status": "available"}
+        handle = await matches[0].element_handle(timeout=1000)
+        if handle is None:
+            return {"status": "unavailable"}
+        try:
+            if not await handle.is_visible() or not await handle.is_enabled():
+                return {"status": "unavailable"}
+            if _login_origin(self.page.url, document=True) != origin:
+                raise ValueError("login origin changed")
+            # The current element handle cannot silently resolve a different
+            # page's locator on navigation; unknown results are fenced.
+            await handle.click(timeout=5000, no_wait_after=True)
+            return {"status": "user_presence"}
+        finally:
+            await handle.dispose()
+
+    async def execute(self, data: dict[str, Any], *, allow_login: bool = False) -> dict[str, Any]:
+        data = validate_command(data, allow_login=allow_login)
         if self.capture_fenced:
             raise RuntimeError("browser capture is unresolved")
         op = data["op"]
+        if op in HOST_LOGIN_COMMANDS:
+            return await self._passkey_action(data)
         if op == "state":
             return {
                 "url_exact_public": _safe_url(self.page.url) == self.page.url,
@@ -902,8 +987,10 @@ async def serve(engine: str, stealth: bool) -> None:
                 ):
                     raise ValueError("invalid worker envelope")
                 ident = request["id"]
-                command = validate_command(request["command"])
-                value = await asyncio.wait_for(worker.execute(command), timeout=12)
+                command = validate_command(request["command"], allow_login=True)
+                value = await asyncio.wait_for(
+                    worker.execute(command, allow_login=True), timeout=12
+                )
                 response = {"id": ident, "ok": True, "result": value}
             except Exception:
                 # No raw Playwright exceptions, URLs with secrets or filesystem paths.
