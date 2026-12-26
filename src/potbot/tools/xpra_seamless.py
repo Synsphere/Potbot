@@ -14,6 +14,7 @@ import shutil
 import signal
 import socket
 import stat
+import struct
 import subprocess
 import time
 from collections.abc import Callable
@@ -122,6 +123,12 @@ class XpraSeamlessSession:
             "--microphone=off",
             "--webcam=no",
             "--html=on",
+            # The scoped broker deliberately discards caller environment. Xpra
+            # applies these operator-selected values before creating its X server.
+            f"--env=HOME={self.root}",
+            f"--env=DISPLAY={self.display}",
+            f"--env=XAUTHORITY={self.authority}",
+            f"--env=XDG_RUNTIME_DIR={self.runtime_dir}",
             f"--socket-dir={self.socket_dir}",
             f"--bind={self.socket_dir / 'protocol.sock'}",
         )
@@ -154,6 +161,96 @@ class XpraSeamlessSession:
         if not self.running or len(sockets) != 1:
             raise XpraSessionError("Xpra protocol socket is unavailable or ambiguous")
         return sockets[0]
+
+    def _display_authority_records(self) -> tuple[tuple[bytes, ...], tuple[bytes, ...] | None]:
+        """Read only this operator-owned, display-scoped Xauthority file."""
+        try:
+            with os.fdopen(os.open(self.authority, os.O_RDONLY | os.O_NOFOLLOW), "rb") as file:
+                info = os.fstat(file.fileno())
+                if (
+                    not stat.S_ISREG(info.st_mode)
+                    or info.st_uid != os.getuid()
+                    or info.st_nlink != 1
+                    or info.st_mode & 0o077
+                ):
+                    raise ValueError("unsafe authority file")
+                raw = file.read(4097)
+            if not raw or len(raw) > 4096:
+                raise ValueError("invalid authority size")
+            offset = 0
+            records: dict[int, tuple[bytes, ...]] = {}
+            while offset < len(raw):
+                family = struct.unpack_from("!H", raw, offset)[0]
+                offset += 2
+                fields = []
+                for _ in range(4):
+                    length = struct.unpack_from("!H", raw, offset)[0]
+                    offset += 2
+                    if offset + length > len(raw):
+                        raise ValueError("truncated authority")
+                    fields.append(raw[offset : offset + length])
+                    offset += length
+                if (
+                    family not in (256, 65535)
+                    or family in records
+                    or not fields[0]
+                    or fields[1] != self.display[1:].encode("ascii")
+                    or fields[2] != b"MIT-MAGIC-COOKIE-1"
+                    or len(fields[3]) != 16
+                ):
+                    raise ValueError("unexpected authority record")
+                records[family] = tuple(fields)
+            return records[256], records.get(65535)
+        except (OSError, ValueError, KeyError, struct.error):
+            raise XpraSessionError("workspace Xauthority records are invalid") from None
+
+    def _confirm_display_authority(self) -> None:
+        # Xpra creates a fresh server cookie when it starts Xvfb/Xorg. The local
+        # record is authoritative; a previously generated wildcard may be stale.
+        local, wildcard = self._display_authority_records()
+        if wildcard != local:
+            line = "ffff " + " ".join(f"{len(v):04x} {v.hex()}" for v in local) + "\n"
+            try:
+                result = subprocess.run(
+                    ["/usr/bin/xauth", "-f", str(self.authority), "nmerge", "-"],
+                    input=line.encode("ascii"),
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=False,
+                    timeout=5,
+                )
+            except (OSError, subprocess.SubprocessError):
+                raise XpraSessionError("workspace Xauthority synchronization failed") from None
+            if result.returncode or self._display_authority_records() != (local, local):
+                raise XpraSessionError("workspace Xauthority synchronization failed")
+        # Test the actual socket and exact cookie, rather than merely seeing a
+        # listener. Never retain the setup reply or any authority bytes in logs.
+        name, cookie = local[2], local[3]
+        request = b"l\0" + struct.pack("<HHHHH", 11, 0, len(name), len(cookie), 0)
+        request += name + b"\0" * (-len(name) % 4) + cookie + b"\0" * (-len(cookie) % 4)
+        try:
+            before = self.x_socket.lstat()
+            if not stat.S_ISSOCK(before.st_mode) or before.st_uid != os.getuid():
+                raise ValueError("unowned X socket")
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as probe:
+                probe.settimeout(2)
+                probe.connect(os.fspath(self.x_socket))
+                probe.sendall(request)
+                reply = b""
+                deadline = time.monotonic() + 2
+                while len(reply) < 8:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise TimeoutError
+                    probe.settimeout(remaining)
+                    data = probe.recv(8 - len(reply))
+                    if not data:
+                        raise ValueError("short setup response")
+                    reply += data
+                if reply[0] != 1 or not os.path.samestat(before, self.x_socket.lstat()):
+                    raise ValueError("X11 authentication rejected")
+        except (OSError, ValueError):
+            raise XpraSessionError("workspace X11 authentication was not confirmed") from None
 
     def _verify_no_tcp_listener(self) -> None:
         process = self._process
@@ -335,6 +432,7 @@ class XpraSeamlessSession:
                     and self._protocol_accepting(sockets[0])
                 ):
                     self._verify_no_tcp_listener()
+                    self._confirm_display_authority()
                     owned = sockets[0]
                     metadata = owned.lstat()
                     self._last_owned_socket = (owned, metadata.st_dev, metadata.st_ino)
