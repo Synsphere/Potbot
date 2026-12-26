@@ -452,6 +452,36 @@ def register_api_setup_routes(
             {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
         )
 
+    @app.post("/v1/ui/setup/native-owner-approval-proof")
+    async def native_owner_approval_proof(request: Request) -> JSONResponse:
+        from potbot.tools.browser_approval_proof import APPROVAL_KEY_ENV, sign_native_owner_approval
+
+        if any(
+            len(request.headers.getlist(name)) != 1
+            for name in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+        ):
+            raise ScopeDeniedError("Explicit operator approval required")
+        identity = actor(request, mutating=True)
+        body = await _document(request, max_bytes=1024)
+        if (
+            set(body) != {"id", "decision", "revision", "scopeSha256", "confirm"}
+            or body["confirm"] is not True
+        ):
+            raise ScopeDeniedError("Explicit opaque host approval required")
+        issued = int(time.time())
+        proof = sign_native_owner_approval(
+            os.environ.get(APPROVAL_KEY_ENV),
+            identity,
+            body["id"],
+            body["revision"],
+            body["scopeSha256"],
+            body["decision"],
+            issued,
+        )
+        return response(
+            {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
+        )
+
     @app.post("/v1/ui/setup/private-signin-proof")
     async def private_signin_proof(request: Request) -> JSONResponse:
         from potbot.tools.browser_approval_proof import (

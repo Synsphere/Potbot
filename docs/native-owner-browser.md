@@ -183,3 +183,16 @@ access. Failed activation is indeterminate and cannot be replayed. This is a
 dormant controller contract, not an enabled endpoint or live browser feature;
 its trusted callbacks must be bound to the qualified exclusive runtime and
 revocable gateway. Full renderer acceptance and GUI integration remain required.
+
+## Host-issued consent proof and dedicated approval transport
+
+The native consent decision has a separate HMAC domain and binds the exact
+workspace, authenticated owner principal, approval ID, revision, immutable
+scope digest, decision, and short issuance window. The operator setup proof
+endpoint uses the existing authenticated, CSRF-protected setup boundary.
+The dedicated Xpra bridge validates the proof and supervisor health before
+settling the exact native inbox revision; legacy browser proofs cannot be
+reused. The read endpoint returns only review metadata. No transport route
+creates a native request or launches a browser; the supervisor's inbox is
+empty until a trusted qualified exclusive launcher registers a request.
+The frontend notification and review adapter are still pending.

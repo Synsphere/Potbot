@@ -439,6 +439,12 @@ class XpraApplicationSupervisor:
         from potbot.tools.private_signin_approvals import PrivateSignInInbox
 
         self.private_signin_approvals = PrivateSignInInbox(workspace_id, principal_id)
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.tools.native_owner_approvals import NativeOwnerApprovalInbox
+
+        self.native_owner_approvals = NativeOwnerApprovalInbox(
+            WorkspaceContext(workspace_id, principal_id)
+        )
         self.recipes = {r.kind: r for r in recipes}
         self.backend, self.ledger, self.popen = backend, ledger, popen
         self.ai_monitor = ai_monitor
@@ -817,6 +823,28 @@ class XpraApplicationSupervisor:
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
         return self.browser_approvals.list()
+
+    def list_native_owner_approvals(self) -> list[dict[str, Any]]:
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        if self._stop.is_set():
+            raise ScopeDeniedError("Browser supervisor is stopping")
+        return self.native_owner_approvals.list(self.native_owner_approvals.owner)
+
+    def decide_native_owner_approval(
+        self, identifier: str, revision: int, scope_sha256: str, decision: str
+    ) -> dict[str, Any]:
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        if self._stop.is_set():
+            raise ScopeDeniedError("Browser supervisor is stopping")
+        return self.native_owner_approvals.decide(
+            self.native_owner_approvals.owner,
+            identifier,
+            revision,
+            scope_sha256,
+            decision,
+        )
 
     def list_private_signin_approvals(self) -> list[dict]:
         if self.operator_attachment is not None:

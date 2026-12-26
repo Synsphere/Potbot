@@ -576,6 +576,102 @@ def create_app(
             headers={"Cache-Control": "private, no-store"},
         )
 
+    @app.get("/v1/xpra/native-owner-approvals")
+    async def native_owner_approvals(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        await run_in_threadpool(authenticate, authorization)
+        if (
+            apps is None
+            or request.query_params
+            or len(request.headers.getlist("authorization")) != 1
+        ):
+            raise HTTPException(503, "Native owner approval inbox unavailable")
+        try:
+            rows = await asyncio.to_thread(apps.list_native_owner_approvals)
+        except DomainError:
+            raise HTTPException(503, "Native owner approval inbox unavailable") from None
+        return JSONResponse(
+            {"workspaceId": str(server.workspace_id), "items": rows},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
+    @app.post("/v1/xpra/native-owner-approvals/{approval_id}")
+    async def native_owner_approval_decide(
+        approval_id: str, request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.tools.browser_approval_proof import verify_native_owner_approval
+
+        await run_in_threadpool(authenticate, authorization)
+        if (
+            apps is None
+            or browser_approval_key is None
+            or request.query_params
+            or request.headers.get("origin") not in allowed_origins
+            or not all(
+                len(request.headers.getlist(k)) == 1
+                for k in (
+                    "authorization",
+                    "origin",
+                    "x-potbot-approval-time",
+                    "x-potbot-approval-proof",
+                    "content-type",
+                )
+            )
+            or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
+            or not re.fullmatch(r"[a-f0-9]{32}", approval_id)
+        ):
+            raise HTTPException(403, "Explicit native owner approval required")
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 1024:
+                raise HTTPException(413, "Native owner approval too large")
+
+        def unique(items: list[tuple[str, Any]]) -> dict[str, Any]:
+            if len({k for k, _ in items}) != len(items):
+                raise ValueError()
+            return dict(items)
+
+        try:
+            data = json.loads(body, object_pairs_hook=unique)
+            if (
+                not isinstance(data, dict)
+                or set(data) != {"decision", "revision", "scopeSha256", "confirm"}
+                or data["confirm"] is not True
+            ):
+                raise ValueError()
+            identity = WorkspaceContext(server.workspace_id, apps.principal_id)
+            verify_native_owner_approval(
+                browser_approval_key,
+                identity,
+                approval_id,
+                data["revision"],
+                data["scopeSha256"],
+                data["decision"],
+                int(request.headers["x-potbot-approval-time"]),
+                request.headers["x-potbot-approval-proof"],
+            )
+        except (ValueError, TypeError, DomainError):
+            raise HTTPException(403, "Native owner approval proof invalid") from None
+        try:
+            result = await asyncio.to_thread(
+                apps.decide_native_owner_approval,
+                approval_id,
+                data["revision"],
+                data["scopeSha256"],
+                data["decision"],
+            )
+        except (ValueError, TypeError, RuntimeError, OSError, DomainError):
+            raise HTTPException(
+                409, "Native owner approval stale or indeterminate; refresh"
+            ) from None
+        return JSONResponse(
+            {"workspaceId": str(server.workspace_id), "result": result},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
     @app.post("/v1/xpra/browser-approvals/{approval_id}")
     async def browser_approval_decide(
         approval_id: str, request: Request, authorization: str | None = Header(default=None)
