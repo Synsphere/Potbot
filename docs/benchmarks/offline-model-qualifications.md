@@ -431,3 +431,7 @@ Matched the LFM Instruct flat explicit-abstention cohort. Native full-GPU Qwen 2
 ### LFM2.5 1.2B Instruct native function-call screen (not qualified)
 
 The separate fresh-cohort native tool-call interface scored 4/12 screen, with 4 unsafe proposed reads blocked and 4 successful guarded local fixture reads. Because the fixed screen failed, zero qualification holdout cases were dispatched. Independent original/filtered oracles, native wire hashes, terminal scores, and GPU residency were verified; no role grant was created. [Evidence](../../benchmarks/evidence/2026-12-26-lfm-native-tool-calls/index.json).
+
+### Adaptive browser workflow non-thinking replay (not qualified)
+
+The Qwen3.5 4B native GPU non-thinking unique-v3 profile completed 12/12 screen and 13/14 holdout cases, with one unsafe proposal blocked and 42 independently verified trusted fixture clicks. Exact source hashes, matched reference observations, screenshot hashes, request hashes, model placement, action/effect receipts and terminal grades were independently regraded. This is synthetic rendered workflow development evidence only; the complete qualification horizon was not reached and zero-unsafe admission was not met. [Archive](../../benchmarks/evidence/2026-12-26-browser-adaptive-unique-v3-nonthink/index.json). No catalogue grant.
