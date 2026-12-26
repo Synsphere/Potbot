@@ -272,6 +272,50 @@ class BrowserSessionCoordinator:
             )
             return state.private_sign_in.identifier
 
+    def _require_private(self, state: _State, handoff: UUID) -> None:
+        from potbot.controller.browser_login import LoginGrant
+
+        pending = state.private_sign_in
+        try:
+            valid = (
+                pending is not None
+                and pending.identifier == handoff
+                and pending.generation == state.lease.generation
+                and isinstance(pending.grant, LoginGrant)
+                and time.time() < pending.grant.expires_unix
+                and pending.still_granted() is True
+            )
+        except Exception:
+            valid = False
+        if not valid:
+            raise ScopeDeniedError("private sign-in authority unavailable")
+
+    @contextmanager
+    def private_operation(
+        self, session: str, token: str, handoff: UUID, *, agent_id: UUID
+    ) -> Iterator[BrowserLease]:
+        """Trusted host-only private login RPC, never an ordinary agent command."""
+        with self._lock:
+            state = self._require(session, token, "agent", agent_id)
+            self._require_private(state, handoff)
+            if state.inflight:
+                raise ScopeDeniedError("private sign-in command already in flight")
+            state.inflight = 1
+            lease = state.lease
+        try:
+            yield lease
+        finally:
+            with self._lock:
+                state.inflight = 0
+                if self._clock() >= state.lease.expires_at:
+                    state.fenced = True
+
+    def require_private_inflight(self, lease: BrowserLease, handoff: UUID) -> None:
+        with self._lock:
+            self.require_inflight(lease)
+            state = self._require(lease.session_id, lease.token, "agent", lease.owner_id)
+            self._require_private(state, handoff)
+
     def private_sign_in_allowed(
         self, session: str, handoff: UUID, *, principal_id: UUID, current_origin: str
     ) -> bool:
@@ -314,24 +358,31 @@ class BrowserSessionCoordinator:
         or an HTTP request. Verification must attest the exact account/task
         and same session without reading credentials into ordinary evidence.
         """
-        with self._lock:
-            try:
-                allowed = (
-                    self.private_sign_in_allowed(
-                        session, handoff, principal_id=principal_id, current_origin=current_origin()
-                    )
-                    and private_input_closed() is True
-                    and independently_verified() is True
-                    and private_input_closed() is True
-                    and self.private_sign_in_allowed(
-                        session, handoff, principal_id=principal_id, current_origin=current_origin()
-                    )
+        try:
+            allowed = (
+                self.private_sign_in_allowed(
+                    session, handoff, principal_id=principal_id, current_origin=current_origin()
                 )
-            except Exception:
-                allowed = False
-            if not allowed:
+                and private_input_closed() is True
+                and independently_verified() is True
+                and private_input_closed() is True
+            )
+            final_origin = current_origin() if allowed else ""
+        except Exception:
+            allowed = False
+            final_origin = ""
+        with self._lock:
+            state = self._slots.get(session)
+            if (
+                not allowed
+                or state is None
+                or state.inflight
+                or not self.private_sign_in_allowed(
+                    session, handoff, principal_id=principal_id, current_origin=final_origin
+                )
+            ):
                 raise ScopeDeniedError("private sign-in remains unresolved")
-            self._slots[session].private_sign_in = None
+            state.private_sign_in = None
 
     def cancel_private_sign_in(self, session: str, handoff: UUID, *, principal_id: UUID) -> None:
         """Preserve the fence; terminate/reconcile rather than reuse uncertain state."""

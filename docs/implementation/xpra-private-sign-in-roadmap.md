@@ -48,3 +48,20 @@ read-only until those trusted components are wired; no external-tab fallback
 pretends to be the same session. Tests exercise cross-principal and origin
 denial, blocked ordinary operations, revocation/expiry, failed verification,
 closed input requirement, cancellation and preservation of original lease.
+
+
+### Supervisor admission wired
+
+For reserved agent sessions the host login controller now pauses the actual
+Xpra supervisor coordinator before performing state readback or passkey
+initiation. Only the trusted private login RPC with the exact handoff ID may
+use the original lease while paused; ordinary observation, capture and action
+RPCs are denied without dispatch. Grant revocation and expiry are rechecked
+around private dispatch and independent verification. A verified adapter result
+cannot release the agent fence by itself: authentication reconciliation
+requires a trusted private-input closure callback. The verification callbacks
+run outside the coordinator lock to avoid lock inversion with Xpra.
+
+The per-window human input stream and authenticated egress are still separate
+implementation and deployment milestones. No website login has been tested
+by this change.

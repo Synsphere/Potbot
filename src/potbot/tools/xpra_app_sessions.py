@@ -1187,6 +1187,27 @@ class XpraApplicationSupervisor:
             identifier, command, lease_token=lease_token, actor_agent_id=actor_agent_id
         )
 
+    def begin_browser_private_sign_in(
+        self, identifier: str, *, lease_token: str, agent_id: UUID,
+        grant: object, still_granted: Callable[[], bool],
+    ) -> UUID:
+        """Trusted host only: pin the live agent browser before private login."""
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        with self._lock:
+            app = self._get(identifier)
+            if (
+                app.agent_id != agent_id or app.recipe.kind != "controlled-browser"
+                or app.process.poll() is not None or app.indeterminate
+                or app.browser_control is None or self._guard is None
+                or self._guard.fenced or self._stop.is_set() or self.browser_leases is None
+            ):
+                raise ScopeDeniedError("private sign-in requires a live reserved agent browser")
+            return self.browser_leases.begin_private_sign_in(
+                identifier, lease_token, agent_id=agent_id, grant=grant,
+                still_granted=still_granted,
+            )
+
     def browser_login_command(
         self,
         identifier: str,
@@ -1194,19 +1215,28 @@ class XpraApplicationSupervisor:
         *,
         lease_token: str | None = None,
         actor_agent_id: UUID | None = None,
+        private_handoff: UUID | None = None,
     ) -> dict[str, Any]:
         """Host-only call from a checked LoginGrant; never a public HTTP/Cog route."""
         from potbot.tools.xpra_browser_worker import HOST_LOGIN_COMMANDS, validate_command
 
         approved = validate_command(command, allow_login=True)
-        if approved["op"] not in HOST_LOGIN_COMMANDS:
+        if (
+            approved["op"] not in HOST_LOGIN_COMMANDS
+            and not (approved == {"op": "state"} and private_handoff is not None)
+        ):
             raise ScopeDeniedError("host login dispatch requires the exact login command")
+        if actor_agent_id is not None and private_handoff is None:
+            raise ScopeDeniedError("agent login requires its private handoff reservation")
+        if private_handoff is not None and (actor_agent_id is None or self.browser_leases is None):
+            raise ScopeDeniedError("private handoff requires the original agent reservation")
         return self._browser_command(
             identifier,
             approved,
             lease_token=lease_token,
             actor_agent_id=actor_agent_id,
             allow_login=True,
+            private_handoff=private_handoff,
         )
 
     def _browser_command(
@@ -1217,6 +1247,7 @@ class XpraApplicationSupervisor:
         lease_token: str | None = None,
         actor_agent_id: UUID | None = None,
         allow_login: bool = False,
+        private_handoff: UUID | None = None,
     ) -> dict[str, Any]:
         """Read/control only the Chromium belonging to an admitted app session."""
         if self.operator_attachment is not None:
@@ -1265,22 +1296,36 @@ class XpraApplicationSupervisor:
                 )  # legacy operator-only profile
             if lease_token is None:
                 raise ScopeDeniedError("browser requires its current exclusive reservation")
-            with self.browser_leases.operation(
-                identifier,
-                lease_token,
-                owner_kind="agent" if actor_agent_id is not None else "operator",
-                owner_id=actor_agent_id or self.principal_id,
-            ) as lease:
+            if private_handoff is not None:
+                if actor_agent_id is None or not allow_login:
+                    raise ScopeDeniedError("invalid private sign-in dispatch")
+                reservation = self.browser_leases.private_operation(
+                    identifier, lease_token, private_handoff, agent_id=actor_agent_id
+                )
+            else:
+                reservation = self.browser_leases.operation(
+                    identifier,
+                    lease_token,
+                    owner_kind="agent" if actor_agent_id is not None else "operator",
+                    owner_id=actor_agent_id or self.principal_id,
+                )
+            with reservation as lease:
                 require_egress()
                 if self._browser_route is None:
-                    return (
+                    result = (
                         channel.call(command, allow_login=True)
                         if allow_login
                         else channel.call(command)
                     )
+                    if private_handoff is not None:
+                        self.browser_leases.require_private_inflight(lease, private_handoff)
+                    return result
 
                 def require_live() -> None:
-                    self.browser_leases.require_inflight(lease)
+                    if private_handoff is not None:
+                        self.browser_leases.require_private_inflight(lease, private_handoff)
+                    else:
+                        self.browser_leases.require_inflight(lease)
                     if self.operator_attachment is not None:
                         self.operator_attachment.require_healthy()
                     with self._lock:

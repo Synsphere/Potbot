@@ -124,6 +124,7 @@ class BrowserControlService:
         self._lock = threading.RLock()
         self._wire_lock = threading.RLock()
         self._login_pending: dict[str, tuple[LoginGrant, Callable[[], bool]]] = {}
+        self._login_handoffs: dict[str, UUID] = {}
         # The bounded invocation map survives evidence/journal failures. It is
         # also the only source of session identity for post-dispatch fencing.
         self._seen: dict[UUID, str] = {}
@@ -209,18 +210,23 @@ class BrowserControlService:
         reserved = self.reservations.get(grant.session)
         if reserved is not None:
             return self.apps.browser_login_command(
-                grant.session, command, lease_token=reserved.token, actor_agent_id=reserved.owner_id
+                grant.session, command, lease_token=reserved.token, actor_agent_id=reserved.owner_id,
+                private_handoff=self._login_handoffs.get(grant.session),
             )
         return self.apps.browser_login_command(grant.session, command)
 
     def _current_login_url(self, session: str) -> str:
         reserved = self.reservations.get(session)
         if reserved is not None:
-            raw = self.apps.browser_command(
+            handoff = self._login_handoffs.get(session)
+            if handoff is None or not isinstance(self.apps, XpraApplicationSupervisor):
+                raise ScopeDeniedError("agent login requires its private handoff reservation")
+            raw = self.apps.browser_login_command(
                 session,
                 {"op": "state"},
                 lease_token=reserved.token,
                 actor_agent_id=reserved.owner_id,
+                private_handoff=handoff,
             )
         else:
             raw = self.apps.browser_command(session, {"op": "state"})
@@ -259,6 +265,14 @@ class BrowserControlService:
                 if grant.session in self._fenced or grant.session in self._login_pending:
                     raise StateMismatchError("Browser login session is fenced or pending")
                 self._login_pending[grant.session] = (grant, still_granted)
+            # Pause the actual supervisor reservation before reading state or
+            # initiating a passkey. Other controller instances cannot bypass it.
+            reserved = self.reservations.get(grant.session)
+            if reserved is not None:
+                self._login_handoffs[grant.session] = self.apps.begin_browser_private_sign_in(
+                    grant.session, lease_token=reserved.token, agent_id=reserved.owner_id,
+                    grant=grant, still_granted=still_granted,
+                )
             # Keep ordinary dispatch blocked on any exception or nonverified
             # result. A host must reconcile or replace this session.
             if self.login_resolver is None:
@@ -273,6 +287,12 @@ class BrowserControlService:
                 still_granted=still_granted,
             )
             if outcome.status == "verified":
+                if reserved is not None:
+                    # The private input channel must be demonstrably closed and
+                    # account verification independently reconciled by the host.
+                    return LoginResolution(
+                        "verification_required", outcome.checks, outcome.attempted_source
+                    )
                 with self._lock:
                     self._login_pending.pop(grant.session, None)
             return outcome
@@ -283,6 +303,7 @@ class BrowserControlService:
         *,
         actor: WorkspaceContext,
         independently_verified: Callable[[], bool],
+        private_input_closed: Callable[[], bool] | None = None,
     ) -> None:
         """Host-only outcome readback; presence/consent or ambiguous effects do not auto-resume."""
         from potbot.controller.browser_login import exact_origin
@@ -297,6 +318,24 @@ class BrowserControlService:
                 or grant.session in self._fenced
             ):
                 raise ScopeDeniedError("Browser login outcome remains unresolved")
+
+            handoff = self._login_handoffs.get(grant.session)
+            if grant.session in self.reservations:
+                if (
+                    handoff is None or private_input_closed is None
+                    or not isinstance(self.apps, XpraApplicationSupervisor)
+                    or self.apps.browser_leases is None
+                ):
+                    raise ScopeDeniedError("agent login needs trusted private input closure")
+                self.apps.browser_leases.complete_private_sign_in(
+                    grant.session, handoff, principal_id=actor.principal_id,
+                    current_origin=lambda: self._current_login_url(grant.session),
+                    independently_verified=independently_verified,
+                    private_input_closed=private_input_closed,
+                )
+                self._login_handoffs.pop(grant.session)
+                self._login_pending.pop(grant.session)
+                return
 
             def current_authority() -> bool:
                 return (
