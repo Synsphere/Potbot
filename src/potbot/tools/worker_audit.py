@@ -44,11 +44,16 @@ _MAX_EVENT_LINE = 65536
 _MAX_EVENT_ROWS = 2000000
 
 
-# Only readiness waits can be interrupted by a verified normal thread-group
-# exit without a syscall result. Do not generalize this to filesystem, network,
-# or other calls. The raw trace and the kernel's task identity must agree.
+# Only readiness waits and exact decoded pipe reads can be interrupted by a
+# verified normal thread-group exit without a syscall result. A pipe read is
+# not treated as a completed access, and path/socket/unknown reads are excluded.
+# The raw trace and independent kernel task identities must agree.
 _GROUP_WAIT = re.compile(
     rb"^(?P<time>[0-9]{9,14}\.[0-9]+)\s+(?:poll|epoll_wait)\(.*"
+    rb"<unfinished \.\.\.>(?:\) = \?)?$"
+)
+_GROUP_PIPE_READ = re.compile(
+    rb"^(?P<time>[0-9]{9,14}\.[0-9]+)\s+read\([0-9]+<pipe:\[[0-9]+\]>,\s*"
     rb"<unfinished \.\.\.>(?:\) = \?)?$"
 )
 _GROUP_EXIT = re.compile(rb"^(?P<time>[0-9]{9,14}\.[0-9]+)\s+exit_group\(0\)\s+=\s+\?$")
@@ -77,49 +82,114 @@ def read_trace_tail(path: Path) -> bytes:
 def normal_group_waits(nodes: Iterable[Mapping[str, Any]], tails: Mapping[int, bytes]) -> set[int]:
     """Recompute normal group-exit proofs from sealed tails and kernel identities.
 
-    The task must be a directly traced CLONE_THREAD child of its kernel TGID.
-    Its final pending readiness wait must precede the leader's exit_group(0),
-    and both terminal records must be normal exits after that group call.
-    No syscall completion or file access is invented.
+    A thread may be created by another thread, and any verified member may
+    call exit_group(0). Require the complete traced same-TGID CLONE_THREAD
+    ancestry, a unique exact exit_group witness, normal leader/member exits
+    and an ordered final pending readiness wait or decoded pipe read.
+    Never invent a syscall result or completed file access.
     """
-    by_pid = {node["pid"]: node for node in nodes}
+    by_pid: dict[int, Mapping[str, Any]] = {}
+    for node in nodes:
+        pid = node.get("pid")
+        if type(pid) is not int or pid in by_pid:
+            return set()
+        by_pid[pid] = node
+
+    normal = {"state": "exited", "code": 0}
+
+    def group_id(pid: int) -> int | None:
+        node = by_pid.get(pid)
+        if node is None or node.get("exit") != normal:
+            return None
+        kernel = node.get("kernel_exit_resources")
+        if not isinstance(kernel, dict) or kernel.get("pid") != pid:
+            return None
+        tgid = kernel.get("tgid")
+        return tgid if type(tgid) is int and tgid > 0 else None
+
+    groups = {pid: group_id(pid) for pid in by_pid}
+    member_cache: dict[int, bool] = {}
+
+    def verified_member(pid: int) -> bool:
+        # Cache ancestry validation; even a malicious long/cyclic trace cannot
+        # force quadratic walks or recursion through the process tree.
+        tgid = groups.get(pid)
+        if tgid is None:
+            return False
+        chain: list[int] = []
+        visited: set[int] = set()
+        current = pid
+        valid = False
+        while current in by_pid and current not in visited and groups[current] == tgid:
+            if current in member_cache:
+                valid = member_cache[current]
+                break
+            visited.add(current)
+            chain.append(current)
+            node = by_pid[current]
+            if current == tgid:
+                valid = node.get("kind") in {"process", "root"}
+                break
+            if node.get("kind") != "thread":
+                break
+            parent = node.get("parent_pid")
+            if type(parent) is not int:
+                break
+            current = parent
+        for member in chain:
+            member_cache[member] = valid
+        return valid
+
+    # A valid group has a unique sealed exact exit_group(0) witness, whether
+    # its caller was the leader or another proved member of that same group.
+    witnesses: dict[int, list[tuple[float, float]]] = {}
+    leader_exits: dict[int, float] = {}
+    for pid in by_pid:
+        tgid = groups[pid]
+        if tgid is None or not verified_member(pid):
+            continue
+        lines = tails.get(pid, b"").splitlines()
+        if not lines:
+            continue
+        done = _NORMAL_EXIT.fullmatch(lines[-1])
+        if done is None:
+            continue
+        end = float(done["time"])
+        if pid == tgid:
+            leader_exits[tgid] = end
+        if len(lines) == 2:
+            group = _GROUP_EXIT.fullmatch(lines[0])
+            if group is not None:
+                start = float(group["time"])
+                if start <= end:
+                    witnesses.setdefault(tgid, []).append((start, end))
+
     proved: set[int] = set()
     for pid, node in by_pid.items():
-        if node.get("kind") != "thread" or node.get("exit") != {"state": "exited", "code": 0}:
-            continue
-        kernel = node.get("kernel_exit_resources", {})
-        if not isinstance(kernel, dict) or kernel.get("pid") != pid:
-            continue
-        tgid = kernel.get("tgid")
-        if type(tgid) is not int or tgid == pid or node.get("parent_pid") != tgid:
-            continue
-        leader = by_pid.get(tgid)
-        if leader is None or leader.get("exit") != {"state": "exited", "code": 0}:
-            continue
-        leader_kernel = leader.get("kernel_exit_resources", {})
-        if not isinstance(leader_kernel, dict) or (
-            leader_kernel.get("pid") != tgid or leader_kernel.get("tgid") != tgid
+        tgid = groups[pid]
+        if (
+            tgid is None
+            or pid == tgid
+            or node.get("kind") != "thread"
+            or not verified_member(pid)
+            or tgid not in leader_exits
+            or len(witnesses.get(tgid, [])) != 1
         ):
             continue
-        wait_lines, leader_lines = (
-            tails.get(pid, b"").splitlines(),
-            tails.get(tgid, b"").splitlines(),
-        )
-        if len(wait_lines) != 2 or len(leader_lines) != 2:
+        lines = tails.get(pid, b"").splitlines()
+        if len(lines) != 2:
             continue
-        wait = _GROUP_WAIT.fullmatch(wait_lines[0])
-        done = _NORMAL_EXIT.fullmatch(wait_lines[1])
-        group = _GROUP_EXIT.fullmatch(leader_lines[0])
-        leader_done = _NORMAL_EXIT.fullmatch(leader_lines[1])
-        if wait and done and group and leader_done:
-            # These timestamps share one strace clock. Equality is possible at
-            # microsecond resolution, so do not infer missing ordering.
-            if (
-                float(wait["time"])
-                <= float(group["time"])
-                <= min(float(done["time"]), float(leader_done["time"]))
-            ):
-                proved.add(pid)
+        wait = _GROUP_WAIT.fullmatch(lines[0]) or _GROUP_PIPE_READ.fullmatch(lines[0])
+        done = _NORMAL_EXIT.fullmatch(lines[1])
+        if wait is None or done is None:
+            continue
+        group, witness_done = witnesses[tgid][0]
+        if (
+            float(wait["time"])
+            <= group
+            <= min(float(done["time"]), witness_done, leader_exits[tgid])
+        ):
+            proved.add(pid)
     return proved
 
 

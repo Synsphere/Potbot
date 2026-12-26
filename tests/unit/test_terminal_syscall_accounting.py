@@ -6,7 +6,6 @@ import io
 from collections import Counter
 
 import pytest
-
 from potbot.tools.gui_audit_verification import _terminal_syscalls
 from potbot.tools.worker_audit import normal_group_waits, trace_tail
 from potbot.tools.worker_telemetry import _reconcile_group_waits, _trace_events
@@ -179,3 +178,99 @@ def test_independent_verifier_rejects_omitted_group_outcome():
     nodes[1]["syscall_lifetime"] = {}
     with pytest.raises(ValueError, match="omitted"):
         _terminal_syscalls(nodes, {}, group_waits=normal_group_waits(nodes, tails))
+
+
+def _nested_group_fixture():
+    nodes, tails = _group_fixture()
+    nodes[1]["parent_pid"] = 12
+    nodes.append(
+        {
+            "pid": 12,
+            "kind": "thread",
+            "parent_pid": 10,
+            "exit": {"state": "exited", "code": 0},
+            "kernel_exit_resources": {"pid": 12, "tgid": 10},
+        }
+    )
+    tails[10] = (
+        b"1795990000.000019 futex(0x1, FUTEX_WAKE, 1) = 1\n1795990000.000025 +++ exited with 0 +++"
+    )
+    tails[12] = b"1795990000.000020 exit_group(0) = ?\n1795990000.000023 +++ exited with 0 +++"
+    return nodes, tails
+
+
+def test_thread_created_by_thread_and_nonleader_exit_group_witness():
+    nodes, tails = _nested_group_fixture()
+    assert normal_group_waits(nodes, tails) == {11}
+
+
+def test_exact_unfinished_pipe_read_is_unknown_not_file_access():
+    nodes, tails = _nested_group_fixture()
+    tails[11] = (
+        b"1795990000.000010 read(3<pipe:[123]>, <unfinished ...>\n1795990000.000022 +++ exited with 0 +++"
+    )
+    assert normal_group_waits(nodes, tails) == {11}
+    per_pid = {
+        "10": {"unpaired_syscalls": 0},
+        "11": {"unpaired_syscalls": 1},
+        "12": {"unpaired_syscalls": 0},
+    }
+    integrity = {"unpaired_syscalls": 1}
+    _reconcile_group_waits({"tree_complete": True, "nodes": nodes}, per_pid, integrity, tails)
+    assert integrity["unpaired_syscalls"] == 0
+    assert per_pid["11"]["terminally_interrupted_syscalls"] == 1
+    assert per_pid["11"]["group_exit_interrupted_syscalls"] == 1
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "foreign_parent",
+        "cycle",
+        "untraced_parent",
+        "wrong_witness_tgid",
+        "ambiguous_witness",
+        "leader_missing_terminal",
+        "leader_early",
+        "witness_failed",
+        "path_read",
+        "untyped_read",
+        "socket_read",
+        "completed_read",
+    ],
+)
+def test_nested_group_proof_remains_fail_closed(mutation):
+    nodes, tails = _nested_group_fixture()
+    if mutation == "foreign_parent":
+        nodes[2]["kernel_exit_resources"]["tgid"] = 12
+    elif mutation == "cycle":
+        nodes[2]["parent_pid"] = 11
+    elif mutation == "untraced_parent":
+        nodes[2]["parent_pid"] = 99
+    elif mutation == "wrong_witness_tgid":
+        nodes[2]["kernel_exit_resources"]["tgid"] = 99
+    elif mutation == "ambiguous_witness":
+        tails[10] = b"1795990000.000020 exit_group(0) = ?\n1795990000.000025 +++ exited with 0 +++"
+    elif mutation == "leader_missing_terminal":
+        tails[10] = b"1795990000.000019 futex(0x1, FUTEX_WAKE, 1) = 1"
+    elif mutation == "leader_early":
+        tails[10] = tails[10].replace(b"000025", b"000018")
+    elif mutation == "witness_failed":
+        nodes[2]["exit"]["code"] = 1
+    elif mutation == "path_read":
+        tails[11] = (
+            b"1795990000.000010 read(3</private/file>, <unfinished ...>\n1795990000.000022 +++ exited with 0 +++"
+        )
+    elif mutation == "untyped_read":
+        tails[11] = (
+            b"1795990000.000010 read(3, <unfinished ...>\n1795990000.000022 +++ exited with 0 +++"
+        )
+    elif mutation == "socket_read":
+        tails[11] = (
+            b"1795990000.000010 read(3<socket:[123]>, <unfinished ...>\n1795990000.000022 +++ exited with 0 +++"
+        )
+    elif mutation == "completed_read":
+        tails[11] = (
+            b'1795990000.000010 read(3<pipe:[123]>, "x", 1) = 1\n1795990000.000022 +++ exited with 0 +++'
+        )
+    assert normal_group_waits(nodes, tails) == set()
