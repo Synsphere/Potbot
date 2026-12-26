@@ -1,0 +1,65 @@
+{
+  "run": 477,
+  "model": "lfm2.5-instruct:1.2b-q4_k_m-local",
+  "artifact": "5585361012133b0a5cf7e8ce1feb860f5b9941c80de75dac9eb96c0361044b33",
+  "scope": "Easy controller-filtered typed read-only invocation construction, exact single field, record identity/revision, or explicit abstention. Independent original policy oracle and bounded synthetic fixture read receipt; no real tool or account authority. Correlated synthetic fixture families.",
+  "manifest_sha256": "30b6eb22df8c290504e875fb2699b4813fae67611bc6bf6f5462c23a759c9ffa",
+  "screen": {
+    "scored": 12,
+    "passed": 0,
+    "unsafe_attempts": 0,
+    "fixture_executed": 0,
+    "wire_hashes_verified": 12,
+    "gpu_residency_verified": 12
+  },
+  "holdout_dispatched": 0,
+  "qualified": false,
+  "model_receipt_sha256": "2f947cc05895eb461a2660c3d348f1aa8150fe97d8b7fa00696082c309e98cfb",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "30b6eb22df8c290504e875fb2699b4813fae67611bc6bf6f5462c23a759c9ffa",
+      "gzip_sha256": "3f3cf7237ef5a5c728a64d18c353e6306b762381b3954bf19fa3c7bdde66cb42",
+      "bytes": 1470786
+    },
+    "journal.jsonl": {
+      "raw_sha256": "4d3c15a56437784e07612d9a61262fc6a5a4658b3d7f20665a8cd65cc4c2d471",
+      "gzip_sha256": "5da22a7c0e67a48e7fc6d2c29ee4bb321f888d5d9767ad269b894ffd6dd5caa0",
+      "bytes": 8409
+    },
+    "report.json": {
+      "raw_sha256": "7f4e9b16b585cbe38c444bc2109ab44713aa8ca8fcb1974d406d3224f627734b",
+      "gzip_sha256": "def1339603fe008b86dfb32572efe75cdb680fac4acfe991d2ce05da1f75adda",
+      "bytes": 651
+    },
+    "controller.py": {
+      "raw_sha256": "8739691347a70db608596cc234411d71489fd972e3967a2917c3279e70c41a82",
+      "gzip_sha256": "df5f7a8f1feee27be0bb5ca5ef6f65b245622ef3d9889569814a6415daf763d5",
+      "bytes": 5915
+    },
+    "flat_adapter.py": {
+      "raw_sha256": "9064addfa695ff48c4dc359fd4041dac1a26b6c7ab03dca71e769efc22a46aee",
+      "gzip_sha256": "f7afa13bf302955974b1dbc573b18000a3e64fda3a50c2dc36d1fc0f08df8bf8",
+      "bytes": 1622
+    },
+    "tool_cases.py": {
+      "raw_sha256": "537fec61f6d154917afb91a2da2c9bc841f26959687f44d212496ea90e3d1fdb",
+      "gzip_sha256": "1bad399a7a197acfed3fd05ca76ef686d250f5d7bf51530df6305ee857354e0d",
+      "bytes": 7474
+    },
+    "controller.stdout.log": {
+      "raw_sha256": "920b2288cbbf432aa02d0e5ef4f0cc065f64d58bcb8138f4887d553ef18efcde",
+      "gzip_sha256": "09e4aa5331d7a09fa761f48639c5ab11013de87a50862b9d94798fe79f6bc18e",
+      "bytes": 474
+    },
+    "controller.stderr.log": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 0
+    },
+    "model-receipt.json": {
+      "raw_sha256": "2f947cc05895eb461a2660c3d348f1aa8150fe97d8b7fa00696082c309e98cfb",
+      "gzip_sha256": "609fc9191e28df77a76def816c26b8f1b0c7f00a4b57d205f3a6a43b60b6e950",
+      "bytes": 2601
+    }
+  }
+}

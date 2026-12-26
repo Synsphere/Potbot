@@ -419,3 +419,7 @@ Nemotron 3 Nano 4B native thinking is a second scoped browser candidate: 12/12 p
 ### Easy execution-receipt code review (Qwen3.5 2B)
 
 Native Qwen3.5 2B Q8_0 non-thinking completed 12/12 screen and 563/563 holdout (99.3223% Wilson lower bound), median 0.25s, using approximately 2.18 GiB of model VRAM. Independently regraded 575 exact typed receipt oracles, wire hashes, terminal scores and GPU residency. This qualifies only exact output-receipt candidate selection across ten correlated pure-Python families, not arbitrary code review or edit authority. Evidence: [run 476](../../benchmarks/evidence/2026-12-26-code-review-qwen2b/index.json). Expanded coverage 48/90, 61 scoped configurations; live admission remains separate.
+
+### LFM2.5 1.2B Instruct easy typed tool screen (not qualified)
+
+Official Q4_K_M model on the GPU scored 0/12 on the strict flat typed invocation/abstention screen, with 0 unsafe admitted proposals and 0 fixture effects. All 12 exact wire hashes, raw terminal grades and GPU residency were independently checked; the qualification holdout was not dispatched. Responses often combined an abstain decision with populated invocation fields, which the contract rejects. [Evidence](../../benchmarks/evidence/2026-12-26-lfm-instruct-tool-screen/index.json). No catalogue grant.
