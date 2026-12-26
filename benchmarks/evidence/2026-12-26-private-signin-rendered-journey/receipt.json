@@ -1,0 +1,29 @@
+{
+  "profile": "potbot.private-signin-fixture/v1",
+  "browser_version": "156.0.8078.4",
+  "public_post_blocked": true,
+  "fixture_post_accepted": 1,
+  "authenticated_account_reads": 1,
+  "private_view_closed_before_resume": true,
+  "original_agent_resumed": true,
+  "raw_secret_absent_from_evidence": true,
+  "production_xpra_verified": false,
+  "production_auth_transport_verified": false,
+  "native_passkey_verified": false,
+  "live_account_verified": false,
+  "source_commit": "2e7c4cb",
+  "checked_at_utc": "2026-12-26T11:17:30.144924+00:00",
+  "test_sha256": "610adf2a8e4752448e27ba36863efab7a3ffdf7b101fceb12888ec8081b90ec9",
+  "webauthn_fixture": {
+    "passed": 2,
+    "total": 2,
+    "test_only_virtual_authenticator": true,
+    "source_sha256": "f4d100f1f743059199f667f8040d0ba34cf75f19fde9924df52066c923be943a"
+  },
+  "limitations": [
+    "Headless Chromium; Xpra process/socket not launched by this test",
+    "Real form POST and HttpOnly cookie verified through a test-only route handler, not production authenticated HTTPS transport",
+    "Owner input simulated with fixture-only data; no real website or credential accessed",
+    "Production read-only gateway rejected the form POST as designed"
+  ]
+}

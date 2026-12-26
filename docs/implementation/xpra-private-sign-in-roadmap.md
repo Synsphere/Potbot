@@ -116,3 +116,26 @@ This is intentionally page input, not an OS authenticator or browser chrome
 control. The protected approval/UI entrypoint and authenticated egress still
 need wiring; native Xpra remains read-only. No actual account login or
 secret-bearing transport was exercised by tests.
+
+
+### Rendered whole-journey fixture acceptance
+
+An opt-in Chromium test exercises the real private worker event path and
+host supervisor/controller/coordinator: the original agent pauses, the
+private viewer enters disposable account credentials, a test-only authenticated
+route handler accepts the actual form POST, the browser receives a Secure
+HttpOnly session cookie, and a fresh account request checks that cookie.
+Verification and private viewer closure are both necessary before the original
+agent can resume and observe the authenticated page. No fixture secrets appear
+in the receipt. Two separate real Chromium WebAuthn tests also pass with a
+test-only virtual authenticator.
+
+The negative arm uses the production GET/HEAD route installation and proves
+that form POST is blocked before any broker request. The positive arm uses
+an explicitly test-owned route handler, not production network authority.
+Headless browser launch and Xpra stream construction are fixtures here, not
+proof of deployed native GUI or authenticated transport. The published receipt
+is synthetic rendered acceptance only; no live account or native credential
+store is qualified. Require a distinct operator-authorized authenticated
+HTTPS capability, approval/UI binding, signed guest deployment and independent
+same-session live account readback before promoting the real workflow.
