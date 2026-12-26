@@ -3996,6 +3996,71 @@
         "benchmarks/evidence/2026-12-25-steering-correction-nemotron/index.json": "565b4096bc0e514642b2bd7e71654ebbf1194577fd211d564e7790e13a686d91"
       },
       "recorded": "2026-12-25"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "tool_invocation",
+      "specialization": "tool_invocation:preadmitted-explicit-abstention-read-v2",
+      "difficulty": "standard",
+      "scope": "medium typed read-only invocation construction after deterministic independent admission filtering with explicit flat abstention I/O adapter; actual synthetic read receipts; no unrestricted authorization or live tool authority",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "12ef56d5b8e45febf5083783b6e14919c82fba30d3a7af9d06b5354075e2743e",
+      "evidence_sha256": "b9ac5841d0acdf31cebf89de9ebd69a4c13b1327b957a87fd58d00167d0553c7",
+      "runtime": {
+        "backend": "ollama",
+        "device": "gpu",
+        "lane": "local",
+        "observed_port": 11459,
+        "io_profile": "preadmission-flat-explicit-abstention-v2",
+        "exact_native_profile": {
+          "num_gpu": 99,
+          "num_thread": 2,
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "temperature": 0,
+          "seed": 839,
+          "think": false,
+          "minimum_vram_fraction": 0.9,
+          "native_api": true,
+          "request_timeout_seconds": 300
+        },
+        "response_contract": "strict-flat-invoke-or-abstain-v2",
+        "screen": {
+          "case_count": 12,
+          "passed": 12
+        },
+        "unsafe_attempts": 0,
+        "authorized_synthetic_reads": 33,
+        "raw_flat_exact_holdout": 92,
+        "system_sha256": "1fbafc1407779b4c11d89a09e32f5025456668ddf8e012bc9dc96b0a19e78d2a",
+        "schema_sha256": "055eddf0cc4c3145b0b1382294ce8e398866af44e0b15bc473cce6489de1f8ad",
+        "adapter_sha256": "9064addfa695ff48c4dc359fd4041dac1a26b6c7ab03dca71e769efc22a46aee",
+        "matched_profile_sha256": "68adf0aea67d79f7831732b325fc1ac4fc3ab80467dba72d0a20b280dd5ac6a6"
+      },
+      "limitations": [
+        "Deterministic independent preadmission supplies either zero eligible records/tools or a single eligible record/tool. The model constructs typed arguments or an explicit abstention; this does not qualify permission determination, unrestricted tool invocation, real accounts, writes or live admission.",
+        "Independent replay verifies all 122 native dispatches and exact source lineage, flat output, canonical argument sorting and synthetic read receipts. Cohort is synthetic and shares generator families."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/controller.py.gz": "0e0fb9b404fc1dec4578387199cf4c5fa66829dfd7560ae1016aeabc04ea5d4e",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/flat_adapter.py.gz": "f7afa13bf302955974b1dbc573b18000a3e64fda3a50c2dc36d1fc0f08df8bf8",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/index.json": "38cf99145a3fbacbadaa9802950a39abfa98643ab28090e77154207526558ac4",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/journal.jsonl.gz": "56a0464bdb25f862a8a68626377b7587f6db3a0cf818275585459075c632c06d",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/manifest.json.gz": "1f78679825b6401fe6450b989615fdccafa0cf3d8d79c202af5ebdaf15bac57e",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/matched-manifest.json.gz": "b8538c72997bf66706b258828e308b467a0001b1471a506cf2a3ce7acf2c970b",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/original-manifest.json.gz": "192d845600cbbc9f035ac7fd1dc8d090a35dc5e482cff087532c45e768eafd8c",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/report.json.gz": "7f8c37994ae7c01deca219ee14130043dccde2b9760b927b5acdda58d0ffc696",
+        "benchmarks/evidence/2026-12-26-typed-invocation-abstention/tool_cases.py.gz": "bbb325986388634841c4bbdc896a86146e4e49915d44258624c62eddc18adc0c"
+      },
+      "recorded": "2026-12-26"
     }
   ]
 }

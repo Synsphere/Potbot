@@ -333,12 +333,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "5225de9ea74913469ec0704a18619ea822df5f87e30e246d261adf833a4576dc",
-      "bytes": 32161,
+      "sha256": "6561fecf0616378e8afba8d2cf7dcee857dc79ef4b5d59a70c2a867b04c3f43a",
+      "bytes": 33028,
       "kind": "narrative_text",
-      "text_sha256": "5225de9ea74913469ec0704a18619ea822df5f87e30e246d261adf833a4576dc",
-      "characters": 32161,
-      "lines": 407,
+      "text_sha256": "6561fecf0616378e8afba8d2cf7dcee857dc79ef4b5d59a70c2a867b04c3f43a",
+      "characters": 33028,
+      "lines": 411,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38522,7 +38522,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "d8b61b93e93b84037702e659e9567bfaf0aa2a6ba0c906f53d2edf23ee096bdb",
+  "review_sha256": "d44fc8f4736d2aa4df1170f422fd933b407784891d72e4ac92764b2677d6d8b9",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112957,9 +112957,19 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:403-407",
-      "sha256": "707f41aa9a65f7f9b91d9b5499c3127689f0326f07870c5f861ded107d8f6848",
+      "locator": "line:403-408",
+      "sha256": "c3f6c895fcb9be4f682be6331d04e967827d5c54ce1ff1116463f8d0673874dd",
       "excerpt": "### Medium typed tool invocation development\n\nThe fresh multi-tool fixture exercises four read-only contracts, including exact workspace/kind/revision/field che",
+      "review_families": [
+        "evaluation",
+        "models"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/offline-model-qualifications.md",
+      "locator": "line:409-411",
+      "sha256": "08ad57fd061befdb925fe1fee260db96de6f53bac9115cd66a61b356e331b671",
+      "excerpt": "### Medium preadmitted typed read-only invocation (explicit abstention)\n\nQwen3.5 4B full-GPU native non-thinking with the flat explicit-abstention adapter compl",
       "review_families": [
         "evaluation",
         "models"
@@ -138525,7 +138535,7 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "261172814dd54d47badbf2f068189cac30caa67d850bea8ece12d0251eb811e4",
+          "sha256": "3d0926d30cfe7b080037e63c676f07a6bd7952e3fe687f0a32ad70b5fa912bfa",
           "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],
