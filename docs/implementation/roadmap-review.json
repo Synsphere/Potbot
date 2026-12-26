@@ -68433,7 +68433,7 @@
     },
     {
       "path": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "sha256": "52b7f5b421d87f487bbcad6fd0e3be380929f43364814c308e2642316df59c7d",
+      "sha256": "e71c3ae942327cbf531b674172cad2431822c8d76a16f34d3f033437d140bb9d",
       "families": [
         "evaluation",
         "browser",
@@ -68442,7 +68442,7 @@
         "stage-acceptance"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening. Nemotron matched 52/53 with 104 verified clicks; fresh sequential reference 122/122, original Qwen screen failed 8/12; neither broad GUI nor live authority.",
+      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening. Nemotron matched 52/53 with 104 verified clicks; fresh sequential reference 122/122, original Qwen screen failed 8/12; neither broad GUI nor live authority. Actual rendered Chromium commands through sealed Cogs and real PostgreSQL artifacts/events passed in a disposable headless test; original coding sandbox/Xpra/live qualification remains separate.",
       "narrative": [
         {
           "locator": "line:1-42",
@@ -68469,9 +68469,21 @@
           ]
         },
         {
-          "locator": "line:47-53",
-          "sha256": "d99a6933178a961db3f4e74c0d1c92cf5bbe310bce6575c3af160673bfaa31e4",
+          "locator": "line:47-56",
+          "sha256": "c2d820d1df951342925a15f4927b0502b85f6394b0ce3c98fddcf7d05fb2084b",
           "excerpt": "## Sequential fresh-frame local workflows (26 December)\n\nRun `python scripts/benchmark_browser_adaptive_workflows.py --output NEW_DIR --tesseract PATH` for the ",
+          "families": [
+            "evaluation",
+            "browser",
+            "sandbox",
+            "tool-schema",
+            "stage-acceptance"
+          ]
+        },
+        {
+          "locator": "line:57-61",
+          "sha256": "1035c3c654e2d189c74be0b2d201fca83f6ee43c3262c2fdbea075f9a9571f87",
+          "excerpt": "## Actual rendered Cog/controller acceptance\n\nThe opt-in `tests/integration/test_browser_rendered_cog.py` now connects the real sealed Cog registry, controller ",
           "families": [
             "evaluation",
             "browser",
@@ -98643,7 +98655,7 @@
       },
       {
         "path": ".github/workflows/browser-controller-s48.yml",
-        "sha256": "abc1fef52c4e8e7d174c17f7d234e17a8bfeb19b5565ce01e7d58ac1f108dd58",
+        "sha256": "68b9aedd937b25f6d826d41b0cf7c45424539f756470c5752d81b88ce62da6b2",
         "name": "S48 browser controller provenance",
         "state": "active",
         "scope": [
@@ -98655,7 +98667,8 @@
           "Verify nested child-plan causal journal against real PostgreSQL",
           "Reject skipped acceptance and record the exact checked-out source",
           "Remove only this job's disposable database",
-          "Retain controller-only evidence"
+          "Retain controller-only evidence",
+          "Opt-in test-owned rendered Chromium worker commands through real sealed Cogs and PostgreSQL artifacts"
         ],
         "latest_inspected_run": {
           "id": 41524516767,
@@ -98666,7 +98679,7 @@
           "event": "push"
         },
         "at_reviewed_base": false,
-        "qualification_limit": "Passing means the selected jobs/steps succeeded at the recorded head only. Conditional live smoke, disabled device profiles, skipped publication and other host gates are not promoted. A workflow with an older head is historical evidence."
+        "qualification_limit": "Passing means the selected jobs/steps succeeded at the recorded head only. Conditional live smoke, disabled device profiles, skipped publication and other host gates are not promoted. A workflow with an older head is historical evidence. Disposable headless test; no live Xpra, operator lease, rootfs or production repository capture qualification."
       },
       {
         "path": ".github/workflows/browser-rendered-acceptance.yml",

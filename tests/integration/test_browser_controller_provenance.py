@@ -34,8 +34,8 @@ from tests.unit.test_browser_cogs_s37 import JPEG, SESSION, Apps, request
 pytestmark = pytest.mark.postgres
 
 
-def configured(app_env, tmp_path, *, deny_at=None):
-    _, artifacts, _, _, state, _ = setup(app_env, tmp_path)
+def configured(app_env, tmp_path, *, deny_at=None, apps_factory=Apps, setup_factory=setup):
+    _, artifacts, _, _, state, _ = setup_factory(app_env, tmp_path)
     registry = BoundCogRegistry.browser()
     sealed = SynService(app_env.db, artifacts).import_snapshot(
         app_env.context,
@@ -44,7 +44,7 @@ def configured(app_env, tmp_path, *, deny_at=None):
         registry.snapshot,
     )
     selected_policy = ExecutionPolicy("a" * 64, "b" * 64, state["content_digest"], __version__)
-    apps = Apps(app_env.context)  # Only the Xpra RPC/stop boundary is scripted.
+    apps = apps_factory(app_env.context)  # Test-owned Xpra RPC/stop transport.
     service = BrowserControlService(
         actor=app_env.context,
         apps=apps,

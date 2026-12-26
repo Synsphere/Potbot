@@ -1,0 +1,39 @@
+{
+  "schema": "potbot.rendered-cog-local-acceptance/1",
+  "base": "aa04009",
+  "scope": "disposable headless rendered Chromium worker commands via test stdio, real sealed registry and PostgreSQL event/artifact receipts, known synthetic repository bytes; not Xpra or live operator/rootfs qualification",
+  "test": {
+    "name": "test_actual_rendered_action_through_sealed_browser_cogs",
+    "duration_s": 28.267,
+    "passed": true,
+    "junit_sha256": "6ad825277989560d57e303b44bf297666fed7715c638aa1424ed97a596721e28"
+  },
+  "controller_python": "3.12.15",
+  "browser_python": "3.14",
+  "playwright": "1.64.1",
+  "postgresql": "16.15",
+  "validated": {
+    "real_cog_invocations": 7,
+    "actual_trusted_clicks": 1,
+    "private_jpeg_captures": 2,
+    "duplicate_refused": true,
+    "foreign_session_refused": true,
+    "production_xpra": false,
+    "production_repository_capture": false
+  },
+  "regression_suite": {
+    "passed": 132,
+    "failed": 0
+  },
+  "local_original_controller_suite": "not qualified locally; explicit Linux coding runner unavailable after shorter Windows scratch path fixed Git fixture creation; CI original gate unchanged",
+  "source_sha256": {
+    "tests/integration/test_browser_rendered_cog.py": "d7d6f5dc246284c661e9c3ea779c8b2e0306acd2f6a43d9e4837596676e3ebeb",
+    "tests/browser/rendered_cog_fixture_worker.py": "4a5054f890fd8ca5c9a229a9233922daeb7b58e046d1de507145850098b82477",
+    "tests/integration/test_browser_controller_provenance.py": "8d579017a17db93263b8684c5924d2c249b36743cd0f3324053ab3223a288121",
+    "src/potbot/controller/browser_cogs.py": "fd3268283967ab66efb12fcd5b991d5fd1aea65b85d9c9b5b336a9ff768edfee",
+    "src/potbot/controller/execution_cogs.py": "d71243fa797553f4bfce6c94bd019b087c7123fda64142e71c10008d1c41e371",
+    "src/potbot/tools/xpra_browser_worker.py": "79991f5ca7609728574241254d987d38a3d0646cc6613ed8cd2ffe12cb0ee3fb",
+    "src/potbot/tools/browser_evidence.py": "50633510a0a403e8c8f0a724c184cbb849d730cce8cdcf3e4d5d1d7699fb5fe8",
+    "src/potbot/tools/repository.py": "ea86ef99474b172e960ec2484919a9688bf6c1bd65538bc7fcac37ab3ce72262"
+  }
+}

@@ -22,6 +22,10 @@ on:
       - 'tests/integration/test_execution_provenance.py'
       - 'scripts/check_browser_host_closeout.py'
       - 'tests/integration/test_browser_controller_provenance.py'
+      - 'tests/integration/test_browser_rendered_cog.py'
+      - 'tests/browser/rendered_cog_fixture_worker.py'
+      - 'sandbox/image/Dockerfile'
+      - 'scripts/check_browser_rendered.py'
       - 'tests/integration/test_repository_states.py'
       - 'tests/integration/conftest.py'
       - 'conftest.py'
@@ -67,8 +71,27 @@ jobs:
         run: |
           mkdir -p artifacts/browser-controller-s48
           uv run --locked python -m pytest -q tests/unit/test_browser_semantic_catalog.py tests/unit/test_browser_worker_hardening.py tests/unit/test_browser_cogs_s37.py tests/unit/test_browser_provenance_s48.py tests/unit/test_sandbox_cog_worker.py tests/unit/test_child_plans.py tests/unit/test_browser_host_closeout.py --junitxml=artifacts/browser-controller-s48/unit.xml
+      - name: Install sandbox-pinned Playwright for the disposable rendered Cog test
+        run: |
+          .venv/bin/python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from scripts.check_browser_rendered import image_pins
+          pin = image_pins(Path.cwd())['playwright']
+          subprocess.run(['uv', 'pip', 'install', '--python', '.venv/bin/python',
+                          f'playwright=={pin}'], check=True)
+          PY
+          bash scripts/ci_prepare_ubuntu_mirror.sh
+          .venv/bin/python -m playwright install --with-deps chromium
       - name: Start disposable PostgreSQL
         run: docker compose up --detach --wait --wait-timeout 90
+      - name: Exercise actual rendered Chromium through sealed browser Cogs
+        env:
+          POTBOT_RUN_RENDERED_COG: '1'
+        run: >-
+          .venv/bin/python -m pytest -q
+          tests/integration/test_browser_rendered_cog.py
+          --junitxml=artifacts/browser-controller-s48/rendered-cog.xml
       - name: Exercise real controller journals and private artifacts
         run: >-
           uv run --locked python -m pytest -q
@@ -93,6 +116,10 @@ jobs:
           if len(cases) != 6 or any(case.find(tag) is not None for case in cases
                                    for tag in ('skipped', 'failure', 'error')):
               raise SystemExit('All six PostgreSQL controller acceptance tests must pass without skips')
+          rendered = list(ElementTree.parse(report / 'rendered-cog.xml').iter('testcase'))
+          if len(rendered) != 1 or any(case.find(tag) is not None for case in rendered
+                                       for tag in ('skipped', 'failure', 'error')):
+              raise SystemExit('Rendered Cog integration must run exactly once without skips')
           nested = list(ElementTree.parse(report / 'nested-provenance.xml').iter('testcase'))
           if len(nested) != 1 or any(case.find(tag) is not None for case in nested
                                     for tag in ('skipped', 'failure', 'error')):
@@ -112,11 +139,15 @@ jobs:
               'tests/integration/test_execution_provenance.py',
               'tests/unit/test_browser_semantic_catalog.py',
               'tests/integration/test_browser_controller_provenance.py',
+              'tests/integration/test_browser_rendered_cog.py',
+              'tests/browser/rendered_cog_fixture_worker.py',
           )
           evidence = {
               'schema_version': 1,
-              'scope': 'postgresql-controller-with-scripted-browser-transport',
+              'scope': 'postgresql-controller-scripted-and-disposable-headless-rendered-cog',
               'controller_acceptance_passed': True,
+              'rendered_cog_acceptance_passed': True,
+              'rendered_cog_test_count': len(rendered),
               'live_browser_qualified': False,
               'nested_provenance_passed': True,
               'nested_sandbox_qualified': False,

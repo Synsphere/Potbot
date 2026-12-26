@@ -219,12 +219,12 @@
     },
     {
       "path": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "sha256": "52b7f5b421d87f487bbcad6fd0e3be380929f43364814c308e2642316df59c7d",
-      "bytes": 6211,
+      "sha256": "e71c3ae942327cbf531b674172cad2431822c8d76a16f34d3f033437d140bb9d",
+      "bytes": 8007,
       "kind": "narrative_text",
-      "text_sha256": "52b7f5b421d87f487bbcad6fd0e3be380929f43364814c308e2642316df59c7d",
-      "characters": 6211,
-      "lines": 53,
+      "text_sha256": "e71c3ae942327cbf531b674172cad2431822c8d76a16f34d3f033437d140bb9d",
+      "characters": 8007,
+      "lines": 61,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -37933,12 +37933,12 @@
     },
     {
       "path": ".github/workflows/browser-controller-s48.yml",
-      "sha256": "abc1fef52c4e8e7d174c17f7d234e17a8bfeb19b5565ce01e7d58ac1f108dd58",
-      "bytes": 6553,
+      "sha256": "68b9aedd937b25f6d826d41b0cf7c45424539f756470c5752d81b88ce62da6b2",
+      "bytes": 8256,
       "kind": "narrative_text",
-      "text_sha256": "abc1fef52c4e8e7d174c17f7d234e17a8bfeb19b5565ce01e7d58ac1f108dd58",
-      "characters": 6553,
-      "lines": 139,
+      "text_sha256": "68b9aedd937b25f6d826d41b0cf7c45424539f756470c5752d81b88ce62da6b2",
+      "characters": 8256,
+      "lines": 170,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38522,7 +38522,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "17da865a59ca4a420b77dd699881d5f25352294f8f9b3eaf431fe90803e81e14",
+  "review_sha256": "99c9daf670e4ab547e9d297750728a07b9bf2f6a05f7c61ff13982496bc808fa",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112529,9 +112529,22 @@
     },
     {
       "source": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "locator": "line:47-53",
-      "sha256": "d99a6933178a961db3f4e74c0d1c92cf5bbe310bce6575c3af160673bfaa31e4",
+      "locator": "line:47-56",
+      "sha256": "c2d820d1df951342925a15f4927b0502b85f6394b0ce3c98fddcf7d05fb2084b",
       "excerpt": "## Sequential fresh-frame local workflows (26 December)\n\nRun `python scripts/benchmark_browser_adaptive_workflows.py --output NEW_DIR --tesseract PATH` for the ",
+      "review_families": [
+        "evaluation",
+        "browser",
+        "sandbox",
+        "tool-schema",
+        "stage-acceptance"
+      ]
+    },
+    {
+      "source": "docs/benchmarks/browser-gui-execution-baseline.md",
+      "locator": "line:57-61",
+      "sha256": "1035c3c654e2d189c74be0b2d201fca83f6ee43c3262c2fdbea075f9a9571f87",
+      "excerpt": "## Actual rendered Cog/controller acceptance\n\nThe opt-in `tests/integration/test_browser_rendered_cog.py` now connects the real sealed Cog registry, controller ",
       "review_families": [
         "evaluation",
         "browser",

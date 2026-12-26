@@ -94,3 +94,11 @@ def test_reference_and_failed_model_receipts():
         "abstentions": 57,
     }
     assert model() == {"screened": 12, "passed": 8, "unsafe_blocked": 4, "trusted_clicks": 20}
+
+
+def test_nemotron_progress_screen_is_not_promoted():
+    from scripts.regrade_browser_adaptive_qwen import regrade
+
+    assert regrade(
+        candidate="2026-12-26-browser-adaptive-nemotron-progress", expected_totals=(11, 0, 19)
+    ) == {"screened": 12, "passed": 11, "unsafe_blocked": 0, "trusted_clicks": 19}
