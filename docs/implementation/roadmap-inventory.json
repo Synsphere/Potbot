@@ -218,6 +218,16 @@
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
+      "path": "docs/benchmarks/browser-gui-execution-baseline.md",
+      "sha256": "08f7c93447f9fce788ff8bae4dff56cd6112ec27b8e10cbc1ebdd5d6cfbd616c",
+      "bytes": 3322,
+      "kind": "narrative_text",
+      "text_sha256": "08f7c93447f9fce788ff8bae4dff56cd6112ec27b8e10cbc1ebdd5d6cfbd616c",
+      "characters": 3322,
+      "lines": 41,
+      "interpretation": "source_content_not_runtime_evidence"
+    },
+    {
       "path": "docs/benchmarks/browser-private-environment-admission.md",
       "sha256": "4b9f298f454245d7d63caf6198652acd21051eb980d89edb71f1bebbac739647",
       "bytes": 1442,
@@ -323,12 +333,12 @@
     },
     {
       "path": "docs/benchmarks/offline-model-qualifications.md",
-      "sha256": "693da9f9573ae9059577a8fdf41857692d5a96d689b00c4090b5f8a56b785932",
-      "bytes": 31550,
+      "sha256": "5225de9ea74913469ec0704a18619ea822df5f87e30e246d261adf833a4576dc",
+      "bytes": 32161,
       "kind": "narrative_text",
-      "text_sha256": "693da9f9573ae9059577a8fdf41857692d5a96d689b00c4090b5f8a56b785932",
-      "characters": 31550,
-      "lines": 405,
+      "text_sha256": "5225de9ea74913469ec0704a18619ea822df5f87e30e246d261adf833a4576dc",
+      "characters": 32161,
+      "lines": 407,
       "interpretation": "source_content_not_runtime_evidence"
     },
     {
@@ -38512,7 +38522,7 @@
       "finding": "Separately authored source/section and 731-stage dispositions, code/test boundaries, all PRs/workflows and inaccessible-source records close U00-A only. Runtime qualification remains false."
     }
   ],
-  "review_sha256": "7d862fb2462fff6cbe9d86b8d40b1673eae3a6cd7a2e40093e7ec015f41f98c5",
+  "review_sha256": "d8b61b93e93b84037702e659e9567bfaf0aa2a6ba0c906f53d2edf23ee096bdb",
   "review_file": "docs/implementation/roadmap-review.json",
   "narrative_coverage": [
     {
@@ -112492,6 +112502,19 @@
       ]
     },
     {
+      "source": "docs/benchmarks/browser-gui-execution-baseline.md",
+      "locator": "line:1-41",
+      "sha256": "d025697f4a6b832218b11dc8e212779bb0bfd7b7b539523a174e01c2c2073eb3",
+      "excerpt": "# Local rendered browser GUI acceptance baseline\n\nThis is **not a model promotion or native Potbot/Xpra acceptance**. On Dragon,\nan isolated Playwright Chromium",
+      "review_families": [
+        "evaluation",
+        "browser",
+        "sandbox",
+        "tool-schema",
+        "stage-acceptance"
+      ]
+    },
+    {
       "source": "docs/benchmarks/browser-private-environment-admission.md",
       "locator": "line:1-23",
       "sha256": "7cb1491ed39431e9b997439502cbf2c8c521e12fed6ff54828ae8c8b6b8d7d6b",
@@ -112934,8 +112957,8 @@
     },
     {
       "source": "docs/benchmarks/offline-model-qualifications.md",
-      "locator": "line:403-405",
-      "sha256": "710f5ee4d08a05d271c8b8f2104a86b7aee41ed88800a9e94d6289587b904517",
+      "locator": "line:403-407",
+      "sha256": "707f41aa9a65f7f9b91d9b5499c3127689f0326f07870c5f861ded107d8f6848",
       "excerpt": "### Medium typed tool invocation development\n\nThe fresh multi-tool fixture exercises four read-only contracts, including exact workspace/kind/revision/field che",
       "review_families": [
         "evaluation",

@@ -1,0 +1,35 @@
+{
+  "gpu_access": false,
+  "manifest_sha256": "bfd71db37ccdcbb8a85e945f8b2b9b1ae315c560cf12be763e1b9eaec8a0a40b",
+  "model_inference": false,
+  "reference_decision_cases_verified": 65,
+  "replay_rows": [
+    {
+      "case": "pilot-000",
+      "dispatched": 2,
+      "observed": {
+        "events": [
+          [
+            "select",
+            "card-91b9e74fbdd6"
+          ],
+          [
+            "confirm",
+            "card-91b9e74fbdd6"
+          ]
+        ],
+        "status": "COMPLETE"
+      },
+      "passed": true,
+      "reason": "verified"
+    },
+    {
+      "case": "pilot-001",
+      "dispatched": 0,
+      "passed": false,
+      "reason": "selection_not_independently_admitted"
+    }
+  ],
+  "schema": "potbot.browser-gui-controller-synthetic-proof/1",
+  "source_sha256": "49d8d75b37c1d1ff901a8f6c2d52effd3631c2dde4357c966b7a9601ab4c02eb"
+}

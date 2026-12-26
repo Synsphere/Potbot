@@ -68432,6 +68432,33 @@
       "sha256": "816ffbc6efd62e31a40d2a17c52a651485de81a6746b9c69da17cb7cc6f7b337"
     },
     {
+      "path": "docs/benchmarks/browser-gui-execution-baseline.md",
+      "sha256": "08f7c93447f9fce788ff8bae4dff56cd6112ec27b8e10cbc1ebdd5d6cfbd616c",
+      "families": [
+        "evaluation",
+        "browser",
+        "sandbox",
+        "tool-schema",
+        "stage-acceptance"
+      ],
+      "disposition": "retained_requirement_or_implementation_narrative",
+      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance.",
+      "narrative": [
+        {
+          "locator": "line:1-41",
+          "sha256": "d025697f4a6b832218b11dc8e212779bb0bfd7b7b539523a174e01c2c2073eb3",
+          "excerpt": "# Local rendered browser GUI acceptance baseline\n\nThis is **not a model promotion or native Potbot/Xpra acceptance**. On Dragon,\nan isolated Playwright Chromium",
+          "families": [
+            "evaluation",
+            "browser",
+            "sandbox",
+            "tool-schema",
+            "stage-acceptance"
+          ]
+        }
+      ]
+    },
+    {
       "path": "docs/benchmarks/browser-private-environment-admission.md",
       "sha256": "4b9f298f454245d7d63caf6198652acd21051eb980d89edb71f1bebbac739647",
       "families": [
@@ -68973,8 +69000,8 @@
           ]
         },
         {
-          "locator": "line:403-405",
-          "sha256": "710f5ee4d08a05d271c8b8f2104a86b7aee41ed88800a9e94d6289587b904517",
+          "locator": "line:403-407",
+          "sha256": "707f41aa9a65f7f9b91d9b5499c3127689f0326f07870c5f861ded107d8f6848",
           "excerpt": "### Medium typed tool invocation development\n\nThe fresh multi-tool fixture exercises four read-only contracts, including exact workspace/kind/revision/field che",
           "families": [
             "evaluation",
@@ -68982,7 +69009,7 @@
           ]
         }
       ],
-      "sha256": "693da9f9573ae9059577a8fdf41857692d5a96d689b00c4090b5f8a56b785932"
+      "sha256": "5225de9ea74913469ec0704a18619ea822df5f87e30e246d261adf833a4576dc"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

@@ -1,0 +1,41 @@
+# Local rendered browser GUI acceptance baseline
+
+This is **not a model promotion or native Potbot/Xpra acceptance**. On Dragon,
+an isolated Playwright Chromium 156.0.8078.4 CPU-only context rendered local
+synthetic pages (all request routes blocked). Native Tesseract 5.4.0 OCR over
+screenshot-palette regions supplied PixelCue-compatible words, confidence and
+boxes; PixelCue itself was not imported. A deterministic visual selector
+chose a colour/label card from six decoys and then a confirmation button.
+The bounded adapter checked exact current screenshot SHA and performed actual
+viewport clicks, never a hidden DOM selector. Trusted browser event records
+and exact final state independently verified each expected selection.
+
+12/12 pilot and 53/53 fresh holdout cases passed, with 130 actual clicks,
+zero network requests and no real account, service mutation or GPU inference.
+Cases are correlated variants of one visual selection/confirmation family,
+not independent broad difficulty/category qualification. Initial development
+smokes revealed full-screen OCR failure and reused JavaScript realms; those
+failures are retained in the evidence index. The full 53-case holdout followed
+a successful 12-case screen.
+
+Run the baseline with `python scripts/benchmark_browser_gui.py --output NEW_DIR
+--tesseract PATH` in an environment already providing Playwright Chromium,
+Pillow, NumPy and Tesseract. No package or browser download is made by the
+script. Capture folders retain screenshots, observations and separate receipts.
+The evidence index binds their original SHA-256; the repository retains
+public-safe synthetic observations and executable-effect receipts, not the
+larger unmodified screenshots.
+
+Use only the model-facing suite as model input. The separate oracle is bound
+to the suite SHA and independent actual event/effect receipts. Grade a JSON
+mapping of case ID to raw model response with
+`python scripts/benchmark_browser_gui_cohort.py grade --suite SUITE --oracle
+ORACLE --answers ANSWERS`. This validates model semantic candidate selection,
+not OCR quality or new browser execution. The second observation is conditional
+on the reference-path first action. A model that chooses an incorrect first
+candidate cannot be credited with real execution. Actual replay must
+independently revalidate current screenshot identity and exact safe target scope.
+
+The companion `scripts/browser_gui_model_controller.py` pins the model artifact, native request hashes and separate suite/oracle. Its synthetic dry-run and replay tests establish the grading and dispatch guard only. A real model run still needs all independently graded fixed-horizon decisions and actual admitted replay effects; the deterministic baseline is not a model qualification.
+
+From the repository root prepare an isolated controller bundle with `python scripts/browser_gui_model_controller.py prepare --source . --output NEW_DIR --model EXACT_MODEL --artifact EXACT_SHA256`. The `synthetic --bundle NEW_DIR --output NEW_FILE` mode verifies fixture selection + click effects and makes no model requests; `run --bundle NEW_DIR` is the explicitly admitted loopback GPU model run. The repository-normalized controller was independently prepared and its synthetic replay recorded two verified clicks plus zero dispatch for an invalid answer.

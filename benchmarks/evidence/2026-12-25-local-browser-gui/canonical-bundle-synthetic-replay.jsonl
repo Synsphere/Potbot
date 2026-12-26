@@ -1,0 +1,2 @@
+{"case":"pilot-000","dispatched":2,"observed":{"events":[["select","card-91b9e74fbdd6"],["confirm","card-91b9e74fbdd6"]],"status":"COMPLETE"},"passed":true,"reason":"verified"}
+{"case":"pilot-001","dispatched":0,"passed":false,"reason":"selection_not_independently_admitted"}

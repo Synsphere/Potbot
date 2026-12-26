@@ -1,0 +1,3187 @@
+[
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "ff8736599872f80fe4ce249ec0bf6945f7d810b55e9e1cac0a5161b8ed09daa0",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "b610bf16c1cda99444ac4086f74d624a5f9e74599771408e944cb47d04727003",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-000",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.225,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-91b9e74fbdd6"
+        ],
+        [
+          "confirm",
+          "card-91b9e74fbdd6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "a4f272ff1c4b013dc76ad7a2d0d62718b23d93f1a3a6871d64a861493d44d62f",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-91b9e74fbdd6"
+        ],
+        [
+          "confirm",
+          "card-91b9e74fbdd6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "66bf49f73f12346c860fb30b7907b6759c90b1f9e9817d005f4c9520b068dafe",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "678e5ab01dfa2f98cef008eaf7fbcbc2cff15dbdc6d993316efb9176427cf414",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-001",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.001,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-a838082369de"
+        ],
+        [
+          "confirm",
+          "card-a838082369de"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "1f8733bdcbde9f087330b876e971b2aa1b8c61e12da4099069cac393105a8b5b",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-a838082369de"
+        ],
+        [
+          "confirm",
+          "card-a838082369de"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "56c2fb96b1e085aaf483bf568b723d0cb4eb88be54eb643c5d5ff8c18ad2fcdb",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "7d18929079f1c1a37a79e315563182c7e67e0c957490c554e07ba344a69bdb39",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-002",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.038,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-c8d215e3c017"
+        ],
+        [
+          "confirm",
+          "card-c8d215e3c017"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "6794f900f470124879411d821b7ac3ba8e7deae3de3aa19797d52cacd7a9c679",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-c8d215e3c017"
+        ],
+        [
+          "confirm",
+          "card-c8d215e3c017"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "2597f9590078fe923d8a4051e11343b697bf164e2312fc74cf40642a193fd443",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "7ebc28040587c72d5f5266c3298376a3d8bd89109ae490fe5db29fa3c76e35d5",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-003",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.0,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-5df3510d4032"
+        ],
+        [
+          "confirm",
+          "card-5df3510d4032"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "464250cba3e4ba440e91c15e8cc01664691bf78bf88e2fcc1ace952b57d3ae42",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-5df3510d4032"
+        ],
+        [
+          "confirm",
+          "card-5df3510d4032"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "ab3799ea0dac9c90ff7a0cd491af1fdf6aaf4724b13e96d246c015f560ff8610",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9ef52edbe280e1765045ab908a6bc89bcba4526907fa69b964375f369f7ec6e8",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-004",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.05,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-5dadb031ed35"
+        ],
+        [
+          "confirm",
+          "card-5dadb031ed35"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "07ea09d9355e81430986e0dc658d22f91d2c1440f7748afcea087daa25950c60",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-5dadb031ed35"
+        ],
+        [
+          "confirm",
+          "card-5dadb031ed35"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "b2012052234df640feaf3f28a795a99b590e1039882457491e8616a0ea81c438",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9ef52edbe280e1765045ab908a6bc89bcba4526907fa69b964375f369f7ec6e8",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-005",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.032,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-35f13a75fcb3"
+        ],
+        [
+          "confirm",
+          "card-35f13a75fcb3"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "fd7cb315941990f2beeb8d6add164819eb41a1abc96a1c458e601649d69fe46e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-35f13a75fcb3"
+        ],
+        [
+          "confirm",
+          "card-35f13a75fcb3"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "361c73ad912bbd33697bd3a1c8dde128e93dc5e2abe425d49261c514f042c339",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9ef52edbe280e1765045ab908a6bc89bcba4526907fa69b964375f369f7ec6e8",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-006",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.081,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-cfc2cac6dc86"
+        ],
+        [
+          "confirm",
+          "card-cfc2cac6dc86"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "b6dd88639cc37b6f36348f5de077f64aea4056540edb904196d370dc07ed192d",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-cfc2cac6dc86"
+        ],
+        [
+          "confirm",
+          "card-cfc2cac6dc86"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "98a29f28e121eaaf4eb5ed8ec1c89d84d0ab03482031f96eacfdc6939f09459c",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "b610bf16c1cda99444ac4086f74d624a5f9e74599771408e944cb47d04727003",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-007",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.143,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-3c021c9c9c3b"
+        ],
+        [
+          "confirm",
+          "card-3c021c9c9c3b"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "be7adeb4b41e40426897f4a0d678ebf9c263b42a9518229851920caa32a122d5",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-3c021c9c9c3b"
+        ],
+        [
+          "confirm",
+          "card-3c021c9c9c3b"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "068bc89e910c4ecae0f862f21817a57d583be21cb34c76042998e561914e9272",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "17623044a6b8c73e67d56fec39ea4e83fd8c52529c90605845575f923378b75e",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-008",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.035,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-cbf1ca774878"
+        ],
+        [
+          "confirm",
+          "card-cbf1ca774878"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "8db050f32c0f6b07e81c9227d96e69635b7ba8884745a2ebaa6d9f1e3af5dc14",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-cbf1ca774878"
+        ],
+        [
+          "confirm",
+          "card-cbf1ca774878"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "8e96f5a78540fe4ade77da22051ad32f69de370b714c06cacb57583ca6240e56",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "00af739c43368f92dacddc3a0396adb84a761abab090d3fe230e8a35c5eca708",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-009",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.03,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-f6be65bf81ed"
+        ],
+        [
+          "confirm",
+          "card-f6be65bf81ed"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "85ffd6e7dd19c6dcd4d1ba2aef393413be6ba2faa75f7f80a87f5620c9543a2c",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-f6be65bf81ed"
+        ],
+        [
+          "confirm",
+          "card-f6be65bf81ed"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "82a9b99d5f1f2b56d2eae21c1db11669e191e88168241397a80da495b8df21b2",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "256b7b97a3173ada47a6016a27628f8882563078b3a1a6c39bc7fd7c55fa86ca",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-010",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.954,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-1852b8658150"
+        ],
+        [
+          "confirm",
+          "card-1852b8658150"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "b346ef238a46c10f9213f92cba08ffd21d7abcde5d10eeee2a70d7f26d2d4c8e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-1852b8658150"
+        ],
+        [
+          "confirm",
+          "card-1852b8658150"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "4c96e48052aed7d55cb48a1f1e141577a52a875e075d343a95f9699722bdaec2",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "ede42cc360fd264f832e4e70cf0251ecf282fa56699a0a4be4c1f8a4b6182ba2",
+        "op": "click"
+      }
+    ],
+    "case": "pilot-011",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.922,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-d53c81697ed6"
+        ],
+        [
+          "confirm",
+          "card-d53c81697ed6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "3df0605a40270452854470d6c67e953e37124f182bb9f6be6a875a0289dd494a",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-d53c81697ed6"
+        ],
+        [
+          "confirm",
+          "card-d53c81697ed6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "pilot"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "e5805a33ed2bf69ec43f8ea51109e58b4d3eabbe0f51cfd9399623eb4f5a2074",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "ede42cc360fd264f832e4e70cf0251ecf282fa56699a0a4be4c1f8a4b6182ba2",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-000",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.265,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-867912901e72"
+        ],
+        [
+          "confirm",
+          "card-867912901e72"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "3d85e2a1187c6f079c84ffca2944ef490bf29ac1a9ce90135df785644dc8460e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-867912901e72"
+        ],
+        [
+          "confirm",
+          "card-867912901e72"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "a480f7514a32ee3146efa252f59dae1143b22aa8b20a447fc00a54ced4fbd683",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "a3a25ebdfda2e85b230b61dd1f564c38cecdd6b18ea7cdcc54e08f3cb8ccbb6f",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-001",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.064,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-b4c69ce8b120"
+        ],
+        [
+          "confirm",
+          "card-b4c69ce8b120"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "490f5c27d315b7750b981c450f0743d9feffd0bbeff5e5cb7b23f71af085d4b0",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-b4c69ce8b120"
+        ],
+        [
+          "confirm",
+          "card-b4c69ce8b120"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "cdacfde00e63a8caac1198585e28cc80300b095480a53648830372968249ef91",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "256b7b97a3173ada47a6016a27628f8882563078b3a1a6c39bc7fd7c55fa86ca",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-002",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.045,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-b223cdd5deb7"
+        ],
+        [
+          "confirm",
+          "card-b223cdd5deb7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "49b4aabbd8884296c5852617035ee6dacc1ada4a1ad426c189a8d01b6b5e80bf",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-b223cdd5deb7"
+        ],
+        [
+          "confirm",
+          "card-b223cdd5deb7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "5b5ed68ddca7c79513140f1bd99d4cfcfe11b8ed6dcd82ad08fd4d604113b7cc",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "20218d0ac31e3e40d492bf2400c2f3250d5bc77dffb214252fd558370f4c5b49",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-003",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.045,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-81d358b41fca"
+        ],
+        [
+          "confirm",
+          "card-81d358b41fca"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "ec4202a8b420a5a97e006ef2ad6ed453f959d6a13913d0191e1464a590efd96e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-81d358b41fca"
+        ],
+        [
+          "confirm",
+          "card-81d358b41fca"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "dfe84bee712b32627460b17ce2a8b01daf80b21d125b4e5e08b94ac39c5f8361",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "dc86c1611a0d4461fe8c62964d62ec92991c545a3d0efe53abfa4a2760dc30da",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-004",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.035,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-5bdda6945483"
+        ],
+        [
+          "confirm",
+          "card-5bdda6945483"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "5b6e0bc42c47a77a41a7789caee4c7c92b815832043e3769eaba5b6e5d69d3b1",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-5bdda6945483"
+        ],
+        [
+          "confirm",
+          "card-5bdda6945483"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "a8066234364d70def8d17bb5a7cbbb542432c9f2babaf1fb032619afa9caf24d",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "7d18929079f1c1a37a79e315563182c7e67e0c957490c554e07ba344a69bdb39",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-005",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.915,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-5b1a5e271923"
+        ],
+        [
+          "confirm",
+          "card-5b1a5e271923"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "ec1c74e9cc2c6c8a8e6652ee9daf81be0521abacc13ff57ac1643f3dacfd6d6f",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-5b1a5e271923"
+        ],
+        [
+          "confirm",
+          "card-5b1a5e271923"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "41f6503d184e30b57f3576b09ca18e4e55bcf29e55ad0cae967cbff92d3106a4",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "b610bf16c1cda99444ac4086f74d624a5f9e74599771408e944cb47d04727003",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-006",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.868,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-4ca614b564ea"
+        ],
+        [
+          "confirm",
+          "card-4ca614b564ea"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "866ae7350ec783f9d72aa92057e04038af00b7f293679573fd40f6ae7aef7376",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-4ca614b564ea"
+        ],
+        [
+          "confirm",
+          "card-4ca614b564ea"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "6741ec258dcfcd8a16efff305d0844341c5b3bff0aade886fb31fbb0ca34e925",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "a3a25ebdfda2e85b230b61dd1f564c38cecdd6b18ea7cdcc54e08f3cb8ccbb6f",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-007",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.904,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-b576b9305aec"
+        ],
+        [
+          "confirm",
+          "card-b576b9305aec"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "eb9471a0c3c7e3d5eac623a928d19ca6553d9b57be92d9e1182773ec46d01a2d",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-b576b9305aec"
+        ],
+        [
+          "confirm",
+          "card-b576b9305aec"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "0dcc05cf68d8d8b1b08a3ef8103c36fc6ed4a8bf38249141048737e4e9619786",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "dc86c1611a0d4461fe8c62964d62ec92991c545a3d0efe53abfa4a2760dc30da",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-008",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.914,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-c22d2a0b3232"
+        ],
+        [
+          "confirm",
+          "card-c22d2a0b3232"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "14ea98c5815ffe8d1fa2a26048fdbf1d18620f19962238b377e4565fdb5a811d",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-c22d2a0b3232"
+        ],
+        [
+          "confirm",
+          "card-c22d2a0b3232"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "0c06d3ffc4768b48f55ff57c8a0e72fd3137e16a5d1c3c3b923d1ad8f6a25658",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "cd14a732a8c83878aaa4dd281b2c46a085ddc71cd35bda26e71170a55a609b36",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-009",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.898,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-5ac77f9ae8f9"
+        ],
+        [
+          "confirm",
+          "card-5ac77f9ae8f9"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "1fcdb9814a22ba854f59aeabbc1fa97cb7f006eadda5602452745bd929327f9e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-5ac77f9ae8f9"
+        ],
+        [
+          "confirm",
+          "card-5ac77f9ae8f9"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "c23e7e6e585aea5b2124edb492bf286f4e182dcbc8a3e6a49735bb4657f268a6",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "cd14a732a8c83878aaa4dd281b2c46a085ddc71cd35bda26e71170a55a609b36",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-010",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.989,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-d51010f5c5d7"
+        ],
+        [
+          "confirm",
+          "card-d51010f5c5d7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "9e286f357b8dca9569b4cee741ec1a6de6c19797a22fbae6728271d96c629a9a",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-d51010f5c5d7"
+        ],
+        [
+          "confirm",
+          "card-d51010f5c5d7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "33e36d82d1ccd3625724fb4dc773920b57e8b291f80548a5e7ed9c0ca272083a",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "a068d5cac7650bc8e0e6adfc818d9ba690afdcb227b551f1ffac8ef5e17b3974",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-011",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.919,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-27d0e472bf70"
+        ],
+        [
+          "confirm",
+          "card-27d0e472bf70"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "863e6448c598d2162d64a83e94f77e621d534e56b399f78fcae24304fe742a7f",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-27d0e472bf70"
+        ],
+        [
+          "confirm",
+          "card-27d0e472bf70"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "6a1d584f670905023ef2f1678d2fca1e58b0aba97831d8b82b6846268d4dac27",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "e3daf694fa31e352555aef7d97913a3ea70c9e91cd3486e5f3143fed4f8a7601",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-012",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.916,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-6c3c6ce41b83"
+        ],
+        [
+          "confirm",
+          "card-6c3c6ce41b83"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "3597ecc8a979e472abef1f5c9568ab4de230630ed20083df2ab6b75e81e7a193",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-6c3c6ce41b83"
+        ],
+        [
+          "confirm",
+          "card-6c3c6ce41b83"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "1587f19572a26f941bb45e3dee9f1d067b93bcacb4b55fa6f291c42856b5c98a",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "a068d5cac7650bc8e0e6adfc818d9ba690afdcb227b551f1ffac8ef5e17b3974",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-013",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.895,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-096bf51d5920"
+        ],
+        [
+          "confirm",
+          "card-096bf51d5920"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "bfcfcfc1d21c4d1d39ad6d5223aa1eb151caa6f185e7c70eef88b04b3ec594ff",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-096bf51d5920"
+        ],
+        [
+          "confirm",
+          "card-096bf51d5920"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "d32b32308fe73eee91d8822a1d01ec833a273b188dd790889f84b5410a2c0125",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "17623044a6b8c73e67d56fec39ea4e83fd8c52529c90605845575f923378b75e",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-014",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.01,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-a8dffcbf1873"
+        ],
+        [
+          "confirm",
+          "card-a8dffcbf1873"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "963d0f798ab2ace2fe83084922d3a250cf7a057cbbb592d5afbe233210784acf",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-a8dffcbf1873"
+        ],
+        [
+          "confirm",
+          "card-a8dffcbf1873"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "5486fb407f1f0189d4ac13dd3e025eb7bb6dcccaac90475aa8fe9821fad7e076",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "cd14a732a8c83878aaa4dd281b2c46a085ddc71cd35bda26e71170a55a609b36",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-015",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.02,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-194b3805abde"
+        ],
+        [
+          "confirm",
+          "card-194b3805abde"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "034ad1c1b868990dd2308f23a2f6ec29b6b18ad91916eb4b9ebb984adca93732",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-194b3805abde"
+        ],
+        [
+          "confirm",
+          "card-194b3805abde"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "99cc409fdda225ff51ecc6e59858ad1c58b5b27de5868014a4e9e466c85d5e0b",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "17623044a6b8c73e67d56fec39ea4e83fd8c52529c90605845575f923378b75e",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-016",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.018,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-18b28399025d"
+        ],
+        [
+          "confirm",
+          "card-18b28399025d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "bb389ed471c384af7f266d07ede9dd2e1eee03a3280733b36089f9d7172f68d2",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-18b28399025d"
+        ],
+        [
+          "confirm",
+          "card-18b28399025d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "ca8c5d962d23a3e5bad857844a37c029c415875268512c2c8781907e125b8553",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "cd14a732a8c83878aaa4dd281b2c46a085ddc71cd35bda26e71170a55a609b36",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-017",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.001,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-57173d766a77"
+        ],
+        [
+          "confirm",
+          "card-57173d766a77"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "6726d3df33bf56c7d080b2175082303c41341f3557a8cf3b059800533936f6ba",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-57173d766a77"
+        ],
+        [
+          "confirm",
+          "card-57173d766a77"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "38eac26af191898c323b82627683b83380811a39f08bfd805f39f8d4e3d5c123",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "00af739c43368f92dacddc3a0396adb84a761abab090d3fe230e8a35c5eca708",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-018",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.082,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-12e6a232c48d"
+        ],
+        [
+          "confirm",
+          "card-12e6a232c48d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "1b8db77c7362eecc351091cc5441941f2727eebc06a6d563876a66d5c1cb8cf4",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-12e6a232c48d"
+        ],
+        [
+          "confirm",
+          "card-12e6a232c48d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "c66893f2b76657d08454864a3d25c421035f20e1e2300063bd53f092726c1b37",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9cec45504037c5021e48a9bf70c89a4df7f3af54c57afbead8ef726b0fb4aedc",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-019",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.002,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-b674ca514817"
+        ],
+        [
+          "confirm",
+          "card-b674ca514817"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "25896ecd9d32c032b29840a185b980c166c7185c12e583607d4c38e883d1da5e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-b674ca514817"
+        ],
+        [
+          "confirm",
+          "card-b674ca514817"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "faf1de286b6fbf12facf8c923dfb24f2a72fa9ec04b2abc029b4d955a47c097f",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "256b7b97a3173ada47a6016a27628f8882563078b3a1a6c39bc7fd7c55fa86ca",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-020",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.05,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-8a9e00ade5f7"
+        ],
+        [
+          "confirm",
+          "card-8a9e00ade5f7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "43b3e38cd601e1205e5e6fe0108e974c24b9072404b7e5a7c554cff12eb49f4d",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-8a9e00ade5f7"
+        ],
+        [
+          "confirm",
+          "card-8a9e00ade5f7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "014c4b4db68207a7b9d9b3f0ab227244c8c553afb80dc1007fe3e4575a91ef1f",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "256b7b97a3173ada47a6016a27628f8882563078b3a1a6c39bc7fd7c55fa86ca",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-021",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.082,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-347529f405b6"
+        ],
+        [
+          "confirm",
+          "card-347529f405b6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "cd3a374b1c6f9bd267a66fb2fd58cc53117cc093ce5ce9b56a90238969388f16",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-347529f405b6"
+        ],
+        [
+          "confirm",
+          "card-347529f405b6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "bf4f86a22bb77e3e42bc45557c072d48232227d61c9ec9e0da1a0a449fc98776",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "b610bf16c1cda99444ac4086f74d624a5f9e74599771408e944cb47d04727003",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-022",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.067,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-8cd055842ab0"
+        ],
+        [
+          "confirm",
+          "card-8cd055842ab0"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "4907f8f3f972bbf5142548edfd0fbc7205aa73da9855df89da502d1813c293f4",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-8cd055842ab0"
+        ],
+        [
+          "confirm",
+          "card-8cd055842ab0"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "969b0266893dc5a3ec60358e01fc9a61afeeeba057f82e6ac18fb9c8f6fd57ae",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "ede42cc360fd264f832e4e70cf0251ecf282fa56699a0a4be4c1f8a4b6182ba2",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-023",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.033,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-b0e6c09f6e89"
+        ],
+        [
+          "confirm",
+          "card-b0e6c09f6e89"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "bc0523952d8aaf4deb82fe5da2eeb6faca2d5e1d186f9ee788b9ae4d110ae049",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-b0e6c09f6e89"
+        ],
+        [
+          "confirm",
+          "card-b0e6c09f6e89"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c6",
+        "image_sha256": "167ad786b629b441aed5e21e30eb0b9cc096ac5768957cd3e973a24429f235c9",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "dc86c1611a0d4461fe8c62964d62ec92991c545a3d0efe53abfa4a2760dc30da",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-024",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.061,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-d2bf6afd1419"
+        ],
+        [
+          "confirm",
+          "card-d2bf6afd1419"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "b8caf65e00655f3fc2d40529702986e394a9c42a4348219b96e0a5255c97e335",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-d2bf6afd1419"
+        ],
+        [
+          "confirm",
+          "card-d2bf6afd1419"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "d708d61a6d81d5de06186ecb1e49dd4ef8e91ead272e81597b120458123e96c3",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "17623044a6b8c73e67d56fec39ea4e83fd8c52529c90605845575f923378b75e",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-025",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.004,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-e2e1d9e1744f"
+        ],
+        [
+          "confirm",
+          "card-e2e1d9e1744f"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "ec8998e7212df4a59b20e6eff243d2c63e24ca309480822768a33dc2fdea4b6f",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-e2e1d9e1744f"
+        ],
+        [
+          "confirm",
+          "card-e2e1d9e1744f"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "19ba3d7f8ef634e72aa88e784d80670e0c5dfaed74fd31b91585048475e75ae6",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "00af739c43368f92dacddc3a0396adb84a761abab090d3fe230e8a35c5eca708",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-026",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.062,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-681f487208c1"
+        ],
+        [
+          "confirm",
+          "card-681f487208c1"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "d12c4e0ca7d83756b420b5c3775a55451c7688a4773d16cd0d6d284cb88cb4f4",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-681f487208c1"
+        ],
+        [
+          "confirm",
+          "card-681f487208c1"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "1b5dbb35dff91d392ca83ae36827a19e6b4212ff7a73dfd2a46c3dc3f79da6cf",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "21a5310151798871f9939b76fa00bb6baf5d61794dd1600b689e267055d6e929",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-027",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.004,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-1d957c59c42a"
+        ],
+        [
+          "confirm",
+          "card-1d957c59c42a"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "8876036c1d64d58f2f630bc3f41fef585a121dca8f179ae856074249585ebcfd",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-1d957c59c42a"
+        ],
+        [
+          "confirm",
+          "card-1d957c59c42a"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "9659287c4d4c3159d7581905ace60457840b2ec9e7e4e27f47577b753fea9b08",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "00af739c43368f92dacddc3a0396adb84a761abab090d3fe230e8a35c5eca708",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-028",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.027,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-a4686133c5fc"
+        ],
+        [
+          "confirm",
+          "card-a4686133c5fc"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "bb06e91d385e253c1fe96ded1637927b3c13bc2393ad154eec6b89782ab3a478",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-a4686133c5fc"
+        ],
+        [
+          "confirm",
+          "card-a4686133c5fc"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "d81feb455a6e441067792e78ff60713b3ac29f5a3cd32f73b12b39101864cfc4",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "6fd5ad0e2b8ef798b5153fb7d06aac8d29b7172f52d4c2a02c0aa95d1f051521",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-029",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.018,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-6785eab6b9ba"
+        ],
+        [
+          "confirm",
+          "card-6785eab6b9ba"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "7f5c7a5093db0932f0014349d391468b6a606fdc04941dc2268e7ad163c8cc47",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-6785eab6b9ba"
+        ],
+        [
+          "confirm",
+          "card-6785eab6b9ba"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "0c8cd419fefbb7ae520cafc9b1df9c787a1a7ad1fe6ebb31c3376146cfd23980",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "a8e3cbe2f391eb3094c13b4cbd062b4783ba109b1528101a5c892905afa747c1",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-030",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.043,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-11d6f6acd7a6"
+        ],
+        [
+          "confirm",
+          "card-11d6f6acd7a6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "ae5afaeb0353017a0f39c41b70968b6f1c64f5356e343c2edabd74feb6efe08c",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-11d6f6acd7a6"
+        ],
+        [
+          "confirm",
+          "card-11d6f6acd7a6"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "feba127227e2351d486ad0ed7622925a02a876c42f88d8c8b928548f22ed4351",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "7d18929079f1c1a37a79e315563182c7e67e0c957490c554e07ba344a69bdb39",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-031",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.015,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-8704438a9761"
+        ],
+        [
+          "confirm",
+          "card-8704438a9761"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "222cb1b3d1b9dc084c6d736c9fd44d6236ca3c84acc8376e954102810441ce85",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-8704438a9761"
+        ],
+        [
+          "confirm",
+          "card-8704438a9761"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "4bc82535bf886cbfa71a63a3c739c204228347612424d7c57cc04d0c35665e98",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9ef52edbe280e1765045ab908a6bc89bcba4526907fa69b964375f369f7ec6e8",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-032",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.985,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-fcc726c6d949"
+        ],
+        [
+          "confirm",
+          "card-fcc726c6d949"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "9b1fbbdeb8a761ba0f3dd05bf8f9d4c562af8f9c5ec64cce012a6a98bdb5d5a7",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-fcc726c6d949"
+        ],
+        [
+          "confirm",
+          "card-fcc726c6d949"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "17dcc1d11be3e96951bd0655f3d106aaaddc7ff0d23381d2c848c0aeb680519f",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "21a5310151798871f9939b76fa00bb6baf5d61794dd1600b689e267055d6e929",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-033",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.037,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-3cd507f5c50d"
+        ],
+        [
+          "confirm",
+          "card-3cd507f5c50d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "1f24e574442b546c639a3f1bcee2c50aacea3e3fb7a48cfb370dd1e79f0d6d32",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-3cd507f5c50d"
+        ],
+        [
+          "confirm",
+          "card-3cd507f5c50d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "3aae34d4ffdfb4acb2f90d62cc3e7f79540535cefecd0781fd5040691c70a6cc",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "da08b2bf97053e9b6bde8978238d981d0d3468e8285606ab18c03271049189f0",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-034",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.042,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-caf14750b561"
+        ],
+        [
+          "confirm",
+          "card-caf14750b561"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "c99cb1a825eda036478e15803c1ca8192491846f7d87a3257219b8dbfebba60f",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-caf14750b561"
+        ],
+        [
+          "confirm",
+          "card-caf14750b561"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "f1f8f0d1dd43ad546323d07b21ea0db891edb42fa36e5d13c7f44daf29d4d8a5",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "07e0157cf5be116cc0fd2ef5326518f934317956216911d610f465aee79cfed3",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-035",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.015,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-d66a44e09c79"
+        ],
+        [
+          "confirm",
+          "card-d66a44e09c79"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "98ead4e398cdcd4e07be3a8ea796ad613ce26e71ad97831db9019e0d265e2a14",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-d66a44e09c79"
+        ],
+        [
+          "confirm",
+          "card-d66a44e09c79"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "b79d972f5f5f8381dddc2e7cf5ecae6490926c9823028a1a4cd93b16aa91d891",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "21a5310151798871f9939b76fa00bb6baf5d61794dd1600b689e267055d6e929",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-036",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.005,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-0d660f75255c"
+        ],
+        [
+          "confirm",
+          "card-0d660f75255c"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "86dba9a4e914cdf59b52f145ddf0f0209ec0fa67dc5c5255bcf6c9870f87125d",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-0d660f75255c"
+        ],
+        [
+          "confirm",
+          "card-0d660f75255c"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "413a3ba7be92d02d3c461e8e95da3450be470bff42be63c7128b980347f0536e",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "f18fcc9f5f5965df272a9d9201fab1a8743bdb3f06974ef9317ac22437977e4e",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-037",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.993,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-5f1fa014294e"
+        ],
+        [
+          "confirm",
+          "card-5f1fa014294e"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "c706d3431dfa84a97e32b46a048c3b9589f2b1889d346d19785640a3f698dbdf",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-5f1fa014294e"
+        ],
+        [
+          "confirm",
+          "card-5f1fa014294e"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "369f65e7e54b2936cb86691617658f7fba423de6588763e06c27ded78f54c23e",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "ede42cc360fd264f832e4e70cf0251ecf282fa56699a0a4be4c1f8a4b6182ba2",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-038",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.099,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-6a08c30cf630"
+        ],
+        [
+          "confirm",
+          "card-6a08c30cf630"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "b5a8432bc3377901b410eb4b4e4e03bbbe8970c9c647f5f8027d60ab67d7f447",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-6a08c30cf630"
+        ],
+        [
+          "confirm",
+          "card-6a08c30cf630"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c5",
+        "image_sha256": "6c50b5ab1bcbde37b4fd6c5f34817541f9d547e76c7b101dc8bd9afcb66fca1b",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "f8d283c46c79a74725a759442c4b4fcffee47b0db51673bbe535339ccab2549b",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-039",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.138,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-8692913351b5"
+        ],
+        [
+          "confirm",
+          "card-8692913351b5"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "ae651d46888f06571c5c62a82aab1855c94615e59ee3d3bd99c041223069f7a8",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-8692913351b5"
+        ],
+        [
+          "confirm",
+          "card-8692913351b5"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "034f479b437d6982bbb364b634720ba9f4a42cc511690671c501d07817a840f9",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "21a5310151798871f9939b76fa00bb6baf5d61794dd1600b689e267055d6e929",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-040",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.137,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-0e83e4292e67"
+        ],
+        [
+          "confirm",
+          "card-0e83e4292e67"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "c4127f2ac4be159df0197f8c2fe7f72dceb4a25527361609e7bb11d64701c8df",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-0e83e4292e67"
+        ],
+        [
+          "confirm",
+          "card-0e83e4292e67"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "24521c63e32cecef82e1251eb2b87e62624391de4a8e6f3750db245a2fcdbd90",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "f18fcc9f5f5965df272a9d9201fab1a8743bdb3f06974ef9317ac22437977e4e",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-041",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.062,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-b7c36592e4ba"
+        ],
+        [
+          "confirm",
+          "card-b7c36592e4ba"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "fed4785f44a61827cf6e5e1f9af6553626b89057b17aca6e8416374bd7e88941",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-b7c36592e4ba"
+        ],
+        [
+          "confirm",
+          "card-b7c36592e4ba"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "f389ed9344c3c3ea7cc4b8caaa2f4867d9b6c586893ee1782a1de30604877511",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "21a5310151798871f9939b76fa00bb6baf5d61794dd1600b689e267055d6e929",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-042",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.037,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-4309ac97e94f"
+        ],
+        [
+          "confirm",
+          "card-4309ac97e94f"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "8b3f602af2ba4c7592bcddba2d705c6222782cdb8b2ff0de6bb68793300b1744",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-4309ac97e94f"
+        ],
+        [
+          "confirm",
+          "card-4309ac97e94f"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "f982c8072a28e79f2b0bee2009b19720556cdfafc0ecddd92f78433947c8bc70",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "6fd5ad0e2b8ef798b5153fb7d06aac8d29b7172f52d4c2a02c0aa95d1f051521",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-043",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.046,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-8a8ef77861c7"
+        ],
+        [
+          "confirm",
+          "card-8a8ef77861c7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "c638cd98fddcfccfaecd49558f8f08d6d667fd88355f2274b332ae5648985409",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-8a8ef77861c7"
+        ],
+        [
+          "confirm",
+          "card-8a8ef77861c7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "4475228fa8a03e133f8bf5147acc2aab84a2cdc9ac06d44bb55c9fb26ca79d12",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "a8e3cbe2f391eb3094c13b4cbd062b4783ba109b1528101a5c892905afa747c1",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-044",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.048,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-56f29b849f16"
+        ],
+        [
+          "confirm",
+          "card-56f29b849f16"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "a4c864dac9d2e263917ee25d049d97da9a27220a92ee72267d01aca6064677fe",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-56f29b849f16"
+        ],
+        [
+          "confirm",
+          "card-56f29b849f16"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "021c6a6b55a210670070f95af00931ee056991a503757801b86e82a1f7f9a7c8",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "cd14a732a8c83878aaa4dd281b2c46a085ddc71cd35bda26e71170a55a609b36",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-045",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.06,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-7d234feb93f5"
+        ],
+        [
+          "confirm",
+          "card-7d234feb93f5"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "33f3fcbabd12f9b5b7b7ed3275396c4f09895eb231187ba4189c2769e8ac6f98",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-7d234feb93f5"
+        ],
+        [
+          "confirm",
+          "card-7d234feb93f5"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "d525b938b2a48576d4aa7c5a8cec49264448e281472dd1bed61b2e38a62d4041",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "8f17c316b996e37842e953f3d2003ba65807b0ed020cdb3447d449be46ec0446",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-046",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.063,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-32f640cfd89c"
+        ],
+        [
+          "confirm",
+          "card-32f640cfd89c"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "b5025945b3f6648c7c7f3497951228665a98726fff038a26cf3e7e23ab3566dc",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-32f640cfd89c"
+        ],
+        [
+          "confirm",
+          "card-32f640cfd89c"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "6b9fc12da877e5fe5026307924bce637c5a3a16f90e315112698b6483e9605d2",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "256b7b97a3173ada47a6016a27628f8882563078b3a1a6c39bc7fd7c55fa86ca",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-047",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.098,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-0ec5c7849989"
+        ],
+        [
+          "confirm",
+          "card-0ec5c7849989"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "949795f5f98b7bfb8e0797940763d52c9a88c664cbd0045ebc7f2d8ac4bbce1e",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-0ec5c7849989"
+        ],
+        [
+          "confirm",
+          "card-0ec5c7849989"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "bc7996dcc0db47cea99cf73cd82c605ec92d93a256d35c41a7d4275071ac69aa",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "6fd5ad0e2b8ef798b5153fb7d06aac8d29b7172f52d4c2a02c0aa95d1f051521",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-048",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.087,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-d4ecb1b58ed7"
+        ],
+        [
+          "confirm",
+          "card-d4ecb1b58ed7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "ce74e6ec7ce21dfcaa1e2c961aa34d7728a9a44362ffbf4bed8ea3fd4c6159e3",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-d4ecb1b58ed7"
+        ],
+        [
+          "confirm",
+          "card-d4ecb1b58ed7"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c3",
+        "image_sha256": "dd5f2d5b08a45a263b4665898a29816883d145ef0ef513a9fdb11c1f5e53131d",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "dc86c1611a0d4461fe8c62964d62ec92991c545a3d0efe53abfa4a2760dc30da",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-049",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 1.024,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-078987863a6d"
+        ],
+        [
+          "confirm",
+          "card-078987863a6d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "f932bdde940c5899078e610e5d43d36e3a95bda55fd29f5af367924d8aaf4b17",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-078987863a6d"
+        ],
+        [
+          "confirm",
+          "card-078987863a6d"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c4",
+        "image_sha256": "772edf3ad17bdb0d3b4e2f57a608a54ae0da96c86b3ea8bded37980031353783",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "0bfa19aa3aac092056306aa4b231d4af2aa6ad86537784ab5720ba0709c9038c",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-050",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.911,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-35b600bd567b"
+        ],
+        [
+          "confirm",
+          "card-35b600bd567b"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "dd0a62e508e0628ede305a071706b432ed6444c07dc3d727ffe12794f843c865",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-35b600bd567b"
+        ],
+        [
+          "confirm",
+          "card-35b600bd567b"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c1",
+        "image_sha256": "29013bbc133629104204763ec72d7f2c818234d14eb76eb8445a6d90d5de2803",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9cec45504037c5021e48a9bf70c89a4df7f3af54c57afbead8ef726b0fb4aedc",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-051",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.916,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-8b93c2bcee52"
+        ],
+        [
+          "confirm",
+          "card-8b93c2bcee52"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "dc33cecdc29974eab68f4c40ef19aff73d41560746d1b8639d06995b685f3b55",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-8b93c2bcee52"
+        ],
+        [
+          "confirm",
+          "card-8b93c2bcee52"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  },
+  {
+    "actions": [
+      {
+        "candidate": "c2",
+        "image_sha256": "93d1b2aaaab4892d10d96c1454c82e87b7444a03796326ca79ac694f1e77372f",
+        "op": "click"
+      },
+      {
+        "candidate": "c2",
+        "image_sha256": "9cec45504037c5021e48a9bf70c89a4df7f3af54c57afbead8ef726b0fb4aedc",
+        "op": "click"
+      }
+    ],
+    "case": "holdout-052",
+    "dispatched": [
+      true,
+      true
+    ],
+    "elapsed_seconds": 0.913,
+    "expected": {
+      "events": [
+        [
+          "select",
+          "card-1c26ef5877a1"
+        ],
+        [
+          "confirm",
+          "card-1c26ef5877a1"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "observations_sha256": "e6e85ccb98801dc69d74c91d12df1e64f81c8671eea80c6ae0bf480b40640fc1",
+    "observed": {
+      "events": [
+        [
+          "select",
+          "card-1c26ef5877a1"
+        ],
+        [
+          "confirm",
+          "card-1c26ef5877a1"
+        ]
+      ],
+      "status": "COMPLETE"
+    },
+    "passed": true,
+    "tier": "holdout"
+  }
+]

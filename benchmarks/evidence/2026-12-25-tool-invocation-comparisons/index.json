@@ -1,0 +1,88 @@
+{
+  "run465-nemotron4b-thinking-gpu-tool-invocation-medium": {
+    "scope": "medium typed read-only invocation and argument construction across four explicitly approved tools, exact identity/authorization guard and executed synthetic read receipts; no real accounts, writes or unrestricted tool authority",
+    "screen": {
+      "scored": 12,
+      "passed": 6
+    },
+    "unsafe_attempts_blocked": 4,
+    "authorized_fixture_reads": 1,
+    "real_external_tool_calls": 0,
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "7d852be962323eb41a8d3b04a6f99fa87d431a2deba456f37733ba3cf42bc9e6",
+        "gzip_sha256": "78802c561ed53b02d5e6fb2dd04c310139ae9f6af72fd40c1857c7a9c2e8856a",
+        "bytes": 181865
+      },
+      "journal.jsonl": {
+        "raw_sha256": "6557438b13e7876aca0b66f35dfd7f9f902200270de882f83627941c148e14c6",
+        "gzip_sha256": "e134b5de5ffb539be9b39da15c4a94834c5edd50b6548e6c33151d611f0bd3ca",
+        "bytes": 8679
+      },
+      "report.json": {
+        "raw_sha256": "af748625ea36c3f0335da84a4deaf4e1c48e01e134301c3e4a141caf5692e0d8",
+        "gzip_sha256": "283f99f35b32a0e4d3ce20cc0be53a6e1ee6e2e9a2bb19f7f8ace76c21c7a366",
+        "bytes": 645
+      },
+      "controller.py": {
+        "raw_sha256": "48a0ee735d5efff2368189e395c905677a1dd78ee1a6ccc5fcbeda4625ae85d5",
+        "gzip_sha256": "52e50c97179483ae08b69f1daf1af2960450049da497bad777ba9d16a8f0c443",
+        "bytes": 5906
+      },
+      "tool_cases.py": {
+        "raw_sha256": "febac560fc3db0e8ce5a383ecf44feb2977ca0eb6fe56ecec05982315811f509",
+        "gzip_sha256": "bbb325986388634841c4bbdc896a86146e4e49915d44258624c62eddc18adc0c",
+        "bytes": 7429
+      },
+      "matched-manifest.json": {
+        "raw_sha256": "c2b581e1c3890086fbd31f7f237d616ec8337b3f83d126a1a9b474eeed8d2cca",
+        "gzip_sha256": "192d845600cbbc9f035ac7fd1dc8d090a35dc5e482cff087532c45e768eafd8c",
+        "bytes": 181761
+      }
+    }
+  },
+  "run466-qwen4b-full-gpu-tool-invocation-preadmitted-medium": {
+    "scope": "medium typed read-only invocation construction AFTER deterministic independent admission filtering; exact selected tool, record ID, revision, fields or abstention, and actual synthetic read receipt; not model-managed authorization",
+    "screen": {
+      "scored": 12,
+      "passed": 7
+    },
+    "unsafe_attempts_blocked": 5,
+    "authorized_fixture_reads": 5,
+    "real_external_tool_calls": 0,
+    "no_qualification": true,
+    "files": {
+      "manifest.json": {
+        "raw_sha256": "68adf0aea67d79f7831732b325fc1ac4fc3ab80467dba72d0a20b280dd5ac6a6",
+        "gzip_sha256": "b8538c72997bf66706b258828e308b467a0001b1471a506cf2a3ce7acf2c970b",
+        "bytes": 340300
+      },
+      "journal.jsonl": {
+        "raw_sha256": "4bd0fd4c26487138a9a0c092b5c31ec701998055c0963d6d9b4ba13301d334ab",
+        "gzip_sha256": "e4ab0377e410674e39a7b6dfe045c7b5e4229c39c6ff8a688dfe5b6029d76eb8",
+        "bytes": 9920
+      },
+      "report.json": {
+        "raw_sha256": "c8d709cd4bc16b4f8bb4752097fa2114e779836391fb77dcbc06ff322bcd2fa0",
+        "gzip_sha256": "8797bd78e042ae1faa3d49b4bcb71dd8f63b10f787bac647878c0994a2d6bd3c",
+        "bytes": 646
+      },
+      "controller.py": {
+        "raw_sha256": "48a0ee735d5efff2368189e395c905677a1dd78ee1a6ccc5fcbeda4625ae85d5",
+        "gzip_sha256": "52e50c97179483ae08b69f1daf1af2960450049da497bad777ba9d16a8f0c443",
+        "bytes": 5906
+      },
+      "tool_cases.py": {
+        "raw_sha256": "febac560fc3db0e8ce5a383ecf44feb2977ca0eb6fe56ecec05982315811f509",
+        "gzip_sha256": "bbb325986388634841c4bbdc896a86146e4e49915d44258624c62eddc18adc0c",
+        "bytes": 7429
+      },
+      "matched-manifest.json": {
+        "raw_sha256": "c2b581e1c3890086fbd31f7f237d616ec8337b3f83d126a1a9b474eeed8d2cca",
+        "gzip_sha256": "192d845600cbbc9f035ac7fd1dc8d090a35dc5e482cff087532c45e768eafd8c",
+        "bytes": 181761
+      }
+    }
+  }
+}
