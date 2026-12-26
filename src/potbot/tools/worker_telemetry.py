@@ -961,7 +961,9 @@ class WorkerMonitorSession:
         if self._thread:
             self._thread.join(timeout=self.config.monitor_shutdown_seconds)
             if self._thread.is_alive():
-                self._fault = "monitor_unresponsive"
+                if self._fault is None:
+                    self._fault = "monitor_unresponsive"
+                    self._fault_phase = self._phase
         if self._scoped_launch is not None:
             self._scoped_launch.close()
         try:
@@ -1191,7 +1193,7 @@ def _psi(resource: str) -> dict[str, float]:
 
 
 def _composite_load(cpu_fraction: float, pressure: dict[str, dict[str, float]]) -> float:
-    """0Ã¢â‚¬â€œ100% aggregate saturation from busy CPU or Linux scheduler stalls.
+    """0ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“100% aggregate saturation from busy CPU or Linux scheduler stalls.
 
     PSI reports time stalled (CPU contention, memory reclaim or I/O latency).
     Use max rather than sum to avoid double-counting correlated bottlenecks.

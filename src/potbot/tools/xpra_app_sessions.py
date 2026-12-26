@@ -631,6 +631,18 @@ class XpraApplicationSupervisor:
                 # or stop accounting; readiness was independently checked.
                 pass
 
+    def _startup_supervision_loss(self, audit: Any) -> str | None:
+        """Return only a closed host-owned reason; never expose worker details."""
+        if self._guard is None or self._guard.fenced:
+            return "guard_fenced"
+        if audit is not None and not audit.healthy:
+            return "audit_lost"
+        if self.ai_monitor is not None and not self.ai_monitor.is_healthy():
+            return "monitor_lost"
+        if self.operator_attachment is not None and not self.operator_attachment.healthy():
+            return "operator_lost"
+        return None
+
     @staticmethod
     def _note_audit_fence(audit: Any, reason: str) -> None:
         if audit is not None:
@@ -903,16 +915,13 @@ class XpraApplicationSupervisor:
                     browser_control = BrowserControlChannel(process)
 
                     def startup_healthy() -> bool:
-                        return bool(
-                            self._guard is not None
-                            and not self._guard.fenced
-                            and (audit is None or audit.healthy)
-                            and (self.ai_monitor is None or self.ai_monitor.is_healthy())
-                            and (
-                                self.operator_attachment is None
-                                or self.operator_attachment.healthy()
-                            )
-                        )
+                        reason = self._startup_supervision_loss(audit)
+                        if reason is None:
+                            return True
+                        # Preserve the first closed reason, before generic
+                        # startup failure cleanup can hide which guard failed.
+                        self._note_audit_fence(audit, reason)
+                        return False
 
                     try:
                         receipt = browser_control.confirm_startup(

@@ -342,7 +342,7 @@ def run_operator(
                     image_digest=paths.image_digest,
                     qualification_sha256=paths.qualification_sha256,
                     mounts_sha256=mount_fingerprint(paths.ai_config_dir, paths.ai_history_dir),
-                    status=operator.status,
+                    status=operator.attachment_status,
                 )
             )
         refresh_checked = 0.0

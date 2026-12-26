@@ -163,3 +163,59 @@ def test_operator_faulted_watcher_releases_lock_only_after_workers_end(owner) ->
     # An unobserved change cannot be silently accepted as a new baseline.
     with pytest.raises(StateMismatchError):
         AiConfigHistoryMonitor(config_dir=config, past_dir=past).start()
+
+
+def test_owner_heartbeat_does_not_wait_for_release_inventory(owner, monkeypatch) -> None:
+    from potbot.tools import shared_tool_release_markers as markers
+    from potbot.tools.operator_attachment_s13 import (
+        OperatorAttachmentClient,
+        OperatorAttachmentServer,
+    )
+
+    op, _, _, _ = owner
+    entered = threading.Event()
+    release = threading.Event()
+    result = []
+
+    def blocked(_runtime):
+        entered.set()
+        assert release.wait(5)
+        return ("example-tool",)
+
+    with op:
+        monkeypatch.setattr(markers, "blocked_directories", blocked)
+        # The socket serves the live watcher/owner state even while the
+        # independent diagnostic scan is blocked on filesystem I/O.
+        thread = threading.Thread(target=lambda: result.append(op.status()))
+        thread.start()
+        try:
+            assert entered.wait(2)
+            endpoint = op.runtime.home.parent / "heartbeat.sock"
+            endpoint.parent.chmod(0o700)
+            with OperatorAttachmentServer(
+                socket_path=endpoint,
+                workspace_id=op.workspace_id,
+                image_digest=op.runtime.image_digest,
+                qualification_sha256=op.runtime.qualification_sha256,
+                status=op.attachment_status,
+            ):
+                client = OperatorAttachmentClient(
+                    socket_path=endpoint,
+                    workspace_id=op.workspace_id,
+                    image_digest=op.runtime.image_digest,
+                    qualification_sha256=op.runtime.qualification_sha256,
+                )
+                receipt = client.require_healthy()
+                assert receipt["history_healthy"] is True
+                assert receipt["pending_release_gates"] is None
+                assert not result
+        finally:
+            release.set()
+            thread.join(5)
+        assert not thread.is_alive()
+        assert result[0]["pending_release_gates"] == 1
+        monkeypatch.setattr(markers, "blocked_directories", lambda _: ("next",))
+        assert op.status()["pending_release_gates"] == 1
+        assert op.attachment_status()["pending_release_gates"] == 1
+        op._pending_release_observation = (time.monotonic() - 2, 1)
+        assert op.attachment_status()["pending_release_gates"] is None

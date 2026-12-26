@@ -478,3 +478,25 @@ def test_terminal_hangup_rechecks_membership_before_signalling(monkeypatch):
     open_pid.assert_called_once_with(101)
     close.assert_called_once_with(42)
     send_signal.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    ("component", "expected"),
+    [
+        ("none", None),
+        ("guard", "guard_fenced"),
+        ("audit", "audit_lost"),
+        ("monitor", "monitor_lost"),
+        ("operator", "operator_lost"),
+    ],
+)
+def test_startup_supervision_loss_identifies_exact_failed_guard(component, expected):
+    from types import SimpleNamespace
+
+    supervisor = SimpleNamespace(
+        _guard=SimpleNamespace(fenced=component == "guard"),
+        ai_monitor=SimpleNamespace(is_healthy=lambda: component != "monitor"),
+        operator_attachment=SimpleNamespace(healthy=lambda: component != "operator"),
+    )
+    audit = SimpleNamespace(healthy=component != "audit")
+    assert XpraApplicationSupervisor._startup_supervision_loss(supervisor, audit) == expected

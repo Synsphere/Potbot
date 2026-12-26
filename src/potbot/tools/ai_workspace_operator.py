@@ -9,6 +9,7 @@ termination remain mandatory. This is not a controller network endpoint.
 from __future__ import annotations
 
 import threading
+import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import replace
@@ -161,6 +162,7 @@ class AiWorkspaceOperator:
         self._started = False
         self._closed = False
         self._lifecycle = threading.RLock()
+        self._pending_release_observation: tuple[float, int | None] | None = None
 
     def _sources(self) -> tuple[Path, Path]:
         config, past = self.runtime.ai_config_dir, self.runtime.ai_history_dir
@@ -389,16 +391,9 @@ class AiWorkspaceOperator:
             backend.runtime = runtime
             authority.manager.runtime = runtime
 
-    def status(self) -> dict[str, object]:
+    def _status_document(self, pending: int | None) -> dict[str, object]:
         monitor = self._monitor
         worker = self._supervisor
-        from potbot.tools.shared_tool_release_markers import blocked_directories
-
-        pending: int | None = None
-        try:
-            pending = sum(not name.startswith(".") for name in blocked_directories(self.runtime))
-        except Exception:
-            pass  # Unknown/unavailable admission evidence never means released.
         return {
             "schema": "potbot-ai-workspace-operator/v1",
             "workspace_id": str(self.workspace_id),
@@ -408,6 +403,37 @@ class AiWorkspaceOperator:
             "supervised_runs": worker.active_runs if worker is not None else 0,
             "pending_release_gates": pending,
         }
+
+    def attachment_status(self) -> dict[str, object]:
+        """Live owner health, without scanning release markers on the heartbeat.
+
+        The main owner loop observes the advisory count. While a scan is
+        underway, failed or stale, report unknown (None), never zero by default.
+        Actual release and tool admission continue to inspect the authoritative
+        markers; this status cannot grant or release a capability.
+        """
+        observation = self._pending_release_observation
+        pending = (
+            observation[1]
+            if observation is not None and time.monotonic() - observation[0] <= 1.0
+            else None
+        )
+        return self._status_document(pending)
+
+    def status(self) -> dict[str, object]:
+        from potbot.tools.shared_tool_release_markers import blocked_directories
+
+        # Only the diagnostic/main-loop path performs the disk-backed inventory.
+        # Do not let it stall the independent, time-bounded owner socket.
+        started = time.monotonic()
+        self._pending_release_observation = None
+        pending: int | None = None
+        try:
+            pending = sum(not name.startswith(".") for name in blocked_directories(self.runtime))
+        except Exception:
+            pass  # Unknown/unavailable admission evidence never means released.
+        self._pending_release_observation = (started, pending)
+        return self._status_document(pending)
 
     def close(self, *, timeout_seconds: float = 10.0) -> None:
         """Cancel supervised work, require no live lease, flush, THEN stop."""
