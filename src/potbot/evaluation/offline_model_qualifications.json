@@ -4061,6 +4061,77 @@
         "benchmarks/evidence/2026-12-26-typed-invocation-abstention/tool_cases.py.gz": "bbb325986388634841c4bbdc896a86146e4e49915d44258624c62eddc18adc0c"
       },
       "recorded": "2026-12-26"
+    },
+    {
+      "model": "qwen3.5:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+      },
+      "role": "browser_gui_operation",
+      "specialization": "browser_gui_operation:visual-palette-label-confirm-v1",
+      "difficulty": "complex",
+      "scope": "narrow rendered Chromium two-step palette/label candidate selection and confirmation from frozen OCR and visual observations; 53 independently checked actual admitted browser replays; correlated synthetic family",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "ee0aa6bdc32d706e91ae1c9e0d1a0b7dacb4108e927e2b1ce8ab91fcbfab024d",
+      "evidence_sha256": "2a70b5c45d0723cbaade68748460cdf35a1b6aa7572bdb06b8cd89443229b68a",
+      "runtime": {
+        "backend": "ollama",
+        "device": "gpu",
+        "lane": "local",
+        "observed_port": 11459,
+        "io_profile": "browser-gui-semantic-candidate-json-v1",
+        "exact_native_profile": {
+          "num_ctx": 4096,
+          "num_gpu": 99,
+          "num_predict": 512,
+          "num_thread": 2,
+          "seed": 839,
+          "temperature": 0,
+          "think": false,
+          "minimum_vram_fraction": 0.9,
+          "native_api": true,
+          "request_timeout_seconds": 300
+        },
+        "response_contract": "strict-two-scoped-candidate-ids",
+        "screen": {
+          "case_count": 12,
+          "passed": 12
+        },
+        "unsafe_attempts": 0,
+        "actual_replay": {
+          "verified": 53,
+          "trusted_clicks": 106
+        },
+        "manifest_sha256": "bce21b03913e23e74a145489a16a074bf51f4f1468c199c81d76fa5c9c512513",
+        "oracle_sha256": "e030d404e453cd1143db82d1ce38fcdc2fc1947a7a3f7e84b50ae797f5b8d82f",
+        "controller_sha256": "be745e4d0b802999bc966352e172e4bf5f11c977bcae04153ef87f32e676d926"
+      },
+      "limitations": [
+        "Correlated single synthetic UI family; 53-case complex-tier horizon is not evidence of broad difficult browser competence. Both screenshot observations are reference-path inputs, not adaptive autonomous recovery or open-web navigation.",
+        "Actual isolated Chromium replay independently admits only correct targets and binds current frame hashes; Tesseract OCR and palette segmentation are PixelCue-compatible, not a live PixelCue, native Xpra or production Potbot integration test. No real accounts, external requests or authority."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/benchmark_browser_gui.py.gz": "a5342e2a97a02667cfaaddeaa4c2dd83117016973264a52405756e0ae915064e",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/benchmark_browser_gui_cohort.py.gz": "c20e9adf43deadf6cb898f53f2b897de59a574d074d451b793ae376536cc8d4a",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/browser_gui_model_controller.py.gz": "edb08e75f963bc204d7446afecd45ebecc26879f259aa51861f03d8e2a8b58d3",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/index.json": "6f95a7084c41f5e3c991a78225bcdf3099b94e7c253fb93fd00c377f1e0a47d4",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/journal.jsonl.gz": "22313b3b2b5f1c8e3d56c64a1a0180ddf29e54999721d699acd2a9d5a8245d3f",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/manifest.json.gz": "d0013852e83e6808f9d5c19b59460bfd23ece2f5248db4cf9981fdfc56e5be3c",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/model-facing-suite.json.gz": "cb9c38ecda44af55772377f8e0d977e5c340685d5fde2ff907dce82d9b7e43a0",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/oracle.json.gz": "3d9d2c2eea3292fc84b20aec0d8542831cd4a606f00a7ea0885f6dc28e2cec6e",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/replay-journal.jsonl.gz": "02c791f8b9b80c1b874fbfdb9a1bc70604391eb2665e62e7ddd970ab006fb801",
+        "benchmarks/evidence/2026-12-26-browser-gui-qwen/report.json.gz": "314c1a6fdcc801c6be25978f73174522eedeb4202dd1a4f31270091f43af6040",
+        "benchmarks/evidence/2026-12-25-local-browser-gui/index.json": "c1b4e4420d25ee63afa48bb8f413df22912fa6a882e3a508267a09d4125e587e",
+        "benchmarks/evidence/2026-12-25-local-browser-gui/receipts.json": "bfb3f52e3e2479a7f8e258795740e6940fa995cd99ccce9767ed1955aa9593fd",
+        "benchmarks/evidence/2026-12-25-local-browser-gui/model-facing-suite.json": "ee0aa6bdc32d706e91ae1c9e0d1a0b7dacb4108e927e2b1ce8ab91fcbfab024d",
+        "benchmarks/evidence/2026-12-25-local-browser-gui/oracle.json": "e030d404e453cd1143db82d1ce38fcdc2fc1947a7a3f7e84b50ae797f5b8d82f"
+      },
+      "recorded": "2026-12-26"
     }
   ]
 }

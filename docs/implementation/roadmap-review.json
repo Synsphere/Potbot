@@ -6390,7 +6390,7 @@
         {
           "path": "tests/unit/test_offline_model_qualifications.py",
           "symbol": "test_expanded_coverage_is_audit_only_and_counts_vision_cells_once",
-          "sha256": "3d0926d30cfe7b080037e63c676f07a6bd7952e3fe687f0a32ad70b5fa912bfa",
+          "sha256": "75fc90dc3f99585eec82898a464d99b3250e9a5b84d630bbe07a39ca948d04b2",
           "basis": "90 expanded audit cells, 41 covered; original live role set and general admission unchanged."
         }
       ],
@@ -68433,7 +68433,7 @@
     },
     {
       "path": "docs/benchmarks/browser-gui-execution-baseline.md",
-      "sha256": "08f7c93447f9fce788ff8bae4dff56cd6112ec27b8e10cbc1ebdd5d6cfbd616c",
+      "sha256": "277b4de61e2078707444e71eab0efb2c74f5a49ba02660759fade95f9caa2688",
       "families": [
         "evaluation",
         "browser",
@@ -68442,12 +68442,24 @@
         "stage-acceptance"
       ],
       "disposition": "retained_requirement_or_implementation_narrative",
-      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance.",
+      "assessment": "Actual local screenshot/OCR/coordinate execution baseline and separate exact model evaluation harness; no broad qualification or native Xpra acceptance. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening.",
       "narrative": [
         {
-          "locator": "line:1-41",
-          "sha256": "d025697f4a6b832218b11dc8e212779bb0bfd7b7b539523a174e01c2c2073eb3",
+          "locator": "line:1-42",
+          "sha256": "08f7c93447f9fce788ff8bae4dff56cd6112ec27b8e10cbc1ebdd5d6cfbd616c",
           "excerpt": "# Local rendered browser GUI acceptance baseline\n\nThis is **not a model promotion or native Potbot/Xpra acceptance**. On Dragon,\nan isolated Playwright Chromium",
+          "families": [
+            "evaluation",
+            "browser",
+            "sandbox",
+            "tool-schema",
+            "stage-acceptance"
+          ]
+        },
+        {
+          "locator": "line:43-45",
+          "sha256": "e981d6e9f68c943b3f64bfc72951bb7133d8aa641b6e134bd90891989a9a6b34",
+          "excerpt": "## Matched native model results (26 December)\n\nThe Qwen3.5 4B non-thinking model completed 12/12 pilot and 53/53 holdout with zero invalid candidate IDs. All 53",
           "families": [
             "evaluation",
             "browser",
@@ -68907,7 +68919,7 @@
         "models"
       ],
       "disposition": "scoped_offline_qualification_evidence",
-      "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use. Includes independently regraded synthetic structured Home receipt synthesis; does not confer generic synthesis or live admission. Independently verified exact receipt-sort GPT-OSS 53/53; actual OCR pilot and typed preflight controller evidence are separate from model and live qualification. New medium receipt synthesis 110/110 independently regraded; actual neural OCR development evidence, not live operation. Actual neural OCR raw text and refined spatial 726/726 independently regraded; six new scoped audit cells, not live vision or browser grants. Trained recovery candidates remain unqualified. Subsequent recovery, memory-ranking and Qwen3.6 invocation experiments are retained development and failed-gate evidence only; no new configurations promoted. The medium preadmitted typed invocation profile passed 110/110; scoped model/adapter evidence, not authorization for tool dispatch.",
+      "assessment": "Exact model, workload and runtime records with fixed-horizon confidence gates; narrower offline receipts do not grant live routing or external-tool use. Includes independently regraded synthetic structured Home receipt synthesis; does not confer generic synthesis or live admission. Independently verified exact receipt-sort GPT-OSS 53/53; actual OCR pilot and typed preflight controller evidence are separate from model and live qualification. New medium receipt synthesis 110/110 independently regraded; actual neural OCR development evidence, not live operation. Actual neural OCR raw text and refined spatial 726/726 independently regraded; six new scoped audit cells, not live vision or browser grants. Trained recovery candidates remain unqualified. Subsequent recovery, memory-ranking and Qwen3.6 invocation experiments are retained development and failed-gate evidence only; no new configurations promoted. The medium preadmitted typed invocation profile passed 110/110; scoped model/adapter evidence, not authorization for tool dispatch. Qwen3.5 4B exact browser candidate selection and actual trusted click replay passed 53/53, scoped correlated family only; Granite failed matched screening.",
       "narrative": [
         {
           "locator": "line:1-307",
@@ -69009,16 +69021,25 @@
           ]
         },
         {
-          "locator": "line:409-411",
-          "sha256": "08ad57fd061befdb925fe1fee260db96de6f53bac9115cd66a61b356e331b671",
+          "locator": "line:409-412",
+          "sha256": "b85ecad6c943f7ca7b127e555c34c4eb0567fa4c869cbbcd692b4ae3e5ab3698",
           "excerpt": "### Medium preadmitted typed read-only invocation (explicit abstention)\n\nQwen3.5 4B full-GPU native non-thinking with the flat explicit-abstention adapter compl",
+          "families": [
+            "evaluation",
+            "models"
+          ]
+        },
+        {
+          "locator": "line:413-415",
+          "sha256": "9ecdc8cecfa9213f969db2906edad7f9729fca9c135c6d7dfd014e9e949ba41d",
+          "excerpt": "### Complex-tier scoped rendered-browser selection and confirmation (Qwen3.5 4B)\n\nNative Qwen3.5 4B non-thinking passed 12/12 pilot and 53/53 held-out semantic ",
           "families": [
             "evaluation",
             "models"
           ]
         }
       ],
-      "sha256": "6561fecf0616378e8afba8d2cf7dcee857dc79ef4b5d59a70c2a867b04c3f43a"
+      "sha256": "724dedb01f5b3e3cdd30b5866f19efe1132a849a0409905127a79462c2f691a0"
     },
     {
       "path": "docs/benchmarks/phase-7-methodology.md",

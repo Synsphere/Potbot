@@ -1,0 +1,17 @@
+{
+  "manifest.json": {
+    "raw_sha256": "ee387a714d67494b5155ef5bc818bff2d3382166b12e9efd033e72beffeb9ef9",
+    "gzip_sha256": "01cc050f9acb3e77494f7925c7df01acb0634fe001fbaf5f9e7e495fec19bd15",
+    "bytes": 1187
+  },
+  "journal.jsonl": {
+    "raw_sha256": "19b59961ab0f6b029d65c55fc99826da82300aed1924059ff210705769cb9ef4",
+    "gzip_sha256": "a53000ebed996d7dea97e5b63c00a87d38a7995f3ce96a2f5d4ab1235734ef0f",
+    "bytes": 5479
+  },
+  "report.json": {
+    "raw_sha256": "77f2e300deaa5c7261609f585d41ae085c67262b211b5548f86408fb3cf27cad",
+    "gzip_sha256": "6e216dc1e515576dbfc55bab7526708f0a0f45d56a976163fbcd59201d148853",
+    "bytes": 508
+  }
+}

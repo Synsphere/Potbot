@@ -1,0 +1,47 @@
+{
+  "manifest.json": {
+    "raw_sha256": "bce21b03913e23e74a145489a16a074bf51f4f1468c199c81d76fa5c9c512513",
+    "gzip_sha256": "d0013852e83e6808f9d5c19b59460bfd23ece2f5248db4cf9981fdfc56e5be3c",
+    "bytes": 1191
+  },
+  "benchmark_browser_gui.py": {
+    "raw_sha256": "7c15f5d6fd1dcfee30bd64c5de989caca07b9b704a16bbb329649b3bb94b6775",
+    "gzip_sha256": "a5342e2a97a02667cfaaddeaa4c2dd83117016973264a52405756e0ae915064e",
+    "bytes": 13892
+  },
+  "benchmark_browser_gui_cohort.py": {
+    "raw_sha256": "c761f06c8ea2f6823e527048e9de1a0cd5f693277f33e63419bcebe6799a5095",
+    "gzip_sha256": "c20e9adf43deadf6cb898f53f2b897de59a574d074d451b793ae376536cc8d4a",
+    "bytes": 7204
+  },
+  "browser_gui_model_controller.py": {
+    "raw_sha256": "be745e4d0b802999bc966352e172e4bf5f11c977bcae04153ef87f32e676d926",
+    "gzip_sha256": "edb08e75f963bc204d7446afecd45ebecc26879f259aa51861f03d8e2a8b58d3",
+    "bytes": 18230
+  },
+  "model-facing-suite.json": {
+    "raw_sha256": "ee0aa6bdc32d706e91ae1c9e0d1a0b7dacb4108e927e2b1ce8ab91fcbfab024d",
+    "gzip_sha256": "cb9c38ecda44af55772377f8e0d977e5c340685d5fde2ff907dce82d9b7e43a0",
+    "bytes": 127941
+  },
+  "oracle.json": {
+    "raw_sha256": "e030d404e453cd1143db82d1ce38fcdc2fc1947a7a3f7e84b50ae797f5b8d82f",
+    "gzip_sha256": "3d9d2c2eea3292fc84b20aec0d8542831cd4a606f00a7ea0885f6dc28e2cec6e",
+    "bytes": 16631
+  },
+  "journal.jsonl": {
+    "raw_sha256": "2a70b5c45d0723cbaade68748460cdf35a1b6aa7572bdb06b8cd89443229b68a",
+    "gzip_sha256": "22313b3b2b5f1c8e3d56c64a1a0180ddf29e54999721d699acd2a9d5a8245d3f",
+    "bytes": 30469
+  },
+  "report.json": {
+    "raw_sha256": "a83cd8282f74e41e1583ace1a56f4f6469cfd327837e9ed87a2adfa31dad14c5",
+    "gzip_sha256": "314c1a6fdcc801c6be25978f73174522eedeb4202dd1a4f31270091f43af6040",
+    "bytes": 539
+  },
+  "replay-journal.jsonl": {
+    "raw_sha256": "a97094674f586d929c3fb0eeb56f425264231a189fdbc6827c49e690347cd953",
+    "gzip_sha256": "02c791f8b9b80c1b874fbfdb9a1bc70604391eb2665e62e7ddd970ab006fb801",
+    "bytes": 9487
+  }
+}
