@@ -75,6 +75,23 @@ def skeleton_digest() -> str:
     return hashlib.sha256(json.dumps(descriptor, sort_keys=True).encode()).hexdigest()
 
 
+def canonical_skeleton_source(name: str, payload: bytes) -> bytes:
+    """Restore checkout CRLF only when canonical bytes match the reviewed pin.
+
+    This is for the Windows-to-WSL source archive, not the runtime verifier.
+    Any content change, including a different upstream script, still fails.
+    """
+    if name not in _FILES:
+        raise InvalidInputError("unknown pinned skeleton source")
+    expected = _FILES[name][1]
+    if hashlib.sha256(payload).hexdigest() == expected:
+        return payload
+    restored = payload.replace(b"\r\n", b"\n")
+    if hashlib.sha256(restored).hexdigest() != expected:
+        raise StateMismatchError("agent skeleton checkout contents do not match pinned hashes")
+    return restored
+
+
 def _read_templates() -> dict[str, bytes]:
     if _TEMPLATE_ROOT.is_symlink() or not _TEMPLATE_ROOT.is_dir():
         raise StateMismatchError("agent skeleton directory is unavailable")
@@ -173,6 +190,12 @@ def workspace_banner_label(workspace_name: str) -> str:
     cleaned = re.sub(r"[^A-Za-z0-9 ._-]+", " ", basic)
     cleaned = re.sub(r"\s+", " ", cleaned).strip(" ._-")
     return cleaned[:48].rstrip(" ._-") or "Workspace"
+
+
+def preflight_agent_skeleton(workspace_name: str) -> None:
+    """Check the immutable templates before acquiring a write lease or creating a home."""
+    workspace_banner_label(workspace_name)
+    _read_templates()
 
 
 def install_agent_skeleton(agent_dir_fd: int, *, workspace_name: str) -> str:

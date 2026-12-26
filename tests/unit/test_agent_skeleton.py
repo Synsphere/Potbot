@@ -13,7 +13,7 @@ from uuid import uuid4
 
 import pytest
 
-from potbot.domain.errors import StateMismatchError
+from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.agent_homes import AgentHomeRegistry
 from potbot.tools.agent_skeleton import (
     SKELETON_SOURCE,
@@ -122,7 +122,8 @@ def test_tampered_template_denied_before_copy(registry, monkeypatch, tmp_path: P
     with pytest.raises(StateMismatchError):
         owner.provision(workspace, uuid4())
     assert not list(home.rglob("skeleton.json"))
-    assert [item["state"] for item in owner.ledger.active(workspace)] == ["indeterminate"]
+    assert owner.ledger.active(workspace) == []
+    assert not any(home.iterdir())
 
 
 def test_symlinked_template_denied(registry, monkeypatch, tmp_path: Path):
@@ -315,3 +316,33 @@ def test_workspace_banner_normalizes_unicode_and_bounds_length():
     assert workspace_banner_label("électric nights") == "electric nights"
     assert workspace_banner_label("🎉") == "Workspace"
     assert len(workspace_banner_label("A" * 180)) == 48
+
+
+def test_empty_failed_home_reconciliation_is_exact_and_preserves_nonempty_homes(
+    registry, monkeypatch
+):
+    import potbot.tools.agent_homes as homes
+
+    owner, workspace, home = registry
+    agent = uuid4()
+    # Simulate disk/installation interruption after allocation but before any writes.
+    monkeypatch.setattr(
+        homes,
+        "install_agent_skeleton",
+        lambda *a, **k: (_ for _ in ()).throw(StateMismatchError("fixture interruption")),
+    )
+    with pytest.raises(StateMismatchError):
+        owner.provision(workspace, agent)
+    path = home / homes.default_agent_directory(agent)
+    generation = owner.ledger.active(workspace)[0]["generation"]
+    with pytest.raises(StateMismatchError):
+        owner.reconcile_empty_provision(workspace, uuid4(), generation)
+    (path / "keep.txt").write_text("must preserve")
+    with pytest.raises(ScopeDeniedError):
+        owner.reconcile_empty_provision(workspace, agent, generation)
+    assert (path / "keep.txt").read_text() == "must preserve"
+    (path / "keep.txt").unlink()
+    receipt = owner.reconcile_empty_provision(workspace, agent, generation)
+    assert receipt["lease_reconciled"] and not path.exists() and not owner.ledger.active(workspace)
+    with pytest.raises(StateMismatchError):
+        owner.reconcile_empty_provision(workspace, agent, generation)

@@ -680,3 +680,29 @@ def test_legacy_user_service_cold_bus_readiness(monkeypatch, scenario):
     assert len(attempts) == count[scenario]
     assert delays == [2] * (count[scenario] - 1)
     assert not mutations
+
+
+def test_source_archive_canonicalizes_only_hash_pinned_skeleton_bytes(tmp_path):
+    import hashlib
+    import tarfile
+
+    from potbot.tools.agent_skeleton import _FILES, _TEMPLATE_ROOT
+    from potbot.windows_core_runtime import _source_digest, _write_bundle
+
+    source = tmp_path / "src/potbot/tools/agent_skeleton"
+    source.mkdir(parents=True)
+    name = ".bashrc"
+    lf = (_TEMPLATE_ROOT / name).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(lf).hexdigest() == _FILES[name][1]
+    path = source / name
+    path.write_bytes(lf)
+    digest = _source_digest(tmp_path, [path])
+    path.write_bytes(lf.replace(b"\n", b"\r\n"))
+    assert _source_digest(tmp_path, [path]) == digest
+    bundle = tmp_path / "source.tar.gz"
+    _write_bundle(tmp_path, [path], bundle)
+    with tarfile.open(bundle, "r:gz") as archive:
+        assert archive.extractfile(path.relative_to(tmp_path).as_posix()).read() == lf
+    path.write_bytes(lf + b"# unauthorized content\n")
+    with pytest.raises(StateMismatchError):
+        _source_digest(tmp_path, [path])

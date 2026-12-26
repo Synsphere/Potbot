@@ -108,3 +108,32 @@ replayed. Actual provider sign-in is not yet verified.
 Validation: 44 focused Python regressions, the patched native Linux
 HTTP bridge test (token-only and modified payload refused), two BFF
 tests, complete TypeScript check and Ruff.
+
+## Windows source staging and enrollment recovery
+
+The first signed preparation on the live Dragon installation (88fe1de)
+passed host authorization and reached agent-home provisioning. The Linux
+runtime rejected all nine checkout skeleton files: their CRLF-normalized
+bytes matched the reviewed SHA-256 pins exactly. The failed provisioning
+left only an empty unregistered home and indeterminate generation 51.
+
+Windows source bundling now restores only the canonical bytes of the
+explicitly pinned skeleton files, and computes the staged-source digest
+from those same bytes. Any other content alteration still fails. The
+Linux installer continues checking exact pinned bytes and now preflights
+before acquiring the home write lease or creating a directory.
+
+The host-only empty-provision recovery accepts only the exact failed
+identity and generation, refuses registered, nonempty, redirected or
+foreign-owned homes, uses nonrecursive rmdir and retains an independent
+private evidence receipt before reconciling that exact lease. No replay
+or other lease modification occurs. The live failed test-agent generation
+51 was reconciled with empty-home receipt SHA-256
+8bb5a7e31a8128f765cb8202e5c260548ff34dd4ff4398a7fdc0d5e13ce78b82.
+The live registry and leases were rechecked afterwards; the user workspace
+and existing agent files were not altered.
+
+Validation: 27 Windows-compatible tests, an actual isolated Linux
+fixture checking nine canonical hashes, rejection of nonempty recovery,
+exact empty reconciliation and new agent-home provisioning. Provider
+authentication is still unverified.

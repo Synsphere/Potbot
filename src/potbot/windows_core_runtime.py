@@ -498,11 +498,22 @@ def _source_files(root: Path) -> list[Path]:
     return sorted(set(files), key=lambda p: p.as_posix())
 
 
+def _source_payload(root: Path, path: Path) -> bytes:
+    payload = path.read_bytes()
+    relative = path.relative_to(root).as_posix()
+    prefix = "src/potbot/tools/agent_skeleton/"
+    if relative.startswith(prefix) and relative != prefix + ".gitattributes":
+        from potbot.tools.agent_skeleton import canonical_skeleton_source
+
+        return canonical_skeleton_source(relative.removeprefix(prefix), payload)
+    return payload
+
+
 def _source_digest(root: Path, files: list[Path]) -> str:
     digest = hashlib.sha256()
     for path in files:
         relative = path.relative_to(root).as_posix().encode("utf-8")
-        payload = path.read_bytes()
+        payload = _source_payload(root, path)
         mode = stat.S_IMODE(path.stat().st_mode)
         digest.update(len(relative).to_bytes(4, "big"))
         digest.update(relative)
@@ -521,7 +532,7 @@ def _write_bundle(root: Path, files: list[Path], target: Path) -> None:
     with tarfile.open(temporary, "w:gz", format=tarfile.PAX_FORMAT) as archive:
         for path in files:
             relative = path.relative_to(root).as_posix()
-            payload = path.read_bytes()
+            payload = _source_payload(root, path)
             info = tarfile.TarInfo(relative)
             info.size = len(payload)
             info.mode = stat.S_IMODE(path.stat().st_mode) & 0o755 or 0o644

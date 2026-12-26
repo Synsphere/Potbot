@@ -9,6 +9,7 @@ from __future__ import annotations
 import ctypes
 import errno
 import hashlib
+import json
 import os
 import re
 import stat
@@ -21,7 +22,7 @@ from potbot.domain.errors import (
     ScopeDeniedError,
     StateMismatchError,
 )
-from potbot.tools.agent_skeleton import install_agent_skeleton
+from potbot.tools.agent_skeleton import install_agent_skeleton, preflight_agent_skeleton
 from potbot.tools.workspace_concurrency import (
     AccessLease,
     AccessRequest,
@@ -191,6 +192,7 @@ class AgentHomeRegistry:
         existing = self.lookup(workspace_id, agent_id)
         if existing is not None:
             return existing
+        preflight_agent_skeleton(self.workspace_name)
         lease = self._guard(workspace_id, agent_id, "agent.home.provision")
         name = default_agent_directory(agent_id)
         try:
@@ -252,6 +254,97 @@ class AgentHomeRegistry:
             self.ledger.finish(
                 lease, result_sha256=hashlib.sha256(name.encode()).hexdigest(), uncertain=uncertain
             )
+
+    def reconcile_empty_provision(
+        self, workspace_id: UUID, agent_id: UUID, generation: int
+    ) -> dict:
+        """Host-admin only: reconcile one failed, empty, unregistered agent home.
+
+        No recursive removal, adoption, retry, or other lease reconciliation.
+        Preserve a private evidence receipt before releasing the exact fence.
+        """
+        if (
+            not isinstance(workspace_id, UUID)
+            or not isinstance(agent_id, UUID)
+            or type(generation) is not int
+        ):
+            raise InvalidInputError("exact failed agent identity required")
+        name = default_agent_directory(agent_id)
+        with self.ledger._connect() as db:
+            row = db.execute(
+                "SELECT * FROM leases WHERE workspace_id=? AND actor_id=? AND generation=? AND operation='agent.home.provision' AND state='indeterminate'",
+                (str(workspace_id), str(agent_id), generation),
+            ).fetchone()
+            if (
+                row is None
+                or db.execute(
+                    "SELECT 1 FROM agent_homes WHERE workspace_id=? AND agent_id=?",
+                    (str(workspace_id), str(agent_id)),
+                ).fetchone()
+            ):
+                raise StateMismatchError("exact unregistered failed provisioning lease required")
+            lease = self.ledger._lease(row)
+        folder = self.ledger.path.parent / "agent-home-reconciliations"
+        folder.mkdir(mode=0o700, exist_ok=True)
+        info = folder.lstat()
+        if (
+            folder.is_symlink()
+            or not stat.S_ISDIR(info.st_mode)
+            or info.st_uid != os.getuid()
+            or info.st_mode & 0o077
+        ):
+            raise ScopeDeniedError("agent recovery evidence directory not private")
+        receipt_path = folder / f"{generation}-{agent_id.hex}.json"
+        if receipt_path.exists() or receipt_path.is_symlink():
+            raise StateMismatchError("agent recovery already attempted; inspect receipt")
+        fd = self._dir_fd()
+        try:
+            child = os.open(
+                name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd
+            )
+            try:
+                before = os.fstat(child)
+                if before.st_uid != os.getuid() or os.listdir(child):
+                    raise ScopeDeniedError("failed agent home is not an empty host-owned directory")
+                after = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                if (before.st_dev, before.st_ino) != (after.st_dev, after.st_ino):
+                    raise StateMismatchError("failed agent home identity changed")
+                receipt = {
+                    "schema": "potbot.empty-agent-provision-recovery/v1",
+                    "workspace": str(workspace_id),
+                    "agent": str(agent_id),
+                    "generation": generation,
+                    "directory": name,
+                    "inode": before.st_ino,
+                    "device": before.st_dev,
+                    "verified_empty": True,
+                    "registered": False,
+                }
+                payload = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode("utf-8")
+                out = os.open(
+                    receipt_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600
+                )
+                try:
+                    with os.fdopen(out, "wb", closefd=False) as stream:
+                        stream.write(payload)
+                        stream.flush()
+                        os.fsync(stream.fileno())
+                finally:
+                    os.close(out)
+                # rmdir itself fails on any concurrent entry. Never recurse.
+                os.rmdir(name, dir_fd=fd)
+                os.fsync(fd)
+            finally:
+                os.close(child)
+        finally:
+            os.close(fd)
+        self.ledger.reconcile(lease, evidence_sha256=hashlib.sha256(payload).hexdigest())
+        return {
+            "generation": generation,
+            "empty_home_removed": True,
+            "lease_reconciled": True,
+            "evidence_sha256": hashlib.sha256(payload).hexdigest(),
+        }
 
     def rename(
         self,
