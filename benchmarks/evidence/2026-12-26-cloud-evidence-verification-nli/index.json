@@ -1,0 +1,144 @@
+{
+  "archives": [
+    {
+      "bytes": 52607,
+      "filename": "Potbot-cloud-NLI-paired-benchmark-20261226.zip",
+      "partitions": [
+        {
+          "cases_file": "screen.json",
+          "journal_split": "screen",
+          "manifest_sha256": "9e72a8d8aeddfb619cb5a2bdd8fb5c6f74f4aaa97202e3a38c5270224c55e496",
+          "model": "cross-encoder/nli-deberta-v3-small",
+          "name": "small-screen",
+          "pinned_files": {
+            "config.json": "885d0dceae8fa5c136da9209121ec9eb11160488e840de3bc1f29353674e5712",
+            "model.onnx": "03c2221313dc0c3eac9cec1f746d1319d33f2c2901fcce1c0f08f4daac9b6dae",
+            "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+          },
+          "prefix": "small",
+          "revision": "fa2804872c3b4bd748f38c0185cc85775361e735",
+          "score": {
+            "correct": 10,
+            "false_support": 1,
+            "mean_s": 0.08425215608333285,
+            "n": 12
+          },
+          "suite_hash_key": "screen_sha256"
+        },
+        {
+          "cases_file": "screen.json",
+          "journal_split": "screen",
+          "manifest_sha256": "a9420002d31b8bd96e4812331b902c545dccc7dbce43ddfa10c796806c02f9d1",
+          "model": "cross-encoder/nli-deberta-v3-base",
+          "name": "base-screen",
+          "pinned_files": {
+            "config.json": "897e756eb59d3183adb505952e7910e7cbc7750a43f3b3747a96b688d2b02a47",
+            "model.onnx": "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b",
+            "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+          },
+          "prefix": "base",
+          "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+          "score": {
+            "correct": 11,
+            "false_support": 0,
+            "mean_s": 0.22291087049999211,
+            "n": 12
+          },
+          "suite_hash_key": "screen_sha256"
+        },
+        {
+          "cases_file": "holdout.json",
+          "journal_split": "qualification",
+          "manifest_sha256": "a9420002d31b8bd96e4812331b902c545dccc7dbce43ddfa10c796806c02f9d1",
+          "model": "cross-encoder/nli-deberta-v3-base",
+          "name": "base-holdout",
+          "pinned_files": {
+            "config.json": "897e756eb59d3183adb505952e7910e7cbc7750a43f3b3747a96b688d2b02a47",
+            "model.onnx": "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b",
+            "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+          },
+          "prefix": "base",
+          "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+          "score": {
+            "correct": 105,
+            "false_support": 5,
+            "lower95": 0.8979840649336309,
+            "mean_s": 0.13350180340000242,
+            "n": 110
+          },
+          "suite_hash_key": "holdout_sha256"
+        }
+      ],
+      "sha256": "d9c7408668b3f83b5a191766b239c2e71f353675eb1601427d763ef5fce131fc"
+    },
+    {
+      "bytes": 45373,
+      "filename": "Potbot-cloud-xsmall-independent-20261226.zip",
+      "partitions": [
+        {
+          "cases_file": "screen.json",
+          "journal_split": "screen",
+          "manifest_sha256": "08e1d2a3c5efc253782d509f7125dbfda628fb04a626ba93694aa9db3ddeafea",
+          "model": "cross-encoder/nli-deberta-v3-xsmall",
+          "name": "xsmall-screen",
+          "pinned_files": {
+            "config.json": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342",
+            "model.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337",
+            "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+          },
+          "prefix": "screen",
+          "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+          "score": {
+            "correct": 11,
+            "false_support": 0,
+            "mean_s": 0.08560841499999583,
+            "n": 12
+          },
+          "suite_hash_key": "screen_sha256"
+        },
+        {
+          "cases_file": "holdout.json",
+          "journal_split": null,
+          "manifest_sha256": "071cfd01a2a8bec578c8f6388da3949d17576d1e943bfb457964b774e601a029",
+          "model": "cross-encoder/nli-deberta-v3-xsmall",
+          "name": "xsmall-holdout",
+          "pinned_files": {
+            "config.json": "8d9f07bf7ba54a6fc3b1962483056f94c39dcf188db4cf61843e1c88f94b2342",
+            "model.onnx": "21b14751a95520953bfcc607ceeb617de7cbeaeb6d60f4c8966716c743985337",
+            "tokenizer.json": "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964"
+          },
+          "prefix": "holdout",
+          "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+          "score": {
+            "correct": 101,
+            "false_support": 7,
+            "lower95": 0.8517820822110996,
+            "mean_s": 0.0917582605545373,
+            "n": 110
+          },
+          "suite_hash_key": "holdout_sha256"
+        }
+      ],
+      "sha256": "bfbb49374ba6caa46dbc6923176e7353f821e44b34324601fc07c33547ac8a40"
+    }
+  ],
+  "date": "2026-12-26",
+  "difficulty": "standard",
+  "gates": {
+    "holdout": "two-sided 95% Wilson lower bound >= 0.95 and 0 false supports",
+    "screen": "at least 11/12 and 0 false supports"
+  },
+  "limitations": [
+    "Correlated authored synthetic families; no general live inference assurance.",
+    "Base and XSmall holdouts differ and are not a paired comparison.",
+    "No changes to qualification registry or model routing."
+  ],
+  "live_admission": false,
+  "qualification_status": "none_qualified",
+  "role": "evidence_verification",
+  "schema": "potbot.cloud-evidence-verification-nli-audit/1",
+  "scope": "Offline synthetic binary single-proposition support; not actual provenance, authenticity, authorization or tool completion.",
+  "target_main_verified": "726b0ea3aedf1a321f28bb066b3b9e04bcf365ac",
+  "total_dispatches": 256,
+  "unresolved": 0
+}
