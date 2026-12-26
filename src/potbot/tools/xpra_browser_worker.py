@@ -24,13 +24,21 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 
 # The same verified module is packaged with the script in /opt/potbot.
 if TYPE_CHECKING:
-    from .browser_https_routes import RoutedNavigation, install_https_routes, require_egress_config
+    from .browser_https_routes import (
+        AuthenticatedHTTPSPolicy,
+        RoutedNavigation,
+        install_authenticated_https_routes,
+        install_https_routes,
+        require_egress_config,
+    )
 else:
     _routes = (
         import_module(".browser_https_routes", __package__)
         if __package__
         else import_module("browser_https_routes")
     )
+    AuthenticatedHTTPSPolicy = _routes.AuthenticatedHTTPSPolicy
+    install_authenticated_https_routes = _routes.install_authenticated_https_routes
     RoutedNavigation = _routes.RoutedNavigation
     install_https_routes = _routes.install_https_routes
     require_egress_config = _routes.require_egress_config
@@ -139,6 +147,7 @@ COMMANDS = frozenset(
 # These commands may ONLY cross the private, host-authorized login path.
 HOST_LOGIN_COMMANDS = frozenset({"auth.passkey.probe", "auth.passkey.begin"})
 HOST_PRIVATE_INPUT = "auth.operator.input"
+HOST_PRIVATE_TRANSPORT = frozenset({"auth.transport.enable", "auth.transport.finish"})
 PRIVATE_KEYS = frozenset(
     {
         "Tab",
@@ -260,6 +269,7 @@ def browser_operation_may_mutate(command: object) -> bool:
             "role.fill",
             "auth.passkey.begin",
             HOST_PRIVATE_INPUT,
+            *HOST_PRIVATE_TRANSPORT,
             "inspect.start",
             "inspect.stop",
         }
@@ -276,12 +286,50 @@ def _string(value: Any, limit: int = 256) -> bool:
 
 
 def validate_command(
-    data: Any, *, allow_login: bool = False, allow_private_input: bool = False
+    data: Any,
+    *,
+    allow_login: bool = False,
+    allow_private_input: bool = False,
+    allow_private_transport: bool = False,
 ) -> dict[str, Any]:
     """Reject raw CDP writes, arbitrary scripts, out-of-bounds input and extra keys."""
     if not isinstance(data, dict) or not isinstance(data.get("op"), str):
         raise ValueError("invalid browser command")
     op = data["op"]
+    if op in HOST_PRIVATE_TRANSPORT:
+        if allow_private_transport is not True:
+            raise ValueError("private transport operation not admitted")
+        expected = (
+            {
+                "op",
+                "approval",
+                "origin",
+                "post_paths",
+                "max_posts",
+                "expires_unix",
+                "read_after_sign_in",
+            }
+            if op == "auth.transport.enable"
+            else {"op", "approval", "retain_reads"}
+        )
+        if (
+            set(data) != expected
+            or not isinstance(data["approval"], str)
+            or not re.fullmatch(r"[0-9a-f]{32}", data["approval"])
+        ):
+            raise ValueError("invalid private transport operation")
+        if op == "auth.transport.enable":
+            if type(data["post_paths"]) is not list or type(data["read_after_sign_in"]) is not bool:
+                raise ValueError("invalid private transport scope")
+            AuthenticatedHTTPSPolicy(
+                data["origin"],
+                post_paths=tuple(data["post_paths"]),
+                max_posts=data["max_posts"],
+                expires_unix=data["expires_unix"],
+            )
+        elif type(data["retain_reads"]) is not bool:
+            raise ValueError("invalid private transport close")
+        return cast(dict[str, Any], data)
     if op == HOST_PRIVATE_INPUT:
         if allow_private_input is not True or set(data) != {"op", "origin", "event"}:
             raise ValueError("private operator input is not admitted")
@@ -465,6 +513,9 @@ class BrowserWorker:
         if engine not in ("playwright", "patchright") or type(stealth) is not bool:
             raise ValueError("invalid browser engine configuration")
         self.engine, self.stealth = engine, stealth
+        self._egress_config: tuple[str, str] | None = None
+        self._private_transport: tuple[str, AuthenticatedHTTPSPolicy, bool] | None = None
+        self._private_transport_state = "inactive"
         self.playwright: Any = None
         self.browser: Any = None
         self.context: Any = None
@@ -486,6 +537,7 @@ class BrowserWorker:
             raise RuntimeError("an unresolved capture requires a new operator-managed worker")
         self.startup_phase = "egress"
         egress = require_egress_config()
+        self._egress_config = egress
         # Never leak the short-lived CONNECT capability to the Chromium/Node subprocess.
         os.environ.pop("POTBOT_BROWSER_CONNECT_TOKEN_FILE", None)
         os.environ.pop("POTBOT_BROWSER_CONNECT_SOCKET", None)
@@ -868,15 +920,67 @@ class BrowserWorker:
         # No DOM, values, key event, screenshot, URL or error text returned.
         return {"status": "sent"}
 
+    async def _private_transport_command(self, data: dict[str, Any]) -> dict[str, str]:
+        if data["op"] == "auth.transport.enable":
+            if (
+                self._private_transport is not None
+                or self._egress_config is None
+                or self.context is None
+                or _login_origin(self.page.url, document=True) != data["origin"]
+            ):
+                raise ValueError("private transport cannot activate")
+            policy = AuthenticatedHTTPSPolicy(
+                data["origin"],
+                post_paths=tuple(data["post_paths"]),
+                max_posts=data["max_posts"],
+                expires_unix=data["expires_unix"],
+            )
+            self._private_transport = (data["approval"], policy, data["read_after_sign_in"])
+            try:
+                # Later route takes precedence; it aborts, never falls back.
+                await install_authenticated_https_routes(
+                    self.context, *self._egress_config, policy=policy, bound_page=self.page
+                )
+            except Exception:
+                policy.revoke()
+                raise
+            self._navigation = None
+            self._private_transport_state = "active"
+            return {"status": "activated"}
+        active = self._private_transport
+        if active is None or active[0] != data["approval"]:
+            raise ValueError("private transport identity mismatch")
+        if (
+            data["retain_reads"]
+            and active[2]
+            and self._private_transport_state in {"active", "read_only"}
+        ):
+            active[1].seal_posts()
+            self._private_transport_state = "read_only"
+            return {"status": "read_only"}
+        active[1].revoke()
+        self._private_transport_state = "revoked"
+        return {"status": "revoked"}
+
     async def execute(
-        self, data: dict[str, Any], *, allow_login: bool = False, allow_private_input: bool = False
+        self,
+        data: dict[str, Any],
+        *,
+        allow_login: bool = False,
+        allow_private_input: bool = False,
+        allow_private_transport: bool = False,
     ) -> dict[str, Any]:
         data = validate_command(
-            data, allow_login=allow_login, allow_private_input=allow_private_input
+            data,
+            allow_login=allow_login,
+            allow_private_input=allow_private_input,
+            allow_private_transport=allow_private_transport,
         )
         if self.capture_fenced:
             raise RuntimeError("browser capture is unresolved")
         op = data["op"]
+        if op in HOST_PRIVATE_TRANSPORT:
+            return await self._private_transport_command(data)
         if op == HOST_PRIVATE_INPUT:
             return await self._private_operator_input(data)
         if op in HOST_LOGIN_COMMANDS:
@@ -1079,10 +1183,19 @@ async def serve(engine: str, stealth: bool) -> None:
                     raise ValueError("invalid worker envelope")
                 ident = request["id"]
                 command = validate_command(
-                    request["command"], allow_login=True, allow_private_input=True
+                    request["command"],
+                    allow_login=True,
+                    allow_private_input=True,
+                    allow_private_transport=True,
                 )
                 value = await asyncio.wait_for(
-                    worker.execute(command, allow_login=True, allow_private_input=True), timeout=12
+                    worker.execute(
+                        command,
+                        allow_login=True,
+                        allow_private_input=True,
+                        allow_private_transport=True,
+                    ),
+                    timeout=12,
                 )
                 response = {"id": ident, "ok": True, "result": value}
             except Exception:

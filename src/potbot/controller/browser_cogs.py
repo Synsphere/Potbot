@@ -210,7 +210,10 @@ class BrowserControlService:
         reserved = self.reservations.get(grant.session)
         if reserved is not None:
             return self.apps.browser_login_command(
-                grant.session, command, lease_token=reserved.token, actor_agent_id=reserved.owner_id,
+                grant.session,
+                command,
+                lease_token=reserved.token,
+                actor_agent_id=reserved.owner_id,
                 private_handoff=self._login_handoffs.get(grant.session),
             )
         return self.apps.browser_login_command(grant.session, command)
@@ -270,8 +273,11 @@ class BrowserControlService:
             reserved = self.reservations.get(grant.session)
             if reserved is not None:
                 self._login_handoffs[grant.session] = self.apps.begin_browser_private_sign_in(
-                    grant.session, lease_token=reserved.token, agent_id=reserved.owner_id,
-                    grant=grant, still_granted=still_granted,
+                    grant.session,
+                    lease_token=reserved.token,
+                    agent_id=reserved.owner_id,
+                    grant=grant,
+                    still_granted=still_granted,
                 )
             # Keep ordinary dispatch blocked on any exception or nonverified
             # result. A host must reconcile or replace this session.
@@ -322,15 +328,32 @@ class BrowserControlService:
             handoff = self._login_handoffs.get(grant.session)
             if grant.session in self.reservations:
                 if (
-                    handoff is None or private_input_closed is None
+                    handoff is None
+                    or private_input_closed is None
                     or not isinstance(self.apps, XpraApplicationSupervisor)
                     or self.apps.browser_leases is None
                 ):
                     raise ScopeDeniedError("agent login needs trusted private input closure")
+                reserved = self.reservations[grant.session]
+
+                def verified_and_sealed() -> bool:
+                    if independently_verified() is not True:
+                        return False
+                    self.apps.finish_browser_authenticated_transport(
+                        grant.session,
+                        agent_id=reserved.owner_id,
+                        lease_token=reserved.token,
+                        handoff=handoff,
+                        verified=True,
+                    )
+                    return True
+
                 self.apps.browser_leases.complete_private_sign_in(
-                    grant.session, handoff, principal_id=actor.principal_id,
+                    grant.session,
+                    handoff,
+                    principal_id=actor.principal_id,
                     current_origin=lambda: self._current_login_url(grant.session),
-                    independently_verified=independently_verified,
+                    independently_verified=verified_and_sealed,
                     private_input_closed=private_input_closed,
                 )
                 self._login_handoffs.pop(grant.session)
@@ -349,9 +372,7 @@ class BrowserControlService:
             # throughout independent verification, including user-presence waits.
             try:
                 verified = (
-                    current_authority()
-                    and independently_verified() is True
-                    and current_authority()
+                    current_authority() and independently_verified() is True and current_authority()
                 )
             except Exception:
                 raise ScopeDeniedError("Browser login outcome remains unresolved") from None

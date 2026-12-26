@@ -8,15 +8,22 @@ import os
 import secrets
 import time
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 from urllib.parse import parse_qs
 from uuid import uuid4
 
 import pytest
 from potbot.controller.browser_cogs import BrowserControlService
-from potbot.controller.browser_login import LoginGrant, LoginResolver
+from potbot.controller.browser_login import AuthenticatedTransportGrant, LoginGrant, LoginResolver
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError
-from potbot.tools.browser_https_routes import RoutedResponse, install_https_routes
+from potbot.tools.browser_https_routes import (
+    EgressDenied,
+    RoutedResponse,
+    install_authenticated_https_routes,
+    install_https_routes,
+)
 from potbot.tools.execution_contracts import ExecutionPolicy
 from potbot.tools.xpra_browser_worker import BrowserWorker
 from tests.unit.test_s40_rebased_supervisor import service
@@ -53,43 +60,37 @@ class FixtureServer:
         self.authenticated_reads = 0
         self.denied = 0
 
-    async def route(self, route):
-        req = route.request
-        if req.url == ORIGIN + "/login" and req.method == "GET":
-            await route.fulfill(status=200, content_type="text/html", body=HTML)
-        elif req.url == ORIGIN + "/session" and req.method == "POST":
+    def fetch(self, url, method, *, policy, headers, body, **_):
+        policy.target(url, method)
+        if url == ORIGIN + "/login" and method == "GET":
+            return RoutedResponse(200, {"content-type": "text/html"}, HTML.encode())
+        if url == ORIGIN + "/session" and method == "POST":
+            policy.consume_post()
             self.posts += 1
-            fields = parse_qs(req.post_data or "", strict_parsing=True)
-            if (
-                set(fields) != {"account", "password"}
-                or fields["account"] != [ACCOUNT]
-                or len(fields["password"]) != 1
-                or not secrets.compare_digest(fields["password"][0], self.password)
-            ):
+            fields = parse_qs(body.decode(), strict_parsing=True)
+            if fields.get("account") != [ACCOUNT] or fields.get("password") != [self.password]:
                 self.denied += 1
-                await route.fulfill(status=401, body="Denied")
-                return
+                return RoutedResponse(401, {}, b"Denied")
             self.accepted += 1
-            await route.fulfill(
-                status=200,
-                headers={
+            return RoutedResponse(
+                200,
+                {
                     "content-type": "text/html",
                     "set-cookie": f"fixture_session={self.session}; Secure; HttpOnly; SameSite=Strict; Path=/",
                 },
-                body="<title>Signed in</title><h1>Fixture account authenticated</h1>",
+                b"<title>Signed in</title><h1>Fixture account authenticated</h1>",
             )
-        elif req.url == ORIGIN + "/account" and req.method == "GET":
-            cookie = (await req.all_headers()).get("cookie", "")
-            if not secrets.compare_digest(cookie, "fixture_session=" + self.session):
+        if url == ORIGIN + "/account" and method == "GET":
+            if not secrets.compare_digest(
+                headers.get("cookie", ""), "fixture_session=" + self.session
+            ):
                 self.denied += 1
-                await route.fulfill(status=401, body="Denied")
-                return
+                return RoutedResponse(401, {}, b"Denied")
             self.authenticated_reads += 1
-            await route.fulfill(
-                status=200, content_type="application/json", body=json.dumps({"account": ACCOUNT})
+            return RoutedResponse(
+                200, {"content-type": "application/json"}, json.dumps({"account": ACCOUNT}).encode()
             )
-        else:
-            await route.abort()
+        raise EgressDenied("fixture denied")
 
 
 async def rendered_journey():
@@ -135,7 +136,8 @@ async def rendered_journey():
                 service_workers="block",
                 accept_downloads=False,
             )
-            await worker.context.route("**/*", server.route)
+            worker._egress_config = ("fixture-socket", "fixture-token")
+            await install_https_routes(worker.context, *worker._egress_config, fetch=public_fetch)
             worker.page = await worker.context.new_page()
             worker.cdp = await worker.context.new_cdp_session(worker.page)
             await worker.cdp.send("DOM.enable")
@@ -144,6 +146,9 @@ async def rendered_journey():
             loop = asyncio.get_running_loop()
             host, app, agent, _ = service()
             host.agent_displays.protocol_socket = lambda _: Path("fixture-only.sock")
+            host.agent_displays.browser_gateway = SimpleNamespace(
+                expired=False, policy=SimpleNamespace(hosts=("potbot-sign-in.invalid",))
+            )
 
             def channel(command, **options):
                 # Real worker and Chromium; only launch/Xpra transport is simulated.
@@ -192,6 +197,27 @@ async def rendered_journey():
                     {"op": "accessibility"},
                     lease_token=lease.token,
                     actor_agent_id=agent,
+                )
+
+            async def fixture_install(context, socket, token, *, policy, bound_page):
+                await install_authenticated_https_routes(
+                    context, socket, token, policy=policy, fetch=server.fetch, bound_page=bound_page
+                )
+
+            approval = AuthenticatedTransportGrant(
+                uuid4(), grant, ("/session",), 1, time.time() + 120, True
+            )
+            with patch(
+                "potbot.tools.xpra_browser_worker.install_authenticated_https_routes",
+                fixture_install,
+            ):
+                await asyncio.to_thread(
+                    host.activate_browser_authenticated_transport,
+                    app.id,
+                    agent_id=agent,
+                    approval=approval,
+                    still_approved=lambda: True,
+                    **kw,
                 )
             viewer = await asyncio.to_thread(
                 host.register_private_agent_stream, agent, app.id, **kw
@@ -253,6 +279,14 @@ async def rendered_journey():
                 actor_agent_id=agent,
             )
             assert "Fixture account authenticated" in resumed["aria"]
+            assert worker._private_transport_state == "read_only"
+            assert await worker.page.evaluate("async () => (await fetch('/account')).ok") is True
+            assert server.authenticated_reads == 2
+            assert await worker.page.evaluate(
+                "async () => {try {await fetch('/session',{method:'POST',body:'fixture-only'});"
+                "return false;} catch {return true;}}"
+            )
+            assert server.posts == 1
             assert not artifacts.records  # raw private input never recorded
             assert server.password not in json.dumps(resumed) and server.session not in json.dumps(
                 resumed
@@ -265,6 +299,8 @@ async def rendered_journey():
                 "authenticated_account_reads": server.authenticated_reads,
                 "private_view_closed_before_resume": True,
                 "original_agent_resumed": True,
+                "explicit_transport_activated_and_post_sealed": True,
+                "post_after_resume_blocked": True,
                 "raw_secret_absent_from_evidence": True,
                 "production_xpra_verified": False,
                 "production_auth_transport_verified": False,

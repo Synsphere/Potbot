@@ -420,6 +420,13 @@ class AuthenticatedHTTPSPolicy:
         self._posts, self._redirects = max_posts, 8
         self._lock = threading.Lock()
         self._revoked = False
+        self._post_sealed = False
+
+    def seal_posts(self) -> None:
+        """Irreversibly close form submissions while retaining scoped reads."""
+        with self._lock:
+            self._posts = 0
+            self._post_sealed = True
 
     def revoke(self) -> None:
         with self._lock:
@@ -434,8 +441,12 @@ class AuthenticatedHTTPSPolicy:
         ):
             raise EgressDenied("private HTTPS request outside approved scope")
         with self._lock:
-            if self._revoked or self._clock() >= self.expires_unix:
-                raise EgressDenied("private HTTPS authority expired or revoked")
+            if (
+                self._revoked
+                or self._clock() >= self.expires_unix
+                or (method == "POST" and self._post_sealed)
+            ):
+                raise EgressDenied("private HTTPS authority expired, sealed or revoked")
         return host, path
 
     def consume_post(self) -> None:
@@ -600,6 +611,7 @@ async def install_authenticated_https_routes(
     *,
     policy: AuthenticatedHTTPSPolicy,
     fetch: Callable[..., RoutedResponse] = fetch_authenticated_https,
+    bound_page: Any = None,
 ) -> None:
     """Install only in an independently authorized private browser context.
 
@@ -617,7 +629,9 @@ async def install_authenticated_https_routes(
             policy.target(req.url, req.method)
             # Deny frames and worker requests; credentials remain on the
             # explicitly admitted top-level page.
-            if req.frame is not req.frame.page.main_frame:
+            if req.frame is not req.frame.page.main_frame or (
+                bound_page is not None and req.frame.page is not bound_page
+            ):
                 raise EgressDenied("private HTTPS requires top-level document scope")
             headers = await req.all_headers()
             body = req.post_data_buffer or b""

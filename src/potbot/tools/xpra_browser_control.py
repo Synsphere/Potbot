@@ -128,10 +128,14 @@ class BrowserControlChannel:
         timeout: float = 18,
         allow_login: bool = False,
         allow_private_input: bool = False,
+        allow_private_transport: bool = False,
     ) -> dict[str, Any]:
         try:
             approved = validate_command(
-                command, allow_login=allow_login, allow_private_input=allow_private_input
+                command,
+                allow_login=allow_login,
+                allow_private_input=allow_private_input,
+                allow_private_transport=allow_private_transport,
             )
         except (ValueError, TypeError) as exc:
             raise InvalidInputError("invalid controlled-browser operation") from exc

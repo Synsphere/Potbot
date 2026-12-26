@@ -158,3 +158,17 @@ registered by the production browser worker yet: an explicit owner-approved,
 session/account/task-bound activation and revocation gate must be wired before
 deployment. Account cookies scoped to parent domains or cross-origin identity
 provider exchanges require separate explicit admission, not automatic widening.
+
+
+### Private transport activation and sealing
+
+A separate closed host-only worker command family now activates the private
+authenticated route. The AuthenticatedTransportGrant binds the original
+login scope, account, task, exact form paths, expiry, POST budget and explicit
+permission for read-after-sign-in. Activation requires an already admitted
+exact CONNECT host and the original private handoff. The public host rules
+cannot create this permission. The private route never falls back to public
+routing on expiry or denial. Verified reconciliation seals all POSTs before
+agent resumption, and cookie-bearing reads remain only when expressly
+approved within the bounded expiry. A signed compatible worker and operator
+approval/UI issuance remain necessary before a live test.

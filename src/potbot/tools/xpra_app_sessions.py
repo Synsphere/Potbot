@@ -376,6 +376,7 @@ class _App:
         self.audit_complete: bool | None = None
         self.agent_id: UUID | None = None
         self.approved_gateway: Any = None
+        self.authenticated_transport: Any = None
 
     def view(self) -> AppView:
         exit_code = self.process.poll()
@@ -1282,6 +1283,18 @@ class XpraApplicationSupervisor:
             if app.agent_id != actor_agent_id:
                 raise ScopeDeniedError("browser belongs to a different agent or operator")
             channel = app.browser_control
+            active_transport = app.authenticated_transport
+        if active_transport is not None:
+            approval, _, still_approved = active_transport
+            try:
+                transport_live = time.time() < approval.expires_unix and still_approved() is True
+            except Exception:
+                transport_live = False
+            if not transport_live:
+                # The exact approved browser is no longer authorized. Fence
+                # it, including background authenticated requests; no replay.
+                self.fence_browser(identifier)
+                raise ScopeDeniedError("authenticated transport approval expired or revoked")
         from potbot.tools.managed_browser_egress import require_navigation_egress
 
         gateway = app.approved_gateway or getattr(self.backend, "browser_gateway", None)
@@ -1532,6 +1545,128 @@ class XpraApplicationSupervisor:
             ):
                 raise ScopeDeniedError("private Xpra view authority changed")
             return self.agent_displays.protocol_socket(agent_id), origin
+
+    def activate_browser_authenticated_transport(
+        self,
+        identifier: str,
+        *,
+        agent_id: UUID,
+        lease_token: str,
+        handoff: UUID,
+        principal_id: UUID,
+        approval: object,
+        still_approved: Callable[[], bool],
+    ) -> None:
+        """Owner-only explicit network authority, not a standing host approval."""
+        from potbot.controller.browser_login import AuthenticatedTransportGrant
+
+        if (
+            not isinstance(approval, AuthenticatedTransportGrant)
+            or principal_id != self.principal_id
+            or approval.login.session != identifier
+            or approval.login.actor.workspace_id != self.workspace_id
+            or approval.login.actor.principal_id != self.principal_id
+            or not callable(still_approved)
+            or still_approved() is not True
+        ):
+            raise ScopeDeniedError("authenticated transport approval unavailable")
+        _, origin = self.private_agent_stream_socket(
+            agent_id,
+            identifier,
+            lease_token=lease_token,
+            handoff=handoff,
+            principal_id=principal_id,
+        )
+        if origin != approval.login.origin or time.time() >= approval.expires_unix:
+            raise ScopeDeniedError("authenticated transport origin or expiry mismatch")
+        gateway = getattr(self.agent_displays, "browser_gateway", None)
+        if (
+            gateway is None
+            or getattr(gateway, "expired", False)
+            or (origin.removeprefix("https://") not in gateway.policy.hosts)
+        ):
+            raise ScopeDeniedError("authenticated transport lacks admitted CONNECT destination")
+        with self._lock:
+            app = self._get(identifier)
+            if app.authenticated_transport is not None or app.browser_control is None:
+                raise ScopeDeniedError("authenticated transport already selected or unavailable")
+            channel = app.browser_control
+        sent = False
+        try:
+            with self.browser_leases.private_operation(
+                identifier, lease_token, handoff, agent_id=agent_id
+            ) as lease:
+                self.browser_leases.require_private_grant(lease, handoff, approval.login)
+                if still_approved() is not True:
+                    raise ScopeDeniedError("authenticated transport approval revoked")
+                app.authenticated_transport = (approval, handoff, still_approved)
+                sent = True
+                receipt = channel.call(
+                    {
+                        "op": "auth.transport.enable",
+                        "approval": approval.approval_id.hex,
+                        "origin": origin,
+                        "post_paths": list(approval.post_paths),
+                        "max_posts": approval.max_posts,
+                        "expires_unix": approval.expires_unix,
+                        "read_after_sign_in": approval.read_after_sign_in,
+                    },
+                    allow_private_transport=True,
+                )
+                self.browser_leases.require_private_grant(lease, handoff, approval.login)
+                if receipt != {"status": "activated"} or still_approved() is not True:
+                    raise StateMismatchError("authenticated transport activation uncertain")
+        except Exception:
+            if sent:
+                self.browser_leases.fence(identifier)
+                raise StateMismatchError(
+                    "authenticated transport activation indeterminate"
+                ) from None
+            raise
+
+    def finish_browser_authenticated_transport(
+        self,
+        identifier: str,
+        *,
+        agent_id: UUID,
+        lease_token: str,
+        handoff: UUID,
+        verified: bool,
+    ) -> None:
+        """Seal form POSTs before agent resumption; retain reads only if approved."""
+        with self._lock:
+            app = self._get(identifier)
+            active = app.authenticated_transport
+            channel = app.browser_control
+        if active is None:
+            return
+        approval, bound, still_approved = active
+        if bound != handoff or channel is None or type(verified) is not bool:
+            raise ScopeDeniedError("authenticated transport completion scope mismatch")
+        with self.browser_leases.private_operation(
+            identifier, lease_token, handoff, agent_id=agent_id
+        ) as lease:
+            self.browser_leases.require_private_grant(lease, handoff, approval.login)
+            retain = (
+                verified
+                and approval.read_after_sign_in
+                and (time.time() < approval.expires_unix and still_approved() is True)
+            )
+            try:
+                receipt = channel.call(
+                    {
+                        "op": "auth.transport.finish",
+                        "approval": approval.approval_id.hex,
+                        "retain_reads": retain,
+                    },
+                    allow_private_transport=True,
+                )
+                self.browser_leases.require_private_grant(lease, handoff, approval.login)
+                if receipt != {"status": "read_only" if retain else "revoked"}:
+                    raise StateMismatchError("authenticated transport close receipt invalid")
+            except Exception:
+                self.browser_leases.fence(identifier)
+                raise StateMismatchError("authenticated transport closure indeterminate") from None
 
     def private_operator_browser_input(
         self,

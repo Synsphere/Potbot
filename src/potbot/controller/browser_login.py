@@ -107,6 +107,39 @@ class LoginGrant:
         return login_vault_slot(self.actor, self.origin, self.account)
 
 
+@dataclass(frozen=True, slots=True)
+class AuthenticatedTransportGrant:
+    """Explicit owner-approved network permission, distinct from LoginGrant."""
+
+    approval_id: UUID
+    login: LoginGrant
+    post_paths: tuple[str, ...]
+    max_posts: int
+    expires_unix: float
+    read_after_sign_in: bool
+
+    def __post_init__(self) -> None:
+        from potbot.tools.browser_https_routes import AuthenticatedHTTPSPolicy, EgressDenied
+
+        if (
+            not isinstance(self.approval_id, UUID)
+            or not isinstance(self.login, LoginGrant)
+            or type(self.read_after_sign_in) is not bool
+            or type(self.expires_unix) not in (float, int)
+            or self.expires_unix > self.login.expires_unix
+        ):
+            raise ScopeDeniedError("invalid authenticated transport approval")
+        try:
+            AuthenticatedHTTPSPolicy(
+                self.login.origin,
+                post_paths=self.post_paths,
+                max_posts=self.max_posts,
+                expires_unix=self.expires_unix,
+            )
+        except (EgressDenied, TypeError, ValueError):
+            raise ScopeDeniedError("invalid authenticated transport approval") from None
+
+
 def login_vault_slot(actor: WorkspaceContext, origin: str, account: UUID) -> str:
     """Opaque, stable registration slot; never a browser credential ID."""
     if not isinstance(actor, WorkspaceContext) or not isinstance(account, UUID):

@@ -371,6 +371,13 @@ class BrowserSessionCoordinator:
             state = self._require(lease.session_id, lease.token, "agent", lease.owner_id)
             self._require_private(state, handoff)
 
+    def require_private_grant(self, lease: BrowserLease, handoff: UUID, grant: object) -> None:
+        with self._lock:
+            self.require_private_inflight(lease, handoff)
+            state = self._slots[lease.session_id]
+            if state.private_sign_in is None or state.private_sign_in.grant != grant:
+                raise ScopeDeniedError("authenticated transport belongs to another login")
+
     def private_sign_in_allowed(
         self, session: str, handoff: UUID, *, principal_id: UUID, current_origin: str
     ) -> bool:
@@ -507,6 +514,10 @@ class BrowserSessionCoordinator:
         or an HTTP request. Verification must attest the exact account/task
         and same session without reading credentials into ordinary evidence.
         """
+        with self._lock:
+            state = self._slots.get(session)
+            if state is None or state.private_viewer is not None or state.inflight:
+                raise ScopeDeniedError("private sign-in still has an open viewer or command")
         try:
             allowed = (
                 self.private_sign_in_allowed(

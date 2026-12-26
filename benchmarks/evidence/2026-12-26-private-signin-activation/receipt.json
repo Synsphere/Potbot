@@ -1,0 +1,21 @@
+{
+  "profile": "potbot.private-signin-fixture/v1",
+  "browser_version": "156.0.8078.4",
+  "public_post_blocked": true,
+  "fixture_post_accepted": 1,
+  "authenticated_account_reads": 2,
+  "private_view_closed_before_resume": true,
+  "original_agent_resumed": true,
+  "explicit_transport_activated_and_post_sealed": true,
+  "post_after_resume_blocked": true,
+  "raw_secret_absent_from_evidence": true,
+  "production_xpra_verified": false,
+  "production_auth_transport_verified": false,
+  "native_passkey_verified": false,
+  "live_account_verified": false,
+  "source_commit": "1f28348",
+  "checked_at_utc": "2026-12-26T11:34:03.493520+00:00",
+  "unit_regressions_passed": 75,
+  "transport_backend": "test-only fetch callback; real worker activation, Chromium cookie handling and POST sealing",
+  "test_sha256": "20a7eb65e856355a13052fbbf520e6250653e64f20ebeab5ef8cd5a0e6bd0ab9"
+}
