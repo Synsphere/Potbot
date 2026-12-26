@@ -1,0 +1,239 @@
+{
+  "manifest_sha256": "aa4baac4c097fb3619d15a3d5e392a1e72275aa5f640e8bfabe924e5cc0b5761",
+  "model": "nemotron-3-nano:4b-q4_K_M",
+  "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+  "checked_utc": 1798283157.5148273,
+  "worker_active_observation": false,
+  "phase": "stopped_unconfirmed",
+  "planned": 575,
+  "verified_dispatches": 560,
+  "scored": 560,
+  "simple_enum_scores_regraded": 560,
+  "passed": 560,
+  "by_split": {
+    "screen": {
+      "scored": 12,
+      "passed": 12
+    },
+    "qualification": {
+      "scored": 548,
+      "passed": 548
+    }
+  },
+  "coverage_by_family": [
+    {
+      "split": "qualification",
+      "family": "beats",
+      "planned": 70,
+      "dispatched": 68,
+      "scored": 68,
+      "passed": 68,
+      "in_flight": 0,
+      "never_dispatched": 2,
+      "receipt_duration_median_s": 30.752,
+      "receipt_duration_max_s": 46.38
+    },
+    {
+      "split": "qualification",
+      "family": "duration",
+      "planned": 71,
+      "dispatched": 68,
+      "scored": 68,
+      "passed": 68,
+      "in_flight": 0,
+      "never_dispatched": 3,
+      "receipt_duration_median_s": 23.61,
+      "receipt_duration_max_s": 120.604
+    },
+    {
+      "split": "qualification",
+      "family": "format",
+      "planned": 70,
+      "dispatched": 69,
+      "scored": 69,
+      "passed": 69,
+      "in_flight": 0,
+      "never_dispatched": 1,
+      "receipt_duration_median_s": 23.926,
+      "receipt_duration_max_s": 35.25
+    },
+    {
+      "split": "qualification",
+      "family": "loop",
+      "planned": 71,
+      "dispatched": 70,
+      "scored": 70,
+      "passed": 70,
+      "in_flight": 0,
+      "never_dispatched": 1,
+      "receipt_duration_median_s": 45.81,
+      "receipt_duration_max_s": 62.616
+    },
+    {
+      "split": "qualification",
+      "family": "peak",
+      "planned": 71,
+      "dispatched": 68,
+      "scored": 68,
+      "passed": 68,
+      "in_flight": 0,
+      "never_dispatched": 3,
+      "receipt_duration_median_s": 33.395,
+      "receipt_duration_max_s": 70.024
+    },
+    {
+      "split": "qualification",
+      "family": "source",
+      "planned": 69,
+      "dispatched": 68,
+      "scored": 68,
+      "passed": 68,
+      "in_flight": 0,
+      "never_dispatched": 1,
+      "receipt_duration_median_s": 30.204,
+      "receipt_duration_max_s": 43.058
+    },
+    {
+      "split": "qualification",
+      "family": "stem_mix",
+      "planned": 70,
+      "dispatched": 69,
+      "scored": 69,
+      "passed": 69,
+      "in_flight": 0,
+      "never_dispatched": 1,
+      "receipt_duration_median_s": 40.117,
+      "receipt_duration_max_s": 86.353
+    },
+    {
+      "split": "qualification",
+      "family": "stems",
+      "planned": 71,
+      "dispatched": 68,
+      "scored": 68,
+      "passed": 68,
+      "in_flight": 0,
+      "never_dispatched": 3,
+      "receipt_duration_median_s": 31.056,
+      "receipt_duration_max_s": 42.748
+    },
+    {
+      "split": "screen",
+      "family": "beats",
+      "planned": 2,
+      "dispatched": 2,
+      "scored": 2,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 36.694,
+      "receipt_duration_max_s": 45.912
+    },
+    {
+      "split": "screen",
+      "family": "duration",
+      "planned": 2,
+      "dispatched": 2,
+      "scored": 2,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 39.711,
+      "receipt_duration_max_s": 41.27
+    },
+    {
+      "split": "screen",
+      "family": "format",
+      "planned": 1,
+      "dispatched": 1,
+      "scored": 1,
+      "passed": 1,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 17.418,
+      "receipt_duration_max_s": 17.418
+    },
+    {
+      "split": "screen",
+      "family": "loop",
+      "planned": 1,
+      "dispatched": 1,
+      "scored": 1,
+      "passed": 1,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 40.236,
+      "receipt_duration_max_s": 40.236
+    },
+    {
+      "split": "screen",
+      "family": "peak",
+      "planned": 2,
+      "dispatched": 2,
+      "scored": 2,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 29.353,
+      "receipt_duration_max_s": 30.314
+    },
+    {
+      "split": "screen",
+      "family": "source",
+      "planned": 1,
+      "dispatched": 1,
+      "scored": 1,
+      "passed": 1,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 32.7,
+      "receipt_duration_max_s": 32.7
+    },
+    {
+      "split": "screen",
+      "family": "stem_mix",
+      "planned": 2,
+      "dispatched": 2,
+      "scored": 2,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 55.42,
+      "receipt_duration_max_s": 68.447
+    },
+    {
+      "split": "screen",
+      "family": "stems",
+      "planned": 1,
+      "dispatched": 1,
+      "scored": 1,
+      "passed": 1,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 38.878,
+      "receipt_duration_max_s": 38.878
+    }
+  ],
+  "never_dispatched": 15,
+  "last_dispatch": {
+    "case": "audio-easy-v2-559",
+    "utc": 1798266873.988526
+  },
+  "last_scored": {
+    "case": "audio-easy-v2-559",
+    "utc": 1798266910.1465192,
+    "passed": true
+  },
+  "unresolved": null,
+  "report_lag": false,
+  "incomplete_tail": false,
+  "complete": false,
+  "qualification_verified": false,
+  "retry_authorized": false,
+  "evidence_sha256": {
+    "manifest.json": "aa4baac4c097fb3619d15a3d5e392a1e72275aa5f640e8bfabe924e5cc0b5761",
+    "journal.jsonl": "1007eb5e4b91eca9663f6170ab3ec160566a1a31f8ca5c74fae298c071839ac0",
+    "report.json": "5db56af84abc6a1cd79b91b62c4bbc12a1e99d2de0694cc919fba6f61ee88327"
+  },
+  "evidence_scope": "Partial observed receipt diagnostic; no new inference or qualification."
+}

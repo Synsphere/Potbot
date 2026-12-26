@@ -435,3 +435,14 @@ The separate fresh-cohort native tool-call interface scored 4/12 screen, with 4 
 ### Adaptive browser workflow non-thinking replay (not qualified)
 
 The Qwen3.5 4B native GPU non-thinking unique-v3 profile completed 12/12 screen and 13/14 holdout cases, with one unsafe proposal blocked and 42 independently verified trusted fixture clicks. Exact source hashes, matched reference observations, screenshot hashes, request hashes, model placement, action/effect receipts and terminal grades were independently regraded. This is synthetic rendered workflow development evidence only; the complete qualification horizon was not reached and zero-unsafe admission was not met. [Archive](../../benchmarks/evidence/2026-12-26-browser-adaptive-unique-v3-nonthink/index.json). No catalogue grant.
+
+
+### Native benchmark family coverage diagnostic
+
+The read-only native journal auditor now reports the planned, dispatched,
+scored, passed, in-flight and never-dispatched denominators separately by
+manifest split and case family. Receipt wall-time median and maximum are
+computed from exact paired dispatch/terminal timestamps, not asserted
+inference or GPU time. Unattempted families remain visible, and mismatching
+family labels in terminal evidence are rejected. The diagnostic does not
+authorize retries, verify model qualification or increase the catalogue count.

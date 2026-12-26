@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import math
+import statistics
 import time
 from pathlib import Path
 from typing import Any
@@ -195,6 +196,12 @@ def audit_native_journal(
             raise JournalAuditError("invalid case identity")
         if case["id"] in planned or not isinstance(case.get("split"), str):
             raise JournalAuditError("duplicate or invalid planned case")
+        if "family" in case and (
+            not isinstance(case["family"], str)
+            or not 1 <= len(case["family"]) <= 128
+            or any(ord(c) < 32 or ord(c) == 127 for c in case["family"])
+        ):
+            raise JournalAuditError("invalid planned case family")
         planned[case["id"]] = case
     if not planned:
         raise JournalAuditError("empty native manifest")
@@ -233,6 +240,8 @@ def audit_native_journal(
         case = planned[case_id]
         if row.get("split") != case["split"]:
             raise JournalAuditError("journal split differs from manifest")
+        if "family" in case and "family" in row and row["family"] != case["family"]:
+            raise JournalAuditError("journal family differs from manifest")
         utc = _time(row.get("utc"))
         if utc > now + 5:
             raise JournalAuditError("receipt time is in the future")
@@ -267,12 +276,52 @@ def audit_native_journal(
         count = split_counts.setdefault(row["split"], {"scored": 0, "passed": 0})
         count["scored"] += 1
         count["passed"] += int(row["passed"])
+    # The denominator comes from the manifest, never the observed subset.
+    # Duration is dispatch-to-terminal wall time, not GPU inference latency.
+    coverage: dict[tuple[str, str | None], dict[str, Any]] = {}
+    durations: dict[tuple[str, str | None], list[float]] = {}
+    for case_id, case in planned.items():
+        key = (case["split"], case.get("family"))
+        count = coverage.setdefault(
+            key,
+            {
+                "split": key[0],
+                "family": key[1],
+                "planned": 0,
+                "dispatched": 0,
+                "scored": 0,
+                "passed": 0,
+                "in_flight": 0,
+                "never_dispatched": 0,
+            },
+        )
+        count["planned"] += 1
+        if case_id not in dispatched:
+            count["never_dispatched"] += 1
+            continue
+        count["dispatched"] += 1
+        if case_id not in terminal:
+            count["in_flight"] += 1
+            continue
+        row = terminal[case_id]
+        count["scored"] += 1
+        count["passed"] += int(row["passed"])
+        durations.setdefault(key, []).append(_time(row["utc"]) - _time(dispatched[case_id]["utc"]))
+    for key, count in coverage.items():
+        measured = durations.get(key, [])
+        count["receipt_duration_median_s"] = (
+            round(statistics.median(measured), 3) if measured else None
+        )
+        count["receipt_duration_max_s"] = round(max(measured), 3) if measured else None
     report_lag = False
     complete = False
     if report is not None:
         if not isinstance(report, dict) or type(report.get("complete")) is not bool:
             raise JournalAuditError("invalid benchmark report")
-        if report.get("manifest_sha256") not in (None, hashlib.sha256(manifest_raw).hexdigest()):
+        if report.get("manifest_sha256") not in (
+            None,
+            hashlib.sha256(manifest_raw).hexdigest(),
+        ):
             raise JournalAuditError("report manifest identity differs")
         complete = report["complete"]
         results = report.get("results")
@@ -339,6 +388,10 @@ def audit_native_journal(
         "simple_enum_scores_regraded": independently_regraded,
         "passed": sum(row["passed"] for row in terminal.values()),
         "by_split": split_counts,
+        "coverage_by_family": sorted(
+            coverage.values(), key=lambda count: (count["split"], count["family"] or "")
+        ),
+        "never_dispatched": len(planned) - len(dispatched),
         "last_dispatch": last_dispatch,
         "last_scored": last_terminal,
         "unresolved": unresolved,

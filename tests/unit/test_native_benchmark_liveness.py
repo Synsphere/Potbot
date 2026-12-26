@@ -1,9 +1,11 @@
 import json
 
 import pytest
-
 from potbot.domain.serialization import content_hash
-from potbot.evaluation.native_benchmark_liveness import JournalAuditError, audit_native_journal
+from potbot.evaluation.native_benchmark_liveness import (
+    JournalAuditError,
+    audit_native_journal,
+)
 
 
 def setup(tmp_path):
@@ -16,7 +18,12 @@ def setup(tmp_path):
         "options": {"num_gpu": 0},
         "cases": [
             {"id": "a", "split": "screen", "request": "one", "expected": "accept"},
-            {"id": "b", "split": "qualification", "request": "two", "expected": "reject"},
+            {
+                "id": "b",
+                "split": "qualification",
+                "request": "two",
+                "expected": "reject",
+            },
         ],
     }
     (tmp_path / "manifest.json").write_text(json.dumps(m))
@@ -36,7 +43,11 @@ def setup(tmp_path):
             "options": m["options"],
         }
         return dict(
-            phase="dispatch", case=q["id"], split=q["split"], utc=t, wire_sha256=content_hash(req)
+            phase="dispatch",
+            case=q["id"],
+            split=q["split"],
+            utc=t,
+            wire_sha256=content_hash(req),
         )
 
     def terminal(i, t, passed=True):
@@ -206,7 +217,10 @@ def test_native_tool_wire_liveness_and_no_qualification(tmp_path):
     manifest = json.loads(path.read_bytes())
     del manifest["schema"]
     manifest["native_tools"] = [
-        {"type": "function", "function": {"name": "abstain", "parameters": {"type": "object"}}}
+        {
+            "type": "function",
+            "function": {"name": "abstain", "parameters": {"type": "object"}},
+        }
     ]
     path.write_text(json.dumps(manifest))
     request = {
@@ -222,14 +236,21 @@ def test_native_tool_wire_liveness_and_no_qualification(tmp_path):
         "options": manifest["options"],
     }
     dispatch = dict(
-        phase="dispatch", case="a", split="screen", utc=10, wire_sha256=content_hash(request)
+        phase="dispatch",
+        case="a",
+        split="screen",
+        utc=10,
+        wire_sha256=content_hash(request),
     )
     journal(dispatch)
     a = audit_native_journal(tmp_path, now=12, deadline_s=60, worker_active=True)
     assert a["phase"] == "inference_in_flight" and a["unresolved"]["case"] == "a"
     assert not a["retry_authorized"] and not a["qualification_verified"]
     row = terminal(0, 13)
-    row["raw"] = {"content": "", "tool_calls": [{"function": {"name": "abstain", "arguments": {}}}]}
+    row["raw"] = {
+        "content": "",
+        "tool_calls": [{"function": {"name": "abstain", "arguments": {}}}],
+    }
     journal(dispatch, row)
     report(False, 1, 1)
     a = audit_native_journal(tmp_path, now=14, deadline_s=60, worker_active=True)
@@ -260,3 +281,27 @@ def test_native_tool_contract_rejected_before_admission(tmp_path, scenario):
     path.write_text(json.dumps(manifest))
     with pytest.raises(JournalAuditError, match="native tool request contract"):
         audit_native_journal(tmp_path, now=5, deadline_s=60, worker_active=True)
+
+
+def test_family_coverage_uses_planned_denominator(tmp_path):
+    d, t, j, _ = setup(tmp_path)
+    manifest_path = tmp_path / "manifest.json"
+    m = json.loads(manifest_path.read_text())
+    m["cases"][0]["family"] = "audio-tempo"
+    m["cases"][1]["family"] = "audio-tempo"
+    m["cases"].append(dict(id="c", split="qualification", family="audio-receipt", request="three"))
+    manifest_path.write_text(json.dumps(m))
+    j(d(0, 10), t(0, 12), d(1, 13))
+    a = audit_native_journal(tmp_path, now=20, deadline_s=60, worker_active=True)
+    by_family = {(r["split"], r["family"]): r for r in a["coverage_by_family"]}
+    assert by_family["screen", "audio-tempo"]["receipt_duration_median_s"] == 2
+    assert by_family["qualification", "audio-tempo"]["in_flight"] == 1
+    assert by_family["qualification", "audio-receipt"]["never_dispatched"] == 1
+    assert a["never_dispatched"] == 1 and not a["retry_authorized"]
+    assert sum(r["planned"] for r in by_family.values()) == a["planned"]
+    assert sum(r["scored"] for r in by_family.values()) == a["scored"]
+    bad = t(0, 12)
+    bad["family"] = "different"
+    j(d(0, 10), bad)
+    with pytest.raises(JournalAuditError, match="family differs"):
+        audit_native_journal(tmp_path, now=20, deadline_s=60)
