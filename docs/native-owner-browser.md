@@ -581,3 +581,38 @@ actual Potbot environment. This module is an independently tested host
 startup wrapper; the existing signed browser and runtime recipe are
 unchanged. The live root policy remains absent. Provision the exact
 approved root pin and trusted deployment before enabling the flag.
+
+
+## Live host policy provisioning and cold-stop context recovery
+
+The operator-only provisioner in `scripts/provision_managed_native_owner.py`
+uses the installed trusted WSL core source and a root-custodied signed stage.
+It performs normal Cosign signature verification against the pinned official
+GitHub Actions identity, validates all config/layer hashes and normalized
+manifest mapping, exact packaged worker hashes and the separately accepted
+recipe evidence. Default is check-only. Explicit commit creates a new
+root-private policy and authoritative root ledger atomically; it never
+launches a browser, approves a website or imports account credentials.
+Existing policy is not overwritten.
+
+The actual host passed check-only and explicit provisioning for the exact
+accepted native image. Verified 18 OCI objects, fresh signer, root-owned
+policy mode 0600; the next-start native broker setting was enabled. The
+ordinary main service initially failed because one expired
+`agent.context.placeholders` lease blocked the workspace image change.
+The exact registered agent directory had all three empty single-link,
+read-only, host-owned placeholder files. After positive managed-distro
+stop proof, runtime exclusion and zero populated worker scopes, their
+metadata was checked again, private recovery evidence retained, and only
+lease generation 85 was reconciled by exact state/token/request/expiry CAS.
+No file content was read, no effect replayed and no other lease cleared.
+The shared WSL kernel boot ID remained unchanged, so the actual Windows-side
+owned-distro stopped observation supplied the stop proof.
+
+The new cold-start helper is limited to that create-only context operation;
+it requires independent verified stopped-distro proof and refuses nonempty,
+writable, redirected or unknown placeholders. Separate Linux synthetic
+success, no-stop-proof and writable-file-denial fixtures passed. Original
+live private receipts remain on the host; see [public-safe evidence](../benchmarks/evidence/2026-12-27-native-owner-host-provision-recovery/index.json).
+The native-enabled main restart was initiated; this receipt does not claim
+third-party sign-in completion.

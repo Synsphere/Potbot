@@ -1,0 +1,30 @@
+{
+  "host_policy_committed": true,
+  "host_policy_mode": "0600",
+  "host_policy_root_owner": true,
+  "signature_verified": true,
+  "oci_blobs_verified": 18,
+  "signed_image_sha256": "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108",
+  "qualification_sha256": "8f82e0506457dbfd1c3da239923a487d089443dac8422addb1320f473ddd49fa",
+  "recipe_sha256": "d0e200a853c9bb1af8cd665fbb6e1aec849bc32fd406209f1d90e6ea1598fd51",
+  "native_factory_qualification_valid": true,
+  "native_owner_configured": true,
+  "private_provisioning_receipt_sha256": "337449592dd37ee515332690882f028aad83a54307c5b53db68a2fce8e646429",
+  "browser_launches_at_provision": 0,
+  "website_authorizations_at_provision": 0,
+  "recovered_operation": "agent.context.placeholders",
+  "recovered_generation": 85,
+  "lease_state": "reconciled",
+  "private_recovery_receipt_sha256": "ebf2e0f922f69b0f7b01f7d05020650bde5ff0f552a05b04694830976af2b7e3",
+  "private_recovery_receipt_digest_verified": true,
+  "unsettled_workspace_leases_after_recovery": 0,
+  "managed_distro_observed_stopped": true,
+  "shared_kernel_boot_changed": false,
+  "content_read": false,
+  "effect_replayed": false,
+  "linux_synthetic_recovery_fixtures": {
+    "complete_postcondition": true,
+    "no_cold_stop_no_mutation": true,
+    "writable_placeholder_denied": true
+  }
+}

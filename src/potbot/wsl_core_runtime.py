@@ -816,6 +816,22 @@ def _finalize_owned(args: argparse.Namespace) -> int:
                 f"[Potbot WSL] Reconciled stopped Xpra application lease {generation}",
                 file=sys.stderr,
             )
+    if args.cold_xpra_recovery:
+        from potbot.context.placeholder_recovery import recover_stopped_context_placeholders
+
+        monitor = _monitor_environment()
+        recovered_placeholders = recover_stopped_context_placeholders(
+            ledger,
+            workspace,
+            worker_cgroups=Path(monitor["POTBOT_OPERATOR_CGROUP_ROOT"]),
+            distro_was_stopped=True,
+        )
+        for generation in recovered_placeholders:
+            print(
+                f"[Potbot WSL] Reconciled completed context placeholder lease {generation}",
+                file=sys.stderr,
+                flush=True,
+            )
     try:
         _activate_workspace_image_pin(
             ledger,

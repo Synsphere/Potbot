@@ -1,0 +1,13 @@
+{
+  "production_host_policy_provisioned": true,
+  "live_signin_verified": false,
+  "privacy": "Private original receipts retained on the host; no workspace identity, agent identity, account, credential or source document is published.",
+  "source_sha256": {
+    "scripts/provision_managed_native_owner.py": "773ea9db4fc7160246518b6a5bdafc8ff32ebf84f8a9574a590cea62dda0f4b2",
+    "scripts/reconcile_context_placeholder_lease.py": "220381b85a200826ed4e72cbc3b7ac86573b9cd3d19e8b932cf5df652ec6b7d1",
+    "src/potbot/context/placeholder_recovery.py": "c17aabce264bce3083a09cdbcdbc301477b8f2dabb53933d091ca48c6e89e1a4",
+    "src/potbot/wsl_core_runtime.py": "912bba234239ed378bc58973e4d96316f0d7e239e4d4d44c98981634e1212292",
+    "tests/unit/test_context_placeholder_recovery.py": "c2aaaf3e2df031f119f23a075b9a5cab5ab43b1f2d9401af0753d5d8af3f7397"
+  },
+  "receipt_sha256": "8332165e28a2fab803b17f8a611b6c14f4455f24b5d3938dfacd7e152c8c3d12"
+}
