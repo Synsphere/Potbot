@@ -54,6 +54,7 @@ PRIORITY = (
     "research",
     "planning",
     "steering",
+    "synthesis",
 )
 TIERS = {"micro": 0, "small": 1, "large": 2, "unknown": 3}
 Plan = AdapterPlan | AdjudicatorPlan

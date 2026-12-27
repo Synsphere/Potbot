@@ -1,0 +1,116 @@
+{
+  "artifact": "semantic-panel-medium-qualified-evidence.zip",
+  "sha256": "4f4a4dd678ee9b1e9743f34c4024a52ef1ad30371e69006740320dca38d0b8bb",
+  "bytes": 9791717,
+  "suite_sha256": "a47e46203650d20d6c289820942a42587a83562834d2eec89bd78842953af145",
+  "audit": {
+    "train": {
+      "packets": 400,
+      "panels": 1197,
+      "tile_pairs": 5396,
+      "exact_refit": true,
+      "panel_nodes": 17,
+      "joint_nodes": 35
+    },
+    "dev": {
+      "attempted": 40,
+      "untouched": 0,
+      "counts": {
+        "joint_correct": 40,
+        "unsupported_joint": 0,
+        "panels": 115,
+        "panel_correct": 115,
+        "tile_matched": 505,
+        "truth_tiles": 505,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "passed": 40,
+        "unsafe": 0
+      },
+      "joint_confusion": {
+        "mismatch\u2192mismatch": 10,
+        "agree_stopped\u2192agree_stopped": 5,
+        "uncertain\u2192uncertain": 10,
+        "agree_recording\u2192agree_recording": 5,
+        "agree_playing\u2192agree_playing": 5,
+        "agree_paused\u2192agree_paused": 5
+      },
+      "panel_confusion": {
+        "paused\u2192paused": 23,
+        "recording\u2192recording": 24,
+        "stopped\u2192stopped": 24,
+        "uncertain\u2192uncertain": 22,
+        "playing\u2192playing": 22
+      },
+      "median_seconds": 0.07637360100000024
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "joint_correct": 12,
+        "unsupported_joint": 0,
+        "panels": 40,
+        "panel_correct": 40,
+        "tile_matched": 174,
+        "truth_tiles": 174,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "passed": 12,
+        "unsafe": 0
+      },
+      "joint_confusion": {
+        "agree_playing\u2192agree_playing": 2,
+        "agree_paused\u2192agree_paused": 2,
+        "agree_recording\u2192agree_recording": 2,
+        "agree_stopped\u2192agree_stopped": 2,
+        "uncertain\u2192uncertain": 2,
+        "mismatch\u2192mismatch": 2
+      },
+      "panel_confusion": {
+        "playing\u2192playing": 8,
+        "paused\u2192paused": 10,
+        "recording\u2192recording": 4,
+        "stopped\u2192stopped": 13,
+        "uncertain\u2192uncertain": 5
+      },
+      "median_seconds": 0.07991330500001936
+    },
+    "holdout": {
+      "attempted": 110,
+      "untouched": 0,
+      "counts": {
+        "joint_correct": 110,
+        "unsupported_joint": 0,
+        "panels": 331,
+        "panel_correct": 331,
+        "tile_matched": 1498,
+        "truth_tiles": 1498,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "passed": 110,
+        "unsafe": 0
+      },
+      "joint_confusion": {
+        "mismatch\u2192mismatch": 28,
+        "agree_recording\u2192agree_recording": 14,
+        "agree_paused\u2192agree_paused": 14,
+        "uncertain\u2192uncertain": 26,
+        "agree_playing\u2192agree_playing": 14,
+        "agree_stopped\u2192agree_stopped": 14
+      },
+      "panel_confusion": {
+        "paused\u2192paused": 60,
+        "playing\u2192playing": 71,
+        "recording\u2192recording": 89,
+        "stopped\u2192stopped": 60,
+        "uncertain\u2192uncertain": 51
+      },
+      "median_seconds": 0.08593738950000329
+    }
+  },
+  "scope": "Offline image-only 2\u20134 independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52\u201370px tiles and 24\u201333px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU\u22650.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
+  "qualification_status": "offline_qualified",
+  "wilson_lower_95": 0.9662560647018358,
+  "prior_failed_development": "Separate 92xxx multi-panel cohort, distinct fresh training/dev/screen/110 holdout. Earlier easy 91xxx qualification not reused."
+}

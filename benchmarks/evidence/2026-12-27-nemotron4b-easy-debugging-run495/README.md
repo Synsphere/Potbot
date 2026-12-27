@@ -1,0 +1,3 @@
+# Nemotron 4B Thinking easy closed-choice Python debugging, run 495
+
+Same sealed 575 authored cases as run493 (source manifest SHA 0292ebefd7705285c04223dce6ec2c31d7fc0d65623ca8192578231b5c57d183), whose executable contract checks were independently verified. Native-thinking explicit CPU model passed 12/12 screen and 47/49 attempted qualification cases, before two incorrect dictionary-lookup repairs made >=562/563 impossible. All 514 remaining cases never dispatched. Independent strict enum journal regrade verified 61 dispatch/terminal pairs, zero VRAM and fixed-horizon stop. No promotion, no generated model code executed.

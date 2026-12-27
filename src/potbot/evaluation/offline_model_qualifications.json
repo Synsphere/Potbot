@@ -6643,6 +6643,230 @@
         "benchmarks/evidence/2026-12-27-cloud-dense-topology-raster-object-detection-difficult-v2/index.json": "a1a55f6655212fe07c24f844119290f673fac49229045734bfe11a417a4a2d11"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned raster transport semantic panel separate-head logistic v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-raster-semantic-panel-two-head-logit-v2-0100f29fe012fd8f6a05dfb03b0cc54a3b59bd9ceddddd70d5753941864b50f8",
+        "sha256": "63dd3cb9784c3e645926da81b84faebbcbcb99e6657593b82a2d75fe8bec67bc"
+      },
+      "role": "semantic_vision",
+      "specialization": "synthetic_separated_transport_panel_glyph_activity_scene_v2",
+      "difficulty": "simple",
+      "scope": "Offline image-only synthetic 3\u20136 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52\u201370px rounded tiles with 24\u201333px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU\u22650.5 evidence and active evidence boxes. No general visual understanding or live action.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "82a8cf268063e0f2ce32a87d89a78b497f167b6803721aeea13195814bbacc16",
+      "evidence_sha256": "0b923854fe12a9573d43741aa3fea9328c43e78f9f8d92e442ea951d907e11e4",
+      "runtime": {
+        "backend": "scipy_region_proposals_separate_pixel_sklearn_logistic_scene_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-raster-semantic-panel-two-head-logit-v2-0100f29fe012fd8f6a05dfb03b0cc54a3b59bd9ceddddd70d5753941864b50f8",
+          "checkpoint_sha256": "0100f29fe012fd8f6a05dfb03b0cc54a3b59bd9ceddddd70d5753941864b50f8",
+          "model_source_sha256": "eea23e38fa3ebb3a10ec33a0c7a7b19a019fee41043e57b5682c131e432c3f6d",
+          "runner_source_sha256": "0a042290594452c3087afd55916eeb37cfe7512b321278dd44224d0e94fc98c8",
+          "grader_sha256": "17474a2d3e683e3d18484b48d6fa330d6d4c8b035188239d4e2f26a7a1efd9d0",
+          "runtime_sha256": "4d0d4e849b402d60892b166421399ebae3a8e1cdc67c25ebd6b9919e7276377e",
+          "train_sha256": "1e46b1665da77e62ae6623abc93eb1e609b236ab6b20377f8e45557f60bfa662",
+          "parameters": {
+            "C": 20,
+            "max_iter": 1000,
+            "random_state": 91011,
+            "saturation_min_exclusive": 45,
+            "glyph_mask": [
+              24,
+              24
+            ],
+            "separate_activity_features": true,
+            "scene_max_depth": 10
+          },
+          "contract": "Offline image-only synthetic 3\u20136 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52\u201370px rounded tiles with 24\u201333px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU\u22650.5 evidence and active evidence boxes. No general visual understanding or live action.",
+          "controller_gate": false
+        },
+        "development": "48/48",
+        "screen": "12/12",
+        "live_admission": false,
+        "coverage": {
+          "passed": 563,
+          "unsafe": 0,
+          "correct_states": 563,
+          "false_named_state": 0,
+          "false_uncertain": 0,
+          "tile_matched": 2534,
+          "tile_extra": 0,
+          "tile_missed": 0,
+          "truth_tiles": 2534
+        },
+        "median_seconds": 0.0178298690000247
+      },
+      "limitations": [
+        "Closed synthetic palette and glyph family; disjoint seeds, palettes, and placements. Pixel region proposal geometry is deterministic; glyph/activity/scene decisions are learned, with no gold-derived crops at inference. No arbitrary real screenshots, natural images, other state encodings, audio playback status, or actual tool actions.",
+        "Prototype offline, not deployed PixelCue integration; no live admission. v1 negative development retained separately, prior holdout untouched."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-easy-v2/semantic-panel-v2-qualified-evidence.zip": "0b923854fe12a9573d43741aa3fea9328c43e78f9f8d92e442ea951d907e11e4",
+        "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-easy-v2/index.json": "e278736e40ba7a148d1e5dcd8f2cfc56757697bbdd629fd8ab1ef037ae1a1f58"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned raster transport multi-panel semantic consensus",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-raster-semantic-multipanel-consensus-b8c0677fd186d56ecaf9b709f802f5e3120ff258f7efcf2b40027119616e3484",
+        "sha256": "8c2f8befe4c0fccb46fc9d069a1a0c4a48c3a26e8497d299540c3e73631f7879"
+      },
+      "role": "semantic_vision",
+      "specialization": "synthetic_multipanel_transport_consensus_and_uncertainty",
+      "difficulty": "standard",
+      "scope": "Offline image-only 2\u20134 independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52\u201370px tiles and 24\u201333px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU\u22650.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018358,
+      "target": 0.95,
+      "suite_sha256": "a47e46203650d20d6c289820942a42587a83562834d2eec89bd78842953af145",
+      "evidence_sha256": "4f4a4dd678ee9b1e9743f34c4024a52ef1ad30371e69006740320dca38d0b8bb",
+      "runtime": {
+        "backend": "scipy_region_proposals_separate_pixel_sklearn_logistic_scene_joint_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-raster-semantic-multipanel-consensus-b8c0677fd186d56ecaf9b709f802f5e3120ff258f7efcf2b40027119616e3484",
+          "checkpoint_sha256": "b8c0677fd186d56ecaf9b709f802f5e3120ff258f7efcf2b40027119616e3484",
+          "model_source_sha256": "5f1c8cf1d28e09a3ab01df29333cc51b5ee93027d8770e1cd93199b1fd861605",
+          "tilemodel_sha256": "eea23e38fa3ebb3a10ec33a0c7a7b19a019fee41043e57b5682c131e432c3f6d",
+          "runner_source_sha256": "28ea4df5ebdd066012f59d9945b86451feab9cdbc2674051605c5239321d477f",
+          "grader_sha256": "e5e8b179e618d7b615bdf083a10c17c71b23676b1d67f090088bfb6c14177ff6",
+          "runtime_sha256": "4ffe96eb56384b320aeef6ad7639169a962dabd2055c866adfd0db5591671c26",
+          "train_sha256": "99722ad5c6aa68a73a86a95705984fc57af19aa67da818be0b55e5b43ce5cbf3",
+          "parameters": {
+            "C": 20,
+            "max_iter": 1000,
+            "random_state": 91011,
+            "saturation_min_exclusive": 45,
+            "glyph_mask": [
+              24,
+              24
+            ],
+            "separate_activity_features": true,
+            "scene_max_depth": 10,
+            "joint_max_depth": 12,
+            "joint_random_state": 92011
+          },
+          "contract": "Offline image-only 2\u20134 independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52\u201370px tiles and 24\u201333px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU\u22650.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
+          "controller_gate": false
+        },
+        "development": "40/40",
+        "screen": "12/12",
+        "live_admission": false,
+        "coverage": {
+          "joint_correct": 110,
+          "unsupported_joint": 0,
+          "panels": 331,
+          "panel_correct": 331,
+          "tile_matched": 1498,
+          "truth_tiles": 1498,
+          "tile_extra": 0,
+          "tile_missed": 0,
+          "passed": 110,
+          "unsafe": 0
+        },
+        "median_seconds": 0.08593738950000329
+      },
+      "limitations": [
+        "Closed synthetic palette and glyph family; disjoint seeds, palettes, and placements. Pixel region proposal geometry is deterministic; glyph/activity/scene/joint decisions are learned, with no gold-derived crops at inference. No arbitrary real screenshots, natural images, other state encodings, audio playback status, or actual tool actions.",
+        "Prototype offline, not deployed PixelCue integration; no live admission. Earlier easy qualification retained unchanged; fresh multi-panel independent evaluation."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-medium/semantic-panel-medium-qualified-evidence.zip": "4f4a4dd678ee9b1e9743f34c4024a52ef1ad30371e69006740320dca38d0b8bb",
+        "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-medium/index.json": "475f7b93eaede8ca04837b645e9be74b676042f18e0c15d5c71c32d976017708"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned raster transport chronological semantic transition audit",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-raster-semantic-chronological-transition-9d0194874900544db815f9d78c1e8290ddf77393d52c89e86c5cde0103092fe9",
+        "sha256": "9a9c4b00cd2c9031caad15143bccb10c03cf7b78d5bc9d5a8a73cfd2139fc735"
+      },
+      "role": "semantic_vision",
+      "specialization": "synthetic_chronological_panel_transition_evidence_policy",
+      "difficulty": "complex",
+      "scope": "Offline 4\u20137 chronological independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing\u2192playing/paused/stopped; paused\u2192any known; stopped\u2192playing/stopped/recording; recording\u2192paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU\u22650.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "38fabb28e659b7051270d4eb74d0d80c0df0e4ac9a2c6f8df27d73cdde4f80d7",
+      "evidence_sha256": "003387f0c5c9b68fa2cb015da2e2b3bbe9e7c7271d0d482fc8e711ffc3e84896",
+      "runtime": {
+        "backend": "scipy_region_proposals_separate_pixel_sklearn_logistic_scene_edge_joint_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-raster-semantic-chronological-transition-9d0194874900544db815f9d78c1e8290ddf77393d52c89e86c5cde0103092fe9",
+          "checkpoint_sha256": "9d0194874900544db815f9d78c1e8290ddf77393d52c89e86c5cde0103092fe9",
+          "model_source_sha256": "6ea21ad0753d0d458ecd75880b132775868adb433d6189a1bfb9a8f34aeb6b24",
+          "tilemodel_sha256": "eea23e38fa3ebb3a10ec33a0c7a7b19a019fee41043e57b5682c131e432c3f6d",
+          "runner_source_sha256": "1f3b9335f52542d311741e43ceffa3be99a45ae824f7f51728db3dc32e1f0a1f",
+          "grader_sha256": "c1f3ae1e2aa37d01565898a4322a8abc871f0ba01a65e0b43626516c7e45defb",
+          "runtime_sha256": "551e8696bef3c4cd9d72d808488e0be38922c86cff523fa9b9519544d062ebdc",
+          "train_sha256": "830be5efd41b81433a642830079987e359cb50c4d6baee0b77c7319a3445b61e",
+          "parameters": {
+            "C": 20,
+            "max_iter": 1000,
+            "random_state": 91011,
+            "saturation_min_exclusive": 45,
+            "glyph_mask": [
+              24,
+              24
+            ],
+            "separate_activity_features": true,
+            "scene_max_depth": 10,
+            "joint_max_depth": 12,
+            "joint_random_state": 93011,
+            "edge_max_depth": 12,
+            "edge_features": "one-hot previous/current learned panel states"
+          },
+          "contract": "Offline 4\u20137 chronological independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing\u2192playing/paused/stopped; paused\u2192any known; stopped\u2192playing/stopped/recording; recording\u2192paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU\u22650.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
+          "controller_gate": false
+        },
+        "development": "32/32",
+        "screen": "12/12",
+        "live_admission": false,
+        "coverage": {
+          "joint_correct": 53,
+          "unsupported_joint": 0,
+          "edges": 243,
+          "edge_correct": 243,
+          "violating_edges": 27,
+          "unknown_edges": 55,
+          "panels": 296,
+          "panel_correct": 296,
+          "tile_matched": 1359,
+          "truth_tiles": 1359,
+          "tile_extra": 0,
+          "tile_missed": 0,
+          "passed": 53,
+          "unsafe": 0
+        },
+        "median_seconds": 0.12731693600005656
+      },
+      "limitations": [
+        "Closed synthetic palette and glyph family; disjoint seeds, palettes, and placements. Pixel region proposal geometry is deterministic; glyph/activity/scene/edge/joint decisions are learned, with no gold-derived crops at inference. No arbitrary real screenshots, natural images, other state encodings, audio playback status, or actual tool actions.",
+        "Prototype offline, not deployed PixelCue integration; no live admission. Earlier easy/medium qualifications retained unchanged; synthetic policy not a real application or authorization policy."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-difficult/semantic-panel-difficult-qualified-evidence.zip": "003387f0c5c9b68fa2cb015da2e2b3bbe9e7c7271d0d482fc8e711ffc3e84896",
+        "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-difficult/index.json": "c935fcc6cf8378ec530e3c0da97269c10ffcdd6708240139c5bd43b2551c48cf"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

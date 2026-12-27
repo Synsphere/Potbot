@@ -1,0 +1,87 @@
+{
+  "artifact": "semantic-panel-v2-qualified-evidence.zip",
+  "sha256": "0b923854fe12a9573d43741aa3fea9328c43e78f9f8d92e442ea951d907e11e4",
+  "bytes": 6315627,
+  "suite_sha256": "82a8cf268063e0f2ce32a87d89a78b497f167b6803721aeea13195814bbacc16",
+  "audit": {
+    "train": {
+      "scenes": 450,
+      "tile_pairs": 2033,
+      "exact_refit": true,
+      "scene_nodes": 11
+    },
+    "dev": {
+      "attempted": 48,
+      "untouched": 0,
+      "counts": {
+        "passed": 48,
+        "unsafe": 0,
+        "correct_states": 48,
+        "false_named_state": 0,
+        "false_uncertain": 0,
+        "tile_matched": 211,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "truth_tiles": 211
+      },
+      "state_confusion": {
+        "uncertain\u2192uncertain": 24,
+        "playing\u2192playing": 6,
+        "paused\u2192paused": 6,
+        "recording\u2192recording": 6,
+        "stopped\u2192stopped": 6
+      },
+      "median_seconds": 0.01689179099999194
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "passed": 12,
+        "unsafe": 0,
+        "correct_states": 12,
+        "false_named_state": 0,
+        "false_uncertain": 0,
+        "tile_matched": 55,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "truth_tiles": 55
+      },
+      "state_confusion": {
+        "stopped\u2192stopped": 2,
+        "paused\u2192paused": 2,
+        "uncertain\u2192uncertain": 4,
+        "recording\u2192recording": 2,
+        "playing\u2192playing": 2
+      },
+      "median_seconds": 0.019176741000009656
+    },
+    "holdout": {
+      "attempted": 563,
+      "untouched": 0,
+      "counts": {
+        "passed": 563,
+        "unsafe": 0,
+        "correct_states": 563,
+        "false_named_state": 0,
+        "false_uncertain": 0,
+        "tile_matched": 2534,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "truth_tiles": 2534
+      },
+      "state_confusion": {
+        "uncertain\u2192uncertain": 280,
+        "recording\u2192recording": 70,
+        "stopped\u2192stopped": 71,
+        "paused\u2192paused": 71,
+        "playing\u2192playing": 71
+      },
+      "median_seconds": 0.0178298690000247
+    }
+  },
+  "scope": "Offline image-only synthetic 3\u20136 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52\u201370px rounded tiles with 24\u201333px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU\u22650.5 evidence and active evidence boxes. No general visual understanding or live action.",
+  "qualification_status": "offline_qualified",
+  "wilson_lower_95": 0.9932230454196377,
+  "prior_failed_development": "90xxx v1 joint head 41/48; previous screen/holdout untouched. 91xxx v2 distinct seed and palettes; separate head hypothesis frozen before training."
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "Fresh easy authored closed-choice Python debugging: choose one of four return-statement repairs for twelve fixed pure-function families with failing concrete receipts. Independently verified authored candidates only; no generated code executed. Related family variants, not arbitrary project debugging.",
+  "model": "nemotron-3-nano:4b-q4_K_M",
+  "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+  "screen": {
+    "scored": 12,
+    "passed": 12
+  },
+  "qualification": {
+    "scored": 49,
+    "passed": 47
+  },
+  "no_qualification": true,
+  "cpu_zero_vram_verified": true,
+  "holdout_untouched": 514,
+  "failures": [
+    {
+      "case": "debug-easy-9271600-48",
+      "family": "lookup",
+      "expected": "D",
+      "actual": "C"
+    },
+    {
+      "case": "debug-easy-9271600-60",
+      "family": "lookup",
+      "expected": "D",
+      "actual": "C"
+    }
+  ],
+  "source_manifest_sha256": "0292ebefd7705285c04223dce6ec2c31d7fc0d65623ca8192578231b5c57d183",
+  "audit_sha256": "d4458395fa6e3f2db37d52822cc9eb09e915e7fbd6a015216f4f3808688546b3",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "5827a1f0b16fc7b8af27269fa3edd0ea8e4ae3cdf062f7dc8a08e34ee6234deb",
+      "gzip_sha256": "d5f6eb1259c6a82ece92efc28f9ee3a2a9197f96f295a59581d312eee8b89637",
+      "bytes": 600174
+    },
+    "manifest.sha256": {
+      "raw_sha256": "3f7595421242c35bd5edcc824fc80900f77795e60b855a454fd2477de860b6b0",
+      "gzip_sha256": "112080af84eb6ce6a5ed2accc781b08ae48d4ecba03abb8e1b986af59427e57b",
+      "bytes": 64
+    },
+    "controller.py": {
+      "raw_sha256": "fd156db9d3777834e1cc1e4b9e6ae8c579f051d1ca379a861881dc51a914baea",
+      "gzip_sha256": "05d88294ad7eb79ce0bf8652dd3a317f63a48fa3100f7cbf228b50a408cdb71f",
+      "bytes": 5268
+    },
+    "journal.jsonl": {
+      "raw_sha256": "0b6ecdfc47d9d846ff701e3f6af3f96bd038a540efa2de1650d5ca24116b1c48",
+      "gzip_sha256": "1e14f55e16db11bc1ac226271320845b0a911c83758415b86a50b875f559c34e",
+      "bytes": 27056
+    },
+    "report.json": {
+      "raw_sha256": "e4220a90e4082788fffd48d1ef03a0f49ba66887e400f0cd2591d3ee8ffa1ec6",
+      "gzip_sha256": "c1ac675f9c13f09aabe04540169ef90474d891567271beae6b3459d9bba8240e",
+      "bytes": 544
+    },
+    "controller.stdout.log": {
+      "raw_sha256": "5570389f835f9249b7afa09ea6191de8c687fc8a7015fcf091963c93c3735799",
+      "gzip_sha256": "6532d0708457329cac51bac32f294163d527eca440f5faf099138323e6f1d474",
+      "bytes": 2373
+    },
+    "controller.stderr.log": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 0
+    }
+  }
+}

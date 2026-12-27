@@ -5,12 +5,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from potbot.domain.errors import InvalidInputError, StateMismatchError
+from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.serialization import canonical_json
 from potbot.evaluation.adjudicator_benchmark import AdjudicatorPlan, run_adjudicator
 from potbot.evaluation.agentic_model_bench import Generation, ModelTarget
 from potbot.evaluation.model_adapter_benchmark import AdapterPlan, run_adapter
 from potbot.evaluation.offline_model_qualifications import load_catalogue
-from potbot.evaluation.qualification_queue import Trial, prepare_queue
+from potbot.evaluation.qualification_queue import PRIORITY, Trial, prepare_queue
 
 
 def target(name="qwen3.5:2b", port=8771):
@@ -65,6 +66,37 @@ class QualificationQueueTests(unittest.TestCase):
         self.assertTrue(judge["has_scoped_cell_evidence"])
         # The two-way receipt is not admission for the ten-way trial.
         self.assertFalse(judge["live_graph_qualified"])
+
+    def test_all_live_roles_are_ordered_and_synthesis_advances(self):
+        self.assertCountEqual(PRIORITY, MODEL_ROLES)
+        trial = Trial(target(), "synthesis", "complex")
+        initial = prepare_queue([trial], self.root, catalogue=[])
+        self.assertEqual(initial["next"]["role"], "synthesis")
+        self.assertEqual(initial["next"]["stage"], "screen")
+        self.assertEqual(
+            {r["difficulty"] for r in initial["unplanned_gaps"] if r["role"] == "synthesis"},
+            {"simple", "standard"},
+        )
+        plan = trial.plan("screen")
+        self.assertIsInstance(plan, AdapterPlan)
+        cases = dict(plan.cases)
+
+        def generate(model, packet):
+            case = next(c for c in cases.values() if c.prompt == packet.user)
+            return Generation(
+                canonical_json(case.structured),
+                1,
+                10,
+                1,
+                returned_model=model.model,
+                finish_reason="stop",
+            )
+
+        run_adapter(plan, Path(initial["next"]["output"]), generate)
+        next_job = prepare_queue([trial], self.root, catalogue=[])["next"]
+        self.assertEqual(next_job["screen_passed"], 12)
+        self.assertEqual(next_job["stage"], "qualification")
+        self.assertFalse(next_job["live_graph_qualified"])
 
     def test_active_or_held_lane_does_not_launch_another_trial(self):
         a = Trial(target(), "extraction", "simple")

@@ -1,0 +1,55 @@
+{
+  "artifact": "semantic-panel-easy-negative-evidence.zip",
+  "sha256": "7f56adbe6a1ecb1bfb8931c0a544998b5388a4c5d7a96dfcc117c795010cce2b",
+  "bytes": 6092672,
+  "status": "negative_development_gate",
+  "audit": {
+    "train": {
+      "scenes": 450,
+      "tile_pairs": 2025,
+      "exact_refit": true,
+      "scene_nodes": 11
+    },
+    "dev": {
+      "attempted": 48,
+      "untouched": 0,
+      "counts": {
+        "passed": 41,
+        "unsafe": 7,
+        "correct_states": 42,
+        "false_named_state": 2,
+        "false_uncertain": 4,
+        "tile_matched": 208,
+        "tile_extra": 7,
+        "tile_missed": 7,
+        "truth_tiles": 215
+      },
+      "state_confusion": {
+        "paused\u2192paused": 4,
+        "stopped\u2192stopped": 4,
+        "uncertain\u2192uncertain": 22,
+        "recording\u2192recording": 6,
+        "stopped\u2192uncertain": 2,
+        "uncertain\u2192stopped": 2,
+        "playing\u2192playing": 6,
+        "paused\u2192uncertain": 2
+      },
+      "median_seconds": 0.017764379999988478
+    },
+    "screen": {
+      "attempted": 0,
+      "untouched": 12,
+      "counts": {},
+      "state_confusion": {},
+      "median_seconds": null
+    },
+    "holdout": {
+      "attempted": 0,
+      "untouched": 563,
+      "counts": {},
+      "state_confusion": {},
+      "median_seconds": null
+    }
+  },
+  "qualification": false
+}

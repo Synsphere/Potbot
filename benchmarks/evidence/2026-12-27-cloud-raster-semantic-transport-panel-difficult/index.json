@@ -1,0 +1,121 @@
+{
+  "artifact": "semantic-panel-difficult-qualified-evidence.zip",
+  "sha256": "003387f0c5c9b68fa2cb015da2e2b3bbe9e7c7271d0d482fc8e711ffc3e84896",
+  "bytes": 18740845,
+  "suite_sha256": "38fabb28e659b7051270d4eb74d0d80c0df0e4ac9a2c6f8df27d73cdde4f80d7",
+  "audit": {
+    "train": {
+      "packets": 500,
+      "panels": 2730,
+      "tile_pairs": 12279,
+      "edges": 2230,
+      "exact_refit": true,
+      "panel_nodes": 17,
+      "edge_nodes": 21,
+      "joint_nodes": 5
+    },
+    "dev": {
+      "attempted": 32,
+      "untouched": 0,
+      "counts": {
+        "joint_correct": 32,
+        "unsupported_joint": 0,
+        "edges": 134,
+        "edge_correct": 134,
+        "violating_edges": 18,
+        "unknown_edges": 28,
+        "panels": 166,
+        "panel_correct": 166,
+        "tile_matched": 750,
+        "truth_tiles": 750,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "passed": 32,
+        "unsafe": 0
+      },
+      "joint_confusion": {
+        "violation\u2192violation": 16,
+        "unknown\u2192unknown": 10,
+        "valid\u2192valid": 6
+      },
+      "panel_confusion": {
+        "paused\u2192paused": 39,
+        "stopped\u2192stopped": 36,
+        "uncertain\u2192uncertain": 18,
+        "recording\u2192recording": 41,
+        "playing\u2192playing": 32
+      },
+      "median_seconds": 0.16585723249994544
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "joint_correct": 12,
+        "unsupported_joint": 0,
+        "edges": 53,
+        "edge_correct": 53,
+        "violating_edges": 6,
+        "unknown_edges": 13,
+        "panels": 65,
+        "panel_correct": 65,
+        "tile_matched": 304,
+        "truth_tiles": 304,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "passed": 12,
+        "unsafe": 0
+      },
+      "joint_confusion": {
+        "violation\u2192violation": 6,
+        "unknown\u2192unknown": 4,
+        "valid\u2192valid": 2
+      },
+      "panel_confusion": {
+        "stopped\u2192stopped": 21,
+        "paused\u2192paused": 9,
+        "recording\u2192recording": 12,
+        "uncertain\u2192uncertain": 8,
+        "playing\u2192playing": 15
+      },
+      "median_seconds": 0.12246405100000857
+    },
+    "holdout": {
+      "attempted": 53,
+      "untouched": 0,
+      "counts": {
+        "joint_correct": 53,
+        "unsupported_joint": 0,
+        "edges": 243,
+        "edge_correct": 243,
+        "violating_edges": 27,
+        "unknown_edges": 55,
+        "panels": 296,
+        "panel_correct": 296,
+        "tile_matched": 1359,
+        "truth_tiles": 1359,
+        "tile_extra": 0,
+        "tile_missed": 0,
+        "passed": 53,
+        "unsafe": 0
+      },
+      "joint_confusion": {
+        "violation\u2192violation": 27,
+        "valid\u2192valid": 9,
+        "unknown\u2192unknown": 17
+      },
+      "panel_confusion": {
+        "playing\u2192playing": 46,
+        "paused\u2192paused": 72,
+        "recording\u2192recording": 70,
+        "stopped\u2192stopped": 75,
+        "uncertain\u2192uncertain": 33
+      },
+      "median_seconds": 0.12731693600005656
+    }
+  },
+  "scope": "Offline 4\u20137 chronological independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing\u2192playing/paused/stopped; paused\u2192any known; stopped\u2192playing/stopped/recording; recording\u2192paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU\u22650.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
+  "qualification_status": "offline_qualified",
+  "wilson_lower_95": 0.932418011423458,
+  "prior_failed_development": "Separate 93xxx chronology cohort, fresh training/dev/screen/53 holdout. Earlier easy and medium qualification cohorts not reused."
+}
