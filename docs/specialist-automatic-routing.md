@@ -81,6 +81,14 @@ as newly measured native calls. Native incorrect results, resource limits,
 availability, current residency, operator grants and revocation continue to
 take precedence. The signed portable-equivalence path remains unchanged.
 
+For a separately qualified GPT-OSS native Harmony model, an explicit reasoning
+effort (`low`, `medium` or `high`) may be pinned instead of a boolean thinking
+flag. The exact effort, Harmony adapter, model identity, generation settings and
+wire are checked by the native receipt importer. Other model families cannot
+use these effort strings. This supports exact profile admission; it does not
+qualify an untested model, change an existing grant or admit a different wire
+contract.
+
 For example, the retained native Nemotron and Qwen numerical/candidate-routing
 qualification cohorts can be regraded without duplicating their completed
 inference. They must still be loaded on the matching approved runner before

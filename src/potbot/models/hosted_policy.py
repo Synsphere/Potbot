@@ -81,6 +81,10 @@ class RateRule:
             self.provider != OLLAMA_CPU_PROVIDER
             or not isinstance(self.ollama_generation, LocalGenerationProfile)
             or (
+                isinstance(self.ollama_generation.think, str)
+                and "gpt-oss" not in self.model.casefold()
+            )
+            or (
                 (self.ollama_runner or DEFAULT_OLLAMA_RUNNER).device == "cpu"
                 and (
                     self.ollama_generation.gpu_layers is not None

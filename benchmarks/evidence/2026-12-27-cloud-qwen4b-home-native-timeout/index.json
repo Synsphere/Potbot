@@ -2,5 +2,26 @@
   "artifact": "home-native-qwen4b-timeout-evidence.zip",
   "sha256": "470881407f1ba452b93d291cf5dd2dca3fccff935708c0177147759313469d3c",
   "bytes": 548424,
-  "scope": "Actual Home hypothesis/critic stage screen using verified public Qwen3.5 4B GGUF on cloud CPU; no external tools. First hypothesis attempt timeout 180.14085s; second dispatched without complete terminal result, never replayed. Ten hypothesis screen and all critic screen cases untouched, both 563 holdouts untouched. No valid score, no qualification."
+  "qualification_status": "not_qualified",
+  "audit": {
+    "status": "not_qualified",
+    "candidate": "Qwen3.5-4B Q4_K_M (Unsloth exact pinned GGUF), llama.cpp b13735 CPU",
+    "source": "Potbot d7359c419abe2eecfd5f6b19c7b160260fbf13ab Home stage compiler",
+    "hypothesis": {
+      "fresh_screen_cases": 12,
+      "dispatched": 2,
+      "complete_model_responses": 0,
+      "terminal_timeout": 1,
+      "unmatched_dispatch": 1,
+      "untouched": 10,
+      "heldout_untouched": 563
+    },
+    "critic": {
+      "screen_untouched": 12,
+      "heldout_untouched": 563
+    },
+    "first_timeout_seconds": 180.14085144900014,
+    "qualification_status": "not_qualified",
+    "additional": "Earlier connection-refused request provably unsent in separate command lifetime, archived independently. No response, no model accuracy score. Screen stopped via controlled interrupt; exact second outcome unknown, must not replay."
+  }
 }

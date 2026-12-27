@@ -187,7 +187,8 @@ def regrade(
         options["num_gpu"] = profile.gpu_layers
     if (
         execution.get("options") != options
-        or execution.get("think") is not profile.think
+        or type(execution.get("think")) is not type(profile.think)
+        or execution.get("think") != profile.think
         or execution.get("model_manifest") != target.revision
         or execution.get("format") != "text"
         or execution.get("keep_alive", "60s") != "60s"
@@ -358,7 +359,7 @@ def _regrade_legacy_mixed_reasoning(
         or profile.qualification_adapter != "gemma4-native-chat-v1"
         or profile.gpu_layers is None
         or profile.minimum_vram_fraction is None
-        or not profile.think
+        or profile.think is not True
         or profile.qualification_timeout_seconds != 300
         or target.revision != rule.ollama_manifest_sha256
         or reviewed["runtime"]["target"].get("base_url") != runner.origin + "/api"

@@ -24,14 +24,17 @@ from potbot.models.ollama_generation_profile import LocalGenerationProfile
 from potbot.models.ollama_runner import LocalOllamaRunner
 
 
-def test_native_receipt_regrades_and_requires_exact_policy_and_source(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("model", "adapter", "think"),
+    [("gemma4:test", "gemma4-native-chat-v1", True), ("gpt-oss:20b", "gpt-oss-harmony-v1", "low")],
+)
+def test_native_receipt_regrades_and_requires_exact_policy_and_source(
+    tmp_path, monkeypatch, model, adapter, think
+):
     actor = WorkspaceContext(uuid4(), uuid4())
-    model = "gemma4:test"
     digest = "a" * 64
     runner = LocalOllamaRunner(11455, "gpu")
-    profile = LocalGenerationProfile(
-        4096, 2, 99, True, 839, 2048, 300, "gemma4-native-chat-v1", 0.9
-    )
+    profile = LocalGenerationProfile(4096, 2, 99, think, 839, 2048, 300, adapter, 0.9)
     rule = RateRule(
         "ollama",
         model,
@@ -76,7 +79,7 @@ def test_native_receipt_regrades_and_requires_exact_policy_and_source(tmp_path, 
         options=dict(
             num_ctx=4096, num_thread=2, num_gpu=99, num_predict=2048, temperature=0, seed=839
         ),
-        think=True,
+        think=think,
         format="text",
         runner="ollama-0.40.17-explicit-cuda0",
         model_manifest=digest,
@@ -142,6 +145,16 @@ def test_native_receipt_regrades_and_requires_exact_policy_and_source(tmp_path, 
             HostedPolicy(False, (replace(rule, ollama_generation=replace(profile, seed=840)),)),
             actor,
         )
+    if think == "low":
+        with pytest.raises(InvalidInputError):
+            native.regrade(
+                bundle,
+                candidate,
+                HostedPolicy(
+                    False, (replace(rule, ollama_generation=replace(profile, think="medium")),)
+                ),
+                actor,
+            )
     f = tmp_path / "receipt.json"
     f.write_bytes(canonical_json(bundle).encode())
     pin = hashlib.sha256(f.read_bytes()).hexdigest()

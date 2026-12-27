@@ -1,3 +1,3 @@
-# Cloud Qwen 4B actual Home stage timeout
+# Native Home Qwen3.5 4B GGUF CPU — incomplete screen
 
-Exact verified GGUF/runner, fresh frozen corpus and raw dispatch evidence retained in the ZIP. No complete scored response; do not infer model quality from transport or replay uncertain dispatch.
+Actual official llama.cpp b13735 CPU runtime and public Apache-2.0 Unsloth quantized Qwen3.5-4B exact GGUF and pinned LFS SHA preserved in plan. Real Potbot Home stage normal compiler and native JSON schema. Exact new screen was started after separately recorded connection refusal. First request reached actual model; client timed out at 180.14s; server confirmed cancellation. Second was dispatched with no response at controlled stop; outcome uncertain, never replay. Ten screen cases and all 563 qualification cases untouched, entire critic cohort untouched. No model answer or accuracy score, no production qualification. CPU inference too slow: 470 prompt tokens took 59.11s, only 513 total tokens at timeout. No paid endpoint, real tool, private prompt or live modification.

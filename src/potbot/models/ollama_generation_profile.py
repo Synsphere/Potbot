@@ -5,7 +5,7 @@ It does not grant model use, device allocation or tool authority.
 """
 
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Literal
 
 from potbot.domain.errors import InvalidInputError
 
@@ -15,7 +15,7 @@ class LocalGenerationProfile:
     context_tokens: int
     cpu_threads: int
     gpu_layers: int | None
-    think: bool
+    think: bool | Literal["low", "medium", "high"]
     seed: int
     qualification_output_tokens: int
     qualification_timeout_seconds: int
@@ -32,7 +32,14 @@ class LocalGenerationProfile:
         )
         if (
             any(type(v) is not int or not lo <= v <= hi for v, lo, hi in fields)
-            or type(self.think) is not bool
+            or (
+                type(self.think) is not bool
+                and (
+                    type(self.think) is not str
+                    or self.think not in ("low", "medium", "high")
+                    or self.qualification_adapter != "gpt-oss-harmony-v1"
+                )
+            )
             or self.qualification_adapter
             not in (
                 None,
@@ -40,6 +47,7 @@ class LocalGenerationProfile:
                 "gemma4-native-chat-v1",
                 "qwen35-native-chat-v1",
                 "nemotron-native-chat-v1",
+                "gpt-oss-harmony-v1",
             )
             or (
                 self.gpu_layers is not None

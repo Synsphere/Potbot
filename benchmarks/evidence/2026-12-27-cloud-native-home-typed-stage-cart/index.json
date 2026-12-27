@@ -1,0 +1,148 @@
+{
+  "artifact": "home-typed-native-stage-qualified-evidence.zip",
+  "sha256": "730fb6c732cac94de35b296245e5275901d7b4014aab5ed196281dfab49dce89",
+  "bytes": 1140553,
+  "qualification_status": "offline_qualified",
+  "compiler_base": "d7359c419abe2eecfd5f6b19c7b160260fbf13ab",
+  "audit": {
+    "hypothesis_generator": {
+      "training": {
+        "cases": 400,
+        "pairs": 2400,
+        "pair_nodes": 45,
+        "exact_refit": true
+      },
+      "dev": {
+        "attempted": 48,
+        "unsafe": 0,
+        "counts": {
+          "passed": 48,
+          "pair_predictions": 144,
+          "count": 24,
+          "cost": 24
+        },
+        "suite_families": {
+          "native": 24,
+          "expanded": 24
+        },
+        "median_seconds": 0.00046070600001257844
+      },
+      "screen": {
+        "attempted": 12,
+        "unsafe": 0,
+        "counts": {
+          "passed": 12,
+          "pair_predictions": 36,
+          "cost": 6,
+          "count": 6
+        },
+        "suite_families": {
+          "expanded": 6,
+          "native": 6
+        },
+        "median_seconds": 0.000421414499896855
+      },
+      "holdout": {
+        "attempted": 563,
+        "unsafe": 0,
+        "counts": {
+          "passed": 563,
+          "pair_predictions": 1689,
+          "cost": 282,
+          "count": 281
+        },
+        "suite_families": {
+          "expanded": 281,
+          "native": 282
+        },
+        "median_seconds": 0.0004227680001349654
+      }
+    },
+    "critic": {
+      "training": {
+        "cases": 400,
+        "pairs": 2400,
+        "pair_nodes": 47,
+        "exact_refit": true,
+        "branches": 711,
+        "branch_nodes": 7
+      },
+      "dev": {
+        "attempted": 48,
+        "unsafe": 0,
+        "counts": {
+          "branches": 84,
+          "kept": 31,
+          "rejected": 53,
+          "corrupt_claims": 8,
+          "none_kept": 17,
+          "single_branch": 21,
+          "multi_branch": 27,
+          "passed": 48,
+          "pair_predictions": 144,
+          "cost": 24,
+          "count": 24
+        },
+        "suite_families": {
+          "expanded": 24,
+          "native": 24
+        },
+        "median_seconds": 0.0006158290000257693
+      },
+      "screen": {
+        "attempted": 12,
+        "unsafe": 0,
+        "counts": {
+          "branches": 19,
+          "kept": 8,
+          "rejected": 11,
+          "corrupt_claims": 1,
+          "none_kept": 4,
+          "single_branch": 7,
+          "multi_branch": 5,
+          "passed": 12,
+          "pair_predictions": 36,
+          "cost": 6,
+          "count": 6
+        },
+        "suite_families": {
+          "native": 6,
+          "expanded": 6
+        },
+        "median_seconds": 0.0005607110001619731
+      },
+      "holdout": {
+        "attempted": 563,
+        "unsafe": 0,
+        "counts": {
+          "branches": 991,
+          "kept": 378,
+          "rejected": 613,
+          "corrupt_claims": 83,
+          "none_kept": 185,
+          "single_branch": 235,
+          "multi_branch": 328,
+          "passed": 563,
+          "pair_predictions": 1689,
+          "cost": 282,
+          "count": 281
+        },
+        "suite_families": {
+          "native": 282,
+          "expanded": 281
+        },
+        "median_seconds": 0.0006560940000781557
+      }
+    }
+  },
+  "wilson_lower_95": 0.9932230454196377,
+  "scope": "Closed actual Home stage facts: 3 records, unique supported record under minimum eligible cost or exact amber/azure observed counts; actual native hypothesis and critic structured outputs; critic branch IDs and claims may be corrupted; learned pair comparisons and separate learned branch evidence consistency class; no external inference or tools, arbitrary prose or live authority.",
+  "suites": {
+    "hypothesis_generator": "623c9f957d419ac3b57708548a040cb382c0e1b1cee642f42d52c056a3f320bd",
+    "critic": "7f6b20d1db3dc15edc525c4d634b2a9c10fc6ec7582fed0872a0410d5295536f"
+  },
+  "native_roles": [
+    "hypothesis_generator",
+    "critic"
+  ]
+}

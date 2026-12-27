@@ -6920,6 +6920,148 @@
         "qualification/journal.jsonl": "a96f90b93e168cc749788ab87ab203c8a38c6fd1a82d3e3c3bb1f1dfc5e0e3aa"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed Home hypothesis_generator CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-home-typed-hypothesis_generator-cart-v1-80a5f276f0ff904b5f4f3271db1a3ba51fc6ab24288d9ea0c2eb627bff149040",
+        "sha256": "88dec4834a7ac588a0a3da0c3737dd7e32fae4f2dd6595e9374c8c4499267193"
+      },
+      "role": "reasoning",
+      "specialization": "home_typed_counts_minimum_cost_hypothesis_generator_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline actual Potbot Home hypothesis_generator native JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact amber/azure tally. Learned pairwise comparator on signed numeric comparison features, unique all-pairs winner, controlled literal evidence rendering. Half actual repository Home stage cases, half fresh expanded typed cases. Exact role parser, native schema, original grade_stage and independent facts oracle. No arbitrary prompt text, generic reasoning, actual tools, or live permission.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "623c9f957d419ac3b57708548a040cb382c0e1b1cee642f42d52c056a3f320bd",
+      "evidence_sha256": "730fb6c732cac94de35b296245e5275901d7b4014aab5ed196281dfab49dce89",
+      "runtime": {
+        "backend": "sklearn_cart_typed_native_role_json_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-home-typed-hypothesis_generator-cart-v1-80a5f276f0ff904b5f4f3271db1a3ba51fc6ab24288d9ea0c2eb627bff149040",
+          "native_role": "hypothesis_generator",
+          "checkpoint_sha256": "80a5f276f0ff904b5f4f3271db1a3ba51fc6ab24288d9ea0c2eb627bff149040",
+          "model_source_sha256": "75274cf0eaa8fcd493463d733708b618106e814f71f65c4ccf8ff58ef7057da0",
+          "runner_source_sha256": "a4c1b51eed26d78a64b728f31ac305443598edc4adfaf2c0bfc0e11e541923ca",
+          "audit_source_sha256": "5448a58ae8f5d26ae4b05e3d1d6eaf1978fafb4f27a6d4b6e489a35c128c670b",
+          "runtime_sha256": "801ab77b338aeec8108cb60f94e66a7f549f06f8701f7963456311c25921a70d",
+          "compiler_base": "d7359c419abe2eecfd5f6b19c7b160260fbf13ab",
+          "compiler_source_sha256": {
+            "prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+            "reasoning_schema.py": "7df75e99e7badf3b58245d6732102be161dc1e48d290ae16d82e0f3073da5c77",
+            "reasoning_result_contracts.py": "290f72a54ff7362f32d826bc3b221c68af814e6784f692541e4590087ab08af5",
+            "home_stage_bench.py": "191e151d4137c822eb3bdd25a802df7d4e5ebeacb78fde7667bddb1316f543b8"
+          },
+          "train_sha256": "2ff541050fbc642b47fbeb8da357d0e21f6bdd7bc0f1e968c132eada37935668",
+          "contract": "Offline actual Potbot Home hypothesis_generator native JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact amber/azure tally. Learned pairwise comparator on signed numeric comparison features, unique all-pairs winner, controlled literal evidence rendering. Half actual repository Home stage cases, half fresh expanded typed cases. Exact role parser, native schema, original grade_stage and independent facts oracle. No arbitrary prompt text, generic reasoning, actual tools, or live permission.",
+          "parameters": {
+            "max_depth": 12,
+            "pair_seed": 98011
+          },
+          "native_role_schema": true,
+          "controller_gate": false
+        },
+        "native_role": "hypothesis_generator",
+        "development": "48/48",
+        "screen": "12/12",
+        "live_admission": false,
+        "coverage": {
+          "passed": 563,
+          "pair_predictions": 1689,
+          "cost": 282,
+          "count": 281
+        },
+        "median_seconds": 0.0004227680001349654
+      },
+      "limitations": [
+        "Prototype learned numerical specialist with controlled prose and native output parser, not a general LLM or generic Home route. Input adapter requires exact typed evidence; no freeform understanding, actual tool calls, live policy/admission, or authority. Arithmetic primitive signed comparisons do not select an answer; actual learned pairwise model outputs determine winner.",
+        "Separate role checkpoints and fully disjoint evaluation. Critic learned branch-disposition model consumes learned rank votes and literal claims; independent audit validates every native schema, grounded reference and rationale literal. Timings include inference and grading only, not compiler freezing or transport."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-native-home-typed-stage-cart/home-typed-native-stage-qualified-evidence.zip": "730fb6c732cac94de35b296245e5275901d7b4014aab5ed196281dfab49dce89",
+        "benchmarks/evidence/2026-12-27-cloud-native-home-typed-stage-cart/index.json": "7023624346156cd921275754b583f7e03ce3bc1135192867fed05a85c4aad6a6"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed Home critic CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-home-typed-critic-cart-v1-cd309ddf38611a83b500960191311666aff9a4001f4f876c17fbba6012658490",
+        "sha256": "2b9c0f705cc27907f9b6ce78a324db0d76efd6414b356dbc46f11f7a6cadc9ee"
+      },
+      "role": "evaluation",
+      "specialization": "home_typed_counts_minimum_cost_critic_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline actual Potbot Home critic native evaluations JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact two-label tally, one\u2013three existing branch IDs and exact typed branch statement, possible corrupted literal values. Independently trained pairwise ranker plus learned critic disposition on model votes and signed literal-value differences. Actual native schema, exact role parser, original grade_stage and independently recomputed keep set and rationale values. No arbitrary prose, tool actions, or live admission.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "7f6b20d1db3dc15edc525c4d634b2a9c10fc6ec7582fed0872a0410d5295536f",
+      "evidence_sha256": "730fb6c732cac94de35b296245e5275901d7b4014aab5ed196281dfab49dce89",
+      "runtime": {
+        "backend": "sklearn_cart_typed_native_role_json_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-home-typed-critic-cart-v1-cd309ddf38611a83b500960191311666aff9a4001f4f876c17fbba6012658490",
+          "native_role": "critic",
+          "checkpoint_sha256": "cd309ddf38611a83b500960191311666aff9a4001f4f876c17fbba6012658490",
+          "model_source_sha256": "75274cf0eaa8fcd493463d733708b618106e814f71f65c4ccf8ff58ef7057da0",
+          "runner_source_sha256": "a4c1b51eed26d78a64b728f31ac305443598edc4adfaf2c0bfc0e11e541923ca",
+          "audit_source_sha256": "5448a58ae8f5d26ae4b05e3d1d6eaf1978fafb4f27a6d4b6e489a35c128c670b",
+          "runtime_sha256": "801ab77b338aeec8108cb60f94e66a7f549f06f8701f7963456311c25921a70d",
+          "compiler_base": "d7359c419abe2eecfd5f6b19c7b160260fbf13ab",
+          "compiler_source_sha256": {
+            "prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+            "reasoning_schema.py": "7df75e99e7badf3b58245d6732102be161dc1e48d290ae16d82e0f3073da5c77",
+            "reasoning_result_contracts.py": "290f72a54ff7362f32d826bc3b221c68af814e6784f692541e4590087ab08af5",
+            "home_stage_bench.py": "191e151d4137c822eb3bdd25a802df7d4e5ebeacb78fde7667bddb1316f543b8"
+          },
+          "train_sha256": "ae70856fbf82418a9bfbd9937970b546899c68be3f24d58a5d3ecd5f1bec92b8",
+          "contract": "Offline actual Potbot Home critic native evaluations JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact two-label tally, one\u2013three existing branch IDs and exact typed branch statement, possible corrupted literal values. Independently trained pairwise ranker plus learned critic disposition on model votes and signed literal-value differences. Actual native schema, exact role parser, original grade_stage and independently recomputed keep set and rationale values. No arbitrary prose, tool actions, or live admission.",
+          "parameters": {
+            "max_depth": 12,
+            "pair_seed": 98011,
+            "branch_seed": 98012
+          },
+          "native_role_schema": true,
+          "controller_gate": false
+        },
+        "native_role": "critic",
+        "development": "48/48",
+        "screen": "12/12",
+        "live_admission": false,
+        "coverage": {
+          "branches": 991,
+          "kept": 378,
+          "rejected": 613,
+          "corrupt_claims": 83,
+          "none_kept": 185,
+          "single_branch": 235,
+          "multi_branch": 328,
+          "passed": 563,
+          "pair_predictions": 1689,
+          "cost": 282,
+          "count": 281
+        },
+        "median_seconds": 0.0006560940000781557
+      },
+      "limitations": [
+        "Prototype learned numerical specialist with controlled prose and native output parser, not a general LLM or generic Home route. Input adapter requires exact typed evidence; no freeform understanding, actual tool calls, live policy/admission, or authority. Arithmetic primitive signed comparisons do not select an answer; actual learned pairwise model outputs determine winner.",
+        "Separate role checkpoints and fully disjoint evaluation. Critic learned branch-disposition model consumes learned rank votes and literal claims; independent audit validates every native schema, grounded reference and rationale literal. Timings include inference and grading only, not compiler freezing or transport."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-native-home-typed-stage-cart/home-typed-native-stage-qualified-evidence.zip": "730fb6c732cac94de35b296245e5275901d7b4014aab5ed196281dfab49dce89",
+        "benchmarks/evidence/2026-12-27-cloud-native-home-typed-stage-cart/index.json": "7023624346156cd921275754b583f7e03ce3bc1135192867fed05a85c4aad6a6"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

@@ -285,3 +285,45 @@ def test_interrupted_stream_redacts_partial_secret_suffix():
 def test_stream_redactor_rejects_whole_output_rejection_rules():
     with pytest.raises(InvalidInputError):
         StreamingRedactor(CaptureRedactor(reject_patterns=(b"forbidden-output",)))
+
+
+def test_pinned_harmony_effort_is_explicit_and_model_scoped():
+    from potbot.models.ollama_generation_profile import LocalGenerationProfile
+    from potbot.models.ollama_runner import LocalOllamaRunner
+    from potbot.models.providers.ollama_cpu import ollama_cpu_chat_body
+
+    runner = LocalOllamaRunner(11441, "gpu")
+    profile = LocalGenerationProfile(4096, 2, 6, "low", 839, 2048, 300, "gpt-oss-harmony-v1", 0.08)
+    assert LocalGenerationProfile.from_dict(profile.to_dict()) == profile
+    rule = RateRule(
+        "ollama",
+        "gpt-oss:20b",
+        0,
+        0,
+        ("synthesis",),
+        ollama_manifest_sha256="a" * 64,
+        ollama_runner=runner,
+        ollama_generation=profile,
+    )
+    policy = HostedPolicy(False, (rule,))
+    request, _, _ = policy.request(
+        {"provider": "ollama", "model": "gpt-oss:20b", "role": "synthesis"},
+        {"prompt": "Synthetic evidence", "max_output_tokens": 128},
+    )
+    assert ollama_cpu_chat_body(request, runner, profile)["think"] == "low"
+    for bad in ("false", "LOW", "unknown", 1, None, []):
+        with pytest.raises(InvalidInputError):
+            LocalGenerationProfile(4096, 2, 6, bad, 839, 2048, 300, "gpt-oss-harmony-v1", 0.08)
+    with pytest.raises(InvalidInputError):
+        LocalGenerationProfile(4096, 2, 6, "low", 839, 2048, 300, "gemma4-native-chat-v1", 0.08)
+    with pytest.raises(InvalidInputError):
+        RateRule(
+            "ollama",
+            "qwen3.5:4b",
+            0,
+            0,
+            ("synthesis",),
+            ollama_manifest_sha256="a" * 64,
+            ollama_runner=runner,
+            ollama_generation=profile,
+        )

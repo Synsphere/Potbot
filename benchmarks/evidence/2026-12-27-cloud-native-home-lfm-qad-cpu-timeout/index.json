@@ -1,0 +1,27 @@
+{
+  "artifact": "home-native-lfm-qad-timeout-evidence.zip",
+  "sha256": "c1cb13f93c4ec650c29e0b0157b33df9d9a9779732f35f0d47974ac4ccc50fe8",
+  "bytes": 472670,
+  "qualification_status": "not_qualified",
+  "audit": {
+    "status": "not_qualified",
+    "hypothesis_generator": {
+      "id": "48848b8765ac6519a1d3e54924255e85c8a28ed90a17aba16d8ad615a0ca408d",
+      "dispatches": 1,
+      "terminal_timeouts": 1,
+      "complete_model_responses": 0,
+      "seconds": 90.11564357299994,
+      "screen_untouched": 11,
+      "holdout_untouched": 563
+    },
+    "critic": {
+      "id": "cc2db228fe976ce3326f06419864a41ae8340f40a6cc79c8f82bf8fc5f5ba7e4",
+      "dispatches": 1,
+      "terminal_timeouts": 1,
+      "complete_model_responses": 0,
+      "seconds": 90.14746905499987,
+      "screen_untouched": 11,
+      "holdout_untouched": 563
+    }
+  }
+}
