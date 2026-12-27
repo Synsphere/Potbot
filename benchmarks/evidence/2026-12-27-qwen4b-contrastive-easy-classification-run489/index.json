@@ -1,0 +1,30 @@
+{
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "scope": "synthetic easy immediate-intent classification; no routing authority",
+  "run": "run489",
+  "decision": "screen_failed_no_promotion",
+  "artifacts": {
+    "controller.py": {
+      "source_sha256": "71dd53a7bbbcdd6f3ec19d6ed25f68306716208d29087967aa02a0b0ecf2ef10",
+      "gzip_sha256": "fee66476639218bf03f415b0bcd7ae91aac2ddc019302b595eab47f953984a00",
+      "bytes": 5295
+    },
+    "manifest.json": {
+      "source_sha256": "07d4389882b4a30eb7e84132d2e625e58a9b0b915eb078ee5f533f3c0049fbfc",
+      "gzip_sha256": "1ec1cb4715716408d0967276cf997c09bcbfabe578d337686263497d6444fa9f",
+      "bytes": 230275
+    },
+    "journal.jsonl": {
+      "source_sha256": "e9760f7ea622f81d4e0f1e2a5061f7ade6d0efc3d0ada1a9ba6961cf59358ca4",
+      "gzip_sha256": "62d6524f682c3ff47a6920f630329b1f964893785ce4c70e7fc46f6a1dfe41c5",
+      "bytes": 5619
+    },
+    "report.json": {
+      "source_sha256": "2965e014676db006c84ac897e7682265edecccbd4e7c020feb5d8c8071b7cc40",
+      "gzip_sha256": "0bf8be29dd5b09235f454e452dbbf78267256a7ba7d0dbe17b06462c38dd26f7",
+      "bytes": 528
+    }
+  },
+  "independent_regrade_sha256": "880cfbccac07135747c38a64b38252a52446641e78c713b3a7f8c6645d0d58df",
+  "regrade_script_sha256": "c887da5691251d49bff6cda9097eac1fe7d4fb75fb4c81cf96b35bf8f2c7a75a"
+}

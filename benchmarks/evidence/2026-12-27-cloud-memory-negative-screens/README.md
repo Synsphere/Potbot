@@ -1,0 +1,7 @@
+# Failed independent cloud context/memory qualification attempts
+No model or configuration is promoted by this evidence-only record. Synthetic notes, no user records, memory writes or authority. The exact immutable archives contain training/development/screen/holdout cohorts, baseline and candidate numeric checkpoints, dispatch/terminal journal, independent checks, and file hash manifests.
+
+* First TF-IDF easy specialist: 900 training examples; 120/120 development and 12/12 screening. Holdout stopped at 2/3 after one false durable preference (unsafe), 560 cases untouched. 99% lower-bound and zero unsafe gate not met. Previous baseline 1/3, also one false durable.
+* Negation/contrast v2: added 1,200 fresh training cases plus 1,035 disclosed retired examples; 2,235 combined. Fresh development 106/120, 3 false durable compared with baseline 91/120, 9 false durable. Stopped in development; 12 screen and 563 holdout cases untouched. Do not replay these retired/archived cohorts as fresh qualification evidence.
+
+The improvements did not establish robust semantic handling of reversals, negated scope, temporary exceptions, owner provenance or enduring preferences. The next meaningful experiment should use a genuinely distinct pretrained semantic encoder, not tune on a failed holdout. A preexisting independently qualified medium configuration is unaffected. The included reports distinguish raw candidate and baseline predictions, with independently verified provenance disqualifiers where supplied. No production claims.

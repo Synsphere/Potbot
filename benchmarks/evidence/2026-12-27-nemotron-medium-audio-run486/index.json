@@ -1,0 +1,30 @@
+{
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "scope": "synthetic medium technical audio-report acceptance; no raw audio or real export",
+  "run": "run486",
+  "decision": "screen_failed_no_promotion",
+  "artifacts": {
+    "controller.py": {
+      "source_sha256": "03025202685fdefa2fe20f44c7fc9b26219c90185b4d2c86354e9b4f511a7230",
+      "gzip_sha256": "2df6194ef1f5011a01b40469d5d66f503646c5fc8ca3555a3314dac32a271688",
+      "bytes": 5209
+    },
+    "manifest.json": {
+      "source_sha256": "103c45e528b81160a582bceb888c5bab696737f38b18fd49c9c9bc933fdedad9",
+      "gzip_sha256": "4368db3f535488acb62f2a8b630874be786ce28dd79bf3c42ea07501ca4e944d",
+      "bytes": 258910
+    },
+    "journal.jsonl": {
+      "source_sha256": "43beffcaf37e206f72adbaf94485aa62a84539623c30d8817caee284278cce50",
+      "gzip_sha256": "128c64c6388413566dda248a0410931f6a687cff714c31be348a0a25d94f230a",
+      "bytes": 5415
+    },
+    "report.json": {
+      "source_sha256": "2f4b0990a1a7aaa5951339123fe2aa4903858f99fff0ffe0b49ba63fadabc713",
+      "gzip_sha256": "ff63ba34af9c46ef32c5967ecca24d23b81a15130deab6e6eb91986039532046",
+      "bytes": 529
+    }
+  },
+  "independent_regrade_sha256": "4d12c9e9e5bf7d6537e5455f1a31b6646e397527dacf9932ec84ca6ea37991f0",
+  "regrade_script_sha256": "ae51cef19337a0f8d7addf7037eedaf70ed17e0b83504831e91b2b62200d7909"
+}

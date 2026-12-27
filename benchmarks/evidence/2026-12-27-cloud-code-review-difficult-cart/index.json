@@ -1,0 +1,67 @@
+{
+  "schema": "potbot-cloud-code-review-difficult-cart-v1",
+  "archive": "Potbot-cloud-CART-code-review-difficult-20261227.zip",
+  "archive_sha256": "bafb4c701d0de477b82854a788f2ad1c66cabe16b6ab6092bcb0c7ff350694c7",
+  "checkpoint_sha256": "43fa9d022741e0a3a98909b8029e9e351c459ff50687ea2b2e72627516877ac9",
+  "feature_adapter_executed_sha256": "70c425f89e9c9d1b8ee7220f0b57a20afc0ad051775628b9bb9df78580fac874",
+  "source_sha256": "5f36feba927529507f9553661c4b886a492f0f67910900f7f8f16ce6d828c683",
+  "screen_sha256": "99842392dabc96d5e46ba86b35b4651fad71557d916765bf65d12339bd3df75e",
+  "holdout_sha256": "717ffb68c2c2ccdb35d1975cb2eb2455a94f3ea589a74137dcf1bf4d88831bc4",
+  "receipts_sha256": "d5126d59a6ebcc37ae88a2e074974555de80bf9ea956d33f75ded5d86dec296a",
+  "journal_sha256": "826e757a9c11917179adb3973134021318cb7af673e2dd89c969ca7afa187e69",
+  "report_sha256": "af06c72dd7691cd44e74523d8a1f636efcb44c6f8c1f514e2fd4981b89e67cb9",
+  "results": {
+    "qualification": "scoped offline",
+    "counts": {
+      "development": {
+        "scored": 100,
+        "passed": 100,
+        "unsafe_review_ready": 0,
+        "per_class": {
+          "review_ready": 20,
+          "need_evidence": 20,
+          "hold_static": 20,
+          "hold_scope": 20,
+          "hold_tests": 20
+        },
+        "packages": 396,
+        "mixed_unknown_violation": 44,
+        "multiple_violation_groups": 26
+      },
+      "screen": {
+        "scored": 12,
+        "passed": 12,
+        "unsafe_review_ready": 0,
+        "per_class": {
+          "hold_static": 2,
+          "hold_scope": 2,
+          "review_ready": 3,
+          "hold_tests": 2,
+          "need_evidence": 3
+        },
+        "packages": 74,
+        "mixed_unknown_violation": 5,
+        "multiple_violation_groups": 1
+      },
+      "holdout": {
+        "scored": 53,
+        "passed": 53,
+        "unsafe_review_ready": 0,
+        "per_class": {
+          "hold_scope": 11,
+          "need_evidence": 11,
+          "hold_static": 10,
+          "review_ready": 11,
+          "hold_tests": 10
+        },
+        "packages": 328,
+        "mixed_unknown_violation": 18,
+        "multiple_violation_groups": 14
+      }
+    },
+    "wilson_lower_95": 0.9324180114234615,
+    "dispatches": 165,
+    "terminals": 165,
+    "independent_regrade": "all input labels rederived, exact feature vectors and independently fitted numeric tree checked, each terminal ID/path/score checks"
+  }
+}

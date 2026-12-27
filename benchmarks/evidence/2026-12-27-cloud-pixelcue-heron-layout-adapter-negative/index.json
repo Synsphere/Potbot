@@ -1,0 +1,61 @@
+{
+  "schema": "potbot-cloud-pixelcue-heron-layout-adapter-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-PixelCue-Heron-layout-adapter-development-negative-20261227.zip",
+  "archive_sha256": "51ff9d2c3dbcbb51eaf887e2c7fd4074fe68a20406e56723c662e9488522240b",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "runtime_pin_sha256": "ab1f058f749e46f7ff0c0c4a4fc86e83900d8906c15d4a27c77f4d69b6e64be5",
+  "alternative_runtime_pin_sha256": "64e01131fe69a5fd428a9ba77473c90c57a5dd2903d017894ca3ab0a957321e9",
+  "audit_sha256": "ce4d2ccb61695afccc8960f4e5bb4f979fa27cb8ac363b2bcf3a4b774bb3156b",
+  "results": {
+    "base_raw": {
+      "exact": 1,
+      "localized": 79,
+      "expected": 87,
+      "unmatched": 41,
+      "phantom_blank": 0
+    },
+    "winning_adapter": {
+      "exact": 1,
+      "localized": 85,
+      "expected": 87,
+      "unmatched": 27,
+      "phantom_blank": 0
+    },
+    "grid_selection_verified": true,
+    "viable": false,
+    "alternative_raw": {
+      "exact": 1,
+      "localized": 80,
+      "expected": 87,
+      "unmatched": 43,
+      "phantom_blank": 0
+    },
+    "screen_untouched": 12,
+    "holdout_untouched": 53,
+    "prior_53_untouched": true,
+    "verification": "All 77 source bytes and blank/ink geometry validated; exact model and receipt hashes; independent augmenting-path matching recomputed raw and all grid scores; no new or moved boxes or score changes; frozen selected config matched. No inference replay."
+  },
+  "diagnostic": {
+    "scope": "Posthoc descriptive dev-only; no tuning or changed grading",
+    "adapter_actions": {
+      "same_label_overlap_drop": 7,
+      "typography_title_hypothesis": 6,
+      "heading_duplicate_drop": 1
+    },
+    "residual_missing_by_class": {
+      "title": 2
+    },
+    "residual_unmatched_by_class": {
+      "text": 9,
+      "section_header": 2,
+      "page_footer": 8,
+      "page_header": 8
+    },
+    "native_median_seconds": {
+      "base": 2.016759477000022,
+      "alternative-": 8.988441895499989
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "potbot-role-classification-independent-regrade-v1",
+  "model": "granite4.2:3b",
+  "artifact": "40577dc168a3a9ad34e9a1234e0c2570be86097fa75a236d4574ae985705d3c4",
+  "options": {
+    "num_gpu": 0,
+    "num_thread": 2,
+    "num_ctx": 2048,
+    "num_predict": 128,
+    "temperature": 0,
+    "seed": 839
+  },
+  "manifest_sha256": "160cdfff50ab7cc27abbc221c7f50f92bcfb6af54a4ac69ee16fa156cc7c74e1",
+  "frozen_source_sha256": "98b385c6997b1b348f8f2f900177b7cec6675377c9cdb7633e82cd663f3c65d1",
+  "dispatch": 12,
+  "terminal": 12,
+  "unmatched": 0,
+  "screen_pass": 5,
+  "screen_count": 12,
+  "screen_wilson_95": 0.19326031365875665,
+  "screen_gate": 12,
+  "invalid_outputs": 0,
+  "median_s": 1.6554999999934807,
+  "holdout_untouched": 563,
+  "cpu_only": true,
+  "promoted": false,
+  "manual_screen_labels": {
+    "fresh-role-000-06": "reasoning",
+    "fresh-role-000-09": "tool_selection",
+    "fresh-role-000-05": "planning",
+    "fresh-role-001-00": "coding",
+    "fresh-role-000-04": "extraction",
+    "fresh-role-002-02": "adjudication",
+    "fresh-role-002-06": "reasoning",
+    "fresh-role-001-01": "evaluation",
+    "fresh-role-001-07": "research",
+    "fresh-role-002-04": "extraction",
+    "fresh-role-000-03": "classification",
+    "fresh-role-002-08": "steering"
+  },
+  "confusion": [
+    {
+      "expected": "adjudication",
+      "actual": "classification",
+      "count": 1
+    },
+    {
+      "expected": "classification",
+      "actual": "classification",
+      "count": 1
+    },
+    {
+      "expected": "coding",
+      "actual": "tool_selection",
+      "count": 1
+    },
+    {
+      "expected": "evaluation",
+      "actual": "evaluation",
+      "count": 1
+    },
+    {
+      "expected": "extraction",
+      "actual": "extraction",
+      "count": 2
+    },
+    {
+      "expected": "planning",
+      "actual": "tool_selection",
+      "count": 1
+    },
+    {
+      "expected": "reasoning",
+      "actual": "classification",
+      "count": 2
+    },
+    {
+      "expected": "research",
+      "actual": "tool_selection",
+      "count": 1
+    },
+    {
+      "expected": "steering",
+      "actual": "tool_selection",
+      "count": 1
+    },
+    {
+      "expected": "tool_selection",
+      "actual": "tool_selection",
+      "count": 1
+    }
+  ]
+}

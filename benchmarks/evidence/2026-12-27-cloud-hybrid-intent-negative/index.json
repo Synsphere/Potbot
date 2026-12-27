@@ -1,0 +1,57 @@
+{
+  "schema": "potbot-cloud-hybrid-intent-negative-v1",
+  "qualification_status": "development_only_not_qualified",
+  "promoted": false,
+  "archive": "Potbot-cloud-hybrid-intent-development-20261227.zip",
+  "archive_sha256": "81d36afe1ab6067cdb16339f621c88610b111924ccf21f1f48c0d91c9813b7fe",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "checkpoint_sha256": "4e05331b20f26c3edb2f8da09410fe8a11bc4e9b6b18f6da1e596e5f39a40f5d",
+  "plan_sha256": "090eeebc2f2d58b2c19e41b94ddd8f46c5ff7fe273d05551448f4d3c0d7c3c21",
+  "verification_sha256": "ecb90c835b7891d9412b5f75b323821684f2c5e5dbf76c962b7128d74d282ab4",
+  "results": {
+    "scope": "development comparison only, not qualification; same previously scored 100 cases, no new holdout dispatch",
+    "hybrid_correct": 92,
+    "cases": 100,
+    "prior_bge": 90,
+    "prior_minilm": 78,
+    "prior_v6": 85,
+    "prior_v5": 71,
+    "winner": {
+      "index": 4,
+      "macro_accuracy": 0.9833265497262781,
+      "params": {
+        "C": 1.0,
+        "bge_weight": 1.0,
+        "lexical_weight": 1.0,
+        "minilm_weight": 0.0
+      },
+      "pooled_correct": 1612,
+      "total": 1639
+    },
+    "confusion": {
+      "adjudication -> adjudication": 6,
+      "adjudication -> evaluation": 1,
+      "adjudication -> reasoning": 3,
+      "classification -> classification": 9,
+      "classification -> coding": 1,
+      "coding -> coding": 8,
+      "coding -> reasoning": 2,
+      "evaluation -> evaluation": 10,
+      "extraction -> extraction": 10,
+      "planning -> planning": 10,
+      "reasoning -> reasoning": 10,
+      "research -> research": 10,
+      "steering -> steering": 10,
+      "tool_selection -> planning": 1,
+      "tool_selection -> tool_selection": 9
+    },
+    "screen_submitted": 0,
+    "holdout_submitted": 0,
+    "new_semantic_screen_untouched": 12,
+    "new_semantic_holdout_untouched": 563,
+    "prior_v6_screen_untouched": 12,
+    "prior_v6_holdout_untouched": 563,
+    "selection_frozen_sha256": "57ecf6d12476ae655f5a6981443c887aefaf2113e57648e007254a8aad885c93",
+    "journal_sha256": "4bce60a6c1d8b95758024ec7fb79565e3faf39e5bb4f81cae569c8fcc8799ce0"
+  }
+}

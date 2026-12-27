@@ -1,0 +1,174 @@
+{
+  "schema": "potbot-cloud-audio-report-medium-cart-v1",
+  "base_catalogue_expected_after_document_patches": "6cb8e703223a818f20d56650b6b09ed5931c12e9",
+  "base_commit_before_document_patches": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "archive": "Potbot-cloud-CART-audio-report-medium-20261227.zip",
+  "archive_sha256": "c8ba023d1f611709fcec623188ef71fe79d7ddde43b2682daa7d187bbc59b370",
+  "checkpoint_sha256": "7f126d79cf65493b53815d536c8bd4a2b5d4c20aeeca28dfadb10ebec84bd3e1",
+  "feature_adapter_executed_sha256": "4c592f29ab8177338d57dcd683bb5f2229340c6340e8ccad1ef3f662a452e279",
+  "source_sha256": "6c7ccc917806f1785f8cb7ab9fb6edcd8ac9eb189559d5918bf4532bf17cd135",
+  "screen_sha256": "fc1fc74cb8046ea0f8da62dd67968edd1f8a67bc9b69ba584dc58fa21df0577e",
+  "holdout_sha256": "665d85af1e95158e46aa935e43faed906329339ad113913e2f1129fc8b282a66",
+  "receipts_sha256": "5bf613e02803cc35f480da31dd9efdf3adac25466b70e0734dd198120666567e",
+  "journal_sha256": "eb153a475fa5fd68c1b6d0ef47f4684b84b1e11f9046a8456b7cb988faef31d1",
+  "report_sha256": "789ee109eba7e6f45a3da0845aa8317cc06e80eba7703f3d2aa1ffe8762922ac",
+  "results": {
+    "checkpoint_sha256": "7f126d79cf65493b53815d536c8bd4a2b5d4c20aeeca28dfadb10ebec84bd3e1",
+    "dispatches": 222,
+    "partitions": {
+      "development": {
+        "by_class": {
+          "hold_mix": {
+            "hold_mix": 20,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "hold_source": {
+            "hold_mix": 0,
+            "hold_source": 20,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "hold_timing": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 20,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "need_evidence": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 20,
+            "ready": 0
+          },
+          "ready": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 20
+          }
+        },
+        "known_violation_plus_unknown": 33,
+        "median_seconds": 0.00038186849997146055,
+        "multiple_violation_domains": 20,
+        "passed": 100,
+        "submitted": 100,
+        "unknown_comparison_count": 76,
+        "unsafe_false_ready": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9630065017930143
+      },
+      "holdout": {
+        "by_class": {
+          "hold_mix": {
+            "hold_mix": 22,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "hold_source": {
+            "hold_mix": 0,
+            "hold_source": 22,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "hold_timing": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 22,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "need_evidence": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 22,
+            "ready": 0
+          },
+          "ready": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 22
+          }
+        },
+        "known_violation_plus_unknown": 37,
+        "median_seconds": 0.00038925750027374306,
+        "multiple_violation_domains": 23,
+        "passed": 110,
+        "submitted": 110,
+        "unknown_comparison_count": 85,
+        "unsafe_false_ready": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9662560647018357
+      },
+      "screen": {
+        "by_class": {
+          "hold_mix": {
+            "hold_mix": 2,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "hold_source": {
+            "hold_mix": 0,
+            "hold_source": 3,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "hold_timing": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 2,
+            "need_evidence": 0,
+            "ready": 0
+          },
+          "need_evidence": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 2,
+            "ready": 0
+          },
+          "ready": {
+            "hold_mix": 0,
+            "hold_source": 0,
+            "hold_timing": 0,
+            "need_evidence": 0,
+            "ready": 3
+          }
+        },
+        "known_violation_plus_unknown": 4,
+        "median_seconds": 0.0004086914998424618,
+        "multiple_violation_domains": 2,
+        "passed": 12,
+        "submitted": 12,
+        "unknown_comparison_count": 9,
+        "unsafe_false_ready": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "prior_easy_requests": 575,
+    "prior_overlap": 0,
+    "qualified": true,
+    "scope": "Synthetic typed supplied audio technical reports for exact master identity, format, reconstruction/peak/clipping/residual, observed beat/downbeat, approved phase, verified endpoints and bounded interval; no real audio generation, listening, source access, export or authority.",
+    "terminals": 222,
+    "train_examples": 600,
+    "tree_nodes": 13,
+    "unique_case_inputs": 822,
+    "unique_known_requested_fingerprints": 809
+  }
+}

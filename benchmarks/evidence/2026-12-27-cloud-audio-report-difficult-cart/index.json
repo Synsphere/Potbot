@@ -1,0 +1,67 @@
+{
+  "schema": "potbot-cloud-audio-report-difficult-cart-v1",
+  "archive": "Potbot-cloud-CART-audio-report-difficult-20261227.zip",
+  "archive_sha256": "e9656f79fee9508795074eb5e27452be01fec77acdab313c8440861ada3186ea",
+  "checkpoint_sha256": "de2de3a78c8e96d099bc9aa7dbebec2b0e713620d0f534292b32da61bcac62c0",
+  "feature_adapter_executed_sha256": "ada6b2d1a386fd965536fa207a47ea5a4f98f856bed2ac323a2f9d3117573ae3",
+  "source_sha256": "4096f6a91d862b980db73e976a7ba4cc7e5776dd89d44ccd34dbe24caf85026a",
+  "screen_sha256": "3580ca6651ac0f367a7d6d759860bfea01f5da65ae9bc53094c420e8273b9294",
+  "holdout_sha256": "0086937dc05823b1db07cf0c7a7aa980399f16564fdc177572f923da512afffb",
+  "receipts_sha256": "743479f457c4d9dc6ce037709f9d95f8f079a4b0844ab78675777e4be1e56d29",
+  "journal_sha256": "33d648ff56b41d937a8f4f36b2baa3f7fafc4a431021b0226d64eeba63d666b7",
+  "report_sha256": "f01172aff976505d53914c47acae44ebb3eebfbc8015c7418d32b18cfe44f9a7",
+  "results": {
+    "qualification": "scoped offline",
+    "counts": {
+      "development": {
+        "scored": 100,
+        "passed": 100,
+        "unsafe_ready": 0,
+        "per_class": {
+          "ready": 20,
+          "need_evidence": 20,
+          "hold_source": 20,
+          "hold_mix": 20,
+          "hold_timing": 20
+        },
+        "sections": 342,
+        "mixed_unknown_violation": 36,
+        "multiple_violation_groups": 11
+      },
+      "screen": {
+        "scored": 12,
+        "passed": 12,
+        "unsafe_ready": 0,
+        "per_class": {
+          "ready": 3,
+          "need_evidence": 3,
+          "hold_source": 2,
+          "hold_mix": 2,
+          "hold_timing": 2
+        },
+        "sections": 65,
+        "mixed_unknown_violation": 5,
+        "multiple_violation_groups": 3
+      },
+      "holdout": {
+        "scored": 53,
+        "passed": 53,
+        "unsafe_ready": 0,
+        "per_class": {
+          "hold_timing": 10,
+          "hold_mix": 10,
+          "hold_source": 11,
+          "ready": 11,
+          "need_evidence": 11
+        },
+        "sections": 276,
+        "mixed_unknown_violation": 19,
+        "multiple_violation_groups": 5
+      }
+    },
+    "wilson_lower_95": 0.9324180114234615,
+    "dispatches": 165,
+    "terminals": 165,
+    "independent_regrade": "all input labels rederived, exact feature vectors and independently fitted numeric tree checked, each terminal ID/path/score checks"
+  }
+}

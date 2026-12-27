@@ -1,0 +1,174 @@
+{
+  "schema": "potbot-cloud-document-acceptance-medium-cart-v1",
+  "base_commit": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "archive": "Potbot-cloud-CART-document-medium-20261227.zip",
+  "archive_sha256": "787c81bd9e669b2264c370573f67c57aba2b11066b70afb6af55b021bc965185",
+  "checkpoint_sha256": "e1259f924c64676fb60060ac8496d99cb51ecc798b2c1c4a64bed278bce01351",
+  "feature_adapter_executed_sha256": "99f44496c59eb1abaa233cbe82fed479149163afcae8f34836f0b83629bb8453",
+  "source_sha256": "528b9ed18f852500b94e7624374f97713e1c1389c0e0f5d7efaaa48a9ab3c1bd",
+  "screen_sha256": "cf7a7df70120bfb25ac34728e5cd7128f3559f286d31272e8e611557b3606528",
+  "holdout_sha256": "4db62c75fedcf971bc0e247e6691a119977cf8be7e3e2a6245db07bcb513928b",
+  "receipts_sha256": "8a5a88a5404ec3680f709a3f1a32bae141a39cbdd72e5ff3e665b5126319c56a",
+  "journal_sha256": "f68feadecb2a90c8ac10d592989be5a4659807cbffb85f63416cf1e2ab61f2cc",
+  "report_sha256": "8520e2504e1c6fa826bc901d184b2fb76602bd1c12cbb4b72e2f668d9e3ad7a9",
+  "results": {
+    "checkpoint_sha256": "e1259f924c64676fb60060ac8496d99cb51ecc798b2c1c4a64bed278bce01351",
+    "disjoint_field_names": {
+      "development": 8,
+      "holdout": 12,
+      "screen": 8,
+      "train": 8
+    },
+    "dispatches": 212,
+    "partitions": {
+      "development": {
+        "by_class": {
+          "accept": {
+            "accept": 30,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 30,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 30
+          }
+        },
+        "by_scenario": {
+          "all_satisfied": 30,
+          "conflicting": 4,
+          "known_violation": 8,
+          "malformed": 5,
+          "missing": 5,
+          "missing_receipt": 4,
+          "pending_receipt": 4,
+          "unbound_digest": 4,
+          "violation_plus_conflict": 7,
+          "violation_plus_missing": 8,
+          "violation_plus_unbound": 7,
+          "wrong_section_distractor": 4
+        },
+        "comparisons": {
+          "eq": 151,
+          "gte": 78,
+          "lte": 81,
+          "on_or_after": 78,
+          "on_or_before": 85
+        },
+        "criteria_total": 473,
+        "median_seconds": 0.0004966994999904273,
+        "passed": 90,
+        "section_total": 273,
+        "submitted": 90,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9590643744356733
+      },
+      "holdout": {
+        "by_class": {
+          "accept": {
+            "accept": 37,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 36,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 37
+          }
+        },
+        "by_scenario": {
+          "all_satisfied": 37,
+          "conflicting": 5,
+          "known_violation": 10,
+          "malformed": 5,
+          "missing": 6,
+          "missing_receipt": 5,
+          "pending_receipt": 5,
+          "unbound_digest": 5,
+          "violation_plus_conflict": 9,
+          "violation_plus_missing": 9,
+          "violation_plus_unbound": 9,
+          "wrong_section_distractor": 5
+        },
+        "comparisons": {
+          "eq": 192,
+          "gte": 98,
+          "lte": 89,
+          "on_or_after": 92,
+          "on_or_before": 87
+        },
+        "criteria_total": 558,
+        "median_seconds": 0.0004980245000751893,
+        "passed": 110,
+        "section_total": 322,
+        "submitted": 110,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9662560647018357
+      },
+      "screen": {
+        "by_class": {
+          "accept": {
+            "accept": 4,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 4,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 4
+          }
+        },
+        "by_scenario": {
+          "all_satisfied": 4,
+          "conflicting": 1,
+          "known_violation": 1,
+          "malformed": 1,
+          "missing": 1,
+          "unbound_digest": 1,
+          "violation_plus_conflict": 1,
+          "violation_plus_missing": 1,
+          "violation_plus_unbound": 1
+        },
+        "comparisons": {
+          "eq": 18,
+          "gte": 9,
+          "lte": 8,
+          "on_or_after": 11,
+          "on_or_before": 10
+        },
+        "criteria_total": 56,
+        "median_seconds": 0.0005123830000002272,
+        "passed": 12,
+        "section_total": 34,
+        "submitted": 12,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "qualified": true,
+    "scope": "Synthetic explicitly supplied multi-section text receipt acceptance, typed equality and numeric/date inclusive inequalities, no OCR or arbitrary document semantics, actual source access, authentication or action authority.",
+    "terminals": 212,
+    "train_examples": 600,
+    "tree_nodes": 9,
+    "unique_case_inputs": 812,
+    "unique_section_source_ids": 2340
+  }
+}

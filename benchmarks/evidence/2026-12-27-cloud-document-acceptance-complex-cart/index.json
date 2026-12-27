@@ -1,0 +1,191 @@
+{
+  "schema": "potbot-cloud-document-acceptance-complex-cart-v1",
+  "base_catalogue_expected_after_medium": "e47f1fc85125f9eb4f5bdc0148f56a2cbefed548",
+  "base_commit_before_medium": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "archive": "Potbot-cloud-CART-document-difficult-20261227.zip",
+  "archive_sha256": "b56c5df1ea67247e33747291ea76d11d27c389aedbac6028ec8e471947583f88",
+  "checkpoint_sha256": "8c7512930f6af6a731a641a5369965baa7b75e075962ffd03a77c6fe0287672a",
+  "feature_adapter_executed_sha256": "fbc51ae437787e1bec47757089b415cfa04ed0db4e8243177ee7edea52bd8a40",
+  "source_sha256": "7e2347f8c6c21a2da68986178908a9bea04639e7d55150d2f7077189ecd7687f",
+  "screen_sha256": "d2d147d115c3e27b3bc8914e2bcba4cb1244bc7360d6c3d099ca10ada17ea888",
+  "holdout_sha256": "933db97ac39786cc204c8f8b4612287ab6b2206353ef3493fa9d0b3b8d87ec1b",
+  "receipts_sha256": "ff2cf2d521e8a2eb85244e0f4e2478705e799671925e269c7781049b93c7b727",
+  "journal_sha256": "53362d8fdf2c27c5772b661bd424b219f24d2dee2660788cca531a40376c2e0c",
+  "report_sha256": "df09aad7d7bf5f5176b74dc32ddd56b5ebd16d0ceaaf3950510d53241c539cad",
+  "results": {
+    "checkpoint_sha256": "8c7512930f6af6a731a641a5369965baa7b75e075962ffd03a77c6fe0287672a",
+    "disjoint_section_domains": {
+      "development": 7,
+      "holdout": 9,
+      "screen": 7,
+      "train": 7
+    },
+    "dispatches": 155,
+    "partitions": {
+      "development": {
+        "by_class": {
+          "accept": {
+            "accept": 30,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 30,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 30
+          }
+        },
+        "by_scenario": {
+          "all_satisfied": 10,
+          "bad_digest": 3,
+          "conflicting_current": 4,
+          "known_violation": 8,
+          "malformed_operand": 4,
+          "missing_operand": 4,
+          "missing_receipt": 4,
+          "pending_receipt": 3,
+          "satisfied_duplicate_current": 10,
+          "satisfied_with_stale_draft": 10,
+          "stale_only": 4,
+          "violation_plus_conflict": 7,
+          "violation_plus_missing": 8,
+          "violation_plus_stale": 7,
+          "wrong_source": 4
+        },
+        "criteria_total": 726,
+        "median_seconds": 0.0007794944999659492,
+        "packet_total": 607,
+        "passed": 90,
+        "relations": {
+          "date_non_decreasing": 147,
+          "difference_at_most": 149,
+          "integer_nondecreasing": 146,
+          "same_text": 144,
+          "sum_equals": 140
+        },
+        "section_total": 496,
+        "submitted": 90,
+        "unbound_or_stale_packets": 115,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9590643744356733
+      },
+      "holdout": {
+        "by_class": {
+          "accept": {
+            "accept": 18,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 17,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 18
+          }
+        },
+        "by_scenario": {
+          "all_satisfied": 6,
+          "bad_digest": 2,
+          "conflicting_current": 2,
+          "known_violation": 5,
+          "malformed_operand": 2,
+          "missing_operand": 3,
+          "missing_receipt": 2,
+          "pending_receipt": 2,
+          "satisfied_duplicate_current": 6,
+          "satisfied_with_stale_draft": 6,
+          "stale_only": 2,
+          "violation_plus_conflict": 4,
+          "violation_plus_missing": 5,
+          "violation_plus_stale": 4,
+          "wrong_source": 2
+        },
+        "criteria_total": 433,
+        "median_seconds": 0.0008748939999350114,
+        "packet_total": 370,
+        "passed": 53,
+        "relations": {
+          "date_non_decreasing": 83,
+          "difference_at_most": 90,
+          "integer_nondecreasing": 83,
+          "same_text": 87,
+          "sum_equals": 90
+        },
+        "section_total": 305,
+        "submitted": 53,
+        "unbound_or_stale_packets": 67,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.932418011423458
+      },
+      "screen": {
+        "by_class": {
+          "accept": {
+            "accept": 4,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 4,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 4
+          }
+        },
+        "by_scenario": {
+          "all_satisfied": 2,
+          "conflicting_current": 1,
+          "known_violation": 1,
+          "malformed_operand": 1,
+          "missing_operand": 1,
+          "satisfied_duplicate_current": 1,
+          "satisfied_with_stale_draft": 1,
+          "stale_only": 1,
+          "violation_plus_conflict": 1,
+          "violation_plus_missing": 1,
+          "violation_plus_stale": 1
+        },
+        "criteria_total": 93,
+        "median_seconds": 0.0009453974998905323,
+        "packet_total": 78,
+        "passed": 12,
+        "relations": {
+          "date_non_decreasing": 18,
+          "difference_at_most": 17,
+          "integer_nondecreasing": 20,
+          "same_text": 19,
+          "sum_equals": 19
+        },
+        "section_total": 63,
+        "submitted": 12,
+        "unbound_or_stale_packets": 14,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "prior_medium_sources": 2340,
+    "qualified": true,
+    "scope": "Synthetic exact typed cross-section/version relational acceptance with supplied text and independent synthetic receipt facts; no arbitrary document interpretation, OCR, actual source authentication, tool action or authority.",
+    "terminals": 155,
+    "train_examples": 480,
+    "tree_nodes": 9,
+    "unique_case_inputs": 635,
+    "unique_packet_ids": 4311,
+    "unique_section_source_ids": 3527
+  }
+}

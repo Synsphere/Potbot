@@ -1,0 +1,106 @@
+{
+  "schema": "potbot-cloud-pixelcue-heron-layout-synthetic-screen-v1",
+  "qualification_status": "failed_screen",
+  "promoted": false,
+  "archive": "Potbot-PixelCue-Heron-layout-synthetic-screen-20261227.zip",
+  "archive_sha256": "fd0b2a3dc0447d7328301e8da37288c35fc93f47bb6f88c0017c5a6012ade4e2",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "runtime_pin_sha256": "3bfff0082afe4813939513b445040f7dd69101b69bb9c44295f3dab9dcc2de86",
+  "report_sha256": "9a60e91fdb4367d3d75beaa970908922401eed345b62fa85c41b9c4ce745d201",
+  "results": {
+    "status": "negative_not_qualified",
+    "plan_sha256": "8b4e9fcf459a2762b468b082cc88f8c0920f1ad3bb556ee6bf9d6e272e21368b",
+    "runtime_pin_sha256": "3bfff0082afe4813939513b445040f7dd69101b69bb9c44295f3dab9dcc2de86",
+    "journal_sha256": "c3c59a60d76cef216a447809f8e61f772ada73b65ad35d98882634804ff80d3c",
+    "summary": {
+      "screen": {
+        "scored": 12,
+        "untouched": 0,
+        "exact_scenes": 1,
+        "class_multiset_exact_scenes": 1,
+        "all_targets_localized_scenes": 2,
+        "phantom_blank": 0,
+        "median_seconds": 5.2007785044999935,
+        "by_class": {
+          "page_header": {
+            "expected": 4,
+            "predicted": 14,
+            "localized": 4
+          },
+          "title": {
+            "expected": 11,
+            "predicted": 1,
+            "localized": 1
+          },
+          "section_header": {
+            "expected": 22,
+            "predicted": 34,
+            "localized": 22
+          },
+          "text": {
+            "expected": 23,
+            "predicted": 24,
+            "localized": 23
+          },
+          "table": {
+            "expected": 8,
+            "predicted": 8,
+            "localized": 8
+          },
+          "page_footer": {
+            "expected": 6,
+            "predicted": 13,
+            "localized": 6
+          },
+          "picture": {
+            "expected": 3,
+            "predicted": 3,
+            "localized": 3
+          },
+          "caption": {
+            "expected": 3,
+            "predicted": 3,
+            "localized": 3
+          },
+          "list_item": {
+            "expected": 6,
+            "predicted": 6,
+            "localized": 6
+          }
+        },
+        "expected": 86,
+        "predicted": 106,
+        "class_matches": 76,
+        "class_missing": 10,
+        "class_extra": 30,
+        "localized": 76,
+        "missing_localized": 10,
+        "unmatched_predictions": 30,
+        "wilson_lower_95": 0.014865094404917095
+      },
+      "holdout": {
+        "scored": 0,
+        "untouched": 53,
+        "exact_scenes": 0,
+        "class_multiset_exact_scenes": 0,
+        "all_targets_localized_scenes": 0,
+        "phantom_blank": 0,
+        "median_seconds": null,
+        "by_class": {},
+        "expected": 0,
+        "predicted": 0,
+        "class_matches": 0,
+        "class_missing": 0,
+        "class_extra": 0,
+        "localized": 0,
+        "missing_localized": 0,
+        "unmatched_predictions": 0
+      }
+    },
+    "independent_grading": "Rechecked all 65 raster hashes, blank pixels, non-overlapping author geometry, dispatch IDs, exact labels and box validity; Hungarian maximum cardinality matching independent of runtime augmenting-path grader. No model replay.",
+    "limitations": "Authored procedural document-preview screenshots only, not arbitrary UI, real documents, text recognition or click authority. Model grouping/extent differences may be genuine layout taxonomy ambiguity; not automatically proof of hallucination."
+  },
+  "title_diagnostic": {
+    "section_header": 10
+  }
+}

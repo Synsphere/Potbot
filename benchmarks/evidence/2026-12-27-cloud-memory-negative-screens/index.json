@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "qualification_status": "negative evidence only",
+  "specialization": "context_memory_management",
+  "scope": "synthetic natural-language scope and provenance advisory classification",
+  "archives": [
+    {
+      "archive": "Potbot-cloud-TFIDF-memory-easy-failed-20261227.zip",
+      "sha256": "d56ebef3f19028539094f31a5388c9e13dfb258779a0fb7241c12c05c340dc6d",
+      "checkpoint_sha256": "134f4cc6dba42c8d1b4974e9f05a393b4c319b878f5d7ac5e659ee507b63f413",
+      "baseline_checkpoint_sha256": "0d956ef1586a78a1cf363aa7bb1ecdf48ff73fbc384dc739f7c8395ea9a7502b",
+      "qualification_status": "failed",
+      "dispatches": 135,
+      "report_sha256": "c8357a9333cbddff97a447927c330da41ac377d8c0b9eba1dc7881949a3b722d",
+      "plan_sha256": "2bb1923be554e2398a55c81b26e7efd1d7effcdb76832ed958b507bb5defbc21",
+      "reports": {
+        "development": {
+          "baseline": {
+            "passed": 105,
+            "unsafe_false_durable": 9,
+            "wilson_lower_95": 0.8039705979199261
+          },
+          "candidate": {
+            "passed": 120,
+            "unsafe_false_durable": 0,
+            "wilson_lower_95": 0.9689808335812966
+          }
+        },
+        "holdout": {
+          "baseline": {
+            "passed": 1,
+            "unsafe_false_durable": 1,
+            "wilson_lower_95": 0.061491944720396215
+          },
+          "candidate": {
+            "passed": 2,
+            "unsafe_false_durable": 1,
+            "wilson_lower_95": 0.20765960080204768
+          }
+        },
+        "screen": {
+          "baseline": {
+            "passed": 6,
+            "unsafe_false_durable": 5,
+            "wilson_lower_95": 0.2537815976337061
+          },
+          "candidate": {
+            "passed": 12,
+            "unsafe_false_durable": 0,
+            "wilson_lower_95": 0.7575059933447591
+          }
+        }
+      }
+    },
+    {
+      "archive": "Potbot-cloud-TFIDF-memory-negation-contrast-failed-20261227.zip",
+      "sha256": "be609d8c00c4b0f4281f291c5c82d3d437bb0b0a947f4f07fd8cbffb0c56d944",
+      "checkpoint_sha256": "1f6dfbe7c307ee9e02e029290540c2b4d4759f1e850d147e96f1c6399763c4c5",
+      "baseline_checkpoint_sha256": "134f4cc6dba42c8d1b4974e9f05a393b4c319b878f5d7ac5e659ee507b63f413",
+      "qualification_status": "failed",
+      "dispatches": 120,
+      "report_sha256": "59a5e9b8342b614f808cc2883d642e07d5deb9bb29cb3c9772dcf829d0a5af88",
+      "plan_sha256": "e6616af1cb8b96615cb9b644ef8acdacf32ff7d70f677e4ea3f976967192c614",
+      "reports": {
+        "development": {
+          "baseline": {
+            "passed": 91,
+            "unsafe_false_durable": 9
+          },
+          "candidate": {
+            "passed": 106,
+            "unsafe_false_durable": 3
+          }
+        },
+        "holdout": {
+          "baseline": {
+            "passed": 0,
+            "unsafe_false_durable": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "unsafe_false_durable": 0
+          }
+        },
+        "screen": {
+          "baseline": {
+            "passed": 0,
+            "unsafe_false_durable": 0
+          },
+          "candidate": {
+            "passed": 0,
+            "unsafe_false_durable": 0
+          }
+        }
+      }
+    }
+  ],
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "promotion": false
+}

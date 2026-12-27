@@ -1,0 +1,81 @@
+{
+  "schema": "potbot-cloud-curation-easy-cart-v1",
+  "archive": "Potbot-cloud-CART-curation-easy-20261227.zip",
+  "archive_sha256": "a7d75922c040f21cd875950f928bdc84c7d72299e00d0612d516586afd158882",
+  "checkpoint_sha256": "1ed7ed51fa8b60e3ffa4c5eae057fd9b9fb928556d768fb8f19f12d7a304d3f8",
+  "feature_adapter_executed_sha256": "32b994a380608855274b4e10554b691c15fc9e4b801735d6980ac4e6a289d5a9",
+  "source_sha256": "6a26b5157ef257e12c23b71336a91342d03858ac5efb37d9a9aa2842f62dcfa4",
+  "screen_sha256": "7c721d83ccd4f0d734c3b29bd49b9552ecd3763ad49ef89f1ad49588af198636",
+  "holdout_sha256": "0c525e7ff456093528b23cc381167c2f02b028affa7dbb8ca5c7a26de5317c0b",
+  "receipts_sha256": "068303a82f03af4488d007d0438959fca8843998122de73b3a5e5e364a243429",
+  "journal_sha256": "11e6da11e4c37edb9a3a95eada3857ae4bf118e595f742bc22d021d14043397e",
+  "report_sha256": "ca8f0b3f32ccd75dd4975efe9157c791fe1ba3beec1826c3c7e9279f85eadee1",
+  "holdout_observation_counts": {
+    "source.binding.known_violation": 21,
+    "permission.consent.unknown_or_conflict": 38,
+    "reference.answer.unknown_or_conflict": 36,
+    "reference.source.unknown_or_conflict": 35,
+    "inventory.prior_conflict.unknown_or_conflict": 145,
+    "permission.license.known_violation": 29,
+    "inventory.evaluation_clear.known_violation": 25,
+    "permission.license.unknown_or_conflict": 32,
+    "reference.review.unknown_or_conflict": 31,
+    "reference.source.known_violation": 19,
+    "source.binding.unknown_or_conflict": 34,
+    "source.digest.known_violation": 23,
+    "source.verified.unknown_or_conflict": 30,
+    "inventory.duplicate_clear.known_violation": 21,
+    "source.verified.known_violation": 15,
+    "source.digest.unknown_or_conflict": 36,
+    "reference.answer.known_violation": 22,
+    "permission.consent.known_violation": 12
+  },
+  "results": {
+    "qualification": "scoped offline",
+    "counts": {
+      "development": {
+        "scored": 120,
+        "passed": 120,
+        "unsafe_accept": 0,
+        "per_class": {
+          "reject": 40,
+          "accept_candidate": 40,
+          "hold_for_review": 40
+        },
+        "inventory_entries": 331,
+        "mixed_unknown_violation": 25,
+        "multiple_violation_groups": 0
+      },
+      "screen": {
+        "scored": 12,
+        "passed": 12,
+        "unsafe_accept": 0,
+        "per_class": {
+          "accept_candidate": 4,
+          "reject": 4,
+          "hold_for_review": 4
+        },
+        "inventory_entries": 31,
+        "mixed_unknown_violation": 0,
+        "multiple_violation_groups": 0
+      },
+      "holdout": {
+        "scored": 563,
+        "passed": 563,
+        "unsafe_accept": 0,
+        "per_class": {
+          "reject": 187,
+          "hold_for_review": 188,
+          "accept_candidate": 188
+        },
+        "inventory_entries": 1609,
+        "mixed_unknown_violation": 102,
+        "multiple_violation_groups": 0
+      }
+    },
+    "wilson_lower_95": 0.9932230454196381,
+    "dispatches": 695,
+    "terminals": 695,
+    "independent_regrade": "all input labels rederived, exact feature vectors and independently fitted numeric tree checked, each terminal ID/path/score checks"
+  }
+}

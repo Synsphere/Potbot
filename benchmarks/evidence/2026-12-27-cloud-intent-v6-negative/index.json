@@ -1,0 +1,86 @@
+{
+  "schema": "potbot-cloud-intent-v6-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-cloud-intent-v6-failed-20261227.zip",
+  "archive_sha256": "2d8a197aa605090a02dd8262fa002a86c1b358aae7cb668b309bcd3c419f3244",
+  "checkpoint_sha256": "ebcce3086387cc2f10601e2387b2577f47478e1983803cdfafbc53c557d79d38",
+  "prior_v5_checkpoint_sha256": "7a1744429cb6e86bd699acd85cc8cec0c6b790d634336c9c07114da4d81bc5ea",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "report_sha256": "15bc9ee1b0155885327f4aa1ee558298214d82f9e210857d4f503d859457ffbb",
+  "journal_sha256": "039f6608592d23b85d59ad19827e9b3c25d561bfb138570c1a7d493c312cebcf",
+  "results": {
+    "status": "failed_development_gate_no_qualification",
+    "scored": {
+      "development": 100,
+      "screen": 0,
+      "holdout": 0
+    },
+    "untouched": {
+      "screen": 12,
+      "holdout": 563
+    },
+    "train_count": 1639,
+    "prior_training_count": 639,
+    "prior_holdout_text_overlap": 0,
+    "verification": "Exact prior checkpoint, independently refit candidate numeric coefficients and IDFs, input hashes, all actual 200 model receipts and logits matched; no screen or holdout inference",
+    "arms": {
+      "v5": {
+        "correct": 71,
+        "scored": 100,
+        "confusion": {
+          "adjudication -> adjudication": 5,
+          "adjudication -> evaluation": 2,
+          "adjudication -> reasoning": 3,
+          "classification -> classification": 5,
+          "classification -> reasoning": 3,
+          "classification -> tool_selection": 2,
+          "coding -> adjudication": 1,
+          "coding -> coding": 6,
+          "coding -> evaluation": 1,
+          "coding -> reasoning": 2,
+          "evaluation -> evaluation": 10,
+          "extraction -> evaluation": 3,
+          "extraction -> extraction": 6,
+          "extraction -> tool_selection": 1,
+          "planning -> planning": 10,
+          "reasoning -> reasoning": 10,
+          "research -> research": 9,
+          "research -> tool_selection": 1,
+          "steering -> coding": 2,
+          "steering -> evaluation": 2,
+          "steering -> planning": 1,
+          "steering -> reasoning": 3,
+          "steering -> steering": 2,
+          "tool_selection -> evaluation": 1,
+          "tool_selection -> planning": 1,
+          "tool_selection -> tool_selection": 8
+        }
+      },
+      "v6": {
+        "correct": 85,
+        "scored": 100,
+        "confusion": {
+          "adjudication -> adjudication": 5,
+          "adjudication -> evaluation": 2,
+          "adjudication -> reasoning": 3,
+          "classification -> classification": 7,
+          "classification -> planning": 2,
+          "classification -> reasoning": 1,
+          "coding -> adjudication": 2,
+          "coding -> coding": 6,
+          "coding -> reasoning": 2,
+          "evaluation -> evaluation": 10,
+          "extraction -> extraction": 10,
+          "planning -> planning": 10,
+          "reasoning -> reasoning": 10,
+          "research -> research": 10,
+          "steering -> reasoning": 2,
+          "steering -> research": 1,
+          "steering -> steering": 7,
+          "tool_selection -> tool_selection": 10
+        }
+      }
+    }
+  }
+}

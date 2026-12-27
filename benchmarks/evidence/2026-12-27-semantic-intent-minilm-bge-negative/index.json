@@ -1,0 +1,126 @@
+{
+  "schema": "potbot-semantic-intent-minilm-bge-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-semantic-intent-MiniLM-BGE-negative-20261227.zip",
+  "archive_sha256": "354eee7c45c2ce54cbda19d797ac57d3df5849457361e3ceb6d28f5fd3016aee",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "plan_sha256": "64e56be105346c9f6f10e6ce47419267857c228adcc4f9918c5e1628aeb99291",
+  "report_sha256": "2b01d9a9d378ebbec7060ce2b8dd44f40d118a6a7bd75bc54e8953823722252a",
+  "journal_sha256": "d1c751021e13cbc8d1d2c60257b0caade5e5f783cf94b74c6bc64362c670c759",
+  "results": {
+    "status": "failed_development_gate_no_qualification",
+    "scored": {
+      "development": 100,
+      "screen": 0,
+      "holdout": 0
+    },
+    "untouched": {
+      "screen": 12,
+      "holdout": 563
+    },
+    "arms": {
+      "minilm": {
+        "correct": 78,
+        "confusion": {
+          "adjudication -> adjudication": 7,
+          "adjudication -> reasoning": 3,
+          "classification -> classification": 8,
+          "classification -> coding": 1,
+          "classification -> tool_selection": 1,
+          "coding -> adjudication": 1,
+          "coding -> coding": 5,
+          "coding -> evaluation": 1,
+          "coding -> reasoning": 1,
+          "coding -> research": 2,
+          "evaluation -> evaluation": 8,
+          "evaluation -> extraction": 2,
+          "extraction -> extraction": 8,
+          "extraction -> reasoning": 1,
+          "extraction -> tool_selection": 1,
+          "planning -> planning": 8,
+          "planning -> research": 2,
+          "reasoning -> reasoning": 10,
+          "research -> research": 10,
+          "steering -> extraction": 2,
+          "steering -> steering": 8,
+          "tool_selection -> planning": 3,
+          "tool_selection -> research": 1,
+          "tool_selection -> tool_selection": 6
+        },
+        "identity": {
+          "files": {
+            "config.json": {
+              "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+              "size": 612
+            },
+            "model_quint8_avx2.onnx": {
+              "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21",
+              "size": 23046789
+            },
+            "tokenizer.json": {
+              "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+              "size": 466247
+            }
+          },
+          "model": "sentence-transformers/all-MiniLM-L6-v2",
+          "provider": "CPUExecutionProvider",
+          "revision": "5641a7880f40ebf4035d05e60c5f9b7a9c272c84"
+        },
+        "checkpoint_sha256": "f6479c7a4fbdb2d132c27e86b46d43f66e6e0ef546861c72664defd7092a5c3f",
+        "training_embeddings_sha256": "71059977bdb67a44b1377aed895a3d1582399a98ae8fe4d4e706496a69353ceb",
+        "development_embeddings_sha256": "8faa62be196448a987fc99a6c2e8df0ffea1bd75b9740a20f34d1a321175b2e4"
+      },
+      "bge": {
+        "correct": 90,
+        "confusion": {
+          "adjudication -> adjudication": 7,
+          "adjudication -> reasoning": 3,
+          "classification -> classification": 8,
+          "classification -> coding": 1,
+          "classification -> planning": 1,
+          "coding -> coding": 10,
+          "evaluation -> coding": 1,
+          "evaluation -> evaluation": 9,
+          "extraction -> extraction": 9,
+          "extraction -> tool_selection": 1,
+          "planning -> planning": 10,
+          "reasoning -> evaluation": 1,
+          "reasoning -> reasoning": 9,
+          "research -> research": 10,
+          "steering -> steering": 10,
+          "tool_selection -> planning": 2,
+          "tool_selection -> tool_selection": 8
+        },
+        "identity": {
+          "files": {
+            "config.json": {
+              "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+              "size": 743
+            },
+            "model.onnx": {
+              "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+              "size": 133093490
+            },
+            "tokenizer.json": {
+              "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+              "size": 711396
+            }
+          },
+          "model": "BAAI/bge-small-en-v1.5",
+          "pooling": "CLS L2 normalized",
+          "provider": "CPUExecutionProvider",
+          "query_instruction": "Represent this sentence for searching relevant passages: ",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        },
+        "checkpoint_sha256": "7ca2a73b93574462d5327771fd0795e73c97b66ea08030a15993aec8abaf9f6b",
+        "training_embeddings_sha256": "7ae6e7ea9592f55603edf594bc6e455f8ede2dd07462f977474e97731745e797",
+        "development_embeddings_sha256": "098aff7c57c65e96c7dc95ce62ad3244890ea4e66198a7763568d321422a72d8"
+      }
+    },
+    "train_count": 1639,
+    "prior_v5_development": 71,
+    "prior_lexical_v6_development": 85,
+    "verification": "Independently refit numeric head from retained exact synthetic training embeddings; regraded logits, labels, dispatch IDs and input hashes; exact original ONNX and tokenizer digests rechecked; no encoder replay, no screen/holdout inference."
+  }
+}

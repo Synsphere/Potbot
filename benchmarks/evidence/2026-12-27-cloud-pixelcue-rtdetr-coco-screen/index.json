@@ -1,0 +1,32 @@
+{
+  "schema": "potbot-cloud-pixelcue-rtdetr-coco-screen-v1",
+  "qualification_status": "exploratory_known_model_validation_dataset_not_qualified",
+  "promoted": false,
+  "archive": "Potbot-PixelCue-RTDETR-CPU-COCO-screen-20261227.zip",
+  "archive_sha256": "788ccf7c52a82c1182ef005bd05206906e81533112dc3b0a68c27f8c7ab71dda",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "runtime_sha256": "a1047b3734d149ffd5defa4d8aa98c6a6220ee212c10f6bd8bb16b70b4dd25ff",
+  "report_sha256": "64295024078f1fcc767a22c31020cf3d7fb5220d9c4f0c5a1d8bb2f72df196ce",
+  "results": {
+    "status": "exploratory_known_model_validation_dataset_not_qualification",
+    "scope": "Actual PixelCue 0.9.4 SpecialistSession RT-DETR CPU adapter, 12 CC-BY public COCO2017 val images, original RGB dimensions. Public benchmark contamination possible; annotation-unmatched detections are not verified false positives. No images redistributed.",
+    "screen": 12,
+    "exact_scenes": 6,
+    "class_multiset_exact_scenes": 6,
+    "all_targets_localized_scenes": 8,
+    "expected_objects": 18,
+    "predicted_objects": 31,
+    "class_matched_objects": 15,
+    "class_missing_objects": 3,
+    "class_extra_objects": 16,
+    "localized_iou50_matches": 14,
+    "missed_localized_targets": 4,
+    "annotation_unmatched_predictions": 17,
+    "median_inference_seconds": 1.6744819380000138,
+    "holdout_submitted": 0,
+    "holdout_untouched": 53,
+    "raw_journal_sha256": "8b37927242a6e7389eacaf7afec19520edb3e6464899fd33390f2d9c6cc694a3",
+    "runtime_pin_sha256": "a1047b3734d149ffd5defa4d8aa98c6a6220ee212c10f6bd8bb16b70b4dd25ff",
+    "independent_grading": "Exact official annotation and image digests, dispatch IDs, native box validation, exhaustive maximum matching class and IoU>=.5; no model replay."
+  }
+}

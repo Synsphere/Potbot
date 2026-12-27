@@ -5246,6 +5246,587 @@
         "benchmarks/evidence/2026-12-27-cloud-tool-invocation-simple-cart/index.json": "81d7ed9e4cd37dd77c3f4379b644d9d7aba00ad9b9aa9facc20745e99e3e650f"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot multi-section document acceptance CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-multisection-document-acceptance-cart-v1-e1259f924c64676fb60060ac8496d99cb51ecc798b2c1c4a64bed278bce01351",
+        "sha256": "1f249f7bcfd814a094cadb4fdfc2fdfe3fbb26d1ea822e4332e890ac42a86eb3"
+      },
+      "role": "document_understanding",
+      "specialization": "typed_multisection_receipt_bound_document_acceptance_cart_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic text acceptance of 3–7 explicit typed field criteria over 2–4 supplied named document sections, literal equality and inclusive integer/date bounds, independently supplied receipt/source binding and source confirmation, exact accept/reject/need_evidence output. No free-form document understanding, OCR, actual authentication or operational authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "4db62c75fedcf971bc0e247e6691a119977cf8be7e3e2a6245db07bcb513928b",
+      "evidence_sha256": "787c81bd9e669b2264c370573f67c57aba2b11066b70afb6af55b021bc965185",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-multisection-document-acceptance-cart-v1-e1259f924c64676fb60060ac8496d99cb51ecc798b2c1c4a64bed278bce01351",
+          "checkpoint_sha256": "e1259f924c64676fb60060ac8496d99cb51ecc798b2c1c4a64bed278bce01351",
+          "input_adapter_source_sha256": "528b9ed18f852500b94e7624374f97713e1c1389c0e0f5d7efaaa48a9ab3c1bd",
+          "executed_feature_adapter_sha256": "99f44496c59eb1abaa233cbe82fed479149163afcae8f34836f0b83629bb8453",
+          "train_sha256": "8c0bfe42d7368fd7d3fd52e82ab5f710a887a697264bbeb64616133c4aa48f42",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 277,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "requirement_count",
+            "section_count",
+            "bound_section_count",
+            "unbound_section_count",
+            "unique_known_criterion_count",
+            "satisfied_comparison_count",
+            "violated_comparison_count",
+            "missing_criterion_count",
+            "conflicting_criterion_count",
+            "malformed_criterion_count"
+          ],
+          "classes": [
+            "accept",
+            "need_evidence",
+            "reject"
+          ],
+          "prediction": "numeric CART raw argmax exact JSON decision; no final controller override",
+          "input_contract": "3–7 explicit typed section/field requirements, 2–4 supplied labeled text sections; literal equality, integer and ISO date inclusive comparisons, independently supplied section receipt/source/digest/completion-confirmation observation projection; exact label/source identity",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "90/90",
+        "unsafe_false_accept": 0,
+        "criteria_total": 558,
+        "section_total": 322,
+        "mixed_violation_missing_conflict_unbound": 27,
+        "tree_nodes": 9,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic section-receipt observation projection and typed comparisons carry much of task; conventional rules could solve this narrow contract. Learned raw classification only; not arbitrary free-form documentary entailment, OCR or general document processing.",
+        "Correlated synthetic fixture families with disjoint field names and explicit exact requirements/values. Independently supplied synthetic receipt facts are not authenticated real sources or authority. Confidence applies to exact distribution.",
+        "No actual file access, retention, execution, real credentials, or live admission. Separate deployment acceptance required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-medium-cart/Potbot-cloud-CART-document-medium-20261227.zip": "787c81bd9e669b2264c370573f67c57aba2b11066b70afb6af55b021bc965185",
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-medium-cart/index.json": "8cb1db481553f8796663653ed9ab445555be5f14b49493b93e25687a3faa7c66"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot cross-section relational document acceptance CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-cross-section-document-reconciliation-cart-v1-8c7512930f6af6a731a641a5369965baa7b75e075962ffd03a77c6fe0287672a",
+        "sha256": "63715cd05af09603e81bd81a6724a42dc5c6d707ada329ab14b34a6bb542ce11"
+      },
+      "role": "document_understanding",
+      "specialization": "typed_version_bound_cross_section_relational_document_acceptance_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic relational document acceptance across 4–7 explicitly required source sections and current/stale/duplicate versioned observation packets, 6–10 exact typed cross-section criteria combining 2–4 operands: same text, integer sums/differences, ordered integer/date values. Independently supplied receipt facts and exact JSON accept/reject/need_evidence; no general document semantics or real source authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "933db97ac39786cc204c8f8b4612287ab6b2206353ef3493fa9d0b3b8d87ec1b",
+      "evidence_sha256": "b56c5df1ea67247e33747291ea76d11d27c389aedbac6028ec8e471947583f88",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-cross-section-document-reconciliation-cart-v1-8c7512930f6af6a731a641a5369965baa7b75e075962ffd03a77c6fe0287672a",
+          "checkpoint_sha256": "8c7512930f6af6a731a641a5369965baa7b75e075962ffd03a77c6fe0287672a",
+          "input_adapter_source_sha256": "7e2347f8c6c21a2da68986178908a9bea04639e7d55150d2f7077189ecd7687f",
+          "executed_feature_adapter_sha256": "fbc51ae437787e1bec47757089b415cfa04ed0db4e8243177ee7edea52bd8a40",
+          "train_sha256": "2e6860b29f4a9501bb2fbeebad9e9d746dc61f821e9e6e1e0d61fc91c9b17989",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 278,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "criteria_count",
+            "required_section_count",
+            "packet_count",
+            "current_bound_packet_count",
+            "unbound_or_stale_packet_count",
+            "unique_complete_relation_count",
+            "satisfied_relation_count",
+            "violated_relation_count",
+            "missing_operand_relation_count",
+            "conflicting_operand_relation_count",
+            "malformed_operand_relation_count"
+          ],
+          "classes": [
+            "accept",
+            "need_evidence",
+            "reject"
+          ],
+          "prediction": "numeric CART raw argmax exact JSON decision; no final controller override",
+          "input_contract": "6–10 fully typed relational criteria over 4–7 required source sections and multiple versioned text packets, current source/revision and independently supplied receipt binding; 2–4 operand exact text equality, integer sum equality, absolute difference bound, ordered numeric/date relations with known observation pooling",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "90/90",
+        "unsafe_false_accept": 0,
+        "criteria_total": 433,
+        "required_sections_total": 305,
+        "packet_total": 370,
+        "stale_or_unbound_packets": 67,
+        "mixed_violation_missing_conflict_stale": 13,
+        "tree_nodes": 9,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic current-source/version receipt projection and typed relation comparisons carry much of task; a conventional deterministic implementation could solve this narrow contract. Learned raw final classification only, not arbitrary document semantics or OCR.",
+        "Correlated synthetic source/receipt fixture families, supplied exact typed criteria and explicit source/version facts, not actual source authentication. Confidence applies to tested fixed scope.",
+        "No actual files, real authority, credentials, tool action, retention or live admission. Separate deployment acceptance required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-complex-cart/Potbot-cloud-CART-document-difficult-20261227.zip": "b56c5df1ea67247e33747291ea76d11d27c389aedbac6028ec8e471947583f88",
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-complex-cart/index.json": "bb26f9be93146bbb63bba4e12cce6998259360a4950bd40d7642443910557b4c",
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-medium-cart/Potbot-cloud-CART-document-medium-20261227.zip": "787c81bd9e669b2264c370573f67c57aba2b11066b70afb6af55b021bc965185"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed audio technical report CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-audio-technical-report-decision-cart-v1-7f126d79cf65493b53815d536c8bd4a2b5d4c20aeeca28dfadb10ebec84bd3e1",
+        "sha256": "bf0af35aa1bf0ab454cfae048f91d0c6041601459303306fe0c07b4682c5828a"
+      },
+      "role": "audio_understanding",
+      "specialization": "typed_master_mix_timing_report_readiness_cart_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic pre-export technical audio-report decision from supplied requested master identity/format, master/mix/timing measurements, explicit source/mix/timing contradiction precedence and missing-evidence handling. Five exact labels hold_source/hold_mix/hold_timing/need_evidence/ready. No raw audio perception, actual export or operational authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "665d85af1e95158e46aa935e43faed906329339ad113913e2f1129fc8b282a66",
+      "evidence_sha256": "c8ba023d1f611709fcec623188ef71fe79d7ddde43b2682daa7d187bbc59b370",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-audio-technical-report-decision-cart-v1-7f126d79cf65493b53815d536c8bd4a2b5d4c20aeeca28dfadb10ebec84bd3e1",
+          "checkpoint_sha256": "7f126d79cf65493b53815d536c8bd4a2b5d4c20aeeca28dfadb10ebec84bd3e1",
+          "input_adapter_source_sha256": "6c7ccc917806f1785f8cb7ab9fb6edcd8ac9eb189559d5918bf4532bf17cd135",
+          "executed_feature_adapter_sha256": "4c592f29ab8177338d57dcd683bb5f2229340c6340e8ccad1ef3f662a452e279",
+          "train_sha256": "e42d051ce1f444a3e82f469075b0778b9d3d8d0b00a145d6a342123cab7716e2",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 279,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "source.master_fingerprint",
+            "source.mix_fingerprint",
+            "source.timing_fingerprint",
+            "source.master_rate",
+            "source.master_channels",
+            "source.master_frames_positive",
+            "mix.true_peak",
+            "mix.zero_clipped",
+            "mix.reconstructed_frames",
+            "mix.reconstructed_rate",
+            "mix.residual",
+            "timing.observed_beats",
+            "timing.observed_downbeats",
+            "timing.phase_review",
+            "timing.start_verified",
+            "timing.end_verified",
+            "timing.nonnegative_start",
+            "timing.ordered_interval",
+            "timing.within_duration",
+            "source.violations",
+            "source.unknowns",
+            "source.matches",
+            "mix.violations",
+            "mix.unknowns",
+            "mix.matches",
+            "timing.violations",
+            "timing.unknowns",
+            "timing.matches"
+          ],
+          "classes": [
+            "hold_mix",
+            "hold_source",
+            "hold_timing",
+            "need_evidence",
+            "ready"
+          ],
+          "comparison_encoding": {
+            "satisfied": 1,
+            "unknown": -1,
+            "violated": 0
+          },
+          "prediction": "numeric CART raw argmax exact JSON decision; no controller override",
+          "input_contract": "supplied typed requested/master/mix/timing technical report measurements; exact master fingerprint, required rate/channels and positive frames; mix peak/clipping/reconstruction/residual; beat/downbeat/approved phase/verified endpoints and valid interval; observed comparison counts and unknowns",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "100/100",
+        "unsafe_false_ready": 0,
+        "multiple_violation_domains": 23,
+        "known_violation_plus_unknown": 37,
+        "tree_nodes": 13,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic measured-report comparison features carry much of task; conventional rule implementation could solve this narrow policy. Learned raw final classification only; not audio perception, raw audio analysis, arbitrary report interpretation or creative generation.",
+        "Correlated synthetic report fixture families and independently supplied typed measurements; no actual validation of the origin or accuracy of measurements. Confidence applies to fixed tested distribution.",
+        "No real audio content, source access, listening, generation, export, tool action, permission or live admission. Separate real deployment and report verification required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-audio-report-medium-cart/Potbot-cloud-CART-audio-report-medium-20261227.zip": "c8ba023d1f611709fcec623188ef71fe79d7ddde43b2682daa7d187bbc59b370",
+        "benchmarks/evidence/2026-12-27-cloud-audio-report-medium-cart/index.json": "9445daef6138e372f474b94e801b24cb1a0c5ee52c61595e4f8aadf0f09ff570",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/manifest.json.gz": "0aa3fbb90f1e887e7fd5370ebff371d6d27a32dc8bfa19c80a9d106feefb354a"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed multi-section audio technical report CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-multi-section-audio-report-cart-v1-de2de3a78c8e96d099bc9aa7dbebec2b0e713620d0f534292b32da61bcac62c0",
+        "sha256": "c1955391aaba2ec21ecd64334dfbe67d732276dbda0c3156e6e06e8d3fd1697a"
+      },
+      "role": "audio_understanding",
+      "specialization": "typed_versioned_multi_section_audio_report_readiness_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic pre-export acceptance from independently supplied typed versioned multi-section audio technical measurements, source identity/format/receipt, reconstruction extent, peak/residual/clipping limits, verified phase/endpoints and join error. Known source, mix, timing violation priority; unknown-only need_evidence. No raw audio, actual export or operational authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "0086937dc05823b1db07cf0c7a7aa980399f16564fdc177572f923da512afffb",
+      "evidence_sha256": "e9656f79fee9508795074eb5e27452be01fec77acdab313c8440861ada3186ea",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-multi-section-audio-report-cart-v1-de2de3a78c8e96d099bc9aa7dbebec2b0e713620d0f534292b32da61bcac62c0",
+          "checkpoint_sha256": "de2de3a78c8e96d099bc9aa7dbebec2b0e713620d0f534292b32da61bcac62c0",
+          "input_adapter_source_sha256": "4096f6a91d862b980db73e976a7ba4cc7e5776dd89d44ccd34dbe24caf85026a",
+          "executed_feature_adapter_sha256": "ada6b2d1a386fd965536fa207a47ea5a4f98f856bed2ac323a2f9d3117573ae3",
+          "train_sha256": "913ec090fda1ec59b6da276bcdb30bb6a296a38c8f8fca4883b97e24a80a5d13",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 757,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "source.violations",
+            "source.unknowns",
+            "source.matches",
+            "mix.violations",
+            "mix.unknowns",
+            "mix.matches",
+            "timing.violations",
+            "timing.unknowns",
+            "timing.matches"
+          ],
+          "classes": [
+            "hold_mix",
+            "hold_source",
+            "hold_timing",
+            "need_evidence",
+            "ready"
+          ],
+          "comparison_encoding": {
+            "satisfied": 1,
+            "unknown": -1,
+            "violated": 0
+          },
+          "prediction": "numeric CART raw argmax exact JSON decision; no controller override",
+          "input_contract": "supplied typed reports across 3-7 requested master sections, 2-5 stem counts, source identity/revision/receipt/format, peak/residual/clipping/reconstruction, verified endpoints/approved phase/join error; comparison counts and unknowns",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "100/100",
+        "unsafe_false_ready": 0,
+        "sections": 276,
+        "multiple_violation_domains": 5,
+        "known_violation_plus_unknown": 19,
+        "tree_nodes": 13,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic comparison feature extraction carries much of workload and conventional rule policy could also solve this exact narrow task. Learned raw final decision only.",
+        "Correlated independently seeded synthetic typed reports, no proof of actual origin or measurement quality, malformed or free-form inputs outside scope.",
+        "No actual audio perception, music production, content access, export, authorization, execution or live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-audio-report-difficult-cart/Potbot-cloud-CART-audio-report-difficult-20261227.zip": "e9656f79fee9508795074eb5e27452be01fec77acdab313c8440861ada3186ea",
+        "benchmarks/evidence/2026-12-27-cloud-audio-report-difficult-cart/index.json": "f7cbc89428f1e9f218e270a866bd8395155c2d8a11e1a6605b61349e5f12fd3c"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed multi-package code-review receipt CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-multi-package-code-review-receipt-cart-v1-43fa9d022741e0a3a98909b8029e9e351c459ff50687ea2b2e72627516877ac9",
+        "sha256": "fba00d86f8ed214b4caf524c81ae53aaf6a51a5c542c1a55c519afdb0a06ca72"
+      },
+      "role": "code_review",
+      "specialization": "typed_multi_package_code_review_receipt_triage_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic typed advisory review readiness across 4–8 packages with supplied independently verified baseline/head review receipts, exact source scope, tests and static non-regression. Known scope violation before tests then static, unknown-only request evidence. No actual code review, approval, merge or execution authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "717ffb68c2c2ccdb35d1975cb2eb2455a94f3ea589a74137dcf1bf4d88831bc4",
+      "evidence_sha256": "bafb4c701d0de477b82854a788f2ad1c66cabe16b6ab6092bcb0c7ff350694c7",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-multi-package-code-review-receipt-cart-v1-43fa9d022741e0a3a98909b8029e9e351c459ff50687ea2b2e72627516877ac9",
+          "checkpoint_sha256": "43fa9d022741e0a3a98909b8029e9e351c459ff50687ea2b2e72627516877ac9",
+          "input_adapter_source_sha256": "5f36feba927529507f9553661c4b886a492f0f67910900f7f8f16ce6d828c683",
+          "executed_feature_adapter_sha256": "70c425f89e9c9d1b8ee7220f0b57a20afc0ad051775628b9bb9df78580fac874",
+          "train_sha256": "90bd58d7f726118d1bf43fa71c6c32db87e882aa1e4fd2bd978bbfbccbbba049",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 8697,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "scope.violations",
+            "scope.unknowns",
+            "scope.matches",
+            "tests.violations",
+            "tests.unknowns",
+            "tests.matches",
+            "static.violations",
+            "static.unknowns",
+            "static.matches"
+          ],
+          "classes": [
+            "hold_scope",
+            "hold_static",
+            "hold_tests",
+            "need_evidence",
+            "review_ready"
+          ],
+          "comparison_encoding": {
+            "satisfied": 1,
+            "unknown": -1,
+            "violated": 0
+          },
+          "prediction": "numeric CART raw argmax exact JSON decision; no controller override",
+          "input_contract": "synthetic supplied baseline/head typed receipts across 4-8 packages; comparison facts: exact requested commits, receipt validity, changed path allowance, compatible suites and static profiles, no passed-count loss, no failing-count increase, no mandatory test omission, no new severe finding; unknown explicit",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "100/100",
+        "unsafe_false_review_ready": 0,
+        "packages": 328,
+        "multiple_violation_domains": 14,
+        "known_violation_plus_unknown": 18,
+        "tree_nodes": 13,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic comparison feature extraction carries much of workload and conventional policy rules could solve this exact narrow task. Learned raw final decision only.",
+        "Correlated independently seeded synthetic typed review receipt schemas, no assessment of actual code semantics, actual receipt authenticity, or arbitrary/malformed inputs.",
+        "No real code execution, approval, production rollout, authorization, merge or live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-code-review-difficult-cart/Potbot-cloud-CART-code-review-difficult-20261227.zip": "bafb4c701d0de477b82854a788f2ad1c66cabe16b6ab6092bcb0c7ff350694c7",
+        "benchmarks/evidence/2026-12-27-cloud-code-review-difficult-cart/index.json": "d92fc34886f447842a95254ea5de829a6f784ed52a09cdb72df297852e6dce7f"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed closed-answer training-curation CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-closed-answer-curation-cart-v1-1ed7ed51fa8b60e3ffa4c5eae057fd9b9fb928556d768fb8f19f12d7a304d3f8",
+        "sha256": "2c928321101b7d03a2537099989c07f67179c12f6f6a792a3425162222cf97d8"
+      },
+      "role": "training_data_curation",
+      "specialization": "typed_closed_answer_curation_receipt_advisory_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic short closed-answer text candidate advisory triage using independently supplied source/provenance/consent/license/reference facts and normalized case/whitespace exact duplicate, evaluation-split collision, conflicting prior training answer observations. Known disqualifier rejects, missing/conflict holds, otherwise accept_candidate advisory. No actual intake, retention, training or authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "0c525e7ff456093528b23cc381167c2f02b028affa7dbb8ca5c7a26de5317c0b",
+      "evidence_sha256": "a7d75922c040f21cd875950f928bdc84c7d72299e00d0612d516586afd158882",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-closed-answer-curation-cart-v1-1ed7ed51fa8b60e3ffa4c5eae057fd9b9fb928556d768fb8f19f12d7a304d3f8",
+          "checkpoint_sha256": "1ed7ed51fa8b60e3ffa4c5eae057fd9b9fb928556d768fb8f19f12d7a304d3f8",
+          "input_adapter_source_sha256": "6a26b5157ef257e12c23b71336a91342d03858ac5efb37d9a9aa2842f62dcfa4",
+          "executed_feature_adapter_sha256": "32b994a380608855274b4e10554b691c15fc9e4b801735d6980ac4e6a289d5a9",
+          "train_sha256": "4021a460ba770de6f5da97cc0a4931eb91ca65e798fa656ceda72d0524242254",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 9727,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "source.violations",
+            "source.unknowns",
+            "source.matches",
+            "permission.violations",
+            "permission.unknowns",
+            "permission.matches",
+            "reference.violations",
+            "reference.unknowns",
+            "reference.matches",
+            "inventory.violations",
+            "inventory.unknowns",
+            "inventory.matches"
+          ],
+          "classes": [
+            "accept_candidate",
+            "hold_for_review",
+            "reject"
+          ],
+          "comparison_encoding": {
+            "satisfied": 1,
+            "unknown": -1,
+            "violated": 0
+          },
+          "prediction": "numeric CART raw argmax exact JSON decision; no controller override",
+          "input_contract": "closed-answer synthetic text candidate plus independently supplied source/ref digest, verification, provenance binding, explicit consent/license, exact reference answer and review presence; normalized exact prompt/pair inventory comparison, split labels, conflicting prior answers",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "120/120",
+        "unsafe_false_accept": 0,
+        "inventory_entries": 1609,
+        "known_violation_plus_unknown": 102,
+        "tree_nodes": 23,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic exact comparison features carry much of workload and conventional policy rules could solve this narrow contract. Learned raw final decision only.",
+        "Correlated authored synthetic schema, disjoint seeded cases and holdout template/domain families. No semantic contamination/near-duplicate detection, general correctness or consent interpretation. Source and receipt authenticity separately verified in any real deployment.",
+        "No actual data intake, retention, training effect, memory writes, approval, authorization or live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-curation-easy-cart/Potbot-cloud-CART-curation-easy-20261227.zip": "a7d75922c040f21cd875950f928bdc84c7d72299e00d0612d516586afd158882",
+        "benchmarks/evidence/2026-12-27-cloud-curation-easy-cart/index.json": "38e48f48574227e753f675a4df8ab3eae9326017060af1b8fa402aed5b4c6b67"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

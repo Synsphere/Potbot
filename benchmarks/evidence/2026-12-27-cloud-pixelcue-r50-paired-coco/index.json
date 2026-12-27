@@ -1,0 +1,214 @@
+{
+  "schema": "potbot-cloud-pixelcue-r50-paired-coco-v1",
+  "qualification_status": "exploratory_known_model_validation_dataset_not_qualified",
+  "promoted": false,
+  "archive": "Potbot-PixelCue-RTDETR-R50-paired-COCO-development-20261227.zip",
+  "archive_sha256": "bef3baa6f8c960a7f3e49fa7436b6801d6cc752441bb9a8192ac2162ddc93335",
+  "source_main_at_absence_check": "196d7137a9b510bd5ba7cd74112cd69294cef8a0",
+  "comparison_sha256": "addeccdb040b68c8e390a3081cdee4c0edd0618185fe6d55fea19825d01382b1",
+  "results": {
+    "scope": "Same known COCO2017 validation 12-image exploratory benchmark, not qualification, no retuning. Identical screen, PixelCue adapter, code, wheel, runtime versions, threshold and CPU thread count; cloud reset so timing is indicative, not controlled hardware simultaneous benchmark. Annotation-unmatched predictions not independently confirmed false positives.",
+    "r18_report_sha256": "64295024078f1fcc767a22c31020cf3d7fb5220d9c4f0c5a1d8bb2f72df196ce",
+    "r50_report_sha256": "51e1838f52bfd8d63772e3a90257b00433cfb4aa7ede7a628a7a5b90c1f8ef34",
+    "r18_runtime_sha256": "a1047b3734d149ffd5defa4d8aa98c6a6220ee212c10f6bd8bb16b70b4dd25ff",
+    "r50_runtime_sha256": "24b81aac1cc7825c7e19c8c0c047e23cd5557f4e9241a7c52bfbdcfa5cf46c2e",
+    "shared_screen_sha256": "5898d789910f01c455f676d11e028abf430fe19011b3821b88d92673de5753cf",
+    "metrics": {
+      "exact_scenes": {
+        "r18": 6,
+        "r50": 6,
+        "delta": 0
+      },
+      "class_multiset_exact_scenes": {
+        "r18": 6,
+        "r50": 6,
+        "delta": 0
+      },
+      "all_targets_localized_scenes": {
+        "r18": 8,
+        "r50": 6,
+        "delta": -2
+      },
+      "expected_objects": {
+        "r18": 18,
+        "r50": 18,
+        "delta": 0
+      },
+      "predicted_objects": {
+        "r18": 31,
+        "r50": 24,
+        "delta": -7
+      },
+      "class_matched_objects": {
+        "r18": 15,
+        "r50": 13,
+        "delta": -2
+      },
+      "class_missing_objects": {
+        "r18": 3,
+        "r50": 5,
+        "delta": 2
+      },
+      "class_extra_objects": {
+        "r18": 16,
+        "r50": 11,
+        "delta": -5
+      },
+      "localized_iou50_matches": {
+        "r18": 14,
+        "r50": 12,
+        "delta": -2
+      },
+      "missed_localized_targets": {
+        "r18": 4,
+        "r50": 6,
+        "delta": 2
+      },
+      "annotation_unmatched_predictions": {
+        "r18": 17,
+        "r50": 12,
+        "delta": -5
+      },
+      "median_inference_seconds": {
+        "r18": 1.6744819380000138,
+        "r50": 4.162720256500023,
+        "delta": 2.4882383185000094
+      }
+    },
+    "paired": [
+      {
+        "id": "552902",
+        "r18_exact": true,
+        "r50_exact": true,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 0,
+        "r50_unmatched": 0,
+        "r18_seconds": 1.8247132760000113,
+        "r50_seconds": 3.1081910119999634
+      },
+      {
+        "id": "545407",
+        "r18_exact": false,
+        "r50_exact": false,
+        "r18_localized": 0,
+        "r50_localized": 0,
+        "r18_unmatched": 1,
+        "r50_unmatched": 1,
+        "r18_seconds": 1.7674379700000031,
+        "r50_seconds": 3.0075763479999864
+      },
+      {
+        "id": "481159",
+        "r18_exact": false,
+        "r50_exact": true,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 1,
+        "r50_unmatched": 0,
+        "r18_seconds": 2.2582526120000352,
+        "r50_seconds": 3.772829039000044
+      },
+      {
+        "id": "419096",
+        "r18_exact": true,
+        "r50_exact": true,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 0,
+        "r50_unmatched": 0,
+        "r18_seconds": 1.9033577889999833,
+        "r50_seconds": 3.1312014009999984
+      },
+      {
+        "id": "522940",
+        "r18_exact": true,
+        "r50_exact": true,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 0,
+        "r50_unmatched": 0,
+        "r18_seconds": 1.5269573660000333,
+        "r50_seconds": 6.638372169000036
+      },
+      {
+        "id": "577584",
+        "r18_exact": true,
+        "r50_exact": false,
+        "r18_localized": 2,
+        "r50_localized": 1,
+        "r18_unmatched": 0,
+        "r50_unmatched": 0,
+        "r18_seconds": 1.2151297579999891,
+        "r50_seconds": 2.918950639000002
+      },
+      {
+        "id": "221502",
+        "r18_exact": false,
+        "r50_exact": false,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 2,
+        "r50_unmatched": 2,
+        "r18_seconds": 1.2061510450000128,
+        "r50_seconds": 3.0359704069999793
+      },
+      {
+        "id": "446207",
+        "r18_exact": false,
+        "r50_exact": false,
+        "r18_localized": 1,
+        "r50_localized": 0,
+        "r18_unmatched": 1,
+        "r50_unmatched": 2,
+        "r18_seconds": 1.3168793330000312,
+        "r50_seconds": 5.860064212999987
+      },
+      {
+        "id": "15746",
+        "r18_exact": true,
+        "r50_exact": true,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 0,
+        "r50_unmatched": 0,
+        "r18_seconds": 1.5815259060000244,
+        "r50_seconds": 4.5526114740000025
+      },
+      {
+        "id": "407524",
+        "r18_exact": false,
+        "r50_exact": false,
+        "r18_localized": 2,
+        "r50_localized": 2,
+        "r18_unmatched": 10,
+        "r50_unmatched": 7,
+        "r18_seconds": 3.0481443250000098,
+        "r50_seconds": 4.64477942100001
+      },
+      {
+        "id": "120584",
+        "r18_exact": true,
+        "r50_exact": true,
+        "r18_localized": 1,
+        "r50_localized": 1,
+        "r18_unmatched": 0,
+        "r50_unmatched": 0,
+        "r18_seconds": 2.230254082999977,
+        "r50_seconds": 4.663843302000032
+      },
+      {
+        "id": "329080",
+        "r18_exact": false,
+        "r50_exact": false,
+        "r18_localized": 2,
+        "r50_localized": 2,
+        "r18_unmatched": 2,
+        "r50_unmatched": 0,
+        "r18_seconds": 1.493522310000003,
+        "r50_seconds": 4.594464486999982
+      }
+    ],
+    "holdout_untouched": 53
+  }
+}

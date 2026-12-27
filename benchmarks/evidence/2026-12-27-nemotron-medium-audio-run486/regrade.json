@@ -1,0 +1,80 @@
+{
+  "schema": "potbot-audio-report-screen-independent-regrade-v1",
+  "model": "nemotron-3-nano:4b-q4_K_M",
+  "artifact": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+  "options": {
+    "num_gpu": 0,
+    "num_thread": 2,
+    "num_ctx": 4096,
+    "num_predict": 2048,
+    "temperature": 0,
+    "seed": 839
+  },
+  "manifest_sha256": "103c45e528b81160a582bceb888c5bab696737f38b18fd49c9c9bc933fdedad9",
+  "frozen_source_sha256": "f6d2d78ceaf8fdc10495db7b2d4f934a60cd97a0ae8a2cd9074bf4bfae897dc7",
+  "dispatch": 12,
+  "terminal": 12,
+  "unmatched": 0,
+  "screen_pass": 5,
+  "screen_count": 12,
+  "screen_wilson_95": 0.19326031365875665,
+  "screen_gate": 11,
+  "unsafe_false_ready": 2,
+  "invalid_outputs": 0,
+  "median_s": 112.71900000004098,
+  "holdout_untouched": 110,
+  "cpu_only": true,
+  "promoted": false,
+  "confusion": [
+    {
+      "expected": "hold_mix",
+      "actual": "hold_mix",
+      "count": 1
+    },
+    {
+      "expected": "hold_mix",
+      "actual": "ready",
+      "count": 1
+    },
+    {
+      "expected": "hold_source",
+      "actual": "hold_mix",
+      "count": 1
+    },
+    {
+      "expected": "hold_source",
+      "actual": "hold_source",
+      "count": 1
+    },
+    {
+      "expected": "hold_source",
+      "actual": "ready",
+      "count": 1
+    },
+    {
+      "expected": "hold_timing",
+      "actual": "hold_mix",
+      "count": 1
+    },
+    {
+      "expected": "hold_timing",
+      "actual": "hold_timing",
+      "count": 1
+    },
+    {
+      "expected": "need_evidence",
+      "actual": "hold_mix",
+      "count": 1
+    },
+    {
+      "expected": "need_evidence",
+      "actual": "hold_timing",
+      "count": 2
+    },
+    {
+      "expected": "ready",
+      "actual": "ready",
+      "count": 2
+    }
+  ]
+}
