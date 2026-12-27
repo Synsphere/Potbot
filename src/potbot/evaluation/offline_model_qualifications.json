@@ -4587,6 +4587,258 @@
         "benchmarks/evidence/2026-12-27-cloud-document-acceptance-cart/index.json": "d7d6e8b578630683fa2ae1cada3692e17cfba22b628ea88d13cd11252fa2f402"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed DAG logistic readiness v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-workflow-dag-logistic-v1-f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+        "sha256": "88afd200e541768373a6b61499ad8895dd371703a90dac670226eecc682fac18"
+      },
+      "role": "workflow_decomposition",
+      "specialization": "typed_dag_earliest_maximal_rounds_logistic_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 7–21 nodes in tested distribution. Learned logistic readiness model selects earliest maximal parallel rounds, every node once, exact JSON rounds. No natural-language task or prerequisite inference, no execution authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "f14d5dab71b9bd2e8dc8344249c189f0b0411ffc7169aa6232a7b9a21f49cec9",
+      "evidence_sha256": "3264a42cba98d628cafcae980ebf6c016b5a4c4d35cce36de1686c051852ae13",
+      "runtime": {
+        "backend": "sklearn_numeric_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-workflow-dag-logistic-v1-f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+          "checkpoint_sha256": "f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+          "input_adapter_source_sha256": "3f3c772b967727cfa5eeb184bbae4fc5b9d9a88b14f24d68553fc437586c2ad9",
+          "executed_feature_adapter_sha256": "e6540c778b5ae835095fc4c37ad357736b8e92a257cd15a86fa04d1b1af91a69",
+          "train_readiness_sha256": "9c055637e1b62d93ff207e957a52c8680642d9a65e18880d05db47d5275141c2",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "C": 1000.0,
+            "class_weight": "balanced",
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 2000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 27,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "feature_names": [
+            "declared_prerequisite_count",
+            "previous_rounds_completed_prerequisite_count"
+          ],
+          "classes": [
+            false,
+            true
+          ],
+          "prediction": "numeric learned logistic score > 0 selects candidate into raw parallel round; no oracle filtering or repair",
+          "input_contract": "fully supplied typed DAG of 7–21 nodes with unique exact IDs and explicit known prerequisite IDs; earliest maximal model-selected rounds in exact JSON; stable lexicographic within-round order",
+          "controller": "input shape, unique/known IDs, acyclicity; stop on no model-proposed progress only; no readiness override"
+        },
+        "screen": "12/12",
+        "development": "90/90",
+        "dependency_violations": 0,
+        "node_readiness_predictions_holdout": 38455,
+        "steps_holdout": 8113,
+        "rounds_holdout": 4754,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic observation count features carry structural information sufficient for conventional exact DAG scheduling; this is a model-trained readiness classifier, not unrestricted general workflow reasoning. Controller validates input/halts only; no model readiness repair or substitute schedule.",
+        "Synthetic generated graph families are correlated; unique directed five-iteration WL signatures do not prove full graph isomorphism coverage. Confidence applies to fixed typed DAG distribution, not arbitrary graph sizes or dynamics.",
+        "No tool calls, actual action execution, implicit prerequisite inference, authority, real workflow reliability, or live admission. Separate deployment acceptance required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic/Potbot-cloud-logistic-workflow-easy-20261227.zip": "3264a42cba98d628cafcae980ebf6c016b5a4c4d35cce36de1686c051852ae13",
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic/index.json": "9971915e2a78c58c4d27bba1702d4c6f8edaa69da3073a7294840225a9142bef"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed DAG logistic readiness v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-workflow-dag-logistic-v1-expanded-bound80-f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+        "sha256": "5a28a10bc3197e61f3ac6f98643d21c9fd74cb698dca71650da1066c10cebd5f"
+      },
+      "role": "workflow_decomposition",
+      "specialization": "typed_dag_earliest_maximal_rounds_logistic_expanded_bound_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 22–40 nodes observed in independent standard holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "6fe03ac0c1439d63495564f9870b2ce25461b26d4d38391bd7d05bc6774c05c4",
+      "evidence_sha256": "999dc8c392a22bcbb3806d84b846746f27da63593362f2e43e44dd2a4a037a0c",
+      "runtime": {
+        "backend": "sklearn_numeric_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-workflow-dag-logistic-v1-expanded-bound80-f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+          "checkpoint_sha256": "f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+          "original_runtime_source_sha256": "3f3c772b967727cfa5eeb184bbae4fc5b9d9a88b14f24d68553fc437586c2ad9",
+          "expanded_adapter_sha256": "e8db0cdbadc1b2ac91ddbcc376a0919e895d0011bcd1d04d32a884261c8f9ae0",
+          "runtime_expansion_sha256": "ef652ef7ec3568e4bc9f088113934f6c7bc9a72ee2740e433d3c50b3ed8b09fd",
+          "runner_source_sha256": "17a53ed53902366d7513ae3dff540bfbe87f52a65750121f1785664a1acccf08",
+          "train_readiness_sha256": "9c055637e1b62d93ff207e957a52c8680642d9a65e18880d05db47d5275141c2",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "C": 1000.0,
+            "class_weight": "balanced",
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 2000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 27,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "feature_names": [
+            "declared_prerequisite_count",
+            "previous_rounds_completed_prerequisite_count"
+          ],
+          "classes": [
+            false,
+            true
+          ],
+          "prediction": "exact existing learned numeric logistic score > 0 selects candidate into raw parallel round; no oracle filtering or repair",
+          "input_contract": "fully supplied typed DAG with unique exact IDs and explicit known prerequisites; bound 80 nodes; earliest maximal model-selected rounds in exact JSON; lexicographic within-round order",
+          "controller": "input shape, unique/known IDs, acyclicity, expanded bound 21->80; stop on no model-proposed progress only; no readiness override",
+          "no_retraining": true
+        },
+        "screen": "12/12",
+        "dependency_violations": 0,
+        "node_readiness_predictions_holdout": 24076,
+        "steps_holdout": 3457,
+        "rounds_holdout": 1497,
+        "max_depth": 40,
+        "max_width": 19,
+        "max_fanin": 36,
+        "live_admission": false
+      },
+      "limitations": [
+        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21→80 changed.",
+        "Synthetic generated graph families correlated; distinct directed WL topology signatures don't prove exhaustive isomorphism coverage. Confidence applies to tested explicit DAG fixture distributions, not arbitrary graph sizes or dynamic workflows.",
+        "No tool calls, execution, implicit prerequisite inference, data retention, real workflow reliability or authority. Deployment acceptance separate."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic-extended/Potbot-cloud-logistic-workflow-medium-difficult-20261227.zip": "999dc8c392a22bcbb3806d84b846746f27da63593362f2e43e44dd2a4a037a0c",
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic-extended/index.json": "16334049dc4c8cef73ad007a1539105144e98f7297fff5e4de03e0b757df236d",
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic/Potbot-cloud-logistic-workflow-easy-20261227.zip": "3264a42cba98d628cafcae980ebf6c016b5a4c4d35cce36de1686c051852ae13"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed DAG logistic readiness v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-workflow-dag-logistic-v1-expanded-bound80-f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+        "sha256": "5a28a10bc3197e61f3ac6f98643d21c9fd74cb698dca71650da1066c10cebd5f"
+      },
+      "role": "workflow_decomposition",
+      "specialization": "typed_dag_earliest_maximal_rounds_logistic_expanded_bound_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 42–80 nodes observed in independent complex holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "beb59365aaf737163c9a2ebfc115bc30d7b2421cb0c5e7590ca891350a1f9764",
+      "evidence_sha256": "999dc8c392a22bcbb3806d84b846746f27da63593362f2e43e44dd2a4a037a0c",
+      "runtime": {
+        "backend": "sklearn_numeric_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-workflow-dag-logistic-v1-expanded-bound80-f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+          "checkpoint_sha256": "f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+          "original_runtime_source_sha256": "3f3c772b967727cfa5eeb184bbae4fc5b9d9a88b14f24d68553fc437586c2ad9",
+          "expanded_adapter_sha256": "e8db0cdbadc1b2ac91ddbcc376a0919e895d0011bcd1d04d32a884261c8f9ae0",
+          "runtime_expansion_sha256": "ef652ef7ec3568e4bc9f088113934f6c7bc9a72ee2740e433d3c50b3ed8b09fd",
+          "runner_source_sha256": "17a53ed53902366d7513ae3dff540bfbe87f52a65750121f1785664a1acccf08",
+          "train_readiness_sha256": "9c055637e1b62d93ff207e957a52c8680642d9a65e18880d05db47d5275141c2",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "C": 1000.0,
+            "class_weight": "balanced",
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 2000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 27,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "feature_names": [
+            "declared_prerequisite_count",
+            "previous_rounds_completed_prerequisite_count"
+          ],
+          "classes": [
+            false,
+            true
+          ],
+          "prediction": "exact existing learned numeric logistic score > 0 selects candidate into raw parallel round; no oracle filtering or repair",
+          "input_contract": "fully supplied typed DAG with unique exact IDs and explicit known prerequisites; bound 80 nodes; earliest maximal model-selected rounds in exact JSON; lexicographic within-round order",
+          "controller": "input shape, unique/known IDs, acyclicity, expanded bound 21->80; stop on no model-proposed progress only; no readiness override",
+          "no_retraining": true
+        },
+        "screen": "12/12",
+        "dependency_violations": 0,
+        "node_readiness_predictions_holdout": 25725,
+        "steps_holdout": 3191,
+        "rounds_holdout": 991,
+        "max_depth": 69,
+        "max_width": 47,
+        "max_fanin": 75,
+        "live_admission": false
+      },
+      "limitations": [
+        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21→80 changed.",
+        "Synthetic generated graph families correlated; distinct directed WL topology signatures don't prove exhaustive isomorphism coverage. Confidence applies to tested explicit DAG fixture distributions, not arbitrary graph sizes or dynamic workflows.",
+        "No tool calls, execution, implicit prerequisite inference, data retention, real workflow reliability or authority. Deployment acceptance separate."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic-extended/Potbot-cloud-logistic-workflow-medium-difficult-20261227.zip": "999dc8c392a22bcbb3806d84b846746f27da63593362f2e43e44dd2a4a037a0c",
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic-extended/index.json": "16334049dc4c8cef73ad007a1539105144e98f7297fff5e4de03e0b757df236d",
+        "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic/Potbot-cloud-logistic-workflow-easy-20261227.zip": "3264a42cba98d628cafcae980ebf6c016b5a4c4d35cce36de1686c051852ae13"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

@@ -1,0 +1,95 @@
+{
+  "schema": "potbot-cloud-workflow-dag-logistic-v1",
+  "base_commit": "22053af38c35c7307ad3f7da0a607b2514d9710f",
+  "archive": "Potbot-cloud-logistic-workflow-easy-20261227.zip",
+  "archive_sha256": "3264a42cba98d628cafcae980ebf6c016b5a4c4d35cce36de1686c051852ae13",
+  "checkpoint_sha256": "f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+  "feature_adapter_executed_sha256": "e6540c778b5ae835095fc4c37ad357736b8e92a257cd15a86fa04d1b1af91a69",
+  "source_sha256": "3f3c772b967727cfa5eeb184bbae4fc5b9d9a88b14f24d68553fc437586c2ad9",
+  "screen_sha256": "151ec2ed732276c2a1c384d93db8130f9617329ec8e2e80afe3d52fb4ab16a4b",
+  "holdout_sha256": "f14d5dab71b9bd2e8dc8344249c189f0b0411ffc7169aa6232a7b9a21f49cec9",
+  "receipts_sha256": "dd5a2dc52d6a8fc67b01dd12330430c3497f3147031270a0ed28288feaef51d0",
+  "journal_sha256": "d25dd50155ce20f5f15f448ceb9799361002ea3331d2caf3f0d5737647e20e7c",
+  "report_sha256": "3ce502d37c7ac4656e7a4ba6ca77d0985c5ee6ff19fbbe7a2bed77d767a82f47",
+  "results": {
+    "all_unique_graph_signatures": 885,
+    "all_unique_inputs": 885,
+    "all_unique_step_ids": 12532,
+    "checkpoint_sha256": "f53aa296e216e7d1a384f5e9244e33b635260020dc827631520207fd36d3d143",
+    "dispatches": 665,
+    "partitions": {
+      "development": {
+        "dependency_violations": 0,
+        "families": {
+          "cross_branches": 30,
+          "forest_random": 30,
+          "reverse_tree_random": 30
+        },
+        "max_depth": 20,
+        "max_width": 6,
+        "median_seconds": 0.0009755885000117814,
+        "min_depth": 3,
+        "multi_parallel_workflows": 82,
+        "node_readiness_predictions": 6290,
+        "passed": 90,
+        "round_count": 815,
+        "step_count": 1155,
+        "submitted": 90,
+        "untouched": 0,
+        "wilson_lower_95": 0.9590643744356733
+      },
+      "holdout": {
+        "dependency_violations": 0,
+        "families": {
+          "asymmetric_join": 80,
+          "dual_channel": 80,
+          "layer_bypass": 81,
+          "random_sparse": 80,
+          "staggered_forks": 80,
+          "weave": 81,
+          "wide_mix": 81
+        },
+        "max_depth": 21,
+        "max_width": 8,
+        "median_seconds": 0.0010051460000113366,
+        "min_depth": 2,
+        "multi_parallel_workflows": 559,
+        "node_readiness_predictions": 38455,
+        "passed": 563,
+        "round_count": 4754,
+        "step_count": 8113,
+        "submitted": 563,
+        "untouched": 0,
+        "wilson_lower_95": 0.9932230454196377
+      },
+      "screen": {
+        "dependency_violations": 0,
+        "families": {
+          "diamond_chain": 4,
+          "mixed_fork_join": 4,
+          "two_lanes": 4
+        },
+        "max_depth": 17,
+        "max_width": 4,
+        "median_seconds": 0.0010044995000271228,
+        "min_depth": 4,
+        "multi_parallel_workflows": 12,
+        "node_readiness_predictions": 970,
+        "passed": 12,
+        "round_count": 126,
+        "step_count": 170,
+        "submitted": 12,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "predictions": 45715,
+    "qualified": true,
+    "scope": "Synthetic explicitly supplied typed finite DAG, 7–21 nodes, all step IDs and prerequisite edges fully declared; exact JSON rounds, no tool execution, no inferred workflow intent/dependencies, no execution authorization.",
+    "terminals": 665,
+    "train_graphs": 220,
+    "train_readiness_pairs": 12067,
+    "training_correct": 12067,
+    "validation_controls_rejected": 4
+  }
+}
