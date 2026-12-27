@@ -18,7 +18,7 @@ from subprocess import Popen
 from typing import Any, Protocol
 
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import ScopeDeniedError, StateMismatchError
+from potbot.domain.errors import DomainError, ScopeDeniedError, StateMismatchError
 from potbot.tools.native_owner_approvals import NativeOwnerApprovalInbox, NativeOwnerScope
 from potbot.tools.native_owner_browser import NativeOwnerGrant, native_browser_argv
 
@@ -191,6 +191,26 @@ class NativeOwnerLifecycle:
             raise StateMismatchError(
                 "Native owner launch unavailable or uncertain; do not replay"
             ) from None
+
+    def viewer_active(
+        self, actor: WorkspaceContext, identifier: str, revision: int, scope_sha256: str
+    ) -> bool:
+        """Renew no authority; check the exact original viewer scope."""
+        try:
+            self._inbox.require_active_viewer(
+                actor, self._scope, identifier, revision, scope_sha256
+            )
+            with self._state:
+                return bool(
+                    not self._stop.is_set()
+                    and self._viewer_ready
+                    and self._runtime is not None
+                    and self._gateway is not None
+                    and not self._gateway.expired
+                    and self._runtime.healthy()
+                )
+        except (DomainError, OSError):
+            return False
 
     def claim_viewer(
         self, actor: WorkspaceContext, identifier: str, revision: int, scope_sha256: str

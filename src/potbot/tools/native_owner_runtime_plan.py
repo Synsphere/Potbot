@@ -150,6 +150,9 @@ def recipe_sha256() -> str:
                 "native_owner_approvals.py",
                 "native_owner_process.py",
                 "native_owner_lifecycle.py",
+                "native_owner_viewer.py",
+                "native_owner_viewer_routes.py",
+                "browser_approval_proof.py",
                 "native_owner_runtime_plan.py",
             )
         },

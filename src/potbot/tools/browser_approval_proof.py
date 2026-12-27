@@ -205,3 +205,54 @@ def verify_native_owner_approval(
     )
     if not hmac.compare_digest(expected, proof):
         raise ScopeDeniedError("Native owner approval proof does not match")
+
+
+def sign_native_owner_viewer(
+    key: str | None,
+    actor: WorkspaceContext,
+    approval_id: str,
+    revision: int,
+    scope_sha256: str,
+    nonce: str,
+    issued: int,
+) -> str:
+    """Separate one-use native viewer domain; not an approval or agent ticket."""
+    # Reuse exact field bounds but not the approval-domain MAC.
+    sign_native_owner_approval(
+        key, actor, approval_id, revision, scope_sha256, "approve-opaque-host-scope", issued
+    )
+    if not isinstance(nonce, str) or not re.fullmatch(r"[a-f0-9]{32}", nonce):
+        raise ScopeDeniedError("Invalid native owner viewer nonce")
+    message = (
+        f"potbot-native-owner-viewer/v1|{actor.workspace_id}|{actor.principal_id}|"
+        f"{approval_id}|{revision}|{scope_sha256}|{nonce}|{issued}"
+    ).encode("ascii")
+    assert key is not None
+    return hmac.new(key.encode("ascii"), message, hashlib.sha256).hexdigest()
+
+
+def verify_native_owner_viewer(
+    key: str | None,
+    actor: WorkspaceContext,
+    approval_id: str,
+    revision: int,
+    scope_sha256: str,
+    nonce: str,
+    issued: int,
+    proof: str,
+    *,
+    now: int | None = None,
+) -> None:
+    current = int(time.time()) if now is None else now
+    if (
+        type(issued) is not int
+        or not current - 30 <= issued <= current + 3
+        or not isinstance(proof, str)
+        or not re.fullmatch(r"[a-f0-9]{64}", proof)
+    ):
+        raise ScopeDeniedError("Native owner viewer proof expired or malformed")
+    expected = sign_native_owner_viewer(
+        key, actor, approval_id, revision, scope_sha256, nonce, issued
+    )
+    if not hmac.compare_digest(expected, proof):
+        raise ScopeDeniedError("Native owner viewer proof does not match")

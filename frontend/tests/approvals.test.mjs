@@ -70,3 +70,20 @@ test('native owner proof uses its distinct route and digest; altered receipt rej
  change=true;assert.equal((await decideBrowserApproval(post(body),id)).status,502);
  assert.equal(calls,4);
 });
+
+test('native owner viewer uses distinct one-use proof and local raw relay',async t=>{
+ withEnv(t);let calls=0;const body={confirm:true,decision:'open-native-owner',revision:1,scopeSha256:'d'.repeat(64)};
+ globalThis.fetch=async(url,opt)=>{
+  calls++;
+  if(url.endsWith('/v1/ui/setup/native-owner-viewer-proof')){
+   assert.deepEqual(JSON.parse(opt.body),{id,...body});
+   return Response.json({workspaceId:ws,issued:123456,proof:'a'.repeat(64),nonce:'b'.repeat(32)});
+  }
+  assert.equal(url,'http://127.0.0.1:8766/v1/xpra/native-owner-viewers/'+id);
+  assert.equal(opt.headers['X-Potbot-Viewer-Nonce'],'b'.repeat(32));
+  assert.equal(opt.headers['X-Potbot-Approval-Proof'],undefined);
+  return Response.json({workspaceId:ws,approvalId:id,revision:1,scopeSha256:body.scopeSha256,ownerControl:true,expiresInSeconds:30,transport:'xpra-native-binary',ticket:'v'.repeat(43)});
+ };
+ const r=await decideBrowserApproval(post(body),id);assert.equal(r.status,200);
+ const d=await r.json();assert.equal(d.wsUrl,'ws://127.0.0.1:8766/v1/xpra/native-owner/ws?ticket='+'v'.repeat(43));assert.equal(calls,2);
+});

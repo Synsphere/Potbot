@@ -70,6 +70,14 @@ class PrivateTicket:
     owner_control: bool = False
 
 
+@dataclass(frozen=True)
+class NativeOwnerTicket:
+    workspace: str
+    approval: Approval
+    url: str = field(repr=False)
+    owner_control: bool = True
+
+
 def parse_native_owner(v: Any, workspace: str) -> Approval:
     from potbot.domain.errors import DomainError
     from potbot.tools.connect_policy import ConnectPolicy
@@ -455,6 +463,50 @@ class Approvals:
             and parsed == replace(row, state=state, revision=parsed.revision)
         )
         return parsed
+
+    def open_native(self, workspace: str, row: Approval, *, confirmed: bool) -> NativeOwnerTicket:
+        require(
+            confirmed is True
+            and row.kind == "browser.native_owner"
+            and row.state == "active"
+            and row.expires > time.time()
+        )
+        current = self.inventory()
+        require(
+            current.workspace == workspace
+            and row in current.rows
+            and "browser" not in current.unavailable
+        )
+        data = self.request(
+            workspace,
+            "/" + row.id,
+            {
+                "decision": "open-native-owner",
+                "revision": row.revision,
+                "scopeSha256": row.scope_digest,
+                "confirm": True,
+            },
+        )
+        endpoint = f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/native-owner/ws?ticket="
+        require(
+            type(data) is dict
+            and set(data)
+            == {
+                "approvalId",
+                "workspaceId",
+                "revision",
+                "scopeSha256",
+                "wsUrl",
+                "ownerControl",
+            }
+            and data["approvalId"] == row.id
+            and data["workspaceId"] == workspace
+            and data["revision"] == row.revision
+            and data["scopeSha256"] == row.scope_digest
+            and data["ownerControl"] is True
+            and matches(data["wsUrl"], re.escape(endpoint) + _TOKEN)
+        )
+        return NativeOwnerTicket(workspace, row, data["wsUrl"])
 
     def open(self, workspace: str, row: Approval, *, confirmed: bool) -> PrivateTicket:
         require(

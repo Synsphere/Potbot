@@ -68,18 +68,33 @@ export async function decideBrowserApproval(request: Request, id: string): Promi
   let raw:unknown;try{raw=await boundedJSON(request,1024)}catch{return safeError("Invalid decision.",400)}
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return safeError("Invalid decision.",400);
   const data=raw as Record<string,unknown>;
-  const native=["approve-opaque-host-scope","decline-native-owner","revoke-native-owner"].includes(String(data.decision));
+  const nativeViewer=data.decision==="open-native-owner";
+  const native=nativeViewer||["approve-opaque-host-scope","decline-native-owner","revoke-native-owner"].includes(String(data.decision));
   const fields=native?"confirm,decision,revision,scopeSha256":"confirm,decision,revision";
   if(Object.keys(data).sort().join(",")!==fields||data.confirm!==true||typeof data.decision!=="string"||!Number.isSafeInteger(data.revision)||Number(data.revision)<0||
     (native?(typeof data.scopeSha256!=="string"||!/^[a-f0-9]{64}$/.test(data.scopeSha256)):![ "approve","approve_always","decline","revoke","signin_approve","signin_decline","signin_revoke","signin_open"].includes(data.decision)))return safeError("Explicit exact approval required.",400);
   try {
-    const grant=await upstream(config,native?"/v1/ui/setup/native-owner-approval-proof":"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
+    if(nativeViewer){const endpoint=new URL(bridge.publicWs);if(endpoint.protocol!=="ws:"||endpoint.hostname!=="127.0.0.1")return safeError("Native owner viewer requires local desktop transport.",403);}
+    const grant=await upstream(config,nativeViewer?"/v1/ui/setup/native-owner-viewer-proof":native?"/v1/ui/setup/native-owner-approval-proof":"/v1/ui/setup/browser-approval-proof",{method:"POST",headers:{Origin:operator.publicOrigin,"X-Potbot-Setup-Token":setup,"Content-Type":"application/json"},body:JSON.stringify({id,...data})},10000);
     if(!grant.ok)return safeError("Host operator authorization refused before the decision.",grant.status===403?403:503);
-    const proof=await workbenchJSON(grant,4096) as {workspaceId?:unknown;issued?:unknown;proof?:unknown};
+    const proof=await workbenchJSON(grant,4096) as {workspaceId?:unknown;issued?:unknown;proof?:unknown;nonce?:unknown};
     if(proof.workspaceId!==bridge.workspaceId||!Number.isSafeInteger(proof.issued)||typeof proof.proof!=="string"||!/^[a-f0-9]{64}$/.test(proof.proof))return safeError("Invalid host approval proof; no decision sent.",502);
-    const r=await fetch(`${bridge.base}/v1/xpra/${native?"native-owner-approvals":"browser-approvals"}/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,"X-Potbot-Approval-Time":String(proof.issued),"X-Potbot-Approval-Proof":proof.proof,"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if(nativeViewer&&(typeof proof.nonce!=="string"||!/^[a-f0-9]{32}$/.test(proof.nonce)))return safeError("Invalid native viewer proof; no ticket issued.",502);
+    const proofHeaders:Record<string,string>=nativeViewer?
+      {"X-Potbot-Viewer-Time":String(proof.issued),"X-Potbot-Viewer-Proof":proof.proof,"X-Potbot-Viewer-Nonce":String(proof.nonce)}:
+      {"X-Potbot-Approval-Time":String(proof.issued),"X-Potbot-Approval-Proof":proof.proof};
+    const r=await fetch(`${bridge.base}/v1/xpra/${nativeViewer?"native-owner-viewers":native?"native-owner-approvals":"browser-approvals"}/${id}`,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(175000),headers:{Authorization:`Bearer ${bridge.secret}`,Origin:operator.publicOrigin,...proofHeaders,"Content-Type":"application/json"},body:JSON.stringify(data)});
     if(r.status===403)return safeError("Operator setup authorization refused before the decision. The request remains pending; check credential service health.",403);
     if(!r.ok)return safeError("Decision unavailable or indeterminate; refresh without retrying.",r.status===409?409:503);
+    if(nativeViewer){
+      const t=await workbenchJSON(r,4096) as Record<string,unknown>;
+      if(!t||t.approvalId!==id||t.workspaceId!==bridge.workspaceId||t.revision!==data.revision||
+        t.scopeSha256!==data.scopeSha256||t.ownerControl!==true||t.expiresInSeconds!==30||
+        t.transport!=="xpra-native-binary"||typeof t.ticket!=="string"||!/^[A-Za-z0-9_-]{43}$/.test(t.ticket))
+        return safeError("Invalid native owner viewer receipt; do not replay.",502);
+      const ws=new URL(bridge.publicWs);ws.pathname="/v1/xpra/native-owner/ws";ws.searchParams.set("ticket",t.ticket);
+      return Response.json({approvalId:id,workspaceId:bridge.workspaceId,revision:t.revision,scopeSha256:t.scopeSha256,wsUrl:ws.toString(),ownerControl:true},{headers});
+    }
     const result=await workbenchJSON(r,native?16384:4096) as {workspaceId?:unknown;result?:unknown};
     if(result.workspaceId!==bridge.workspaceId)return safeError("Invalid approval receipt; refresh.",502);
     if(native){

@@ -482,6 +482,44 @@ def register_api_setup_routes(
             {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
         )
 
+    @app.post("/v1/ui/setup/native-owner-viewer-proof")
+    async def native_owner_viewer_proof(request: Request) -> JSONResponse:
+        from uuid import uuid4
+
+        from potbot.tools.browser_approval_proof import APPROVAL_KEY_ENV, sign_native_owner_viewer
+
+        if any(
+            len(request.headers.getlist(name)) != 1
+            for name in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+        ):
+            raise ScopeDeniedError("Explicit native owner viewer authorization required")
+        identity = actor(request, mutating=True)
+        body = await _document(request, max_bytes=1024)
+        if (
+            set(body) != {"id", "revision", "scopeSha256", "confirm", "decision"}
+            or body["confirm"] is not True
+            or body["decision"] != "open-native-owner"
+        ):
+            raise ScopeDeniedError("Explicit exact native owner viewer required")
+        issued, nonce = int(time.time()), uuid4().hex
+        proof = sign_native_owner_viewer(
+            os.environ.get(APPROVAL_KEY_ENV),
+            identity,
+            body["id"],
+            body["revision"],
+            body["scopeSha256"],
+            nonce,
+            issued,
+        )
+        return response(
+            {
+                "workspaceId": str(identity.workspace_id),
+                "issued": issued,
+                "nonce": nonce,
+                "proof": proof,
+            }
+        )
+
     @app.post("/v1/ui/setup/private-signin-proof")
     async def private_signin_proof(request: Request) -> JSONResponse:
         from potbot.tools.browser_approval_proof import (

@@ -358,3 +358,17 @@ The source Dockerfile already includes the native worker, but it still
 requires an exact new signed image and acceptance of the actual owner
 viewer relay before enabling live sign-in. Synthetic factory contract
 tests are not production acceptance.
+
+## Exact owner viewer relay
+
+The native approval panel requests a distinct, short-lived host-authenticated
+viewer ticket, bound to the workspace owner, approval revision, scope digest
+and one-use nonce. The loopback-only binary WebSocket transfers opaque native
+Xpra bytes to the exclusive AF_UNIX display socket, with no agent stream or
+website HTTP interception. The approval action opens the native viewer directly;
+replayed proof or ticket, remote origin, wrong scope and stale approval fail closed.
+Owner loss, disconnect or revocation fences the lifecycle and retires resources.
+The qualification recipe now includes the relay and proof source hashes.
+The relay is covered by socketpair and UI contract tests; a real native Xpra
+protocol handshake and signed image acceptance remain required before registration
+of a live runtime factory.

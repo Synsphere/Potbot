@@ -1186,6 +1186,17 @@ def create_app(
             ) from None
         return JSONResponse(result, headers={"Cache-Control": "private, no-store"})
 
+    from potbot.tools.native_owner_viewer_routes import register_native_owner_viewer_routes
+
+    register_native_owner_viewer_routes(
+        app,
+        authority=getattr(apps, "native_owner_viewers", None),
+        authenticate=authenticate,
+        allowed_origins=allowed_origins,
+        approval_key=browser_approval_key,
+        operator_healthy=lambda: operator_fence is None or operator_fence.healthy(),
+    )
+
     @app.websocket("/v1/xpra/agent/ws")
     async def agent_xpra_websocket(ws: WebSocket) -> None:
         # S42: only an exact single agent-stream ticket is admitted.

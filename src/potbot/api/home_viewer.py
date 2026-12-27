@@ -137,6 +137,18 @@ def open_home(parent: Any, service: Applications, workspace: str) -> Any:
 
 
 def open_private_approval(parent: Any, service: Any, workspace: str, row: Any) -> Any:
+    require(row.kind == "browser.private_signin")
+    return _open_approval_view(parent, service, workspace, row, native=False)
+
+
+def open_native_owner_approval(parent: Any, service: Any, workspace: str, row: Any) -> Any:
+    require(row.kind == "browser.native_owner")
+    return _open_approval_view(parent, service, workspace, row, native=True)
+
+
+def _open_approval_view(
+    parent: Any, service: Any, workspace: str, row: Any, *, native: bool
+) -> Any:
     """Use the existing offline Qt decoder on an exact private agent stream.
 
     Ticket acquisition happens after native Qt decoder setup; both capabilities
@@ -164,7 +176,11 @@ def open_private_approval(parent: Any, service: Any, workspace: str, row: Any) -
         return server
 
     def open_stream() -> tuple[Any, dict[str, Any]]:
-        server.private_ticket = service.open(workspace, row, confirmed=True)
+        server.private_ticket = (
+            service.open_native(workspace, row, confirmed=True)
+            if native
+            else service.open(workspace, row, confirmed=True)
+        )
         return None, {"guiEpoch": epoch}
 
     return create_window_stream(parent, workspace, "Private sign-in", epoch, factory, open_stream)

@@ -7,7 +7,7 @@ import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from typing import Any
 
-from potbot.api.home_viewer import open_private_approval
+from potbot.api.home_viewer import open_native_owner_approval, open_private_approval
 from potbot.api.native_approvals import Approval, Approvals, Inbox
 
 
@@ -127,7 +127,9 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 and ("tools" if tool else "browser") not in self.inbox.unavailable
             )
             self.approve.setText(
-                "Approve one-time native sign-in"
+                "Approve and open native sign-in"
+                if native and row and row.state == "pending"
+                else "Open native sign-in"
                 if native
                 else "Approve and open private browser"
                 if private and row and row.state == "pending"
@@ -152,7 +154,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     and not standing
                     and (
                         row.state in ("pending", "awaiting_approval")
-                        or private
+                        or (private or native)
                         and row.state == "active"
                     )
                 )
@@ -174,7 +176,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     and row
                     and (
                         row.state in ("pending", "awaiting_approval", "remembered")
-                        or private
+                        or (private or native)
                         and row.state == "active"
                         or native
                         and row.state in ("activating", "active")
@@ -369,7 +371,8 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                     eligible = [
                         r
                         for r in inbox.rows
-                        if r.kind == "browser.private_signin" and r.state == "active"
+                        if r.kind in {"browser.private_signin", "browser.native_owner"}
+                        and r.state == "active"
                     ]
                 if len(eligible) == 1 and self.viewer is None:
                     self.rows.setCurrentIndex(self.rows.findData(eligible[0].id))
@@ -410,7 +413,9 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 return
             private = row.kind == "browser.private_signin"
             native = row.kind == "browser.native_owner"
-            if native and (action == "always" or action == "approve" and row.state != "pending"):
+            if native and (
+                action == "always" or action == "approve" and row.state not in {"pending", "active"}
+            ):
                 return
             if native:
                 decision = (
@@ -420,7 +425,11 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                         else "decline-native-owner"
                     )
                     if action == "decline"
-                    else "approve-opaque-host-scope"
+                    else (
+                        "open-native-owner"
+                        if row.state == "active"
+                        else "approve-opaque-host-scope"
+                    )
                 )
             elif row.kind == "tool.activation":
                 decision = "tool_reject" if action == "decline" else "tool_approve"
@@ -451,7 +460,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 label = (
                     "Approve and open the original private browser"
                     if decision == "signin_approve"
-                    else "Approve one-time owner-only HTTPS host scope"
+                    else "Approve and open the one-time owner-only HTTPS browser"
                     if decision == "approve-opaque-host-scope"
                     else decision.replace("_", " ").replace("-", " ").capitalize()
                 )
@@ -479,10 +488,10 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 self.status.setText("Approval changed; review the refreshed request.")
                 return
             self.warning = ""
-            if decision == "signin_open":
+            if decision in {"signin_open", "open-native-owner"}:
                 self.begin_view(inbox.workspace, row)
             else:
-                if decision == "signin_revoke":
+                if decision in {"signin_revoke", "revoke-native-owner"}:
                     self.end_view("Revoking private approval.")
                 self.status.setText("Recording exact owner decision; no automatic retry.")
                 self.submit(decision, lambda: service.decide(inbox, row, decision, confirmed=True))
@@ -491,7 +500,12 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             if self.viewer is not None:
                 return
             try:
-                self.viewer = open_private_approval(parent, service, workspace, row)
+                open_view = (
+                    open_native_owner_approval
+                    if row.kind == "browser.native_owner"
+                    else open_private_approval
+                )
+                self.viewer = open_view(parent, service, workspace, row)
                 self.viewer_deadline = time.monotonic() + 60
                 self.status.setText(
                     "Opening original private browser in Potbot. Authentication unverified."
@@ -545,7 +559,7 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                         self.warning = "Connection changed; review current state without replay."
                     elif action == "list":
                         self.display(result)
-                    elif action == "signin_approve":
+                    elif action in {"signin_approve", "approve-opaque-host-scope"}:
                         assert self.inbox is not None
                         self.inbox = Inbox(
                             self.inbox.workspace,
@@ -553,10 +567,6 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                             self.inbox.unavailable,
                         )
                         self.begin_view(self.inbox.workspace, result)
-                    elif action == "approve-opaque-host-scope":
-                        self.status.setText(
-                            "Native owner scope approved; authentication remains unverified."
-                        )
                     elif action == "input":
                         self.status.setText(
                             "Input sent. Check the original page before another action."

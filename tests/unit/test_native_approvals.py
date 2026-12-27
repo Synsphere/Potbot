@@ -512,6 +512,14 @@ def test_native_panel_shows_distinct_scope_and_never_opens_legacy_view(monkeypat
         lambda *a: pytest.fail("must not open legacy view"),
     )
 
+    opened = []
+
+    def native_view(parent, service, workspace, selected):
+        opened.append((workspace, selected))
+        raise RuntimeError("synthetic stop after the exact native-viewer request")
+
+    monkeypatch.setattr("potbot.desktop_approvals.open_native_owner_approval", native_view)
+
     def confirm(box):
         assert "accounts.example" in box.text()
         assert "paths and HTTP methods cannot be restricted" in box.text()
@@ -528,11 +536,52 @@ def test_native_panel_shows_distinct_scope_and_never_opens_legacy_view(monkeypat
     assert not calls
     panel.confirm("approve")
     deadline = time.monotonic() + 3
-    while not calls and time.monotonic() < deadline:
+    while not opened and time.monotonic() < deadline:
         panel.tick()
         app.processEvents()
         time.sleep(0.01)
     assert calls == [(observed, row, "approve-opaque-host-scope", True)]
+    assert opened == [(WORK, replace(row, state="active", revision=1))]
     assert panel.viewer is None
     panel.close()
     window.close()
+
+
+def test_exact_native_viewer_ticket_not_agent_ticket():
+    raw = {**native_row(), "state": "active", "revision": 1}
+    reply = {
+        "approvalId": raw["id"],
+        "workspaceId": WORK,
+        "revision": 1,
+        "scopeSha256": raw["scopeSha256"],
+        "wsUrl": f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/native-owner/ws?ticket=" + "a" * 43,
+        "ownerControl": True,
+    }
+    relay = Relay(native_inbox(raw), native_inbox(raw), reply)
+    before = relay.client.inventory()
+    ticket = relay.client.open_native(WORK, before.rows[0], confirmed=True)
+    assert ticket.owner_control and ticket.approval == before.rows[0]
+    assert [body for method, body in relay.calls if method == "POST"] == [
+        {
+            "decision": "open-native-owner",
+            "revision": 1,
+            "scopeSha256": raw["scopeSha256"],
+            "confirm": True,
+        }
+    ]
+
+
+def test_native_viewer_rejects_generic_agent_ticket():
+    raw = {**native_row(), "state": "active", "revision": 1}
+    reply = {
+        "approvalId": raw["id"],
+        "workspaceId": WORK,
+        "revision": 1,
+        "scopeSha256": raw["scopeSha256"],
+        "wsUrl": f"ws://127.0.0.1:{XPRA_PORT}/v1/xpra/agent/ws?ticket=" + "a" * 43,
+        "ownerControl": True,
+    }
+    relay = Relay(native_inbox(raw), native_inbox(raw), reply)
+    before = relay.client.inventory()
+    with pytest.raises(ApplicationError):
+        relay.client.open_native(WORK, before.rows[0], confirmed=True)

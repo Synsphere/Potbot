@@ -28,6 +28,7 @@ from uuid import UUID, uuid4
 
 from potbot.domain.errors import (
     CapabilityUnavailableError,
+    DomainError,
     InvalidInputError,
     ScopeDeniedError,
     StateMismatchError,
@@ -483,6 +484,11 @@ class XpraApplicationSupervisor:
         self._group_ids: set[str] = set()
         self._guard: Any = None
         self._stop = threading.Event()
+        from potbot.tools.native_owner_viewer import NativeOwnerViewerAuthority
+
+        self.native_owner_viewers = NativeOwnerViewerAuthority(
+            self.native_owner_approvals, healthy=self._native_owner_viewer_healthy
+        )
         self._watcher = threading.Thread(
             target=self._watch, name="potbot-xpra-app-watch", daemon=True
         )
@@ -823,6 +829,14 @@ class XpraApplicationSupervisor:
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
         return self.browser_approvals.list()
+
+    def _native_owner_viewer_healthy(self) -> bool:
+        try:
+            if self.operator_attachment is not None:
+                self.operator_attachment.require_healthy()
+            return not self._stop.is_set()
+        except DomainError:
+            return False
 
     def list_native_owner_approvals(self) -> list[dict[str, Any]]:
         if self.operator_attachment is not None:
@@ -2099,6 +2113,7 @@ class XpraApplicationSupervisor:
     def fence_owner(self) -> None:
         """Owner loss invalidates outstanding app/browser effects, even if reaped."""
         self._stop.set()
+        self.native_owner_viewers.shutdown()
         with self._lock:
             for app in self._apps.values():
                 if app.id in self._group_ids:
@@ -2113,6 +2128,7 @@ class XpraApplicationSupervisor:
 
     def shutdown(self) -> None:
         self._stop.set()
+        self.native_owner_viewers.shutdown()
         self._browser_routes.close()
         with self._lock:
             for app in self._apps.values():
