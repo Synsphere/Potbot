@@ -16,6 +16,7 @@ from starlette.websockets import WebSocketDisconnect, WebSocketState
 
 from potbot.domain.errors import DomainError
 from potbot.tools.browser_approval_proof import verify_native_owner_viewer
+from potbot.tools.native_owner_operator_channel import NativeOwnerOperatorClient
 from potbot.tools.native_owner_viewer import NativeOwnerViewerAuthority
 
 _LIMIT = 8 * 1024**2
@@ -24,7 +25,7 @@ _LIMIT = 8 * 1024**2
 def register_native_owner_viewer_routes(
     app: FastAPI,
     *,
-    authority: NativeOwnerViewerAuthority | None,
+    authority: NativeOwnerViewerAuthority | NativeOwnerOperatorClient | None,
     authenticate: Callable[[str | None], None],
     allowed_origins: frozenset[str],
     approval_key: str | None,
@@ -54,6 +55,7 @@ def register_native_owner_viewer_routes(
             or approval_key is None
             or request.query_params
             or not local_origin(request.headers.get("origin"))
+            or not await run_in_threadpool(operator_healthy)
             or not re.fullmatch(r"[a-f0-9]{32}", approval_id)
             or any(
                 len(request.headers.getlist(key)) != 1
@@ -110,6 +112,14 @@ def register_native_owner_viewer_routes(
                 data["revision"],
                 data["scopeSha256"],
                 nonce,
+                **(
+                    {
+                        "issued": int(request.headers["x-potbot-viewer-time"]),
+                        "proof": request.headers["x-potbot-viewer-proof"],
+                    }
+                    if isinstance(authority, NativeOwnerOperatorClient)
+                    else {}
+                ),
             )
         except (TypeError, ValueError, DomainError, OSError, RuntimeError):
             raise HTTPException(409, "Native owner viewer unavailable; do not replay") from None

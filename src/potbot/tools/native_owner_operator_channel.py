@@ -17,17 +17,19 @@ import re
 import secrets
 import select
 import socket
+import stat
 import struct
 import threading
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
-from uuid import UUID
 
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import DomainError, ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_approval_proof import (
+    native_owner_preparation,
     verify_native_owner_approval,
+    verify_native_owner_preparation,
     verify_native_owner_viewer,
 )
 from potbot.tools.native_owner_approvals import NativeOwnerApprovalInbox, NativeOwnerScope
@@ -191,39 +193,11 @@ class NativeOwnerOperatorSession:
             _fields(request, {"op"})
             return self.inbox.list(self.owner), None
         if op == "prepare":
-            _fields(
-                request,
-                {"op", "sessionId", "accountId", "taskSha256", "primaryHost", "hosts", "url"},
+            _fields(request, {"op", "command", "issued", "proof"})
+            verify_native_owner_preparation(
+                self.key, self.owner, request["command"], request["issued"], request["proof"]
             )
-            if (
-                not isinstance(request["sessionId"], str)
-                or not _HEX32.fullmatch(request["sessionId"])
-                or not isinstance(request["accountId"], str)
-                or type(request["hosts"]) is not list
-                or not all(type(x) is str for x in request["hosts"])
-                or not isinstance(request["url"], str)
-                or len(request["url"]) > 2048
-            ):
-                raise ScopeDeniedError("Native owner scope malformed")
-            scope = NativeOwnerScope(
-                self.owner,
-                UUID(hex=request["sessionId"]),
-                UUID(request["accountId"]),
-                request["taskSha256"],
-                request["primaryHost"],
-                tuple(request["hosts"]),
-            )
-            url = request["url"]
-            parsed = urlsplit(url)
-            if (
-                parsed.scheme != "https"
-                or parsed.netloc != scope.primary_host
-                or parsed.query
-                or parsed.fragment
-                or not parsed.path.startswith("/")
-                or any(c.isspace() or ord(c) < 32 or c == "\\" for c in url)
-            ):
-                raise ScopeDeniedError("Native owner target not in exact primary host")
+            scope, url = native_owner_preparation(self.owner, request["command"])
             life = NativeOwnerLifecycle(self.inbox, scope, url, self.factory)
             return self.authority.register(life), None
         if op == "decide":
@@ -332,6 +306,49 @@ class NativeOwnerOperatorClient:
             self.shutdown()
             raise
 
+    @classmethod
+    def connect(cls, path: Path, owner: WorkspaceContext, *, approval_key: str):
+        """Only a root-owned endpoint in a protected /run directory."""
+        if os.name != "posix" or not path.is_absolute() or not path.is_relative_to(Path("/run")):
+            raise ScopeDeniedError("Native owner broker socket outside host runtime")
+        try:
+            if path.resolve(strict=True) != path:
+                raise ScopeDeniedError("Native owner broker endpoint redirected")
+            for parent in path.parents:
+                info = parent.lstat()
+                if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+                    raise ScopeDeniedError("Native owner broker directory custody denied")
+            info = path.lstat()
+            if (
+                not stat.S_ISSOCK(info.st_mode)
+                or info.st_uid != 0
+                or stat.S_IMODE(info.st_mode) != 0o660
+            ):
+                raise ScopeDeniedError("Native owner broker socket custody denied")
+            channel = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+            try:
+                channel.settimeout(5)
+                channel.connect(str(path))
+                return cls(channel, owner, approval_key=approval_key)
+            except BaseException:
+                channel.close()
+                raise
+        except OSError:
+            raise ScopeDeniedError("Native owner broker unavailable") from None
+
+    def healthy(self) -> bool:
+        with self.state_lock:
+            if self.closed:
+                return False
+            try:
+                watch = select.poll()
+                watch.register(
+                    self.channel, select.POLLHUP | select.POLLERR | getattr(select, "POLLRDHUP", 0)
+                )
+                return not watch.poll(0)
+            except (OSError, ValueError):
+                return False
+
     def call(self, request: dict, *, fd: bool = False):
         with self.lock:
             if self.closed:
@@ -359,20 +376,21 @@ class NativeOwnerOperatorClient:
     def list(self) -> list[dict]:
         return self.call({"op": "list"})[0]
 
-    def prepare(self, scope: NativeOwnerScope, url: str) -> dict:
+    def prepare(self, scope: NativeOwnerScope, url: str, *, issued: int, proof: str) -> dict:
         if scope.actor != self.owner:
             raise ScopeDeniedError("Native owner scope mismatch")
-        return self.call(
-            {
-                "op": "prepare",
-                "sessionId": scope.session.hex,
-                "accountId": str(scope.account),
-                "taskSha256": scope.task_sha256,
-                "primaryHost": scope.primary_host,
-                "hosts": list(scope.hosts),
-                "url": url,
-            }
-        )[0]
+        command = {
+            "confirm": True,
+            "workspaceId": str(self.owner.workspace_id),
+            "principalId": str(self.owner.principal_id),
+            "sessionId": scope.session.hex,
+            "accountId": str(scope.account),
+            "taskSha256": scope.task_sha256,
+            "primaryHost": scope.primary_host,
+            "hosts": list(scope.hosts),
+            "url": url,
+        }
+        return self.call({"op": "prepare", "command": command, "issued": issued, "proof": proof})[0]
 
     def decide(
         self, identifier: str, revision: int, digest: str, decision: str, *, issued: int, proof: str

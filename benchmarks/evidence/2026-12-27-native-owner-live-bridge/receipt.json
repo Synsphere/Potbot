@@ -1,0 +1,19 @@
+{
+  "cross_uid_controller": true,
+  "protected_socket_connected": true,
+  "actual_http_setup_approval_viewer_relay": true,
+  "setup_proof_origin_and_replay_denied": true,
+  "root_forged_prepare_proof_denied": true,
+  "distinct_owner_proof_denied": true,
+  "ticket_replay_denied": true,
+  "descriptor_raw_bytes_verified": true,
+  "explicit_release_verified": true,
+  "controller_disconnect_tested": true,
+  "two_scoped_runtimes_retired": true,
+  "root_listener_preserved_existing_endpoint": true,
+  "private_policy_custody_enforced": true,
+  "root_pin_ledger_read_only": true,
+  "controller_scope_cleared": true,
+  "external_requests": 0,
+  "production_qualified": false
+}

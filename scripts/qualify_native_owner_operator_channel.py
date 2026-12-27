@@ -19,7 +19,11 @@ from uuid import UUID, uuid4
 
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError
-from potbot.tools.browser_approval_proof import sign_native_owner_approval, sign_native_owner_viewer
+from potbot.tools.browser_approval_proof import (
+    sign_native_owner_approval,
+    sign_native_owner_preparation,
+    sign_native_owner_viewer,
+)
 from potbot.tools.native_owner_approvals import NativeOwnerScope
 from potbot.tools.native_owner_operator_channel import (
     NativeOwnerOperatorClient,
@@ -29,15 +33,33 @@ from potbot.tools.native_owner_operator_channel import (
 
 def client_main(socket_path: Path, workspace: str, principal: str, key: str) -> None:
     owner = WorkspaceContext(UUID(workspace), UUID(principal))
-    channel = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
-    channel.connect(str(socket_path))
-    client = NativeOwnerOperatorClient(channel, owner, approval_key=key)
+    client = NativeOwnerOperatorClient.connect(socket_path, owner, approval_key=key)
+    assert client.healthy()
 
     def one():
         scope = NativeOwnerScope(
             owner, uuid4(), uuid4(), "a" * 64, "fixture.example", ("fixture.example",)
         )
-        pending = client.prepare(scope, "https://fixture.example/")
+        command = {
+            "confirm": True,
+            "workspaceId": workspace,
+            "principalId": principal,
+            "sessionId": scope.session.hex,
+            "accountId": str(scope.account),
+            "taskSha256": scope.task_sha256,
+            "primaryHost": scope.primary_host,
+            "hosts": list(scope.hosts),
+            "url": "https://fixture.example/",
+        }
+        issued = int(time.time())
+        proof = sign_native_owner_preparation(key, owner, command, issued)
+        try:
+            client.prepare(scope, "https://fixture.example/", issued=issued, proof="f" * 64)
+        except ScopeDeniedError:
+            pass
+        else:
+            raise AssertionError("forged preparation proof accepted by root")
+        pending = client.prepare(scope, "https://fixture.example/", issued=issued, proof=proof)
         assert pending["state"] == "pending" and client.list() == [pending]
         now = int(time.time())
         bad = "b" * 64
@@ -107,9 +129,131 @@ def client_main(socket_path: Path, workspace: str, principal: str, key: str) -> 
         assert client.still_live(viewer)
         return viewer
 
-    v = one()
-    client.release(v)
-    assert not client.still_live(v)
+    # Real production ASGI bridge and real remote controller client, with
+    # an inert scoped root runtime; no credential or external website.
+    sys.path.append("/usr/lib/python3/dist-packages")
+    from fastapi.testclient import TestClient
+
+    from potbot.tools.x11_workspace_server import create_app
+    from potbot.tools.xpra_app_sessions import XpraApplicationSupervisor
+
+    class Server:
+        workspace_id = owner.workspace_id
+        readonly_mode = True
+
+        def environment(self):
+            return {}
+
+    class Apps:
+        principal_id = owner.principal_id
+        operator_attachment = None
+        _stop = threading.Event()
+        native_owner_operator = client
+        native_owner_viewers = client
+        list_native_owner_approvals = XpraApplicationSupervisor.list_native_owner_approvals
+        decide_native_owner_approval = XpraApplicationSupervisor.decide_native_owner_approval
+        prepare_native_owner_approval = XpraApplicationSupervisor.prepare_native_owner_approval
+
+    def authorize_setup(value):
+        if value != "fixture-setup":
+            raise ScopeDeniedError("fixture setup denied")
+
+    token = "t" * 44
+    origin = "http://127.0.0.1:3100"
+    http = TestClient(
+        create_app(
+            Server(),
+            token,
+            (origin, "https://remote.invalid"),
+            Apps(),
+            home_browser_authorize=authorize_setup,
+            browser_approval_key=key,
+        )
+    )
+    header = {"Authorization": "Bearer " + token, "Origin": origin}
+    base = "/v1/xpra/native-owner-approvals"
+    body = {
+        "confirm": True,
+        "workspaceId": workspace,
+        "principalId": principal,
+        "sessionId": uuid4().hex,
+        "accountId": str(uuid4()),
+        "taskSha256": "a" * 64,
+        "primaryHost": "fixture.example",
+        "hosts": ["fixture.example"],
+        "url": "https://fixture.example/",
+    }
+    prep_issued = int(time.time())
+    prep_proof = sign_native_owner_preparation(key, owner, body, prep_issued)
+    setup = {
+        **header,
+        "X-Potbot-Approval-Time": str(prep_issued),
+        "X-Potbot-Approval-Proof": prep_proof,
+    }
+    assert http.post(base + "/prepare", headers=header, json=body).status_code == 403
+    assert (
+        http.post(
+            base + "/prepare", headers={**setup, "Origin": "https://remote.invalid"}, json=body
+        ).status_code
+        == 403
+    )
+    assert (
+        http.post(base + "/prepare", headers=setup, json={**body, "confirm": False}).status_code
+        == 403
+    )
+    assert http.get(base, headers=header).json()["items"] == []
+    response = http.post(base + "/prepare", headers=setup, json=body)
+    assert response.status_code == 200, response.status_code
+    row = response.json()["result"]
+    assert row["state"] == "pending"
+    assert http.post(base + "/prepare", headers=setup, json=body).status_code == 409
+    assert http.get(base, headers=header).json()["items"] == [row]
+    issued = int(time.time())
+    decision = "approve-opaque-host-scope"
+    decision_body = {
+        "revision": row["revision"],
+        "scopeSha256": row["scopeSha256"],
+        "decision": decision,
+        "confirm": True,
+    }
+    proof = sign_native_owner_approval(
+        key, owner, row["id"], row["revision"], row["scopeSha256"], decision, issued
+    )
+    ph = {**header, "X-Potbot-Approval-Time": str(issued), "X-Potbot-Approval-Proof": proof}
+    assert http.post(base + "/" + row["id"], headers=header, json=decision_body).status_code == 403
+    approved = http.post(base + "/" + row["id"], headers=ph, json=decision_body)
+    assert approved.status_code == 200, approved.status_code
+    active = approved.json()["result"]
+    nonce = uuid4().hex
+    issued = int(time.time())
+    proof = sign_native_owner_viewer(
+        key, owner, active["id"], active["revision"], active["scopeSha256"], nonce, issued
+    )
+    vh = {
+        **header,
+        "X-Potbot-Viewer-Time": str(issued),
+        "X-Potbot-Viewer-Nonce": nonce,
+        "X-Potbot-Viewer-Proof": proof,
+    }
+    viewer_body = {
+        "decision": "open-native-owner",
+        "revision": active["revision"],
+        "scopeSha256": active["scopeSha256"],
+        "confirm": True,
+    }
+    viewer_path = "/v1/xpra/native-owner-viewers/" + active["id"]
+    issued_ticket = http.post(viewer_path, headers=vh, json=viewer_body)
+    assert issued_ticket.status_code == 200, issued_ticket.status_code
+    assert http.post(viewer_path, headers=vh, json=viewer_body).status_code == 409
+    with http.websocket_connect(
+        "/v1/xpra/native-owner/ws?ticket=" + issued_ticket.json()["ticket"],
+        headers={"Origin": origin},
+        subprotocols=["binary"],
+    ) as ws:
+        ws.send_bytes(b"fixture")
+        assert ws.receive_bytes() == b"erutxif"
+    assert http.get(base, headers=header).json()["items"] == []
+    http.close()
     v = one()
     assert client.still_live(v)
     # Abrupt persistent control close must fence active approval/FD even without release.
@@ -118,6 +262,10 @@ def client_main(socket_path: Path, workspace: str, principal: str, key: str) -> 
         json.dumps(
             {
                 "cross_uid_controller": os.geteuid() != 0,
+                "protected_socket_connected": True,
+                "actual_http_setup_approval_viewer_relay": True,
+                "setup_proof_origin_and_replay_denied": True,
+                "root_forged_prepare_proof_denied": True,
                 "distinct_owner_proof_denied": True,
                 "ticket_replay_denied": True,
                 "descriptor_raw_bytes_verified": True,
@@ -195,11 +343,58 @@ def main() -> int:
     os.chown(fixture, 0, identity.pw_gid)
     fixture.chmod(0o750)
     path = fixture / "controller.sock"
-    server = socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
-    server.bind(str(path))
-    os.chown(path, 0, identity.pw_gid)
-    path.chmod(0o660)
-    server.listen(1)
+    # Exercise the real host listener custody and read-only pin ledger.
+    from potbot.tools.native_owner_broker_service import (
+        _private_file,
+        _RootReadOnlyLedger,
+        root_listener,
+    )
+    from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
+
+    path.write_text("fixture-sentinel")
+    try:
+        with root_listener(path, identity.pw_gid):
+            raise AssertionError("existing endpoint was replaced")
+    except OSError:
+        assert path.read_text() == "fixture-sentinel"
+    path.unlink()
+    private = fixture / "private"
+    private.mkdir(mode=0o700)
+    home = fixture / "home"
+    home.mkdir(mode=0o700)
+    ledger_path = private / "pin.sqlite"
+    original = WorkspaceLeaseLedger(ledger_path, workspace_home=home)
+    assert original.image_status(owner.workspace_id) is None
+    readonly = _RootReadOnlyLedger(ledger_path, workspace_home=home)
+    assert readonly.image_status(owner.workspace_id) is None
+    import sqlite3
+
+    try:
+        with readonly._connect() as db:
+            db.execute("CREATE TABLE forbidden (x INTEGER)")
+    except sqlite3.OperationalError:
+        pass
+    else:
+        raise AssertionError("host ledger writable")
+    policy = private / "fixture-policy.json"
+    policy.write_text("{}")
+    policy.chmod(0o644)
+    try:
+        _private_file(policy, 1024)
+    except ScopeDeniedError:
+        pass
+    else:
+        raise AssertionError("public policy was accepted")
+    policy.chmod(0o600)
+    assert _private_file(policy, 1024) == b"{}"
+    # Clean the exact fixture files, not any live ledger.
+    policy.unlink()
+    for target in (ledger_path, Path(str(ledger_path) + "-wal"), Path(str(ledger_path) + "-shm")):
+        target.unlink(missing_ok=True)
+    private.rmdir()
+    home.rmdir()
+    listener_context = root_listener(path, identity.pw_gid)
+    server = listener_context.__enter__()
     server.settimeout(10)
     # The script and synthetic imports are already in the world-readable staged source;
     # explicit PYTHONPATH is for test-only subprocess, no live credential or app used.
@@ -253,6 +448,9 @@ def main() -> int:
                 {
                     **receipt,
                     "two_scoped_runtimes_retired": True,
+                    "root_listener_preserved_existing_endpoint": True,
+                    "private_policy_custody_enforced": True,
+                    "root_pin_ledger_read_only": True,
                     "controller_scope_cleared": True,
                     "external_requests": 0,
                     "production_qualified": False,
@@ -264,8 +462,8 @@ def main() -> int:
         if run.poll() is None:
             run.terminate()
             run.wait(timeout=5)
-        server.close()
-        path.unlink(missing_ok=True)
+        listener_context.__exit__(None, None, None)
+        assert not path.exists()
         fixture.rmdir()
     return 0
 

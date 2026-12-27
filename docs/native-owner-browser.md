@@ -462,3 +462,36 @@ acceptance is independently recorded above. This patch neither starts a
 production broker nor grants live qualification. Remaining work is the
 root-owned service bootstrap, live-controller connection and native
 preparation path.
+
+
+## Host broker service and native preparation bridge
+
+The host-only broker entry point is
+`python -I -m potbot.tools.native_owner_broker_service --host-policy <root-private-policy>`,
+run only from a trusted root-owned installation. It requires a separately
+provisioned exact root-owned private image pin ledger and qualification; it
+does not generate credentials or qualify a runtime. The controller is
+unprivileged, authenticates to a root-owned group-limited socket under
+`/run`, and opts in through the private Xpra application policy
+`nativeOwnerOperator: {"socket": "<exact host socket>"}`. The broker does
+not replace existing sockets or silently reconnect after uncertain cleanup.
+
+The local preparation BFF requests a short-lived proof of the complete
+owner, workspace, session, account, exact HTTPS URL and opaque host scope.
+The setup credential remains with the trusted host API; the Linux bridge
+and broker independently verify the preparation proof. Preparation alone
+does not launch or authorize access. The existing separate exact approval
+and one-use viewer proofs remain required.
+
+The actual Linux HTTP preparation, approval, binary WebSocket and
+SCM_RIGHTS relay passed across the root/non-root boundary using an inert
+synthetic runtime; forged preparation proof, wrong origin, replay, insecure
+policy file and writable pin ledger were denied. Both scoped runtimes
+retired; no external requests were made. See [verified receipts](../benchmarks/evidence/2026-12-27-native-owner-live-bridge/index.json).
+175 focused Windows regressions passed (two Linux-specific skips) and four
+Node BFF tests passed. This changes the qualification recipe fingerprint;
+the prior signed Chromium candidate must be requalified against the new
+recipe before host registration. No production listener or live policy has
+been enabled. Remaining: repeat concrete signed Chromium acceptance with
+this exact bridge, then provision the trusted host service and connect the
+native desktop preparation/notification workflow.

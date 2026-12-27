@@ -256,3 +256,108 @@ def verify_native_owner_viewer(
     )
     if not hmac.compare_digest(expected, proof):
         raise ScopeDeniedError("Native owner viewer proof does not match")
+
+
+def native_owner_preparation(actor: WorkspaceContext, command: dict):
+    """Validate the exact owner, session, requested scope and initial HTTPS path."""
+    from urllib.parse import urlsplit
+
+    from potbot.tools.native_owner_approvals import NativeOwnerScope
+
+    if (
+        not isinstance(actor, WorkspaceContext)
+        or type(command) is not dict
+        or set(command)
+        != {
+            "confirm",
+            "workspaceId",
+            "principalId",
+            "sessionId",
+            "accountId",
+            "taskSha256",
+            "primaryHost",
+            "hosts",
+            "url",
+        }
+        or command["confirm"] is not True
+        or command["workspaceId"] != str(actor.workspace_id)
+        or command["principalId"] != str(actor.principal_id)
+        or type(command["sessionId"]) is not str
+        or not re.fullmatch(r"[a-f0-9]{32}", command["sessionId"])
+        or type(command["accountId"]) is not str
+        or type(command["hosts"]) is not list
+        or not all(type(x) is str for x in command["hosts"])
+        or type(command["url"]) is not str
+        or len(command["url"]) > 2048
+    ):
+        raise ScopeDeniedError("Native owner preparation binding invalid")
+    try:
+        account = UUID(command["accountId"])
+        if str(account) != command["accountId"]:
+            raise ValueError()
+        scope = NativeOwnerScope(
+            actor,
+            UUID(hex=command["sessionId"]),
+            account,
+            command["taskSha256"],
+            command["primaryHost"],
+            tuple(command["hosts"]),
+        )
+        url = command["url"]
+        parsed = urlsplit(url)
+        if (
+            parsed.scheme != "https"
+            or parsed.netloc != scope.primary_host
+            or parsed.query
+            or parsed.fragment
+            or not parsed.path.startswith("/")
+            or any(c.isspace() or ord(c) < 32 or c == "\\" for c in url)
+        ):
+            raise ValueError()
+    except (ValueError, TypeError):
+        raise ScopeDeniedError("Native owner preparation target invalid") from None
+    return scope, url
+
+
+def sign_native_owner_preparation(
+    key: str | None, actor: WorkspaceContext, command: dict, issued: int
+) -> str:
+    from potbot.domain.serialization import canonical_json
+
+    scope, _ = native_owner_preparation(actor, command)
+    if (
+        not isinstance(key, str)
+        or not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", key)
+        or type(issued) is not int
+        or not 0 <= issued <= 2**53 - 1
+    ):
+        raise ScopeDeniedError("Native owner preparation signing unavailable")
+    payload = canonical_json(command).encode("utf8")
+    if len(payload) > 4096:
+        raise ScopeDeniedError("Native owner preparation too large")
+    digest = hashlib.sha256(payload).hexdigest()
+    message = f"potbot-native-owner-prepare/v1|{actor.workspace_id}|{actor.principal_id}|{scope.session.hex}|{digest}|{issued}".encode(
+        "ascii"
+    )
+    return hmac.new(key.encode("ascii"), message, hashlib.sha256).hexdigest()
+
+
+def verify_native_owner_preparation(
+    key: str | None,
+    actor: WorkspaceContext,
+    command: dict,
+    issued: int,
+    proof: str,
+    *,
+    now: int | None = None,
+) -> None:
+    current = int(time.time()) if now is None else now
+    if (
+        type(issued) is not int
+        or not current - 30 <= issued <= current + 3
+        or type(proof) is not str
+        or not re.fullmatch(r"[a-f0-9]{64}", proof)
+    ):
+        raise ScopeDeniedError("Native owner preparation proof expired or malformed")
+    if not hmac.compare_digest(sign_native_owner_preparation(key, actor, command, issued), proof):
+        raise ScopeDeniedError("Native owner preparation proof does not match")

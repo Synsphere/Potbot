@@ -1,0 +1,26 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "host_policy_enabled": false,
+  "root_runtime": "inert synthetic process and socketpair",
+  "actual_cross_uid_http_to_root": true,
+  "python_passed": 175,
+  "python_skipped": 2,
+  "node_passed": 4,
+  "source_sha256": {
+    "src/potbot/tools/native_owner_broker_service.py": "c83a69ffaa0e6a57b7cbde9a2880b408973f5ceabee210995b806cbfbcae99a4",
+    "src/potbot/tools/native_owner_operator_channel.py": "898df1c9c4772cce39d0d5f1757c9666d55bc1df9d8866b808d52059a82ab929",
+    "src/potbot/tools/native_owner_runtime_plan.py": "af1d7ad2e31dee818f0924f296e204379f40e3d550ad1e1987442a115644b81c",
+    "src/potbot/tools/native_owner_viewer_routes.py": "f800c311fc79ddde7e906ae525bdb255113436d91322fcb098b3a096008c99d8",
+    "src/potbot/tools/browser_approval_proof.py": "486ca502d99db65c750e01da3612c156aeaa5ea5ca59e5f0d0225c83393f5d37",
+    "src/potbot/tools/xpra_app_sessions.py": "c66018c13ee677d49d87dae8159422a242b2b6b2a3a32905cbdb6cdc52b88987",
+    "src/potbot/tools/x11_workspace_server.py": "28f5af3833bb4372cf416be3f2d038e8cd7fb4498c921de42da8dbb86c6c5c99",
+    "src/potbot/api/ui_api_setup.py": "2fe91d51c5d1c4142634931dcf33e59cbeb72d7f09a68b0e633ab05ae9510d2a",
+    "scripts/qualify_native_owner_operator_channel.py": "de921ad39e6391e1e96bea47395e2127917e1b4ecfd322027bdd0f0cf52568d6",
+    "frontend/src/lib/server/native-owner-prepare.ts": "cdd0412fc0b81fa37d33334e5288135025311818b29c928f03733d4d2f14498f",
+    "frontend/tests/native-owner-prepare.test.mjs": "af15a8ef7201bb116498ab68e1e87286bc76a7e62b2a3c9d09da4f890830de0d",
+    "frontend/src/app/api/ui/approvals/prepare-native-owner/route.ts": "d3eafaa6291ff7c5ae29097872dc47460f105df23414f56f14348858be504394",
+    "tests/unit/test_native_owner_approval_proof.py": "e95aab44a8db285cc7316782dc2e4cae3bfc663f1f4f866aca0e352f0cb05c92"
+  },
+  "receipt_sha256": "d0a3b1f6e6fdeec6ffe2203e665c125f35ade96f05d580512f8efe9ae3c382aa"
+}

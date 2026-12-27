@@ -452,6 +452,28 @@ def register_api_setup_routes(
             {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
         )
 
+    @app.post("/v1/ui/setup/native-owner-prepare-proof")
+    async def native_owner_prepare_proof(request: Request) -> JSONResponse:
+        from potbot.tools.browser_approval_proof import (
+            APPROVAL_KEY_ENV,
+            sign_native_owner_preparation,
+        )
+
+        if any(
+            len(request.headers.getlist(name)) != 1
+            for name in ("authorization", "origin", "x-potbot-setup-token", "content-type")
+        ):
+            raise ScopeDeniedError("Explicit native owner setup required")
+        identity = actor(request, mutating=True)
+        body = await _document(request, max_bytes=4096)
+        issued = int(time.time())
+        proof = sign_native_owner_preparation(
+            os.environ.get(APPROVAL_KEY_ENV), identity, body, issued
+        )
+        return response(
+            {"workspaceId": str(identity.workspace_id), "issued": issued, "proof": proof}
+        )
+
     @app.post("/v1/ui/setup/native-owner-approval-proof")
     async def native_owner_approval_proof(request: Request) -> JSONResponse:
         from potbot.tools.browser_approval_proof import APPROVAL_KEY_ENV, sign_native_owner_approval

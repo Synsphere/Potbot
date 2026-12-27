@@ -74,3 +74,48 @@ def test_native_setup_proof_requires_explicit_scope_and_operator(monkeypatch):
     )
     old = client.post("/v1/ui/setup/browser-approval-proof", json=body, headers=headers())
     assert old.status_code == 403
+
+
+def test_native_owner_prepare_proof_binds_exact_owner_scope_and_target():
+    from uuid import uuid4
+
+    import pytest
+
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.domain.errors import DomainError
+    from potbot.tools.browser_approval_proof import (
+        sign_native_owner_preparation,
+        verify_native_owner_preparation,
+    )
+
+    actor = WorkspaceContext(uuid4(), uuid4())
+    key = "a" * 48
+    body = {
+        "confirm": True,
+        "workspaceId": str(actor.workspace_id),
+        "principalId": str(actor.principal_id),
+        "sessionId": uuid4().hex,
+        "accountId": str(uuid4()),
+        "taskSha256": "f" * 64,
+        "primaryHost": "fixture.example",
+        "hosts": ["fixture.example"],
+        "url": "https://fixture.example/login",
+    }
+    proof = sign_native_owner_preparation(key, actor, body, 100)
+    verify_native_owner_preparation(
+        key, actor, dict(reversed(list(body.items()))), 100, proof, now=100
+    )
+    for changed in (
+        {"confirm": False},
+        {"principalId": str(uuid4())},
+        {"accountId": str(uuid4())},
+        {"sessionId": uuid4().hex},
+        {"url": "https://fixture.example/other"},
+        {"url": "https://fixture.example/login?token=fixture"},
+        {"url": "https://other.example/login"},
+        {"hosts": ["fixture.example", "other.example"]},
+    ):
+        with pytest.raises(DomainError):
+            verify_native_owner_preparation(key, actor, {**body, **changed}, 100, proof, now=100)
+    with pytest.raises(DomainError):
+        verify_native_owner_preparation(key, actor, body, 100, proof, now=131)

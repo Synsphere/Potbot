@@ -598,6 +598,71 @@ def create_app(
             headers={"Cache-Control": "private, no-store"},
         )
 
+    @app.post("/v1/xpra/native-owner-approvals/prepare")
+    async def native_owner_prepare(
+        request: Request, authorization: str | None = Header(default=None)
+    ) -> JSONResponse:
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.tools.browser_approval_proof import (
+            native_owner_preparation,
+            verify_native_owner_preparation,
+        )
+
+        await run_in_threadpool(authenticate, authorization)
+        if (
+            apps is None
+            or browser_approval_key is None
+            or request.query_params
+            or request.headers.get("origin") not in allowed_origins
+            or not re.fullmatch(
+                r"http://(?:localhost|127\.0\.0\.1):[0-9]{1,5}", request.headers.get("origin", "")
+            )
+            or any(
+                len(request.headers.getlist(k)) != 1
+                for k in (
+                    "authorization",
+                    "origin",
+                    "x-potbot-approval-time",
+                    "x-potbot-approval-proof",
+                    "content-type",
+                )
+            )
+            or request.headers.get("content-type", "").split(";")[0].strip() != "application/json"
+        ):
+            raise HTTPException(403, "Explicit native owner setup proof required")
+        body = bytearray()
+        async for chunk in request.stream():
+            body.extend(chunk)
+            if len(body) > 4096:
+                raise HTTPException(413, "Native owner setup too large")
+
+        def unique(pairs):
+            if len(dict(pairs)) != len(pairs):
+                raise ValueError()
+            return dict(pairs)
+
+        try:
+            row = json.loads(body, object_pairs_hook=unique)
+            actor = WorkspaceContext(server.workspace_id, apps.principal_id)
+            issued = int(request.headers["x-potbot-approval-time"])
+            proof = request.headers["x-potbot-approval-proof"]
+            verify_native_owner_preparation(browser_approval_key, actor, row, issued, proof)
+            scope, url = native_owner_preparation(actor, row)
+        except (ValueError, TypeError, KeyError, DomainError):
+            raise HTTPException(403, "Native owner preparation proof invalid") from None
+        try:
+            result = await asyncio.to_thread(
+                apps.prepare_native_owner_approval, scope, url, issued=issued, proof=proof
+            )
+        except (ValueError, TypeError, KeyError, OSError, RuntimeError, DomainError):
+            raise HTTPException(
+                409, "Native owner preparation rejected or indeterminate; do not replay"
+            ) from None
+        return JSONResponse(
+            {"workspaceId": str(server.workspace_id), "result": result},
+            headers={"Cache-Control": "private, no-store"},
+        )
+
     @app.post("/v1/xpra/native-owner-approvals/{approval_id}")
     async def native_owner_approval_decide(
         approval_id: str, request: Request, authorization: str | None = Header(default=None)
@@ -664,6 +729,8 @@ def create_app(
                 data["revision"],
                 data["scopeSha256"],
                 data["decision"],
+                issued=int(request.headers["x-potbot-approval-time"]),
+                proof=request.headers["x-potbot-approval-proof"],
             )
         except (ValueError, TypeError, RuntimeError, OSError, DomainError):
             raise HTTPException(

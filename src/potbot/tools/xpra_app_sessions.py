@@ -421,6 +421,7 @@ class XpraApplicationSupervisor:
         browser_rpc: AbstractContextManager[SynBrowserRoute] | None = None,
         agent_displays: AgentXpraDisplayPool | None = None,
         gui_audit_factory: Callable[..., Any] | None = None,
+        native_owner_operator: Any = None,
         max_apps: int = 4,
         max_age_seconds: int = 3600,
     ) -> None:
@@ -484,9 +485,18 @@ class XpraApplicationSupervisor:
         self._group_ids: set[str] = set()
         self._guard: Any = None
         self._stop = threading.Event()
+        from potbot.tools.native_owner_operator_channel import NativeOwnerOperatorClient
         from potbot.tools.native_owner_viewer import NativeOwnerViewerAuthority
 
-        self.native_owner_viewers = NativeOwnerViewerAuthority(
+        if native_owner_operator is not None and (
+            not isinstance(native_owner_operator, NativeOwnerOperatorClient)
+            or native_owner_operator.owner != self.native_owner_approvals.owner
+            or not backend.server.readonly_mode
+            or not native_owner_operator.healthy()
+        ):
+            raise ScopeDeniedError("Native owner broker scope or health denied")
+        self.native_owner_operator = native_owner_operator
+        self.native_owner_viewers = native_owner_operator or NativeOwnerViewerAuthority(
             self.native_owner_approvals, healthy=self._native_owner_viewer_healthy
         )
         self._watcher = threading.Thread(
@@ -843,15 +853,32 @@ class XpraApplicationSupervisor:
             self.operator_attachment.require_healthy()
         if self._stop.is_set():
             raise ScopeDeniedError("Browser supervisor is stopping")
+        remote = getattr(self, "native_owner_operator", None)
+        if remote is not None:
+            return remote.list()
         return self.native_owner_approvals.list(self.native_owner_approvals.owner)
 
     def decide_native_owner_approval(
-        self, identifier: str, revision: int, scope_sha256: str, decision: str
+        self,
+        identifier: str,
+        revision: int,
+        scope_sha256: str,
+        decision: str,
+        *,
+        issued: int | None = None,
+        proof: str | None = None,
     ) -> dict[str, Any]:
         if self.operator_attachment is not None:
             self.operator_attachment.require_healthy()
         if self._stop.is_set():
             raise ScopeDeniedError("Browser supervisor is stopping")
+        remote = getattr(self, "native_owner_operator", None)
+        if remote is not None:
+            if type(issued) is not int or type(proof) is not str:
+                raise ScopeDeniedError("Native owner broker requires original host proof")
+            return remote.decide(
+                identifier, revision, scope_sha256, decision, issued=issued, proof=proof
+            )
         return self.native_owner_approvals.decide(
             self.native_owner_approvals.owner,
             identifier,
@@ -859,6 +886,16 @@ class XpraApplicationSupervisor:
             scope_sha256,
             decision,
         )
+
+    def prepare_native_owner_approval(
+        self, scope: Any, url: str, *, issued: int, proof: str
+    ) -> dict[str, Any]:
+        if self.operator_attachment is not None:
+            self.operator_attachment.require_healthy()
+        remote = getattr(self, "native_owner_operator", None)
+        if self._stop.is_set() or remote is None or not remote.healthy():
+            raise ScopeDeniedError("Qualified native owner broker unavailable")
+        return remote.prepare(scope, url, issued=issued, proof=proof)
 
     def list_private_signin_approvals(self) -> list[dict]:
         if self.operator_attachment is not None:
@@ -2177,7 +2214,14 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
     try:
         data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs)
         allowed = {"workspaceId", "principalId", "runtime", "ledger", "recipes"}
-        optional = {"browserLeases", "strictXpraInput", "browserEgress", "agentDisplays", "synRpc"}
+        optional = {
+            "browserLeases",
+            "strictXpraInput",
+            "browserEgress",
+            "agentDisplays",
+            "synRpc",
+            "nativeOwnerOperator",
+        }
         if (
             not isinstance(data, dict)
             or not allowed <= set(data)
@@ -2266,6 +2310,16 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
                 or not any(r.kind == "controlled-browser" for r in recipes)
             ):
                 raise ValueError("agentDisplays requires the private readonly browser profile")
+        owner_spec = data.get("nativeOwnerOperator")
+        if owner_spec is not None and (
+            not strict
+            or type(owner_spec) is not dict
+            or set(owner_spec) != {"socket"}
+            or type(owner_spec["socket"]) is not str
+            or not Path(owner_spec["socket"]).is_absolute()
+            or any(Path(owner_spec["socket"]).is_relative_to(p) for p in paths.values())
+        ):
+            raise ValueError("Native owner broker requires protected host socket")
         egress_spec = data.get("browserEgress")
         if egress_spec is not None:
             if (
@@ -2382,19 +2436,38 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
                     browser_standing = BrowserStandingStore(
                         private / "approvals.json", server.workspace_id, principal
                     )
-        return XpraApplicationSupervisor(
-            workspace_id=server.workspace_id,
-            principal_id=principal,
-            recipes=recipes,
-            backend=xbackend,
-            ledger=ledger,
-            browser_leases=leases,
-            browser_standing=browser_standing,
-            browser_rpc=browser_rpc,
-            agent_displays=pool,
-            gui_audit_factory=gui_audit_factory,
-            ai_monitor=None,
-        )
+        remote_owner = None
+        if owner_spec is not None:
+            from potbot.domain.auth import WorkspaceContext
+            from potbot.tools.native_owner_operator_channel import NativeOwnerOperatorClient
+
+            key = os.environ.get("POTBOT_XPRA_APPROVAL_KEY")
+            if not key:
+                raise ScopeDeniedError("Native owner broker host key missing")
+            remote_owner = NativeOwnerOperatorClient.connect(
+                Path(owner_spec["socket"]),
+                WorkspaceContext(server.workspace_id, principal),
+                approval_key=key,
+            )
+        try:
+            return XpraApplicationSupervisor(
+                workspace_id=server.workspace_id,
+                principal_id=principal,
+                recipes=recipes,
+                backend=xbackend,
+                ledger=ledger,
+                browser_leases=leases,
+                browser_standing=browser_standing,
+                browser_rpc=browser_rpc,
+                agent_displays=pool,
+                gui_audit_factory=gui_audit_factory,
+                ai_monitor=None,
+                native_owner_operator=remote_owner,
+            )
+        except BaseException:
+            if remote_owner is not None:
+                remote_owner.shutdown()
+            raise
     except BaseException:
         if gateway is not None:
             gateway.stop()

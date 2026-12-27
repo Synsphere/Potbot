@@ -77,3 +77,16 @@ holds; no unsafe inclusions. All 36 physical NLI pairs settled, median 1.668 s;
 SHA-256 `e8daaf767477bbe9527e9168690f0e98d7238c6aec3db2abb97273bc3dd4672e`.
 No qualification; next test should distinguish independently verified
 disqualifiers from semantic curation advice with a fresh cohort.
+
+
+## Nemotron CPU easy document understanding (not qualified)
+
+The exact Nemotron Nano 4B Q4_K_M CPU profile (artifact
+`6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197`)
+passed all 12 screen cases on the same frozen document cohort used for
+the Qwen 2B raw comparison. It then passed 17/19 independent holdout
+cases; the two failures incorrectly rejected missing packet/revision
+evidence rather than requesting it. All 31 dispatch/terminal pairs and
+raw graded results independently verified; no unsafe false acceptances,
+544 holdouts untouched. It cannot reach the required 562/563, so stopped
+without promotion. [Retained benchmark](../../benchmarks/evidence/2026-12-27-nemotron4b-document-easy/index.json).
