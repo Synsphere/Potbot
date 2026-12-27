@@ -139,6 +139,17 @@ def recipe_sha256() -> str:
             3,
             4,
         ),
+        "hostBrokerSourceSha256": {
+            name: hashlib.sha256(
+                Path(__file__).with_name(name).read_text(encoding="utf8").encode()
+            ).hexdigest()
+            for name in (
+                "native_owner_cgroup.py",
+                "native_owner_process.py",
+                "native_owner_lifecycle.py",
+                "native_owner_runtime_plan.py",
+            )
+        },
         "seccomp": "private_owner_browser_ipc+private_owner_chromium_nested",
         "residentBytes": PHYSICAL_BYTES,
         "swapBytes": 0,
@@ -155,6 +166,7 @@ def validate_native_owner_evidence(
     expected_sha256: str,
     image_digest: str,
     worker_sha256: str,
+    join_sha256: str,
 ) -> None:
     """Only a host-pinned, exact-image qualification can admit this recipe.
 
@@ -167,7 +179,7 @@ def validate_native_owner_evidence(
         or not 1 <= len(raw) <= 16384
         or not all(
             isinstance(d, str) and _SHA.fullmatch(d)
-            for d in (expected_sha256, image_digest, worker_sha256)
+            for d in (expected_sha256, image_digest, worker_sha256, join_sha256)
         )
         or hashlib.sha256(raw).hexdigest() != expected_sha256
     ):
@@ -181,9 +193,10 @@ def validate_native_owner_evidence(
     try:
         data = json.loads(raw, object_pairs_hook=unique)
         expected = {
-            "schema": "potbot.native-owner-runtime-qualification/v1",
+            "schema": "potbot.native-owner-runtime-qualification/v2",
             "imageDigest": image_digest,
             "workerSha256": worker_sha256,
+            "joinSha256": join_sha256,
             "recipeSha256": recipe_sha256(),
             "signedImageVerified": True,
             "unmodifiedRootfs": True,
@@ -240,6 +253,7 @@ def prepare_native_owner_launch(
     session_id: UUID,
     qualification: Path,
     qualification_sha256: str,
+    join_sha256: str,
     display: int,
     display_root: Path,
     authority: Path,
@@ -281,6 +295,7 @@ def prepare_native_owner_launch(
         expected_sha256=qualification_sha256,
         image_digest=runtime.image_digest,
         worker_sha256=worker_sha,
+        join_sha256=join_sha256,
     )
     guest_roots = tuple(
         p.resolve(strict=True)
@@ -339,6 +354,7 @@ def prepare_native_owner_launch(
                     "session": session_id.hex,
                     "image": runtime.image_digest,
                     "nativeQualification": qualification_sha256,
+                    "join": join_sha256,
                     "recipe": recipe_sha256(),
                     "display": display,
                 },

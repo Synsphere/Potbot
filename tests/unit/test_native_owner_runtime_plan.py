@@ -18,13 +18,15 @@ from potbot.tools.native_owner_runtime_plan import (
 
 IMAGE = "a" * 64
 WORKER = "b" * 64
+JOIN = "d" * 64
 
 
 def evidence():
     return {
-        "schema": "potbot.native-owner-runtime-qualification/v1",
+        "schema": "potbot.native-owner-runtime-qualification/v2",
         "imageDigest": IMAGE,
         "workerSha256": WORKER,
+        "joinSha256": JOIN,
         "recipeSha256": recipe_sha256(),
         "signedImageVerified": True,
         "unmodifiedRootfs": True,
@@ -45,6 +47,7 @@ def verify(data, *, expected=None, image=IMAGE, worker=WORKER):
         expected_sha256=expected or hashlib.sha256(raw).hexdigest(),
         image_digest=image,
         worker_sha256=worker,
+        join_sha256=JOIN,
     )
 
 
@@ -107,6 +110,7 @@ def test_qualification_requires_pinned_exact_recipe_and_signed_image():
 @pytest.mark.parametrize(
     "change",
     [
+        {"joinSha256": "e" * 64},
         {"nativeRendererSandboxVerified": False},
         {"unmodifiedRootfs": False},
         {"metadataOnlyCgroupVerified": False},
@@ -132,4 +136,5 @@ def test_duplicate_key_proof_is_rejected_even_with_matching_hash():
             expected_sha256=hashlib.sha256(raw).hexdigest(),
             image_digest=IMAGE,
             worker_sha256=WORKER,
+            join_sha256=JOIN,
         )

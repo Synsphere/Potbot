@@ -103,6 +103,7 @@ class NativeOwnerLifecycle:
         self._runtime: ScopedNativeOwnerRuntime | None = None
         self._process: Popen[bytes] | None = None
         self._cleanup: bool | None = None
+        self._retirement_attempted = False
         self._watch: threading.Thread | None = None
 
     def request(self) -> dict[str, Any]:
@@ -222,20 +223,29 @@ class NativeOwnerLifecycle:
                 if self._cleanup is None:
                     confirmed = True
                     if self._runtime is not None:
+                        self._retirement_attempted = True
                         try:
                             confirmed = self._runtime.retire() is True
                         except Exception:
                             confirmed = False
                     self._cleanup = confirmed
-                elif self._runtime is not None and self._cleanup is False:
+                elif (
+                    self._runtime is not None
+                    and self._cleanup is False
+                    and not self._retirement_attempted
+                ):
                     # Even when gateway cleanup was uncertain, attempt exact
                     # process/display retirement; do not claim clean settlement.
+                    self._retirement_attempted = True
                     try:
                         self._runtime.retire()
                     except Exception:
                         pass
-                self._runtime = None
-                self._process = None
+                if self._cleanup is True:
+                    self._runtime = None
+                    self._process = None
+                # An indeterminate leaf/display remains attached to the
+                # exact scope for later host reconciliation, never replay.
                 clean = self._cleanup is True
             self._inbox.settle_lifecycle(self._scope, clean=clean)
         if not clean:

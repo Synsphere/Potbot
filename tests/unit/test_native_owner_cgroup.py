@@ -101,3 +101,23 @@ def test_changed_custody_never_kills_or_removes(monkeypatch):
 def test_ordinary_directory_or_windows_never_admitted(tmp_path):
     with pytest.raises(CapabilityUnavailableError):
         group.NativeOwnerCgroup(Path(tmp_path) / "potbot-native-owner")
+
+
+def test_join_claim_is_single_use_and_checks_empty_controls(monkeypatch):
+    values = {
+        "memory.max": b"1000",
+        "memory.swap.max": b"0",
+        "pids.max": b"20",
+        "cgroup.events": b"populated 0",
+        "memory.current": b"0",
+        "memory.peak": b"0",
+        "pids.current": b"0",
+    }
+    lease, writes, removed = synthetic_lease(monkeypatch, values)
+    lease._root = Path("/fixture")
+    lease._join_claimed = False
+    monkeypatch.setattr(lease, "_open", lambda name, flags: 1003)
+    assert lease._claim_join_path() == Path("/fixture/owned-leaf")
+    with pytest.raises(CapabilityUnavailableError):
+        lease._claim_join_path()
+    assert not writes and not removed

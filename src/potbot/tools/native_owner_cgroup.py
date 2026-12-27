@@ -84,6 +84,7 @@ class NativeOwnerCgroup:
             raise _unavailable()
         self._lock = threading.RLock()
         self._closed = False
+        self._join_claimed = False
         self._device = _cgroup2_device()
         self._root = root
         # Require all ancestors through the kernel mount to be root-owned.
@@ -200,6 +201,17 @@ class NativeOwnerCgroup:
                 _number(self._read("memory.peak")),
                 _number(self._read("pids.current")),
             )
+
+    def _claim_join_path(self) -> Path:
+        """One-shot root-only reservation for the exact pinned host helper."""
+        with self._lock:
+            if self._join_claimed or self.snapshot().populated:
+                raise _unavailable()
+            fd = self._open("cgroup.procs", os.O_WRONLY)
+            os.close(fd)
+            self._check()
+            self._join_claimed = True
+            return self._root / self._name
 
     def retire(self, *, dispatch_fenced: bool, timeout: float = 5.0) -> bool:
         """After trusted host dispatch fence/reap, kill only this verified leaf.

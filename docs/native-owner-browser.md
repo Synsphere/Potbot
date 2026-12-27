@@ -270,3 +270,18 @@ unconfirmed retirement never retires the display or releases the fence.
 Unit tests exercise fail-closed parsing, controller limits and retirement with
 synthetic metadata. Real root-custodied cgroup admission, join-before-exec and
 renderer/display isolation must still be qualified on Linux before deployment.
+
+## Native owner join-before-exec adapter
+
+The root-side scoped process adapter binds the independently reserved display
+and the exact workspace/session to the signed launch planner. The installed
+root-owned cgroup join helper is pinned by SHA-256 in qualification evidence;
+the fixed helper joins its fresh, protected leaf before executing the exact
+runtime recipe. The worker receives only the one-shot private startup pipe;
+ordinary browser output is discarded. The lifecycle may issue the launch
+payload only after recursive population is confirmed. A revoked, uncertain or
+failed launch is not replayed. The adapter fences future dispatch, reaps its
+own launch helper, verifies recursive cgroup retirement, then retires the
+exclusive display. Failed cleanup retains the display and resource fence.
+No live runtime factory or browser request endpoint is registered; the real
+exclusive display, root host service and Linux qualification remain pending.
