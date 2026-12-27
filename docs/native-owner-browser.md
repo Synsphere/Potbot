@@ -328,3 +328,33 @@ records an initial stale Xpra session/authority failure and three successful
 fresh display fixtures. A full authenticated owner-viewer handshake and
 production runtime factory remain unregistered; this is not real OAuth
 qualification.
+
+## Qualification-bound runtime factory and active viewer claim
+
+The concrete factory validates the trusted workspace owner, exact live
+workspace image pin, root-custodied nonoverlapping operator directories,
+immutable signed native worker, pinned cgroup join and Xpra binaries, and
+the independent qualification evidence before a request can be registered.
+The v3 qualification schema additionally binds the Xpra executable hash,
+authenticated owner viewer and separate display/browser resource group
+acceptance. A v2 receipt, old fixture, missing image, or missing viewer
+proof fails closed. The recipe fingerprint includes factory and approval
+code; no automatic promotion or self-issued evidence exists.
+
+Resource allocation is lazy: an exclusive reservation is retained by the
+lifecycle before allocation or worker dispatch. The callback checks the
+unchanged active approval through both independent cgroups, display startup,
+browser launch and the worker startup receipt. Failed or indeterminate
+allocation retains the exact scope instead of claiming clean retirement or
+replaying. Viewer access requires an authenticated owner, active approval
+identifier, unchanged scope digest and revision, verified worker startup and
+live gateway/runtime. Only the first viewer connection is admitted; revoke
+closes egress, then fences the viewer before process/display retirement.
+There is still no general agent or public native-owner stream route.
+
+At the 27 December 2026 check, Dragon's installed core image directories
+contained no native-owner worker (17 digest directories checked).
+The source Dockerfile already includes the native worker, but it still
+requires an exact new signed image and acceptance of the actual owner
+viewer relay before enabling live sign-in. Synthetic factory contract
+tests are not production acceptance.

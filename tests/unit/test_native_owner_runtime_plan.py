@@ -19,19 +19,23 @@ from potbot.tools.native_owner_runtime_plan import (
 IMAGE = "a" * 64
 WORKER = "b" * 64
 JOIN = "d" * 64
+XPRA = "f" * 64
 
 
 def evidence():
     return {
-        "schema": "potbot.native-owner-runtime-qualification/v2",
+        "schema": "potbot.native-owner-runtime-qualification/v3",
         "imageDigest": IMAGE,
         "workerSha256": WORKER,
         "joinSha256": JOIN,
+        "xpraSha256": XPRA,
         "recipeSha256": recipe_sha256(),
         "signedImageVerified": True,
         "unmodifiedRootfs": True,
         "nativeRendererSandboxVerified": True,
         "exclusiveOwnerDisplayVerified": True,
+        "authenticatedOwnerViewerVerified": True,
+        "separateDisplayBrowserGroupsVerified": True,
         "metadataOnlyCgroupVerified": True,
         "opaqueTlsVerified": True,
         "noBrowserInstrumentation": True,
@@ -48,6 +52,7 @@ def verify(data, *, expected=None, image=IMAGE, worker=WORKER):
         image_digest=image,
         worker_sha256=worker,
         join_sha256=JOIN,
+        xpra_sha256=XPRA,
     )
 
 
@@ -111,6 +116,10 @@ def test_qualification_requires_pinned_exact_recipe_and_signed_image():
     "change",
     [
         {"joinSha256": "e" * 64},
+        {"xpraSha256": "e" * 64},
+        {"authenticatedOwnerViewerVerified": False},
+        {"separateDisplayBrowserGroupsVerified": False},
+        {"schema": "potbot.native-owner-runtime-qualification/v2"},
         {"nativeRendererSandboxVerified": False},
         {"unmodifiedRootfs": False},
         {"metadataOnlyCgroupVerified": False},
@@ -137,4 +146,5 @@ def test_duplicate_key_proof_is_rejected_even_with_matching_hash():
             image_digest=IMAGE,
             worker_sha256=WORKER,
             join_sha256=JOIN,
+            xpra_sha256=XPRA,
         )

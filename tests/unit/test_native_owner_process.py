@@ -118,6 +118,7 @@ def fixture(monkeypatch):
         qualification=Path("/qual"),
         qualification_sha256="c" * 64,
         join_sha256="b" * 64,
+        xpra_sha256="d" * 64,
     )
     return adapter, group, process, events
 

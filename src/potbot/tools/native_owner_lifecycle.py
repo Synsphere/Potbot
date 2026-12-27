@@ -9,6 +9,7 @@ revokes egress before attempting process/display retirement.
 
 from __future__ import annotations
 
+import socket
 import threading
 import time
 from collections.abc import Callable
@@ -16,6 +17,7 @@ from pathlib import Path
 from subprocess import Popen
 from typing import Any, Protocol
 
+from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.native_owner_approvals import NativeOwnerApprovalInbox, NativeOwnerScope
 from potbot.tools.native_owner_browser import NativeOwnerGrant, native_browser_argv
@@ -31,12 +33,15 @@ class ScopedNativeOwnerRuntime(Protocol):
 
     def start(self, gateway_path: Path, still_approved: Callable[[], bool]) -> Popen[bytes]: ...
     def healthy(self) -> bool: ...
+    def claim_viewer(self, scope: NativeOwnerScope) -> socket.socket: ...
     def retire(self) -> bool: ...
 
 
 class NativeOwnerRuntimeFactory(Protocol):
     def require_qualified(self, scope: NativeOwnerScope) -> None: ...
-    def reserve(self, scope: NativeOwnerScope) -> ScopedNativeOwnerRuntime: ...
+    def reserve(
+        self, scope: NativeOwnerScope, *, still_approved: Callable[[], bool]
+    ) -> ScopedNativeOwnerRuntime: ...
 
 
 class _Gateway(Protocol):
@@ -98,6 +103,7 @@ class NativeOwnerLifecycle:
         self._dispatch = threading.Lock()
         self._stop = threading.Event()
         self._registered = False
+        self._viewer_ready = False
         self._attempted = False
         self._gateway: _Gateway | None = None
         self._runtime: ScopedNativeOwnerRuntime | None = None
@@ -146,7 +152,7 @@ class NativeOwnerLifecycle:
                     gateway.start()
                 if not admitted():
                     raise StateMismatchError("Native owner launch revoked")
-                runtime = self._factory.reserve(self._scope)
+                runtime = self._factory.reserve(self._scope, still_approved=admitted)
                 self._runtime = runtime
                 if not admitted() or not runtime.healthy():
                     raise StateMismatchError("Native owner runtime unavailable")
@@ -168,6 +174,8 @@ class NativeOwnerLifecycle:
                     or not runtime.healthy()
                 ):
                     raise StateMismatchError("Native owner startup not confirmed")
+                with self._state:
+                    self._viewer_ready = True
                 self._watch = threading.Thread(
                     target=self._monitor,
                     args=(admitted, gateway, runtime, process),
@@ -183,6 +191,34 @@ class NativeOwnerLifecycle:
             raise StateMismatchError(
                 "Native owner launch unavailable or uncertain; do not replay"
             ) from None
+
+    def claim_viewer(
+        self, actor: WorkspaceContext, identifier: str, revision: int, scope_sha256: str
+    ) -> socket.socket:
+        """Trusted authenticated owner adapter only; never an agent stream."""
+        self._inbox.require_active_viewer(actor, self._scope, identifier, revision, scope_sha256)
+        with self._state:
+            runtime, gateway = self._runtime, self._gateway
+            if (
+                self._stop.is_set()
+                or not self._viewer_ready
+                or runtime is None
+                or gateway is None
+                or gateway.expired
+                or not runtime.healthy()
+            ):
+                raise ScopeDeniedError("Native owner viewer is not active")
+            connection = runtime.claim_viewer(self._scope)
+            try:
+                self._inbox.require_active_viewer(
+                    actor, self._scope, identifier, revision, scope_sha256
+                )
+                if self._stop.is_set() or gateway.expired or not runtime.healthy():
+                    raise ScopeDeniedError("Native owner viewer revoked")
+                return connection
+            except BaseException:
+                connection.close()
+                raise
 
     def _monitor(
         self,
@@ -212,6 +248,7 @@ class NativeOwnerLifecycle:
         # Revoke egress before waiting on a potentially slow runtime launch.
         # This also interrupts the one-shot handshake's deadline check.
         with self._state:
+            self._viewer_ready = False
             gateway, self._gateway = self._gateway, None
             if gateway is not None:
                 try:

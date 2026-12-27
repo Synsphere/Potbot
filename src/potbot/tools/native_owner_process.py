@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import socket
 import subprocess
 import threading
 import time
@@ -27,6 +28,7 @@ class ExclusiveOwnerDisplay(Protocol):
     authority: Path
 
     def healthy(self) -> bool: ...
+    def claim_viewer(self, scope: NativeOwnerScope) -> socket.socket: ...
     def fence_viewer(self) -> None: ...
     def retire(self) -> bool: ...
 
@@ -35,8 +37,8 @@ class ScopedNativeOwnerProcess:
     """Implements the trusted lifecycle's process/display contract.
 
     The qualified display is reserved by a separate host-only factory. This
-    adapter has no way to acquire a viewer, permit account access or bypass
-    approval. Nothing registers it in the live service until Linux acceptance.
+    adapter only delegates a viewer claim after the lifecycle attests
+    the active owner approval. There is no live registration here.
     """
 
     def __init__(
@@ -50,6 +52,7 @@ class ScopedNativeOwnerProcess:
         qualification: Path,
         qualification_sha256: str,
         join_sha256: str,
+        xpra_sha256: str,
     ) -> None:
         if display.scope != scope:
             raise CapabilityUnavailableError("Native owner display scope differs")
@@ -58,6 +61,7 @@ class ScopedNativeOwnerProcess:
         self._ledger, self._runtime = ledger, runtime
         self._qualification, self._qualification_sha256 = qualification, qualification_sha256
         self._join_sha256 = join_sha256
+        self._xpra_sha256 = xpra_sha256
         self._lock = threading.RLock()
         self._attempted = False
         self._dispatch_attempted = False
@@ -98,6 +102,7 @@ class ScopedNativeOwnerProcess:
                     qualification=self._qualification,
                     qualification_sha256=self._qualification_sha256,
                     join_sha256=self._join_sha256,
+                    xpra_sha256=self._xpra_sha256,
                     display=self._display.display,
                     display_root=self._display.root,
                     authority=self._display.authority,
@@ -157,6 +162,13 @@ class ScopedNativeOwnerProcess:
                 return self._process.poll() is None and meta.populated
             except (OSError, CapabilityUnavailableError):
                 return False
+
+    def claim_viewer(self, scope: NativeOwnerScope) -> socket.socket:
+        """The lifecycle must separately attest an active owner approval."""
+        with self._lock:
+            if scope != self._scope or self._process is None or not self.healthy():
+                raise StateMismatchError("Native owner process has no active exclusive viewer")
+            return self._display.claim_viewer(scope)
 
     def retire(self) -> bool:
         """Called only after the lifecycle revokes opaque egress."""

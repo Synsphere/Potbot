@@ -146,6 +146,8 @@ def recipe_sha256() -> str:
             for name in (
                 "native_owner_cgroup.py",
                 "native_owner_display.py",
+                "native_owner_factory.py",
+                "native_owner_approvals.py",
                 "native_owner_process.py",
                 "native_owner_lifecycle.py",
                 "native_owner_runtime_plan.py",
@@ -168,6 +170,7 @@ def validate_native_owner_evidence(
     image_digest: str,
     worker_sha256: str,
     join_sha256: str,
+    xpra_sha256: str,
 ) -> None:
     """Only a host-pinned, exact-image qualification can admit this recipe.
 
@@ -180,7 +183,7 @@ def validate_native_owner_evidence(
         or not 1 <= len(raw) <= 16384
         or not all(
             isinstance(d, str) and _SHA.fullmatch(d)
-            for d in (expected_sha256, image_digest, worker_sha256, join_sha256)
+            for d in (expected_sha256, image_digest, worker_sha256, join_sha256, xpra_sha256)
         )
         or hashlib.sha256(raw).hexdigest() != expected_sha256
     ):
@@ -194,15 +197,18 @@ def validate_native_owner_evidence(
     try:
         data = json.loads(raw, object_pairs_hook=unique)
         expected = {
-            "schema": "potbot.native-owner-runtime-qualification/v2",
+            "schema": "potbot.native-owner-runtime-qualification/v3",
             "imageDigest": image_digest,
             "workerSha256": worker_sha256,
             "joinSha256": join_sha256,
+            "xpraSha256": xpra_sha256,
             "recipeSha256": recipe_sha256(),
             "signedImageVerified": True,
             "unmodifiedRootfs": True,
             "nativeRendererSandboxVerified": True,
             "exclusiveOwnerDisplayVerified": True,
+            "authenticatedOwnerViewerVerified": True,
+            "separateDisplayBrowserGroupsVerified": True,
             "metadataOnlyCgroupVerified": True,
             "opaqueTlsVerified": True,
             "noBrowserInstrumentation": True,
@@ -246,36 +252,17 @@ def _private_directory(path: Path) -> None:
         raise ScopeDeniedError("Native owner capability directory is not private")
 
 
-def prepare_native_owner_launch(
+def require_native_owner_qualification(
     *,
     ledger: WorkspaceLeaseLedger,
     runtime: SharedWorkspaceRuntime,
     workspace_id: UUID,
-    session_id: UUID,
     qualification: Path,
     qualification_sha256: str,
     join_sha256: str,
-    display: int,
-    display_root: Path,
-    authority: Path,
-    gateway: Path,
-    status_fd: int,
-) -> IsolationLaunch:
-    """Host-only. Prepare the exact command and filter FD; do not dispatch.
-
-    The caller must own the dedicated display reservation and metadata-only
-    cgroup broker; this function does not accept a caller-chosen executable,
-    extra mounts, or an agent home. The broker must revalidate the immutable
-    launch identity and apply the physical-memory/zero-swap ceiling.
-    """
-    if (
-        platform.system() != "Linux"
-        or platform.machine() not in {"x86_64", "aarch64"}
-        or type(session_id) is not UUID
-        or type(workspace_id) is not UUID
-        or not all(os.access(path, os.X_OK) for path in ("/usr/bin/prlimit", "/usr/bin/bwrap"))
-    ):
-        raise CapabilityUnavailableError("Native owner runtime requires qualified Linux")
+    xpra_sha256: str,
+) -> Path:
+    """Validate the immutable host-pinned evidence before any reservation."""
     validate_runtime_pin(ledger, runtime, workspace_id)
     rootfs = runtime.rootfs.resolve(strict=True)
     if rootfs == Path("/") or not rootfs.is_dir() or not (rootfs / "usr/bin/chromium").is_file():
@@ -297,6 +284,50 @@ def prepare_native_owner_launch(
         image_digest=runtime.image_digest,
         worker_sha256=worker_sha,
         join_sha256=join_sha256,
+        xpra_sha256=xpra_sha256,
+    )
+    return rootfs
+
+
+def prepare_native_owner_launch(
+    *,
+    ledger: WorkspaceLeaseLedger,
+    runtime: SharedWorkspaceRuntime,
+    workspace_id: UUID,
+    session_id: UUID,
+    qualification: Path,
+    qualification_sha256: str,
+    join_sha256: str,
+    xpra_sha256: str,
+    display: int,
+    display_root: Path,
+    authority: Path,
+    gateway: Path,
+    status_fd: int,
+) -> IsolationLaunch:
+    """Host-only. Prepare the exact command and filter FD; do not dispatch.
+
+    The caller must own the dedicated display reservation and metadata-only
+    cgroup broker; this function does not accept a caller-chosen executable,
+    extra mounts, or an agent home. The broker must revalidate the immutable
+    launch identity and apply the physical-memory/zero-swap ceiling.
+    """
+    if (
+        platform.system() != "Linux"
+        or platform.machine() not in {"x86_64", "aarch64"}
+        or type(session_id) is not UUID
+        or type(workspace_id) is not UUID
+        or not all(os.access(path, os.X_OK) for path in ("/usr/bin/prlimit", "/usr/bin/bwrap"))
+    ):
+        raise CapabilityUnavailableError("Native owner runtime requires qualified Linux")
+    rootfs = require_native_owner_qualification(
+        ledger=ledger,
+        runtime=runtime,
+        workspace_id=workspace_id,
+        qualification=qualification,
+        qualification_sha256=qualification_sha256,
+        join_sha256=join_sha256,
+        xpra_sha256=xpra_sha256,
     )
     guest_roots = tuple(
         p.resolve(strict=True)
@@ -356,6 +387,7 @@ def prepare_native_owner_launch(
                     "image": runtime.image_digest,
                     "nativeQualification": qualification_sha256,
                     "join": join_sha256,
+                    "xpra": xpra_sha256,
                     "recipe": recipe_sha256(),
                     "display": display,
                 },

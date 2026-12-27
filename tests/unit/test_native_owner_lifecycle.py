@@ -25,6 +25,7 @@ class Runtime:
         self.process = Process()
         self.clean = clean
         self.live = True
+        self.viewer = None
 
     def start(self, path, approved):
         assert path == Path("/fixture.sock") and approved()
@@ -33,6 +34,13 @@ class Runtime:
 
     def healthy(self):
         return self.live
+
+    def claim_viewer(self, scope):
+        if self.viewer is not None:
+            raise ScopeDeniedError("viewer already claimed")
+        self.viewer = type("Viewer", (), {"close": lambda _self: None})()
+        self.events.append("viewer_claimed")
+        return self.viewer
 
     def retire(self):
         self.events.append("runtime_retire")
@@ -51,7 +59,8 @@ class Factory:
         if not self.qualified:
             raise ScopeDeniedError("native renderer not qualified")
 
-    def reserve(self, scope):
+    def reserve(self, scope, *, still_approved):
+        assert still_approved()
         self.events.append("reserve_exclusive")
         return self.runtime
 
@@ -213,3 +222,29 @@ def test_revoke_while_handshake_pending_closes_gateway_before_waiting():
     assert not a.is_alive() and not b.is_alive()
     assert errors == ["approval"] and result[0]["state"] == "revoked"
     assert events[-2:] == ["gateway_close", "runtime_retire"]
+
+
+def test_viewer_requires_exact_active_owner_revision_and_is_one_use():
+    life, inbox, owner, events, factory = fixture()
+    pending = life.request()
+    with pytest.raises(ScopeDeniedError):
+        life.claim_viewer(owner, pending["id"], pending["revision"], pending["scopeSha256"])
+    active = decide(inbox, owner, pending)
+    other = WorkspaceContext(owner.workspace_id, uuid4())
+    for actor, revision, digest in (
+        (other, active["revision"], active["scopeSha256"]),
+        (owner, pending["revision"], pending["scopeSha256"]),
+        (owner, active["revision"], "f" * 64),
+    ):
+        with pytest.raises(ScopeDeniedError):
+            life.claim_viewer(actor, active["id"], revision, digest)
+    assert (
+        life.claim_viewer(owner, active["id"], active["revision"], active["scopeSha256"])
+        is factory.runtime.viewer
+    )
+    with pytest.raises(ScopeDeniedError):
+        life.claim_viewer(owner, active["id"], active["revision"], active["scopeSha256"])
+    assert events.count("viewer_claimed") == 1
+    decide(inbox, owner, active, "revoke-native-owner")
+    with pytest.raises(ScopeDeniedError):
+        life.claim_viewer(owner, active["id"], active["revision"], active["scopeSha256"])

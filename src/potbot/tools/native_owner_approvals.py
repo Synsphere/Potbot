@@ -146,6 +146,37 @@ class NativeOwnerApprovalInbox:
                 if r.state in {"pending", "activating", "active"}
             ]
 
+    def require_active_viewer(
+        self,
+        actor: WorkspaceContext,
+        scope: NativeOwnerScope,
+        identifier: str,
+        revision: int,
+        scope_sha256: str,
+    ) -> None:
+        """Independently verify the exact active, authenticated owner approval."""
+        self._check_owner(actor)
+        if (
+            type(revision) is not int
+            or type(identifier) is not str
+            or not re.fullmatch(r"[0-9a-f]{32}", identifier)
+            or type(scope_sha256) is not str
+            or not _DIGEST.fullmatch(scope_sha256)
+        ):
+            raise ScopeDeniedError("Native owner viewer scope or revision invalid")
+        with self._lock:
+            row = self._rows.get(identifier)
+            if row is not None:
+                self._expire(row)
+            if (
+                row is None
+                or row.scope != scope
+                or row.state != "active"
+                or row.revision != revision
+                or row.view(identifier)["scopeSha256"] != scope_sha256
+            ):
+                raise ScopeDeniedError("Native owner viewer scope not active")
+
     def settle_lifecycle(self, scope: NativeOwnerScope, *, clean: bool) -> None:
         """Trusted runtime retirement only; never a receipt of account authentication."""
         self._check_owner(scope.actor)
