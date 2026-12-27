@@ -2,10 +2,7 @@
 
 from __future__ import annotations
 
-import hashlib
 import os
-import re
-import stat
 import subprocess
 import threading
 import time
@@ -15,12 +12,10 @@ from typing import Protocol
 
 from potbot.domain.errors import CapabilityUnavailableError, StateMismatchError
 from potbot.tools.native_owner_approvals import NativeOwnerScope
-from potbot.tools.native_owner_cgroup import NativeOwnerCgroup
+from potbot.tools.native_owner_cgroup import _JOIN, NativeOwnerCgroup, _require_join_pin
 from potbot.tools.native_owner_runtime_plan import prepare_native_owner_launch
 from potbot.tools.shared_workspace_isolation import SharedWorkspaceRuntime
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
-
-_JOIN = Path("/usr/local/libexec/potbot-cgroup-join")
 
 
 class ExclusiveOwnerDisplay(Protocol):
@@ -32,31 +27,8 @@ class ExclusiveOwnerDisplay(Protocol):
     authority: Path
 
     def healthy(self) -> bool: ...
+    def fence_viewer(self) -> None: ...
     def retire(self) -> bool: ...
-
-
-def _require_join_pin(expected: str) -> None:
-    if (
-        not isinstance(expected, str)
-        or not re.fullmatch(r"[0-9a-f]{64}", expected)
-        or _JOIN.resolve(strict=True) != _JOIN
-    ):
-        raise CapabilityUnavailableError("Native owner join helper unqualified")
-    for parent in _JOIN.parents:
-        info = parent.lstat()
-        if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
-            raise CapabilityUnavailableError("Native owner join helper custody unavailable")
-    fd = os.open(_JOIN, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
-    with os.fdopen(fd, "rb") as file:
-        info = os.fstat(file.fileno())
-        if (
-            not stat.S_ISREG(info.st_mode)
-            or info.st_uid != 0
-            or info.st_mode & 0o6022
-            or not info.st_mode & stat.S_IXUSR
-            or hashlib.file_digest(file, "sha256").hexdigest() != expected
-        ):
-            raise CapabilityUnavailableError("Native owner join helper differs from pin")
 
 
 class ScopedNativeOwnerProcess:
@@ -190,6 +162,8 @@ class ScopedNativeOwnerProcess:
         """Called only after the lifecycle revokes opaque egress."""
         with self._lock:
             self._fenced = True
+            # Prevent further operator frames/input before reaping the browser.
+            self._display.fence_viewer()
             if self._closed:
                 return True
             process = self._process

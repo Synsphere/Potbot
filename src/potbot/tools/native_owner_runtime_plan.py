@@ -145,6 +145,7 @@ def recipe_sha256() -> str:
             ).hexdigest()
             for name in (
                 "native_owner_cgroup.py",
+                "native_owner_display.py",
                 "native_owner_process.py",
                 "native_owner_lifecycle.py",
                 "native_owner_runtime_plan.py",

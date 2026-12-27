@@ -42,6 +42,9 @@ class Display:
     def healthy(self):
         return True
 
+    def fence_viewer(self):
+        self.events.append("viewer_fence")
+
     def retire(self):
         self.events.append("display_retire")
         return True
@@ -139,7 +142,7 @@ def test_revoked_before_dispatch_no_spawn(monkeypatch):
         adapter.start(Path("/gateway"), lambda: False)
     assert events == []
     assert adapter.retire()
-    assert events == ["group_retire", "display_retire"]
+    assert events == ["viewer_fence", "group_retire", "display_retire"]
 
 
 def test_unconfirmed_group_retirement_preserves_display(monkeypatch):

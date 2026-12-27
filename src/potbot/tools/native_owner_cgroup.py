@@ -7,8 +7,10 @@ Only a root-owned dedicated subtree is accepted; each lease owns a fresh leaf.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import platform
+import re
 import stat
 import threading
 import time
@@ -17,11 +19,35 @@ from pathlib import Path
 from uuid import uuid4
 
 from potbot.domain.errors import CapabilityUnavailableError
-from potbot.tools.browser_memory_limits import _cgroup2_device
-from potbot.tools.native_owner_runtime_plan import PHYSICAL_BYTES
+from potbot.tools.browser_memory_limits import PHYSICAL_BYTES, _cgroup2_device
 
 _CGROUP_MOUNT = Path("/sys/fs/cgroup")
 _PIDS = 512
+_JOIN = Path("/usr/local/libexec/potbot-cgroup-join")
+
+
+def _require_join_pin(expected: str) -> None:
+    if (
+        not isinstance(expected, str)
+        or not re.fullmatch(r"[0-9a-f]{64}", expected)
+        or _JOIN.resolve(strict=True) != _JOIN
+    ):
+        raise CapabilityUnavailableError("Native owner join helper unqualified")
+    for parent in _JOIN.parents:
+        info = parent.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022:
+            raise CapabilityUnavailableError("Native owner join helper custody unavailable")
+    fd = os.open(_JOIN, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    with os.fdopen(fd, "rb") as file:
+        info = os.fstat(file.fileno())
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_uid != 0
+            or info.st_mode & 0o6022
+            or not info.st_mode & stat.S_IXUSR
+            or hashlib.file_digest(file, "sha256").hexdigest() != expected
+        ):
+            raise CapabilityUnavailableError("Native owner join helper differs from pin")
 
 
 def _unavailable() -> CapabilityUnavailableError:

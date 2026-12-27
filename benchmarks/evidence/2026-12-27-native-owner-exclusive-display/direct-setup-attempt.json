@@ -1,0 +1,1 @@
+{"authority_removed": true, "cgroup_leaf_removed": true, "cgroup_root_removed": true, "external_requests": 0, "failure_phase": "authority-x11-setup", "fixture_only": true, "no_browser_or_account": true, "repeat_viewer_denied": false, "retired": true, "revocation_fenced": false, "start": false, "viewer_connected": false, "wrong_owner_denied": false}

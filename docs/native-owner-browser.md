@@ -310,3 +310,21 @@ observations were not proof of a failed Chromium sandbox: the initial
 process-role parser missed children. This is a substantial synthetic pass,
 not a signed-image/live sign-in qualification. Production launch registration
 and the exclusive owner viewer remain gated.
+
+## Exclusive owner display implementation
+
+The owner display is now a distinct root-custodied, one-use lease, with
+private session and cookie directories, a pinned host Xpra binary and
+join-before-exec resource group. The generic workspace/agent Xpra server
+and its HTML/stream APIs remain untouched. It admits only a matching
+trusted owner scope to a single private protocol socket; the browser receives
+only its own X11 socket and authority. Viewer fencing precedes browser
+teardown, and verified display cgroup retirement stops any orphaned Xserver
+descendants. This display source participates in the exact runtime recipe
+fingerprint.
+
+[Actual Linux fixture evidence](../benchmarks/evidence/2026-12-27-native-owner-exclusive-display/README.md)
+records an initial stale Xpra session/authority failure and three successful
+fresh display fixtures. A full authenticated owner-viewer handshake and
+production runtime factory remain unregistered; this is not real OAuth
+qualification.
