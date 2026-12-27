@@ -1,0 +1,5 @@
+# Easy typed Python debugging CART
+
+Actual CPU model inference: 560 training cases with four candidates each, 96/96 development, 12/12 fresh screen, 563/563 independent heldout, Wilson lower bound 99.3223%, zero incorrect selected repairs. Eight fixed operation families; unique correct authored candidate verified via actual execution against separate reference, including original failure. Independent audit re-executes all 24,620 authored expressions plus validates 671 raw predictions. Inputs are different concrete cases within known templates, not unseen semantic families. The 21-node learned ranker uses typed operation, AST shape and generic fallback-literal equality and never executes candidates at inference. No actual user project, generated code execution, live tool or route authority.
+
+Archive contains frozen data, source, model checkpoint, raw journals, report and independent audit. Reproduce in isolated Python 3.12.16 with scikit-learn 1.8.0: extract the ZIP, run `python audit.py`; use benchmark.py freeze/run only in a fresh directory for independent reproduction. Do not treat replays as newly qualified cases.

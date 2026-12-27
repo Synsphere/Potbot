@@ -1,0 +1,78 @@
+{
+  "artifact": "nemotron4b-easy-synthesis-negative.zip",
+  "sha256": "5dd0d7437c4258f73887a095506cfcab3c7405c00f2acebe4885965039d36688",
+  "bytes": 13932,
+  "scope": "Exact existing Nemotron4B native easy synthesis profile, failed screen, no promotion.",
+  "records": [
+    {
+      "screen_scored": 12,
+      "screen_passed": 8,
+      "holdout_untouched": 563,
+      "misses": [
+        {
+          "case": "synthesis-routing-simple-0565",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0569",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0572",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0574",
+          "finish_reason": "stop"
+        }
+      ],
+      "qualified": false
+    }
+  ],
+  "files": {
+    "controller-pid.txt": {
+      "bytes": 7,
+      "sha256": "28feeb2b452f4a8b3bc11a8a9095cf89a3ab71782c18a6d88b17c1a90f78c205"
+    },
+    "controller.py": {
+      "bytes": 7187,
+      "sha256": "4563c6327f72f521ec02bb8c382a1fefcc588a18756014bf5cce59409d554935"
+    },
+    "controller.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller.stdout.log": {
+      "bytes": 2660,
+      "sha256": "a4d5b9c1db0de78b6dedc69d2e0e21112767ed9c12e2f61d244d980c11875ee9"
+    },
+    "download-receipt.json": {
+      "bytes": 187,
+      "sha256": "0b7768f25be49809fd8b441238196e8fd5d40c6c0c67417719ae47670cc3c4da"
+    },
+    "nemotron-3-nano-4b-q4_K_M/execution-settings.json": {
+      "bytes": 306,
+      "sha256": "f7cd795c7861164884cde9cd3491e39aff271a8d8808102c6550174497a20dbc"
+    },
+    "nemotron-3-nano-4b-q4_K_M/runs/7e65e81ff79921f73510b6b98abe781f4f1998ca2606bdc56a3739092f7ef6a8/screen/journal.jsonl": {
+      "bytes": 35498,
+      "sha256": "1acf2bd086f4d35e6f576142b7c786ced40f2f4247681d9e739ad31f8b142160"
+    },
+    "nemotron-3-nano-4b-q4_K_M/runs/7e65e81ff79921f73510b6b98abe781f4f1998ca2606bdc56a3739092f7ef6a8/screen/manifest.json": {
+      "bytes": 17016,
+      "sha256": "f40c3e14f8ea3c54af4342c4de74a5c288b4ad4f005ec95ff0449b9488a4c14a"
+    },
+    "nemotron-3-nano-4b-q4_K_M/runs/7e65e81ff79921f73510b6b98abe781f4f1998ca2606bdc56a3739092f7ef6a8/screen/report.json": {
+      "bytes": 3720,
+      "sha256": "5d41a5e390578f32f60accb782f594e9f6869d80e62581e41b7e7c361a72bed0"
+    },
+    "nemotron-3-nano-4b-q4_K_M/runs/7e65e81ff79921f73510b6b98abe781f4f1998ca2606bdc56a3739092f7ef6a8/screen.json": {
+      "bytes": 606,
+      "sha256": "3ec5e5f6f4b9f07887971e2bd6bbc2b71b6e37bac320f3f1d5dccc7d23e57bb8"
+    },
+    "nemotron-3-nano-4b-q4_K_M/runs/queue-report.json": {
+      "bytes": 1690,
+      "sha256": "af7c3cf537c38b085f90352fd6169b94046ed532ee834a5aaf9d1ad57a9fe406"
+    }
+  }
+}

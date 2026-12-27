@@ -1,0 +1,184 @@
+{
+  "qualification_status": "not_qualified",
+  "scope": "New direct simple natural-language classification among same ten known immediate workflow roles; no generic live routing or authority. Strict fixed563 case99% Wilson lower-bound impossible after two wrong predictions.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "independent_audit": {
+    "v5-unchanged": {
+      "result": {
+        "screen": {
+          "settled": 12,
+          "passed": 12,
+          "untouched": 0,
+          "failures": []
+        },
+        "holdout": {
+          "settled": 26,
+          "passed": 24,
+          "untouched": 537,
+          "failures": [
+            {
+              "id": "v5-easy-fresh-holdout-269",
+              "family": "adjudication-12",
+              "expected": "adjudication",
+              "predicted": "evaluation",
+              "input_sha256": "c18737b450f5cb7c566b893a217a282e86f3ba8a001bb68bf2e070a392624834"
+            },
+            {
+              "id": "v5-easy-fresh-holdout-489",
+              "family": "adjudication-6",
+              "expected": "adjudication",
+              "predicted": "reasoning",
+              "input_sha256": "751e57360d6d37ab5b2a8ffa6f73002fbe1274ebb8fe80903fca207166cd0dc4"
+            }
+          ]
+        }
+      },
+      "archive": "v5-easy-fresh-negative.zip",
+      "archive_sha256": "182916e4304bf0010b45510104e4c8e6a95ec24cd5370d29041ab43541ebd969",
+      "no_promotion": true
+    },
+    "v7-hybrid": {
+      "result": {
+        "dev": {
+          "settled": 90,
+          "passed": 90,
+          "untouched": 0,
+          "failures": []
+        },
+        "screen": {
+          "settled": 12,
+          "passed": 12,
+          "untouched": 0,
+          "failures": []
+        },
+        "holdout": {
+          "settled": 103,
+          "passed": 101,
+          "untouched": 460,
+          "failures": [
+            {
+              "id": "intent-v7-holdout-research-55",
+              "family": "holdout-research-13",
+              "expected": "research",
+              "predicted": "tool_selection",
+              "input_sha256": "fbf95c29bfe4a2a92e365022c61cf34bc9d071060bfb7af566a676d79811733b"
+            },
+            {
+              "id": "intent-v7-holdout-research-27",
+              "family": "holdout-research-13",
+              "expected": "research",
+              "predicted": "tool_selection",
+              "input_sha256": "2d9c69bba2e81b3f5ff9bb5ac827f5f67cb993f5ab42d4532376b19be6775651"
+            }
+          ]
+        }
+      },
+      "archive": "intent-v7-negative.zip",
+      "archive_sha256": "846fffa0077df08b3e622ef0a27ac01490c214c05f09bc7ba1eb67ca4f831c7d",
+      "no_promotion": true
+    },
+    "v8-contrast": {
+      "result": {
+        "dev": {
+          "settled": 90,
+          "passed": 90,
+          "untouched": 0,
+          "failures": []
+        },
+        "screen": {
+          "settled": 12,
+          "passed": 12,
+          "untouched": 0,
+          "failures": []
+        },
+        "holdout": {
+          "settled": 94,
+          "passed": 92,
+          "untouched": 469,
+          "failures": [
+            {
+              "id": "intent-v8-holdout-coding-6",
+              "family": "holdout-coding-6",
+              "expected": "coding",
+              "predicted": "reasoning",
+              "input_sha256": "aaf1702f0bcce6916b0e7d9c177d17efc43496c91dad49bb10445be73d7e0570"
+            },
+            {
+              "id": "intent-v8-holdout-coding-18",
+              "family": "holdout-coding-6",
+              "expected": "coding",
+              "predicted": "reasoning",
+              "input_sha256": "3627feb7d23c4d8da35847cd980d07a2b5848364bdfe85e24124b1f84acce4f0"
+            }
+          ]
+        }
+      },
+      "archive": "intent-v8-negative.zip",
+      "archive_sha256": "c62061cb69a64dd994ba9b73c8a753e345aaf99e0c9613618b0849a722af1aa4",
+      "no_promotion": true
+    },
+    "distinct_three_run_nontraining_texts": 1905
+  },
+  "archive_members_sha256": {
+    "v5-easy-fresh-negative.zip": {
+      "freeze.py": "29a7246175b2b5748ba331925bd5f7ee4fcf3920dc3235d4a120a0438baad781",
+      "run.py": "b5a7d695863ae7c54963781224ddd273953cc32e403d6e983623da5d19569241",
+      "plan.json": "894be6b2949ec29ecb2886f5eb98800a6132fd84f49894cb621f64af57a705c9",
+      "screen.json": "21cf07ad34bd7ec3d8db81567030a28b5515eafbcf8f48dbd098128376518944",
+      "holdout.json": "0e6d2ed9786a4ee05262c37a0b9cbc0e0d9f1ce5d668f56b203e5d8ed7f0229d",
+      "holdout-journal.json": "add2f008d989bb970fa452db71e6eaf07dccf94179fbcb94da9a3c9ae146d5fe",
+      "screen-journal.json": "7c63dd89e2a169f13b9eac7078a612318b81a8a7ad2122d72475ff49d715ac00",
+      "report.json": "58c416a1f1639920cb01718cd48adef5d58e0b916bd9b4bd18b9f8eaea3644f7",
+      "v5/holdout-manifest.json": "405cc2956645c63d8dbafbc6f056d26121926e230c4e95d4e29c05f096d6cd3a",
+      "v5/execution-settings.json": "ce4a8bd413a1f90fefa6b44cb407ff7b4a29df6a01555f93eb36ddefc040d637",
+      "v5/authored-intents.txt": "d1571dbdc33b97dcf271bb5e9897456fd3ed37cf8c5ac328a54ec634337a49aa",
+      "v5/verify_checkpoint.py": "796a347a22b0cdd12465a1112ab133540178686d5fe8f6a8f069a1f76462f210",
+      "v5/complex-dev.txt": "5a140760eb6ed6eb0dcc55e24736d5c2fddf43538618c525e157fd0d4bcdf9d7",
+      "v5/training-manifest.json": "875436f6d0cd8f7ce9a619888987c5582263a86dd3077875808c51028448f9f3",
+      "v5/__pycache__/verify_checkpoint.cpython-312.pyc": "242758d67850c6edbe5d2b015afd8d96b1ac731f1f4bf97a5039d259513579d9",
+      "v5/evidence.json": "9333b134f0ac335550dcde5f83a646d4af5a195872956a4b8b5b1bd2987c54f2",
+      "v5/checkpoint.json.gz": "7a1744429cb6e86bd699acd85cc8cec0c6b790d634336c9c07114da4d81bc5ea",
+      "v5/train-combined.txt": "3ba1734a393b72b44ae3333e2c87a1f1b9b526acf15760a4167dd33ee7459546"
+    },
+    "intent-v7-negative.zip": {
+      "corpus.py": "3e4f65596561c0ed0d992f7a59564dfc415db0f066aca7f4e3ab9c2c196a277f",
+      "model.py": "905cd4acaf7b4f9159cbfd16031b7c9c9d43b7305fa0c284c8b54a75303784d5",
+      "plan.json": "18496690f69a7328aa14a66153345643acb32f2489cacae6d1b6f64db09554bc",
+      "train.json": "fa9ec1906a9f743d37bcd0d56e67524433f952b7d644087ef2d40b85d05d7685",
+      "dev.json": "ba6c3b52d26526d09b71dafd704670a6153493ab3793036977ea8c13480ea878",
+      "screen.json": "c4195c6ac415df777989cdbb4d1b25c686796d0b86bb194b4dca58b31bac8ce9",
+      "holdout.json": "4b23f9d79a72c4f51d178f8d70e7bd7e5afc206f8dc645670b744c58797af4bb",
+      "checkpoint.json": "1eabce386d9249df6f1bc0cf35d80ab15f23cee0bf0f28536cd5301fd441e58f",
+      "runtime.json": "3ecf1ddc0821fe99c35883e59577b83117802e2db7485903f8bbd9702a89b9cd",
+      "dev-journal.json": "d8421c1bf8eded58f07bbfce3959c5a3b7c56c603ecb2042e8271e8096fd3be3",
+      "holdout-journal.json": "f3c221fd6b00f9230fce85843b4c7f6b7e5644633c6da7210f2d7b5f70b926ad",
+      "screen-journal.json": "2a976753e7838662fc85ef7858c5d55655ea896d7cd73ca4659a002a63e2df1a",
+      "report.json": "f4edc0556da83532cb14ad7967404deca6f86c67ed956161e78b8fe144f97b60",
+      "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    "intent-v8-negative.zip": {
+      "corpus.py": "d9e190002eb7f1c11e2ab6a6b887b3134f39c7e0d9183e62b8ced918f835dcfb",
+      "model.py": "ef2ce204580ebef01301263067262eda525c8bc7bf5d64e01ff27111cc494c83",
+      "plan.json": "0d07de4fac06b73a2ec9a7239331478332fa6ae53b7b39fc7f12d4aea3b51471",
+      "train.json": "de12f8b3ad1c42689d1f35c9b93352958d50d6a168e485464c69489903f12579",
+      "dev.json": "6a43e0535e50ed96038b840bcd752057de476ab9e384e44a95602d04a4ca8bc9",
+      "screen.json": "f0cf2ed9ec3c5f8b8f991cb6598a47f5e99bfad1b3847eb323a053cc1105b04f",
+      "holdout.json": "9cfad2a0df87b72f2b5219e7093c8a849d55b3300d4c8ca91ae2299802ab29ec",
+      "checkpoint.json": "1e33ba45cffa53dc0d7cefeb20fd8029c08ba11f6aede7a45db214e9a9fe0fee",
+      "runtime.json": "bb60ca171d84fb8f33d3730b5177c6f2a339e227c9b0dc5890dbcbc1faacd4bf",
+      "dev-journal.json": "a39561264a4e84b04aa9e685709ef95af332dcd7d5e7ea44a3737e2406c28ce6",
+      "holdout-journal.json": "a65e7e8be29e3af1236ec32186d105c57418efa018a1cfe52235f9dc756e2b72",
+      "screen-journal.json": "a368de96b2e045ffcc994d3a344318d8d464507f426d9caa5218123c48e9324b",
+      "report.json": "82e4b32c55fa2e0e70a22ca30631eea79875e5e376549a340ab22573441e571d",
+      "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    }
+  },
+  "encoder_identity": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "onnx_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "license": "Apache-2.0"
+  },
+  "note": "Model v5 unchanged previous checkpoint. V7/V8 use exact pinned local public ONNX encoder plus trained lexical and semantic features. No previous evaluation texts reused in any training; raw journals stop at second error and untouched cases remain unattempted. All three complete evidence archives and independent audit retained; no catalogue promotion."
+}

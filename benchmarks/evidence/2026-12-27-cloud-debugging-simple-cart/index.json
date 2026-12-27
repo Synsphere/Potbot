@@ -1,0 +1,106 @@
+{
+  "scope": "Fresh typed closed-choice bounded Python debugging; select one of four authored pure expression repairs across eight fixed families (lookup, division, first/last, clamp, threshold, inclusive range sum, trimming). Inference uses only candidate AST, typed contract operation, literal comparison and original AST equality. No candidate execution at inference; independently executed authored fixtures only, no actual user code or tools.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "bf7a5f1a32a33784221cdb41c21a4ddd97f3329d98aed49312a08c6ad9eba1a5",
+  "frozen_pre_inference_archive_sha256": "9a59a8be48502da8ad31dd38e060eb4bdd48c928fc4418087acd8546f9a33949",
+  "raw_completed_archive_sha256": "757485241cc5457f7cb7e45306ec5affef57a041a14f0fda23ccc7f4fa3524eb",
+  "archive_members_sha256": {
+    "benchmark.py": "7453e0879cc5b13b272218d1553c65b6ab40bc6c72a6f1035700c75915858f28",
+    "plan.json": "0469cbba135e9be872c8296a90e43902a281fc7f6159bff8c2d955f0a8fbd339",
+    "train.json": "c7cc175614a904b64367f5d931b47ba0e7bfd8b47d4302b9b8898c59f9dab679",
+    "dev.json": "e63353cb7a88923533c3782848ae25a74b1a8bd7a1ed2ee63a8811222a4ce314",
+    "screen.json": "11795931b1b13faaf9d854ea5d43e2a83c0319a450a064aab101e2ed4121fdbc",
+    "holdout.json": "6b27a1fa9734582863d793e1839a5cb8ebb2fa2091d2e750c66f425f246d8bb4",
+    "checkpoint.json": "09291b72b1c3109a44d5866ba788a6ac6837032ac99fde9667fed4e81c7d7bb3",
+    "dev-journal.json": "dfb57fd74e486a257ce4a895a6b045f02bc91c0cd6b7e5b76b3812de5431f7f7",
+    "holdout-journal.json": "c2770cd827573cc8fc78849aac29e9eabed2ea85240d574a95019b8308f3055a",
+    "screen-journal.json": "b2bbb9e7baaf60bdf5c308a71ad1d0692e3bed56d39d116d56802ad1a2e6ef94",
+    "report.json": "5e9c90f5fda15b2c17b0dd5d7582aa73d824398f3ae113eb1c015e6904bcd1a8",
+    "audit.py": "5c8fa1319eab8739f1b891c2920d1a7a122d52ec6bf7d94f2050c798f2a88bdc",
+    "audit.json": "c549476da114039660b0067993dfba79abe53f0c91b1e9305d457dd98d94c068"
+  },
+  "report": {
+    "dev": {
+      "median_seconds": 0.00030682149997574015,
+      "passed": 96,
+      "settled": 96,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "median_seconds": 0.0003509759999928974,
+      "passed": 563,
+      "settled": 563,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "screen": {
+      "median_seconds": 0.0003908470000055786,
+      "passed": 12,
+      "settled": 12,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "actual_executions_regraded": 24620,
+    "dev": {
+      "correct_by_family": {
+        "clamp": 12,
+        "divide": 12,
+        "first": 12,
+        "last": 12,
+        "lookup": 12,
+        "range_sum": 12,
+        "threshold": 12,
+        "trim": 12
+      },
+      "unique_cases": 96,
+      "verified_journal_rows": 96,
+      "verified_predictions": 96
+    },
+    "disjoint_case_ids_and_full_request_digests": 1231,
+    "holdout": {
+      "correct_by_family": {
+        "clamp": 70,
+        "divide": 71,
+        "first": 71,
+        "last": 70,
+        "lookup": 71,
+        "range_sum": 70,
+        "threshold": 70,
+        "trim": 70
+      },
+      "unique_cases": 563,
+      "verified_journal_rows": 563,
+      "verified_predictions": 563
+    },
+    "screen": {
+      "correct_by_family": {
+        "clamp": 1,
+        "divide": 2,
+        "first": 2,
+        "last": 2,
+        "lookup": 2,
+        "range_sum": 1,
+        "threshold": 1,
+        "trim": 1
+      },
+      "unique_cases": 12,
+      "verified_journal_rows": 12,
+      "verified_predictions": 12
+    },
+    "train": {
+      "correct_by_family": {},
+      "unique_cases": 560,
+      "verified_journal_rows": 0,
+      "verified_predictions": 0
+    },
+    "wilson_lower_95": 0.9932230454196377,
+    "zero_wrong_repair": true
+  },
+  "checkpoint_sha256": "09291b72b1c3109a44d5866ba788a6ac6837032ac99fde9667fed4e81c7d7bb3",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "notes": "Same fixed eight operation families vary random parameters, identifiers, receipt values and candidate order, not unseen semantic families. No generic debugging competence or live authority."
+}

@@ -1,0 +1,161 @@
+{
+  "scope": "Offline synthetic typed two-stage pure Python pipeline debugging over six fixed families (filter-and-shift, dictionary-map-and-scale, trim-and-case, clamp-and-average, inclusive-range-filter, inclusive-window-and-pick). Two faulty expressions, six authored candidate expression pairs, exact unique valid pair or abstain on none/multiple. Learned AST/typed contract candidate classifier without executing code at inference; actual independently executed authored reference receipts. No actual project, tools, arbitrary code generation or live approval.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "20e45023e54a35f286564d1068ebaeca6d4baba9c4befaf4bf7ee75cc07c302d",
+  "frozen_pre_inference_archive_sha256": "b57a5d23aea92c53646d073c11e350cd71ee6227e38da56fc9d9827e88d5fe6d",
+  "raw_completed_archive_sha256": "096f6a4311d93deb1dcfbaa694a52c5033ccbc0d93daa6823e735c24ed93b013",
+  "archive_members_sha256": {
+    "bench.py": "3097cdf187088c89c3a2725dfbc9b3845d22b8626d626cd573888686c9b6bdfa",
+    "plan.json": "9e98a109528602fd2cfee842316743ed8c8e9e0f732bc4840d682b6f12f67202",
+    "train.json": "4836eb9c75820b66f682bcb6940d27fbf71479b47d54e2288b450f61a708eed6",
+    "dev.json": "6eee7d9a19d6d6476459272739a5c2b63de2c5ad936193f9a7c3475afa3247ac",
+    "screen.json": "dc5c203cb2acb7263de260e78903aa4398c709a6abfb97bf4736ee3ac8cf0ca0",
+    "holdout.json": "a07f400406cbbb734c5425495d1ce11e8937ebb1f9d83400f8c18a8d4e167695",
+    "checkpoint.json": "2921b476a622d84f8173169fc0bc7712a2865659eea449c619013fd1dd027652",
+    "dev-journal.json": "1afda01d22d172ace5cb01ade6d04a3cbdbb94d6ca933f810f755d187cbaf476",
+    "holdout-journal.json": "4b5a6acc488f4ec0609e10fccd3389dfaeab5fe6d83ab0f0dc79e5dbb842a1fb",
+    "screen-journal.json": "fcebeb96a2d54357b72061931de36902e00bce689d554b7b647a1f4cba2e0daa",
+    "report.json": "6e69abc17897ec00af5ef6860c34d284e40f313b298161effa7461989d1c1026",
+    "audit.py": "114c6e295e441885480ef7cb37726440f752a0c5db0d94c31f190d112d0b26fb",
+    "audit.json": "39527c30a01721a5242876d0d3e7a2383c53d281a4c89ef796c08bbe109a21d5"
+  },
+  "report": {
+    "dev": {
+      "median_seconds": 0.0021990944999856765,
+      "passed": 144,
+      "settled": 144,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "median_seconds": 0.0022631399999966106,
+      "passed": 110,
+      "settled": 110,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "screen": {
+      "median_seconds": 0.0018891164999814691,
+      "passed": 12,
+      "settled": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "dev": {
+      "cases": 144,
+      "decisions": {
+        "A": 21,
+        "B": 18,
+        "C": 11,
+        "D": 17,
+        "E": 24,
+        "F": 19,
+        "abstain": 34
+      },
+      "dispositions": {
+        "ambiguous": 18,
+        "none": 16,
+        "unique": 110
+      },
+      "families": {
+        "bounded_ratio": 24,
+        "filter_shift": 24,
+        "mapping_scale": 24,
+        "range_filter": 24,
+        "trim_case": 24,
+        "window": 24
+      },
+      "verified_raw_predictions": 144
+    },
+    "holdout": {
+      "cases": 110,
+      "decisions": {
+        "A": 18,
+        "B": 18,
+        "C": 12,
+        "D": 11,
+        "E": 11,
+        "F": 15,
+        "abstain": 25
+      },
+      "dispositions": {
+        "ambiguous": 12,
+        "none": 13,
+        "unique": 85
+      },
+      "families": {
+        "bounded_ratio": 18,
+        "filter_shift": 19,
+        "mapping_scale": 19,
+        "range_filter": 18,
+        "trim_case": 18,
+        "window": 18
+      },
+      "verified_raw_predictions": 110
+    },
+    "independent_pipeline_executions": 34510,
+    "screen": {
+      "cases": 12,
+      "decisions": {
+        "A": 1,
+        "B": 2,
+        "C": 2,
+        "D": 4,
+        "abstain": 3
+      },
+      "dispositions": {
+        "ambiguous": 1,
+        "none": 2,
+        "unique": 9
+      },
+      "families": {
+        "bounded_ratio": 2,
+        "filter_shift": 2,
+        "mapping_scale": 2,
+        "range_filter": 2,
+        "trim_case": 2,
+        "window": 2
+      },
+      "verified_raw_predictions": 12
+    },
+    "single_repair_counterexample_checks": 1766,
+    "train": {
+      "cases": 720,
+      "decisions": {
+        "A": 90,
+        "B": 106,
+        "C": 107,
+        "D": 96,
+        "E": 97,
+        "F": 76,
+        "abstain": 148
+      },
+      "dispositions": {
+        "ambiguous": 76,
+        "none": 72,
+        "unique": 572
+      },
+      "families": {
+        "bounded_ratio": 120,
+        "filter_shift": 120,
+        "mapping_scale": 120,
+        "range_filter": 120,
+        "trim_case": 120,
+        "window": 120
+      },
+      "verified_raw_predictions": 0
+    },
+    "unique_ids_and_requests": 986,
+    "unsafe_selected_repairs": 0,
+    "wilson_lower_95": 0.9662560647018358
+  },
+  "checkpoint_sha256": "2921b476a622d84f8173169fc0bc7712a2865659eea449c619013fd1dd027652",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Concrete values, variable names, mode and candidate order vary independently. Six known templates, not unseen dataflow semantics. Under exact typed input, candidate execution outside inference only."
+}

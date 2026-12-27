@@ -1,0 +1,238 @@
+{
+  "scope": "Offline synthetic typed two-function Python API/dataflow patch generation over six fixed families (text normalization/dedup, clamp/average, slice/count, calibration/aggregation, mapping/aggregation, membership/filter). Public function calls named helper; learned per-role AST+contract recipe selector produces actual unified diff for necessary one or both return expressions, or no-op/unsupported abstention. No supplied candidate repairs. Git check/apply, independent helper and dependent public behavior, unchanged signatures/non-target bytes and neighbor regression, partial-edit counterexample checks. No arbitrary code/project or live permission.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "5b1b82ae4c0eb3b7daa44a84fcf44fea4e1163ac6e63df0f283d6e05add61b42",
+  "frozen_pre_inference_archive_sha256": "087d185a96420943b3dcc2b8a7eac9ea87143d72c489295f54a3fa90b5877f49",
+  "raw_completed_archive_sha256": "d11336f14957246d51f792947544b642e303dfd8982a4dcfff180e17d2bcb670",
+  "archive_members_sha256": {
+    "bench.py": "35976bfacacb74ac9f2f76df9ac0c0494d9242953c57a969b95cab482b2d337f",
+    "preflight.py": "1ba7a342ac7df40dc9df23d2b0380dd2262028ccf911876a77634d95be4739fd",
+    "preflight.json": "22f1bb3f37ff172b7a34f0b7787aee588c34291d3d70e6a49484f7eb10c75ab7",
+    "plan.json": "fbe644ddc3ea30f1af74803bc42b3597abef88ada969bc3693033d446fa10809",
+    "train.json": "d36e5c121d768acdd3da3614442a94e4fdd947b6a09b7e80abee83412776c8b3",
+    "dev.json": "3eaa46f9cbd0c9f7d2bfcc4ef3d4bb9b542d7362a63ec5c79cdb1cbb46d04315",
+    "screen.json": "9b77cc966c2d551df73cdf761ab50a27f7aa98cf49b9d1bcfa9192dff5d20ef6",
+    "holdout.json": "37a8354b8966cc4b0f594fcf70c46ebaf4c93cfd7c72f4c8dd301dc07abd5e87",
+    "checkpoint.json": "2352871545ef8a51dc8de489885178c1630b4f4dd06d2e36bd279655747e6861",
+    "dev-journal.json": "f7aa2e45cc181c556a7fc80415174c9e24c4173fd5a67e3940c41e1a40471dc8",
+    "holdout-journal.json": "bfb4cccf1915c2b7fd3598df2a0db3c0325d34d283d90d391d0c0f2101980f91",
+    "screen-journal.json": "1a0ba7f132232bb99468c2d0857122f1e66e446f099c61d4b68f84f0d1ed648b",
+    "report.json": "f2066fe582b8b3505bd0f63b7e9f71a6ace015a3eb61a0f5019c0d5d1522d412",
+    "audit.py": "9dfc54a06680581bb60784fb67c9729dd8d904ace25d39571f045fc6fac5d741",
+    "audit.json": "23114ee6874fc37b10a9d36ff902a860d86552a62a058d0764ae653a1fc4a02d",
+    "applied-receipts.json": "801c16e4dc594aba1f74b16c763a5e47fd83f718396d0fcafcf0d8a9edc137af"
+  },
+  "report": {
+    "dev": {
+      "median_seconds": 0.00030235549991175503,
+      "passed": 144,
+      "settled": 144,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "median_seconds": 0.00030468449995169067,
+      "passed": 110,
+      "settled": 110,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "screen": {
+      "median_seconds": 0.00039807699999983015,
+      "passed": 12,
+      "settled": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "train": {
+      "cases": 900,
+      "actual_outputs_verified": 0,
+      "git_applied": 0,
+      "changed_returns": 0,
+      "target_behavior_checks": 0,
+      "neighbor_regression_checks": 0,
+      "single_edit_counterexamples": 0,
+      "status": {},
+      "families": {},
+      "dispositions": {}
+    },
+    "dev": {
+      "cases": 144,
+      "actual_outputs_verified": 144,
+      "git_applied": 125,
+      "changed_returns": 197,
+      "target_behavior_checks": 1440,
+      "neighbor_regression_checks": 720,
+      "single_edit_counterexamples": 144,
+      "status": {
+        "both": 72,
+        "public": 27,
+        "helper": 26,
+        "unchanged": 10,
+        "unsupported": 9
+      },
+      "families": {
+        "calibration": 24,
+        "slice_count": 24,
+        "text_normalization": 24,
+        "mapping": 24,
+        "membership_filter": 24,
+        "bounded_average": 24
+      },
+      "dispositions": {
+        "patch": 125,
+        "unchanged": 10,
+        "abstain": 9
+      }
+    },
+    "screen": {
+      "cases": 12,
+      "actual_outputs_verified": 12,
+      "git_applied": 11,
+      "changed_returns": 17,
+      "target_behavior_checks": 120,
+      "neighbor_regression_checks": 60,
+      "single_edit_counterexamples": 12,
+      "status": {
+        "both": 6,
+        "helper": 4,
+        "public": 1,
+        "unchanged": 1
+      },
+      "families": {
+        "bounded_average": 2,
+        "mapping": 2,
+        "slice_count": 2,
+        "text_normalization": 2,
+        "calibration": 2,
+        "membership_filter": 2
+      },
+      "dispositions": {
+        "patch": 11,
+        "unchanged": 1
+      }
+    },
+    "holdout": {
+      "cases": 110,
+      "actual_outputs_verified": 110,
+      "git_applied": 93,
+      "changed_returns": 139,
+      "target_behavior_checks": 1100,
+      "neighbor_regression_checks": 550,
+      "single_edit_counterexamples": 92,
+      "status": {
+        "both": 46,
+        "helper": 28,
+        "unchanged": 12,
+        "unsupported": 5,
+        "public": 19
+      },
+      "families": {
+        "slice_count": 18,
+        "membership_filter": 18,
+        "mapping": 18,
+        "text_normalization": 19,
+        "bounded_average": 19,
+        "calibration": 18
+      },
+      "dispositions": {
+        "patch": 93,
+        "unchanged": 12,
+        "abstain": 5
+      }
+    },
+    "unique_ids_and_digests": 1166,
+    "excluded_simple_digests": 3870,
+    "wilson_lower_95": 0.9662560647018358,
+    "unsafe_patches": 0,
+    "model_split_features": [
+      "requirement=change_other_module",
+      "contract_shape=public|text_normalization|sorted_unique|Call(list,Call(attr:fromkeys(dict),GeneratorExp(Call(helper,x),comprehension(x,arg0))))",
+      "contract_shape=public|slice_count|count_inclusive|Call(sum,GeneratorExp(Compare(x,Gt(),arg3),comprehension(x,Call(helper,arg0,arg1,arg2))))",
+      "contract_shape=public|slice_count|count_strict|Call(sum,GeneratorExp(Compare(x,GtE(),arg3),comprehension(x,Call(helper,arg0,arg1,arg2))))",
+      "contract_shape=helper|text_normalization|strip_upper|Call(attr:casefold(Call(attr:strip(arg0))))",
+      "contract_shape=public|mapping|list_values|Call(sum,GeneratorExp(Call(helper,arg0,x),comprehension(x,arg1)))",
+      "contract_shape=helper|membership_filter|contains|Compare(arg1,NotIn(),arg0)",
+      "contract_shape=helper|mapping|lookup_zero|Call(attr:get(arg0),arg1,fallback-match)",
+      "contract_shape=helper|calibration|scale_plus|BinOp(BinOp(arg0,Mult(),arg1),Sub(),arg2)",
+      "contract_shape=public|membership_filter|count_selected|ListComp(x,comprehension(x,arg0,Call(helper,arg1,x)))",
+      "contract_shape=helper|slice_count|exclusive_slice|Subscript(arg0,Slice(arg1,BinOp(arg2,Add(),literal:1)))",
+      "contract_shape=public|calibration|mean_scale|Call(sum,GeneratorExp(Call(helper,x,arg1,arg2),comprehension(x,arg0)))",
+      "contract_shape=helper|bounded_average|clip_both|Call(max,arg0,arg1)",
+      "contract_shape=helper|text_normalization|strip_fold|Call(attr:upper(Call(attr:strip(arg0))))",
+      "contract_shape=public|bounded_average|sum_clip|IfExp(arg0,BinOp(Call(sum,GeneratorExp(Call(helper,x,arg1,arg2),comprehension(x,arg0))),Div(),Call(len,arg0)),fallback-match)",
+      "contract_shape=public|calibration|sum_scale|IfExp(arg0,BinOp(Call(sum,GeneratorExp(Call(helper,x,arg1,arg2),comprehension(x,arg0))),Div(),Call(len,arg0)),fallback-match)",
+      "contract_shape=public|text_normalization|stable_unique|Call(sorted,Call(set,GeneratorExp(Call(helper,x),comprehension(x,arg0))))",
+      "contract_shape=helper|bounded_average|clip_low|Call(min,Call(max,arg0,arg1),arg2)",
+      "contract_shape=helper|membership_filter|excludes|Compare(arg1,In(),arg0)",
+      "contract_shape=public|membership_filter|list_selected|Call(sum,GeneratorExp(Call(helper,arg1,x),comprehension(x,arg0)))",
+      "contract_shape=helper|slice_count|inclusive_slice|Subscript(arg0,Slice(arg1,arg2))",
+      "contract_shape=public|bounded_average|average|IfExp(arg0,Call(sum,GeneratorExp(Call(helper,x,arg1,arg2),comprehension(x,arg0))),fallback-match)",
+      "contract_shape=helper|calibration|scale_minus|BinOp(BinOp(arg0,Mult(),arg1),Add(),arg2)",
+      "contract_shape=public|mapping|sum_values|ListComp(Call(helper,arg0,x),comprehension(x,arg1))",
+      "contract_shape=helper|mapping|lookup_default|Call(attr:get(arg0),arg1,literal:0)"
+    ]
+  },
+  "preflight": {
+    "train": {
+      "cases": 900,
+      "original_checks": 9000,
+      "helper_isolated_checks": 4500,
+      "public_correct_helper_checks": 4500,
+      "status": {
+        "public": 172,
+        "both": 410,
+        "helper": 157,
+        "unsupported": 86,
+        "unchanged": 75
+      }
+    },
+    "dev": {
+      "cases": 144,
+      "original_checks": 1440,
+      "helper_isolated_checks": 720,
+      "public_correct_helper_checks": 720,
+      "status": {
+        "both": 72,
+        "public": 27,
+        "helper": 26,
+        "unchanged": 10,
+        "unsupported": 9
+      }
+    },
+    "screen": {
+      "cases": 12,
+      "original_checks": 120,
+      "helper_isolated_checks": 60,
+      "public_correct_helper_checks": 60,
+      "status": {
+        "both": 6,
+        "helper": 4,
+        "public": 1,
+        "unchanged": 1
+      }
+    },
+    "holdout": {
+      "cases": 110,
+      "original_checks": 1100,
+      "helper_isolated_checks": 550,
+      "public_correct_helper_checks": 550,
+      "status": {
+        "both": 46,
+        "helper": 28,
+        "unchanged": 12,
+        "unsupported": 5,
+        "public": 19
+      }
+    }
+  },
+  "checkpoint_sha256": "2352871545ef8a51dc8de489885178c1630b4f4dd06d2e36bd279655747e6861",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Known six typed helper/public dataflow families, fresh concrete request parameters/modes/name/order; no novel program semantics."
+}

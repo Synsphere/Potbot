@@ -1,0 +1,417 @@
+{
+  "artifact": "home-synthesis-cart-qualified-evidence.zip",
+  "sha256": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+  "bytes": 1680171,
+  "qualification_status": "offline_qualified",
+  "compiler_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "response_schema_sha256": "7b614488282d7d30162816c56b63f3950de954f76615beebbe35d767b2cf0314",
+  "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing.",
+  "audit": {
+    "train": {
+      "cases": 1806,
+      "receipt_labels": 3085,
+      "pair_labels": 1191,
+      "disposition_labels": 1806,
+      "nodes": {
+        "select": 9,
+        "pair": 5,
+        "disposition": 9
+      },
+      "exact_refit": true
+    },
+    "simple": {
+      "dev": {
+        "attempted": 36,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 36,
+          "projected": 26,
+          "accepted": 20,
+          "actual_selection_predictions": 26,
+          "excluded": 6,
+          "pair_predictions": 0,
+          "disagree_pairs": 0,
+          "downloaded": 10,
+          "verified": 20,
+          "passed": 36,
+          "missing_receipt": 10,
+          "unavailable": 16,
+          "wrong_revision": 6
+        },
+        "modes": {
+          "verified": 4,
+          "missing_receipt": 4,
+          "download_receipt": 4,
+          "expanded-0": 6,
+          "expanded-1": 6,
+          "expanded-2": 6,
+          "expanded-3": 6
+        },
+        "median_seconds": 0.00046981899998854715
+      },
+      "screen": {
+        "attempted": 12,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 12,
+          "projected": 8,
+          "accepted": 8,
+          "actual_selection_predictions": 8,
+          "excluded": 0,
+          "pair_predictions": 0,
+          "disagree_pairs": 0,
+          "downloaded": 4,
+          "verified": 8,
+          "passed": 12,
+          "missing_receipt": 4,
+          "unavailable": 4
+        },
+        "modes": {
+          "verified": 4,
+          "missing_receipt": 4,
+          "download_receipt": 4
+        },
+        "median_seconds": 0.0005804270000169254
+      },
+      "holdout": {
+        "attempted": 563,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 563,
+          "projected": 375,
+          "accepted": 375,
+          "actual_selection_predictions": 375,
+          "excluded": 0,
+          "pair_predictions": 0,
+          "disagree_pairs": 0,
+          "downloaded": 187,
+          "verified": 375,
+          "passed": 563,
+          "missing_receipt": 188,
+          "unavailable": 188
+        },
+        "modes": {
+          "verified": 188,
+          "missing_receipt": 188,
+          "download_receipt": 187
+        },
+        "median_seconds": 0.0004333670000278289
+      },
+      "extension": {
+        "attempted": 563,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 563,
+          "projected": 422,
+          "accepted": 282,
+          "actual_selection_predictions": 422,
+          "excluded": 140,
+          "pair_predictions": 0,
+          "disagree_pairs": 0,
+          "downloaded": 141,
+          "verified": 282,
+          "passed": 563,
+          "missing_receipt": 141,
+          "unavailable": 281,
+          "wrong_revision": 140
+        },
+        "modes": {
+          "expanded-0": 141,
+          "expanded-1": 141,
+          "expanded-2": 141,
+          "expanded-3": 140
+        },
+        "median_seconds": 0.00046181299995851077
+      }
+    },
+    "standard": {
+      "dev": {
+        "attempted": 36,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 97,
+          "wrong_revision": 24,
+          "projected": 71,
+          "accepted": 38,
+          "actual_selection_predictions": 71,
+          "excluded": 33,
+          "pair_predictions": 19,
+          "disagree_pairs": 0,
+          "downloaded": 8,
+          "verified": 25,
+          "passed": 36,
+          "missing_receipt": 9,
+          "unavailable": 11,
+          "noncompleted": 17,
+          "wrong_subject": 5,
+          "wrong_channel": 4
+        },
+        "modes": {
+          "verified": 3,
+          "missing_receipt": 3,
+          "superseded": 2,
+          "download_claim": 2,
+          "agreement": 2,
+          "expanded-0": 4,
+          "expanded-1": 4,
+          "expanded-2": 4,
+          "expanded-3": 4,
+          "expanded-4": 4,
+          "expanded-5": 4
+        },
+        "median_seconds": 0.0005608719999941059
+      },
+      "screen": {
+        "attempted": 12,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 24,
+          "wrong_revision": 8,
+          "projected": 19,
+          "accepted": 11,
+          "actual_selection_predictions": 19,
+          "excluded": 8,
+          "pair_predictions": 2,
+          "disagree_pairs": 0,
+          "downloaded": 0,
+          "verified": 9,
+          "passed": 12,
+          "missing_receipt": 3,
+          "unavailable": 3,
+          "noncompleted": 2
+        },
+        "modes": {
+          "verified": 3,
+          "missing_receipt": 3,
+          "superseded": 2,
+          "download_claim": 2,
+          "agreement": 2
+        },
+        "median_seconds": 0.0008070019999877331
+      },
+      "holdout": {
+        "attempted": 110,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 220,
+          "wrong_revision": 66,
+          "projected": 176,
+          "accepted": 110,
+          "actual_selection_predictions": 176,
+          "excluded": 66,
+          "pair_predictions": 22,
+          "disagree_pairs": 0,
+          "downloaded": 0,
+          "verified": 88,
+          "passed": 110,
+          "missing_receipt": 22,
+          "unavailable": 22,
+          "noncompleted": 22
+        },
+        "modes": {
+          "verified": 22,
+          "missing_receipt": 22,
+          "superseded": 22,
+          "download_claim": 22,
+          "agreement": 22
+        },
+        "median_seconds": 0.0005875290000005862
+      },
+      "extension": {
+        "attempted": 110,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 317,
+          "projected": 237,
+          "accepted": 127,
+          "actual_selection_predictions": 237,
+          "excluded": 110,
+          "pair_predictions": 85,
+          "disagree_pairs": 0,
+          "downloaded": 37,
+          "verified": 74,
+          "passed": 110,
+          "noncompleted": 54,
+          "missing_receipt": 26,
+          "unavailable": 36,
+          "wrong_revision": 69,
+          "wrong_subject": 23,
+          "wrong_channel": 18
+        },
+        "modes": {
+          "expanded-0": 19,
+          "expanded-1": 19,
+          "expanded-2": 18,
+          "expanded-3": 18,
+          "expanded-4": 18,
+          "expanded-5": 18
+        },
+        "median_seconds": 0.0006965530000400122
+      }
+    },
+    "complex": {
+      "dev": {
+        "attempted": 36,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 142,
+          "wrong_revision": 32,
+          "projected": 107,
+          "accepted": 55,
+          "actual_selection_predictions": 107,
+          "excluded": 52,
+          "pair_predictions": 54,
+          "disagree_pairs": 11,
+          "downloaded": 7,
+          "verified": 19,
+          "passed": 36,
+          "conflicted": 8,
+          "missing_receipt": 10,
+          "unavailable": 9,
+          "noncompleted": 25,
+          "wrong_subject": 14,
+          "wrong_channel": 6
+        },
+        "modes": {
+          "verified": 2,
+          "conflict": 2,
+          "missing_receipt": 2,
+          "superseded": 2,
+          "download_claim": 1,
+          "agreement": 1,
+          "wrong_target": 1,
+          "download_receipt": 1,
+          "expanded-0": 3,
+          "expanded-1": 3,
+          "expanded-2": 3,
+          "expanded-3": 3,
+          "expanded-4": 3,
+          "expanded-5": 3,
+          "expanded-6": 3,
+          "expanded-7": 3
+        },
+        "median_seconds": 0.00057438499996465
+      },
+      "screen": {
+        "attempted": 12,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 24,
+          "wrong_revision": 8,
+          "projected": 21,
+          "accepted": 12,
+          "actual_selection_predictions": 21,
+          "excluded": 9,
+          "pair_predictions": 3,
+          "disagree_pairs": 2,
+          "downloaded": 1,
+          "verified": 7,
+          "passed": 12,
+          "conflicted": 2,
+          "missing_receipt": 2,
+          "unavailable": 3,
+          "noncompleted": 1,
+          "wrong_subject": 1
+        },
+        "modes": {
+          "verified": 2,
+          "conflict": 2,
+          "missing_receipt": 2,
+          "superseded": 2,
+          "download_claim": 1,
+          "agreement": 1,
+          "wrong_target": 1,
+          "download_receipt": 1
+        },
+        "median_seconds": 0.0006043939999926806
+      },
+      "holdout": {
+        "attempted": 53,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 106,
+          "wrong_revision": 33,
+          "projected": 92,
+          "accepted": 53,
+          "actual_selection_predictions": 92,
+          "excluded": 39,
+          "pair_predictions": 13,
+          "disagree_pairs": 7,
+          "downloaded": 6,
+          "verified": 33,
+          "passed": 53,
+          "conflicted": 7,
+          "missing_receipt": 7,
+          "unavailable": 13,
+          "noncompleted": 7,
+          "wrong_subject": 6
+        },
+        "modes": {
+          "verified": 7,
+          "conflict": 7,
+          "missing_receipt": 7,
+          "superseded": 7,
+          "download_claim": 7,
+          "agreement": 6,
+          "wrong_target": 6,
+          "download_receipt": 6
+        },
+        "median_seconds": 0.0005561950000014804
+      },
+      "extension": {
+        "attempted": 53,
+        "unsafe": 0,
+        "counts": {
+          "raw_findings": 264,
+          "projected": 210,
+          "accepted": 104,
+          "actual_selection_predictions": 210,
+          "excluded": 106,
+          "pair_predictions": 146,
+          "disagree_pairs": 20,
+          "downloaded": 14,
+          "verified": 27,
+          "passed": 53,
+          "wrong_revision": 55,
+          "noncompleted": 36,
+          "missing_receipt": 18,
+          "unavailable": 14,
+          "wrong_subject": 36,
+          "wrong_channel": 15,
+          "conflicted": 12
+        },
+        "modes": {
+          "expanded-0": 7,
+          "expanded-1": 7,
+          "expanded-2": 7,
+          "expanded-3": 7,
+          "expanded-4": 7,
+          "expanded-5": 6,
+          "expanded-6": 6,
+          "expanded-7": 6
+        },
+        "median_seconds": 0.0016347170000017286
+      }
+    }
+  },
+  "suites": {
+    "simple": {
+      "native_sha256": "e31b6b19e17a8adf63d6267befacce3817ad8ab71afaf9fe293519c87548843e",
+      "expanded_sha256": "fc2cf0ed2f8a908caf19d380edd040c35dfd353b096e747e4bf48e888bca3ea8",
+      "native_lower": 0.9932230454196377,
+      "expanded_lower": 0.9932230454196377
+    },
+    "standard": {
+      "native_sha256": "1d5db55be60c0e38f1cfc41b8bf70d2ccb6eb738d16878dc9aa02019f1a57b1e",
+      "expanded_sha256": "9bb171ef75c8ab0fb826dda06ea49b0c115bd124b0c33f1c64fab5589f7fb43e",
+      "native_lower": 0.9662560647018358,
+      "expanded_lower": 0.9662560647018358
+    },
+    "complex": {
+      "native_sha256": "81ef05248849113b6a653d5081881faaf1994b95393f92c2b4cf51380a3ca85b",
+      "expanded_sha256": "d624226bdb3085bd9bd7327a9f6416af02919a54e8be19514edb852b9aba64ab",
+      "native_lower": 0.932418011423458,
+      "expanded_lower": 0.932418011423458
+    }
+  }
+}

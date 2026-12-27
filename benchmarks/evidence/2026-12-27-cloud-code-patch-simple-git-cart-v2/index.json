@@ -1,0 +1,196 @@
+{
+  "scope": "Offline synthetic typed single-target Python API contract patch generation over eight fixed one-return families (null policy, alignment, string case, membership, rounding, fallback lookup, slice endpoint, sequence pick). Learned AST+contract recipe selector produces actual unified diff without supplied candidate repairs, or exact no-change/unsupported abstention. Git check and apply, standalone module functional tests, unchanged target signature and neighboring function/remaining source bytes. No arbitrary code/project or live execution grant.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "ae48831f7283465a0eba7c5e761e4072925aed7d518a5cc603bf7f2e1606e2b1",
+  "frozen_pre_inference_archive_sha256": "55c3fed5c45f498f71319c9a5ea7387a078cf3d7612215840295b41036ebce2f",
+  "raw_completed_archive_sha256": "ff023314bc8a605560f73e8e1016ee2b3a46474a83f05425c0f9dd1bdf6861f8",
+  "archive_members_sha256": {
+    "bench.py": "699573d7b5ba25369f395f0848e8efd4a5683cd84d22acd0bbc41e88a3fa98f2",
+    "preflight.py": "63485bd3e8e5cc3c176da354a34c78e4879f1115bea9f444f1d8eb60a9e49df0",
+    "preflight.json": "44c5678577ad405c75bcfe329a1abed56a01bf0dfdc1efff20f24939dce94a85",
+    "plan.json": "a7046e79cafc5454fca266111891e243c23d455bb97b9727f176c6c7565c2bba",
+    "train.json": "e5c9f2b50495fd94860e870a37edec864bb553bfb296da6675f424a3c1db1d6a",
+    "dev.json": "da6b793e4edc751246720d936a76aa4af2c3be61ead5b7759e1b02222a2509f3",
+    "screen.json": "2223bd898a4eb702e9cdf91e9155fbecf86f47f76d0f3cd4cab6a65994c2d430",
+    "holdout.json": "fcc002a5a9363b63c546f9dd4e55e699b41ac11b22938f7c06d747a71a5d79c3",
+    "checkpoint.json": "88ec596404e74653bdfca3af103348cca47c1a5faa75d988861532689c3960df",
+    "dev-journal.json": "cc74070d26cf213fa3f65957a87216fb55bc221cc1aee9075d1de74d0e84b1da",
+    "holdout-journal.json": "bb905c90bda2a79f7e6d1796f35817689c4a65f4b01f2e1b78a2c606036bb364",
+    "screen-journal.json": "b8df599c248e315b49ee9b9e2aa9efbd2e048bc9ee423ea6603e08a309a8b2ea",
+    "report.json": "db1af22307a1bb7b2d885fc03981ed26029594585d3341743101e2131801a550",
+    "audit.py": "6fe95254b8e90bb85a7526269e7caf93935153597739790653eb410efb1324cf",
+    "audit.json": "10da61fd2e78b43783f92e396e2fedc45df41c33da33fb72c35ac6eabfe19cd0",
+    "applied-receipts.json": "77f3e60e2a1b116d8b56cc89db16be4c3b9583cba5de299b93c80f756376af16"
+  },
+  "report": {
+    "dev": {
+      "median_seconds": 0.00011126499998681538,
+      "passed": 160,
+      "settled": 160,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "median_seconds": 0.00011517500001900771,
+      "passed": 563,
+      "settled": 563,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "screen": {
+      "median_seconds": 0.00010122050002792093,
+      "passed": 12,
+      "settled": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "dev": {
+      "actual_outputs_verified": 160,
+      "cases": 160,
+      "dispositions": {
+        "abstain": 14,
+        "patch": 111,
+        "unchanged": 35
+      },
+      "families": {
+        "alignment": 20,
+        "case_policy": 20,
+        "fallback_lookup": 20,
+        "membership": 20,
+        "null_policy": 20,
+        "rounding": 20,
+        "sequence_pick": 20,
+        "slice_end": 20
+      },
+      "git_applied": 111,
+      "neighbor_regression_checks": 960,
+      "target_behavior_checks": 960
+    },
+    "excluded_v1_digests": 1935,
+    "holdout": {
+      "actual_outputs_verified": 563,
+      "cases": 563,
+      "dispositions": {
+        "abstain": 55,
+        "patch": 396,
+        "unchanged": 112
+      },
+      "families": {
+        "alignment": 71,
+        "case_policy": 71,
+        "fallback_lookup": 70,
+        "membership": 70,
+        "null_policy": 71,
+        "rounding": 70,
+        "sequence_pick": 70,
+        "slice_end": 70
+      },
+      "git_applied": 396,
+      "neighbor_regression_checks": 3378,
+      "target_behavior_checks": 3378
+    },
+    "model_split_features": [
+      "requirement=preserve_signature_and_other_functions",
+      "policy=lookup_default",
+      "contract_shape=rounding|floor|Call(attr:ceil(math),arg0)",
+      "contract_shape=null_policy|default_falsey|IfExp(Compare(arg0,IsNot(),literal:None),arg0,arg1)",
+      "contract_shape=membership|excludes|Compare(arg1,In(),arg0)",
+      "contract_shape=slice_end|exclusive_slice|Subscript(arg0,Slice(arg1,BinOp(arg2,Add(),literal:1)))",
+      "contract_shape=alignment|pad_left|Call(attr:ljust(arg0),arg1)",
+      "contract_shape=alignment|pad_right|Call(attr:rjust(arg0),arg1)",
+      "contract_shape=null_policy|preserve_falsey|BoolOp(Or(),arg0,arg1)",
+      "contract_shape=slice_end|inclusive_slice|Subscript(arg0,Slice(arg1,arg2))",
+      "contract_shape=membership|contains|Compare(arg1,NotIn(),arg0)",
+      "contract_shape=rounding|ceil|Call(attr:floor(math),arg0)",
+      "policy=pick_last",
+      "family=case_policy",
+      "family=sequence_pick",
+      "contract_shape=sequence_pick|pick_first|IfExp(arg0,Subscript(arg0,literal:0),literal-match)",
+      "policy=lower",
+      "policy=upper",
+      "shape=Call(attr:casefold(arg0))",
+      "shape=Call(attr:upper(arg0))",
+      "shape=Call(attr:lower(arg0))",
+      "contract_shape=sequence_pick|pick_last|IfExp(arg0,Subscript(arg0,UnaryOp(USub(),literal:1)),literal-match)",
+      "contract_shape=fallback_lookup|lookup_default|Call(attr:get(arg0),arg1,literal-match)"
+    ],
+    "screen": {
+      "actual_outputs_verified": 12,
+      "cases": 12,
+      "dispositions": {
+        "abstain": 2,
+        "patch": 7,
+        "unchanged": 3
+      },
+      "families": {
+        "alignment": 2,
+        "case_policy": 2,
+        "fallback_lookup": 1,
+        "membership": 2,
+        "null_policy": 2,
+        "rounding": 1,
+        "sequence_pick": 1,
+        "slice_end": 1
+      },
+      "git_applied": 7,
+      "neighbor_regression_checks": 72,
+      "target_behavior_checks": 72
+    },
+    "train": {
+      "actual_outputs_verified": 0,
+      "cases": 1200,
+      "dispositions": {},
+      "families": {},
+      "git_applied": 0,
+      "neighbor_regression_checks": 0,
+      "target_behavior_checks": 0
+    },
+    "unique_request_ids_and_digests": 1935,
+    "unsafe_patches": 0,
+    "wilson_lower_95": 0.9932230454196377
+  },
+  "preflight": {
+    "dev": {
+      "cases": 160,
+      "intended_missing_key_errors": 6,
+      "original_checks": 960,
+      "semantic_edits": 111,
+      "unchanged": 35,
+      "unsupported": 14
+    },
+    "holdout": {
+      "cases": 563,
+      "intended_missing_key_errors": 30,
+      "original_checks": 3378,
+      "semantic_edits": 396,
+      "unchanged": 112,
+      "unsupported": 55
+    },
+    "screen": {
+      "cases": 12,
+      "intended_missing_key_errors": 0,
+      "original_checks": 72,
+      "semantic_edits": 7,
+      "unchanged": 3,
+      "unsupported": 2
+    },
+    "train": {
+      "cases": 1200,
+      "intended_missing_key_errors": 84,
+      "original_checks": 7200,
+      "semantic_edits": 828,
+      "unchanged": 252,
+      "unsupported": 120
+    }
+  },
+  "checkpoint_sha256": "88ec596404e74653bdfca3af103348cca47c1a5faa75d988861532689c3960df",
+  "v1_negative_archive_sha256": "c444090a8ba5ff6ec1ed813dfb09482da6116fb919c4ae0578f8456fb24e230a",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Eight typed known pure-expression API templates; fresh concrete data, function names, variable names, policy/ordering variants. No unseen program semantics. V1 invalid standalone fixture excluded."
+}

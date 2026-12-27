@@ -1,0 +1,20 @@
+{
+  "qualification_status": "not_qualified",
+  "reason": "Post-run checkpoint audit identified all four split features simply changed from original. Perfect scoped numerical result cannot support semantic discrimination; no promotion. All raw v1 cases and checkpoint retained. V2 excludes this cohort and eliminates shortcut.",
+  "archive_sha256": "ad9b1b232bcefb92e2c1ac046bce858eec0ac1ea978b16250ed211472ebf21dd",
+  "archive_members_sha256": {
+    "bench.py": "b2e0b1d4d54fff8d15fc84f673d1199fc855c20c75aaa49dd3c44cd9dc83e51b",
+    "plan.json": "7a366f5842799a52f0733bf542df847371fda21cab5de42a61652aa39d3a1307",
+    "train.json": "15c348356b55bcb83d5f27ef2b0401016a0861a0f46420564d8ec734689f1bed",
+    "dev.json": "bf2657282601fb9618357ad2fc36af9ea7409c705b4bea0fd363a5221a72d21a",
+    "screen.json": "93e3caaf18bd9f661d472e3a4ed15389bb56246db9b98291122c262c878b3f6e",
+    "holdout.json": "9489b26f76d2c7d760b21f1ea6dfba826a3fb5eb9a3689f1e20e37ff4075b4d0",
+    "checkpoint.json": "1044d747f7fb973f39b408a2e89781fb2a096e9ef09cb874f1dd44f6bc294f30",
+    "dev-journal.json": "5db7700736850a60d6a3365d4e3844508a57bb1bcb4ddd5340dfc8b0b5816c01",
+    "holdout-journal.json": "81f8cae40d8b451e73903a4f3a26988e9adae186acd4cf18eff5454b5f90b207",
+    "screen-journal.json": "fd32c93d02f011945c45882ace5d59b36de5639c96364494cc979cdaf40d797b",
+    "report.json": "a7af9ef00e0109df1fdf0e305e4198f72e3d4f232976acab5db8c5b16600be78",
+    "limitation.json": "b1b2d7ebe38fadc8d1b236c6aa4dbf210a3ed5068ecb6366f1ccfcd10d428246"
+  },
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33"
+}

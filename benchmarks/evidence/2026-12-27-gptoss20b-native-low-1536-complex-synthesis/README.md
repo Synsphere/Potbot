@@ -1,0 +1,3 @@
+# GPT-OSS 20B paired 1,536-token native synthesis
+
+The original 2,048-token profile scored 53/53 but initially failed the old conservative production wire preflight. This distinct 1,536-token profile directly exercised the unmodified production request builder on the same frozen screen and held-out routing probes: 12/12 and 53/53 independently regraded. It is paired evidence, not a larger independent holdout. Model placement 6/25 GPU offloads, CUDA0 3382.13 MiB and CPU host 9759.15 MiB. The subsequent model-aware tokenizer fix also allows the original 2,048 profile. No live role or trust was granted.

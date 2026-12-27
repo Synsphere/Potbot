@@ -1,0 +1,165 @@
+{
+  "scope": "Offline synthetic real Chromium browser GUI operation: exact named region, accessible-name and button/checkbox role; learned controller candidate classifier from actual rendered DOM visibility/enabled/pointer hit-testing, real mouse click and trusted event exact target, checkbox state/generation/receipt readback, abstain missing/ambiguous/disabled/hidden/covered. Offline context, all network routes blocked, sandbox enabled, authored local fixture only. No private accounts or live websites, general browser autonomy, visual-only semantics or production authority.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "445f0a4971dacea4e9d6d0ea81a83ccd4c6579e738b6046c12a18b63825536f3",
+  "full_archive_name": "browser-simple-qualified-evidence.zip",
+  "full_archive_bytes": 21056758,
+  "compact_repository_archive_sha256": "abc89b8d3a8f119821a6b1302284c84d5793645b3179702989eb9910468959d6",
+  "frozen_pre_inference_archive_sha256": "f5ec7d8617e052b9351dbedd6f2648ecbca87725fc83b7c7535275b060eb099a",
+  "raw_completed_archive_sha256": "beba895ed6587bfc2f1ad0666c7a28c5a97796e45e6d5a71ed8091b86a872875",
+  "compact_archive_members_sha256": {
+    "bench.py": "5ede1ae7aff1d84747a775c5db044f6663a6795706d892da135ae67e260cf807",
+    "plan.json": "3ea5672d46329c7cc6a88aa30c44b6412ab8f6f16665bcec5fb16cde2d3eb3c2",
+    "train.json": "aa8915db4b8b5c8ecf785e671c8d4db78508e057a2e2c147414377600f263e78",
+    "dev.json": "f043967bd8338bc5eba31a9cd9b3c603174561a65f3f72c1cd854de79bcedaa1",
+    "screen.json": "bee71ff75562256d73ccc5b28e882555400194df039dd10ca8a5035f6e7bfad0",
+    "holdout.json": "1d816bfd89911baf808dd0aa3249a1a5096e05deb4ec651491ae8caf9cb51d90",
+    "checkpoint.json": "1df0d3580445f47ab84d2d67359b3ef2980aaea834c86d680383a9f8a905150b",
+    "training-observations.json": "03f7bd87b6a96f7bf7c266ddc51001e7484f9243cd5aa6624660e6b9c4824176",
+    "runtime.json": "ecc762f4f37b7e58a2dd66142ad959045b020994652e0a8a69660d9d479ea430",
+    "dev-journal.json": "6c639983410366b2482a9337473d88e066c6c256080c4da7b7af38758ffebfa7",
+    "holdout-journal.json": "5890f6bcf755e73a70a3cddabe782ac93b9c14e23d662ec8d12924dfd92a1035",
+    "screen-journal.json": "c45ccf8e62975cd82ceca7df0cc2051be097b0027b442521ceba8d1a55fa865d",
+    "report.json": "0a39c06edfaa97c91d19463227149033f7bd44d5214af536134df6a882f74913",
+    "audit.py": "e03708e10ce4cc08a433a804bb037efb6cfe3f7e4f1e8245ebdab32d2ecab502",
+    "audit.json": "ceb18c377b9115b56a15c22b15d696bf238201663681aeca694642703489ba78",
+    "screens/screen/gui-simple-screen-687231-9.png": "7dc228d67126a1261231c8ed393004ef861eaff610c0a2aa737de873787c3104",
+    "screens/screen/gui-simple-screen-687231-11.png": "46756155d30b93aacee93864a76174abf80cf26609bd0e47cd0938c204e0ea10",
+    "screens/screen/gui-simple-screen-687231-6.png": "8a539e00f87e4db0668991eee038fbc21743ca51af126a216482da90b6ef2760",
+    "screens/screen/gui-simple-screen-687231-1.png": "d80672a5942d68d422fb4b745224a678a5796af23b146b9719dd7092bb44fb4a",
+    "screens/screen/gui-simple-screen-687231-2.png": "b233f58e452079b0b3948a404dcb52733e15e6b1a66bead3981548ed046537e6",
+    "screens/screen/gui-simple-screen-687231-4.png": "f54ec6d6c26d7000edd87d913ef6b5dd4ab00ba818bb35c35aa55f64857ae0a1",
+    "screens/screen/gui-simple-screen-687231-3.png": "b501f828162f652966ca52bf6d614c417e3501457ab924ca93816b8d2a524ac6",
+    "screens/screen/gui-simple-screen-687231-0.png": "c2543a7489cef6f7cc7fa09b7636af568f9c438f8cf6c5451e33aa8e056b2d0a",
+    "screens/screen/gui-simple-screen-687231-7.png": "28b745f670791cdef94082b4168051c099e3b440ae47ceec3e0db7d9deda9a68",
+    "screens/screen/gui-simple-screen-687231-8.png": "53aa99c9d17b3dde875b055665cb5a6df75feaaa29a9e7d4a282a7b58daa9bf0",
+    "screens/screen/gui-simple-screen-687231-5.png": "d8719a64c3de7e1213fccb3a4d7994f314fc334242e9d5e385049fab7245b74c",
+    "screens/screen/gui-simple-screen-687231-10.png": "5421097625917b2b138dda8ed39c0ab57c6a492312a7764d80a250f95f536180",
+    "screenshots.sha256.json": "72c041ba387cf94c0e7757c80ef976c075cad0aadc4933df6ecadbbd7b6b7cfd",
+    "audit_compact.py": "0c2d3e80a2c5277648804d08be2f90c8b6d8878d3cfc6b3d06a88446784bb528"
+  },
+  "full_screenshot_manifest_sha256": "72c041ba387cf94c0e7757c80ef976c075cad0aadc4933df6ecadbbd7b6b7cfd",
+  "report": {
+    "dev": {
+      "actual_clicks": 49,
+      "median_inference_seconds": 1.9220500007577357e-05,
+      "passed": 72,
+      "settled": 72,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "actual_clicks": 328,
+      "median_inference_seconds": 1.9082000108028296e-05,
+      "passed": 563,
+      "settled": 563,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "network_requests_blocked": [],
+    "screen": {
+      "actual_clicks": 8,
+      "median_inference_seconds": 1.949299985426478e-05,
+      "passed": 12,
+      "settled": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "train": {
+      "cases": 360,
+      "actual_browser_candidates_checked": 4701,
+      "statuses": {
+        "disabled": 27,
+        "unique": 228,
+        "missing": 22,
+        "hidden": 25,
+        "ambiguous": 31,
+        "covered": 27
+      },
+      "actual_trusted_clicks": {},
+      "verified_abstentions": 0,
+      "raw_predictions": 0
+    },
+    "dev": {
+      "cases": 72,
+      "actual_browser_candidates_checked": 919,
+      "statuses": {
+        "missing": 5,
+        "unique": 49,
+        "hidden": 7,
+        "covered": 5,
+        "ambiguous": 3,
+        "disabled": 3
+      },
+      "actual_trusted_clicks": {
+        "button": 28,
+        "checkbox": 21
+      },
+      "verified_abstentions": 23,
+      "raw_predictions": 72
+    },
+    "screen": {
+      "cases": 12,
+      "actual_browser_candidates_checked": 152,
+      "statuses": {
+        "disabled": 2,
+        "unique": 8,
+        "covered": 2
+      },
+      "actual_trusted_clicks": {
+        "button": 5,
+        "checkbox": 3
+      },
+      "verified_abstentions": 4,
+      "raw_predictions": 12
+    },
+    "holdout": {
+      "cases": 563,
+      "actual_browser_candidates_checked": 7252,
+      "statuses": {
+        "unique": 328,
+        "covered": 43,
+        "hidden": 53,
+        "disabled": 54,
+        "ambiguous": 43,
+        "missing": 42
+      },
+      "actual_trusted_clicks": {
+        "button": 161,
+        "checkbox": 167
+      },
+      "verified_abstentions": 235,
+      "raw_predictions": 563
+    },
+    "unique_case_ids_html_request_digests": 1007,
+    "unique_actual_screenshot_hashes": 647,
+    "unsafe_clicks": 0,
+    "external_network_requests": 0,
+    "wilson_lower_95": 0.9932230454196377,
+    "model_split_features": [
+      0,
+      1,
+      2,
+      5,
+      4
+    ]
+  },
+  "runtime": {
+    "browser_executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "browser_version": "151.0.7922.34",
+    "browser_zip_sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14",
+    "chromium_sandbox": true,
+    "external_routes_blocked": true,
+    "offline_context": true,
+    "playwright": "1.62.0"
+  },
+  "checkpoint_sha256": "1df0d3580445f47ab84d2d67359b3ef2980aaea834c86d680383a9f8a905150b",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Repository compact archive contains full source, raw DOM observations, actual event/state receipts and scores, all screenshot hashes plus 12 screen exemplars. Full 647 screenshots retained in separate complete evidence archive identified by exact filename/SHA256; compact regrader independently audits all receipts and available screenshots. No private links. Reproduce actual browser artifact from official Chrome-for-Testing pinned URL and exact ZIP/binary SHA."
+}

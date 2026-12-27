@@ -1,0 +1,139 @@
+{
+  "artifact": "home-synthesis-negative-results.zip",
+  "sha256": "1bff50589da48f55e13729a71467cfacb5faca44083c6328c273ac521b5deb4e",
+  "bytes": 151557,
+  "scope": "Two failed synthetic Home synthesis candidates; no live promotion, tools or account access.",
+  "records": [
+    {
+      "run": "run502-qwen2b-cpu-home-synthesis-count-clarified",
+      "regraded": {
+        "screen": [
+          12,
+          11
+        ],
+        "qualification": [
+          24,
+          22
+        ]
+      },
+      "untouched": 539,
+      "qualified": false
+    },
+    {
+      "run": "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex",
+      "regraded": {
+        "screen": [
+          12,
+          2
+        ]
+      },
+      "qualified": false
+    }
+  ],
+  "files": {
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-pid.txt": {
+      "bytes": 7,
+      "sha256": "28bdc522e2ac21d88beb13e4ea470fed7972b1da58f9c48e7f9226004a7b4205"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-183805.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-183805.stdout.log": {
+      "bytes": 226,
+      "sha256": "309ec703bf485f3d5c5367c2fe2588ff10ea826284a1758ae7acad09cbb06703"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-184012.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-184012.stdout.log": {
+      "bytes": 180,
+      "sha256": "2acc6626e6e65d335f70236669a2613b141e476d80db32aae88561d5c41b1b37"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-184158.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-184158.stdout.log": {
+      "bytes": 79,
+      "sha256": "ea5ad7de8d97cf41ae1cafd70e0b5dcedec82b3133ef494eca269b4f57855fe9"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-184314.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller-watch-20261227-184314.stdout.log": {
+      "bytes": 219,
+      "sha256": "f37fe511b5f050be85f4f4cedb19e8573857ce1bd61316d7f6364c60f205d366"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller.py": {
+      "bytes": 7756,
+      "sha256": "2d3f0187a1e2c8937e2441b272c231c1b5bee777b9cb42b74747c30294e80b75"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/controller.stdout.log": {
+      "bytes": 1159,
+      "sha256": "e7478d0e6c9f195064a529179697dacc2739d12004da424136d0ddcbd1dfc1e4"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/journal.jsonl": {
+      "bytes": 23977,
+      "sha256": "7eb8de615090115b5549e31c03a657b9f4d8c12b263eea330447bae5501029ce"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/manifest.json": {
+      "bytes": 1380087,
+      "sha256": "6df8f4eae7dc4d3ff7c170fb350adcde31f7afccdfe076c418607ff238cd1b48"
+    },
+    "run502-qwen2b-cpu-home-synthesis-count-clarified/report.json": {
+      "bytes": 1249,
+      "sha256": "4e902c1571be794eee03a9054fb0c50a37437f56b969d9c5fdee16cc8bb82d59"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/controller-pid.txt": {
+      "bytes": 7,
+      "sha256": "96cfd0609a99fe163eed7969e58673291728bde9c93aff00c613c994c8255fb0"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/controller.py": {
+      "bytes": 5697,
+      "sha256": "cd9237827946040a85a74dc9aab21caec7bcae7f38fbb591ee9fba0880484ece"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/controller.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/controller.stdout.log": {
+      "bytes": 2382,
+      "sha256": "4dda050d2ea68ca7fafe8e4bf39808cf014d760196808286dd519fd24da09a16"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/download-receipt.json": {
+      "bytes": 238,
+      "sha256": "3e617242e8d6a0686c52834149bb0546ec0fd324022251cbe5ba9ee95f75952c"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/qwen3.5-4b-q4_K_M/execution-settings.json": {
+      "bytes": 307,
+      "sha256": "e1ccf9345ed74f97ab1031c98fa9e6904126dbdd4570f86a969a9784899f536f"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/qwen3.5-4b-q4_K_M/runs/18d606306578e5a4584248cbf9d80ee38b803ea36b9bcb426ee4bb7d1c8ac42e/screen/journal.jsonl": {
+      "bytes": 42846,
+      "sha256": "d80fc788cbf2a64110d72ee1c40e05e3e078c72b36e17f5cf559b76304ab56bd"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/qwen3.5-4b-q4_K_M/runs/18d606306578e5a4584248cbf9d80ee38b803ea36b9bcb426ee4bb7d1c8ac42e/screen/manifest.json": {
+      "bytes": 25304,
+      "sha256": "99a3ef9b68d8dee99d92296ce62ca2a5ed5065f34b282a06073cb623699de6ec"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/qwen3.5-4b-q4_K_M/runs/18d606306578e5a4584248cbf9d80ee38b803ea36b9bcb426ee4bb7d1c8ac42e/screen/report.json": {
+      "bytes": 3769,
+      "sha256": "9a23f43c57b8341807264806b3d1c33c52ccd68914ec9fdf98f8e98a6b8e3af8"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/qwen3.5-4b-q4_K_M/runs/18d606306578e5a4584248cbf9d80ee38b803ea36b9bcb426ee4bb7d1c8ac42e/screen.json": {
+      "bytes": 588,
+      "sha256": "91f9c08d56de2e92cdff6ed60cb7945208ddbe52412b95ca5438bd26a13c5721"
+    },
+    "run503-qwen4b-gpu-nonthinking-native-home-synthesis-complex/qwen3.5-4b-q4_K_M/runs/queue-report.json": {
+      "bytes": 1663,
+      "sha256": "a2905cb83be7fe6d88fa4f38124a979a9fd0a37d21d5cc3b29a88414ae9162d7"
+    }
+  }
+}

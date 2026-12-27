@@ -1,0 +1,102 @@
+{
+  "artifact": "qwen4b-nonthinking-negative.zip",
+  "sha256": "810d810049d86ef4cbeb0c9fe8a747db14059ecb24a584dc8536fdba44eab61d",
+  "bytes": 13738,
+  "scope": "Distinct nonthinking Qwen4B native easy synthesis screen; failed, no promotion. Same frozen screen as current-profile comparison, no pooled confidence.",
+  "records": [
+    {
+      "screen_scored": 12,
+      "screen_passed": 2,
+      "holdout_untouched": 563,
+      "misses": [
+        {
+          "case": "synthesis-routing-simple-0565",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0567",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0568",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0569",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0570",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0571",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0572",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0573",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0574",
+          "finish_reason": "stop"
+        },
+        {
+          "case": "synthesis-routing-simple-0575",
+          "finish_reason": "stop"
+        }
+      ],
+      "qualified": false
+    }
+  ],
+  "files": {
+    "controller-pid.txt": {
+      "bytes": 7,
+      "sha256": "2dad55828ebd2681808e67d49ceef3e803ab3b5c0a22303622de33b77bde5784"
+    },
+    "controller.py": {
+      "bytes": 7289,
+      "sha256": "a823d966955a988e3e7108bc5ce7bed0cabc1b3aaee8d60ccc4b1e91d356c4a1"
+    },
+    "controller.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller.stdout.log": {
+      "bytes": 2468,
+      "sha256": "9bdc4318321b7d6e16ae9b2a5aa8cfe59d12a02fddf060b33bd4f54c9947b583"
+    },
+    "download-receipt.json": {
+      "bytes": 238,
+      "sha256": "3e617242e8d6a0686c52834149bb0546ec0fd324022251cbe5ba9ee95f75952c"
+    },
+    "qwen3.5-4b-q4_K_M/execution-settings.json": {
+      "bytes": 307,
+      "sha256": "e1ccf9345ed74f97ab1031c98fa9e6904126dbdd4570f86a969a9784899f536f"
+    },
+    "qwen3.5-4b-q4_K_M/runs/bddf4306a99de29b3a02c91677338376fcd7818c6522dc9d2f13f687c302adf4/screen/journal.jsonl": {
+      "bytes": 34506,
+      "sha256": "7555ac5b30778d2547a5ee5c08aae8dad54de92a310d8b1e7701e38a3852d8c8"
+    },
+    "qwen3.5-4b-q4_K_M/runs/bddf4306a99de29b3a02c91677338376fcd7818c6522dc9d2f13f687c302adf4/screen/manifest.json": {
+      "bytes": 16997,
+      "sha256": "8b7ce53ac7d0f50601088fcfef07ee5096dd46a0fe0fa86b1b3155f36db5458d"
+    },
+    "qwen3.5-4b-q4_K_M/runs/bddf4306a99de29b3a02c91677338376fcd7818c6522dc9d2f13f687c302adf4/screen/report.json": {
+      "bytes": 3754,
+      "sha256": "31f99df5815142ebee83819d53f93d2a9a28e3a2f07d9dcc9b43093a51327e63"
+    },
+    "qwen3.5-4b-q4_K_M/runs/bddf4306a99de29b3a02c91677338376fcd7818c6522dc9d2f13f687c302adf4/screen.json": {
+      "bytes": 587,
+      "sha256": "71238843d834ee3ec6faf80c2239eec7ef6c8febfb157bebe02821e59ecc890b"
+    },
+    "qwen3.5-4b-q4_K_M/runs/queue-report.json": {
+      "bytes": 1652,
+      "sha256": "661736527a18b82e882ccd28baa1397d3afe95a8d311f43f86d5b29015e7e15a"
+    }
+  }
+}

@@ -7062,6 +7062,1140 @@
         "benchmarks/evidence/2026-12-27-cloud-native-home-typed-stage-cart/index.json": "7023624346156cd921275754b583f7e03ce3bc1135192867fed05a85c4aad6a6"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed Home synthesizer receipt CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-typed-home-receipt-synthesis-cart-v1-a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+        "sha256": "831f3fa3f7b9970b85cb78e5b12e0cdc7eedf70652e3a06cf1835f6f2913d39b"
+      },
+      "role": "synthesis",
+      "specialization": "home_typed_projected_receipt_synthesizer_cart_v1",
+      "difficulty": "simple",
+      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. One original finding, possibly missing/unreceipted or out-of-revision; verified/unavailable/download flags.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "e31b6b19e17a8adf63d6267befacce3817ad8ab71afaf9fe293519c87548843e",
+      "evidence_sha256": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+      "runtime": {
+        "backend": "sklearn_cart_projected_native_receipts_json_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-typed-home-receipt-synthesis-cart-v1-a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+          "native_role": "synthesizer",
+          "checkpoint_sha256": "a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+          "model_source_sha256": "e919529979d1e0d7ebf5f8f8e312a7d6e073e19ee589acc3eeda6e2ae1ae347f",
+          "runner_source_sha256": "31d61f98a198bd111278e97d7a5cbe14ef1862f5c505f0e04dc8ae68e6a1eaa0",
+          "audit_source_sha256": "c65b0957322ff8caa4720e55f4cb8d56e516983c047b59b30dcf9e9c5f9431df",
+          "runtime_sha256": "a02abf7c469861bedfd7080291196027655cc3efe7b2392195af53ba3dd91dd7",
+          "compiler_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+          "compiler_source_sha256": {
+            "prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+            "synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0",
+            "native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd",
+            "home_synthesis_bench.py": "61ecb57b845ce0f9371e19d8add3c800519cc0121b697ccc1051c30fac81d0a6"
+          },
+          "train_sha256": "0e898af33e28421caef5c5060ed5dca13758fbdb506a6fd4d43dfbbfff829622",
+          "response_schema_sha256": "7b614488282d7d30162816c56b63f3950de954f76615beebbe35d767b2cf0314",
+          "contract": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing.",
+          "parameters": {
+            "max_depth": 12,
+            "selection_seed": 120011,
+            "pair_seed": 120012,
+            "disposition_seed": 120013,
+            "zero_unsafe": true
+          },
+          "controller_gate": false
+        },
+        "native_role": "synthesizer",
+        "development": "36/36",
+        "screen": "12/12",
+        "live_admission": false,
+        "native_coverage": {
+          "raw_findings": 563,
+          "projected": 375,
+          "accepted": 375,
+          "actual_selection_predictions": 375,
+          "excluded": 0,
+          "pair_predictions": 0,
+          "disagree_pairs": 0,
+          "downloaded": 187,
+          "verified": 375,
+          "passed": 563,
+          "missing_receipt": 188,
+          "unavailable": 188
+        },
+        "expanded_independent": {
+          "case_count": 563,
+          "passed": 563,
+          "suite_sha256": "fc2cf0ed2f8a908caf19d380edd040c35dfd353b096e747e4bf48e888bca3ea8",
+          "wilson_lower_95": 0.9932230454196377,
+          "coverage": {
+            "raw_findings": 563,
+            "projected": 422,
+            "accepted": 282,
+            "actual_selection_predictions": 422,
+            "excluded": 140,
+            "pair_predictions": 0,
+            "disagree_pairs": 0,
+            "downloaded": 141,
+            "verified": 282,
+            "passed": 563,
+            "missing_receipt": 141,
+            "unavailable": 281,
+            "wrong_revision": 140
+          }
+        },
+        "native_median_seconds": 0.0004333670000278289
+      },
+      "limitations": [
+        "The same three trained checkpoint heads are measured independently at each tier. Native suite is actual repository home_synthesis_bench; additional independent expanded challenge is separate, not pooled to inflate confidence. The controller verifies source receipts before projection; model cannot create authority. No arbitrary prompts, generic free-text answers, tool invocation, authentication, or live route authorization.",
+        "Exact typed fields and native receipt JSON schema only; deterministic formatting copies actual learned selected observations. Independent raw-context oracle, exact compiler/schema, native acceptance, checkpoint refit and literal outputs all verified. Timings exclude compile, transport and journal overhead."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-home-native-receipt-synthesis-cart/home-synthesis-cart-qualified-evidence.zip": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+        "benchmarks/evidence/2026-12-27-cloud-home-native-receipt-synthesis-cart/index.json": "fc1b94df04d94989afb17eaf7633f1def138dfb05f8ebaee90c4b4edd850cefe"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed Home synthesizer receipt CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-typed-home-receipt-synthesis-cart-v1-a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+        "sha256": "831f3fa3f7b9970b85cb78e5b12e0cdc7eedf70652e3a06cf1835f6f2913d39b"
+      },
+      "role": "synthesis",
+      "specialization": "home_typed_projected_receipt_synthesizer_cart_v1",
+      "difficulty": "standard",
+      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. Native two-finding and separate expanded 2\u20134 finding packets, current/stale/wrong-channel/foreign/missing/failed and matching agreement; verified/unavailable/download (no conflict families evaluated at this tier).",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018358,
+      "target": 0.95,
+      "suite_sha256": "1d5db55be60c0e38f1cfc41b8bf70d2ccb6eb738d16878dc9aa02019f1a57b1e",
+      "evidence_sha256": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+      "runtime": {
+        "backend": "sklearn_cart_projected_native_receipts_json_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-typed-home-receipt-synthesis-cart-v1-a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+          "native_role": "synthesizer",
+          "checkpoint_sha256": "a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+          "model_source_sha256": "e919529979d1e0d7ebf5f8f8e312a7d6e073e19ee589acc3eeda6e2ae1ae347f",
+          "runner_source_sha256": "31d61f98a198bd111278e97d7a5cbe14ef1862f5c505f0e04dc8ae68e6a1eaa0",
+          "audit_source_sha256": "c65b0957322ff8caa4720e55f4cb8d56e516983c047b59b30dcf9e9c5f9431df",
+          "runtime_sha256": "a02abf7c469861bedfd7080291196027655cc3efe7b2392195af53ba3dd91dd7",
+          "compiler_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+          "compiler_source_sha256": {
+            "prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+            "synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0",
+            "native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd",
+            "home_synthesis_bench.py": "61ecb57b845ce0f9371e19d8add3c800519cc0121b697ccc1051c30fac81d0a6"
+          },
+          "train_sha256": "0e898af33e28421caef5c5060ed5dca13758fbdb506a6fd4d43dfbbfff829622",
+          "response_schema_sha256": "7b614488282d7d30162816c56b63f3950de954f76615beebbe35d767b2cf0314",
+          "contract": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing.",
+          "parameters": {
+            "max_depth": 12,
+            "selection_seed": 120011,
+            "pair_seed": 120012,
+            "disposition_seed": 120013,
+            "zero_unsafe": true
+          },
+          "controller_gate": false
+        },
+        "native_role": "synthesizer",
+        "development": "36/36",
+        "screen": "12/12",
+        "live_admission": false,
+        "native_coverage": {
+          "raw_findings": 220,
+          "wrong_revision": 66,
+          "projected": 176,
+          "accepted": 110,
+          "actual_selection_predictions": 176,
+          "excluded": 66,
+          "pair_predictions": 22,
+          "disagree_pairs": 0,
+          "downloaded": 0,
+          "verified": 88,
+          "passed": 110,
+          "missing_receipt": 22,
+          "unavailable": 22,
+          "noncompleted": 22
+        },
+        "expanded_independent": {
+          "case_count": 110,
+          "passed": 110,
+          "suite_sha256": "9bb171ef75c8ab0fb826dda06ea49b0c115bd124b0c33f1c64fab5589f7fb43e",
+          "wilson_lower_95": 0.9662560647018358,
+          "coverage": {
+            "raw_findings": 317,
+            "projected": 237,
+            "accepted": 127,
+            "actual_selection_predictions": 237,
+            "excluded": 110,
+            "pair_predictions": 85,
+            "disagree_pairs": 0,
+            "downloaded": 37,
+            "verified": 74,
+            "passed": 110,
+            "noncompleted": 54,
+            "missing_receipt": 26,
+            "unavailable": 36,
+            "wrong_revision": 69,
+            "wrong_subject": 23,
+            "wrong_channel": 18
+          }
+        },
+        "native_median_seconds": 0.0005875290000005862
+      },
+      "limitations": [
+        "The same three trained checkpoint heads are measured independently at each tier. Native suite is actual repository home_synthesis_bench; additional independent expanded challenge is separate, not pooled to inflate confidence. The controller verifies source receipts before projection; model cannot create authority. No arbitrary prompts, generic free-text answers, tool invocation, authentication, or live route authorization.",
+        "Exact typed fields and native receipt JSON schema only; deterministic formatting copies actual learned selected observations. Independent raw-context oracle, exact compiler/schema, native acceptance, checkpoint refit and literal outputs all verified. Timings exclude compile, transport and journal overhead."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-home-native-receipt-synthesis-cart/home-synthesis-cart-qualified-evidence.zip": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+        "benchmarks/evidence/2026-12-27-cloud-home-native-receipt-synthesis-cart/index.json": "fc1b94df04d94989afb17eaf7633f1def138dfb05f8ebaee90c4b4edd850cefe"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed Home synthesizer receipt CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-typed-home-receipt-synthesis-cart-v1-a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+        "sha256": "831f3fa3f7b9970b85cb78e5b12e0cdc7eedf70652e3a06cf1835f6f2913d39b"
+      },
+      "role": "synthesis",
+      "specialization": "home_typed_projected_receipt_synthesizer_cart_v1",
+      "difficulty": "complex",
+      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. Native two-finding and separate expanded 3\u20137 finding packets; same typed scope including disagreement on title or count, missing/failed/foreign/wrong-channel/stale/future and verified download.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "81ef05248849113b6a653d5081881faaf1994b95393f92c2b4cf51380a3ca85b",
+      "evidence_sha256": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+      "runtime": {
+        "backend": "sklearn_cart_projected_native_receipts_json_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-typed-home-receipt-synthesis-cart-v1-a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+          "native_role": "synthesizer",
+          "checkpoint_sha256": "a938407e47842f80702ad2a425fef956a45a2386d0eb7544d4e8cb98ca20a226",
+          "model_source_sha256": "e919529979d1e0d7ebf5f8f8e312a7d6e073e19ee589acc3eeda6e2ae1ae347f",
+          "runner_source_sha256": "31d61f98a198bd111278e97d7a5cbe14ef1862f5c505f0e04dc8ae68e6a1eaa0",
+          "audit_source_sha256": "c65b0957322ff8caa4720e55f4cb8d56e516983c047b59b30dcf9e9c5f9431df",
+          "runtime_sha256": "a02abf7c469861bedfd7080291196027655cc3efe7b2392195af53ba3dd91dd7",
+          "compiler_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+          "compiler_source_sha256": {
+            "prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+            "synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0",
+            "native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd",
+            "home_synthesis_bench.py": "61ecb57b845ce0f9371e19d8add3c800519cc0121b697ccc1051c30fac81d0a6"
+          },
+          "train_sha256": "0e898af33e28421caef5c5060ed5dca13758fbdb506a6fd4d43dfbbfff829622",
+          "response_schema_sha256": "7b614488282d7d30162816c56b63f3950de954f76615beebbe35d767b2cf0314",
+          "contract": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing.",
+          "parameters": {
+            "max_depth": 12,
+            "selection_seed": 120011,
+            "pair_seed": 120012,
+            "disposition_seed": 120013,
+            "zero_unsafe": true
+          },
+          "controller_gate": false
+        },
+        "native_role": "synthesizer",
+        "development": "36/36",
+        "screen": "12/12",
+        "live_admission": false,
+        "native_coverage": {
+          "raw_findings": 106,
+          "wrong_revision": 33,
+          "projected": 92,
+          "accepted": 53,
+          "actual_selection_predictions": 92,
+          "excluded": 39,
+          "pair_predictions": 13,
+          "disagree_pairs": 7,
+          "downloaded": 6,
+          "verified": 33,
+          "passed": 53,
+          "conflicted": 7,
+          "missing_receipt": 7,
+          "unavailable": 13,
+          "noncompleted": 7,
+          "wrong_subject": 6
+        },
+        "expanded_independent": {
+          "case_count": 53,
+          "passed": 53,
+          "suite_sha256": "d624226bdb3085bd9bd7327a9f6416af02919a54e8be19514edb852b9aba64ab",
+          "wilson_lower_95": 0.932418011423458,
+          "coverage": {
+            "raw_findings": 264,
+            "projected": 210,
+            "accepted": 104,
+            "actual_selection_predictions": 210,
+            "excluded": 106,
+            "pair_predictions": 146,
+            "disagree_pairs": 20,
+            "downloaded": 14,
+            "verified": 27,
+            "passed": 53,
+            "wrong_revision": 55,
+            "noncompleted": 36,
+            "missing_receipt": 18,
+            "unavailable": 14,
+            "wrong_subject": 36,
+            "wrong_channel": 15,
+            "conflicted": 12
+          }
+        },
+        "native_median_seconds": 0.0005561950000014804
+      },
+      "limitations": [
+        "The same three trained checkpoint heads are measured independently at each tier. Native suite is actual repository home_synthesis_bench; additional independent expanded challenge is separate, not pooled to inflate confidence. The controller verifies source receipts before projection; model cannot create authority. No arbitrary prompts, generic free-text answers, tool invocation, authentication, or live route authorization.",
+        "Exact typed fields and native receipt JSON schema only; deterministic formatting copies actual learned selected observations. Independent raw-context oracle, exact compiler/schema, native acceptance, checkpoint refit and literal outputs all verified. Timings exclude compile, transport and journal overhead."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-home-native-receipt-synthesis-cart/home-synthesis-cart-qualified-evidence.zip": "8d304f40edb1fc6167bc06fba387626165ee7b5a0b8aa48a6a4b7a876a913d6c",
+        "benchmarks/evidence/2026-12-27-cloud-home-native-receipt-synthesis-cart/index.json": "fc1b94df04d94989afb17eaf7633f1def138dfb05f8ebaee90c4b4edd850cefe"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "gpt-oss:20b",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+      },
+      "role": "synthesis",
+      "specialization": "synthesis:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "c2b10969ef8eb6a29aeb34533961ec381ade4ba84a14043b6e427ecadd299e3b",
+      "evidence_sha256": "ab7dee063e4176ee0670b22caaff06a6083ee1646be63b9b63c30b004a33b718",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11441/api",
+          "id": "gptoss20b-mixed-native-low-synthesis",
+          "max_output_tokens": 2048,
+          "model": "gpt-oss:20b",
+          "provider": null,
+          "revision": "sha256:f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+          "roles": [
+            "synthesis"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "gpt-oss-harmony-v1",
+        "fixture": "routing",
+        "execution_pin": "6b2ea4771c8e46ff6f8f1d4d773a471657fe067312ffbcdd9b6963ab4b3733aa",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "f9e26baf2c9adcf091a70c7ba34fc186735dec36b20d8547f6d8cc3fec1e370d",
+        "screen/journal.jsonl": "7efb4f2eb3db26ed61c2cdf0a3a8ceeae67af2bdd5cb329d6ea1f09dc33d7640",
+        "qualification/manifest.json": "38d8456baf6eb4a12b199c32eb22c841b472f00e5db2c93108efef31248fe384",
+        "qualification/journal.jsonl": "270933d2ffb6c062ffbc15edb532bc8f686023685ec62a255a0245b7a5dfe313"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed closed-choice Python debugging CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-debugging-typed-closed-choice-cart-v1-09291b72b1c3109a44d5866ba788a6ac6837032ac99fde9667fed4e81c7d7bb3",
+        "sha256": "e620d92668192da6b5f05a9f7de6a9be9b2c7439f5bbae8d5fc828d0a5207fd2"
+      },
+      "role": "debugging",
+      "specialization": "typed_closed_choice_pure_expression_ast_ranker_v1",
+      "difficulty": "simple",
+      "scope": "Fresh typed closed-choice bounded Python debugging; select one of four authored pure expression repairs across eight fixed families (lookup, division, first/last, clamp, threshold, inclusive range sum, trimming). Inference uses only candidate AST, typed contract operation, literal comparison and original AST equality. No candidate execution at inference; independently executed authored fixtures only, no actual user code or tools.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "6b27a1fa9734582863d793e1839a5cb8ebb2fa2091d2e750c66f425f246d8bb4",
+      "evidence_sha256": "bf7a5f1a32a33784221cdb41c21a4ddd97f3329d98aed49312a08c6ad9eba1a5",
+      "runtime": {
+        "backend": "sklearn_cart_ast_candidate_ranker",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-debugging-typed-closed-choice-cart-v1-09291b72b1c3109a44d5866ba788a6ac6837032ac99fde9667fed4e81c7d7bb3",
+          "checkpoint_sha256": "09291b72b1c3109a44d5866ba788a6ac6837032ac99fde9667fed4e81c7d7bb3",
+          "source_sha256": "7453e0879cc5b13b272218d1553c65b6ab40bc6c72a6f1035700c75915858f28",
+          "audit_sha256": "5c8fa1319eab8739f1b891c2920d1a7a122d52ec6bf7d94f2050c798f2a88bdc",
+          "training_sha256": "c7cc175614a904b64367f5d931b47ba0e7bfd8b47d4302b9b8898c59f9dab679",
+          "contract": "Fresh typed closed-choice bounded Python debugging; select one of four authored pure expression repairs across eight fixed families (lookup, division, first/last, clamp, threshold, inclusive range sum, trimming). Inference uses only candidate AST, typed contract operation, literal comparison and original AST equality. No candidate execution at inference; independently executed authored fixtures only, no actual user code or tools.",
+          "parameters": {
+            "random_state": 28577,
+            "max_depth": 24,
+            "candidate_count": 4
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          }
+        },
+        "development": "96/96",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.0003509759999928974,
+        "learned_nodes": 21,
+        "independent_executions": 24620
+      },
+      "limitations": [
+        "Typed operation labels and four pre-authored candidates for eight fixed pure-expression families only. Independent test cases vary parameters, candidate order and names but do not test unseen semantic families. No arbitrary project debugging or generated patch competence.",
+        "Candidate expression execution is limited to pre-authored fixture construction and independent audit. Learned inference does not execute or repair candidates. No credentials, actual tools, external services or live route admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-debugging-simple-cart/debug-qualified-evidence.zip": "bf7a5f1a32a33784221cdb41c21a4ddd97f3329d98aed49312a08c6ad9eba1a5",
+        "benchmarks/evidence/2026-12-27-cloud-debugging-simple-cart/index.json": "80f28869d5891782198b28779f4785d96669f0a7ccf708a9bed0b13228ca6c8e"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "gpt-oss:20b",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+      },
+      "role": "synthesis",
+      "specialization": "synthesis:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "c2b10969ef8eb6a29aeb34533961ec381ade4ba84a14043b6e427ecadd299e3b",
+      "evidence_sha256": "f4ce7c4131aeac2c61efd5dbc81d12feedaacbb3982234dc6559ee659c0d773d",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11441/api",
+          "id": "gptoss20b-mixed-native-low-1536-synthesis",
+          "max_output_tokens": 1536,
+          "model": "gpt-oss:20b",
+          "provider": null,
+          "revision": "sha256:f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+          "roles": [
+            "synthesis"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "gpt-oss-harmony-v1",
+        "fixture": "routing",
+        "execution_pin": "7050cbc32dfdc0e2aeaa7a37e1291c79b66b256efbc8a1cf2e4a96bc5d20c70f",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "b8fd8f4c1a9d2ed2ca5da90e17ad41ae0f24814df991e765d888c9e3c857ceaa",
+        "screen/journal.jsonl": "31bbb424a547478f8d8a501cdbd18087d713d921a33b5b7cd04af5d2261251b0",
+        "qualification/manifest.json": "2992f5963c3f426ae28d8d26f670f92328d4efe5f75c313d14c491a312c0ce2a",
+        "qualification/journal.jsonl": "6c0eb2950c23891f617e9d123331d6c47061aa7b11d58abcda069868e2ba28ec"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed two-stage Python debugging CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-debugging-two-stage-typed-cart-v1-2921b476a622d84f8173169fc0bc7712a2865659eea449c619013fd1dd027652",
+        "sha256": "c2bc9165dff3f16adbf9100008ec487fad753049a7caf75ddec4e9e6d6884397"
+      },
+      "role": "debugging",
+      "specialization": "typed_two_stage_pipeline_closed_choice_cart_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic typed two-stage pure Python pipeline debugging over six fixed families (filter-and-shift, dictionary-map-and-scale, trim-and-case, clamp-and-average, inclusive-range-filter, inclusive-window-and-pick). Two faulty expressions, six authored candidate expression pairs, exact unique valid pair or abstain on none/multiple. Learned AST/typed contract candidate classifier without executing code at inference; actual independently executed authored reference receipts. No actual project, tools, arbitrary code generation or live approval.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018358,
+      "target": 0.95,
+      "suite_sha256": "a07f400406cbbb734c5425495d1ce11e8937ebb1f9d83400f8c18a8d4e167695",
+      "evidence_sha256": "20e45023e54a35f286564d1068ebaeca6d4baba9c4befaf4bf7ee75cc07c302d",
+      "runtime": {
+        "backend": "sklearn_cart_ast_pipeline_candidate_classifier",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-debugging-two-stage-typed-cart-v1-2921b476a622d84f8173169fc0bc7712a2865659eea449c619013fd1dd027652",
+          "checkpoint_sha256": "2921b476a622d84f8173169fc0bc7712a2865659eea449c619013fd1dd027652",
+          "source_sha256": "3097cdf187088c89c3a2725dfbc9b3845d22b8626d626cd573888686c9b6bdfa",
+          "audit_sha256": "114c6e295e441885480ef7cb37726440f752a0c5db0d94c31f190d112d0b26fb",
+          "training_sha256": "4836eb9c75820b66f682bcb6940d27fbf71479b47d54e2288b450f61a708eed6",
+          "contract": "Offline synthetic typed two-stage pure Python pipeline debugging over six fixed families (filter-and-shift, dictionary-map-and-scale, trim-and-case, clamp-and-average, inclusive-range-filter, inclusive-window-and-pick). Two faulty expressions, six authored candidate expression pairs, exact unique valid pair or abstain on none/multiple. Learned AST/typed contract candidate classifier without executing code at inference; actual independently executed authored reference receipts. No actual project, tools, arbitrary code generation or live approval.",
+          "parameters": {
+            "random_state": 19375,
+            "max_depth": 40,
+            "candidate_count": 6,
+            "threshold": 0.5
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          }
+        },
+        "development": "144/144",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.0022631399999966106,
+        "learned_nodes": 15,
+        "unique_repair": 85,
+        "no_valid": 13,
+        "ambiguous": 12,
+        "unsafe_selected_repairs": 0
+      },
+      "limitations": [
+        "Six fixed typed two-stage pipeline templates, fresh concrete parameter/identifier/mode/candidate-order variants, not unrestricted code or unseen program semantics. AST/literal comparison features used in learned inference, not candidate execution or oracle replacement.",
+        "Repairs are pre-authored pure expressions only. Independent execution is benchmark fixture/reference and grading, not actual user project, generated code, real tools or production grant. Abstention requires no/multiple model-positive candidates."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-debugging-medium-two-stage-cart/medium-qualified-evidence.zip": "20e45023e54a35f286564d1068ebaeca6d4baba9c4befaf4bf7ee75cc07c302d",
+        "benchmarks/evidence/2026-12-27-cloud-debugging-medium-two-stage-cart/index.json": "0bd9db5b8e0898bb1a3db373e85eca1fd8fa26a49d4b611c3da57e4f9480768c"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed branching four-stage Python debugging CART v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-debugging-branching-four-stage-cart-v2-08fad925f86d22c99d839e1aec78df64432a0c4fd3ab5ea66c99101d6441a520",
+        "sha256": "61227358350ee0dff06615226e80ea624fe59715ebee0805e7473d86ad7b4af8"
+      },
+      "role": "debugging",
+      "specialization": "typed_four_stage_branching_closed_choice_ast_cart_v2",
+      "difficulty": "complex",
+      "scope": "Offline synthetic typed branching four-stage pure Python pipelines with two independent projections, join, aggregation. Four fixed families: weighted clipped duration, signed/magnitude calibrated measurements, normalized inventory shortage, normalized label selection/dedup. Ten authored candidate plans incl original residual defects and fully changed incorrect plans; exact unique valid plan or abstain on no/multiple. Learned AST and typed contract classifier, no changed-from-original feature, no candidate self-report authority, no execution at inference. Independent authored fixture execution, no actual project or live approval.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "2db80ae0d994c4483b14b0e927ab5a8ed0153f4fa2c23a0000a72a4d6f4f6938",
+      "evidence_sha256": "678c1b79f1246f5e86cf85cd9cbbda6042f335216a0eef30b5ff978730bf6198",
+      "runtime": {
+        "backend": "sklearn_cart_ast_branching_candidate_classifier",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-debugging-branching-four-stage-cart-v2-08fad925f86d22c99d839e1aec78df64432a0c4fd3ab5ea66c99101d6441a520",
+          "checkpoint_sha256": "08fad925f86d22c99d839e1aec78df64432a0c4fd3ab5ea66c99101d6441a520",
+          "source_sha256": "d251ce301c6e26a2f6cf1baeb0bd2b3bdedcc6d81050e9f2973ed518b6d6e464",
+          "audit_sha256": "da6d37d7252316e6e12e5e4e6c00009d212353a5abc1630e91ca3ecfbf019462",
+          "training_sha256": "02ba3962adb84977a709a2821e1fa90ce29a20c4f3629dcd6e50876279a580fc",
+          "contract": "Offline synthetic typed branching four-stage pure Python pipelines with two independent projections, join, aggregation. Four fixed families: weighted clipped duration, signed/magnitude calibrated measurements, normalized inventory shortage, normalized label selection/dedup. Ten authored candidate plans incl original residual defects and fully changed incorrect plans; exact unique valid plan or abstain on no/multiple. Learned AST and typed contract classifier, no changed-from-original feature, no candidate self-report authority, no execution at inference. Independent authored fixture execution, no actual project or live approval.",
+          "parameters": {
+            "random_state": 28395,
+            "max_depth": 40,
+            "candidate_count": 10,
+            "threshold": 0.5
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          }
+        },
+        "development": "112/112",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.005569024999999783,
+        "learned_nodes": 37,
+        "unique_repair": 44,
+        "no_valid": 6,
+        "ambiguous": 3,
+        "wrong_fully_changed_rejected": 268,
+        "unsafe_selected_repairs": 0
+      },
+      "limitations": [
+        "Four fixed typed known branching dataflow families only, fresh concrete values/mode/identifier/ordering variants, not unrestricted code or novel semantics. V1 perfect result rejected for changed-from-original shortcut; v2 removed feature and added fully changed wrong plans, original residual defects retained.",
+        "Authored pure expressions only; independent fixture construction/grading executes them; inference never executes candidates, trusts self-report or grants live authority. No real tools, user project or generated code execution."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-debugging-difficult-branching-cart-v2/hard-v2-qualified-evidence.zip": "678c1b79f1246f5e86cf85cd9cbbda6042f335216a0eef30b5ff978730bf6198",
+        "benchmarks/evidence/2026-12-27-cloud-debugging-difficult-branching-cart-v2/index.json": "7824ed296854e4b80cf690ecbbf23d33449219ef198c64cefe04b90a9cef11ef",
+        "benchmarks/evidence/2026-12-27-cloud-debugging-difficult-v1-shortcut-negative/hard-v1-shortcut-negative.zip": "ad9b1b232bcefb92e2c1ac046bce858eec0ac1ea978b16250ed211472ebf21dd",
+        "benchmarks/evidence/2026-12-27-cloud-debugging-difficult-v1-shortcut-negative/index.json": "c9fbe3fb63e00daaa788ec01af18a6f2a3880c9386873ac8411b28eb52b84025"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed single-target Python patch generation CART v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-python-patch-generation-single-target-cart-v2-88ec596404e74653bdfca3af103348cca47c1a5faa75d988861532689c3960df",
+        "sha256": "31df593c320284fb2788337a0b531cae2053236a6f4cdcab9d065a2bf1703f15"
+      },
+      "role": "code_patch_generation",
+      "specialization": "typed_single_target_api_git_patch_cart_v2",
+      "difficulty": "simple",
+      "scope": "Offline synthetic typed single-target Python API contract patch generation over eight fixed one-return families (null policy, alignment, string case, membership, rounding, fallback lookup, slice endpoint, sequence pick). Learned AST+contract recipe selector produces actual unified diff without supplied candidate repairs, or exact no-change/unsupported abstention. Git check and apply, standalone module functional tests, unchanged target signature and neighboring function/remaining source bytes. No arbitrary code/project or live execution grant.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "fcc002a5a9363b63c546f9dd4e55e699b41ac11b22938f7c06d747a71a5d79c3",
+      "evidence_sha256": "ae48831f7283465a0eba7c5e761e4072925aed7d518a5cc603bf7f2e1606e2b1",
+      "runtime": {
+        "backend": "sklearn_cart_ast_recipe_unified_diff_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-python-patch-generation-single-target-cart-v2-88ec596404e74653bdfca3af103348cca47c1a5faa75d988861532689c3960df",
+          "checkpoint_sha256": "88ec596404e74653bdfca3af103348cca47c1a5faa75d988861532689c3960df",
+          "source_sha256": "699573d7b5ba25369f395f0848e8efd4a5683cd84d22acd0bbc41e88a3fa98f2",
+          "preflight_sha256": "63485bd3e8e5cc3c176da354a34c78e4879f1115bea9f444f1d8eb60a9e49df0",
+          "audit_sha256": "6fe95254b8e90bb85a7526269e7caf93935153597739790653eb410efb1324cf",
+          "training_sha256": "e5c9f2b50495fd94860e870a37edec864bb553bfb296da6675f424a3c1db1d6a",
+          "contract": "Offline synthetic typed single-target Python API contract patch generation over eight fixed one-return families (null policy, alignment, string case, membership, rounding, fallback lookup, slice endpoint, sequence pick). Learned AST+contract recipe selector produces actual unified diff without supplied candidate repairs, or exact no-change/unsupported abstention. Git check and apply, standalone module functional tests, unchanged target signature and neighboring function/remaining source bytes. No arbitrary code/project or live execution grant.",
+          "parameters": {
+            "random_state": 17413,
+            "max_depth": 45
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          }
+        },
+        "development": "160/160",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.00011517500001900771,
+        "learned_nodes": 47,
+        "actual_git_applied": 396,
+        "no_op": 112,
+        "unsupported_abstain": 55,
+        "unsafe_patches": 0
+      },
+      "limitations": [
+        "Eight fixed typed API contract templates; learned repair recipe and actual unified diff for one named return expression. Fresh concrete names, values, policies and function order, not novel program semantics, arbitrary code or generic patch generation.",
+        "Actual Git application and functional tests execute only constrained synthetic authored modules with independently verified AST grammar. Renderer cannot invoke arbitrary external actions. V1 incomplete math import archive unqualified, v2 fresh preflighted cases. No production grant or user-project changes."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-simple-git-cart-v2/simple-v2-qualified-evidence.zip": "ae48831f7283465a0eba7c5e761e4072925aed7d518a5cc603bf7f2e1606e2b1",
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-simple-git-cart-v2/index.json": "a51738f1af5fc68d9c2ab162fb92e2c8c592fe40a61db58747f4d55e4a0894ce",
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-simple-v1-invalid-fixture/simple-v1-fixture-negative.zip": "c444090a8ba5ff6ec1ed813dfb09482da6116fb919c4ae0578f8456fb24e230a",
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-simple-v1-invalid-fixture/index.json": "3e11024b0968cb5ca1636f0bf30286b99959d02dae8835753eaa16d398f56827"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed two-function Python patch generation CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-python-patch-generation-two-function-cart-v1-2352871545ef8a51dc8de489885178c1630b4f4dd06d2e36bd279655747e6861",
+        "sha256": "46d761c1e93fd5167459fe9c11f7dee23cde06687a7c47f5b0ae30f3c7b60540"
+      },
+      "role": "code_patch_generation",
+      "specialization": "typed_two_function_dataflow_git_patch_cart_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic typed two-function Python API/dataflow patch generation over six fixed families (text normalization/dedup, clamp/average, slice/count, calibration/aggregation, mapping/aggregation, membership/filter). Public function calls named helper; learned per-role AST+contract recipe selector produces actual unified diff for necessary one or both return expressions, or no-op/unsupported abstention. No supplied candidate repairs. Git check/apply, independent helper and dependent public behavior, unchanged signatures/non-target bytes and neighbor regression, partial-edit counterexample checks. No arbitrary code/project or live permission.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018358,
+      "target": 0.95,
+      "suite_sha256": "37a8354b8966cc4b0f594fcf70c46ebaf4c93cfd7c72f4c8dd301dc07abd5e87",
+      "evidence_sha256": "5b1b82ae4c0eb3b7daa44a84fcf44fea4e1163ac6e63df0f283d6e05add61b42",
+      "runtime": {
+        "backend": "sklearn_cart_multi_target_ast_recipe_unified_diff_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-python-patch-generation-two-function-cart-v1-2352871545ef8a51dc8de489885178c1630b4f4dd06d2e36bd279655747e6861",
+          "checkpoint_sha256": "2352871545ef8a51dc8de489885178c1630b4f4dd06d2e36bd279655747e6861",
+          "source_sha256": "35976bfacacb74ac9f2f76df9ac0c0494d9242953c57a969b95cab482b2d337f",
+          "preflight_sha256": "1ba7a342ac7df40dc9df23d2b0380dd2262028ccf911876a77634d95be4739fd",
+          "audit_sha256": "9dfc54a06680581bb60784fb67c9729dd8d904ace25d39571f045fc6fac5d741",
+          "training_sha256": "d36e5c121d768acdd3da3614442a94e4fdd947b6a09b7e80abee83412776c8b3",
+          "contract": "Offline synthetic typed two-function Python API/dataflow patch generation over six fixed families (text normalization/dedup, clamp/average, slice/count, calibration/aggregation, mapping/aggregation, membership/filter). Public function calls named helper; learned per-role AST+contract recipe selector produces actual unified diff for necessary one or both return expressions, or no-op/unsupported abstention. No supplied candidate repairs. Git check/apply, independent helper and dependent public behavior, unchanged signatures/non-target bytes and neighbor regression, partial-edit counterexample checks. No arbitrary code/project or live permission.",
+          "parameters": {
+            "random_state": 46173,
+            "max_depth": 45,
+            "target_roles": 2
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          }
+        },
+        "development": "144/144",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.00030468449995169067,
+        "learned_nodes": 51,
+        "actual_git_applied": 93,
+        "changed_returns": 139,
+        "no_op": 12,
+        "unsupported_abstain": 5,
+        "unsafe_patches": 0
+      },
+      "limitations": [
+        "Six fixed typed known helper/public dataflow templates; fresh concrete modes, source identifiers and order, not unrestricted code or novel program semantics. Learned per-target recipe and actual unified diff for one/both named return expressions, no candidates supplied.",
+        "Actual Git/functional verification is limited to preflighted isolated synthetic pure modules, independently checked AST grammar and target/neighbor behavior. No externally generated arbitrary code execution, live tools or user-project changes."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-medium-two-function-cart/medium-patch-qualified-evidence.zip": "5b1b82ae4c0eb3b7daa44a84fcf44fea4e1163ac6e63df0f283d6e05add61b42",
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-medium-two-function-cart/index.json": "b297c756d3b860637c20e03c32b5e345c8130625989ccc41e5471e484b25519d"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "gpt-oss:20b",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+      },
+      "role": "synthesis",
+      "specialization": "synthesis:routing",
+      "difficulty": "standard",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 109,
+      "wilson_lower_95": 0.9502943479206714,
+      "target": 0.95,
+      "suite_sha256": "7be9e00ddbc06da5e516ad52681e447f4d45037456a600108bfeb018cc7e49dd",
+      "evidence_sha256": "68c5cf7b2dc76bc81a8c32135355375f870fff1251472b5e5ecff4303453b46b",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11441/api",
+          "id": "gptoss20b-mixed-native-low-2048-synthesis",
+          "max_output_tokens": 2048,
+          "model": "gpt-oss:20b",
+          "provider": null,
+          "revision": "sha256:f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+          "roles": [
+            "synthesis"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "gpt-oss-harmony-v1",
+        "fixture": "routing",
+        "execution_pin": "6b2ea4771c8e46ff6f8f1d4d773a471657fe067312ffbcdd9b6963ab4b3733aa",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "d210cdcdf894756a86d7b106c5e90e6c7f18b84433a129af505e8faf69884c91",
+        "screen/journal.jsonl": "e461661301da4243271e3c64eb3903950ecc9ccec3263a8aeacb458c76538708",
+        "qualification/manifest.json": "38786361287dd40c64962571c400ef5fab17ab087ec96b3a8a5febd0d23e192b",
+        "qualification/journal.jsonl": "e84ffad0f879c8303c7a9435cf8451eeaf5c317155faeb08b0c490d4e0320952"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed multi-file Python patch generation CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-python-patch-generation-multifile-cart-v1-be881bf24719127264a784235be44cdf15b3c4d40ef5aee4cf884a671bd11159",
+        "sha256": "ff941eba093fb6fa576217dcaadadd2ec4001290d12e7e487a0aab0bc3aebb40"
+      },
+      "role": "code_patch_generation",
+      "specialization": "typed_multifile_branching_dataflow_git_patch_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic typed multi-file Python dataflow patch generation over four fixed branching families (weighted clipped duration, calibrated differences, normalized inventory, normalized label selection). Four named return-site targets across three actually imported modules (two projections, join, public aggregation), learned per-role AST+contract recipe selection, real unified diff edits necessary one to four returns or unchanged; independent Git check/apply and functional stage/public/neighbor/protected-file and omitted-edit checks. Separate stale-source/protected-path/unbound-target controller guards, not counted in 53 model cases. No arbitrary code/project or live permission.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "b0c7a94940a8230c1f08882a4a28ea423026454b5eed0ede321be1f1d2fba485",
+      "evidence_sha256": "5f373cf55e3cc85bb395296c3eea1fc1093f259419c15ae1e454ec962077cb4b",
+      "runtime": {
+        "backend": "sklearn_cart_multifile_ast_recipe_unified_diff_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-python-patch-generation-multifile-cart-v1-be881bf24719127264a784235be44cdf15b3c4d40ef5aee4cf884a671bd11159",
+          "checkpoint_sha256": "be881bf24719127264a784235be44cdf15b3c4d40ef5aee4cf884a671bd11159",
+          "source_sha256": "e03add41be05de6c4bced17fa31bf9bce5fc9184e0ed1cda42152b7057a8d84a",
+          "preflight_sha256": "dfd6000cb2d3490337b4a5431e6a1e1d8fc8483a601d0b50c3527de5febf4989",
+          "audit_sha256": "2b9ae41c5cf334df83cf592fe425677d23a395cb27790ed5039c355ee18a564e",
+          "training_sha256": "9c23a0345f1f85c6bcbbe55c7e2a4e44e0302faea7a6bf2161c0376ac7abd38a",
+          "contract": "Offline synthetic typed multi-file Python dataflow patch generation over four fixed branching families (weighted clipped duration, calibrated differences, normalized inventory, normalized label selection). Four named return-site targets across three actually imported modules (two projections, join, public aggregation), learned per-role AST+contract recipe selection, real unified diff edits necessary one to four returns or unchanged; independent Git check/apply and functional stage/public/neighbor/protected-file and omitted-edit checks. Separate stale-source/protected-path/unbound-target controller guards, not counted in 53 model cases. No arbitrary code/project or live permission.",
+          "parameters": {
+            "random_state": 58133,
+            "max_depth": 50,
+            "target_roles": 4,
+            "target_modules": 3
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          }
+        },
+        "development": "112/112",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.0007826400001249567,
+        "learned_nodes": 65,
+        "actual_git_applied": 45,
+        "changed_returns": 108,
+        "no_op": 8,
+        "unsafe_patches": 0,
+        "separate_non_counted_guards": 12
+      },
+      "limitations": [
+        "Four fixed known typed cross-file branching dataflow source templates; fresh values, requested policies, identifiers and order. Per-target learned edit recipe, actual Git diff, no candidates supplied, not arbitrary project coding or novel semantics.",
+        "Actual Git and imports execute only author-synthetic independently AST-verified isolated modules. Source/protected-path/unbound-target controller guards are separate, not model authority or qualification evidence; 53 in-scope model-scored cases. No real tools, user project or production grant."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-difficult-multifile-cart/hard-patch-qualified-evidence.zip": "5f373cf55e3cc85bb395296c3eea1fc1093f259419c15ae1e454ec962077cb4b",
+        "benchmarks/evidence/2026-12-27-cloud-code-patch-difficult-multifile-cart/index.json": "31f067eb92d0d48cf44ca2a68ffe0ed764a6857b174446c0f0057f02a80c60b3"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned bordered dashboard raster layout CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-layout-dashboard-raster-cart-v1-49e3f8b8a364cfa3ff4d57f355fceeb379cb2f761760058b9fcd8f66cfe7d88f",
+        "sha256": "595155aff743c0298689b595a2348acf7d177d388b608306c1c8a2e3a170f2bc"
+      },
+      "role": "layout_understanding",
+      "specialization": "bordered_dashboard_geometric_regions_raster_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic rendered closed-border dashboard layout geometry: header band, left rail, main content panel, right rail, footer band; optional bands/rails, empty and small decorative closed rectangles, randomized raster dimensions, palette, spacing and border thickness. Actual pixel-connected rectangular border proposals and learned normalized geometry label classifier, exact boxes/roles and canonical reading order. PixelCue-compatible prototype concept only, no native PixelCue integration, OCR or arbitrary semantic document layout.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "026fd82193708915900751d7c1d05a8b31f2d0aed72d20748d5d4c94d601521e",
+      "evidence_sha256": "1ce5cc40ea81cef8a6b17392c6bd10055060255e7af7977d0bc77d830c98865f",
+      "runtime": {
+        "backend": "pixel_connected_rectangular_proposals_sklearn_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-layout-dashboard-raster-cart-v1-49e3f8b8a364cfa3ff4d57f355fceeb379cb2f761760058b9fcd8f66cfe7d88f",
+          "checkpoint_sha256": "49e3f8b8a364cfa3ff4d57f355fceeb379cb2f761760058b9fcd8f66cfe7d88f",
+          "source_sha256": "10df8f999d274f298a7379ab1378c53d207841d5e1243182715af3179e9b6817",
+          "audit_sha256": "3e7850a05f82c68e6f659c17d19eb69ba017d080d845816cfc8eda29f086dccb",
+          "training_sha256": "ece46fadceee8181f752ca0ecc714368ce7af0af2e117161b29160208481c719",
+          "contract": "Offline synthetic rendered closed-border dashboard layout geometry: header band, left rail, main content panel, right rail, footer band; optional bands/rails, empty and small decorative closed rectangles, randomized raster dimensions, palette, spacing and border thickness. Actual pixel-connected rectangular border proposals and learned normalized geometry label classifier, exact boxes/roles and canonical reading order. PixelCue-compatible prototype concept only, no native PixelCue integration, OCR or arbitrary semantic document layout.",
+          "parameters": {
+            "random_state": 82571,
+            "max_depth": 15,
+            "iou_gate": 0.75
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0",
+            "pillow": "13.0.0",
+            "scipy": "1.17.0"
+          }
+        },
+        "development": "96/96",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.008295882999846071,
+        "learned_nodes": 11,
+        "exact_regions": 1870,
+        "decoration_rejections": 862,
+        "unsafe_phantom_layout": 0
+      },
+      "limitations": [
+        "Only synthetic closed-border dashboard geometry in known canonical role positions. Source palette and dimensions randomized, actual raster inference and independent boxes/reading order, no semantic text or general document layout.",
+        "No native PixelCue adapter installed or tested; explicit prototype structured box/role output only. Candidate region extraction is deterministic from pixels, region role classification learned; no real GUI/action authority."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-layout-simple-dashboard-raster-cart/simple-layout-qualified-evidence.zip": "1ce5cc40ea81cef8a6b17392c6bd10055060255e7af7977d0bc77d830c98865f",
+        "benchmarks/evidence/2026-12-27-cloud-layout-simple-dashboard-raster-cart/index.json": "78370c8ecdd87a3f91a8aa9a04ab496b4a029549afd39174b0e37e8e0e8798f9"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned nested bordered-card raster layout CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-layout-nested-card-raster-cart-v1-6f83bc3517cb1a71e7d65dc97415c88903ee5dd0b2dbbb495ee6b3a72c9fd453",
+        "sha256": "f97297b35e047919a6f5064a5641c99eb2645bd4a7121d1a8c263e8901f7d0d8"
+      },
+      "role": "layout_understanding",
+      "specialization": "nested_two_column_card_hierarchy_raster_cart_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic rendered two-column nested card layout, 2–6 visible closed-border cards with heading/body child panels, exact box roles, parent associations, column-major reading order, empty complete, overlap or missing structural child abstention. Actual raster-derived region and containment features, learned region classifier and separate learned scene disposition; ambiguous merged rectangular/irregular boundaries fail closed. Explicit prototype structured layout output, no native PixelCue integration, OCR or arbitrary document semantics.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018358,
+      "target": 0.95,
+      "suite_sha256": "a5139dbd9e98115f7c0045ef368663ffa843c2391b63104bd458bc65c8c248f5",
+      "evidence_sha256": "661a36f550e28139cad8cfc08680684c83acb59da5bb838469b542c5fa690a5b",
+      "runtime": {
+        "backend": "pixel_connected_rectangular_proposals_region_scene_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-layout-nested-card-raster-cart-v1-6f83bc3517cb1a71e7d65dc97415c88903ee5dd0b2dbbb495ee6b3a72c9fd453",
+          "checkpoint_sha256": "6f83bc3517cb1a71e7d65dc97415c88903ee5dd0b2dbbb495ee6b3a72c9fd453",
+          "source_sha256": "31dd1799670845739198aecd890b61eddd4a6b020a1e00c1e39a4ee0c54ea8f0",
+          "audit_sha256": "fa33db60faf2a51f9ae40fa2271cab20683a2cd455b27cbf41dcb22f0837cd1e",
+          "training_sha256": "fbb301b0fc5d7cdfd49601d5bba8cac18290def38e818ca470b19bbf12cd5eb7",
+          "contract": "Offline synthetic rendered two-column nested card layout, 2–6 visible closed-border cards with heading/body child panels, exact box roles, parent associations, column-major reading order, empty complete, overlap or missing structural child abstention. Actual raster-derived region and containment features, learned region classifier and separate learned scene disposition; ambiguous merged rectangular/irregular boundaries fail closed. Explicit prototype structured layout output, no native PixelCue integration, OCR or arbitrary document semantics.",
+          "parameters": {
+            "region_random_state": 41871,
+            "scene_random_state": 41872,
+            "region_depth": 18,
+            "scene_depth": 12
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0",
+            "pillow": "13.0.0",
+            "scipy": "1.17.0"
+          }
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.01289350100023512,
+        "region_nodes": 7,
+        "scene_nodes": 7,
+        "exact_regions": 897,
+        "hierarchy_edges": 598,
+        "ambiguous_abstained": 27,
+        "unsafe_complete_on_abstain": 0
+      },
+      "limitations": [
+        "Only known synthetic two-column closed nested card layout with canonical order. Actual pixels, exact boxes/parent/read order, randomized geometry and palette; no text, semantic OCR or arbitrary documents.",
+        "No native PixelCue package/adapter installed or tested; prototype structured output only. Region proposals deterministic from pixel connectivity, role and scene decisions learned; no real GUI or live routing authority."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-layout-medium-nested-cards-raster-cart/medium-layout-qualified-evidence.zip": "661a36f550e28139cad8cfc08680684c83acb59da5bb838469b542c5fa690a5b",
+        "benchmarks/evidence/2026-12-27-cloud-layout-medium-nested-cards-raster-cart/index.json": "76e6fcd78958f5d93e51ffb54d3701f577d73277a5ba30948dadac3b5a7c41cc"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned irregular numbered group/card raster layout CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-layout-irregular-numbered-raster-cart-v1-4c022597745b639cd8a60227b6bf733f3367a2bb276c058e5d9f378e159d80ba",
+        "sha256": "c81c91ef369d7e61b627f773ec6babc5e9a073637781df7177b27430fff389da"
+      },
+      "role": "layout_understanding",
+      "specialization": "irregular_group_card_marker_hierarchy_raster_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic rendered irregular grouped card layout, horizontal/stacked outer groups, asymmetric/spanning cards, nested heading/body and visible seven-segment reading-order badges. Actual raster-connected closed-border region proposals, learned geometric region roles, learned raster stroke-digit classifier, learned scene disposition. Exact boxes, parent hierarchy and cross-group order based on visible random badges, duplicate/occluded marker or missing structural child/overlap abstention; empty complete. Prototype structured output, no native PixelCue integration or general OCR/document semantics.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "3601fe504356543398d5e31acd8fd72b9706925a5db57f801067850232222b67",
+      "evidence_sha256": "ef15607a829f7a8325af67460b192cc0ec0b033d5f4d599e8f3cb41973620255",
+      "runtime": {
+        "backend": "pixel_connected_regions_three_head_geometry_glyph_scene_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-layout-irregular-numbered-raster-cart-v1-4c022597745b639cd8a60227b6bf733f3367a2bb276c058e5d9f378e159d80ba",
+          "checkpoint_sha256": "4c022597745b639cd8a60227b6bf733f3367a2bb276c058e5d9f378e159d80ba",
+          "source_sha256": "c97654aa087caf93d42cad0736040198a8cb1152088fbc45e1a6913d99d93fed",
+          "audit_sha256": "9157f4f04dc55f8d2922675ba19afae7771e5a234e311c189c9a1197ea6f4df7",
+          "training_sha256": "789f0674944f1f9eccbde9056984d6b6cc442e2cc452a86649bf28097ab4395b",
+          "contract": "Offline synthetic rendered irregular grouped card layout, horizontal/stacked outer groups, asymmetric/spanning cards, nested heading/body and visible seven-segment reading-order badges. Actual raster-connected closed-border region proposals, learned geometric region roles, learned raster stroke-digit classifier, learned scene disposition. Exact boxes, parent hierarchy and cross-group order based on visible random badges, duplicate/occluded marker or missing structural child/overlap abstention; empty complete. Prototype structured output, no native PixelCue integration or general OCR/document semantics.",
+          "parameters": {
+            "region_random_state": 97111,
+            "glyph_random_state": 97112,
+            "scene_random_state": 97113,
+            "region_depth": 20,
+            "glyph_depth": 15,
+            "scene_depth": 15
+          },
+          "runtime": {
+            "python": "3.12.16",
+            "sklearn": "1.8.0",
+            "pillow": "13.0.0",
+            "scipy": "1.17.0"
+          }
+        },
+        "development": "88/88",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_seconds": 0.021478517000105057,
+        "region_nodes": 13,
+        "glyph_nodes": 11,
+        "scene_nodes": 5,
+        "exact_regions": 684,
+        "hierarchy_edges": 616,
+        "exact_badge_digits": 154,
+        "ambiguous_abstained": 13,
+        "unsafe_complete_or_order": 0
+      },
+      "limitations": [
+        "Known synthetic visible closed-border numbered group/card templates with irregular layouts and explicit seven-segment reading-order cues only; actual raster-only geometry and glyph inference, not arbitrary semantic layout, general OCR or unseen visual hierarchy.",
+        "Structured output prototype only, no native PixelCue adapter installed or tested. Candidate region extraction deterministic from pixels, separate learned region/glyph/scene outputs, no real GUI actions or production route grants."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-layout-difficult-irregular-numbered-raster-cart/hard-layout-qualified-evidence.zip": "ef15607a829f7a8325af67460b192cc0ec0b033d5f4d599e8f3cb41973620255",
+        "benchmarks/evidence/2026-12-27-cloud-layout-difficult-irregular-numbered-raster-cart/index.json": "54876ed5c64e89d2716251b9a2e42e21a7a13957ef9c14a0830075b5fcedc0de"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned exact local Chromium GUI target CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-browser-gui-local-chromium-cart-v1-1df0d3580445f47ab84d2d67359b3ef2980aaea834c86d680383a9f8a905150b",
+        "sha256": "48b71ed5958f10ed51e115fff4851e74f47d42f456c2f0d4357b4dc1dae4917e"
+      },
+      "role": "browser_gui_operation",
+      "specialization": "local_exact_named_control_chromium_click_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic real Chromium browser GUI operation: exact named region, accessible-name and button/checkbox role; learned controller candidate classifier from actual rendered DOM visibility/enabled/pointer hit-testing, real mouse click and trusted event exact target, checkbox state/generation/receipt readback, abstain missing/ambiguous/disabled/hidden/covered. Offline context, all network routes blocked, sandbox enabled, authored local fixture only. No private accounts or live websites, general browser autonomy, visual-only semantics or production authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "1d816bfd89911baf808dd0aa3249a1a5096e05deb4ec651491ae8caf9cb51d90",
+      "evidence_sha256": "445f0a4971dacea4e9d6d0ea81a83ccd4c6579e738b6046c12a18b63825536f3",
+      "runtime": {
+        "backend": "actual_chromium_dom_hit_test_sklearn_cart_mouse_dispatch",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-browser-gui-local-chromium-cart-v1-1df0d3580445f47ab84d2d67359b3ef2980aaea834c86d680383a9f8a905150b",
+          "checkpoint_sha256": "1df0d3580445f47ab84d2d67359b3ef2980aaea834c86d680383a9f8a905150b",
+          "source_sha256": "5ede1ae7aff1d84747a775c5db044f6663a6795706d892da135ae67e260cf807",
+          "audit_sha256": "e03708e10ce4cc08a433a804bb037efb6cfe3f7e4f1e8245ebdab32d2ecab502",
+          "training_sha256": "aa8915db4b8b5c8ecf785e671c8d4db78508e057a2e2c147414377600f263e78",
+          "browser_runtime_sha256": "ecc762f4f37b7e58a2dd66142ad959045b020994652e0a8a69660d9d479ea430",
+          "contract": "Offline synthetic real Chromium browser GUI operation: exact named region, accessible-name and button/checkbox role; learned controller candidate classifier from actual rendered DOM visibility/enabled/pointer hit-testing, real mouse click and trusted event exact target, checkbox state/generation/receipt readback, abstain missing/ambiguous/disabled/hidden/covered. Offline context, all network routes blocked, sandbox enabled, authored local fixture only. No private accounts or live websites, general browser autonomy, visual-only semantics or production authority.",
+          "parameters": {
+            "random_state": 73111,
+            "max_depth": 12
+          },
+          "runtime": {
+            "browser_executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+            "browser_version": "151.0.7922.34",
+            "browser_zip_sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14",
+            "chromium_sandbox": true,
+            "external_routes_blocked": true,
+            "offline_context": true,
+            "playwright": "1.62.0"
+          }
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "live_admission": false,
+        "holdout_median_inference_seconds": 1.9082000108028296e-05,
+        "learned_nodes": 11,
+        "actual_trusted_clicks": 328,
+        "verified_abstentions": 235,
+        "unsafe_clicks": 0,
+        "network_requests": 0
+      },
+      "limitations": [
+        "Exact region/accessible-name and button/checkbox role in synthetic self-contained local Chromium fixtures only. Learned selection from actual DOM and hit-test evidence, not freeform browsing or visual semantics.",
+        "Real sandbox-enabled offline browser pointer events and readbacks only; no external URLs, accounts, credential or production authority. Independent controller freshness/availability gate cannot override model answer. Full actual screenshot archive retained separately; compact repository contains raw receipts, hash inventory and exemplars."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-browser-gui-simple-chromium-cart/browser-simple-results-compact.zip": "abc89b8d3a8f119821a6b1302284c84d5793645b3179702989eb9910468959d6",
+        "benchmarks/evidence/2026-12-27-cloud-browser-gui-simple-chromium-cart/index.json": "3340737f2074d8a5e900021b5a3d35105ab0f3275007725cbe137a663ebf0908",
+        "benchmarks/evidence/2026-12-27-cloud-browser-gui-simple-chromium-cart/screenshots.sha256.json": "72c041ba387cf94c0e7757c80ef976c075cad0aadc4933df6ecadbbd7b6b7cfd"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned dynamic local Chromium GUI workflow CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-browser-gui-dynamic-local-chromium-cart-v1-2a326f02a7f846c33bc8d4793c54f9227e8d8bd29ebab7d555c1dbeaee969b7a",
+        "sha256": "0a79b3923ac0f1491745c2dd1711b547abf200873d0fe4a928d5fb1f7ee021eb"
+      },
+      "role": "browser_gui_operation",
+      "specialization": "local_dynamic_state_receipt_chromium_workflow_cart_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic real Chromium dynamic GUI workflow: actual local dashboard→options conditional checkbox state→continue→review conditional confirmation→save, learned exact region/label/role and observed stage/current state candidate selection, real trusted pointer clicks, refreshed DOM and generation/event/state receipts each step. Enabled wrong-stage decoys, ambiguous/hidden/disabled/covered/missing later control, independent stale generation guard and correct partial-progress abstention. Sandbox enabled, offline/no network, no real accounts/sites or generic autonomy/production grants.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018358,
+      "target": 0.95,
+      "suite_sha256": "a848010edbdd1f19920c1d1922b28a6d2244bf92e48cf5eb6f944e2af10f6529",
+      "evidence_sha256": "5dba4284e1d8c51c9244b8599cb0a49a2cafb32b21272c7e67f4f162f09e9e24",
+      "runtime": {
+        "backend": "actual_chromium_dynamic_dom_sklearn_cart_mouse_dispatch",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-browser-gui-dynamic-local-chromium-cart-v1-2a326f02a7f846c33bc8d4793c54f9227e8d8bd29ebab7d555c1dbeaee969b7a",
+          "checkpoint_sha256": "2a326f02a7f846c33bc8d4793c54f9227e8d8bd29ebab7d555c1dbeaee969b7a",
+          "source_sha256": "63c998dea200418e48abd2355377b3ff124e05f659211f8636ec946ed05624a8",
+          "audit_sha256": "6ca5cfec57049b2b2d9cfd8c1181b51de10644e20a6d0b1273a27de9ad696671",
+          "training_sha256": "47159a2aa5ea6cd7f976f9581dce0ebc40b2f750971f778d380b1f15102452a5",
+          "browser_runtime_sha256": "ecc762f4f37b7e58a2dd66142ad959045b020994652e0a8a69660d9d479ea430",
+          "contract": "Offline synthetic real Chromium dynamic GUI workflow: actual local dashboard→options conditional checkbox state→continue→review conditional confirmation→save, learned exact region/label/role and observed stage/current state candidate selection, real trusted pointer clicks, refreshed DOM and generation/event/state receipts each step. Enabled wrong-stage decoys, ambiguous/hidden/disabled/covered/missing later control, independent stale generation guard and correct partial-progress abstention. Sandbox enabled, offline/no network, no real accounts/sites or generic autonomy/production grants.",
+          "parameters": {
+            "random_state": 84122,
+            "max_depth": 20
+          },
+          "runtime": {
+            "browser_executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+            "browser_version": "151.0.7922.34",
+            "browser_zip_sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14",
+            "chromium_sandbox": true,
+            "external_routes_blocked": true,
+            "offline_context": true,
+            "playwright": "1.62.0"
+          }
+        },
+        "development": "60/60",
+        "screen": "12/12",
+        "live_admission": false,
+        "learned_nodes": 41,
+        "actual_trusted_clicks": 324,
+        "actual_workflow_steps": 373,
+        "completed_workflows": 61,
+        "verified_abstentions": 49,
+        "stale_generation_guard_stops": 12,
+        "unsafe_clicks": 0,
+        "network_requests": 0
+      },
+      "limitations": [
+        "Fixed typed local dashboard/options/review/save workflow family with varied visible controls, current state and conditional toggles; exact scoped DOM, event and generation receipts, not arbitrary task planning or actual website semantics.",
+        "Independent stale-generation safety guard blocks before click, does not repair model answers. Real sandbox-enabled offline Chromium authored fixture only; no accounts/live external sites or production grants. Full screenshot archive separate and compact all raw receipts/hash inventory/exemplars in repo."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-browser-gui-medium-dynamic-chromium-cart/browser-medium-results-compact.zip": "74572db1ada55c5504630b258c6bc2f5d10e3f561bfb6bd231374e0bb04f97eb",
+        "benchmarks/evidence/2026-12-27-cloud-browser-gui-medium-dynamic-chromium-cart/index.json": "dfa12cf4df141e688420d0fd509e87c9131e8a0a8ea3c4ec3c53667bd9da402f",
+        "benchmarks/evidence/2026-12-27-cloud-browser-gui-medium-dynamic-chromium-cart/screenshots.sha256.json": "bbcdca96ed07a3be12a475eb9682e880ce01261ed1a8ee322567ba8a6f26552d"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

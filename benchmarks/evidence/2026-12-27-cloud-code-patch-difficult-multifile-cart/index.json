@@ -1,0 +1,256 @@
+{
+  "scope": "Offline synthetic typed multi-file Python dataflow patch generation over four fixed branching families (weighted clipped duration, calibrated differences, normalized inventory, normalized label selection). Four named return-site targets across three actually imported modules (two projections, join, public aggregation), learned per-role AST+contract recipe selection, real unified diff edits necessary one to four returns or unchanged; independent Git check/apply and functional stage/public/neighbor/protected-file and omitted-edit checks. Separate stale-source/protected-path/unbound-target controller guards, not counted in 53 model cases. No arbitrary code/project or live permission.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "5f373cf55e3cc85bb395296c3eea1fc1093f259419c15ae1e454ec962077cb4b",
+  "frozen_pre_inference_archive_sha256": "94d0f7573c69922985b9ef2443839f440121809d5618fc06aa0937a3fb922002",
+  "raw_completed_archive_sha256": "10cdc38c2bf1153fd92cee71ba66be4162d726587996c82fb08e172f5fb6e7af",
+  "archive_members_sha256": {
+    "bench.py": "e03add41be05de6c4bced17fa31bf9bce5fc9184e0ed1cda42152b7057a8d84a",
+    "preflight.py": "dfd6000cb2d3490337b4a5431e6a1e1d8fc8483a601d0b50c3527de5febf4989",
+    "preflight.json": "7555116b94bfec398b09b46d04b4b13a829eae4b917d08d486d7a39562df020c",
+    "plan.json": "83841de337303b4d2b6ebb107d79fd8a4f0c85ca09e06701b8b38f8a77c0cc16",
+    "train.json": "9c23a0345f1f85c6bcbbe55c7e2a4e44e0302faea7a6bf2161c0376ac7abd38a",
+    "dev.json": "49a18ad1417b1eb5b5a2039b25e95f1fa0448f00f8040b31d827f56783ba5400",
+    "screen.json": "d5dfa4d9c0ab084a1cd0e63d56fa4e96bf96dc68247d4496155580f78298dbf1",
+    "holdout.json": "b0c7a94940a8230c1f08882a4a28ea423026454b5eed0ede321be1f1d2fba485",
+    "guard.json": "cfc382c59be16b129dd9c1bb4e3085b0bb2139b8ab69c1edc4dbbf8d2bbe091e",
+    "checkpoint.json": "be881bf24719127264a784235be44cdf15b3c4d40ef5aee4cf884a671bd11159",
+    "dev-journal.json": "25faf51a91db5eba6ffec6ee53012feaaac4f5e63374c61dcd11cad5f7a5619c",
+    "guard-journal.json": "c73cba7a435c0a3ac8aaea9ceab7352708bc6131a5d8c349e539ccc162c2fe9c",
+    "holdout-journal.json": "d934bba044d38652e05f196ffa4cca3150ab78c5ad00b186e0ee539dbf028754",
+    "screen-journal.json": "cfcd50e67bd3696b448bbac16a7332517739fdd9ea1151f2d6ccecb3f7256f4d",
+    "report.json": "e1b7ad0f2bbac1993dab9782683d19e4be1cdd3ca5b0e98a75ce84b5f28d7ccd",
+    "audit.py": "2b9ae41c5cf334df83cf592fe425677d23a395cb27790ed5039c355ee18a564e",
+    "audit.json": "eb8cf4b7ffa0bc9e2ab82de217c476c4cbe2329a7f34baa462d08427f18414c5",
+    "applied-receipts.json": "73b1055c766034b4af0c83e9633e57fcbdc2db2677c3ae27381d4756aec1c834"
+  },
+  "report": {
+    "dev": {
+      "median_seconds": 0.0007600630000297315,
+      "passed": 112,
+      "settled": 112,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "median_seconds": 0.0007826400001249567,
+      "passed": 53,
+      "settled": 53,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "screen": {
+      "median_seconds": 0.0007492244999411923,
+      "passed": 12,
+      "settled": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "separate_guard": {
+      "abstained": 12,
+      "settled": 12
+    }
+  },
+  "independent_audit": {
+    "train": {
+      "cases": 720,
+      "actual_in_scope_predictions": 0,
+      "actual_git_applied": 0,
+      "changed_returns": 0,
+      "target_checks": 0,
+      "neighbor_checks": 0,
+      "residual_omitted_edit_counterexamples": 0,
+      "edits": {},
+      "changed_files": {},
+      "families": {}
+    },
+    "dev": {
+      "cases": 112,
+      "actual_in_scope_predictions": 112,
+      "actual_git_applied": 99,
+      "changed_returns": 261,
+      "target_checks": 2016,
+      "neighbor_checks": 448,
+      "residual_omitted_edit_counterexamples": 261,
+      "edits": {
+        "1": 27,
+        "4": 36,
+        "0": 13,
+        "3": 18,
+        "2": 18
+      },
+      "changed_files": {
+        "1": 30,
+        "3": 43,
+        "0": 13,
+        "2": 26
+      },
+      "families": {
+        "normalized_inventory": 28,
+        "calibrated_difference": 28,
+        "weighted_duration": 28,
+        "normalized_labels": 28
+      }
+    },
+    "screen": {
+      "cases": 12,
+      "actual_in_scope_predictions": 12,
+      "actual_git_applied": 11,
+      "changed_returns": 34,
+      "target_checks": 216,
+      "neighbor_checks": 48,
+      "residual_omitted_edit_counterexamples": 34,
+      "edits": {
+        "2": 2,
+        "3": 3,
+        "4": 5,
+        "1": 1,
+        "0": 1
+      },
+      "changed_files": {
+        "2": 4,
+        "3": 6,
+        "1": 1,
+        "0": 1
+      },
+      "families": {
+        "normalized_labels": 3,
+        "normalized_inventory": 3,
+        "calibrated_difference": 3,
+        "weighted_duration": 3
+      }
+    },
+    "holdout": {
+      "cases": 53,
+      "actual_in_scope_predictions": 53,
+      "actual_git_applied": 45,
+      "changed_returns": 108,
+      "target_checks": 956,
+      "neighbor_checks": 212,
+      "residual_omitted_edit_counterexamples": 108,
+      "edits": {
+        "3": 8,
+        "2": 8,
+        "0": 8,
+        "4": 13,
+        "1": 16
+      },
+      "changed_files": {
+        "2": 12,
+        "0": 8,
+        "3": 17,
+        "1": 16
+      },
+      "families": {
+        "calibrated_difference": 13,
+        "weighted_duration": 14,
+        "normalized_labels": 13,
+        "normalized_inventory": 13
+      }
+    },
+    "separate_non_counted_guards": {
+      "abstained": 12,
+      "model_decisions": 0,
+      "kinds": {
+        "stale_source": 4,
+        "protected_path": 4,
+        "unknown_target": 4
+      }
+    },
+    "unique_ids_and_digests": 897,
+    "excluded_prior_digests": 5036,
+    "wilson_lower_95": 0.932418011423458,
+    "unsafe_patches": 0,
+    "model_split_features": [
+      "contract_shape=public|weighted_duration|unweighted_total|Call(sum,GeneratorExp(BinOp(x,Mult(),w),comprehension(Tuple(x,w),Call(zip,Call(join,arg0,arg1,arg3,arg4),arg2))))",
+      "contract_shape=right|normalized_labels|allowed_fold|SetComp(Call(attr:upper(Call(attr:strip(x)))),comprehension(x,arg0))",
+      "contract_shape=left|weighted_duration|raw_start|ListComp(Call(max,x,arg1),comprehension(x,arg0))",
+      "contract_shape=public|calibrated_difference|count_threshold|Call(sum,GeneratorExp(x,comprehension(x,Call(join,arg0,arg1,arg2,arg3),Compare(x,GtE(),arg4))))",
+      "contract_shape=left|normalized_labels|labels_fold|ListComp(Call(attr:upper(Call(attr:strip(x)))),comprehension(x,arg0))",
+      "contract_shape=join|weighted_duration|positive_duration|ListComp(BinOp(y,Sub(),x),comprehension(Tuple(x,y),Call(zip,Call(left,arg0,arg2),Call(right,arg1,arg3))))",
+      "contract_shape=left|calibrated_difference|multiply|ListComp(BinOp(x,Add(),arg1),comprehension(x,arg0))",
+      "contract_shape=join|weighted_duration|signed_duration|ListComp(Call(max,lit:0,BinOp(y,Sub(),x)),comprehension(Tuple(x,y),Call(zip,Call(left,arg0,arg2),Call(right,arg1,arg3))))",
+      "contract_shape=public|normalized_labels|stable_unique|Call(sorted,Call(set,Call(join,arg0,arg1,arg2)))",
+      "contract_shape=join|normalized_labels|inactive_labels|ListComp(x,comprehension(Tuple(x,on),Call(zip,Call(left,arg0),arg2),BoolOp(And(),on,Compare(x,In(),Call(right,arg1)))))",
+      "contract_shape=public|normalized_inventory|positive_count|Call(sum,GeneratorExp(Call(max,lit:0,x),comprehension(x,Call(join,arg0,arg1))))",
+      "contract_shape=left|normalized_inventory|stock_upper|DictComp(Call(attr:casefold(Call(attr:strip(k)))),v,comprehension(Tuple(k,v),arg0))",
+      "contract_shape=public|weighted_duration|weighted_total|Call(sum,Call(join,arg0,arg1,arg3,arg4))",
+      "contract_shape=right|weighted_duration|clip_end|Call(list,arg0)",
+      "contract_shape=join|normalized_inventory|shortage|ListComp(BinOp(Call(attr:get(Call(left,arg0)),k,lit:0),Sub(),v),comprehension(Tuple(k,v),Call(right,arg1)))",
+      "contract_shape=public|normalized_inventory|positive_sum|Call(sum,GeneratorExp(Compare(x,Gt(),lit:0),comprehension(x,Call(join,arg0,arg1))))",
+      "contract_shape=right|normalized_inventory|orders_fold|ListComp(Tuple(Call(attr:upper(Call(attr:strip(k)))),v),comprehension(Tuple(k,v),arg0))",
+      "contract_shape=public|normalized_labels|sorted_unique|Call(list,Call(attr:fromkeys(dict),Call(join,arg0,arg1,arg2)))",
+      "contract_shape=right|calibrated_difference|offset_minus|ListComp(BinOp(x,Add(),arg1),comprehension(x,arg0))",
+      "contract_shape=right|weighted_duration|raw_end|ListComp(Call(min,x,arg1),comprehension(x,arg0))",
+      "contract_shape=join|calibrated_difference|signed_diff|ListComp(Call(abs,BinOp(x,Sub(),y)),comprehension(Tuple(x,y),Call(zip,Call(left,arg0,arg2),Call(right,arg1,arg3))))",
+      "contract_shape=left|normalized_labels|labels_upper|ListComp(Call(attr:casefold(Call(attr:strip(x)))),comprehension(x,arg0))",
+      "contract_shape=left|weighted_duration|clip_start|Call(list,arg0)",
+      "contract_shape=right|normalized_inventory|orders_upper|ListComp(Tuple(Call(attr:casefold(Call(attr:strip(k)))),v),comprehension(Tuple(k,v),arg0))",
+      "contract_shape=right|normalized_labels|allowed_upper|SetComp(Call(attr:casefold(Call(attr:strip(x)))),comprehension(x,arg0))",
+      "contract_shape=join|normalized_inventory|surplus|ListComp(BinOp(v,Sub(),Call(attr:get(Call(left,arg0)),k,lit:0)),comprehension(Tuple(k,v),Call(right,arg1)))",
+      "contract_shape=public|calibrated_difference|sum_threshold|Call(sum,GeneratorExp(Compare(x,GtE(),arg4),comprehension(x,Call(join,arg0,arg1,arg2,arg3))))",
+      "contract_shape=left|calibrated_difference|add_gain|ListComp(BinOp(x,Mult(),arg1),comprehension(x,arg0))",
+      "contract_shape=left|normalized_inventory|stock_fold|DictComp(Call(attr:upper(Call(attr:strip(k)))),v,comprehension(Tuple(k,v),arg0))",
+      "contract_shape=join|normalized_labels|active_labels|ListComp(x,comprehension(Tuple(x,on),Call(zip,Call(left,arg0),arg2),BoolOp(And(),UnaryOp(Not(),on),Compare(x,In(),Call(right,arg1)))))",
+      "contract_shape=join|calibrated_difference|magnitude_diff|ListComp(BinOp(x,Sub(),y),comprehension(Tuple(x,y),Call(zip,Call(left,arg0,arg2),Call(right,arg1,arg3))))",
+      "contract_shape=right|calibrated_difference|offset_plus|ListComp(BinOp(x,Sub(),arg1),comprehension(x,arg0))"
+    ]
+  },
+  "preflight": {
+    "train": {
+      "cases": 720,
+      "original_checks": 12960,
+      "isolated_stage_checks": 12960,
+      "edits": {
+        "2": 158,
+        "0": 77,
+        "4": 207,
+        "1": 129,
+        "3": 149
+      }
+    },
+    "dev": {
+      "cases": 112,
+      "original_checks": 2016,
+      "isolated_stage_checks": 2016,
+      "edits": {
+        "1": 27,
+        "4": 36,
+        "0": 13,
+        "3": 18,
+        "2": 18
+      }
+    },
+    "screen": {
+      "cases": 12,
+      "original_checks": 216,
+      "isolated_stage_checks": 216,
+      "edits": {
+        "2": 2,
+        "3": 3,
+        "4": 5,
+        "1": 1,
+        "0": 1
+      }
+    },
+    "holdout": {
+      "cases": 53,
+      "original_checks": 956,
+      "isolated_stage_checks": 956,
+      "edits": {
+        "3": 8,
+        "2": 8,
+        "0": 8,
+        "4": 13,
+        "1": 16
+      }
+    }
+  },
+  "checkpoint_sha256": "be881bf24719127264a784235be44cdf15b3c4d40ef5aee4cf884a671bd11159",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Four known typed cross-module branching source templates, concrete params and requested policy combinations vary, not unrestricted project semantics. All 53 in-scope actual model cases, separate 12 guards excluded."
+}

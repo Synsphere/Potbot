@@ -1,0 +1,6 @@
+# GPT-OSS 20B native difficult routing synthesis
+
+Exact GPT-OSS 20B digest f38aa0c5..., Ollama 0.40.17, GPU 6 layers mixed with CPU, low reasoning effort, 4096 context, seed 839, 2048 output, text Harmony adaptor. Screen 12/12; independent qualification 53/53. The tested temporary loopback runner had measured 3,778,134,670 VRAM bytes of 14,056,486,336 resident bytes. This qualifies only the frozen synthetic difficult routing fixture, not arbitrary Home chat. Actual deployment remains separate and operator-controlled.
+
+Live-import preflight rejected the 2,048 output-token budget under the existing conservative UTF-8 context bound (minimum 1,666 on screen and 1,674 on holdout; all requests excluded). This does not invalidate the benchmark's offline result, but no native trust receipt or production role is granted. A separate 1,536-token paired configuration explicitly uses the production request builder and is a new qualification, not an inferred pass.
+The accompanying model-aware budget patch now admits every original packet with the unchanged 512-token reserve and 2,048-token completion cap. See token-budget-replay.json and docs/implementation/gptoss-output-context-budget.md. The exact original native receipt regrades under a hypothetical proposed policy; no production activation has occurred.

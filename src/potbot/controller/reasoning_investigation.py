@@ -592,13 +592,35 @@ class ReasoningInvestigator:
         class CandidateNotStarted(CapabilityUnavailableError):
             pass
 
-        def output_budget(model: dict[str, Any], system: str, prompt: str, maximum: int) -> int:
+        def output_budget(
+            model: dict[str, Any],
+            system: str,
+            prompt: str,
+            maximum: int,
+            *,
+            plain_text: bool = False,
+        ) -> int:
             if model["provider"] != OLLAMA_CPU_PROVIDER:
                 return maximum
             profile = (
                 self.policy.local_generation(model["model"]) if self.policy is not None else None
             )
-            return min(maximum, ollama_output_budget(system, prompt, profile))
+            manifest = (
+                self.policy.rule(OLLAMA_CPU_PROVIDER, model["model"]).ollama_manifest_sha256
+                if plain_text and profile is not None and self.policy is not None
+                else None
+            )
+            return min(
+                maximum,
+                ollama_output_budget(
+                    system,
+                    prompt,
+                    profile,
+                    model=model["model"],
+                    manifest_sha256=manifest,
+                    plain_text=plain_text,
+                ),
+            )
 
         def model_call_once(
             model: dict[str, Any],
@@ -632,6 +654,9 @@ class ReasoningInvestigator:
                     packet.system,
                     packet.user,
                     min(options["max_output_tokens"], 2048, allowance // 2),
+                    plain_text=(
+                        role == "synthesizer" and options.get("response_format", "text") == "text"
+                    ),
                 )
                 if output_limit < 1:
                     raise CandidateNotStarted("Pinned local context cannot fit reasoning node")

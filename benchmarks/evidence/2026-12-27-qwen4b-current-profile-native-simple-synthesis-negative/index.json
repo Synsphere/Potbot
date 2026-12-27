@@ -1,0 +1,66 @@
+{
+  "artifact": "qwen4b-current-profile-negative.zip",
+  "sha256": "e9ced8dc312cda8ea6dcacaef9bf47ca1182ea7b86e507afb0fd18a958ddef07",
+  "bytes": 13970,
+  "scope": "Exact current Qwen4B generation profile native easy synthesis screen; unsuccessful, no promotion.",
+  "records": [
+    {
+      "screen_scored": 12,
+      "screen_passed": 11,
+      "holdout_untouched": 563,
+      "misses": [
+        {
+          "case": "synthesis-routing-simple-0566",
+          "finish_reason": "length"
+        }
+      ],
+      "qualified": false
+    }
+  ],
+  "files": {
+    "controller-pid.txt": {
+      "bytes": 7,
+      "sha256": "6fd71747cb3e7927038961d36a0e20a2ab1b86e29262940fbe1431804041ddb9"
+    },
+    "controller.py": {
+      "bytes": 7287,
+      "sha256": "616aa5b9c01b4c9b16ae54ab2d8e72046f39e1d57823fd2e010977374cadbd24"
+    },
+    "controller.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller.stdout.log": {
+      "bytes": 2562,
+      "sha256": "10c7edfcfe6583d524f59b174cf85191275641a0f13caaf92e9e2f1454d98557"
+    },
+    "download-receipt.json": {
+      "bytes": 238,
+      "sha256": "3e617242e8d6a0686c52834149bb0546ec0fd324022251cbe5ba9ee95f75952c"
+    },
+    "qwen3.5-4b-q4_K_M/execution-settings.json": {
+      "bytes": 306,
+      "sha256": "1d99cbee93e9b9e22e537f918fd04650880fffda96868aa210030768deb82020"
+    },
+    "qwen3.5-4b-q4_K_M/runs/b43f9bfa9ae69730c9ba79886ba04d5e92e54c2f2dbbfca52b0a295ce5776c72/screen/journal.jsonl": {
+      "bytes": 34798,
+      "sha256": "f46bf6c077efa518a9b1a1a05dfd306092d5ea05a29d43c35f3f35b22b4e9d83"
+    },
+    "qwen3.5-4b-q4_K_M/runs/b43f9bfa9ae69730c9ba79886ba04d5e92e54c2f2dbbfca52b0a295ce5776c72/screen/manifest.json": {
+      "bytes": 16997,
+      "sha256": "28ef8cffe886dbec7c02de3a941c40cd32df0e89de9ffac918f6ffe5e3bb12f4"
+    },
+    "qwen3.5-4b-q4_K_M/runs/b43f9bfa9ae69730c9ba79886ba04d5e92e54c2f2dbbfca52b0a295ce5776c72/screen/report.json": {
+      "bytes": 3635,
+      "sha256": "b23b5b651d964d865eabc0b0890af372eb24f24251459eec26478c68cfd07df0"
+    },
+    "qwen3.5-4b-q4_K_M/runs/b43f9bfa9ae69730c9ba79886ba04d5e92e54c2f2dbbfca52b0a295ce5776c72/screen.json": {
+      "bytes": 587,
+      "sha256": "bbd85ba3c42ce6c319d89d4256efd7f0cdc081dcd53d350dfcfc26ee24992af3"
+    },
+    "qwen3.5-4b-q4_K_M/runs/queue-report.json": {
+      "bytes": 1651,
+      "sha256": "d9843ae451e9c08b75a2344a93774e4b1c1d5e31e3e2168f7cc3079f7d9d09e1"
+    }
+  }
+}

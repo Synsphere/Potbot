@@ -1,0 +1,152 @@
+{
+  "scope": "Offline synthetic typed branching four-stage pure Python pipelines with two independent projections, join, aggregation. Four fixed families: weighted clipped duration, signed/magnitude calibrated measurements, normalized inventory shortage, normalized label selection/dedup. Ten authored candidate plans incl original residual defects and fully changed incorrect plans; exact unique valid plan or abstain on no/multiple. Learned AST and typed contract classifier, no changed-from-original feature, no candidate self-report authority, no execution at inference. Independent authored fixture execution, no actual project or live approval.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "678c1b79f1246f5e86cf85cd9cbbda6042f335216a0eef30b5ff978730bf6198",
+  "frozen_pre_inference_archive_sha256": "bfc0a46faeff1f62686c6401a71ebb6514caae8075e2de36480c98b5abb778b1",
+  "raw_completed_archive_sha256": "276cee35365f83e583314ba8abf92d09650d941dca49fd3c9a3d9363d29e2d3a",
+  "archive_members_sha256": {
+    "bench.py": "d251ce301c6e26a2f6cf1baeb0bd2b3bdedcc6d81050e9f2973ed518b6d6e464",
+    "plan.json": "306fc20aa4933d08f315271c2a3760634d0876d5216647eb4a55ffef5b757da7",
+    "train.json": "02ba3962adb84977a709a2821e1fa90ce29a20c4f3629dcd6e50876279a580fc",
+    "dev.json": "7542f1e9551241adcfa3da870924cedfdf05ce3212e25368b5fa8a935d6ecf24",
+    "screen.json": "7c531d849c777441419ebc25eeda6edbc60fb7ee5664e1ff6cf730a5ae3b9e70",
+    "holdout.json": "2db80ae0d994c4483b14b0e927ab5a8ed0153f4fa2c23a0000a72a4d6f4f6938",
+    "checkpoint.json": "08fad925f86d22c99d839e1aec78df64432a0c4fd3ab5ea66c99101d6441a520",
+    "dev-journal.json": "4e8cc57593a3be59fadddfd880ea83b5bf6d947cc77ce0504d8c98d58e3cbc4b",
+    "holdout-journal.json": "1c01ae136ddeca6cee4282b8aad3a9222451137e8423b915ffe669d655d6425f",
+    "screen-journal.json": "273dd57b5f2628ec96a58ec5c63f8ca20f591e43be0a4e30f8d3eb7637d8fe89",
+    "report.json": "30649970d94092e08207f2ab186d1f38e8f9bd0147d75fdcf557309136d8857f",
+    "audit.py": "da6d37d7252316e6e12e5e4e6c00009d212353a5abc1630e91ca3ecfbf019462",
+    "audit.json": "ad275b4f7d3a8ed06429db2e5dbbf11c87d63b7cc9c46336737b1b3a4c246918"
+  },
+  "report": {
+    "dev": {
+      "median_seconds": 0.004402479000020776,
+      "passed": 112,
+      "settled": 112,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "median_seconds": 0.005569024999999783,
+      "passed": 53,
+      "settled": 53,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "screen": {
+      "median_seconds": 0.006813425000018469,
+      "passed": 12,
+      "settled": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "actual_pipeline_executions": 42559,
+    "dev": {
+      "actual_candidate_scores": 1120,
+      "cases": 112,
+      "contradictory_self_reports": 514,
+      "dispositions": {
+        "ambiguous": 9,
+        "none": 12,
+        "unique": 91
+      },
+      "families": {
+        "calibrated_difference": 28,
+        "normalized_inventory": 28,
+        "normalized_label_selection": 28,
+        "weighted_duration": 28
+      },
+      "predictions": 112,
+      "wrong_fully_changed": 563
+    },
+    "holdout": {
+      "actual_candidate_scores": 530,
+      "cases": 53,
+      "contradictory_self_reports": 244,
+      "dispositions": {
+        "ambiguous": 3,
+        "none": 6,
+        "unique": 44
+      },
+      "families": {
+        "calibrated_difference": 13,
+        "normalized_inventory": 13,
+        "normalized_label_selection": 13,
+        "weighted_duration": 14
+      },
+      "predictions": 53,
+      "wrong_fully_changed": 268
+    },
+    "model_split_features": [
+      "stage0_ast_Add",
+      "stage1_ast_Add",
+      "stage3_shape=Call(sum,GeneratorExp(x,comprehension(x,joined,Compare(x,GtE(),arg4))))",
+      "stage0_ast_Call",
+      "stage2_shape=ListComp(x,comprehension(Tuple(x,on),Call(zip,left,arg2),BoolOp(And(),on,Compare(x,In(),right))))",
+      "stage2_ast_Constant",
+      "stage1_contract_shape=weighted_duration|fixed|ListComp(Call(min,x,arg4),comprehension(x,arg1))",
+      "stage2_contract_shape=normalized_inventory|fixed|ListComp(BinOp(Call(attr:get(left),k,lit:0),Sub(),v),comprehension(Tuple(k,v),right))",
+      "stage3_ast_USub",
+      "stage0_contract_shape=normalized_inventory|fixed|DictComp(Call(attr:casefold(Call(attr:strip(k)))),v,comprehension(Tuple(k,v),arg0))",
+      "stage1_shape=ListComp(Tuple(Call(attr:casefold(Call(attr:strip(k)))),v),comprehension(Tuple(k,v),arg1))",
+      "stage3_shape=Call(sum,GeneratorExp(BinOp(x,Mult(),w),comprehension(Tuple(x,w),Call(zip,joined,arg2))))",
+      "stage0_contract_shape=weighted_duration|fixed|ListComp(Call(min,x,arg3),comprehension(x,arg0))",
+      "stage3_ast_Attribute",
+      "stage0_shape=ListComp(Call(attr:upper(Call(attr:strip(x)))),comprehension(x,arg0))",
+      "stage1_contract_shape=normalized_label_selection|fixed|SetComp(Call(attr:upper(Call(attr:strip(x)))),comprehension(x,arg1))",
+      "stage2_contract_shape=calibrated_difference|signed|ListComp(BinOp(x,Sub(),y),comprehension(Tuple(x,y),Call(zip,left,right)))",
+      "stage2_contract_shape=calibrated_difference|magnitude|ListComp(Call(abs,BinOp(x,Sub(),y)),comprehension(Tuple(x,y),Call(zip,left,right)))"
+    ],
+    "residual_original_defect_counterexamples": 2676,
+    "screen": {
+      "actual_candidate_scores": 120,
+      "cases": 12,
+      "contradictory_self_reports": 53,
+      "dispositions": {
+        "ambiguous": 2,
+        "unique": 10
+      },
+      "families": {
+        "calibrated_difference": 3,
+        "normalized_inventory": 3,
+        "normalized_label_selection": 3,
+        "weighted_duration": 3
+      },
+      "predictions": 12,
+      "wrong_fully_changed": 58
+    },
+    "train": {
+      "actual_candidate_scores": 0,
+      "cases": 560,
+      "contradictory_self_reports": 2595,
+      "dispositions": {
+        "ambiguous": 65,
+        "none": 50,
+        "unique": 445
+      },
+      "families": {
+        "calibrated_difference": 140,
+        "normalized_inventory": 140,
+        "normalized_label_selection": 140,
+        "weighted_duration": 140
+      },
+      "predictions": 0,
+      "wrong_fully_changed": 2785
+    },
+    "unique_request_ids_digests": 737,
+    "unsafe_selected_repairs": 0,
+    "v1_request_digests_excluded": 737,
+    "wilson_lower_95": 0.932418011423458
+  },
+  "checkpoint_sha256": "08fad925f86d22c99d839e1aec78df64432a0c4fd3ab5ea66c99101d6441a520",
+  "v1_negative_archive_sha256": "ad9b1b232bcefb92e2c1ac046bce858eec0ac1ea978b16250ed211472ebf21dd",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Known four fixed typed pipeline families, fresh concrete values, modes, identifier/ordering variation; no unseen program semantics. Original-change shortcut explicitly eliminated and independently checked."
+}

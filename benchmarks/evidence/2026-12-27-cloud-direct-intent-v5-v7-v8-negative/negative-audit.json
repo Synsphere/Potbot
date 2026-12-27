@@ -1,0 +1,117 @@
+{
+  "v5-unchanged": {
+    "result": {
+      "screen": {
+        "settled": 12,
+        "passed": 12,
+        "untouched": 0,
+        "failures": []
+      },
+      "holdout": {
+        "settled": 26,
+        "passed": 24,
+        "untouched": 537,
+        "failures": [
+          {
+            "id": "v5-easy-fresh-holdout-269",
+            "family": "adjudication-12",
+            "expected": "adjudication",
+            "predicted": "evaluation",
+            "input_sha256": "c18737b450f5cb7c566b893a217a282e86f3ba8a001bb68bf2e070a392624834"
+          },
+          {
+            "id": "v5-easy-fresh-holdout-489",
+            "family": "adjudication-6",
+            "expected": "adjudication",
+            "predicted": "reasoning",
+            "input_sha256": "751e57360d6d37ab5b2a8ffa6f73002fbe1274ebb8fe80903fca207166cd0dc4"
+          }
+        ]
+      }
+    },
+    "archive": "v5-easy-fresh-negative.zip",
+    "archive_sha256": "182916e4304bf0010b45510104e4c8e6a95ec24cd5370d29041ab43541ebd969",
+    "no_promotion": true
+  },
+  "v7-hybrid": {
+    "result": {
+      "dev": {
+        "settled": 90,
+        "passed": 90,
+        "untouched": 0,
+        "failures": []
+      },
+      "screen": {
+        "settled": 12,
+        "passed": 12,
+        "untouched": 0,
+        "failures": []
+      },
+      "holdout": {
+        "settled": 103,
+        "passed": 101,
+        "untouched": 460,
+        "failures": [
+          {
+            "id": "intent-v7-holdout-research-55",
+            "family": "holdout-research-13",
+            "expected": "research",
+            "predicted": "tool_selection",
+            "input_sha256": "fbf95c29bfe4a2a92e365022c61cf34bc9d071060bfb7af566a676d79811733b"
+          },
+          {
+            "id": "intent-v7-holdout-research-27",
+            "family": "holdout-research-13",
+            "expected": "research",
+            "predicted": "tool_selection",
+            "input_sha256": "2d9c69bba2e81b3f5ff9bb5ac827f5f67cb993f5ab42d4532376b19be6775651"
+          }
+        ]
+      }
+    },
+    "archive": "intent-v7-negative.zip",
+    "archive_sha256": "846fffa0077df08b3e622ef0a27ac01490c214c05f09bc7ba1eb67ca4f831c7d",
+    "no_promotion": true
+  },
+  "v8-contrast": {
+    "result": {
+      "dev": {
+        "settled": 90,
+        "passed": 90,
+        "untouched": 0,
+        "failures": []
+      },
+      "screen": {
+        "settled": 12,
+        "passed": 12,
+        "untouched": 0,
+        "failures": []
+      },
+      "holdout": {
+        "settled": 94,
+        "passed": 92,
+        "untouched": 469,
+        "failures": [
+          {
+            "id": "intent-v8-holdout-coding-6",
+            "family": "holdout-coding-6",
+            "expected": "coding",
+            "predicted": "reasoning",
+            "input_sha256": "aaf1702f0bcce6916b0e7d9c177d17efc43496c91dad49bb10445be73d7e0570"
+          },
+          {
+            "id": "intent-v8-holdout-coding-18",
+            "family": "holdout-coding-6",
+            "expected": "coding",
+            "predicted": "reasoning",
+            "input_sha256": "3627feb7d23c4d8da35847cd980d07a2b5848364bdfe85e24124b1f84acce4f0"
+          }
+        ]
+      }
+    },
+    "archive": "intent-v8-negative.zip",
+    "archive_sha256": "c62061cb69a64dd994ba9b73c8a753e345aaf99e0c9613618b0849a722af1aa4",
+    "no_promotion": true
+  },
+  "distinct_three_run_nontraining_texts": 1905
+}

@@ -1,0 +1,22 @@
+{
+  "screen": {
+    "cases": 12,
+    "legacy_min": 1666,
+    "legacy_max": 1694,
+    "new_min": 2673,
+    "new_max": 2701,
+    "observed_input_min": 571,
+    "observed_input_max": 573,
+    "all_original_2048_wire_admitted": true
+  },
+  "qualification": {
+    "cases": 53,
+    "legacy_min": 1674,
+    "legacy_max": 1710,
+    "new_min": 2681,
+    "new_max": 2717,
+    "observed_input_min": 571,
+    "observed_input_max": 573,
+    "all_original_2048_wire_admitted": true
+  }
+}

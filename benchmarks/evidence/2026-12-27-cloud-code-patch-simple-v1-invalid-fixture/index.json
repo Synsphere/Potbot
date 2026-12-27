@@ -1,0 +1,20 @@
+{
+  "qualification_status": "not_qualified",
+  "reason": "Standalone rounding family source lacked required math import; 563/563 learned recipe classification scores do not prove actual functional patch correctness. V1 retained, v2 independently frozen preflight-validated, no reuse.",
+  "archive_sha256": "c444090a8ba5ff6ec1ed813dfb09482da6116fb919c4ae0578f8456fb24e230a",
+  "archive_members_sha256": {
+    "bench.py": "5fd129ef3463e52de70f55ba294ccd4d52fcb4e5c12eefce104d3c0d2b7f783d",
+    "plan.json": "e05c88b779790198028836b5baead94e4b6aff3619c49fc101de3cdad1d244ea",
+    "train.json": "633f41b3a2022aabc07de9b2259cf0bb78c02959080374e044ae0d717726bd36",
+    "dev.json": "85a94d3711f91ca6915a9127a4e38d176064257251a63ea466efc3b036a1be15",
+    "screen.json": "f354247ebce5d671e01125dfee9ae33ffbb2836c8c202ef7e079344e7b52b61a",
+    "holdout.json": "47308a99dba16de5007032562128c9fcd90c1a24a41bb6e80b8e8bec48e5e2fd",
+    "checkpoint.json": "ae7d804f0a26f725912b96029737bb6cba275c62b0c7bf461d0500b15f996eeb",
+    "dev-journal.json": "687e25ea8ad73834cec2f5d213907da89bcff42a08c201cf736029b8918bb670",
+    "holdout-journal.json": "ff67025b4b88e9ad5b60c7b6d72aa893731531b1dcc7fd68455a11c2e0eb840e",
+    "screen-journal.json": "141a3f0b79e31a0c6d023042e3a245ca59363b5a197138f83b811361c5ea9d86",
+    "report.json": "4f6acba834bfa4feb781b831b50a65dadcbacf24070a955e5df370066cefddb6",
+    "limitation.json": "ffa28c428e9b14a805287014fd3f6e87d508cd95a2c196727bda2fb69ac9372a"
+  },
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33"
+}

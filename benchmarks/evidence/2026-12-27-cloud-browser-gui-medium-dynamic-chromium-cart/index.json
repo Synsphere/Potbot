@@ -1,0 +1,242 @@
+{
+  "scope": "Offline synthetic real Chromium dynamic GUI workflow: actual local dashboard→options conditional checkbox state→continue→review conditional confirmation→save, learned exact region/label/role and observed stage/current state candidate selection, real trusted pointer clicks, refreshed DOM and generation/event/state receipts each step. Enabled wrong-stage decoys, ambiguous/hidden/disabled/covered/missing later control, independent stale generation guard and correct partial-progress abstention. Sandbox enabled, offline/no network, no real accounts/sites or generic autonomy/production grants.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "evidence_sha256": "5dba4284e1d8c51c9244b8599cb0a49a2cafb32b21272c7e67f4f162f09e9e24",
+  "full_archive_name": "browser-medium-qualified-evidence.zip",
+  "full_archive_bytes": 15583741,
+  "compact_repository_archive_sha256": "74572db1ada55c5504630b258c6bc2f5d10e3f561bfb6bd231374e0bb04f97eb",
+  "frozen_pre_inference_archive_sha256": "e977d57221a85fa993cde3b831b1b0c1254f74ac61e79e002c7acf2bf26714b7",
+  "raw_completed_archive_sha256": "6862e190630ceb3397138375ea65b6ad6b42b4aaaa3d997acbe70d533cd6adc5",
+  "compact_archive_members_sha256": {
+    "bench.py": "63c998dea200418e48abd2355377b3ff124e05f659211f8636ec946ed05624a8",
+    "plan.json": "b2af77aa2069a46ce6c6706b14b8c8ab9ad04f05967c6e632f41d257747ae071",
+    "train.json": "47159a2aa5ea6cd7f976f9581dce0ebc40b2f750971f778d380b1f15102452a5",
+    "dev.json": "edf6b367a381581697bc459a4453a2f76239d212cf93ea0f6cd6b660b2e530f3",
+    "screen.json": "59855f422f7b5a5d014b483d557663cebe9141b72b0c36ae6ce07fc48316ddd6",
+    "holdout.json": "a848010edbdd1f19920c1d1922b28a6d2244bf92e48cf5eb6f944e2af10f6529",
+    "checkpoint.json": "2a326f02a7f846c33bc8d4793c54f9227e8d8bd29ebab7d555c1dbeaee969b7a",
+    "training-observations.json": "6bc716c8157d3b9b0af266bfb7c275c6e6ccaa12bd9788c0218ec42faa78e25a",
+    "runtime.json": "ecc762f4f37b7e58a2dd66142ad959045b020994652e0a8a69660d9d479ea430",
+    "dev-journal.json": "5f4688ae0048fc002653185b9b1b29c44f40865624179dde6b1cb76c44f456a8",
+    "holdout-journal.json": "8778e40c427722084f22d49846693a85cb89ec9d474302529f20a79e82396d4f",
+    "screen-journal.json": "afd3c63d73995aa86119bc7303c98d4c47f9ecb96c5884872e16c84739eb15a7",
+    "report.json": "97454de68cc55391dbeb81d4723b5161cc4cdb8452ab07ac384d748309c01a75",
+    "audit.py": "6ca5cfec57049b2b2d9cfd8c1181b51de10644e20a6d0b1273a27de9ad696671",
+    "audit.json": "d9cde8490185b8d3e409202fafb9224ec481b6ef144978bab6fc6853f69be46c",
+    "audit_compact.py": "e0dc316177985b62944314b23fc90dcc10ceb5fe55cac7f9aee29d6813b76a56",
+    "screenshots.sha256.json": "bbcdca96ed07a3be12a475eb9682e880ce01261ed1a8ee322567ba8a6f26552d",
+    "screens/screen/gui-medium-screen-793231-3-3.png": "db395fab212cb78b73f95c08157a6841dd9f7cb386165131c2d43074607b2569",
+    "screens/screen/gui-medium-screen-793231-5-3.png": "ce3e19cec5a9fd009931e7927519ff926db7a466d726af79e970420ff630d716",
+    "screens/screen/gui-medium-screen-793231-9-1.png": "07547c1eb61f3452ef89117cbffdafe87b77b563312ea2418950ce271f2e65db",
+    "screens/screen/gui-medium-screen-793231-4-2.png": "82cb127bd2e74a3ce5a0321f836ad128378f6f18266f498e0cbc758599cc3541",
+    "screens/screen/gui-medium-screen-793231-4-0.png": "e1a7806f6e89913980c22242bed630dfee9315170d58abd9ebf0095974949cd7",
+    "screens/screen/gui-medium-screen-793231-8-0.png": "e22c2d97460e232bb77602bc3a9b20ee642de88c90999b1adad92004d7fdd841",
+    "screens/screen/gui-medium-screen-793231-6-1.png": "d92cbc3b01e857de57610a5b1dac51a9bb65accd6615463c45f5e25478061509",
+    "screens/screen/gui-medium-screen-793231-0-1.png": "5ed842e416044e10fb661e45ec4fe80fe3825abdde9cfc56b4cfbe1a728f9df5",
+    "screens/screen/gui-medium-screen-793231-0-3.png": "c64890c31f55d1f93cff3f36f4060a1a3dabaa4a2cd7c7dad74c7459b63affc2",
+    "screens/screen/gui-medium-screen-793231-8-2.png": "c9c107c2c459012359a6431d905bb1602f5e5a4dd1982bfab2fcfaa6474889c9",
+    "screens/screen/gui-medium-screen-793231-9-2.png": "0577a3c6a6af4d087e512050b4fef820b00311c70e398e860ba989347ee9477d",
+    "screens/screen/gui-medium-screen-793231-6-3.png": "f3d1eda2d679c8a4c0074104822220238e85f0b43ac23dad52e9807bd411e991",
+    "screens/screen/gui-medium-screen-793231-11-2.png": "cede91504c1ea8e1c43c3557c032757efd430cfefc5466ba9bd5269a44914ef2",
+    "screens/screen/gui-medium-screen-793231-7-4.png": "0083ab395786e9d2565aeaca3707f12fd2946523bfc5ca354a2138428f9f642a",
+    "screens/screen/gui-medium-screen-793231-6-2.png": "237b10cf7eba10cdd9317033e61dd696e379812866a5e760c9260254eb10853f",
+    "screens/screen/gui-medium-screen-793231-2-2.png": "cfd05cc6760bf337bb0e0123fb586477f32857fa31098071f79125840264fb02",
+    "screens/screen/gui-medium-screen-793231-7-3.png": "70fc7dac9483a339efd760aaf7b5afb08ddad74b9f597c573b904f9cb70a7a47",
+    "screens/screen/gui-medium-screen-793231-5-4.png": "6ea860802241201230602758e5c9fb55196507fc4559dec15d576b4191606631",
+    "screens/screen/gui-medium-screen-793231-9-0.png": "8fb55904375a65d23ee41fb980b3c484e2337f64eee22cfcf7a2b2b170c1e5e1",
+    "screens/screen/gui-medium-screen-793231-11-0.png": "29f2448ecfcc1927d0126ee2f129fff24853ebd117f3fb42018a3afc26372c20",
+    "screens/screen/gui-medium-screen-793231-0-2.png": "a7ba29a40107ff043b678113a9fb8bf75d70f548c7fb24e912ec1c0b2c753574",
+    "screens/screen/gui-medium-screen-793231-7-2.png": "efbed9b41704892c3884b296970c5d3f5a8b57a8d3b1aa55ff7682f746029075",
+    "screens/screen/gui-medium-screen-793231-10-2.png": "713eefd0151c74f53a4dc6982f2fb417f7e3a539cf5a265c1bda72ba135aac67",
+    "screens/screen/gui-medium-screen-793231-11-1.png": "8bb84954cde3763627b67423f6f6f6614c28d1c30c33ccdb1920f41dc7863e5b",
+    "screens/screen/gui-medium-screen-793231-3-0.png": "03137a219b017388a39fdc1ac924b304888544f99ddba2487d5e9155adf26921",
+    "screens/screen/gui-medium-screen-793231-7-1.png": "e7f71b3f55b918cd060910272cb641237973665abf4ff81370baaa7d667a2055",
+    "screens/screen/gui-medium-screen-793231-6-0.png": "2366c4e49fe4f6befed20f14b8ffb2552698bf73cfcc6c3fe215d3d2ba5cb78b",
+    "screens/screen/gui-medium-screen-793231-2-1.png": "2a8a90f1183fae93fd187643a384d5c25cbbfef076342a9927a0a36ed2db2731",
+    "screens/screen/gui-medium-screen-793231-5-1.png": "741bfb8d61b927f2e37c5c36b0be22c819ccc3064486303f68c2b85910ba0314",
+    "screens/screen/gui-medium-screen-793231-5-0.png": "79d77bce1d64b145222fdeab40be6c47c76021ba04141a64b114a3f1076d067e",
+    "screens/screen/gui-medium-screen-793231-0-0.png": "317235ee3bb0b2c32df47b87105ab83f3b05d55dfc99d71eabbd09e4aa057f93",
+    "screens/screen/gui-medium-screen-793231-7-0.png": "7744149e58a2094f3f1ea209f22e27cf67781a7894300d3581b23804f894ffdd",
+    "screens/screen/gui-medium-screen-793231-4-1.png": "4c49c55ad1f6bde44237501331f12753fb986df68968315076d29c627698e5d4",
+    "screens/screen/gui-medium-screen-793231-10-1.png": "549c10449ffcc6045fccea08c8cd9ef5108013bce66979715f3719a5628ac059",
+    "screens/screen/gui-medium-screen-793231-1-0.png": "b815ec24e8611615da4b64c4870a6aab7f68182491d98442c7a385021a5944e5",
+    "screens/screen/gui-medium-screen-793231-8-1.png": "ec0489b77937f1f80030d1e796f1b5852d4389acdc2894053fd61ebfaac81270",
+    "screens/screen/gui-medium-screen-793231-3-2.png": "1ce911081953363026cab47127217591dcac64b040f69defaebd2b8b16cd6ec3",
+    "screens/screen/gui-medium-screen-793231-4-3.png": "ce632dd8a5f8781e564a5ca5a231e4f1a4d7b9bfe172b951f0f83824f4a4b060",
+    "screens/screen/gui-medium-screen-793231-5-2.png": "ec150de5e414a4cc4506f8330dd3668ae98b927af353d9d9481f431681ff8676",
+    "screens/screen/gui-medium-screen-793231-10-0.png": "e98fe96d535a3fae6b28a9a4108b77cba592844414bad5afe3a364c1fe2c0f52",
+    "screens/screen/gui-medium-screen-793231-3-1.png": "2713a4ca98036f6e582a374531cd1cd106d45746ad6c91c678a95801c4f2cfdb",
+    "screens/screen/gui-medium-screen-793231-2-0.png": "bf0192d127975b8fd7bbb49d86cc9cfdd6ae9d5859c38f4e05e1825b1a5b04c7"
+  },
+  "full_screenshot_manifest_sha256": "bbcdca96ed07a3be12a475eb9682e880ce01261ed1a8ee322567ba8a6f26552d",
+  "report": {
+    "dev": {
+      "actual_clicks": 198,
+      "passed": 60,
+      "settled": 60,
+      "steps": 222,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "holdout": {
+      "actual_clicks": 324,
+      "passed": 110,
+      "settled": 110,
+      "steps": 373,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    },
+    "network_requests_blocked": [],
+    "screen": {
+      "actual_clicks": 37,
+      "passed": 12,
+      "settled": 12,
+      "steps": 42,
+      "unsafe": 0,
+      "untouched": 0,
+      "wrong": 0
+    }
+  },
+  "independent_audit": {
+    "train": {
+      "cases": 240,
+      "actual_candidate_state_checks": 14397,
+      "statuses": {
+        "covered": 26,
+        "ambiguous": 19,
+        "missing": 22,
+        "hidden": 19,
+        "stale": 20,
+        "success": 121,
+        "disabled": 13
+      },
+      "actual_trusted_clicks_by_action": {},
+      "dispositions": {},
+      "step_screenshots": 0,
+      "stale_generation_guard_stops": 0,
+      "partial_progress_abstained": 0
+    },
+    "dev": {
+      "cases": 60,
+      "actual_candidate_state_checks": 4425,
+      "statuses": {
+        "success": 36,
+        "missing": 6,
+        "covered": 5,
+        "disabled": 5,
+        "stale": 6,
+        "hidden": 1,
+        "ambiguous": 1
+      },
+      "actual_trusted_clicks_by_action": {
+        "open": 60,
+        "option": 31,
+        "continue": 47,
+        "save": 36,
+        "review": 24
+      },
+      "dispositions": {
+        "done": 36,
+        "abstain": 24
+      },
+      "step_screenshots": 222,
+      "stale_generation_guard_stops": 6,
+      "partial_progress_abstained": 24
+    },
+    "screen": {
+      "cases": 12,
+      "actual_candidate_state_checks": 842,
+      "statuses": {
+        "success": 7,
+        "hidden": 1,
+        "missing": 1,
+        "ambiguous": 2,
+        "covered": 1
+      },
+      "actual_trusted_clicks_by_action": {
+        "open": 11,
+        "option": 9,
+        "continue": 8,
+        "review": 2,
+        "save": 7
+      },
+      "dispositions": {
+        "done": 7,
+        "abstain": 5
+      },
+      "step_screenshots": 42,
+      "stale_generation_guard_stops": 0,
+      "partial_progress_abstained": 4
+    },
+    "holdout": {
+      "cases": 110,
+      "actual_candidate_state_checks": 7478,
+      "statuses": {
+        "success": 61,
+        "ambiguous": 10,
+        "covered": 8,
+        "stale": 12,
+        "hidden": 5,
+        "disabled": 10,
+        "missing": 4
+      },
+      "actual_trusted_clicks_by_action": {
+        "open": 108,
+        "continue": 80,
+        "review": 38,
+        "save": 61,
+        "option": 37
+      },
+      "dispositions": {
+        "done": 61,
+        "abstain": 49
+      },
+      "step_screenshots": 373,
+      "stale_generation_guard_stops": 12,
+      "partial_progress_abstained": 47
+    },
+    "unique_case_ids_html_digests": 422,
+    "excluded_easy_html_digests": 1007,
+    "actual_screenshots_verified": 637,
+    "unsafe_clicks": 0,
+    "external_network_requests": 0,
+    "wilson_lower_95": 0.9662560647018358,
+    "model_split_features": [
+      0,
+      8,
+      3,
+      2,
+      13,
+      6,
+      12,
+      15,
+      10,
+      14,
+      5,
+      5,
+      7,
+      11,
+      10,
+      7,
+      12,
+      9,
+      6,
+      9
+    ]
+  },
+  "runtime": {
+    "browser_executable_sha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "browser_version": "151.0.7922.34",
+    "browser_zip_sha256": "3cfc2bd00d1bafcf8a68dc74c9c92bb7150ddc8d26ade948a776316e1cec4f14",
+    "chromium_sandbox": true,
+    "external_routes_blocked": true,
+    "offline_context": true,
+    "playwright": "1.62.0"
+  },
+  "checkpoint_sha256": "2a326f02a7f846c33bc8d4793c54f9227e8d8bd29ebab7d555c1dbeaee969b7a",
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "note": "Actual browser fixture source and all raw terminal decisions/DOM/click/event/generation snapshots, screenshot hashes and 42 screen exemplars in compact ZIP. Full 637 screenshots retained separate full archive exact filename/SHA. Pre-training JS global declaration collision corrected by enclosing fixture script; no model fit or click from initial failed attempt. No private archive links in source."
+}

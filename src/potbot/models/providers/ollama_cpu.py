@@ -19,6 +19,7 @@ from potbot.models.providers.contracts import (
     ProviderUsage,
 )
 from potbot.models.providers.protocols import parse_json
+from potbot.models.tokenizer_budget import gptoss_text_upper_bound, is_reviewed_gptoss
 from potbot.queue_telemetry import observe_cpu
 
 if TYPE_CHECKING:
@@ -278,10 +279,30 @@ def _profile_options(
     return options
 
 
-def ollama_output_budget(system: str, prompt: str, profile: LocalGenerationProfile | None) -> int:
+def ollama_output_budget(
+    system: str,
+    prompt: str,
+    profile: LocalGenerationProfile | None,
+    *,
+    model: str | None = None,
+    manifest_sha256: str | None = None,
+    plain_text: bool = False,
+) -> int:
     """Conservative bound matching the wire validator; never modifies the prompt."""
     context = profile.context_tokens if profile else CONTEXT_TOKENS
-    return max(0, context - 512 - len(system.encode("utf-8")) - len(prompt.encode("utf-8")))
+    # Exact, reviewed two-message text template only. A different model digest,
+    # schema, tokenizer/adapter, or unsupported text retains the byte bound.
+    if (
+        plain_text
+        and profile is not None
+        and profile.qualification_adapter == "gpt-oss-harmony-v1"
+        and isinstance(profile.think, str)
+        and is_reviewed_gptoss(model, manifest_sha256)
+    ):
+        input_upper = gptoss_text_upper_bound(system) + gptoss_text_upper_bound(prompt)
+    else:
+        input_upper = len(system.encode("utf-8")) + len(prompt.encode("utf-8"))
+    return max(0, context - 512 - input_upper)
 
 
 def ollama_cpu_chat_body(
@@ -290,9 +311,16 @@ def ollama_cpu_chat_body(
     profile: LocalGenerationProfile | None = None,
 ) -> dict[str, Any]:
     """Build the generation payload shared by the workflow and its benchmark."""
-    # UTF-8 bytes bound the candidate text conservatively. Keep headroom for
-    # the pinned model's role formatting and requested completion.
-    if request.max_output_tokens > ollama_output_budget(request.system, request.prompt, profile):
+    # Keep the 512-token formatting reserve; use the reviewed model-specific
+    # upper bound only for its exact, plain-text request contract.
+    if request.max_output_tokens > ollama_output_budget(
+        request.system,
+        request.prompt,
+        profile,
+        model=request.selection.model,
+        manifest_sha256=request.ollama_manifest_sha256,
+        plain_text=request.response_format == "text" and request.response_schema is None,
+    ):
         raise ProviderAPIError("local_model_context_limit", dispatched=False)
     messages = [{"role": "user", "content": request.prompt}]
     if request.system:

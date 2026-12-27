@@ -1,0 +1,126 @@
+{
+  "artifact": "gptoss20b-native-low-complex-synthesis-evidence.zip",
+  "sha256": "b515b75942d791b73fb80e174625e8e8e4d38fec77ff412ee6725aec548ba678",
+  "bytes": 42713,
+  "result": {
+    "model": "gpt-oss:20b",
+    "artifact": {
+      "kind": "ollama_manifest",
+      "sha256": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+    },
+    "role": "synthesis",
+    "specialization": "synthesis:routing",
+    "difficulty": "complex",
+    "scope": "independent synthetic probe qualification for the exact recorded contract",
+    "qualification_status": "offline_qualified",
+    "case_count": 53,
+    "passed": 53,
+    "wilson_lower_95": 0.9324180114234615,
+    "target": 0.9,
+    "suite_sha256": "c2b10969ef8eb6a29aeb34533961ec381ade4ba84a14043b6e427ecadd299e3b",
+    "evidence_sha256": "ab7dee063e4176ee0670b22caaff06a6083ee1646be63b9b63c30b004a33b718",
+    "runtime": {
+      "target": {
+        "backend": "loopback_ollama_v1",
+        "base_url": "http://127.0.0.1:11441/api",
+        "id": "gptoss20b-mixed-native-low-synthesis",
+        "max_output_tokens": 2048,
+        "model": "gpt-oss:20b",
+        "provider": null,
+        "revision": "sha256:f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "large"
+      },
+      "device": "auto",
+      "io_profile": "gpt-oss-harmony-v1",
+      "fixture": "routing",
+      "execution_pin": "6b2ea4771c8e46ff6f8f1d4d773a471657fe067312ffbcdd9b6963ab4b3733aa",
+      "width": null,
+      "join_profile": null
+    },
+    "limitations": [
+      "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+      "Live deployment identity, current grants, safety and resource admission remain separate."
+    ],
+    "source_sha256": {
+      "screen/manifest.json": "f9e26baf2c9adcf091a70c7ba34fc186735dec36b20d8547f6d8cc3fec1e370d",
+      "screen/journal.jsonl": "7efb4f2eb3db26ed61c2cdf0a3a8ceeae67af2bdd5cb329d6ea1f09dc33d7640",
+      "qualification/manifest.json": "38d8456baf6eb4a12b199c32eb22c841b472f00e5db2c93108efef31248fe384",
+      "qualification/journal.jsonl": "270933d2ffb6c062ffbc15edb532bc8f686023685ec62a255a0245b7a5dfe313"
+    },
+    "recorded": "2026-12-27"
+  },
+  "scope": "Exact synthetic native routing synthesis; not arbitrary Home synthesis or a live deployment grant.",
+  "files": {
+    "controller.py": {
+      "bytes": 4806,
+      "sha256": "645a6de9f0c7444ea7f316f522e33e9d60db24270bb0384c9dec903c0dc7a2e4"
+    },
+    "controller.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution-settings.json": {
+      "bytes": 369,
+      "sha256": "5791f6f12cf82cb7c3d9a546b0dca8173d641d78b58959c7e54467709c12f802"
+    },
+    "launch.py": {
+      "bytes": 1966,
+      "sha256": "25213daa98163f2691d9b24f91647326d50b3573c884fa3a7aa7d30af96a4f4e"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/offline-qualification.json": {
+      "bytes": 2312,
+      "sha256": "468544aa2b6db2f52b63c2c309181e5960438d3de738583c3b668ca3a65de963"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/qualification/journal.jsonl": {
+      "bytes": 187673,
+      "sha256": "270933d2ffb6c062ffbc15edb532bc8f686023685ec62a255a0245b7a5dfe313"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/qualification/manifest.json": {
+      "bytes": 108160,
+      "sha256": "38d8456baf6eb4a12b199c32eb22c841b472f00e5db2c93108efef31248fe384"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/qualification/report.json": {
+      "bytes": 14506,
+      "sha256": "9f92d6ab7a43e76f2b00c2fab5c1dfe908c36877b42dc59a309b3aad6a3c1b87"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/qualification.json": {
+      "bytes": 544,
+      "sha256": "f4cc240152a5f0de13cb76bf6e7d7f2d3faaf337d4e471f5a06d26dd1fb165f5"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/screen/journal.jsonl": {
+      "bytes": 42571,
+      "sha256": "7efb4f2eb3db26ed61c2cdf0a3a8ceeae67af2bdd5cb329d6ea1f09dc33d7640"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/screen/manifest.json": {
+      "bytes": 25253,
+      "sha256": "f9e26baf2c9adcf091a70c7ba34fc186735dec36b20d8547f6d8cc3fec1e370d"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/screen/report.json": {
+      "bytes": 3708,
+      "sha256": "2fde41cd42d5237fd7348c6e38c331e49ecbb81dcd7f548e52f012f4609f71d6"
+    },
+    "runs/b9b02f7e575d9740b330fc85cad2c4b21a96053708511f6026b7e4d31b10e362/screen.json": {
+      "bytes": 537,
+      "sha256": "00451a9e3769c6a2c2fe165fa0024fcebfb50b4a726dadd96092b126c07ac6dd"
+    },
+    "runs/queue-report.json": {
+      "bytes": 4299,
+      "sha256": "2efb46190a12f41542ad1131f10c19c97aa4e57e0ac9a34fa7673c71dd28f402"
+    },
+    "server-chat-timing.log": {
+      "bytes": 5590,
+      "sha256": "89ec0a13d42994968820e87ca8a4d09a20ac001e6fc2b2e2c05313f517a8cec7"
+    },
+    "observed-inventory.json": {
+      "bytes": 1458,
+      "sha256": "1738653a3e94f0ecfa56e2eb8a712c424da0393e2a723e1f05823a9cbcebd4a3"
+    }
+  }
+}
