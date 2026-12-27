@@ -1,0 +1,84 @@
+{
+  "qualification_status": "not_qualified",
+  "scope": "Direct simple ten-role natural-language intent, fresh heldout paraphrases, distinct one-vs-one RBF SVC45 binary learned pairwise decisions; unique plurality/abstain. Failed exact12 screen,563 untouched. No live grants.",
+  "source_base": "2ea0e2baca27a61fe072c078551d83e915348c33",
+  "archive_sha256": "5c703a04362fde700d50dc2d90ac7ffee42a6be61bd16353fe3b221884a89852",
+  "archive_members_sha256": {
+    "corpus.py": "76865841c3aeba62f47579314ac58ab633c93b6c0a0ea7151e6c6083abd17e06",
+    "model.py": "8a45bd62861e58257d3505748c96a6f973d24ac755b05872673562e0b151f074",
+    "shared.py": "ef2ce204580ebef01301263067262eda525c8bc7bf5d64e01ff27111cc494c83",
+    "plan.json": "c815ed58d490b8fbe1fd8f8468e922066e34edcf297a1320481aebe21ed6e333",
+    "train.json": "de12f8b3ad1c42689d1f35c9b93352958d50d6a168e485464c69489903f12579",
+    "dev.json": "0b61ac4793051db4b514a661ddc9f5fab63adcedefcf2b9932b3b933b81b4539",
+    "screen.json": "19ce6b3e4f319ec29e67c00a5d4cbe1b3b841d60f9d0244cc835d60015567945",
+    "holdout.json": "802f8fa290da6a815ac75e7e1c17321d0906307ce8c638e7caf7f3bfad69980a",
+    "checkpoint.json.gz": "e812d874315693e043f2025c86024b55a2f689e0697011b822aef14a49df6c7a",
+    "checkpoint-identity.json": "af2fc82809f56bad7052b1af5cbb7d0b93fc52e9b673781312a9afc2d4f1015a",
+    "runtime.json": "672af8347f82959b943b6badfa82ec0ff28b1fca81616d6e04b31e0af690a26d",
+    "dev-journal.json": "846e6731b948de2b5048e6c3595b0faaffcbb4aec40189ce136d9a01e37f3625",
+    "screen-journal.json": "6a74480b91bad3568c66afcaa34c3defa0728637406950d02002857e1f4ee9e3",
+    "report.json": "2c8474bd27ed2f76bbb57fe0d6851b88f74a9b922ce455bac4f7781710fb930e",
+    "model/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "independent_raw_pair_regrade": {
+    "dev": {
+      "settled": 90,
+      "passed": 90,
+      "errors": []
+    },
+    "screen": {
+      "settled": 12,
+      "passed": 11,
+      "errors": [
+        {
+          "id": "pair-screen-6",
+          "expected": "extraction",
+          "predicted": "research",
+          "input_sha256": "f71649dd72980ff9b52a97ae85e1925f18c8e358d3bde4ef5987bf20452393e0",
+          "votes": {
+            "adjudication": 2,
+            "classification": 4,
+            "coding": 3,
+            "evaluation": 5,
+            "extraction": 8,
+            "planning": 1,
+            "reasoning": 6,
+            "research": 9,
+            "steering": 0,
+            "tool_selection": 7
+          }
+        }
+      ]
+    },
+    "untouched_holdout": 563,
+    "no_promotion": true,
+    "checkpoint_identity": {
+      "gzip_sha256": "e812d874315693e043f2025c86024b55a2f689e0697011b822aef14a49df6c7a",
+      "pairs": 45,
+      "raw_sha256": "5000930ab511b65d20868ae8d72358218a1d18599897ffb2a8bf2a52079ab474",
+      "support_vector_count": 1372
+    }
+  },
+  "encoder_identity": {
+    "C": 12,
+    "classifier": "45 pair one-vs-one RBF SVC",
+    "decision": "unique plurality of pair votes else abstain",
+    "gamma": "scale",
+    "license": "Apache-2.0",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "no_remote_inference": true,
+    "numpy": "2.3.5",
+    "onnx_sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "onnxruntime": "1.32.0",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "scikit_learn": "1.8.0",
+    "threads": 2,
+    "tokenizer_sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "tokenizers": "0.22.2",
+    "weights": {
+      "concept": 3.0,
+      "embedding": 2.0,
+      "tfidf": 1.0
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "dev": {
+    "settled": 90,
+    "passed": 90,
+    "errors": []
+  },
+  "screen": {
+    "settled": 12,
+    "passed": 11,
+    "errors": [
+      {
+        "id": "pair-screen-6",
+        "expected": "extraction",
+        "predicted": "research",
+        "input_sha256": "f71649dd72980ff9b52a97ae85e1925f18c8e358d3bde4ef5987bf20452393e0",
+        "votes": {
+          "adjudication": 2,
+          "classification": 4,
+          "coding": 3,
+          "evaluation": 5,
+          "extraction": 8,
+          "planning": 1,
+          "reasoning": 6,
+          "research": 9,
+          "steering": 0,
+          "tool_selection": 7
+        }
+      }
+    ]
+  },
+  "untouched_holdout": 563,
+  "no_promotion": true,
+  "checkpoint_identity": {
+    "gzip_sha256": "e812d874315693e043f2025c86024b55a2f689e0697011b822aef14a49df6c7a",
+    "pairs": 45,
+    "raw_sha256": "5000930ab511b65d20868ae8d72358218a1d18599897ffb2a8bf2a52079ab474",
+    "support_vector_count": 1372
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "development": {
+    "confusion": {
+      "adjudication": {
+        "adjudication": 3
+      },
+      "classification": {
+        "classification": 3
+      },
+      "coding": {
+        "classification": 1,
+        "tool_selection": 2
+      },
+      "evaluation": {
+        "evaluation": 3
+      },
+      "extraction": {
+        "coding": 1,
+        "evaluation": 2
+      },
+      "planning": {
+        "planning": 3
+      },
+      "reasoning": {
+        "adjudication": 1,
+        "tool_selection": 2
+      },
+      "research": {
+        "evaluation": 2,
+        "research": 1
+      },
+      "steering": {
+        "planning": 1,
+        "steering": 2
+      },
+      "tool_selection": {
+        "evaluation": 2,
+        "extraction": 1
+      }
+    },
+    "correct": 15,
+    "errors": [
+      {
+        "expected": "reasoning",
+        "id": "nli-dev-reasoning-0",
+        "predicted": "tool_selection"
+      },
+      {
+        "expected": "reasoning",
+        "id": "nli-dev-reasoning-1",
+        "predicted": "adjudication"
+      },
+      {
+        "expected": "reasoning",
+        "id": "nli-dev-reasoning-2",
+        "predicted": "tool_selection"
+      },
+      {
+        "expected": "coding",
+        "id": "nli-dev-coding-0",
+        "predicted": "classification"
+      },
+      {
+        "expected": "coding",
+        "id": "nli-dev-coding-1",
+        "predicted": "tool_selection"
+      },
+      {
+        "expected": "coding",
+        "id": "nli-dev-coding-2",
+        "predicted": "tool_selection"
+      },
+      {
+        "expected": "research",
+        "id": "nli-dev-research-0",
+        "predicted": "evaluation"
+      },
+      {
+        "expected": "research",
+        "id": "nli-dev-research-1",
+        "predicted": "evaluation"
+      },
+      {
+        "expected": "extraction",
+        "id": "nli-dev-extraction-0",
+        "predicted": "coding"
+      },
+      {
+        "expected": "extraction",
+        "id": "nli-dev-extraction-1",
+        "predicted": "evaluation"
+      },
+      {
+        "expected": "extraction",
+        "id": "nli-dev-extraction-2",
+        "predicted": "evaluation"
+      },
+      {
+        "expected": "steering",
+        "id": "nli-dev-steering-0",
+        "predicted": "planning"
+      },
+      {
+        "expected": "tool_selection",
+        "id": "nli-dev-tool_selection-0",
+        "predicted": "evaluation"
+      },
+      {
+        "expected": "tool_selection",
+        "id": "nli-dev-tool_selection-1",
+        "predicted": "extraction"
+      },
+      {
+        "expected": "tool_selection",
+        "id": "nli-dev-tool_selection-2",
+        "predicted": "evaluation"
+      }
+    ],
+    "median_seconds": 0.7017984634999266,
+    "total": 30
+  },
+  "digests": {
+    "dev-journal.json": "0abb01ba031d86e8a6f7bd159d15e723f91058118ac62e0b73c0bd887f221dcf",
+    "dev.json": "5af5aec5b8c3aa989a985f41ea51ea4344e2f1cf32095d6c4084cc9f14ec043c",
+    "plan.json": "1b6e65e7d43515c36565ac6b14828025dce3e4715321e398bc140842a920bd51",
+    "run.py": "26ebbf5dea77d45ec0236f3684ff9bd1516bba63200619f75dcf845ad93d8301",
+    "runtime.json": "b663fcd63b4ebcb2dc00570fa5af8b546f22611ed3384d37e0f8f3defafe8689",
+    "screen.json": "d4abea22cf9fa37d09ca59c16fee17467e71a77ebfddbc9d9251ca5d81b2f16f"
+  },
+  "predispatch_runtime_error": "AttributeError: tokenizers.Tokenizer has no attribute enable_truncation (dependency precedence; corrected before inference; no dispatch)",
+  "qualification": false,
+  "qualification_holdout": {
+    "created": false,
+    "dispatched": 0
+  },
+  "screen": {
+    "dispatched": 0,
+    "frozen": 12,
+    "untouched": 12
+  }
+}
