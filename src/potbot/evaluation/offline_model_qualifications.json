@@ -6867,6 +6867,59 @@
         "benchmarks/evidence/2026-12-27-cloud-raster-semantic-transport-panel-difficult/index.json": "c935fcc6cf8378ec530e3c0da97269c10ffcdd6708240139c5bd43b2551c48cf"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "reasoning",
+      "specialization": "reasoning:routing",
+      "difficulty": "simple",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 562,
+      "wilson_lower_95": 0.9900083335558004,
+      "target": 0.99,
+      "suite_sha256": "da3c7e85450c83c13c654399fbde7c7097e1f73ec37d0aa640f9dfedca22f940",
+      "evidence_sha256": "2b0460584bfae4d86f2b19664be177ea976aa0007a77c68509985d598e39c8e0",
+      "runtime": {
+        "target": {
+          "backend": "loopback_ollama_v1",
+          "base_url": "http://127.0.0.1:11455/api",
+          "id": "gpu-nemotron-3-nano-4b-q4_K_M",
+          "max_output_tokens": 2048,
+          "model": "nemotron-3-nano:4b-q4_K_M",
+          "provider": null,
+          "revision": "sha256:6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+          "roles": [
+            "synthesis",
+            "coding",
+            "judge",
+            "tool_selection"
+          ],
+          "tier": "micro"
+        },
+        "device": "auto",
+        "io_profile": "nemotron-native-chat-v1",
+        "fixture": "routing",
+        "execution_pin": "abcc2dc5acfaaba73b1c380c8408348f3eafecad24913c6777710576736c2096",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "338db1627464336d9702f780dced1e3d6975fb193a13a18bc8b872a68991a00e",
+        "screen/journal.jsonl": "f3f03ae386280e796c28ef3dfe88e0e3e158262d55a6fa3a7bdcb750c24e285b",
+        "qualification/manifest.json": "0f5d486858e92e6472fa1af754d91a61d1ae0d0a79992929fd881fb4a9526bed",
+        "qualification/journal.jsonl": "a96f90b93e168cc749788ab87ab203c8a38c6fd1a82d3e3c3bb1f1dfc5e0e3aa"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

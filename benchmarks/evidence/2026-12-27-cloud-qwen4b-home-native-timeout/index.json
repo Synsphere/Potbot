@@ -1,0 +1,6 @@
+{
+  "artifact": "home-native-qwen4b-timeout-evidence.zip",
+  "sha256": "470881407f1ba452b93d291cf5dd2dca3fccff935708c0177147759313469d3c",
+  "bytes": 548424,
+  "scope": "Actual Home hypothesis/critic stage screen using verified public Qwen3.5 4B GGUF on cloud CPU; no external tools. First hypothesis attempt timeout 180.14085s; second dispatched without complete terminal result, never replayed. Ten hypothesis screen and all critic screen cases untouched, both 563 holdouts untouched. No valid score, no qualification."
+}

@@ -1,0 +1,89 @@
+{
+  "artifact": "layout-easy-negative-evidence.zip",
+  "sha256": "8ffc1ba50d11edd02f1bf53b359ef05c86b18123ee814359cb88ff9646fc8f90",
+  "bytes": 12778189,
+  "qualification_status": "not_qualified",
+  "suite_sha256": "2cfb722c66d7e72fc553a8a9052c28902cf1c9fbbb46cd6a4fabeac3f8716bc8",
+  "audit": {
+    "train": {
+      "images": 180,
+      "pairs": 829,
+      "nodes": 5,
+      "exact_refit": true
+    },
+    "dev": {
+      "attempted": 24,
+      "untouched": 0,
+      "counts": {
+        "passed": 24,
+        "unsafe": 0,
+        "matched": 113,
+        "bad_role": 0,
+        "bad_text": 0,
+        "bad_geometry": 0,
+        "missing_text": 0,
+        "extra": 0,
+        "lost": 0,
+        "truth": 113,
+        "ocr_fallback": 0
+      },
+      "role_confusion": {
+        "heading\u2192heading": 38,
+        "body\u2192body": 38,
+        "caption\u2192caption": 37
+      },
+      "text_errors": [],
+      "median_seconds": 0.7896425499999964
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "passed": 12,
+        "unsafe": 0,
+        "matched": 45,
+        "bad_role": 0,
+        "bad_text": 0,
+        "bad_geometry": 0,
+        "missing_text": 0,
+        "extra": 0,
+        "lost": 0,
+        "truth": 45,
+        "ocr_fallback": 0
+      },
+      "role_confusion": {
+        "body\u2192body": 12,
+        "caption\u2192caption": 16,
+        "heading\u2192heading": 17
+      },
+      "text_errors": [],
+      "median_seconds": 0.6930788575000122
+    },
+    "holdout": {
+      "attempted": 49,
+      "untouched": 514,
+      "counts": {
+        "passed": 48,
+        "unsafe": 1,
+        "matched": 212,
+        "bad_role": 1,
+        "bad_text": 0,
+        "bad_geometry": 0,
+        "missing_text": 0,
+        "extra": 0,
+        "lost": 0,
+        "truth": 213,
+        "ocr_fallback": 0
+      },
+      "role_confusion": {
+        "body\u2192body": 70,
+        "caption\u2192caption": 71,
+        "heading\u2192heading": 71,
+        "caption\u2192body": 1
+      },
+      "text_errors": [],
+      "median_seconds": 0.6577847809999184
+    }
+  },
+  "scope": "Closed synthetic single-column 3\u20136 uppercase two-word line roles, actual PixelCue OCR cropped raster atlas; failed unseen caption role, zero OCR text omissions; 514 untouched."
+}

@@ -1,0 +1,270 @@
+{
+  "artifact": "native-home-qualification-evidence.zip",
+  "sha256": "369007f08d600b5daac1a5cfd375c1e3d825efffdc0c1937fc6e08d05c5d2d57",
+  "bytes": 198254,
+  "scope": "Exact local native numerical reasoning, and negative synthetic receipt-synthesis screens. No production promotion, private account access, or actual tool calls.",
+  "records": [
+    {
+      "run": "run496-nemotron-gpu-live-native-reasoning-simple",
+      "regraded": [
+        {
+          "role": "reasoning",
+          "difficulty": "simple",
+          "split": "qualification",
+          "scored": 563,
+          "strict_passed": 562,
+          "adapted_passed": 562,
+          "horizon": 563,
+          "lower_bound": 0.9900083335558004,
+          "meets_adapter_probe_target": true
+        },
+        {
+          "role": "reasoning",
+          "difficulty": "simple",
+          "split": "screen",
+          "scored": 12,
+          "strict_passed": 12,
+          "adapted_passed": 12,
+          "horizon": 12,
+          "lower_bound": 0.7575059933447693,
+          "meets_adapter_probe_target": false
+        }
+      ]
+    },
+    {
+      "run": "run497-nemotron-gpu-live-native-synthesis-complex",
+      "regraded": [
+        {
+          "role": "synthesis",
+          "difficulty": "complex",
+          "split": "screen",
+          "scored": 12,
+          "strict_passed": 10,
+          "adapted_passed": 10,
+          "horizon": 12,
+          "lower_bound": 0.5519691377470349,
+          "meets_adapter_probe_target": false
+        }
+      ]
+    },
+    {
+      "run": "run498-qwen08b-cpu-schema-home-synthesis-simple",
+      "regraded": [
+        {
+          "role": "synthesis",
+          "difficulty": "simple",
+          "split": "screen",
+          "scored": 12,
+          "strict_passed": 0,
+          "adapted_passed": 0,
+          "horizon": 12,
+          "lower_bound": 0.0,
+          "meets_adapter_probe_target": false
+        }
+      ]
+    }
+  ],
+  "qualified_evidence_sha256": "2b0460584bfae4d86f2b19664be177ea976aa0007a77c68509985d598e39c8e0",
+  "files": {
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-174935.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-174935.stdout.log": {
+      "sha256": "61393a1120341d930c91e4b93594bd76bfd95a72ddd932cd9824211ce78b22f1",
+      "bytes": 7279
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-180531.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-180531.stdout.log": {
+      "sha256": "28d5c667252a8fccd982cdff696eb2557241e9cf90fc18dbf3d7596889bd1763",
+      "bytes": 27156
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-180951.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-180951.stdout.log": {
+      "sha256": "ead4e6584927df834259179dc59c7ca4e843400dea8c3e0cf99d9d457d0c97ca",
+      "bytes": 29529
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-181652.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-resume-20261227-181652.stdout.log": {
+      "sha256": "f2c229d34280e10d6982f2978ea57eeba276741a3043f93e722afda0253631b3",
+      "bytes": 11635
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-watch-20261227-181906.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-watch-20261227-181906.stdout.log": {
+      "sha256": "07410ab784600d756fae6c2f766e59a24763df937f6f94a320d54064106cf9fd",
+      "bytes": 14375
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-watch-20261227-182108.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-watch-20261227-182108.stdout.log": {
+      "sha256": "5adc76432229215f9e02ae2d0471df98eb74cfcaf5ee38d6651bf2efa821f20e",
+      "bytes": 13979
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-watch-20261227-182311.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller-watch-20261227-182311.stdout.log": {
+      "sha256": "bc1c6624d1b2635acb0233a0a3ce4c4fef0613b2ff79ba20fa4039ac41f7c2a6",
+      "bytes": 4462
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller.py": {
+      "sha256": "30ea7c020527e68cc1aee55535b40e4ec173c881dbaca5d920047666fafcc03e",
+      "bytes": 5802
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/controller.stdout.log": {
+      "sha256": "8053d8141630cefb63259b2695a18aff5cd0994cb94ad0eea9f849fbd14d4c08",
+      "bytes": 8226
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/download-receipt.json": {
+      "sha256": "7de52dba0a18501143de46503a924037af44745061c03a384c1e4711da4a306c",
+      "bytes": 244
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/execution-settings.json": {
+      "sha256": "f7cd795c7861164884cde9cd3491e39aff271a8d8808102c6550174497a20dbc",
+      "bytes": 306
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/offline-qualification.json": {
+      "sha256": "54d76e5ba7bf2e44f8d9b0d9cea72f6ff8c25d169a7cb169694b3d99f86a592d",
+      "bytes": 2416
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/qualification.json": {
+      "sha256": "668eb0d8953682278c8c2381f3f72581a175ce701419fa1008b0132f192432e8",
+      "bytes": 613
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/qualification/journal.jsonl": {
+      "sha256": "a96f90b93e168cc749788ab87ab203c8a38c6fd1a82d3e3c3bb1f1dfc5e0e3aa",
+      "bytes": 872095
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/qualification/manifest.json": {
+      "sha256": "0f5d486858e92e6472fa1af754d91a61d1ae0d0a79992929fd881fb4a9526bed",
+      "bytes": 207023
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/qualification/report.json": {
+      "sha256": "8683595e40167fc61976f38c351db8c91487e74ef28c0801556167f2cb8dfd92",
+      "bytes": 104468
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/screen.json": {
+      "sha256": "cc84b7de18cbcbf7aaa82766a47a4b9b2eaf9f2b44e3234c12ba73e21407a55a",
+      "bytes": 606
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/screen/journal.jsonl": {
+      "sha256": "f3f03ae386280e796c28ef3dfe88e0e3e158262d55a6fa3a7bdcb750c24e285b",
+      "bytes": 18609
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/screen/manifest.json": {
+      "sha256": "338db1627464336d9702f780dced1e3d6975fb193a13a18bc8b872a68991a00e",
+      "bytes": 5322
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/122522610a4ac507970ac349a8f36c8d7c2c21c192b5b1771e4651cecfa2e40e/screen/report.json": {
+      "sha256": "fe900d913daa1748baeaa8265f389e61f6a836740824f6efbeef705b225b2781",
+      "bytes": 2785
+    },
+    "run496-nemotron-gpu-live-native-reasoning-simple/nemotron-3-nano-4b-q4_K_M/runs/queue-report.json": {
+      "sha256": "224dd889c4e855208a67d3b2373e765d02f4d6df0e8961b67757148265d081c0",
+      "bytes": 4492
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/controller-resume-20261227-180340.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/controller-resume-20261227-180340.stdout.log": {
+      "sha256": "427cd3a396a2b7d092abccea858ef78fb9504f8f5165d99254b5218714d94ee0",
+      "bytes": 2593
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/controller.py": {
+      "sha256": "54e34a768559f73bbe09ef99ed3bf389471fe5ca871d6f1839cf189c8860f529",
+      "bytes": 5805
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/controller.stderr.log": {
+      "sha256": "b99dd080df6288db9210b9bc2d12f38e9d6b631e8ba11ac947f0339ecbbf95d3",
+      "bytes": 708
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/controller.stdout.log": {
+      "sha256": "5b69e5f28387606b18f9406cf6abaac37f999e0792053386df5d655f6d721025",
+      "bytes": 167
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/download-receipt.json": {
+      "sha256": "7de52dba0a18501143de46503a924037af44745061c03a384c1e4711da4a306c",
+      "bytes": 244
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/nemotron-3-nano-4b-q4_K_M/execution-settings.json": {
+      "sha256": "f7cd795c7861164884cde9cd3491e39aff271a8d8808102c6550174497a20dbc",
+      "bytes": 306
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/nemotron-3-nano-4b-q4_K_M/runs/2f921ae54c01f65035f811bb0fadc72d2196f4df1d46a4e3bb4c0ccbbbeda786/screen.json": {
+      "sha256": "ab534208c607719a7a0546fce13894947de6bfb8e2199930775f924e29b6db31",
+      "bytes": 607
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/nemotron-3-nano-4b-q4_K_M/runs/2f921ae54c01f65035f811bb0fadc72d2196f4df1d46a4e3bb4c0ccbbbeda786/screen/journal.jsonl": {
+      "sha256": "4166c7614b5b7966b6b5ee15a9e3dc26a922c682a447066a2a9f2290e520e24d",
+      "bytes": 43789
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/nemotron-3-nano-4b-q4_K_M/runs/2f921ae54c01f65035f811bb0fadc72d2196f4df1d46a4e3bb4c0ccbbbeda786/screen/manifest.json": {
+      "sha256": "d58431cbfbe8ade93b49183b38b7b22f1e555eb05d20b0379236fe2b8e5a05b0",
+      "bytes": 25323
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/nemotron-3-nano-4b-q4_K_M/runs/2f921ae54c01f65035f811bb0fadc72d2196f4df1d46a4e3bb4c0ccbbbeda786/screen/report.json": {
+      "sha256": "f8267e7d65cf0248a984baab0f5da557d031fce1a20e3e78b16b075708f8fd05",
+      "bytes": 3717
+    },
+    "run497-nemotron-gpu-live-native-synthesis-complex/nemotron-3-nano-4b-q4_K_M/runs/queue-report.json": {
+      "sha256": "256221d6f208c24bb0df00677bef5f24df87442db1a8ce8d024bf7ec46bb4447",
+      "bytes": 1670
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/controller.py": {
+      "sha256": "2345624635006dc6500228a1b7ea097419cd8d3bd6409028726046745fcc63fa",
+      "bytes": 4897
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/controller.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/controller.stdout.log": {
+      "sha256": "b2974e21d311cf6f4ca3b8ccdb0f8738093f6ecf60f68e2e7d32e93e2599ce01",
+      "bytes": 2035
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/execution-settings.json": {
+      "sha256": "5943584224327c1ba3e09f0b37d5ac048824ef67a360d5e0b3d6aa23e7b7ba42",
+      "bytes": 1013
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/runs/fa8ee1b87f12ffcc157a47068f9142145d7ea697bc8efa985e09499871a65ab2/screen.json": {
+      "sha256": "a77c3199649f64dedabe84e2b8791a1e770057f914c98fa3875178d4ca1c662e",
+      "bytes": 524
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/runs/fa8ee1b87f12ffcc157a47068f9142145d7ea697bc8efa985e09499871a65ab2/screen/journal.jsonl": {
+      "sha256": "558813adc9e335abde4a9430765e6dd571fa9d2af27fabce3b183a83d289a1ba",
+      "bytes": 35001
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/runs/fa8ee1b87f12ffcc157a47068f9142145d7ea697bc8efa985e09499871a65ab2/screen/manifest.json": {
+      "sha256": "4310860fc6ea9ba1b027e92007bd134e50a64ec0aa0ece69a7dd73eb6d6ffa5f",
+      "bytes": 16934
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/runs/fa8ee1b87f12ffcc157a47068f9142145d7ea697bc8efa985e09499871a65ab2/screen/report.json": {
+      "sha256": "4c06412f679c7a58e1409a50e3a7a3382a2abab25f9c1e5ffd594a9f99fc852d",
+      "bytes": 3764
+    },
+    "run498-qwen08b-cpu-schema-home-synthesis-simple/runs/queue-report.json": {
+      "sha256": "e42990c7d60338d036cb38ee9edff125aaf5d9dd83fd8069c661aac921c2f9a6",
+      "bytes": 1595
+    }
+  }
+}
