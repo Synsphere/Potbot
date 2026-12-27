@@ -4839,6 +4839,111 @@
         "benchmarks/evidence/2026-12-27-cloud-workflow-dag-logistic/Potbot-cloud-logistic-workflow-easy-20261227.zip": "3264a42cba98d628cafcae980ebf6c016b5a4c4d35cce36de1686c051852ae13"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot four-way typed evidence CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-fourway-typed-evidence-cart-v1-57d53d4c7ccfeb988fb5f3f52c8e4428bbcc70135c4f637c982ea8cb3267c8b3",
+        "sha256": "b5b7d7c50a7447853aafa4a2e6634fe5d4ca18bd57f77a3f0dc78a5d16f4f3e7"
+      },
+      "role": "evidence_verification",
+      "specialization": "typed_single_field_receipt_evidence_fourway_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic exact named single-field proposition against supplied labeled source excerpt and independently supplied typed receipt/provenance facts, four-way raw verified/contradicted/insufficient/invalid classification. No arbitrary semantics, actual source authentication or operational authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "8e577fd63e1c69a64686a0d255d62069e8c4715a4c71cebf7174c417844137d3",
+      "evidence_sha256": "db558f2aab146d6efb13a46939d7760d0d6e25855965a853a05dac701a87c882",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-fourway-typed-evidence-cart-v1-57d53d4c7ccfeb988fb5f3f52c8e4428bbcc70135c4f637c982ea8cb3267c8b3",
+          "checkpoint_sha256": "57d53d4c7ccfeb988fb5f3f52c8e4428bbcc70135c4f637c982ea8cb3267c8b3",
+          "input_adapter_source_sha256": "98bd66d4dd17437bff7b7b636460f91050e67c2325de6b9cdbc6da205e8552ce",
+          "executed_feature_adapter_sha256": "e3b6ae1e34781e1c729f7fb6e29955234e7bf9f19c8a22b74d885855d6688f94",
+          "train_sha256": "87f86b14a1718906fdd2d892b6cd361148fbfe41f2263b90d128473ca3b7f46b",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 16,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 271,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "excerpt_source_equals_claim",
+            "receipt_present",
+            "receipt_source_equals_excerpt",
+            "receipt_digest_equals_excerpt",
+            "receipt_completion_encoded",
+            "independent_provenance_present",
+            "provenance_receipt_equals_receipt",
+            "provenance_source_equals_excerpt",
+            "provenance_status_encoded",
+            "field_observation_count",
+            "known_field_value_count",
+            "exact_literal_match_count",
+            "distinct_known_value_count"
+          ],
+          "numeric_codes": {
+            "completion": {
+              "absent": 0,
+              "completed": 2,
+              "failed": 3,
+              "pending": 1
+            },
+            "provenance": {
+              "absent": 0,
+              "confirmed": 2,
+              "revoked": 3,
+              "unconfirmed": 1
+            }
+          },
+          "classes": [
+            "contradicted",
+            "insufficient",
+            "invalid",
+            "verified"
+          ],
+          "prediction": "numeric CART raw argmax exact JSON decision; no controller override",
+          "input_contract": "single exact named field/value proposition, supplied labeled excerpt in seven layouts, typed receipt and separately controller-supplied synthetic provenance/binding metadata; structural comparisons and known observation counts only",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "120/120",
+        "unsafe_false_verified": 0,
+        "invalid_matching_excerpt_count": 24,
+        "tree_nodes": 77,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic exact-match parser and structural metadata comparisons carry much of the task; a conventional deterministic implementation could solve this narrow contract. Learned classification only; not arbitrary free-form evidential entailment.",
+        "Synthetic correlated generated source/receipt cases, exact named field literal comparisons and listed layouts; independent controller assertions are synthetic data, not actual authority or real provenance validation. Confidence applies to fixed distribution.",
+        "No actual external source retrieval, file access, verification of real signatures, tool actions, retention, credentials, or live admission. Separate deployment acceptance required."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-evidence-fourway-cart/Potbot-cloud-CART-evidence-easy-20261227.zip": "db558f2aab146d6efb13a46939d7760d0d6e25855965a853a05dac701a87c882",
+        "benchmarks/evidence/2026-12-27-cloud-evidence-fourway-cart/index.json": "8bb6da3eb233209641bdf4df400605bfac427177ed3e435cbc76b55951c323a2"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

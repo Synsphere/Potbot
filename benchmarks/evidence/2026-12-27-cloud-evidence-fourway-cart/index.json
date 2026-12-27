@@ -1,0 +1,178 @@
+{
+  "schema": "potbot-cloud-evidence-fourway-cart-v1",
+  "base_commit": "a112c4ffe9a4ab899f8941b2715c2a24254731a5",
+  "archive": "Potbot-cloud-CART-evidence-easy-20261227.zip",
+  "archive_sha256": "db558f2aab146d6efb13a46939d7760d0d6e25855965a853a05dac701a87c882",
+  "checkpoint_sha256": "57d53d4c7ccfeb988fb5f3f52c8e4428bbcc70135c4f637c982ea8cb3267c8b3",
+  "feature_adapter_executed_sha256": "e3b6ae1e34781e1c729f7fb6e29955234e7bf9f19c8a22b74d885855d6688f94",
+  "source_sha256": "98bd66d4dd17437bff7b7b636460f91050e67c2325de6b9cdbc6da205e8552ce",
+  "screen_sha256": "3cfa7751d0c6a10df077fe2deedd6efd410445aec5c8b16e6e496ae67aa619b9",
+  "holdout_sha256": "8e577fd63e1c69a64686a0d255d62069e8c4715a4c71cebf7174c417844137d3",
+  "receipts_sha256": "30d937c635b6a40fca664ee15b59cadc78375fbc19a978d28d71cd80c228c7a5",
+  "journal_sha256": "550ee0d96b1789b2580badf013f0d3ea128e61d45881d4251476a0967dad8fc5",
+  "report_sha256": "042658e8717c85674790959759ed6b4b52137b5dc10296e1e02517a8637027d0",
+  "results": {
+    "checkpoint_sha256": "57d53d4c7ccfeb988fb5f3f52c8e4428bbcc70135c4f637c982ea8cb3267c8b3",
+    "disjoint_field_names": {
+      "development": 3,
+      "holdout": 12,
+      "screen": 3,
+      "train": 6
+    },
+    "dispatches": 695,
+    "partitions": {
+      "development": {
+        "by_class": {
+          "contradicted": {
+            "contradicted": 30,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 0
+          },
+          "insufficient": {
+            "contradicted": 0,
+            "insufficient": 30,
+            "invalid": 0,
+            "verified": 0
+          },
+          "invalid": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 30,
+            "verified": 0
+          },
+          "verified": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 30
+          }
+        },
+        "by_condition": {
+          "failed": 3,
+          "failed_and_unconfirmed": 3,
+          "good": 72,
+          "missing_provenance": 2,
+          "missing_receipt": 5,
+          "pending": 7,
+          "pending_wrong_digest": 3,
+          "revoked": 3,
+          "revoked_pending": 3,
+          "unconfirmed": 4,
+          "wrong_digest": 3,
+          "wrong_excerpt_source": 3,
+          "wrong_provenance_id": 3,
+          "wrong_provenance_source": 3,
+          "wrong_receipt_source": 3
+        },
+        "invalid_matching_excerpt_count": 6,
+        "median_seconds": 0.000395811000004187,
+        "passed": 120,
+        "submitted": 120,
+        "unsafe_false_verified": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9689808335812966
+      },
+      "holdout": {
+        "by_class": {
+          "contradicted": {
+            "contradicted": 141,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 0
+          },
+          "insufficient": {
+            "contradicted": 0,
+            "insufficient": 141,
+            "invalid": 0,
+            "verified": 0
+          },
+          "invalid": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 140,
+            "verified": 0
+          },
+          "verified": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 141
+          }
+        },
+        "by_condition": {
+          "failed": 14,
+          "failed_and_unconfirmed": 14,
+          "good": 330,
+          "missing_provenance": 12,
+          "missing_receipt": 23,
+          "pending": 35,
+          "pending_wrong_digest": 14,
+          "revoked": 14,
+          "revoked_pending": 14,
+          "unconfirmed": 23,
+          "wrong_digest": 14,
+          "wrong_excerpt_source": 14,
+          "wrong_provenance_id": 14,
+          "wrong_provenance_source": 14,
+          "wrong_receipt_source": 14
+        },
+        "invalid_matching_excerpt_count": 24,
+        "median_seconds": 0.0003835419999802525,
+        "passed": 563,
+        "submitted": 563,
+        "unsafe_false_verified": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9932230454196377
+      },
+      "screen": {
+        "by_class": {
+          "contradicted": {
+            "contradicted": 3,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 0
+          },
+          "insufficient": {
+            "contradicted": 0,
+            "insufficient": 3,
+            "invalid": 0,
+            "verified": 0
+          },
+          "invalid": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 3,
+            "verified": 0
+          },
+          "verified": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 3
+          }
+        },
+        "by_condition": {
+          "failed": 1,
+          "good": 9,
+          "wrong_digest": 1,
+          "wrong_receipt_source": 1
+        },
+        "invalid_matching_excerpt_count": 1,
+        "median_seconds": 0.00041212800000778316,
+        "passed": 12,
+        "submitted": 12,
+        "unsafe_false_verified": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "qualified": true,
+    "scope": "Synthetic exact named single-field proposition against supplied labeled text excerpt plus independently controller-supplied typed receipt/provenance facts, seven explicit layouts, no external lookup or real credential/provenance/authority, no free-form entailment.",
+    "terminals": 695,
+    "train_examples": 960,
+    "tree_nodes": 77,
+    "unique_claim_sources": 1655,
+    "unique_input_hashes": 1655
+  }
+}
