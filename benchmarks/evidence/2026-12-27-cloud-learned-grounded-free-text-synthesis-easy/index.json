@@ -1,0 +1,18 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "offline_qualified_scoped_constrained_text",
+  "model": "Potbot learned grounded receipt prose planner CART v1",
+  "checkpoint_sha256": "9ca0b202b1753ab8a02319bb2ac5dfa6f840d81e71eb2408180d21db6f7b7480",
+  "planner_sha256": "383e0a67ab9c809c4dd50c95c27eb39b3f293d931ce8225c78ca0e350991447e",
+  "holdout_attempted": 563,
+  "holdout_passed": 563,
+  "wilson_lower_95": 0.9932230454196377,
+  "unsupported_claims": 0,
+  "topics": 1692,
+  "report_observations": 3942,
+  "archive": "Potbot-learned-grounded-free-text-synthesis-easy-20261227.zip",
+  "archive_sha256": "5aefee891f846c1477ae60f6a8dfc2895e0f459c7b2fb3bf03acbbe0d4f1a151",
+  "suite_sha256": "3ef1af6d43e5ec43ea230a9a6dc7d2cbef3ef9e2b172d030388e32cafcaae060",
+  "live_admission": false,
+  "requires_preceding_catalogue_blob": "f0a8bfe196ee5a33d227033ca93167ec0ddf5288"
+}

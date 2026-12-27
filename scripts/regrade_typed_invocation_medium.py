@@ -6,11 +6,11 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.native_benchmark_liveness import audit_native_journal
 from potbot.models.native_results import strict_object
+from potbot.tools.temporary import TemporaryDirectory
 
 ROOT = (
     Path(__file__).resolve().parents[1]

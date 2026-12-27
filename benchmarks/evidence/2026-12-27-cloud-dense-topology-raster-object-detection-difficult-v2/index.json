@@ -1,0 +1,141 @@
+{
+  "artifact": "object-difficult-v2-compact-evidence.zip",
+  "sha256": "d03a0f2ab4b649f84b1f32e6ad03efba1c75555858b47c708dd078bae97dee41",
+  "bytes": 618349,
+  "suite_sha256": "eccaa512bef561f0593c7743a316c4656a9fc98ae33f2f9fc2c87fa3e7bf69ff",
+  "audit": {
+    "train": {
+      "attempted": 420,
+      "proposals": 6562,
+      "classes": {
+        "eject": 459,
+        "x": 280,
+        "pause": 480,
+        "marker": 445,
+        "horizontal": 315,
+        "next": 462,
+        "record": 483,
+        "joined_x_cross": 312,
+        "fast_forward": 474,
+        "ring": 453,
+        "previous": 449,
+        "ring_cross": 300,
+        "play": 455,
+        "slash": 267,
+        "stop": 471,
+        "cross": 457
+      },
+      "exact_refit": true
+    },
+    "dev": {
+      "attempted": 32,
+      "untouched": 0,
+      "counts": {
+        "passed": 32,
+        "extras": 0,
+        "missed": 0,
+        "matched": 298,
+        "proposals": 491,
+        "rejected_proposals": 193,
+        "empty_target_scenes": 6,
+        "blank_scenes": 3,
+        "multi_target_scenes": 26,
+        "distractors": 193
+      },
+      "target_classes": {
+        "stop": 33,
+        "next": 36,
+        "previous": 31,
+        "record": 38,
+        "marker": 28,
+        "eject": 27,
+        "pause": 29,
+        "fast_forward": 41,
+        "play": 35
+      },
+      "mean_iou": 0.9817333136863178,
+      "min_iou": 0.7785467128027682,
+      "median_seconds": 0.07168055450000566
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "passed": 12,
+        "extras": 0,
+        "missed": 0,
+        "matched": 111,
+        "proposals": 182,
+        "rejected_proposals": 71,
+        "empty_target_scenes": 2,
+        "blank_scenes": 1,
+        "multi_target_scenes": 10,
+        "distractors": 71
+      },
+      "target_classes": {
+        "fast_forward": 6,
+        "eject": 10,
+        "stop": 11,
+        "previous": 8,
+        "next": 20,
+        "play": 17,
+        "record": 20,
+        "marker": 12,
+        "pause": 7
+      },
+      "mean_iou": 0.9838070591494196,
+      "min_iou": 0.8520710059171598,
+      "median_seconds": 0.03759340300001668
+    },
+    "holdout": {
+      "attempted": 53,
+      "untouched": 0,
+      "counts": {
+        "passed": 53,
+        "extras": 0,
+        "missed": 0,
+        "matched": 545,
+        "proposals": 822,
+        "rejected_proposals": 277,
+        "empty_target_scenes": 9,
+        "blank_scenes": 5,
+        "multi_target_scenes": 44,
+        "distractors": 277
+      },
+      "target_classes": {
+        "stop": 62,
+        "next": 66,
+        "play": 58,
+        "fast_forward": 69,
+        "pause": 59,
+        "marker": 64,
+        "record": 54,
+        "eject": 57,
+        "previous": 56
+      },
+      "mean_iou": 0.988043667001144,
+      "min_iou": 0.7777777777777778,
+      "median_seconds": 0.042529920000049515
+    },
+    "wilson_lower_95": 0.9324180114234615
+  },
+  "scope": "Offline synthetic 640\u2013720 \u00d7 480\u2013540 dense raster scenes, 8\u201316 target glyphs plus 3\u20138 distractors when target-bearing and blank/distractor-only scenes; 18\u201368px authored side, rotation up to \u00b130\u00b0 (square/diamond \u00b118\u00b0), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU\u22650.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
+  "qualification_status": "offline_qualified",
+  "full_raster_archives": [
+    {
+      "filename": "object-difficult-v2-train-rasters.zip",
+      "sha256": "eac5992706a7ade804688281fd04148a85bb662649f5e519b90adb60033e521a",
+      "bytes": 95987223,
+      "external_archive": true
+    },
+    {
+      "filename": "object-difficult-v2-eval-frozen.zip",
+      "sha256": "414510983aae8033d929c9ecb8654f7fb82d0ac8b2988f1a456dca50a2e788cf",
+      "bytes": 21841558,
+      "external_archive": true
+    }
+  ],
+  "regeneration_manifest_sha256": "ea05c37aa2cf7a91631c39b452db044ec0346a588cdb4a9a4d43a2c856fd9f6a",
+  "regenerated_byte_identical": true,
+  "prior_failed_screen": "Distinct 88xxx v1 dev29/32,4 extra; prior 12+53 never dispatched, no replay or tuning on holdout."
+}

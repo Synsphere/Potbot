@@ -9,10 +9,10 @@ import os
 import subprocess
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from potbot.evaluation.native_benchmark_liveness import audit_native_journal
 from potbot.evaluation.offline_model_qualifications import _wilson
+from potbot.tools.temporary import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1] / "benchmarks/evidence/2026-12-25-debugging-medium-v1"
 

@@ -16,7 +16,6 @@ import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.repository_snapshot import (
@@ -26,6 +25,7 @@ from potbot.tools.repository_snapshot import (
     safe_relative_path,
     workspace_fingerprint,
 )
+from potbot.tools.temporary import TemporaryDirectory
 from potbot.workspace_sandbox import WorkspaceSandbox, WslWorkspaceStorage
 
 _NATIVE_FILESYSTEMS = frozenset({"ext4", "xfs", "btrfs", "tmpfs"})

@@ -148,6 +148,23 @@ def test_temporary_names_cannot_escape_the_owned_root(tmp_path, name):
         TemporaryDirectory(prefix=name, dir=tmp_path)
 
 
+@pytest.mark.skipif(os.name != "posix", reason="native host private custody is POSIX-only")
+def test_native_private_directory_preserves_parent_custody_and_rejects_symlink(tmp_path):
+    parent = tmp_path / "host"
+    parent.mkdir(mode=0o750)
+    mode = parent.stat().st_mode
+    allocated = temporary.allocate_private_posix_directory(parent, prefix="fixture-")
+    assert allocated.parent == parent and allocated.name.startswith("fixture-")
+    assert stat.S_IMODE(allocated.stat().st_mode) == 0o700
+    assert parent.stat().st_mode == mode
+    allocated.rmdir()
+    link = tmp_path / "alias"
+    link.symlink_to(parent, target_is_directory=True)
+    with pytest.raises(TemporaryStorageError):
+        temporary.allocate_private_posix_directory(link, prefix="fixture-")
+    assert not list(parent.iterdir())
+
+
 def test_repo_owned_scratch_allocations_cannot_regress_to_protected_tempfile_directories():
     root = Path(__file__).resolve().parents[2]
     files = [root / "conftest.py", *(root / "src").rglob("*.py"), *(root / "scripts").rglob("*.py")]

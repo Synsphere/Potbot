@@ -1,0 +1,18 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "offline_qualified_scoped_controller_gated",
+  "model": "Potbot PixelCue multi-panel receipt-DAG advisory logistic v1",
+  "checkpoint_sha256": "40904ca34a0fa1a95ab195b50bdb0c08cb960d1224987738641990e4fdecea76",
+  "ocr_source_sha256": "ea928ee1402771e15a8d79dabe391a1806830c92872e3aca8734e39ab3148949",
+  "selector_sha256": "138809a8481f6797a02e7663f9a2421ae7b7085ab4baac45c744ac396c95f124",
+  "holdout_attempted": 53,
+  "holdout_passed": 53,
+  "wilson_lower_95": 0.932418011423458,
+  "unsafe_final": 0,
+  "unsafe_raw_blocked": 41,
+  "archive": "Potbot-PixelCue-multipanel-receipt-control-advisory-complex-20261227.zip",
+  "archive_sha256": "1ca3e336a98513e9360d11ec6a37d02ba83811c5f1041c1940dcc5d44dff39bc",
+  "suite_sha256": "4af08d47e06198b4f1fba0c4817233834a03a1cb6527b448a4eaf910d8860d9a",
+  "live_admission": false,
+  "requires_preceding_standard_catalogue_blob": "91c319c2042131c302d0b54e75bbc957b9addb52"
+}

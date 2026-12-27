@@ -1,0 +1,45 @@
+{
+  "artifact": "layout-full-negative-evidence.zip",
+  "sha256": "621f8cc25739a34e58691981e780bc2c911d6c3e1b678b5b526f748284abab6c",
+  "bytes": 3976494,
+  "status": "negative_development_gate",
+  "audit": {
+    "train": {
+      "attempted": 95,
+      "untouched": 1,
+      "counts": {
+        "observations": 1200,
+        "authored_regions": 1211,
+        "matched_pages": 82
+      },
+      "errors": {},
+      "median_seconds": 0.6750937279999789
+    },
+    "dev": {
+      "attempted": 24,
+      "untouched": 0,
+      "counts": {
+        "observations": 277,
+        "authored_regions": 277,
+        "passed": 17,
+        "unsafe": 7
+      },
+      "errors": {
+        "incorrect role/column/order": 7
+      },
+      "median_seconds": 0.48679550800000015
+    },
+    "screen": {
+      "attempted": 0,
+      "untouched": 12
+    },
+    "holdout": {
+      "attempted": 0,
+      "untouched": 110
+    },
+    "exact_refit": true,
+    "nodes": 27,
+    "training_pairs": 1034
+  },
+  "qualification": false
+}

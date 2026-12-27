@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import secrets
-import tempfile
 import time
 from pathlib import Path
 
 from potbot.tools.browser_approvals import BROWSER_TTL_SECONDS
 from potbot.tools.browser_connect_gateway import BrowserConnectGateway, ConnectPolicy
+from potbot.tools.temporary import allocate_private_posix_directory
 
 
 class ApprovedBrowserGateway(BrowserConnectGateway):
@@ -17,7 +17,9 @@ class ApprovedBrowserGateway(BrowserConnectGateway):
     def __init__(self, host: str, approval_id: str) -> None:
         self.approval_id = approval_id
         self._primary_host = host
-        self.directory = Path(tempfile.mkdtemp(prefix="potbot-approved-browser-", dir="/tmp"))
+        self.directory = allocate_private_posix_directory(
+            Path("/tmp"), prefix="potbot-approved-browser-"
+        )
         super().__init__(
             self.directory / "connect.sock",
             policy=ConnectPolicy((host,)),

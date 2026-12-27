@@ -1,0 +1,55 @@
+{
+  "scope": "Fresh easy authored closed-choice Python debugging: choose one of four return-statement repairs for twelve fixed pure-function families with failing concrete receipts. Independently verified authored candidates only; no generated code executed. Related family variants, not arbitrary project debugging.",
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "screen": {
+    "scored": 12,
+    "passed": 9
+  },
+  "qualification": {
+    "scored": 0,
+    "passed": 0
+  },
+  "no_qualification": true,
+  "cpu_zero_vram_verified": true,
+  "holdout_untouched": 563,
+  "source_manifest_sha256": "0292ebefd7705285c04223dce6ec2c31d7fc0d65623ca8192578231b5c57d183",
+  "audit_sha256": "3f1387331c1a6c58c45ab4995f2de76d034b4b21a271840290fbf3d5d19127bb",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "ea73bbc5bb20938f7362417df648bb5b98478139453310d9e33950ed2457611c",
+      "gzip_sha256": "b198ce544beef87ab6837fbda809f37c4284c1b996d7f81cc105686e6e37dc52",
+      "bytes": 600166
+    },
+    "manifest.sha256": {
+      "raw_sha256": "8ffeb227d059aa9ab4bb31539090d0430c902d2a8565a279e749e80ca9d75d39",
+      "gzip_sha256": "dc0bbe3fdc17bbf96ca5099a4eecb00e3d078729f68ec5d78744463abf6cdad6",
+      "bytes": 64
+    },
+    "controller.py": {
+      "raw_sha256": "5741c3254f7866e3d6f051e6f3778fe60e371e73eafb9e6e22a2fd461b75b016",
+      "gzip_sha256": "50850c526ca99d74c6e64bbb34702d27d081786fa0361cceff1b9f6b6bc7cf18",
+      "bytes": 5260
+    },
+    "journal.jsonl": {
+      "raw_sha256": "0941c2851e70c9bd6b5cf8932b92bcfaf59dfe1c8647909f1a4bae58e75a96a7",
+      "gzip_sha256": "0fb1cacb7d19567ea0b33ed0005be58b5a11c15cc49952da8cffcfe33fa9cd55",
+      "bytes": 5185
+    },
+    "report.json": {
+      "raw_sha256": "cab9f727f721f1e6a01c500870302fe00a0bfd7ee2c5b21f917a84c3d99d77d6",
+      "gzip_sha256": "f9b1e5b3d4d826ce14468749f626e49c448b3d84e2f7ce6bbfd64f0807ab561a",
+      "bytes": 528
+    },
+    "controller.stdout.log": {
+      "raw_sha256": "4d2f6757ac4098565f376eeefa666957423038da7ac8dda00afb067ee1a34922",
+      "gzip_sha256": "6a86b51ad1ccfaa9c3b0b0104f9867d55786ce9410f6d536e8b14c3ea656a173",
+      "bytes": 397
+    },
+    "controller.stderr.log": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 0
+    }
+  }
+}

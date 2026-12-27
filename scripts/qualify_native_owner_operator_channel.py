@@ -11,7 +11,6 @@ import secrets
 import socket
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -29,6 +28,7 @@ from potbot.tools.native_owner_operator_channel import (
     NativeOwnerOperatorClient,
     NativeOwnerOperatorSession,
 )
+from potbot.tools.temporary import allocate_private_posix_directory
 
 
 def client_main(socket_path: Path, workspace: str, principal: str, key: str) -> None:
@@ -339,7 +339,7 @@ def main() -> int:
             assert still_approved()
             return Runtime()
 
-    fixture = Path(tempfile.mkdtemp(prefix="potbot-owner-channel-fixture-", dir="/run"))
+    fixture = allocate_private_posix_directory(Path("/run"), prefix="potbot-owner-channel-fixture-")
     os.chown(fixture, 0, identity.pw_gid)
     fixture.chmod(0o750)
     path = fixture / "controller.sock"

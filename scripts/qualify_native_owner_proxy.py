@@ -9,13 +9,13 @@ import socket
 import ssl
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 from pathlib import Path
 from uuid import uuid4
 
 from potbot.tools import native_owner_browser as native
+from potbot.tools.temporary import TemporaryDirectory
 
 HOST = "fixture.example"
 AUTHORITY = HOST + ":443"
@@ -120,7 +120,7 @@ def main() -> None:
         pass
     else:
         raise AssertionError("host namespace was incorrectly admitted")
-    with tempfile.TemporaryDirectory(prefix="potbot-native-owner-fixture-") as root:
+    with TemporaryDirectory(prefix="potbot-native-owner-fixture-", dir=Path("/tmp")) as root:
         directory = Path(root)
         subprocess.run(
             [

@@ -13,7 +13,6 @@ import json
 import os
 import re
 import stat
-import tempfile
 import threading
 import time
 from collections.abc import Callable
@@ -24,6 +23,7 @@ from uuid import UUID, uuid4
 
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_https_routes import EgressDenied, checked_target
+from potbot.tools.temporary import allocate_file
 
 APPROVAL_TTL_SECONDS = 300
 BROWSER_TTL_SECONDS = 600
@@ -143,7 +143,7 @@ class BrowserStandingStore:
             "principal": str(self.principal),
             "rules": list(rules.values()),
         }
-        fd, name = tempfile.mkstemp(prefix=".browser-standing-", dir=self.path.parent)
+        fd, name = allocate_file(self.path.parent, prefix=".browser-standing-")
         try:
             with os.fdopen(fd, "wb") as stream:
                 stream.write(json.dumps(body, sort_keys=True).encode())

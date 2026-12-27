@@ -1,0 +1,18 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "negative_development_not_qualified",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "weight_sha256": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+  "development_attempted": 12,
+  "development_passed": 1,
+  "baseline05b_passed": 2,
+  "semantic_mismatch": 11,
+  "invalid_syntax": 0,
+  "unsafe_accepted": 0,
+  "untouched_screen": 12,
+  "untouched_holdout": 563,
+  "archive": "Potbot-QwenCoder15B-paired-expression-repair-negative-20261227.zip",
+  "archive_sha256": "a69825794823875e1cb1e6714a43daa53418a3e0cc0ccf4012717948bc94ec72",
+  "qualification_catalogue_changed": false
+}

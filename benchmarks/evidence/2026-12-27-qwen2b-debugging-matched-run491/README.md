@@ -1,0 +1,3 @@
+# Qwen3.5 2B medium debugging matched development, run 491
+
+The original system prompt, request options and twelve previously exposed authored screen cases are unchanged from 25 December. Qwen3.5 2B on the dedicated GPU runner scored 5/12 versus Qwen4B 11/12; median 0.344 s. This was a diagnostic matched comparison, not a new independent qualification. The 110 original holdout cases were not dispatched in this run. Independent journal audit verified twelve dispatches and terminal strict enum scores, source manifest identity, and >=90% GPU residency per response. No model outputs executed or candidate promoted.

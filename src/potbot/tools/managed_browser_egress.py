@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import os
 import stat
-import tempfile
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -20,6 +19,7 @@ from potbot.syn_release.contracts import document, fields
 from potbot.syn_release.mesh_endpoint import root_path
 from potbot.tools.browser_https_routes import EgressDenied, checked_target
 from potbot.tools.connect_policy import ConnectPolicy
+from potbot.tools.temporary import allocate_private_posix_directory
 
 _PROFILE = "potbot.browser-readonly-egress/1"
 _SELECTION_ROOT = Path("/etc/potbot/workspaces")
@@ -63,7 +63,9 @@ def managed_browser_egress(workspace: UUID) -> dict[str, Any]:
         return {}
     # Unix socket addresses have a short bound; the service owns a new 0700
     # directory outside the guest rootfs/home for this startup only.
-    folder = Path(tempfile.mkdtemp(prefix=f"potbot-browser-{workspace.hex[:8]}-", dir="/tmp"))
+    folder = allocate_private_posix_directory(
+        Path("/tmp"), prefix=f"potbot-browser-{workspace.hex[:8]}-"
+    )
     info = folder.lstat()
     if (
         folder.resolve(strict=True) != folder

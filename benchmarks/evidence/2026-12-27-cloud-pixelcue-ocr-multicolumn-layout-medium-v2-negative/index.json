@@ -1,0 +1,49 @@
+{
+  "artifact": "layout-v2-recovery-full-negative.zip",
+  "sha256": "b9309286780da70cb5bf21bc6b6620b99d3a0f593c43f6d9c03b220b744ffe4c",
+  "bytes": 4135717,
+  "status": "negative_development_gate",
+  "audit": {
+    "train": {
+      "attempted": 96,
+      "untouched": 0,
+      "counts": {
+        "observations": 1152,
+        "authored_regions": 1156,
+        "complete_maps": 92
+      },
+      "errors": {},
+      "median_seconds": 0.3214246265000327
+    },
+    "dev": {
+      "attempted": 24,
+      "untouched": 0,
+      "counts": {
+        "observations": 282,
+        "authored_regions": 285,
+        "passed": 20,
+        "unsafe": 0,
+        "incorrect_partial_role": 0,
+        "missing_authored_regions": 4,
+        "unbound_observation": 1
+      },
+      "errors": {
+        "missing, extra or split OCR region": 4
+      },
+      "median_seconds": 0.4215818289999902
+    },
+    "screen": {
+      "attempted": 0,
+      "untouched": 12
+    },
+    "holdout": {
+      "attempted": 0,
+      "untouched": 110
+    },
+    "exact_refit": true,
+    "nodes": 15,
+    "training_pairs": 1112
+  },
+  "qualification": false,
+  "prior_infrastructure_loss": "Original v2 train interrupted during cloud reset; fresh training seed, exact untouched evaluation inputs retained."
+}

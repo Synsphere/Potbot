@@ -1,0 +1,16 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "negative_screen_not_qualified",
+  "model": "local-learned-AST-repair-logistic-v1",
+  "checkpoint_sha256": "18bd79c0ba10aab3c71f7f2a8e6616699cd47805231676e166f20df65a5137c0",
+  "development_attempted": 100,
+  "development_passed": 100,
+  "screen_attempted": 12,
+  "screen_passed": 9,
+  "semantic_mismatch": 3,
+  "unsafe_accepted": 0,
+  "untouched_holdout": 563,
+  "archive": "Potbot-learned-AST-repair-negative-20261227.zip",
+  "archive_sha256": "8d1c5a24b2bd7784541e591379d8f3c1bc02eb91116e4c6ac9ada81e0463c4bd",
+  "qualification_catalogue_changed": false
+}

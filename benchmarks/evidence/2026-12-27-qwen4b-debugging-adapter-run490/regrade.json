@@ -1,0 +1,87 @@
+{
+  "manifest_sha256": "8cb3339ae82b070766bcac65fcac73c9c6d82a4c18bc6ff98d8824b8fa8b6e7b",
+  "manifest_pin_verified": true,
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "checked_utc": 1798377857.49184,
+  "worker_active_observation": false,
+  "phase": "terminal",
+  "planned": 12,
+  "verified_dispatches": 12,
+  "scored": 12,
+  "simple_enum_scores_regraded": 12,
+  "passed": 8,
+  "by_split": {
+    "screen": {
+      "scored": 12,
+      "passed": 8
+    }
+  },
+  "qualification_feasibility": null,
+  "coverage_by_family": [
+    {
+      "split": "screen",
+      "family": "clamp_values",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 0,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 11.137,
+      "receipt_duration_max_s": 11.3
+    },
+    {
+      "split": "screen",
+      "family": "count_threshold",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 3,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 8.942,
+      "receipt_duration_max_s": 16.673
+    },
+    {
+      "split": "screen",
+      "family": "sum_positive",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 8.848,
+      "receipt_duration_max_s": 9.222
+    },
+    {
+      "split": "screen",
+      "family": "window_sum",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 3,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 8.819,
+      "receipt_duration_max_s": 9.123
+    }
+  ],
+  "never_dispatched": 0,
+  "last_dispatch": {
+    "case": "debug-medium-11",
+    "utc": 1798377845.1920047
+  },
+  "last_scored": {
+    "case": "debug-medium-11",
+    "utc": 1798377856.49184,
+    "passed": false
+  },
+  "unresolved": null,
+  "report_lag": false,
+  "incomplete_tail": false,
+  "complete": true,
+  "qualification_verified": false,
+  "retry_authorized": false
+}

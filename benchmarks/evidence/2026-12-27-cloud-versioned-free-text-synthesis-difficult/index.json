@@ -1,0 +1,99 @@
+{
+  "artifact": "difficult-evidence.zip",
+  "sha256": "25df1aba3aeaee181d61efedf6e657d38ad29c1a5d9d3aebb70d5c2637b96efd",
+  "bytes": 968433,
+  "suite_sha256": "28d421ff48f18ec797aae921099d7a0d205fdff0dc99e25bb54922da028712eb",
+  "audit": {
+    "refit_exact": true,
+    "nodes": {
+      "report": 27,
+      "topic": 13,
+      "relation": 13,
+      "group": 5
+    },
+    "train_pairs": [
+      27350,
+      10220,
+      8964,
+      4809
+    ],
+    "dev": {
+      "attempted": 72,
+      "passed": 72,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "request": 615,
+        "source:stale": 297,
+        "source:primary": 438,
+        "conflict": 76,
+        "source:invalid": 481,
+        "source:derivative": 452,
+        "established:unmet": 134,
+        "established:met": 234,
+        "unknown": 132,
+        "relation:unmet": 113,
+        "relation:unknown": 323,
+        "group:blocked": 196,
+        "group:unknown": 98,
+        "missing": 39,
+        "relation:met": 107,
+        "group:ready": 4
+      },
+      "median_seconds": 0.0006646114999853125
+    },
+    "screen": {
+      "attempted": 12,
+      "passed": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "request": 103,
+        "source:derivative": 65,
+        "established:unmet": 19,
+        "source:invalid": 67,
+        "source:stale": 54,
+        "unknown": 25,
+        "source:primary": 69,
+        "missing": 9,
+        "established:met": 39,
+        "relation:unmet": 22,
+        "relation:met": 12,
+        "relation:unknown": 55,
+        "group:blocked": 35,
+        "conflict": 11,
+        "group:unknown": 9
+      },
+      "median_seconds": 0.0006987230000277123
+    },
+    "holdout": {
+      "attempted": 53,
+      "passed": 53,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "request": 451,
+        "source:derivative": 322,
+        "source:invalid": 360,
+        "source:primary": 335,
+        "source:stale": 189,
+        "established:unmet": 89,
+        "established:met": 188,
+        "unknown": 95,
+        "relation:met": 88,
+        "relation:unmet": 76,
+        "relation:unknown": 247,
+        "group:unknown": 86,
+        "group:blocked": 116,
+        "conflict": 53,
+        "missing": 26,
+        "group:ready": 1
+      },
+      "median_seconds": 0.000751398000033987
+    },
+    "wilson_lower_95": 0.9324180114234615
+  },
+  "scope": "Offline synthetic 7\u201310 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6\u20139 integer comparisons and 3\u20135 conjunctive groups of 3\u20136 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
+  "qualification_status": "offline_qualified",
+  "limitations": "Only one ready group in heldout; group-ready generalization not established; scope is closed controlled prose, not gate admission."
+}

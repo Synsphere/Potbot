@@ -1,0 +1,21 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "negative_holdout_not_qualified",
+  "model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+  "adapter": "PixelCue 0.9.4 TransformerSession clip raster-only region proposals, padding .18",
+  "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+  "weight_sha256": "74813fbcdc750f235c9784c367ca1394d2a5c25eb0aac92761752ac239db7cff",
+  "dev_each_padding_attempted": 36,
+  "dev_each_padding_passed": 36,
+  "screen_attempted": 12,
+  "screen_passed": 12,
+  "holdout_attempted": 11,
+  "holdout_passed": 9,
+  "false_object_on_abstain": 0,
+  "holdout_abstention_cases_attempted": 0,
+  "untouched_holdout": 552,
+  "prior_untouched_holdout": 506,
+  "archive": "Potbot-PixelCue-CLIP-region-icons-negative-20261227.zip",
+  "archive_sha256": "a02f3f65b451eb67dbe7639672e4121bee31a5e7efa3eba5412eabf5b6fbbca7",
+  "qualification_catalogue_changed": false
+}

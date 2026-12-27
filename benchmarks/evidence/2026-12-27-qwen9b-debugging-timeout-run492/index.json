@@ -1,0 +1,46 @@
+{
+  "scope": "Development-only matched medium bounded Python debugging, Qwen3.5 9B text-offload original prompt comparator on twelve previously exposed screen cases. No holdout dispatched, no qualification.",
+  "model": "qwen3.5:9b-text-offload",
+  "artifact": "c288e603f3adb50d9312ce7a74b5ed0697b5319cb2b12bf266f25007e3147af4",
+  "no_qualification": true,
+  "no_model_score": true,
+  "verified_dispatches": 1,
+  "terminal_receipts": 0,
+  "uncertain_dispatch": 1,
+  "remaining_never_dispatched": 11,
+  "retry_authorized": false,
+  "source_manifest_gzip_sha256": "c0a610a17bac6e901a4bff0bd844a33a68ac710ddff22cc91662373919a26cbc",
+  "audit_sha256": "38c53e12e2f0548eb3b02acdd74bf39d7b73af8c9439e684c0891b9d37477c09",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "828679ed5106653f763236b185a2c6b34559b1e052859968b44eade7e23ccd96",
+      "gzip_sha256": "dbe3f83856693cadaaf7a62aacdabcd4e9d6c9712ec78ad9a7dc99da635dc551",
+      "bytes": 13881
+    },
+    "manifest.sha256": {
+      "raw_sha256": "05d90d774147973cb1656d5bb09caba27c8eef5879cc7d60f01fa09b799f9cc3",
+      "gzip_sha256": "7e93bfa98f43b4ba928ef4b5e03cb8fcb718c7cce19cb832112caf997df08f5b",
+      "bytes": 64
+    },
+    "controller.py": {
+      "raw_sha256": "c64a69f222e38ee8fc86999de7514c5deeb0d9bfdc8eceaa3bfcd3837ade92d9",
+      "gzip_sha256": "5d72938a70fec8031cd8cb86c1fd9422064114421c5eef8c46b9c2bfbdc2c65c",
+      "bytes": 5324
+    },
+    "journal.jsonl": {
+      "raw_sha256": "b56441fb90d723d5fc6d8a0c05fc5922b1a72de32ce76a0539ef173d5d7961f5",
+      "gzip_sha256": "a6ce4dc597469f454a4e206348e7247b39791f852e11cad2a6ce35e338439782",
+      "bytes": 169
+    },
+    "controller.stdout.log": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 0
+    },
+    "controller.stderr.log": {
+      "raw_sha256": "4674b2b0d80a2f031bd28a7d4b03774e731bf2ba1eadb492e08b6cd42fdacd6f",
+      "gzip_sha256": "84f1aebefabe2699ab679740ed69c85b0880278acd4e799e85d46865a4a7bdf7",
+      "bytes": 4353
+    }
+  }
+}

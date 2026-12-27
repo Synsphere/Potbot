@@ -1,0 +1,1 @@
+Fresh v2 rerun, signed integer delta category feature independent of comparator. Three CART heads; controlled natural language, deterministic copying of trusted typed fields only, no oracle override. Independent parser regrade, refit and actual receipts; no broad prose, arithmetic, source authenticity or authority. Prior v1 71/72 with false met and 122 untouched is not promoted.

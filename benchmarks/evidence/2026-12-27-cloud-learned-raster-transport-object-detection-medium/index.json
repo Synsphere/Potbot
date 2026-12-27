@@ -1,0 +1,118 @@
+{
+  "artifact": "object-medium-compact-evidence.zip",
+  "sha256": "2ba9a232d81e6bf0ea4f98f94f4832cb7231ac7377d627ebd6121ab6075e24bf",
+  "bytes": 358335,
+  "suite_sha256": "b06f34489942f20fe8a2336c13c88cfefb2af6ab75117cae456ee129424c6ba4",
+  "audit": {
+    "train": {
+      "attempted": 800,
+      "proposals": 3266,
+      "classes": {
+        "reject": 1184,
+        "marker": 309,
+        "next": 325,
+        "pause": 306,
+        "record": 273,
+        "stop": 292,
+        "play": 293,
+        "eject": 284
+      },
+      "exact_refit": true
+    },
+    "dev": {
+      "attempted": 48,
+      "untouched": 0,
+      "counts": {
+        "passed": 48,
+        "extras": 0,
+        "missed": 0,
+        "matched": 131,
+        "proposals": 202,
+        "rejected_proposals": 71,
+        "empty_target_scenes": 10,
+        "blank_scenes": 4,
+        "multi_target_scenes": 32,
+        "distractors": 71
+      },
+      "target_classes": {
+        "marker": 26,
+        "next": 23,
+        "pause": 18,
+        "eject": 17,
+        "record": 12,
+        "stop": 20,
+        "play": 15
+      },
+      "mean_iou": 0.9827384778305598,
+      "min_iou": 0.8,
+      "median_seconds": 0.011875871999990295
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "passed": 12,
+        "extras": 0,
+        "missed": 0,
+        "matched": 39,
+        "proposals": 60,
+        "rejected_proposals": 21,
+        "empty_target_scenes": 2,
+        "blank_scenes": 1,
+        "multi_target_scenes": 9,
+        "distractors": 21
+      },
+      "target_classes": {
+        "eject": 8,
+        "play": 7,
+        "marker": 5,
+        "record": 7,
+        "stop": 5,
+        "pause": 6,
+        "next": 1
+      },
+      "mean_iou": 0.980526084040071,
+      "min_iou": 0.9025,
+      "median_seconds": 0.014826669000001402
+    },
+    "holdout": {
+      "attempted": 110,
+      "untouched": 0,
+      "counts": {
+        "passed": 110,
+        "extras": 0,
+        "missed": 0,
+        "matched": 294,
+        "proposals": 461,
+        "rejected_proposals": 167,
+        "empty_target_scenes": 26,
+        "blank_scenes": 10,
+        "multi_target_scenes": 73,
+        "distractors": 167
+      },
+      "target_classes": {
+        "next": 50,
+        "pause": 41,
+        "eject": 45,
+        "play": 35,
+        "stop": 40,
+        "record": 35,
+        "marker": 48
+      },
+      "mean_iou": 0.9818920496172878,
+      "min_iou": 0.81,
+      "median_seconds": 0.01435964949999402
+    },
+    "wilson_lower_95": 0.9662560647018374
+  },
+  "scope": "Offline synthetic 512\u2013600 \u00d7 384\u2013440 raster scenes with zero to eight randomly positioned separated controls, 24\u201362px authored icon side, variable angles up to \u00b120\u00b0, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
+  "qualification_status": "offline_qualified",
+  "full_raster_archive": {
+    "filename": "object-medium-frozen.zip",
+    "sha256": "36b4e5753dd09b159b5b61e4fc62ab1098da66463dca0f8779197da384a4fa3a",
+    "bytes": 136595308,
+    "external_archive": true,
+    "regeneration_manifest_sha256": "f254bac8b4768e0a075dac6989cb1aaf00b3c18bcc0106326ec949418166c6db",
+    "regenerated_byte_identical": true
+  }
+}

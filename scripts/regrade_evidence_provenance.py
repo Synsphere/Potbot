@@ -7,7 +7,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.sparse import hstack
@@ -15,6 +14,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from threadpoolctl import threadpool_limits
 
 from potbot.evaluation.native_benchmark_liveness import audit_native_journal
+from potbot.tools.temporary import TemporaryDirectory
 
 
 def sha(data: bytes) -> str:
@@ -108,9 +108,9 @@ def regrade(root: Path) -> dict:
         m = json.loads(files["manifest.json"])
         if name.startswith(("run453-", "run454-")):
             assert m["matched_source_sha256"] == sha(restored[v2]["manifest.json"])
-            assert [(q["id"], q["current_event"], q["expected"], q["split"]) for q in m["cases"]] == [
-                (q["id"], q["current_event"], q["expected"], q["split"]) for q in m2["cases"]
-            ]
+            assert [
+                (q["id"], q["current_event"], q["expected"], q["split"]) for q in m["cases"]
+            ] == [(q["id"], q["current_event"], q["expected"], q["split"]) for q in m2["cases"]]
         else:
             assert name.startswith("run455-")
             assert len(m["cases"]) == 122

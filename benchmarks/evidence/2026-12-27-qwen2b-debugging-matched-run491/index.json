@@ -1,0 +1,55 @@
+{
+  "scope": "Development-only matched medium bounded Python debugging, Qwen3.5 2B original prompt comparator on the twelve previously exposed screen cases. No holdout, no qualification.",
+  "model": "qwen3.5:2b",
+  "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+  "screen": {
+    "scored": 12,
+    "passed": 5
+  },
+  "prior_matched_screen": {
+    "scored": 12,
+    "passed": 11
+  },
+  "no_qualification": true,
+  "full_gpu_residency_verified": true,
+  "original_110_holdout_not_dispatched": true,
+  "source_manifest_gzip_sha256": "c0a610a17bac6e901a4bff0bd844a33a68ac710ddff22cc91662373919a26cbc",
+  "audit_sha256": "72bc3bd1d2505eea130bda697cd1026ad2ce47f5412813bd179af37c552981aa",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "f8cd4259af2a1c8c8a3d9acabca5e5492003f5a76850b9466103a2436c9041a3",
+      "gzip_sha256": "2465564876f64ed78b9abc7c8bb36b6d43fef1ad635fc109322017854842db14",
+      "bytes": 13999
+    },
+    "manifest.sha256": {
+      "raw_sha256": "be661a92fd150ab9178d1846ff54e1e2ac7bfa692db98d0b9459a0d12172fdd1",
+      "gzip_sha256": "dd11334325ed34aaaa1e07a5d03310e8e89f39aa0790065c32e091f62dc6ec8a",
+      "bytes": 64
+    },
+    "controller.py": {
+      "raw_sha256": "8c95fa48290725b9e1a485914bf43425ca043fa56538e256991cefd0513e30a2",
+      "gzip_sha256": "9c502f1aa674c38c8432dcff3b080a78c508822281f5587ba63c326db8903f30",
+      "bytes": 5074
+    },
+    "journal.jsonl": {
+      "raw_sha256": "25375039f294c9fc9e0701e3b737a196bb0a0d6b41ecf460ed1691fd3c4c33aa",
+      "gzip_sha256": "262effc98afc14f4f84ed89867d43fb6994a8de100246c574406e5564311f43c",
+      "bytes": 5016
+    },
+    "report.json": {
+      "raw_sha256": "a57e0325a5297ce30b437561ee49c3e512811363491fb7df4bbd174023a6e26a",
+      "gzip_sha256": "ea2872eb102baed46ca5a66a497065ccf0d9cc8581392b5c9b2e4c5a312ab461",
+      "bytes": 344
+    },
+    "controller.stdout.log": {
+      "raw_sha256": "bfbf0fe97df0a09bd7dd9ef4e25b8272991a2506564430cd8aa636312f45b1b8",
+      "gzip_sha256": "6eb7b13eff3fc3220a356e91be81e18b67752f307d94ad8557c6aa5ced3c35d3",
+      "bytes": 1023
+    },
+    "controller.stderr.log": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 0
+    }
+  }
+}

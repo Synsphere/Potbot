@@ -289,7 +289,10 @@ def test_native_revocation_reviews_exact_identity_and_survives_a_lost_reply(nati
 def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
     application, monkeypatch, tmp_path
 ):
-    from potbot import desktop, desktop_settings, oneclick
+    from types import SimpleNamespace
+
+    from potbot import desktop, desktop_approvals, desktop_settings, oneclick
+    from potbot.api.native_approvals import Inbox
     from potbot.desktop_state import DesktopStatus
 
     monkeypatch.setattr(
@@ -307,6 +310,17 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
             client_loader=lambda: [api.client()],
             journal=RevocationJournal(tmp_path / "private" / "revocations"),
         ),
+    )
+    approvals_factory = desktop_approvals.create_approvals_widget
+    monkeypatch.setattr(
+        desktop_approvals,
+        "create_approvals_widget",
+        lambda parent: approvals_factory(
+            parent, client=SimpleNamespace(inventory=lambda: Inbox("fixture", (), ()))
+        ),
+    )
+    monkeypatch.setattr(
+        "potbot.desktop_approval_notification.create_review_listener", lambda parent, review: None
     )
     monkeypatch.setattr(oneclick, "start_services", lambda **args: starts.append(args) or 0)
     monkeypatch.setattr(desktop, "probe_status", lambda: DesktopStatus(False, False, False, False))
@@ -333,7 +347,16 @@ def test_native_desktop_navigation_opens_qt_panels_without_a_browser(
                 "Checked research",
                 "Operations",
                 "Coding",
+                "Approvals",
             ]
+            nav.setCurrentRow(labels.index("Approvals"))
+            assert owned.approvals_panel.isVisible()
+            assert (
+                owned.findChild(QDockWidget, "workspaceDock-approvals").widget()
+                is owned.approvals_panel
+            )
+            assert owned.approvals_panel.refresh.isVisible()
+            assert not owned.approvals_panel.approve.isEnabled()
             nav.setCurrentRow(labels.index("Tools"))
             assert owned.settings_panel.isVisible()
             assert owned.settings_panel._section == "tools"
@@ -547,13 +570,14 @@ def test_native_inventory_profile_review_save_and_disable(native, monkeypatch, t
     QTest.mouseClick(dialog.save, Qt.MouseButton.LeftButton)
     assert not dialog.isVisible() and widget.target.isEnabled()
     saved = service.ServiceConfig.load(service.config_path())
-    assert saved.inventory_profile == str(profile)
+    assert saved.inventory_profile is not None
+    assert Path(saved.inventory_profile) == profile.resolve()
     assert service.replace(saved, inventory_profile=None) == config
     assert "next service start" in widget.operation.text()
     assert all(method == "GET" for method, _, _ in api.calls)
     QTest.mouseClick(widget.configure_inventory, Qt.MouseButton.LeftButton)
     dialog = widget.inventory_configuration_dialog
-    assert dialog.path.text() == str(profile)
+    assert Path(dialog.path.text()) == profile.resolve()
     dialog.disable.setChecked(True)
     QTest.mouseClick(dialog.preview, Qt.MouseButton.LeftButton)
     assert dialog.selection["profile"] is None

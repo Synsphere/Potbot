@@ -1,0 +1,96 @@
+{
+  "artifact": "medium-v2-evidence.zip",
+  "sha256": "f88e9ade59acba688e6d9c702b4273d9aec2d53d5ce351b7609547c6ffdd0d37",
+  "bytes": 512503,
+  "suite_sha256": "396fec3fbc7c74eb7b558f2426bdcdc79c0fb4e9b1965cf82dc91381a878a0d1",
+  "audit": {
+    "refit_exact": true,
+    "nodes": {
+      "report": 27,
+      "topic": 19,
+      "relation": 13
+    },
+    "train_pairs": [
+      15165,
+      5482,
+      4036
+    ],
+    "dev": {
+      "attempted": 72,
+      "passed": 72,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "request": 391,
+        "source:invalid": 266,
+        "source:derivative": 327,
+        "established:met": 196,
+        "source:primary": 329,
+        "source:stale": 161,
+        "established:unmet": 88,
+        "relation:met": 100,
+        "relation:unknown": 88,
+        "unknown": 46,
+        "missing": 23,
+        "relation:unmet": 100,
+        "conflict": 38
+      },
+      "median_seconds": 0.0005423659999905794
+    },
+    "screen": {
+      "attempted": 12,
+      "passed": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "request": 60,
+        "source:invalid": 48,
+        "source:stale": 28,
+        "unknown": 7,
+        "source:primary": 59,
+        "established:met": 32,
+        "source:derivative": 49,
+        "established:unmet": 20,
+        "relation:met": 16,
+        "relation:unmet": 20,
+        "relation:unknown": 12,
+        "conflict": 1
+      },
+      "median_seconds": 0.00045417849997875237
+    },
+    "holdout": {
+      "attempted": 110,
+      "passed": 110,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "request": 602,
+        "source:primary": 470,
+        "source:invalid": 418,
+        "source:stale": 246,
+        "established:met": 271,
+        "source:derivative": 494,
+        "relation:met": 148,
+        "relation:unknown": 133,
+        "relation:unmet": 163,
+        "conflict": 56,
+        "established:unmet": 165,
+        "missing": 24,
+        "unknown": 86
+      },
+      "median_seconds": 0.00047946000000820277
+    },
+    "wilson_lower_95": 0.9662560647018374
+  },
+  "scope": "Offline synthetic 4\u20137 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3\u20135 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
+  "qualification_status": "offline_qualified",
+  "prior_negative": {
+    "artifact": "medium-fresh-evidence.zip",
+    "sha256": "ca68151ca924ae94c582cb5441408bc50cec15ad1a869c66d36c31f9e1674a48",
+    "development": "71/72 false met",
+    "untouched_screen": 12,
+    "untouched_holdout": 110,
+    "promoted": false
+  },
+  "prior_infrastructure_loss": "Earlier separately measured medium run lost raw archive before upload, excluded from all qualification claims."
+}

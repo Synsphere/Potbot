@@ -10,7 +10,6 @@ import pwd
 import select
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -20,6 +19,7 @@ from potbot.tools import managed_native_owner_broker as broker
 from potbot.tools.browser_approval_proof import sign_native_owner_preparation
 from potbot.tools.native_owner_approvals import NativeOwnerScope
 from potbot.tools.native_owner_operator_channel import NativeOwnerOperatorClient
+from potbot.tools.temporary import TemporaryDirectory
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 
 IMAGE = "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108"
@@ -71,9 +71,7 @@ def main(candidate, rootfs):
     # Root-only fixture policy root (not /etc/potbot or the live ledger).
     # The runtime and cgroup use unique synthetic workspace UUIDs.
     ident = pwd.getpwnam("synoperator")
-    with tempfile.TemporaryDirectory(
-        prefix="potbot-managed-native-fixture-", dir="/run"
-    ) as raw_root:
+    with TemporaryDirectory(prefix="potbot-managed-native-fixture-", dir="/run") as raw_root:
         policy_root = Path(raw_root)
         policy_root.chmod(0o700)
         old = broker.POLICY_ROOT

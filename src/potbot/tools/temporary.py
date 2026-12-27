@@ -59,6 +59,30 @@ def scratch_root(root: Path | None = None) -> Path:
     return create_directory(root.absolute())
 
 
+def allocate_private_posix_directory(parent: Path, *, prefix: str) -> Path:
+    """Allocate an explicitly located native host directory at mode 0700.
+
+    Root-owned policy staging and AF_UNIX brokers require their own short,
+    explicit filesystem parent, rather than ordinary project scratch.
+    This does not create, rewrite or chmod that parent. Callers retain the
+    existing lifecycle/cleanup and native custody checks.
+    """
+    if os.name != "posix":
+        raise TemporaryStorageError("Native private directory requires POSIX")
+    if not _COMPONENT.fullmatch(prefix) or prefix in {".", ".."}:
+        raise ValueError("Temporary names must be bounded path components")
+    if not parent.is_absolute() or parent.resolve(strict=True) != parent or not parent.is_dir():
+        raise TemporaryStorageError("Native private directory requires an existing real parent")
+    for _ in range(8):
+        path = parent / (prefix + _unique_name())
+        try:
+            path.mkdir(mode=0o700)
+        except FileExistsError:
+            continue
+        return path
+    raise FileExistsError(f"Temporary directory name collisions at {parent}")
+
+
 def allocate_file(parent: Path, *, prefix: str = "potbot-", suffix: str = "") -> tuple[int, Path]:
     """Exclusively create a destination-local file; never retry access denials.
 

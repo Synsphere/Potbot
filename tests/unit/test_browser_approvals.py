@@ -205,6 +205,7 @@ def test_operator_denied_navigation_claims_remembered_launch_once_not_agent(tmp_
         ),
         agent_id=None,
         approved_gateway=None,
+        authenticated_transport=None,
     )
     supervisor = object.__new__(mod.XpraApplicationSupervisor)
     supervisor.operator_attachment = None

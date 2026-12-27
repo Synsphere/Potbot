@@ -1,0 +1,55 @@
+{
+  "scope": "Development-only matched medium bounded Python debugging, compare a contract-oriented adapter on the previously exposed 12 screen cases. No holdout dispatched and no qualification.",
+  "model": "qwen3.5:4b-q4_K_M",
+  "artifact": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "screen": {
+    "scored": 12,
+    "passed": 8
+  },
+  "prior_matched_screen": {
+    "scored": 12,
+    "passed": 11
+  },
+  "no_qualification": true,
+  "cpu_zero_vram_verified": true,
+  "original_110_holdout_not_dispatched": true,
+  "source_manifest_gzip_sha256": "c0a610a17bac6e901a4bff0bd844a33a68ac710ddff22cc91662373919a26cbc",
+  "audit_sha256": "f7bce5abd673c62c5f288adacc84a39e30e2bc67ea3315a9de72a102d52a4cf1",
+  "files": {
+    "manifest.json": {
+      "raw_sha256": "8cb3339ae82b070766bcac65fcac73c9c6d82a4c18bc6ff98d8824b8fa8b6e7b",
+      "gzip_sha256": "44e709ea0953a6a02a6fc6153838d3e89392886bbc6c4c45a87eac2e33fb53f5",
+      "bytes": 14194
+    },
+    "manifest.sha256": {
+      "raw_sha256": "a8b8f2c634b8a8a87258e51181658615e2dda2e9b55b76f8c9df42edec5fc5a5",
+      "gzip_sha256": "efb3e6e811523125511367abff93040d59fa666def7c9bd1f5b71de911cc07a8",
+      "bytes": 64
+    },
+    "controller.py": {
+      "raw_sha256": "aa768282bc4db38e376cd5fefcd8b6425173ae9ec71c09dcff9d4d9b866dc20d",
+      "gzip_sha256": "e6ff86a0e654042ce9c365334b0255724dd4ecf40c76fff099fac33222f6776e",
+      "bytes": 5239
+    },
+    "journal.jsonl": {
+      "raw_sha256": "d9c67c4c3610329ce8bfab4e61fe955ff0a826e69fd683c97c8a64fdfee84704",
+      "gzip_sha256": "d0eae65a39c01a35e4093f3c38ca107baf6adce7e5bf1c5766aeccdaa6958256",
+      "bytes": 5080
+    },
+    "report.json": {
+      "raw_sha256": "759be9c1ff6aa4fcff61d19aa7a72e5b1bab585733c7eb037b7b25e04f2654ca",
+      "gzip_sha256": "5a8257a2cd20c851f938aa2f9c01ee3e8fdcfb2de8cbfdf701665563b86a0c3d",
+      "bytes": 342
+    },
+    "controller.stdout.log": {
+      "raw_sha256": "60aaeaf3cf728fc70b6b818b2a3ba96304cf38a8469edb01400c2f93f0d02f80",
+      "gzip_sha256": "12bd33238757ffc10b87b190d1dfdfe949cbe838433a7ee76bc32a16d0af466f",
+      "bytes": 464
+    },
+    "controller.stderr.log": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gzip_sha256": "46b50c321b39e89a491b6727a01628c34245605a30beb3e7414c5e01cff90e6e",
+      "bytes": 0
+    }
+  }
+}

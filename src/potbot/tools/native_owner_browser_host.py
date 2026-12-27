@@ -13,7 +13,6 @@ import os
 import secrets
 import select
 import subprocess
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -27,6 +26,7 @@ from potbot.tools.native_owner_browser import (
     native_browser_argv,
     network_namespace_identity,
 )
+from potbot.tools.temporary import allocate_private_posix_directory
 
 _READY = b'{"phase":"native_browser_process_started"}\n'
 _MAX_RECEIPT = 512
@@ -42,7 +42,9 @@ class NativeOwnerConnectGateway(BrowserConnectGateway):
         self._launch_lock = threading.Lock()
         self._issued = False
         self._closed = False
-        self.directory = Path(tempfile.mkdtemp(prefix="potbot-native-owner-", dir="/tmp"))
+        self.directory = allocate_private_posix_directory(
+            Path("/tmp"), prefix="potbot-native-owner-"
+        )
         try:
             super().__init__(
                 self.directory / "connect.sock",

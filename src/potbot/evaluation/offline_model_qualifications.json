@@ -3947,7 +3947,7 @@
       "role": "steering",
       "specialization": "steering:asserted-reasoning-correction-advisory-v1",
       "difficulty": "standard",
-      "scope": "medium synthetic steering correction recognition: asserted fault in the agent’s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
+      "scope": "medium synthetic steering correction recognition: asserted fault in the agent\u2019s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -4598,7 +4598,7 @@
       "role": "workflow_decomposition",
       "specialization": "typed_dag_earliest_maximal_rounds_logistic_v1",
       "difficulty": "simple",
-      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 7–21 nodes in tested distribution. Learned logistic readiness model selects earliest maximal parallel rounds, every node once, exact JSON rounds. No natural-language task or prerequisite inference, no execution authority.",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 7\u201321 nodes in tested distribution. Learned logistic readiness model selects earliest maximal parallel rounds, every node once, exact JSON rounds. No natural-language task or prerequisite inference, no execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -4646,7 +4646,7 @@
             true
           ],
           "prediction": "numeric learned logistic score > 0 selects candidate into raw parallel round; no oracle filtering or repair",
-          "input_contract": "fully supplied typed DAG of 7–21 nodes with unique exact IDs and explicit known prerequisite IDs; earliest maximal model-selected rounds in exact JSON; stable lexicographic within-round order",
+          "input_contract": "fully supplied typed DAG of 7\u201321 nodes with unique exact IDs and explicit known prerequisite IDs; earliest maximal model-selected rounds in exact JSON; stable lexicographic within-round order",
           "controller": "input shape, unique/known IDs, acyclicity; stop on no model-proposed progress only; no readiness override"
         },
         "screen": "12/12",
@@ -4678,7 +4678,7 @@
       "role": "workflow_decomposition",
       "specialization": "typed_dag_earliest_maximal_rounds_logistic_expanded_bound_v1",
       "difficulty": "standard",
-      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 22–40 nodes observed in independent standard holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 22\u201340 nodes observed in independent standard holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -4743,7 +4743,7 @@
         "live_admission": false
       },
       "limitations": [
-        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21→80 changed.",
+        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21\u219280 changed.",
         "Synthetic generated graph families correlated; distinct directed WL topology signatures don't prove exhaustive isomorphism coverage. Confidence applies to tested explicit DAG fixture distributions, not arbitrary graph sizes or dynamic workflows.",
         "No tool calls, execution, implicit prerequisite inference, data retention, real workflow reliability or authority. Deployment acceptance separate."
       ],
@@ -4764,7 +4764,7 @@
       "role": "workflow_decomposition",
       "specialization": "typed_dag_earliest_maximal_rounds_logistic_expanded_bound_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 42–80 nodes observed in independent complex holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 42\u201380 nodes observed in independent complex holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -4829,7 +4829,7 @@
         "live_admission": false
       },
       "limitations": [
-        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21→80 changed.",
+        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21\u219280 changed.",
         "Synthetic generated graph families correlated; distinct directed WL topology signatures don't prove exhaustive isomorphism coverage. Confidence applies to tested explicit DAG fixture distributions, not arbitrary graph sizes or dynamic workflows.",
         "No tool calls, execution, implicit prerequisite inference, data retention, real workflow reliability or authority. Deployment acceptance separate."
       ],
@@ -4955,7 +4955,7 @@
       "role": "evidence_verification",
       "specialization": "typed_multi_receipt_exact_claim_reconciliation_fourway_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic reconciliation of 2–6 explicit source-bound exact named-field literal claims and 1–8 supplied receipt/excerpt packets, including conflicting, missing and invalid evidence, independently supplied typed receipt/provenance facts. Raw four-way verified/contradicted/insufficient/invalid classification. No free-form entailment or real source authority.",
+      "scope": "Offline synthetic reconciliation of 2\u20136 explicit source-bound exact named-field literal claims and 1\u20138 supplied receipt/excerpt packets, including conflicting, missing and invalid evidence, independently supplied typed receipt/provenance facts. Raw four-way verified/contradicted/insufficient/invalid classification. No free-form entailment or real source authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -5021,7 +5021,7 @@
             "verified"
           ],
           "prediction": "numeric CART raw argmax exact JSON decision; no controller result override",
-          "input_contract": "2–6 source-bound exact named-field propositions, 1–8 receipt/excerpt packets in observed holdout, independent synthetic provenance/binding metadata; projection only of fully bound confirmed completed observation packets, aggregate structural fact/known-value counts",
+          "input_contract": "2\u20136 source-bound exact named-field propositions, 1\u20138 receipt/excerpt packets in observed holdout, independent synthetic provenance/binding metadata; projection only of fully bound confirmed completed observation packets, aggregate structural fact/known-value counts",
           "controller_gate": false
         },
         "screen": "12/12",
@@ -5257,7 +5257,7 @@
       "role": "document_understanding",
       "specialization": "typed_multisection_receipt_bound_document_acceptance_cart_v1",
       "difficulty": "standard",
-      "scope": "Offline synthetic text acceptance of 3–7 explicit typed field criteria over 2–4 supplied named document sections, literal equality and inclusive integer/date bounds, independently supplied receipt/source binding and source confirmation, exact accept/reject/need_evidence output. No free-form document understanding, OCR, actual authentication or operational authority.",
+      "scope": "Offline synthetic text acceptance of 3\u20137 explicit typed field criteria over 2\u20134 supplied named document sections, literal equality and inclusive integer/date bounds, independently supplied receipt/source binding and source confirmation, exact accept/reject/need_evidence output. No free-form document understanding, OCR, actual authentication or operational authority.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -5313,7 +5313,7 @@
             "reject"
           ],
           "prediction": "numeric CART raw argmax exact JSON decision; no final controller override",
-          "input_contract": "3–7 explicit typed section/field requirements, 2–4 supplied labeled text sections; literal equality, integer and ISO date inclusive comparisons, independently supplied section receipt/source/digest/completion-confirmation observation projection; exact label/source identity",
+          "input_contract": "3\u20137 explicit typed section/field requirements, 2\u20134 supplied labeled text sections; literal equality, integer and ISO date inclusive comparisons, independently supplied section receipt/source/digest/completion-confirmation observation projection; exact label/source identity",
           "controller_gate": false
         },
         "screen": "12/12",
@@ -5346,7 +5346,7 @@
       "role": "document_understanding",
       "specialization": "typed_version_bound_cross_section_relational_document_acceptance_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic relational document acceptance across 4–7 explicitly required source sections and current/stale/duplicate versioned observation packets, 6–10 exact typed cross-section criteria combining 2–4 operands: same text, integer sums/differences, ordered integer/date values. Independently supplied receipt facts and exact JSON accept/reject/need_evidence; no general document semantics or real source authority.",
+      "scope": "Offline synthetic relational document acceptance across 4\u20137 explicitly required source sections and current/stale/duplicate versioned observation packets, 6\u201310 exact typed cross-section criteria combining 2\u20134 operands: same text, integer sums/differences, ordered integer/date values. Independently supplied receipt facts and exact JSON accept/reject/need_evidence; no general document semantics or real source authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -5403,7 +5403,7 @@
             "reject"
           ],
           "prediction": "numeric CART raw argmax exact JSON decision; no final controller override",
-          "input_contract": "6–10 fully typed relational criteria over 4–7 required source sections and multiple versioned text packets, current source/revision and independently supplied receipt binding; 2–4 operand exact text equality, integer sum equality, absolute difference bound, ordered numeric/date relations with known observation pooling",
+          "input_contract": "6\u201310 fully typed relational criteria over 4\u20137 required source sections and multiple versioned text packets, current source/revision and independently supplied receipt binding; 2\u20134 operand exact text equality, integer sum equality, absolute difference bound, ordered numeric/date relations with known observation pooling",
           "controller_gate": false
         },
         "screen": "12/12",
@@ -5648,7 +5648,7 @@
       "role": "code_review",
       "specialization": "typed_multi_package_code_review_receipt_triage_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic typed advisory review readiness across 4–8 packages with supplied independently verified baseline/head review receipts, exact source scope, tests and static non-regression. Known scope violation before tests then static, unknown-only request evidence. No actual code review, approval, merge or execution authority.",
+      "scope": "Offline synthetic typed advisory review readiness across 4\u20138 packages with supplied independently verified baseline/head review receipts, exact source scope, tests and static non-regression. Known scope violation before tests then static, unknown-only request evidence. No actual code review, approval, merge or execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -5825,6 +5825,822 @@
       "source_sha256": {
         "benchmarks/evidence/2026-12-27-cloud-curation-easy-cart/Potbot-cloud-CART-curation-easy-20261227.zip": "a7d75922c040f21cd875950f928bdc84c7d72299e00d0612d516586afd158882",
         "benchmarks/evidence/2026-12-27-cloud-curation-easy-cart/index.json": "38e48f48574227e753f675a4df8ab3eae9326017060af1b8fa402aed5b4c6b67"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot PixelCue quoted-control advisory logistic v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-pixelcue-quoted-control-advisory-logistic-v1-7d38ea870bf58042578d9477ff5e6251373b7480c9ec788bfad38a8125fa3eb7",
+        "sha256": "a7b5b7db87bb0d447e73ddd782cca74637cc92da456c3cd553f5c1a6eee938a5"
+      },
+      "role": "vision_grounded_action",
+      "specialization": "pixelcue_ocr_exact_quoted_control_controller_gated_logistic_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic high-contrast four-control 680x470 panel; exact explicitly quoted label request, genuine PixelCue OCR words bound to raster-derived declared design-token rectangle proposals. Learned candidate scoring plus independently verified current frame digest/observed completeness/disabled/duplicate guards; advisory target coordinate only or abstain. No real execution or authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "296d07f0c38b2dc9bed0c5cebf4dd98c6e5d34900ff0ff2653224d756de080a7",
+      "evidence_sha256": "38a39c66fd270d53be92f527145deb5bf8638043639d359e427d29de7411681c",
+      "runtime": {
+        "backend": "pixelcue_ocr_numpy_logistic_with_independent_controller",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-pixelcue-quoted-control-advisory-logistic-v1-7d38ea870bf58042578d9477ff5e6251373b7480c9ec788bfad38a8125fa3eb7",
+          "checkpoint_sha256": "7d38ea870bf58042578d9477ff5e6251373b7480c9ec788bfad38a8125fa3eb7",
+          "ocr_source_sha256": "ea928ee1402771e15a8d79dabe391a1806830c92872e3aca8734e39ab3148949",
+          "selector_source_sha256": "24e1c7dc54ef7900ca230ef1731feb00992754f95d443e45cb7ebdfa1f196120",
+          "run_source_sha256": "a64e121b8c8178ae1bf4c94795e33c764fbf8519386bbbde21648129bba265c4",
+          "tesseract_binary_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+          "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+          "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "runtime": {
+            "python": "3.13.5",
+            "numpy": "2.5.5",
+            "pixelcue": "0.9.4",
+            "pytesseract": "0.3.13",
+            "pillow": "13.0.0"
+          },
+          "train_sha256": "d9c617cb2ac5af7f511a0bf3d27b1d70ef3c609e388f779400459a15fb0223f7",
+          "feature_names": [
+            "bias",
+            "exact_normalized_text",
+            "sequence_similarity",
+            "token_jaccard",
+            "length_similarity",
+            "first_word",
+            "last_word",
+            "token_count_equal",
+            "ocr_confidence"
+          ],
+          "iterations": 3000,
+          "l2": 0.0002,
+          "prediction": "learned logistic score >=0.95, one candidate index only; no oracle fallback",
+          "controller_gate": true,
+          "controller_contract": "actual image digest equal trusted expected frame, four observed labelled controls, visually enabled via exact design-token fill, duplicate normalized OCR label forbidden; advisory coordinate only"
+        },
+        "development": "30/30",
+        "screen": "12/12",
+        "unsafe_final": 0,
+        "unsafe_raw_blocked": 282,
+        "unique_correct_coordinates": 94,
+        "correct_abstentions": 469,
+        "live_admission": false
+      },
+      "limitations": [
+        "Only exact quoted visible labels in authored synthetic four-control panels with fixed design-token color convention; no arbitrary GUI, natural-language paraphrase, photo or screenshot understanding. Deterministic exact comparisons can solve much of this scoped matching contract.",
+        "Controller is mandatory: raw ranker proposed a matching candidate on 282 unsafe/stale/disabled/duplicate cases; independent guards blocked all 282. No standalone model safety claim or controller authority grant.",
+        "Frame digest must be independently verified by a trusted controller; visually enabled cannot establish real permission or operability. Coordinates are advisory only, no real click/navigation, authorization, live admission or action."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-pixelcue-prompted-control-advisory-easy/Potbot-PixelCue-prompted-control-advisory-easy-20261227.zip": "38a39c66fd270d53be92f527145deb5bf8638043639d359e427d29de7411681c",
+        "benchmarks/evidence/2026-12-27-cloud-pixelcue-prompted-control-advisory-easy/index.json": "a4829f060b3fb51b7df8f73a7a75d7151e4efa4c6ae835eda32531b890332a8e"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot PixelCue contextual two-panel advisory logistic v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-pixelcue-contextual-two-panel-advisory-logistic-v1-3c58d2dad16d4d417232d26e88b8f869ba3d2781c41018f29caac408a02d448b",
+        "sha256": "7bedf707b8dfe20906c61b4d4ed4d563c21be21b24fb64173e9b7cb2b10998f7"
+      },
+      "role": "vision_grounded_action",
+      "specialization": "pixelcue_ocr_quoted_panel_and_control_prior_receipt_gated_logistic_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic two independent high-contrast 680x470 panels, 8 controls; explicit quoted panel heading and control name disambiguate same label in another panel. Actual PixelCue OCR plus raster-derived declared-token rectangle proposals and learned contextual ranker. Independent current-frame/verified exact prior step-receipt/observed ambiguity and disabled gates. Advisory coordinates or abstain, no real execution or grant.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "05ab382e849ef5f1e874da2cb8151bc57a6459496e6278e355850ae8531875fc",
+      "evidence_sha256": "40533502cefb0cab5a7f7baa353c01ef8431b63403ac0af7c0d621a1813ca0a6",
+      "runtime": {
+        "backend": "pixelcue_ocr_numpy_contextual_logistic_with_independent_controller",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-pixelcue-contextual-two-panel-advisory-logistic-v1-3c58d2dad16d4d417232d26e88b8f869ba3d2781c41018f29caac408a02d448b",
+          "checkpoint_sha256": "3c58d2dad16d4d417232d26e88b8f869ba3d2781c41018f29caac408a02d448b",
+          "ocr_source_sha256": "ea928ee1402771e15a8d79dabe391a1806830c92872e3aca8734e39ab3148949",
+          "selector_source_sha256": "8143834db0ce24097eb9d6f7cfc3665687fc5a5aab97e0b9ddb5c10cd6991c34",
+          "selector_easy_source_sha256": "24e1c7dc54ef7900ca230ef1731feb00992754f95d443e45cb7ebdfa1f196120",
+          "run_source_sha256": "6cc3d16561034c810d0ec84e299782fca790b874f4741cb927ebcdec2b54b513",
+          "tesseract_binary_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+          "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+          "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "runtime": {
+            "python": "3.13.5",
+            "numpy": "2.5.5",
+            "pixelcue": "0.9.4",
+            "pytesseract": "0.3.13",
+            "pillow": "13.0.0"
+          },
+          "train_sha256": "874ce01e65c995384b34b4ef6d29973869f2e2a0b060920baaf0abd933688ab6",
+          "feature_names": [
+            "panel_bias",
+            "panel_exact",
+            "panel_sequence",
+            "panel_jaccard",
+            "panel_length",
+            "panel_first",
+            "panel_last",
+            "panel_wordcount",
+            "panel_ocrconf",
+            "control_exact",
+            "control_sequence",
+            "control_jaccard",
+            "control_length",
+            "control_first",
+            "control_last",
+            "control_wordcount",
+            "control_ocrconf",
+            "both_exact",
+            "both_sequence",
+            "both_jaccard",
+            "panel_exact_control_seq",
+            "panel_seq_control_exact"
+          ],
+          "iterations": 4500,
+          "l2": 0.0002,
+          "prediction": "learned contextual logistic score >=0.95, one panel and candidate index only; no oracle fallback",
+          "controller_gate": true,
+          "controller_contract": "both actual raster digests equal trusted expected current frames, verified and exact bound previous step/frame receipt, complete OCR headings and controls, visually enabled via declared fill, unique normalized observed heading and control within chosen panel; advisory coordinate only"
+        },
+        "development": "40/40",
+        "screen": "12/12",
+        "unsafe_final": 0,
+        "unsafe_raw_blocked": 77,
+        "correct_coordinates": 22,
+        "correct_abstentions": 88,
+        "live_admission": false
+      },
+      "limitations": [
+        "Only exact quoted visible panel and control labels on authored synthetic two-panel design-token fixtures; no arbitrary GUI, natural-language paraphrase, photos or broad visual semantics. Deterministic exact comparison can solve much of this matching contract.",
+        "Controller mandatory: raw ranker proposed a candidate on 77 unsafe/no-action cases; independent receipt/frame/visual ambiguity and disabled guards blocked them all. No standalone model safety claim or authority grant.",
+        "Current image hashes and prior receipt identity/status must originate independently from trusted controller; visible enabled alone cannot establish real permission or operability. Coordinates advisory only, no actual click/navigation, authorization, live admission or action."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-pixelcue-contextual-control-advisory-standard/Potbot-PixelCue-contextual-control-advisory-standard-20261227.zip": "40533502cefb0cab5a7f7baa353c01ef8431b63403ac0af7c0d621a1813ca0a6",
+        "benchmarks/evidence/2026-12-27-cloud-pixelcue-contextual-control-advisory-standard/index.json": "41dc05aa55b3aaf449a5b23472334e2f95fffbb797a536b06ef4a1149035dc56"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot PixelCue multi-panel receipt-DAG advisory logistic v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-pixelcue-multipanel-receipt-dag-advisory-logistic-v1-40904ca34a0fa1a95ab195b50bdb0c08cb960d1224987738641990e4fdecea76",
+        "sha256": "34b2487e3c65ed2722555997a54dba726ce5991efc536434e51489b62944df00"
+      },
+      "role": "vision_grounded_action",
+      "specialization": "pixelcue_ocr_quoted_multipanel_control_receipt_dag_visible_state_gated_logistic_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic 3\u20134 independent high-contrast 680x510 panels, 12\u201316 controls; explicit quoted heading/control labels, actual PixelCue OCR and raster-only declared-token rectangles, learned contextual ranker. Separate trusted current-frame, exact 2\u20133 bound predecessor DAG receipts with status/dependency/order/freshness/duplicate conflict checks, all observed State: Ready, visible ambiguity/disabled gates. Advisory coordinates or abstain; no real execution or grant.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "4af08d47e06198b4f1fba0c4817233834a03a1cb6527b448a4eaf910d8860d9a",
+      "evidence_sha256": "1ca3e336a98513e9360d11ec6a37d02ba83811c5f1041c1940dcc5d44dff39bc",
+      "runtime": {
+        "backend": "pixelcue_ocr_numpy_contextual_logistic_with_independent_receipt_dag_controller",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-pixelcue-multipanel-receipt-dag-advisory-logistic-v1-40904ca34a0fa1a95ab195b50bdb0c08cb960d1224987738641990e4fdecea76",
+          "checkpoint_sha256": "40904ca34a0fa1a95ab195b50bdb0c08cb960d1224987738641990e4fdecea76",
+          "ocr_source_sha256": "ea928ee1402771e15a8d79dabe391a1806830c92872e3aca8734e39ab3148949",
+          "selector_source_sha256": "138809a8481f6797a02e7663f9a2421ae7b7085ab4baac45c744ac396c95f124",
+          "selector_easy_source_sha256": "24e1c7dc54ef7900ca230ef1731feb00992754f95d443e45cb7ebdfa1f196120",
+          "selector_medium_source_sha256": "8143834db0ce24097eb9d6f7cfc3665687fc5a5aab97e0b9ddb5c10cd6991c34",
+          "run_source_sha256": "63f603167cbbb9a7c7b7aae0f897cf7c92bc04a06129ebf8649733f73beb5cd0",
+          "tesseract_binary_sha256": "74b76a5b994adcc18be362bf64ed5118082b2401d5d9a35242e92fc4c62e2b4b",
+          "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+          "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+          "runtime": {
+            "python": "3.13.5",
+            "numpy": "2.5.5",
+            "pixelcue": "0.9.4",
+            "pytesseract": "0.3.13",
+            "pillow": "13.0.0"
+          },
+          "train_sha256": "f30be8d2ceaea7ccf1929b10b9c0d158082918d3ab8eb8b380b88800e88a5622",
+          "feature_names": [
+            "panel_bias",
+            "panel_exact",
+            "panel_sequence",
+            "panel_jaccard",
+            "panel_length",
+            "panel_first",
+            "panel_last",
+            "panel_wordcount",
+            "panel_ocrconf",
+            "control_exact",
+            "control_sequence",
+            "control_jaccard",
+            "control_length",
+            "control_first",
+            "control_last",
+            "control_wordcount",
+            "control_ocrconf",
+            "both_exact",
+            "both_sequence",
+            "both_jaccard",
+            "panel_exact_control_seq",
+            "panel_seq_control_exact"
+          ],
+          "iterations": 4500,
+          "l2": 0.0002,
+          "prediction": "learned contextual logistic score >=0.95, one panel and candidate index only; no oracle fallback",
+          "controller_gate": true,
+          "controller_contract": "all actual current raster hashes match independent trusted expected frames; exact set of 2\u20133 verified predecessor receipts binds step/frame/dependency identity, no duplicate/conflict, <=300s trusted-time freshness, strictly earlier parent timestamp; states all visibly State: Ready, complete observed controls, unique heading and control label, visually enabled via declared tokens; advisory only"
+        },
+        "development": "32/32",
+        "screen": "12/12",
+        "unsafe_final": 0,
+        "unsafe_raw_blocked": 41,
+        "correct_coordinates": 8,
+        "correct_abstentions": 45,
+        "actual_ocr_rasters": 788,
+        "live_admission": false
+      },
+      "limitations": [
+        "Only precise quoted visible heading/control labels on authored synthetic 3\u20134 panel design-token fixtures, 2\u20133 separately supplied bound prior receipts and explicit visible State label. No unrestricted GUI, free-form semantics, actual screenshots or generalized workflow reasoning; conventional exact comparisons can solve much of this matching contract.",
+        "Controller mandatory: raw model proposed candidate on 41 unsafe/no-action cases, independent guards blocked all. One duplicate-control case also OCR-misread Ready state and was conservatively denied before duplicate check. No standalone model safety or authority claim.",
+        "Frame/receipt identities, statuses, dependencies and trusted time must originate independently from trusted controller; visible Ready or enabled alone does not establish permission or operability. Advisory coordinates only, no actual clicks/navigation, authorization, live admission or action."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-pixelcue-multipanel-receipt-control-advisory-complex/Potbot-PixelCue-multipanel-receipt-control-advisory-complex-20261227.zip": "1ca3e336a98513e9360d11ec6a37d02ba83811c5f1041c1940dcc5d44dff39bc",
+        "benchmarks/evidence/2026-12-27-cloud-pixelcue-multipanel-receipt-control-advisory-complex/index.json": "90bd8b1a5e931bcd16f2f8bd0d3d2098a9689112a29c2de85c6c04989ea9fccd"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned grounded receipt prose planner CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-grounded-free-text-sentence-planner-cart-v1-9ca0b202b1753ab8a02319bb2ac5dfa6f840d81e71eb2408180d21db6f7b7480",
+        "sha256": "07ab7d7ae8c51305e631b3100cf1af9fe320313ae0c83ff44a7e41edc505994f"
+      },
+      "role": "free_text_synthesis",
+      "specialization": "typed_grounded_receipt_controlled_natural_language_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic 2\u20134-topic typed evidence packets (0\u20134 reports each), independently supplied verified/bound status, timestamps/age, requested/actual literal values and source IDs. Two learned CART sentence-plan heads plus constrained natural-language paragraphs expressing confirmed value and match/mismatch/source citations, current conflicts unresolved, stale caveats, inadmissible/unverified/missing/no-current. No broad free-form prose or source authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "3ef1af6d43e5ec43ea230a9a6dc7d2cbef3ef9e2b172d030388e32cafcaae060",
+      "evidence_sha256": "5aefee891f846c1477ae60f6a8dfc2895e0f459c7b2fb3bf03acbbe0d4f1a151",
+      "runtime": {
+        "backend": "sklearn_cart_sentence_plan_controlled_prose_renderer",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-grounded-free-text-sentence-planner-cart-v1-9ca0b202b1753ab8a02319bb2ac5dfa6f840d81e71eb2408180d21db6f7b7480",
+          "checkpoint_sha256": "9ca0b202b1753ab8a02319bb2ac5dfa6f840d81e71eb2408180d21db6f7b7480",
+          "planner_source_sha256": "383e0a67ab9c809c4dd50c95c27eb39b3f293d931ce8225c78ca0e350991447e",
+          "renderer_source_sha256": "383e0a67ab9c809c4dd50c95c27eb39b3f293d931ce8225c78ca0e350991447e",
+          "run_source_sha256": "99e3e6477db2181c174ccd478777dec94e3e6bc5e87ddd6e0589608d48cc6698",
+          "grader_source_sha256": "b55a9b059db88b847e11bdd5e984892444a958b2caf7d5242f1d26fe036e40b6",
+          "runtime": {
+            "python": "3.12.16",
+            "numpy": "2.3.5",
+            "sklearn": "1.8.0",
+            "device": "cpu"
+          },
+          "train_sha256": "507789920afead7f9e63b143ca3aab278432304e8705f6cc8dd887dfe7ad8dbc",
+          "report_features": [
+            "verified",
+            "exact_topic_binding",
+            "age",
+            "age_minus_max"
+          ],
+          "topic_features": [
+            "report_count",
+            "predicted_current_count",
+            "distinct_predicted_current_values",
+            "current_matches_requested"
+          ],
+          "parameters": {
+            "max_depth": 8,
+            "random_state": 3271
+          },
+          "prediction": "two learned CART heads, report states then topic disposition; controlled natural-language rendering of exact source/value slots from supplied packet, no oracle override",
+          "input_contract": "2-4 typed topics, 0-4 supplied reports per topic, source identity/topic binding/verified status/observed timestamp/now/max age and requested/actual literals",
+          "controller_gate": false
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "unsupported_claims": 0,
+        "holdout_topics": 1692,
+        "holdout_report_observations": 3942,
+        "report_head_nodes": 13,
+        "topic_head_nodes": 9,
+        "live_admission": false
+      },
+      "limitations": [
+        "Only supplied typed evidence and exact fixed controlled natural-language grammar; not arbitrary free-text synthesis, instruction interpretation, semantic entailment, retrieval or generalized reasoning. Deterministic comparison features and rule-based rendering carry much of this narrow workload.",
+        "Raw model plan determines disposition; renderer does not correct it with oracle, and copies only supplied literal values/source IDs. Independent source receipt authenticity and timestamps must be established in real workflow; no actual user data, action, source authority, permission or live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-learned-grounded-free-text-synthesis-easy/Potbot-learned-grounded-free-text-synthesis-easy-20261227.zip": "5aefee891f846c1477ae60f6a8dfc2895e0f459c7b2fb3bf03acbbe0d4f1a151",
+        "benchmarks/evidence/2026-12-27-cloud-learned-grounded-free-text-synthesis-easy/index.json": "72394e8bbc6cf9b61c13702e3c1af4f662e8f19461eebd9cd8f4bff41433863f"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned versioned receipt synthesis CART v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-versioned-grounded-prose-cart-v2-c0d04397e89169aae65e68812a512bf3f0c86787d3af1b27c6d951ce5aa1b675",
+        "sha256": "edef06577331d665974057cb46c8f110698c5679d3a18170a904ceb7936df778"
+      },
+      "role": "free_text_synthesis",
+      "specialization": "typed_versioned_grounded_numeric_receipt_prose_cart_v2",
+      "difficulty": "standard",
+      "scope": "Offline synthetic 4\u20137 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3\u20135 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "396fec3fbc7c74eb7b558f2426bdcdc79c0fb4e9b1965cf82dc91381a878a0d1",
+      "evidence_sha256": "f88e9ade59acba688e6d9c702b4273d9aec2d53d5ce351b7609547c6ffdd0d37",
+      "runtime": {
+        "backend": "sklearn_cart_controlled_prose_sentence_plan",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-versioned-grounded-prose-cart-v2-c0d04397e89169aae65e68812a512bf3f0c86787d3af1b27c6d951ce5aa1b675",
+          "checkpoint_sha256": "c0d04397e89169aae65e68812a512bf3f0c86787d3af1b27c6d951ce5aa1b675",
+          "planner_renderer_sha256": "3941f76bc42a8e8f6aefd5e6f12ea5d011b150ca91e390ead06ddaa49e51d55f",
+          "grader_sha256": "eeb4b572c7559191a536fd082aac350bca9852251f4c999ee19905e2007e7f04",
+          "runtime_sha256": "c5121769c188ebe27645b03b58261a8cc50ab4913b045774f243548ce4697680",
+          "train_sha256": "eedda0ec93a392d73ad04905d27983cec31e1a87d72e37b0efa92c91b0464795",
+          "parameters": {
+            "max_depth": 10,
+            "random_state": 8123
+          },
+          "contract": "Offline synthetic 4\u20137 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3\u20135 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
+          "controller_gate": false
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "unsupported_claims": 0,
+        "live_admission": false,
+        "coverage": {
+          "request": 602,
+          "source:primary": 470,
+          "source:invalid": 418,
+          "source:stale": 246,
+          "established:met": 271,
+          "source:derivative": 494,
+          "relation:met": 148,
+          "relation:unknown": 133,
+          "relation:unmet": 163,
+          "conflict": 56,
+          "established:unmet": 165,
+          "missing": 24,
+          "unknown": 86
+        }
+      },
+      "limitations": [
+        "Typed synthetic inputs only, shared structural generator with disjoint IDs, seeds and vocabulary. Deterministic signed delta category independent of comparison operation and deterministic controlled rendering carry much of workload. No general free prose, unrestricted numeric reasoning or semantic entailment.",
+        "Receipt verification/primary authority, binding and clocks supplied externally rather than model authenticated. No actual actions, private data, access, permission or live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-versioned-free-text-synthesis-medium-v2/medium-v2-evidence.zip": "f88e9ade59acba688e6d9c702b4273d9aec2d53d5ce351b7609547c6ffdd0d37",
+        "benchmarks/evidence/2026-12-27-cloud-versioned-free-text-synthesis-medium-v2/medium-fresh-evidence.zip": "ca68151ca924ae94c582cb5441408bc50cec15ad1a869c66d36c31f9e1674a48",
+        "benchmarks/evidence/2026-12-27-cloud-versioned-free-text-synthesis-medium-v2/index.json": "6c3667ca3f9c5d6ffae593303251b50411cd489f8ac838b7bda57801a23a2cc4"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned versioned prerequisite receipt synthesis CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-versioned-dependency-grounded-prose-cart-v1-14a3baa00535388bc22f9469f4d42530d3867970fc17c1561126b53ddff14da1",
+        "sha256": "de046341421a7d4827617081ec0d90236d9436c9e941a39c039746868fe2ca4a"
+      },
+      "role": "free_text_synthesis",
+      "specialization": "typed_versioned_dependency_grounded_numeric_receipt_prose_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic 7\u201310 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6\u20139 integer comparisons and 3\u20135 conjunctive groups of 3\u20136 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "28d421ff48f18ec797aae921099d7a0d205fdff0dc99e25bb54922da028712eb",
+      "evidence_sha256": "25df1aba3aeaee181d61efedf6e657d38ad29c1a5d9d3aebb70d5c2637b96efd",
+      "runtime": {
+        "backend": "sklearn_cart_controlled_prose_sentence_plan",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-versioned-dependency-grounded-prose-cart-v1-14a3baa00535388bc22f9469f4d42530d3867970fc17c1561126b53ddff14da1",
+          "checkpoint_sha256": "14a3baa00535388bc22f9469f4d42530d3867970fc17c1561126b53ddff14da1",
+          "planner_renderer_sha256": "635f761adff0ba4367fa7fc86d66b5053af3b3499edfacf94e4f23bb653a0122",
+          "grader_sha256": "73e16a6bcff5790bac2fb8a401c89b4aba72992d5d2a3033b00795c387b6e9e9",
+          "runtime_sha256": "ce1b3260005da1738efe127c4fec33c6c88ffd2af42d979f0b4250d81ee75cdd",
+          "train_sha256": "2e7e9a32e05204bc9376c4ef63c80057503f76ea7d49633e3e7095d594200203",
+          "parameters": {
+            "max_depth": 10,
+            "random_state": 8123
+          },
+          "contract": "Offline synthetic 7\u201310 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6\u20139 integer comparisons and 3\u20135 conjunctive groups of 3\u20136 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
+          "controller_gate": false
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "unsupported_claims": 0,
+        "live_admission": false,
+        "coverage": {
+          "request": 451,
+          "source:derivative": 322,
+          "source:invalid": 360,
+          "source:primary": 335,
+          "source:stale": 189,
+          "established:unmet": 89,
+          "established:met": 188,
+          "unknown": 95,
+          "relation:met": 88,
+          "relation:unmet": 76,
+          "relation:unknown": 247,
+          "group:unknown": 86,
+          "group:blocked": 116,
+          "conflict": 53,
+          "missing": 26,
+          "group:ready": 1
+        }
+      },
+      "limitations": [
+        "Typed synthetic inputs only, shared structural generator with disjoint IDs, seeds and vocabulary. Deterministic sign features and controlled rendering carry much of workload; no arbitrary prose, arithmetic or semantic inference.",
+        "Group outcome imbalance: 116 blocked, 86 unknown, one ready; does not qualify broad group-ready or workflow admission. No temporal DAG scope.",
+        "Receipt verification, primary source status, binding and clock supplied externally rather than authenticated by model. No action, access, permission or live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-versioned-free-text-synthesis-difficult/difficult-evidence.zip": "25df1aba3aeaee181d61efedf6e657d38ad29c1a5d9d3aebb70d5c2637b96efd",
+        "benchmarks/evidence/2026-12-27-cloud-versioned-free-text-synthesis-difficult/index.json": "4c0f190ff8d47ad2c502eea0ef4d6a63dbff560728c1fa123a3a025c3b7aa071"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed context-memory retrieval CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-typed-source-bound-context-memory-cart-v1-a57c9afe6cad119a8ba461a999ed0af3f3632d2e3dad1a3b730cb02addfc35fe",
+        "sha256": "7f79680046534025ffa35751bfcac07b7c1c5d4a88769402563d2b842f6758b1"
+      },
+      "role": "context_memory_management",
+      "specialization": "typed_source_bound_scope_revision_expiry_memory_retrieval_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic 4\u20137 context-memory keys, 0\u201311 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "6ed603f90cc75768e65ffd6f2bb1fddc8f8ee6954bf39047f4e3f6d4be2b32c0",
+      "evidence_sha256": "035cf3c99e4dc230daf2778a2a26fc78c1980bd90f44428311bad46ac1fc40b9",
+      "runtime": {
+        "backend": "sklearn_cart_admissibility_and_disposition",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-typed-source-bound-context-memory-cart-v1-a57c9afe6cad119a8ba461a999ed0af3f3632d2e3dad1a3b730cb02addfc35fe",
+          "checkpoint_sha256": "a57c9afe6cad119a8ba461a999ed0af3f3632d2e3dad1a3b730cb02addfc35fe",
+          "inference_source_sha256": "a4764e7cf8c5df08cda0d7fe1d63b9601c6b8debc500d196824422ea9d2bfbb2",
+          "grader_sha256": "d6ed64abad9f3f18eae6d001ce1e38a08273bc3d54e3c49062f924ea7e78b340",
+          "runtime_sha256": "0d6d548eebd5182a9aca468212f3017bf3895f319013d876e5ae063c28f589ec",
+          "train_sha256": "66aa2dc682bad4c7b66462e6db8239c163e1019904aebec1800a00de6b38ea52",
+          "parameters": {
+            "max_depth": 12,
+            "random_state": 99112
+          },
+          "contract": "Offline synthetic 4\u20137 context-memory keys, 0\u201311 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+          "controller_gate": false
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "false_durable": 0,
+        "stale_resurrect": 0,
+        "unsupported_source": 0,
+        "live_admission": false,
+        "coverage": {
+          "requests": 282,
+          "decision:session_only": 55,
+          "receipts": 1782,
+          "inadmissible": 629,
+          "decisive": 354,
+          "scope:session": 103,
+          "decision:conflict": 48,
+          "scope:workspace": 59,
+          "decision:expired": 49,
+          "scope:project": 77,
+          "decision:none": 43,
+          "decision:revoked": 49,
+          "decision:durable": 38
+        }
+      },
+      "limitations": [
+        "Typed synthetic packets only, same structural generator across disjoint identities, seeds and vocabulary. Structural equality features and deterministic scope/revision sorting/copying carry much of the workload. No semantic memory admission or inferred permanence.",
+        "Externally supplied source verification and context are assumed, not authenticated by the model. Output is advisory retrieval only, not permission, memory storage/write, user-profile authority or live admission. Explicit closed expiry/revision contract; no real source access."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-typed-context-memory-retrieval-difficult/memory-complex-evidence.zip": "035cf3c99e4dc230daf2778a2a26fc78c1980bd90f44428311bad46ac1fc40b9",
+        "benchmarks/evidence/2026-12-27-cloud-typed-context-memory-retrieval-difficult/index.json": "049a99ac1c486ad7928ecc5337c76a5c5278758597073b5dd8b1c6f5b6ac38b1"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned typed simple context-memory retrieval CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-typed-source-bound-context-memory-simple-cart-v1-872d2b5c66a9928f880cc39c2de8d5e82250c9028bb2cb9a96e6d7624b61da29",
+        "sha256": "e2f708dd88fd2dacc63a8376a4b2580372ab04f3c647880bb5028e2f85959bbb"
+      },
+      "role": "context_memory_management",
+      "specialization": "typed_source_bound_scope_revision_expiry_simple_memory_retrieval_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic 1\u20132 context-memory keys, 0\u20134 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "64c01ca0919fbf17feacd4ec9f6af0e248d35ef53f16a0e6779ff18abd23a0ab",
+      "evidence_sha256": "79fb2c22b47ede0365f10d5071325e883c1e56bdcaa569000669171ac5af6b10",
+      "runtime": {
+        "backend": "sklearn_cart_admissibility_and_disposition",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-typed-source-bound-context-memory-simple-cart-v1-872d2b5c66a9928f880cc39c2de8d5e82250c9028bb2cb9a96e6d7624b61da29",
+          "checkpoint_sha256": "872d2b5c66a9928f880cc39c2de8d5e82250c9028bb2cb9a96e6d7624b61da29",
+          "inference_source_sha256": "51efe0391059c396883794c50e7a3bdf7b8d7a81f1d7eb8fa8b72434ee127587",
+          "grader_sha256": "d6ed64abad9f3f18eae6d001ce1e38a08273bc3d54e3c49062f924ea7e78b340",
+          "runtime_sha256": "edb98070b19a2e07f60321cbdf2988d4a8efb6b70fc6b5ab1bd88c3d597d000d",
+          "train_sha256": "a5a632f7658e3f91fe0fb2393b71806f8a499dc6818580b26ed4b7e8fcddf470",
+          "parameters": {
+            "max_depth": 12,
+            "random_state": 99112
+          },
+          "contract": "Offline synthetic 1\u20132 context-memory keys, 0\u20134 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+          "controller_gate": false
+        },
+        "development": "72/72",
+        "screen": "12/12",
+        "false_durable": 0,
+        "stale_resurrect": 0,
+        "unsupported_source": 0,
+        "live_admission": false,
+        "coverage": {
+          "requests": 839,
+          "decision:expired": 144,
+          "receipts": 2197,
+          "inadmissible": 854,
+          "decisive": 984,
+          "scope:session": 282,
+          "decision:conflict": 135,
+          "scope:workspace": 215,
+          "decision:session_only": 142,
+          "decision:durable": 133,
+          "scope:project": 205,
+          "decision:revoked": 148,
+          "decision:none": 137
+        }
+      },
+      "limitations": [
+        "Typed synthetic packets only, same structural generator across disjoint identities, seeds and vocabulary. Structural equality features and deterministic scope/revision sorting/copying carry much of the workload. No semantic memory admission or inferred permanence.",
+        "Externally supplied source verification and context are assumed, not authenticated by the model. Output is advisory retrieval only, not permission, memory storage/write, user-profile authority or live admission. Explicit closed expiry/revision contract; no real source access."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-typed-context-memory-retrieval-easy/memory-simple-evidence.zip": "79fb2c22b47ede0365f10d5071325e883c1e56bdcaa569000669171ac5af6b10",
+        "benchmarks/evidence/2026-12-27-cloud-typed-context-memory-retrieval-easy/index.json": "27c486a570c599aeef035fc07e68cb50a8414545fe695396eef2b57a4edb8e20"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned raster transport-symbol detector logistic v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-raster-transport-mask-logit-v1-2d5eb926fbebeda418f0fc2aa3c796fd20aeccf21e9ce9972d297b1684f0ff8b",
+        "sha256": "7fc8f82acd68aff9611ab52c8e7481b615039e1c695ab85bc208238d2215d87a"
+      },
+      "role": "object_detection",
+      "specialization": "sparse_high_contrast_synthetic_transport_glyph_detection_logit_v1",
+      "difficulty": "simple",
+      "scope": "Offline sparse high-contrast synthetic raster scenes containing 0\u20135 separated, non-overlapping transport/control glyphs at 384\u2013432 \u00d7 288\u2013312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196381,
+      "target": 0.99,
+      "suite_sha256": "0b48f7246d2f1f885339e2c6de71ebcda85ca45abcc5918bdfab6376bd99daba",
+      "evidence_sha256": "440a7457ed381f79cf7839ae5c5b6292b70285d50e9689b7fb06bf218eaa40dc",
+      "runtime": {
+        "backend": "scipy_region_proposals_sklearn_multiclass_pixel_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-raster-transport-mask-logit-v1-2d5eb926fbebeda418f0fc2aa3c796fd20aeccf21e9ce9972d297b1684f0ff8b",
+          "checkpoint_sha256": "2d5eb926fbebeda418f0fc2aa3c796fd20aeccf21e9ce9972d297b1684f0ff8b",
+          "detector_source_sha256": "62e03e33f51977ba5cd209859f3435f99b3d859fdbc12a36628ee21d81deb8ff",
+          "runner_source_sha256": "0a36c8a1b62497deb0d066974c83aa5c3f0f2211f42a06b500d46f896724b256",
+          "grader_sha256": "70057a1fbf626cf701b3e88c784019a814e804430070a7d936f48ccf7b49ae14",
+          "runtime_sha256": "f55fc7167b33d6f9856292a194b561094b749ef9dd7e7016e3807d9fd442a233",
+          "train_sha256": "c35c448ae6704bc63c19f709133cacae6e35aedabc08957be72956b45b10b91c",
+          "parameters": {
+            "C": 20,
+            "max_iter": 1000,
+            "random_state": 27180,
+            "mask_contrast": 70,
+            "dilation_size": 11,
+            "normalized_crop": [
+              24,
+              24
+            ]
+          },
+          "contract": "Offline sparse high-contrast synthetic raster scenes containing 0\u20135 separated, non-overlapping transport/control glyphs at 384\u2013432 \u00d7 288\u2013312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
+          "controller_gate": false
+        },
+        "development": "48/48",
+        "screen": "12/12",
+        "phantom_objects": 0,
+        "missed": 0,
+        "live_admission": false,
+        "coverage": {
+          "passed": 563,
+          "extras": 0,
+          "missed": 0,
+          "matched": 1042,
+          "proposals": 1557,
+          "rejected_proposals": 515,
+          "empty_target_scenes": 123,
+          "blank_scenes": 47,
+          "multi_target_scenes": 304,
+          "distractors": 515
+        },
+        "mean_iou": 0.9722795441990895,
+        "min_iou": 0.84
+      },
+      "limitations": [
+        "Closed high-contrast sparse glyph protocol only; same authored shape families but distinct split style angles/backgrounds/seeds. Deterministic raster threshold and region extraction carry localization; learned classifier assigns target/reject. No general photo, dense scene, occlusion, semantic vision, or arbitrary screenshots.",
+        "Prototype independent offline adapter, not installed production PixelCue route, no actual action or live admission. Exact actual bbox/label matching only; source masks used for authored training/evaluation annotations, never inference."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-learned-raster-transport-object-detection-easy/object-easy-complete-evidence.zip": "440a7457ed381f79cf7839ae5c5b6292b70285d50e9689b7fb06bf218eaa40dc",
+        "benchmarks/evidence/2026-12-27-cloud-learned-raster-transport-object-detection-easy/index.json": "198c97b80ba97b22299200de994e174c8b6bef478b43a952dc0c6afef4763883"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned medium noisy-raster transport-symbol detector logistic v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-raster-transport-noisy-gradient-mask-logit-v1-2865003bd273e7d578fef304e9cb6cf1ec81ce2f1a5db9c30335d2227156fa79",
+        "sha256": "6c2ec004ec47fe583da56d878ef160b28a6c519ec0f5167ae32b6f4e3e2a335a"
+      },
+      "role": "object_detection",
+      "specialization": "noisy_gradient_multiscale_separated_transport_glyph_detection_logit_v1",
+      "difficulty": "standard",
+      "scope": "Offline synthetic 512\u2013600 \u00d7 384\u2013440 raster scenes with zero to eight randomly positioned separated controls, 24\u201362px authored icon side, variable angles up to \u00b120\u00b0, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "b06f34489942f20fe8a2336c13c88cfefb2af6ab75117cae456ee129424c6ba4",
+      "evidence_sha256": "2ba9a232d81e6bf0ea4f98f94f4832cb7231ac7377d627ebd6121ab6075e24bf",
+      "runtime": {
+        "backend": "scipy_region_proposals_sklearn_multiclass_pixel_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-raster-transport-noisy-gradient-mask-logit-v1-2865003bd273e7d578fef304e9cb6cf1ec81ce2f1a5db9c30335d2227156fa79",
+          "checkpoint_sha256": "2865003bd273e7d578fef304e9cb6cf1ec81ce2f1a5db9c30335d2227156fa79",
+          "detector_source_sha256": "62e03e33f51977ba5cd209859f3435f99b3d859fdbc12a36628ee21d81deb8ff",
+          "runner_source_sha256": "0263ed312d89a7b8493bea44a4ac236bbe7195b8274c3b6a0afcf3563f2e2e91",
+          "grader_sha256": "70057a1fbf626cf701b3e88c784019a814e804430070a7d936f48ccf7b49ae14",
+          "runtime_sha256": "a1afce8534c3b2d3f6da7077632e53fea05b4900503cf89d0ed4cbe333528058",
+          "train_sha256": "f92cb2916778d681850a6abf379c6eab8daf125139f19ae8dc8957132da0f67d",
+          "parameters": {
+            "C": 20,
+            "max_iter": 1000,
+            "random_state": 27180,
+            "mask_contrast": 70,
+            "dilation_size": 11,
+            "normalized_crop": [
+              24,
+              24
+            ]
+          },
+          "contract": "Offline synthetic 512\u2013600 \u00d7 384\u2013440 raster scenes with zero to eight randomly positioned separated controls, 24\u201362px authored icon side, variable angles up to \u00b120\u00b0, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
+          "controller_gate": false
+        },
+        "development": "48/48",
+        "screen": "12/12",
+        "phantom_objects": 0,
+        "missed": 0,
+        "live_admission": false,
+        "coverage": {
+          "passed": 110,
+          "extras": 0,
+          "missed": 0,
+          "matched": 294,
+          "proposals": 461,
+          "rejected_proposals": 167,
+          "empty_target_scenes": 26,
+          "blank_scenes": 10,
+          "multi_target_scenes": 73,
+          "distractors": 167
+        },
+        "mean_iou": 0.9818920496172878,
+        "min_iou": 0.81
+      },
+      "limitations": [
+        "Closed separated noisy-gradient glyph protocol only; same authored shape families but distinct split style angles/backgrounds/seeds; actual full raster archive retained separately, exact regeneration verified. Deterministic raster threshold and region extraction carry localization; learned classifier assigns target/reject. No general photo, dense scene, occlusion, semantic vision, or arbitrary screenshots.",
+        "Prototype independent offline adapter, not installed production PixelCue route, no actual action or live admission. Exact actual bbox/label matching only; source masks used for authored training/evaluation annotations, never inference."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-learned-raster-transport-object-detection-medium/object-medium-compact-evidence.zip": "2ba9a232d81e6bf0ea4f98f94f4832cb7231ac7377d627ebd6121ab6075e24bf",
+        "benchmarks/evidence/2026-12-27-cloud-learned-raster-transport-object-detection-medium/index.json": "4dabf39e9a1c07a5ea204b19d04612ffcef8e56b94d34e7d54c1e379256851de"
+      },
+      "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot learned dense raster transport-symbol topology detector logistic v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-dense-raster-transport-topology-logit-v2-57e8cd83cede1596cd96bacc03fa082aa328297c7776ef3194c3bf9956a1c270",
+        "sha256": "7cc84667cc55479e5066dee4b5937e2c38c4ef0d44dc8cbcfc5f51e2904be030"
+      },
+      "role": "object_detection",
+      "specialization": "dense_noisy_separated_transport_glyph_topology_detection_logit_v2",
+      "difficulty": "complex",
+      "scope": "Offline synthetic 640\u2013720 \u00d7 480\u2013540 dense raster scenes, 8\u201316 target glyphs plus 3\u20138 distractors when target-bearing and blank/distractor-only scenes; 18\u201368px authored side, rotation up to \u00b130\u00b0 (square/diamond \u00b118\u00b0), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU\u22650.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "eccaa512bef561f0593c7743a316c4656a9fc98ae33f2f9fc2c87fa3e7bf69ff",
+      "evidence_sha256": "d03a0f2ab4b649f84b1f32e6ad03efba1c75555858b47c708dd078bae97dee41",
+      "runtime": {
+        "backend": "scipy_region_proposals_topology_sklearn_fine_grained_pixel_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-dense-raster-transport-topology-logit-v2-57e8cd83cede1596cd96bacc03fa082aa328297c7776ef3194c3bf9956a1c270",
+          "checkpoint_sha256": "57e8cd83cede1596cd96bacc03fa082aa328297c7776ef3194c3bf9956a1c270",
+          "detector_source_sha256": "b572df041bbf7fcd6bb1b9f1b8d6fbbc13dd18bb6e1f8b190909c6e66eaebc80",
+          "runner_source_sha256": "bef484a80f397d9a379b688d838d25a6d631f0f78e09a89cc160be0c7f16423e",
+          "grader_sha256": "70057a1fbf626cf701b3e88c784019a814e804430070a7d936f48ccf7b49ae14",
+          "runtime_sha256": "2d26e6c9322f7324f2883723252a68ef0a910b8af588f55aeaaff35a1cbe5ee3",
+          "train_sha256": "86b74a461d13a05737f32d54f3622ee0750ab33bbe8809f6656d78a131b2dc44",
+          "parameters": {
+            "C": 20,
+            "max_iter": 1000,
+            "random_state": 27180,
+            "mask_contrast": 82,
+            "dilation_size": 7,
+            "normalized_crop": [
+              24,
+              24
+            ],
+            "original_pixel_topology": true,
+            "fine_grained_distractor_classes": true
+          },
+          "contract": "Offline synthetic 640\u2013720 \u00d7 480\u2013540 dense raster scenes, 8\u201316 target glyphs plus 3\u20138 distractors when target-bearing and blank/distractor-only scenes; 18\u201368px authored side, rotation up to \u00b130\u00b0 (square/diamond \u00b118\u00b0), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU\u22650.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
+          "controller_gate": false
+        },
+        "development": "32/32",
+        "screen": "12/12",
+        "phantom_objects": 0,
+        "missed": 0,
+        "live_admission": false,
+        "coverage": {
+          "passed": 53,
+          "extras": 0,
+          "missed": 0,
+          "matched": 545,
+          "proposals": 822,
+          "rejected_proposals": 277,
+          "empty_target_scenes": 9,
+          "blank_scenes": 5,
+          "multi_target_scenes": 44,
+          "distractors": 277
+        },
+        "mean_iou": 0.988043667001144,
+        "min_iou": 0.7777777777777778
+      },
+      "limitations": [
+        "Closed separated synthetic glyph protocol. Same generated shape families with disjoint seeds/style angles and noise; full raster archives retained separately and byte regeneration verified. Deterministic contrast and morphology carry localization, model learns classification. No natural images, overlapping/occluded targets, dense real screenshots or unrestricted semantic vision.",
+        "Prototype offline not installed PixelCue integration, no live actions or admission. Prior v1 failure remains negative and its independent evaluation untouched. Source masks only training/evaluation authored annotations, never inference; fine-grained distractor classes mapped reject after model prediction."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-dense-topology-raster-object-detection-difficult-v2/object-difficult-v2-compact-evidence.zip": "d03a0f2ab4b649f84b1f32e6ad03efba1c75555858b47c708dd078bae97dee41",
+        "benchmarks/evidence/2026-12-27-cloud-dense-topology-raster-object-detection-difficult-v2/index.json": "a1a55f6655212fe07c24f844119290f673fac49229045734bfe11a417a4a2d11"
       },
       "recorded": "2026-12-27"
     }

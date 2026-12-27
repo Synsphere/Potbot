@@ -1,0 +1,102 @@
+{
+  "artifact": "object-easy-complete-evidence.zip",
+  "sha256": "440a7457ed381f79cf7839ae5c5b6292b70285d50e9689b7fb06bf218eaa40dc",
+  "bytes": 2712501,
+  "suite_sha256": "0b48f7246d2f1f885339e2c6de71ebcda85ca45abcc5918bdfab6376bd99daba",
+  "audit": {
+    "train": {
+      "attempted": 500,
+      "proposals": 1407,
+      "classes": {
+        "play": 182,
+        "reject": 451,
+        "stop": 194,
+        "pause": 195,
+        "record": 183,
+        "marker": 202
+      },
+      "exact_refit": true
+    },
+    "dev": {
+      "attempted": 48,
+      "untouched": 0,
+      "counts": {
+        "passed": 48,
+        "extras": 0,
+        "missed": 0,
+        "matched": 91,
+        "proposals": 142,
+        "rejected_proposals": 51,
+        "empty_target_scenes": 13,
+        "blank_scenes": 4,
+        "multi_target_scenes": 27,
+        "distractors": 51
+      },
+      "target_classes": {
+        "stop": 19,
+        "marker": 15,
+        "pause": 23,
+        "play": 21,
+        "record": 13
+      },
+      "mean_iou": 0.9750015237747348,
+      "min_iou": 0.8597883597883598,
+      "median_seconds": 0.006411207000041941
+    },
+    "screen": {
+      "attempted": 12,
+      "untouched": 0,
+      "counts": {
+        "passed": 12,
+        "extras": 0,
+        "missed": 0,
+        "matched": 22,
+        "proposals": 32,
+        "rejected_proposals": 10,
+        "empty_target_scenes": 3,
+        "blank_scenes": 1,
+        "multi_target_scenes": 6,
+        "distractors": 10
+      },
+      "target_classes": {
+        "play": 6,
+        "pause": 5,
+        "marker": 2,
+        "record": 6,
+        "stop": 3
+      },
+      "mean_iou": 0.9684409195057343,
+      "min_iou": 0.8573388203017832,
+      "median_seconds": 0.010507135000011658
+    },
+    "holdout": {
+      "attempted": 563,
+      "untouched": 0,
+      "counts": {
+        "passed": 563,
+        "extras": 0,
+        "missed": 0,
+        "matched": 1042,
+        "proposals": 1557,
+        "rejected_proposals": 515,
+        "empty_target_scenes": 123,
+        "blank_scenes": 47,
+        "multi_target_scenes": 304,
+        "distractors": 515
+      },
+      "target_classes": {
+        "play": 200,
+        "record": 209,
+        "pause": 219,
+        "stop": 197,
+        "marker": 217
+      },
+      "mean_iou": 0.9722795441990895,
+      "min_iou": 0.84,
+      "median_seconds": 0.00953991500000484
+    },
+    "wilson_lower_95": 0.9932230454196381
+  },
+  "scope": "Offline sparse high-contrast synthetic raster scenes containing 0\u20135 separated, non-overlapping transport/control glyphs at 384\u2013432 \u00d7 288\u2013312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
+  "qualification_status": "offline_qualified"
+}

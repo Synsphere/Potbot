@@ -1,0 +1,17 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "negative_holdout_not_qualified",
+  "model": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+  "adapter": "PixelCue 0.9.4 TransformerSession clip explicit six-prompt icon classification",
+  "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+  "weight_sha256": "74813fbcdc750f235c9784c367ca1394d2a5c25eb0aac92761752ac239db7cff",
+  "screen_attempted": 12,
+  "screen_passed": 12,
+  "holdout_attempted": 57,
+  "holdout_passed": 55,
+  "false_object_on_abstain": 1,
+  "untouched_holdout": 506,
+  "archive": "Potbot-PixelCue-CLIP-semantic-icons-negative-20261227.zip",
+  "archive_sha256": "9120e0035023594f70a1f208bb81a446ff554a9899da832a430b01d92b01c577",
+  "qualification_catalogue_changed": false
+}

@@ -1,0 +1,3 @@
+# Qwen 4B medium debugging adapter development, run 490
+
+Matched, previously exposed twelve authored screen cases from the 25 December debugging benchmark. The contract-oriented prompt replaces the system prompt only; CPU-only device options were explicit. 8/12 vs previous 11/12, with all three clamp cases incorrect and one sum-positive error. Median 9.023 s. This is a development-only comparison, not a runner-controlled A/B or a new independent qualification; the 110 original holdout cases were not dispatched in this run. No model outputs executed. Independent journal audit verified all twelve dispatch/terminal pairs, raw strict enum scores and zero VRAM. No candidate promoted.

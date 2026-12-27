@@ -1,0 +1,71 @@
+{
+  "artifact": "object-difficult-negative-compact-evidence.zip",
+  "sha256": "6384ba40bd9ab30a3654423b7774fe764735da8add33a9b5705d2ddc32f87954",
+  "bytes": 401754,
+  "status": "negative_development_gate",
+  "audit": {
+    "train": {
+      "attempted": 500,
+      "proposals": 7937,
+      "classes": {
+        "reject": 2773,
+        "stop": 556,
+        "pause": 603,
+        "fast_forward": 553,
+        "previous": 584,
+        "play": 602,
+        "record": 530,
+        "eject": 557,
+        "marker": 565,
+        "next": 614
+      },
+      "exact_refit": true
+    },
+    "dev": {
+      "attempted": 32,
+      "untouched": 0,
+      "counts": {
+        "passed": 29,
+        "extras": 4,
+        "missed": 0,
+        "matched": 330,
+        "proposals": 521,
+        "rejected_proposals": 187,
+        "empty_target_scenes": 6,
+        "blank_scenes": 3,
+        "multi_target_scenes": 26,
+        "distractors": 191
+      },
+      "target_classes": {
+        "next": 39,
+        "play": 42,
+        "eject": 48,
+        "stop": 29,
+        "previous": 48,
+        "marker": 34,
+        "fast_forward": 30,
+        "pause": 22,
+        "record": 38
+      },
+      "mean_iou": 0.9845517103382401,
+      "min_iou": 0.8595238095238096,
+      "median_seconds": 0.020848076000021365
+    },
+    "screen": {
+      "attempted": 0,
+      "untouched": 12
+    },
+    "holdout": {
+      "attempted": 0,
+      "untouched": 53
+    }
+  },
+  "qualification": false,
+  "full_raster_archive": {
+    "filename": "object-difficult-frozen.zip",
+    "sha256": "59613bc6637b60385a2abea50b6f5409d4b1315caa62f162214288cc0ffa559a",
+    "bytes": 134545912,
+    "external_archive": true,
+    "regenerated_byte_identical": true
+  }
+}

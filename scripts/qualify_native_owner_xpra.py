@@ -19,7 +19,6 @@ import select
 import shutil
 import socket
 import subprocess
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -27,6 +26,7 @@ from uuid import uuid4
 
 from potbot.tools.isolation import _seccomp_fd
 from potbot.tools.native_owner_browser import network_namespace_identity
+from potbot.tools.temporary import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -274,7 +274,7 @@ def main() -> int:
         assert (rootfs / relative).is_file(), relative
     host_device, host_inode = network_namespace_identity()
 
-    with tempfile.TemporaryDirectory(prefix="potbot-owner-xpra-fixture-") as name:
+    with TemporaryDirectory(prefix="potbot-owner-xpra-fixture-", dir=Path("/tmp")) as name:
         fixture = Path(name)
         display = next(
             n

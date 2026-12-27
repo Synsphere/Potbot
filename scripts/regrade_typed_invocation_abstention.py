@@ -5,11 +5,11 @@ from __future__ import annotations
 import gzip
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.native_benchmark_liveness import audit_native_journal
 from potbot.models.native_results import strict_object
+from potbot.tools.temporary import TemporaryDirectory
 from scripts.regrade_typed_invocation_comparisons import TOOLS, expected, sha
 
 ROOT = (

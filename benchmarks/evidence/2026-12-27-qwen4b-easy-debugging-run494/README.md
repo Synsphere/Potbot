@@ -1,0 +1,3 @@
+# Qwen3.5 4B easy closed-choice Python debugging, run 494
+
+Same sealed 575 authored cases, system prompt and schema as run493 (source manifest SHA 0292ebefd7705285c04223dce6ec2c31d7fc0d65623ca8192578231b5c57d183); all cases byte-equivalent, previously independently verified against contracts. Larger Qwen4B explicit CPU screen 9/12 vs Qwen2B GPU 4/12, median 6.6405 s, not a controlled timing comparison. All 12 dispatches/terminals independently regraded with strict decision schema and zero VRAM. Both failed the easy 12/12 screen, no 563 holdout dispatch, no promotion. Model outputs never executed. Correlated authored families are limited scope, not arbitrary project debugging.

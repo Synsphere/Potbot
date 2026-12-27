@@ -17,7 +17,6 @@ import re
 import stat
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 from uuid import UUID
 
@@ -31,6 +30,7 @@ from potbot.tools.native_owner_runtime_plan import (
     validate_native_owner_evidence,
 )
 from potbot.tools.shared_workspace_isolation import SharedWorkspaceRuntime
+from potbot.tools.temporary import allocate_private_posix_directory
 from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 
 SIGNER = (
@@ -216,9 +216,11 @@ def provision(
             # /etc/potbot may be root-owned 0755; the dedicated native
             # policy subdirectory must be private. Never chmod the shared parent.
             _protected_root(directory, private=directory == root_parent)
-        temp = Path(tempfile.mkdtemp(prefix=".staged-", dir=root_parent))
+        temp = allocate_private_posix_directory(root_parent, prefix=".staged-")
     else:
-        temp = Path(tempfile.mkdtemp(prefix="potbot-native-provision-review-", dir="/run"))
+        temp = allocate_private_posix_directory(
+            Path("/run"), prefix="potbot-native-provision-review-"
+        )
     temp.chmod(0o700)
     moved = False
     try:

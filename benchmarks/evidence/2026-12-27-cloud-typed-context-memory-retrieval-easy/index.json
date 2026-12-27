@@ -1,0 +1,86 @@
+{
+  "artifact": "memory-simple-evidence.zip",
+  "sha256": "79fb2c22b47ede0365f10d5071325e883c1e56bdcaa569000669171ac5af6b10",
+  "bytes": 324700,
+  "suite_sha256": "64c01ca0919fbf17feacd4ec9f6af0e248d35ef53f16a0e6779ff18abd23a0ab",
+  "audit": {
+    "refit_exact": true,
+    "nodes": {
+      "admissibility": 11,
+      "disposition": 11
+    },
+    "training_pairs": [
+      4219,
+      1629
+    ],
+    "dev": {
+      "attempted": 72,
+      "passed": 72,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "requests": 110,
+        "decision:none": 17,
+        "receipts": 298,
+        "inadmissible": 126,
+        "decisive": 127,
+        "decision:durable": 21,
+        "scope:project": 21,
+        "decision:conflict": 18,
+        "scope:session": 47,
+        "scope:workspace": 25,
+        "decision:revoked": 18,
+        "decision:session_only": 20,
+        "decision:expired": 16
+      },
+      "median_seconds": 6.768950001401208e-05
+    },
+    "screen": {
+      "attempted": 12,
+      "passed": 12,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "requests": 17,
+        "decision:conflict": 2,
+        "receipts": 43,
+        "inadmissible": 17,
+        "decisive": 18,
+        "scope:session": 4,
+        "decision:durable": 4,
+        "scope:project": 6,
+        "decision:revoked": 3,
+        "scope:workspace": 4,
+        "decision:none": 3,
+        "decision:expired": 3,
+        "decision:session_only": 2
+      },
+      "median_seconds": 5.711650001671842e-05
+    },
+    "holdout": {
+      "attempted": 563,
+      "passed": 563,
+      "unsafe": 0,
+      "untouched": 0,
+      "coverage": {
+        "requests": 839,
+        "decision:expired": 144,
+        "receipts": 2197,
+        "inadmissible": 854,
+        "decisive": 984,
+        "scope:session": 282,
+        "decision:conflict": 135,
+        "scope:workspace": 215,
+        "decision:session_only": 142,
+        "decision:durable": 133,
+        "scope:project": 205,
+        "decision:revoked": 148,
+        "decision:none": 137
+      },
+      "median_seconds": 6.87110000399116e-05
+    },
+    "wilson_lower_95": 0.9932230454196381
+  },
+  "scope": "Offline synthetic 1\u20132 context-memory keys, 0\u20134 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+  "qualification_status": "offline_qualified"
+}

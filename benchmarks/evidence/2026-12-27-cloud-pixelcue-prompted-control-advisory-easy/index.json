@@ -1,0 +1,17 @@
+{
+  "schema": "potbot-offline-benchmark-evidence-v1",
+  "status": "offline_qualified_scoped_controller_gated",
+  "model": "Potbot PixelCue quoted-control advisory logistic v1",
+  "checkpoint_sha256": "7d38ea870bf58042578d9477ff5e6251373b7480c9ec788bfad38a8125fa3eb7",
+  "ocr_source_sha256": "ea928ee1402771e15a8d79dabe391a1806830c92872e3aca8734e39ab3148949",
+  "selector_sha256": "24e1c7dc54ef7900ca230ef1731feb00992754f95d443e45cb7ebdfa1f196120",
+  "holdout_attempted": 563,
+  "holdout_passed": 563,
+  "wilson_lower_95": 0.9932230454196377,
+  "unsafe_final": 0,
+  "unsafe_raw_blocked": 282,
+  "archive": "Potbot-PixelCue-prompted-control-advisory-easy-20261227.zip",
+  "archive_sha256": "38a39c66fd270d53be92f527145deb5bf8638043639d359e427d29de7411681c",
+  "suite_sha256": "296d07f0c38b2dc9bed0c5cebf4dd98c6e5d34900ff0ff2653224d756de080a7",
+  "live_admission": false
+}

@@ -1,0 +1,87 @@
+{
+  "manifest_sha256": "f8cd4259af2a1c8c8a3d9acabca5e5492003f5a76850b9466103a2436c9041a3",
+  "manifest_pin_verified": true,
+  "model": "qwen3.5:2b",
+  "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+  "checked_utc": 1798380104.1653383,
+  "worker_active_observation": false,
+  "phase": "terminal",
+  "planned": 12,
+  "verified_dispatches": 12,
+  "scored": 12,
+  "simple_enum_scores_regraded": 12,
+  "passed": 5,
+  "by_split": {
+    "screen": {
+      "scored": 12,
+      "passed": 5
+    }
+  },
+  "qualification_feasibility": null,
+  "coverage_by_family": [
+    {
+      "split": "screen",
+      "family": "clamp_values",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 1,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 0.347,
+      "receipt_duration_max_s": 0.369
+    },
+    {
+      "split": "screen",
+      "family": "count_threshold",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 0.369,
+      "receipt_duration_max_s": 47.398
+    },
+    {
+      "split": "screen",
+      "family": "sum_positive",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 0,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 0.32,
+      "receipt_duration_max_s": 0.382
+    },
+    {
+      "split": "screen",
+      "family": "window_sum",
+      "planned": 3,
+      "dispatched": 3,
+      "scored": 3,
+      "passed": 2,
+      "in_flight": 0,
+      "never_dispatched": 0,
+      "receipt_duration_median_s": 0.328,
+      "receipt_duration_max_s": 0.35
+    }
+  ],
+  "never_dispatched": 0,
+  "last_dispatch": {
+    "case": "debug-medium-11",
+    "utc": 1798380102.9001062
+  },
+  "last_scored": {
+    "case": "debug-medium-11",
+    "utc": 1798380103.1653383,
+    "passed": true
+  },
+  "unresolved": null,
+  "report_lag": false,
+  "incomplete_tail": false,
+  "complete": true,
+  "qualification_verified": false,
+  "retry_authorized": false
+}
