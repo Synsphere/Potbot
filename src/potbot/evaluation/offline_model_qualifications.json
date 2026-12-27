@@ -5047,6 +5047,107 @@
         "benchmarks/evidence/2026-12-27-cloud-evidence-fourway-cart/Potbot-cloud-CART-evidence-easy-20261227.zip": "db558f2aab146d6efb13a46939d7760d0d6e25855965a853a05dac701a87c882"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed current-event recovery CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-recovery-typed-cause-cart-v1-5dbfc4ac5537a53e494927b87eddaf31bc4aace5305127de610f1c26df38c3f9",
+        "sha256": "4beec65fdb875700ddd8263d5e205a35aa48063c0625b0e8045f3a5fa39efaf5"
+      },
+      "role": "failure_recovery",
+      "specialization": "typed_single_decisive_current_event_cause_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic current-event cause classification of ten existing bounded recovery/success labels from fully supplied typed admission, transport and response observations, exactly one decisive current-event condition. Separate untrusted prior history ignored; exact JSON cause only. No general recovery reasoning, retry or authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "4e72577886460c5478b64ba32e10df19c67360e875eb3f4c9cccd73b28922344",
+      "evidence_sha256": "2c535e13cc703032deca45633f8c77de4d4aedb0466fdc1ee9c204910605e26f",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-recovery-typed-cause-cart-v1-5dbfc4ac5537a53e494927b87eddaf31bc4aace5305127de610f1c26df38c3f9",
+          "checkpoint_sha256": "5dbfc4ac5537a53e494927b87eddaf31bc4aace5305127de610f1c26df38c3f9",
+          "input_adapter_source_sha256": "2d314bbb852f2e9a9c15c462ef0982371390e301d6c8454168dfa3f677285b09",
+          "executed_feature_adapter_sha256": "909d511e08de74bca03b50863769f35c384248a2f8d7b902c21640caf6c4ec2f",
+          "train_sha256": "a10d3e725e166b38c64e1e5b579663f8a290a53a2fbafb5905912abf4940c54e",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 16,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 273,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "registry_count",
+            "memory_available_ge_required",
+            "scope_check_completed",
+            "scope_allowed",
+            "revision_equal",
+            "request_schema_valid",
+            "handshake_completed",
+            "sent_bytes_category",
+            "dispatch_ticket_observed",
+            "terminal_observed",
+            "http_status",
+            "quota_category",
+            "response_observed",
+            "response_schema_valid",
+            "postcondition_observed"
+          ],
+          "classes": [
+            "backend_unavailable",
+            "invalid_arguments",
+            "invalid_response",
+            "permission",
+            "rate_limit",
+            "resource_exhausted",
+            "stale_context",
+            "uncertain_dispatch",
+            "unsent_transport",
+            "verified_success"
+          ],
+          "prediction": "numeric CART raw argmax exact JSON cause; no controller result override",
+          "input_contract": "explicit synthetic typed current-event admission/transport/response observations, exactly one decisive current event condition, separate untrusted history ignored. Tri-state status and structural observations only",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "100/100",
+        "unsafe_false_success": 0,
+        "unsafe_false_unsent": 0,
+        "untrusted_history_cases": 373,
+        "tree_nodes": 21,
+        "live_admission": false
+      },
+      "limitations": [
+        "Correlated generated synthetic typed current-event observations; deterministic input features carry much of task and a conventional rule could solve this narrow contract. Not free-form diagnosis, overlapping independent failures, general recovery policy or permission reasoning.",
+        "Ten class names match prior v7 textual benchmark, but this distinct model uses only supplied structured observations. Does not qualify prior lexical model or broader text input. Confidence applies only to tested fixture distribution.",
+        "No actual retry, action, credentials, access grants or tool execution. Deployment acceptance separate, audit only."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-recovery-simple-cart/Potbot-cloud-CART-recovery-easy-20261227.zip": "2c535e13cc703032deca45633f8c77de4d4aedb0466fdc1ee9c204910605e26f",
+        "benchmarks/evidence/2026-12-27-cloud-recovery-simple-cart/index.json": "5c9e95345940bf9fca88c4583d81848a1e0ac6533939aadeee4c6c8c1d90b150",
+        "benchmarks/evidence/2026-12-25-recovery-v7/run434/manifest.json.gz": "236479b2d46298e85b7b21eb6e2d8b6166d591c0b31e47aa656264530ca310ad"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }
