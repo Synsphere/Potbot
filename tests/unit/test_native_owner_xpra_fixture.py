@@ -37,3 +37,20 @@ def test_all_renderers_pass() -> None:
 )
 def test_one_unsafe_renderer_prevents_qualification(bad, expected) -> None:
     assert fixture.all_renderer_checks([BASE], [GOOD, bad]) == expected
+
+
+@pytest.mark.parametrize(
+    ("command", "comm", "state", "expected"),
+    [
+        ([b"/usr/lib/chromium/chromium", b"--type=renderer"], "chromium", "S", "renderer"),
+        ([b"/usr/lib/chromium/chromium --type=renderer --lang=en"], "chromium", "S", "renderer"),
+        ([b"renderer", b"--type=renderer"], "chromium", "S", "renderer"),
+        ([b"renderer"], "chromium", "S", "unknown"),
+        ([b""], "chromium", "Z", "exited"),
+        ([b""], "chromium", "S", "unknown"),
+        ([b"xmessage", b"--type=renderer"], "xmessage", "S", "other"),
+        ([b"chromium", b"--type=renderer", b"--type=zygote"], "chromium", "S", "unknown"),
+    ],
+)
+def test_fixture_process_roles(command, comm, state, expected):
+    assert fixture.fixture_chromium_role(command, comm, state) == expected

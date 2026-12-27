@@ -64,7 +64,31 @@ def all_renderer_checks(
     return nested, extra, zero_caps
 
 
-def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
+def fixture_chromium_role(command: list[bytes], comm: str, state: str) -> str:
+    """Classify only a disposable fixture process, without publishing argv."""
+    if state.startswith(("Z", "X")):
+        return "exited"
+    first = command[0] if command else b""
+    executable = Path(os.fsdecode(first.split(maxsplit=1)[0])).name if first.strip() else ""
+    if executable not in {"chromium", "chrome"} and comm not in {"chromium", "chrome"}:
+        return "other"
+    if not first:
+        return "unknown"
+    # Some Chromium child titles coalesce arguments in argv[0]. Only the
+    # fixed --type= token is relevant; never export the full title or arguments.
+    roles = {arg for word in command for arg in word.split() if arg.startswith(b"--type=")}
+    if len(roles) > 1:
+        return "unknown"
+    if roles:
+        return {
+            b"--type=renderer": "renderer",
+            b"--type=zygote": "zygote",
+            b"--type=gpu-process": "gpu",
+        }.get(next(iter(roles)), "helper")
+    return "browser" if executable in {"chromium", "chrome"} else "unknown"
+
+
+def fixture_sandbox_evidence(root_pid: int, group: Path | None = None) -> dict[str, bool]:
     """Read kernel metadata of only descendants of this synthetic fixture."""
     parents: dict[int, int] = {}
     for path in Path("/proc").iterdir():
@@ -81,6 +105,9 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
         if not update:
             break
         descendants.update(update)
+    if group is not None:
+        # Only this disposable cgroup, never the production browser group.
+        descendants = {int(pid) for pid in (group / "cgroup.procs").read_text().split()}
     bases = []
     renderers = []
     native_flags = True
@@ -88,40 +115,47 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
     renderer_seen = False
     zygote_seen = False
     gpu_seen = False
+    unknown_chromium_seen = False
     metadata_unavailable = False
     for pid in descendants:
         proc = Path("/proc") / str(pid)
         try:
             command = (proc / "cmdline").read_bytes()[:8192].split(b"\0")
-            if not command or Path(os.fsdecode(command[0])).name not in {"chromium", "chrome"}:
-                continue
-            if any(
-                flag in command
-                for flag in (
-                    b"--no-sandbox",
-                    b"--disable-namespace-sandbox",
-                    b"--disable-seccomp-filter-sandbox",
-                )
-            ):
-                native_flags = False
-            zygote_seen |= b"--type=zygote" in command
-            gpu_seen |= b"--type=gpu-process" in command
-            if b"--type=renderer" in command:
-                renderer_seen = True
-            elif not any(arg.startswith(b"--type=") for arg in command):
-                browser_seen = True
             status = {
                 line.partition(":")[0]: line.partition(":")[2].strip()
                 for line in (proc / "status").read_text().splitlines()
                 if ":" in line
             }
+            role = fixture_chromium_role(
+                command, (proc / "comm").read_text().strip(), status.get("State", "")
+            )
+            if role in {"other", "exited"}:
+                continue
+            if role == "unknown":
+                unknown_chromium_seen = True
+                continue
+            flags = {flag for arg in command for flag in arg.split()}
+            if flags.intersection(
+                {
+                    b"--no-sandbox",
+                    b"--disable-namespace-sandbox",
+                    b"--disable-seccomp-filter-sandbox",
+                }
+            ):
+                native_flags = False
+            zygote_seen |= role == "zygote"
+            gpu_seen |= role == "gpu"
+            renderer_seen |= role == "renderer"
+            browser_seen |= role == "browser"
+            if role not in {"browser", "renderer"}:
+                continue
             namespaces = tuple(
                 (proc / "ns" / part).stat().st_ino for part in ("user", "pid", "net")
             )
             record = (int(status.get("Seccomp_filters", "0")), status, namespaces)
-            if b"--type=renderer" in command:
+            if role == "renderer":
                 renderers.append(record)
-            elif not any(arg.startswith(b"--type=") for arg in command):
+            elif role == "browser":
                 bases.append(record)
         except (OSError, ValueError):
             metadata_unavailable = True
@@ -132,6 +166,8 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
         "renderer_process_observed": renderer_seen,
         "zygote_process_observed": zygote_seen,
         "gpu_process_observed": gpu_seen,
+        "unclassified_chromium_process_observed": unknown_chromium_seen,
+        "fixture_cgroup_accounting": group is not None,
         "renderer_kernel_metadata_unavailable": metadata_unavailable
         or (renderer_seen and not renderers),
         "no_browser_sandbox_disable_flags": native_flags,
@@ -139,7 +175,12 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
         "renderer_additional_seccomp_filter": extra_filter,
         "renderer_zero_effective_caps": zero_caps,
         "native_browser_sandbox_verified": (
-            native_flags and not metadata_unavailable and nested and extra_filter and zero_caps
+            native_flags
+            and not metadata_unavailable
+            and not unknown_chromium_seen
+            and nested
+            and extra_filter
+            and zero_caps
         ),
     }
 
@@ -150,8 +191,16 @@ def main() -> int:
     parser.add_argument("--diagnose-startup", action="store_true")
     parser.add_argument("--private-session-bus", action="store_true")
     parser.add_argument("--native-nesting", action="store_true")
+    parser.add_argument("--xvfb-fixture", action="store_true")
+    parser.add_argument("--headless-probe", action="store_true")
+    parser.add_argument("--software-rendering", action="store_true")
+    parser.add_argument("--fixture-cgroup", action="store_true")
     parser.add_argument("--sandbox-status-output", type=Path)
     args = parser.parse_args()
+    if args.software_rendering and args.sandbox_status_output is None:
+        parser.error("software rendering comparison requires the synthetic status page")
+    if args.headless_probe and (not args.diagnose_startup or args.private_session_bus):
+        parser.error("headless probe requires the independent diagnostic fixture")
     if args.private_session_bus and not args.diagnose_startup:
         parser.error("private session-bus comparison requires the diagnostic fixture")
     if args.sandbox_status_output is not None and (
@@ -198,8 +247,16 @@ def main() -> int:
                 """import json, subprocess, pathlib, threading, time, worker
 original = subprocess.Popen
 path = pathlib.Path('/home/.tmp/synthetic-browser-stderr')
+dom = pathlib.Path('/home/.tmp/synthetic-browser-dom')
 def launch(*args, **kwargs):
     if args and args[0][0] == '/usr/bin/chromium':
+        if HEADLESS_PROBE:
+            args=((*args[0][:-1],'--headless=new','--dump-dom',
+                'data:text/html,<p>potbot-fixture-rendered</p>'),*args[1:])
+            with dom.open('wb') as rendered, path.open('wb') as err:
+                kwargs['stdout']=rendered
+                kwargs['stderr']=err
+                return original(*args, **kwargs)
         if PRIVATE_BUS:
             args=(('/usr/bin/dbus-run-session','--',*args[0]),*args[1:])
         with path.open('wb') as out:
@@ -224,6 +281,14 @@ patterns = {
 }
 seen = set()
 def report():
+    if HEADLESS_PROBE and 'fixture_headless_rendered' not in seen:
+        try:
+            with dom.open('rb') as rendered:
+                if b'<p>potbot-fixture-rendered</p>' in rendered.read(16384):
+                    seen.add('fixture_headless_rendered')
+                    print(json.dumps({'phase':'fixture_headless_rendered'}),flush=True)
+        except OSError:
+            pass
     try:
         with path.open('rb') as source:
             raw = source.read(65536)
@@ -243,7 +308,9 @@ threading.Thread(target=watch, daemon=True).start()
 status = worker.main()
 report()
 raise SystemExit(status)
-""".replace("PRIVATE_BUS", repr(args.private_session_bus)),
+""".replace("PRIVATE_BUS", repr(args.private_session_bus)).replace(
+                    "HEADLESS_PROBE", repr(args.headless_probe)
+                ),
                 encoding="utf8",
             )
         if args.sandbox_status_output is not None:
@@ -255,11 +322,12 @@ raise SystemExit(status)
 original = subprocess.Popen
 def launch(*args, **kwargs):
     if args and args[0][0]=='/usr/bin/chromium':
-        args=((*args[0][:-1], 'chrome://sandbox/'),*args[1:])
+        flags=('--disable-gpu',) if SOFTWARE_RENDERING else ()
+        args=((*args[0][:-1], *flags, 'chrome://sandbox/'),*args[1:])
     return original(*args, **kwargs)
 worker.subprocess.Popen=launch
 raise SystemExit(worker.main())
-""",
+""".replace("SOFTWARE_RENDERING", repr(args.software_rendering)),
                 encoding="utf8",
             )
         # Only synthetic static source is transferred into the test mount.
@@ -277,6 +345,7 @@ raise SystemExit(worker.main())
         gateway_thread = None
         stop = threading.Event()
         gateway_path = fixture / "fixture.sock"
+        group = None
         gateway = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         gateway.bind(str(gateway_path))
         os.chmod(gateway_path, 0o600)
@@ -300,47 +369,106 @@ raise SystemExit(worker.main())
                         pass
 
         try:
+            if args.fixture_cgroup:
+                if os.geteuid() != 0:
+                    raise RuntimeError("fixture cgroup needs root")
+                candidate = Path("/sys/fs/cgroup") / ("potbot-owner-fixture-" + uuid4().hex)
+                candidate.mkdir(mode=0o700)
+                group = candidate
+                for key, limit in {
+                    "memory.max": 2 * 1024**3,
+                    "memory.swap.max": 0,
+                    "pids.max": 512,
+                }.items():
+                    (group / key).write_text(str(limit))
+                    if int((group / key).read_text()) != limit:
+                        raise RuntimeError("fixture cgroup limit failed")
+                if (group / "cgroup.procs").read_text().strip():
+                    raise RuntimeError("fixture group not empty")
             gateway_thread = threading.Thread(target=deny_gateway, daemon=True)
             gateway_thread.start()
             with (fixture / "xpra.log").open("wb") as log:
-                xpra = subprocess.Popen(
-                    [
-                        "xpra",
-                        "seamless",
-                        f":{display}",
-                        "--backend=x11",
-                        "--use-display=no",
-                        "--daemon=no",
-                        "--attach=no",
-                        "--exit-with-client=no",
-                        "--start-new-commands=no",
-                        "--systemd-run=no",
-                        "--mdns=no",
-                        "--readonly=yes",
-                        "--clipboard=no",
-                        "--printing=no",
-                        "--file-transfer=no",
-                        "--speaker=off",
-                        "--microphone=off",
-                        "--webcam=no",
-                        "--html=off",
-                        f"--socket-dir={sockets}",
-                        f"--bind={sockets / 'protocol.sock'}",
-                    ],
-                    env=env,
-                    cwd=fixture,
-                    stdin=subprocess.DEVNULL,
-                    stdout=log,
-                    stderr=log,
-                )
+                if args.xvfb_fixture:
+                    # Fresh private cookie, never an existing display or host credential.
+                    subprocess.run(
+                        ["xauth", "-f", str(auth)],
+                        input=(
+                            f"add :{display} MIT-MAGIC-COOKIE-1 {secrets.token_hex(16)}\n"
+                        ).encode(),
+                        env=env,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        timeout=5,
+                        check=True,
+                    )
+                    if x_socket.exists() or Path(f"/tmp/.X{display}-lock").exists():
+                        raise RuntimeError("fixture display already claimed")
+                    xpra = subprocess.Popen(
+                        [
+                            "/usr/bin/Xvfb",
+                            f":{display}",
+                            "-screen",
+                            "0",
+                            "1280x800x24",
+                            "-nolisten",
+                            "tcp",
+                            "-auth",
+                            str(auth),
+                            "-noreset",
+                        ],
+                        env=env,
+                        cwd=fixture,
+                        stdin=subprocess.DEVNULL,
+                        stdout=log,
+                        stderr=log,
+                    )
+                else:
+                    xpra = subprocess.Popen(
+                        [
+                            "xpra",
+                            "seamless",
+                            f":{display}",
+                            "--backend=x11",
+                            "--use-display=no",
+                            "--daemon=no",
+                            "--attach=no",
+                            "--exit-with-client=no",
+                            "--start-new-commands=no",
+                            "--systemd-run=no",
+                            "--mdns=no",
+                            "--readonly=yes",
+                            "--clipboard=no",
+                            "--printing=no",
+                            "--file-transfer=no",
+                            "--speaker=off",
+                            "--microphone=off",
+                            "--webcam=no",
+                            "--html=off",
+                            f"--socket-dir={sockets}",
+                            f"--bind={sockets / 'protocol.sock'}",
+                        ],
+                        env=env,
+                        cwd=fixture,
+                        stdin=subprocess.DEVNULL,
+                        stdout=log,
+                        stderr=log,
+                    )
                 for _ in range(80):
                     if xpra.poll() is not None:
-                        raise RuntimeError("fixture Xpra exited")
+                        raise RuntimeError("fixture display server exited")
                     if x_socket.is_socket() and auth.stat().st_size:
                         break
                     time.sleep(0.25)
                 else:
-                    raise RuntimeError("fixture Xpra did not start")
+                    raise RuntimeError("fixture display server did not start")
+                subprocess.run(
+                    ["xdpyinfo"],
+                    env=env,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=True,
+                    timeout=5,
+                )
                 # Synchronize only the fixture's ephemeral authority with the
                 # new UTS namespace, never existing Potbot/browser credentials.
                 result = subprocess.run(
@@ -365,8 +493,17 @@ raise SystemExit(worker.main())
                     private_owner_chromium_nested=args.native_nesting,
                 )
                 try:
+                    prefix = []
+                    if group is not None:
+                        prefix = [
+                            "/usr/bin/python3",
+                            "-c",
+                            "import os,sys,pathlib;pathlib.Path(sys.argv[1]).write_text(str(os.getpid()));os.execv(sys.argv[2],sys.argv[2:])",
+                            str(group / "cgroup.procs"),
+                        ]
                     browser = subprocess.Popen(
                         [
+                            *prefix,
                             "/usr/bin/bwrap",
                             "--unshare-all",
                             "--die-with-parent",
@@ -487,8 +624,8 @@ raise SystemExit(worker.main())
                         if matched:
                             window_id = int(matched.group(1), 16)
                             window = True
-                    if window and receipt_line in raw:
-                        assertion = fixture_sandbox_evidence(browser.pid)
+                    if (window or args.headless_probe) and receipt_line in raw:
+                        assertion = fixture_sandbox_evidence(browser.pid, group)
                         if assertion["native_browser_sandbox_verified"]:
                             break
                     time.sleep(0.25)
@@ -571,6 +708,7 @@ raise SystemExit(worker.main())
                             "fixture_private_bus_missing_path",
                             "fixture_chromium_shared_memory_error",
                             "fixture_chromium_no_classified_error",
+                            "fixture_headless_rendered",
                         }:
                             phases.append(value["phase"])
                     except (TypeError, ValueError):
@@ -578,9 +716,12 @@ raise SystemExit(worker.main())
                 print(
                     json.dumps(
                         {
-                            "fixture_xpra": True,
+                            "fixture_xpra": not args.xvfb_fixture,
+                            "fixture_xvfb": args.xvfb_fixture,
                             "diagnostic_only": args.diagnose_startup,
                             "private_session_bus_fixture_only": args.private_session_bus,
+                            "headless_probe_fixture_only": args.headless_probe,
+                            "software_rendering_fixture_only": args.software_rendering,
                             "sandbox_status_fixture_only": args.sandbox_status_output is not None,
                             "sandbox_status_captured": status_captured,
                             "native_nesting": args.native_nesting,
@@ -607,6 +748,16 @@ raise SystemExit(worker.main())
                 )
         finally:
             terminate(browser)
+            if group is not None:
+                # Reap only processes in the unique, nondelegated fixture leaf.
+                if (group / "cgroup.procs").read_text().strip():
+                    (group / "cgroup.kill").write_text("1")
+                    for _ in range(20):
+                        if not (group / "cgroup.procs").read_text().strip():
+                            break
+                        time.sleep(0.1)
+                if not (group / "cgroup.procs").read_text().strip():
+                    group.rmdir()
             terminate(xpra)
             stop.set()
             gateway.close()

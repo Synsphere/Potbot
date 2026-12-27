@@ -296,3 +296,17 @@ uses a separate GDK diagnostic capture only for the empty synthetic display.
 A D-Bus warning was observed; an isolated session-bus comparison failed
 before opening a window. Neither the black capture nor the startup receipt
 qualifies native rendering or sign-in. No live registration was added.
+
+## Positive native renderer fixture evidence
+
+The independent Xvfb baseline, static headless contrast and corrected scoped
+process accounting are retained in
+[renderer proof fixtures](../benchmarks/evidence/2026-12-27-native-owner-renderer-proof/README.md).
+The ordinary Xpra fixture (no software rendering override or diagnostic page)
+now exits zero with independently observed nested renderer user/PID/net
+namespaces, an extra seccomp filter, zero effective capabilities, no unknown
+living Chromium role and no external requests. Prior negative renderer
+observations were not proof of a failed Chromium sandbox: the initial
+process-role parser missed children. This is a substantial synthetic pass,
+not a signed-image/live sign-in qualification. Production launch registration
+and the exclusive owner viewer remain gated.
