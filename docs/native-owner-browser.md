@@ -285,3 +285,14 @@ own launch helper, verifies recursive cgroup retirement, then retires the
 exclusive display. Failed cleanup retains the display and resource fence.
 No live runtime factory or browser request endpoint is registered; the real
 exclusive display, root host service and Linux qualification remain pending.
+
+## Renderer-negative fixture follow-up
+
+The 27 December disposable fixture attempts are recorded in
+[the retained evidence](../benchmarks/evidence/2026-12-27-native-owner-xpra-fixtures/README.md).
+The harness distinguishes a Chromium window from renderer startup, requires
+all observed renderers to meet the namespace/seccomp/capability checks, and
+uses a separate GDK diagnostic capture only for the empty synthetic display.
+A D-Bus warning was observed; an isolated session-bus comparison failed
+before opening a window. Neither the black capture nor the startup receipt
+qualifies native rendering or sign-in. No live registration was added.

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import secrets
 import select
 import shutil
@@ -38,6 +39,31 @@ def terminate(process: subprocess.Popen | None) -> None:
             process.wait(timeout=5)
 
 
+def all_renderer_checks(
+    bases: list[tuple[int, dict[str, str], tuple[int, ...]]],
+    renderers: list[tuple[int, dict[str, str], tuple[int, ...]]],
+) -> tuple[bool, bool, bool]:
+    """Require one unambiguous browser baseline and every observed renderer."""
+    if len(bases) != 1 or not renderers:
+        return False, False, False
+    base_filters, base_status, base_ns = bases[0]
+    if len(base_ns) != 3 or base_filters <= 0 or base_status.get("Seccomp") != "2":
+        return False, False, False
+    nested = all(
+        len(ns) == 3 and all(a != b for a, b in zip(base_ns, ns, strict=True))
+        for _, _, ns in renderers
+    )
+    extra = all(
+        filters > base_filters and status.get("Seccomp") == "2" and status.get("NoNewPrivs") == "1"
+        for filters, status, _ in renderers
+    )
+    try:
+        zero_caps = all(int(status.get("CapEff", "1"), 16) == 0 for _, status, _ in renderers)
+    except ValueError:
+        zero_caps = False
+    return nested, extra, zero_caps
+
+
 def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
     """Read kernel metadata of only descendants of this synthetic fixture."""
     parents: dict[int, int] = {}
@@ -60,6 +86,8 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
     native_flags = True
     browser_seen = False
     renderer_seen = False
+    zygote_seen = False
+    gpu_seen = False
     metadata_unavailable = False
     for pid in descendants:
         proc = Path("/proc") / str(pid)
@@ -76,6 +104,8 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
                 )
             ):
                 native_flags = False
+            zygote_seen |= b"--type=zygote" in command
+            gpu_seen |= b"--type=gpu-process" in command
             if b"--type=renderer" in command:
                 renderer_seen = True
             elif not any(arg.startswith(b"--type=") for arg in command):
@@ -96,30 +126,21 @@ def fixture_sandbox_evidence(root_pid: int) -> dict[str, bool]:
         except (OSError, ValueError):
             metadata_unavailable = True
             continue
-    nested = False
-    extra_filter = False
-    zero_caps = False
-    for base_filters, base_status, base_ns in bases:
-        for renderer_filters, renderer_status, renderer_ns in renderers:
-            if (
-                renderer_filters > base_filters > 0
-                and base_status.get("Seccomp") == "2"
-                and renderer_status.get("Seccomp") == "2"
-                and renderer_status.get("NoNewPrivs") == "1"
-                and all(a != b for a, b in zip(base_ns, renderer_ns, strict=True))
-                and int(renderer_status.get("CapEff", "1"), 16) == 0
-            ):
-                nested = extra_filter = zero_caps = True
+    nested, extra_filter, zero_caps = all_renderer_checks(bases, renderers)
     return {
         "browser_process_observed": browser_seen,
         "renderer_process_observed": renderer_seen,
+        "zygote_process_observed": zygote_seen,
+        "gpu_process_observed": gpu_seen,
         "renderer_kernel_metadata_unavailable": metadata_unavailable
         or (renderer_seen and not renderers),
         "no_browser_sandbox_disable_flags": native_flags,
         "renderer_nested_user_pid_net": nested,
         "renderer_additional_seccomp_filter": extra_filter,
         "renderer_zero_effective_caps": zero_caps,
-        "native_browser_sandbox_verified": native_flags and nested and extra_filter and zero_caps,
+        "native_browser_sandbox_verified": (
+            native_flags and not metadata_unavailable and nested and extra_filter and zero_caps
+        ),
     }
 
 
@@ -127,9 +148,12 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rootfs", type=Path, required=True)
     parser.add_argument("--diagnose-startup", action="store_true")
+    parser.add_argument("--private-session-bus", action="store_true")
     parser.add_argument("--native-nesting", action="store_true")
     parser.add_argument("--sandbox-status-output", type=Path)
     args = parser.parse_args()
+    if args.private_session_bus and not args.diagnose_startup:
+        parser.error("private session-bus comparison requires the diagnostic fixture")
     if args.sandbox_status_output is not None and (
         args.diagnose_startup
         or args.sandbox_status_output.exists()
@@ -171,33 +195,55 @@ def main() -> int:
             # The fixture has no external routes or real account material. The
             # raw bytes never leave the ephemeral private filesystem.
             (code / "diagnostic.py").write_text(
-                """import json, subprocess, pathlib, worker
+                """import json, subprocess, pathlib, threading, time, worker
 original = subprocess.Popen
 path = pathlib.Path('/home/.tmp/synthetic-browser-stderr')
 def launch(*args, **kwargs):
     if args and args[0][0] == '/usr/bin/chromium':
+        if PRIVATE_BUS:
+            args=(('/usr/bin/dbus-run-session','--',*args[0]),*args[1:])
         with path.open('wb') as out:
             kwargs['stderr'] = out
             return original(*args, **kwargs)
     return original(*args, **kwargs)
 worker.subprocess.Popen = launch
+patterns = {
+    'fixture_chromium_native_sandbox_unavailable': (
+        b'No usable sandbox', b'Failed to move to new namespace', b'namespace sandbox'),
+    'fixture_chromium_operation_denied': (b'Operation not permitted',),
+    'fixture_chromium_root_uid': (b'Running as root',),
+    'fixture_chromium_display_unavailable': (b'Missing X server', b'cannot open display'),
+    'fixture_chromium_permission_denied': (b'Permission denied',),
+    'fixture_chromium_zygote_error': (b'zygote_host_impl', b'zygote_communication'),
+    'fixture_chromium_dbus_error': (b'Failed to connect to the bus',),
+    'fixture_private_bus_start_error': (b'dbus-run-session:',b'Failed to start message bus'),
+    'fixture_private_bus_bind_error': (b'Failed to bind socket',b'Failed to listen on socket'),
+    'fixture_private_bus_readonly_error': (b'Read-only file system',),
+    'fixture_private_bus_missing_path': (b'No such file or directory',),
+    'fixture_chromium_shared_memory_error': (b'Failed to create shared memory',),
+}
+seen = set()
+def report():
+    try:
+        with path.open('rb') as source:
+            raw = source.read(65536)
+    except OSError:
+        return
+    for phase, needles in patterns.items():
+        if phase not in seen and any(needle in raw for needle in needles):
+            seen.add(phase)
+            print(json.dumps({'phase':phase}),flush=True)
+def watch():
+    for index in range(90):
+        report()
+        if index == 20 and not seen:
+            print(json.dumps({'phase':'fixture_chromium_no_classified_error'}),flush=True)
+        time.sleep(1)
+threading.Thread(target=watch, daemon=True).start()
 status = worker.main()
-raw = path.read_bytes()[:65536] if path.exists() else b''
-if b'No usable sandbox' in raw or b'Failed to move to new namespace' in raw or b'namespace sandbox' in raw:
-    phase = 'fixture_chromium_native_sandbox_unavailable'
-elif b'Operation not permitted' in raw:
-    phase = 'fixture_chromium_operation_denied'
-elif b'Running as root' in raw:
-    phase = 'fixture_chromium_root_uid'
-elif b'Missing X server' in raw or b'cannot open display' in raw:
-    phase = 'fixture_chromium_display_unavailable'
-elif b'Permission denied' in raw:
-    phase = 'fixture_chromium_permission_denied'
-else:
-    phase = 'fixture_chromium_other_exit'
-print(json.dumps({'phase':phase}),flush=True)
+report()
 raise SystemExit(status)
-""",
+""".replace("PRIVATE_BUS", repr(args.private_session_bus)),
                 encoding="utf8",
             )
         if args.sandbox_status_output is not None:
@@ -399,7 +445,7 @@ raise SystemExit(worker.main())
                                 "sessionId": uuid4().hex,
                                 "primaryHost": "fixture.example",
                                 "hosts": ["fixture.example"],
-                                "expiresUnix": time.time() + 60,
+                                "expiresUnix": time.time() + 120,
                                 "parentNetDevice": host_device,
                                 "parentNetInode": host_inode,
                                 "gatewayToken": secrets.token_urlsafe(32),
@@ -413,11 +459,15 @@ raise SystemExit(worker.main())
                 # Do not terminate just because a window appears: Chromium
                 # can draw before the worker's separate startup receipt.
                 window = False
+                window_id = None
                 assertion = {"native_browser_sandbox_verified": False}
                 raw = bytearray()
                 assert browser.stdout is not None
                 receipt_line = b'{"phase":"native_browser_process_started"}\n'
-                for _ in range(80):
+                deadline = time.monotonic() + (
+                    30 if args.diagnose_startup or args.sandbox_status_output else 75
+                )
+                while time.monotonic() < deadline:
                     ready, _, _ = select.select([browser.stdout.fileno()], [], [], 0)
                     if ready and len(raw) < 4096:
                         raw.extend(os.read(browser.stdout.fileno(), 4096 - len(raw)))
@@ -431,26 +481,53 @@ raise SystemExit(worker.main())
                             timeout=3,
                             check=False,
                         )
-                        window = b"Chromium" in listing.stdout
+                        matched = re.search(
+                            rb"(?m)^\s*(0x[0-9a-fA-F]+)\s+[^\n]*Chromium", listing.stdout
+                        )
+                        if matched:
+                            window_id = int(matched.group(1), 16)
+                            window = True
                     if window and receipt_line in raw:
                         assertion = fixture_sandbox_evidence(browser.pid)
                         if assertion["native_browser_sandbox_verified"]:
                             break
                     time.sleep(0.25)
                 status_captured = False
-                if args.sandbox_status_output is not None and window and receipt_line in raw:
+                if (
+                    args.sandbox_status_output is not None
+                    and window_id is not None
+                    and receipt_line in raw
+                ):
                     # Xpra screenshots only this disposable, owner-less fixture
                     # display. Never run this against a private sign-in window.
                     screenshot = fixture / "sandbox-status.png"
                     time.sleep(1)
                     result = subprocess.run(
                         [
-                            "xpra",
-                            "screenshot",
+                            "/usr/bin/python3",
+                            "-c",
+                            (
+                                "import gi,sys;"
+                                "gi.require_version('Gdk','3.0');"
+                                "gi.require_version('GdkX11','3.0');"
+                                "from gi.repository import Gdk,GdkX11;"
+                                "assert Gdk.init_check([])[0];"
+                                "display=Gdk.Display.get_default();"
+                                "window=GdkX11.X11Window.foreign_new_for_display(display,int(sys.argv[2]));"
+                                "assert window is not None;"
+                                "w,h=window.get_width(),window.get_height();"
+                                "assert 0<w<=4096 and 0<h<=4096;"
+                                "pix=Gdk.pixbuf_get_from_window(window,0,0,w,h);"
+                                "assert pix is not None;"
+                                "pix.savev(sys.argv[1],'png',[],[])"
+                            ),
                             str(screenshot),
-                            f"socket:{sockets / 'protocol.sock'}",
+                            str(window_id),
                         ],
-                        env=env,
+                        # Explicit disposable fixture Xauthority and DISPLAY;
+                        # GDK reads the matched disposable Chromium window, not a live
+                        # Xpra stream or application screenshot API.
+                        env={**env, "GDK_BACKEND": "x11"},
                         stdout=subprocess.DEVNULL,
                         stderr=subprocess.DEVNULL,
                         timeout=10,
@@ -486,6 +563,14 @@ raise SystemExit(worker.main())
                             "fixture_chromium_display_unavailable",
                             "fixture_chromium_permission_denied",
                             "fixture_chromium_other_exit",
+                            "fixture_chromium_zygote_error",
+                            "fixture_chromium_dbus_error",
+                            "fixture_private_bus_start_error",
+                            "fixture_private_bus_bind_error",
+                            "fixture_private_bus_readonly_error",
+                            "fixture_private_bus_missing_path",
+                            "fixture_chromium_shared_memory_error",
+                            "fixture_chromium_no_classified_error",
                         }:
                             phases.append(value["phase"])
                     except (TypeError, ValueError):
@@ -495,6 +580,7 @@ raise SystemExit(worker.main())
                         {
                             "fixture_xpra": True,
                             "diagnostic_only": args.diagnose_startup,
+                            "private_session_bus_fixture_only": args.private_session_bus,
                             "sandbox_status_fixture_only": args.sandbox_status_output is not None,
                             "sandbox_status_captured": status_captured,
                             "native_nesting": args.native_nesting,
