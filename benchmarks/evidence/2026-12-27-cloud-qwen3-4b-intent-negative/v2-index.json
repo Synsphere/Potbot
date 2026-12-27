@@ -1,0 +1,63 @@
+{
+  "dev": {
+    "correct": 23,
+    "dispatch": 30,
+    "errors": [
+      [
+        "q3v2-dev-G-0",
+        "G",
+        "C",
+        null
+      ],
+      [
+        "q3v2-dev-B-1",
+        "B",
+        "H",
+        null
+      ],
+      [
+        "q3v2-dev-D-1",
+        "D",
+        "H",
+        null
+      ],
+      [
+        "q3v2-dev-B-2",
+        "B",
+        "H",
+        null
+      ],
+      [
+        "q3v2-dev-E-2",
+        "E",
+        "I",
+        null
+      ],
+      [
+        "q3v2-dev-D-0",
+        "D",
+        "H",
+        null
+      ],
+      [
+        "q3v2-dev-G-2",
+        "G",
+        "H",
+        null
+      ]
+    ],
+    "median_seconds": 3.2200125704999323,
+    "terminal": 30,
+    "untouched": 0
+  },
+  "qualifications_dispatched": 0,
+  "qualified": false,
+  "screen": {
+    "correct": 0,
+    "dispatch": 0,
+    "errors": [],
+    "median_seconds": null,
+    "terminal": 0,
+    "untouched": 12
+  }
+}

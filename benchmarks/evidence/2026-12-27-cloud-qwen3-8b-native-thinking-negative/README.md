@@ -1,0 +1,7 @@
+# Qwen3-8B native reasoning-enabled direct intent diagnostic negatives
+
+Same pinned Qwen3 8B Q4_K_M and official b13735 llama.cpp CPU binary as earlier no-think profile, explicit native Jinja reasoning-enabled chat, DeepSeek-style thought separation, 128-thought-token budget / 160 total tokens, 200 s per-case deadline; synthetic paired development-only replay, no qualification. Exact runtime hashes, request digests, original responses and receipt IDs in archives.
+
+First native grammar-constrained protocol suppressed genuine reasoning: one terminal wrong final letter, zero reasoning, invalid protocol, 29 untested; no promotion. Corrected native chat without generation-time grammar used exact final one-letter parse and nonempty reasoning requirement. Original invalid case excluded, not retried. Two real correct terminals with separated reasoning and 133 completion tokens each (104.06s and 169.62s), both matched non-thinking baseline. Third dispatched case timed out at 200.07s; ambiguous, no usable model response, not retried. 26 remaining paired cases and original 12-case screen remain untouched; no new dev or qualification cohort constructed/dispatched. Model stopped. This is protocol/latency negative evidence only, not qualification or improved classification.
+
+Archive SHA256 grammar-invalid c7ebab532c4b59ca3af19222fcee769e7f2a39fd5cbdf9d0400bca25f8726ad9; corrected a8220685eb19c521099eac26d87075c92da191f298d9641368ee34aa40dbc1ed. No live tools, real prompts, private data, or external inference.

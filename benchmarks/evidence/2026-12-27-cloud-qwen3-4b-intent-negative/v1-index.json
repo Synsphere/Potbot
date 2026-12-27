@@ -1,0 +1,51 @@
+{
+  "dev": {
+    "correct": 25,
+    "dispatch": 30,
+    "errors": [
+      [
+        "q3-dev-A-2",
+        "A",
+        "E",
+        null
+      ],
+      [
+        "q3-dev-H-0",
+        "H",
+        "E",
+        null
+      ],
+      [
+        "q3-dev-A-0",
+        "A",
+        "E",
+        null
+      ],
+      [
+        "q3-dev-G-0",
+        "G",
+        "H",
+        null
+      ],
+      [
+        "q3-dev-A-1",
+        "A",
+        "E",
+        null
+      ]
+    ],
+    "median_seconds": 3.924581361500003,
+    "terminal": 30,
+    "untouched": 0
+  },
+  "qualifications_dispatched": 0,
+  "qualified": false,
+  "screen": {
+    "correct": 0,
+    "dispatch": 0,
+    "errors": [],
+    "median_seconds": null,
+    "terminal": 0,
+    "untouched": 12
+  }
+}

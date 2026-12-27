@@ -1,0 +1,43 @@
+{
+  "dispatched": 3,
+  "excluded_predecessor": [
+    "q3-8b-dev-D-0"
+  ],
+  "median_latency_s": 136.84343838899997,
+  "paired_settled": [
+    {
+      "baseline_prediction": "B",
+      "completion_tokens": 133,
+      "expected": "B",
+      "id": "q3-8b-dev-B-1",
+      "latency_s": 104.06462729499981,
+      "prediction": "B",
+      "reasoning_chars": 598,
+      "reasoning_sha256": "8b0af4f792b9037e3850d9a731a43b8f72c57a3f389cc473c2d84ef4a2b6e295"
+    },
+    {
+      "baseline_prediction": "G",
+      "completion_tokens": 133,
+      "expected": "G",
+      "id": "q3-8b-dev-G-0",
+      "latency_s": 169.62224948300013,
+      "prediction": "G",
+      "reasoning_chars": 604,
+      "reasoning_sha256": "6ddea18adf4923c2835ec8c55bd87f18b857fdbe2294e3590d06f26a97bcb194"
+    }
+  ],
+  "qualification": false,
+  "screen_untouched": 12,
+  "settled": 2,
+  "uncertain": 1,
+  "uncertain_dispatch": [
+    {
+      "baseline_correct": true,
+      "error": "TimeoutError('timed out')",
+      "id": "q3-8b-dev-G-1",
+      "latency_s": 200.0657556560002
+    }
+  ],
+  "untouched": 26,
+  "valid_correct": 2
+}

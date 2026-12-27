@@ -1,0 +1,33 @@
+{
+  "dev": {
+    "correct": 28,
+    "dispatch": 30,
+    "errors": [
+      [
+        "q3-8b-dev-D-0",
+        "D",
+        "E",
+        null
+      ],
+      [
+        "q3-8b-dev-H-2",
+        "H",
+        "A",
+        null
+      ]
+    ],
+    "median_seconds": 3.3470574864999776,
+    "terminal": 30,
+    "untouched": 0
+  },
+  "qualifications_dispatched": 0,
+  "qualified": false,
+  "screen": {
+    "correct": 0,
+    "dispatch": 0,
+    "errors": [],
+    "median_seconds": null,
+    "terminal": 0,
+    "untouched": 12
+  }
+}

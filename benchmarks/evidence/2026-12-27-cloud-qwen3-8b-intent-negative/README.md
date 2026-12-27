@@ -1,0 +1,5 @@
+# Qwen3-8B direct task-role classification development negative
+
+Official Apache-2.0 Qwen/Qwen3-8B-GGUF revision 7c41481f57cb95916b40956ab2f0b139b296d974, exact 5,027,783,488 byte Q4_K_M SHA256 d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785. Official ggml-org/llama.cpp b13735 Linux x64 CPU-only (pinned archive digest in protocol), unchanged V1 single-letter grammar, non-thinking ChatML and original V1 role descriptions; distinct frozen development cases and original 12-case screen still untouched. Native execution completed 30/30 decisions, correct 28/30 with research→extraction and tool_selection→reasoning; median 3.347s; no timeouts, no uncertain dispatches. Model load 9.58s, 5.44 GiB available following load. Failed development gate; no qualification cases constructed/dispatched and no promotion.
+
+Archive includes exact frozen inputs, original response/dispatch receipts, runtime, independent regrader and source. Archive SHA256 130e295e8210487fc2ad8d176c2341b5bd0b70f00a856a47575936baa0221618. Public weight download pin recorded, not duplicated.
