@@ -1,0 +1,25 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "signed_image_verified": true,
+  "unmodified_packaged_worker_fixture_verified": true,
+  "exclusive_xpra_retirement_verified": true,
+  "browser_cgroup_retirement_verified": true,
+  "source_sha256": {
+    "scripts/qualify_native_owner_xpra.py": "fc977dee5e511b454f670dd5c84f479ffbad78d3eec095f4b6072efe50d83971",
+    "tests/unit/test_native_owner_xpra_fixture.py": "64aefa4979f97680389ba0820ec1d07aaa886e38248feb5cc3623fc1019dab09"
+  },
+  "receipts_sha256": {
+    "ci-identity.json": "f3729a5978de2d12dd1e219298509365caf0e315024262c959ce50e8d7ac8dae",
+    "first-display-timeout.json": "26a5330b5bda98ad8bf7e8c85de257e6a4df5e2d05ffcda24b488b71994f7d96",
+    "immutable-worker-bounded-retirement.jsonl": "5a0848ff2b821fcddfea4d9a7fd4e6ae214ae4886657f17455ba9ed4d4238dbe",
+    "immutable-worker-pass-1.jsonl": "2f1827e959f8a59f0ef5ca6e3248ccd1295f644cff76dd4da9e00bf1e18e2711",
+    "long-socket-path-attempt.json": "4d788a9253419c5573ddbd90ad9592984f27eb31580d8707676ca3f1b0d0e7ba",
+    "manifest.json": "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108",
+    "README.md": "f0660fa57de28f50d8bfba43504d56423769026706ad194c0f31ce3076ddaaa2",
+    "renderer-pass-retirement-race.jsonl": "245ec62ad2be4835668e836264a5ef62367daff8f1fdede2d7337f9d09513182",
+    "retirement-race-recovery.json": "ddf0bbf5d3f1b50c5f4b3fcba81a326a87dc7a3d1983b95262decdc198e65934",
+    "signature.json": "16c3fa84b05d657de9a99ffab58f1593d363a5d96cbe42a03c1e89cd02fe1eb9",
+    "verified-image-identity.json": "c16a4150eb4042ad4656b486693df67092f30c6c10ec45937713ce862f640045"
+  }
+}

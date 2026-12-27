@@ -54,3 +54,48 @@ def test_one_unsafe_renderer_prevents_qualification(bad, expected) -> None:
 )
 def test_fixture_process_roles(command, comm, state, expected):
     assert fixture.fixture_chromium_role(command, comm, state) == expected
+
+
+def test_immutable_worker_requires_exact_packaged_bytes(tmp_path):
+    import hashlib
+
+    worker = tmp_path / "opt/potbot/native_owner_browser_worker.py"
+    worker.parent.mkdir(parents=True)
+    worker.write_bytes(b"synthetic worker")
+    expected = hashlib.sha256(worker.read_bytes()).hexdigest()
+    assert fixture.verify_immutable_worker(tmp_path, expected) == expected
+    with pytest.raises(ValueError):
+        fixture.verify_immutable_worker(tmp_path, "0" * 64)
+    with pytest.raises(ValueError):
+        fixture.verify_immutable_worker(tmp_path, "not-a-digest")
+
+
+def test_fixture_cgroup_retirement_retries_transient_busy(monkeypatch):
+    import errno
+
+    class FakeGroup:
+        parent = Path("/sys/fs/cgroup")
+        name = "potbot-owner-fixture-" + "a" * 32
+        attempts = 0
+
+        def exists(self):
+            return True
+
+        def __truediv__(self, name):
+            assert name == "cgroup.events"
+            return self
+
+        def read_text(self):
+            return "populated 0\nfrozen 0\n"
+
+        def rmdir(self):
+            self.attempts += 1
+            if self.attempts == 1:
+                raise OSError(errno.EBUSY, "synthetic busy")
+
+    group = FakeGroup()
+    monkeypatch.setattr(fixture.time, "sleep", lambda _: None)
+    assert fixture.retire_fixture_cgroup(group)
+    assert group.attempts == 2
+    with pytest.raises(ValueError):
+        fixture.retire_fixture_cgroup(Path("/sys/fs/cgroup/not-a-fixture"))

@@ -387,3 +387,21 @@ The actual native display protocol and the separate authenticated binary
 relay are now tested; the end-to-end Qt/WebSocket decoder, new signed
 immutable worker image and complete live browser lifecycle still require
 acceptance before production registration.
+
+## Signed immutable worker acceptance
+
+A previously published amd64 image `51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108`
+from [CI run 52009812745](https://github.com/Synsphere/Potbot/actions/runs/52009812745)
+contains the exact native worker and supporting modules in current main. Its
+Cosign signature, immutable layer/config digests and packaged module hashes
+were independently verified on Dragon. The normal nested Chromium worker
+ran directly from the read-only unpacked image without code overlay, with the
+pinned exclusive Xpra display and a deny-all synthetic gateway.
+
+After retaining a browser cgroup EBUSY cleanup race, the fixture now
+retries bounded removal and separately retires the display and gateway.
+A new run verified Chromium startup/window, renderer namespace isolation,
+additional seccomp, zero effective capabilities and complete resource
+retirement with no cleanup failures. See [signed fixture receipts](../benchmarks/evidence/2026-12-27-signed-native-owner-worker/index.json).
+This supports the signed-image startup component only, not live OAuth
+qualification or the actual Qt binary relay and session handoff.

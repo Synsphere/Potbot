@@ -1,0 +1,38 @@
+{
+  "all_current_oci_blobs_verified": true,
+  "config_digest": "sha256:97ee0549b647e5b46b49cefecab7b2d8171adcd0ee38a0300d0a3f8bd761fa4b",
+  "cosign_sha256": "d437b8f0d30f5dec169337607fcfa0238de1348503e175f1bb5b94330b1ee409",
+  "layer_digests": [
+    "sha256:6e1dba24413397f95e01db64b86adeda6c013305b40a937d51d008b1a9a6b04a",
+    "sha256:2e11e5da0fbac1534568a5d6255fe1ce9cb9b2f75935685500d7f9f913ff1c59",
+    "sha256:b00ebfcfaa3f84112b96d0005fe03c35c1e0d1b3f98de17499212ce8779a6e46",
+    "sha256:b63a844aa4cb143813df65d7a32360bcd7b46083cf1dd0942255b90df9b26d6f",
+    "sha256:7239954f602c6c525364b7968a802f6ed28cfb0af66a05f13ec433b27741e5da",
+    "sha256:7608667ae2638e714e16d705dfa9e124b057a2a25899e58799d0737d626141e9",
+    "sha256:1b664a3df6606d9007301ad75c8a02f8d5e9bcf47cc692c816be6a96d2767b5a",
+    "sha256:ecf5ba8c3603c197f2fa2b0e7d3ddab6011630a0bd8070d2d8cc30c7bd7d7f61",
+    "sha256:e5cae815563ea3f78b16127a6f1a19315515583ceb241ee213a198207c19cb61",
+    "sha256:3fcf4249f90a9f9149df7f9d5839cfa32782ff5ba0baac2653d6921a38cea368",
+    "sha256:8ce235d63db5947a641a14c8badf775a52d530991b9b01e3b35a0d6dce478149",
+    "sha256:d42e221433adfbb253beeb71e41d713947a1d2cf32e4ec1f0fc387e68699d76d",
+    "sha256:029eb5c663d0d977b12d5aba5b1e1cbddfc316f86dc86709daa39f54b3b8d77e",
+    "sha256:582cc471a08f4a6e18cf969c7039a6f870bac261504361b8c0ca23cf6167cee9",
+    "sha256:13bdcdda751b9752fb01458af3c2a89b57755544cd0b3778d30e40a25eaa4bd2",
+    "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+  ],
+  "manifest_sha256": "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108",
+  "normalized_manifest": "sha256:da9ecfc4408166afe40d0c4816d4904710359c935dbcd9a656780f56cbe05dc3",
+  "oidc_issuer": "https://token.actions.githubusercontent.com",
+  "packaged_file_sha256": {
+    "native_owner_browser_worker.py": "8c9bcc44837f4e07e5b86d77e825e98426ffe48ca8e2a273e3672efd01ef693f",
+    "potbot/domain/errors.py": "36b942ac6087fa9436586bf2e936ed4a2d49b95ea4cd718170a15f253c0e25a8",
+    "potbot/tools/connect_policy.py": "2fb7e353528eacfbbe06ef8bdb408d89ba4544e8a69ee34d2f0a60e9be7ee072",
+    "potbot/tools/native_owner_browser.py": "a7a9cdbc7361da7327945350074e85e86b52b873d21fb85a60c46e2c157245fd"
+  },
+  "production_qualified": false,
+  "signature_receipt_sha256": "16c3fa84b05d657de9a99ffab58f1593d363a5d96cbe42a03c1e89cd02fe1eb9",
+  "signed_blobs_verified": 18,
+  "signed_manifest": "sha256:51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108",
+  "signer": "https://github.com/Synsphere/Potbot/.github/workflows/sandbox-system-image.yml@refs/heads/main",
+  "source_commit": "e6116db458402e144107a5582bad24606b8dfcb5"
+}

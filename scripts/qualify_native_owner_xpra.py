@@ -9,6 +9,8 @@ native process/window inside the dedicated private Xpra display.
 from __future__ import annotations
 
 import argparse
+import errno
+import hashlib
 import json
 import os
 import re
@@ -37,6 +39,30 @@ def terminate(process: subprocess.Popen | None) -> None:
         except subprocess.TimeoutExpired:
             process.kill()
             process.wait(timeout=5)
+
+
+def retire_fixture_cgroup(group: Path, timeout: float = 12.0) -> bool:
+    """Bound the retry to the exact synthetic cgroup; populated is not retired."""
+    if group.parent != Path("/sys/fs/cgroup") or not re.fullmatch(
+        r"potbot-owner-fixture-[a-f0-9]{32}", group.name
+    ):
+        raise ValueError("Unexpected fixture cgroup")
+    if not group.exists():
+        return True
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        events = dict(line.split() for line in (group / "cgroup.events").read_text().splitlines())
+        if events.get("populated") != "0":
+            (group / "cgroup.kill").write_text("1")
+        else:
+            try:
+                group.rmdir()
+                return True
+            except OSError as error:
+                if error.errno not in (errno.EBUSY, errno.ENOTEMPTY):
+                    raise
+        time.sleep(0.1)
+    return False
 
 
 def all_renderer_checks(
@@ -185,6 +211,21 @@ def fixture_sandbox_evidence(root_pid: int, group: Path | None = None) -> dict[s
     }
 
 
+def verify_immutable_worker(rootfs: Path, expected: str) -> str:
+    """Verify exact packaged bytes; signature and rootfs custody are external gates."""
+    worker = rootfs / "opt/potbot/native_owner_browser_worker.py"
+    if (
+        not re.fullmatch(r"[a-f0-9]{64}", expected)
+        or worker.resolve(strict=True) != worker
+        or not worker.is_file()
+    ):
+        raise ValueError("Immutable native worker path or pin invalid")
+    actual = hashlib.sha256(worker.read_bytes()).hexdigest()
+    if actual != expected:
+        raise ValueError("Immutable native worker digest differs")
+    return actual
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--rootfs", type=Path, required=True)
@@ -196,6 +237,9 @@ def main() -> int:
     parser.add_argument("--software-rendering", action="store_true")
     parser.add_argument("--fixture-cgroup", action="store_true")
     parser.add_argument("--sandbox-status-output", type=Path)
+    parser.add_argument("--immutable-worker-sha256")
+    parser.add_argument("--fixture-xpra-sha256")
+    parser.add_argument("--fixture-join-sha256")
     args = parser.parse_args()
     if args.software_rendering and args.sandbox_status_output is None:
         parser.error("software rendering comparison requires the synthetic status page")
@@ -209,7 +253,23 @@ def main() -> int:
         or not args.sandbox_status_output.parent.is_dir()
     ):
         parser.error("sandbox-status capture requires a new file and no other diagnostic mode")
+    immutable = args.immutable_worker_sha256 is not None
+    if immutable and (
+        not args.native_nesting
+        or not args.fixture_cgroup
+        or args.xvfb_fixture
+        or args.diagnose_startup
+        or args.private_session_bus
+        or args.headless_probe
+        or args.software_rendering
+        or args.sandbox_status_output is not None
+        or not args.fixture_xpra_sha256
+        or not args.fixture_join_sha256
+    ):
+        parser.error("immutable acceptance requires the ordinary nested Xpra and cgroup fixture")
     rootfs = args.rootfs.resolve(strict=True)
+    if immutable:
+        verify_immutable_worker(rootfs, args.immutable_worker_sha256)
     for relative in ("usr/bin/chromium", "opt/potbot/browser/bin/python"):
         assert (rootfs / relative).is_file(), relative
     host_device, host_inode = network_namespace_identity()
@@ -228,17 +288,18 @@ def main() -> int:
         code = fixture / "code"
         for directory in (runtime, sockets, code):
             directory.mkdir(mode=0o700)
-        for relative in (
-            "tools/native_owner_browser.py",
-            "tools/connect_policy.py",
-            "domain/errors.py",
-        ):
-            dest = code / "potbot" / relative
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / "src/potbot" / relative, dest)
-        shutil.copyfile(
-            ROOT / "src/potbot/tools/native_owner_browser_worker.py", code / "worker.py"
-        )
+        if not immutable:
+            for relative in (
+                "tools/native_owner_browser.py",
+                "tools/connect_policy.py",
+                "domain/errors.py",
+            ):
+                dest = code / "potbot" / relative
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / "src/potbot" / relative, dest)
+            shutil.copyfile(
+                ROOT / "src/potbot/tools/native_owner_browser_worker.py", code / "worker.py"
+            )
         if args.diagnose_startup:
             # Test-only interception of process stderr, not any browser request.
             # The fixture has no external routes or real account material. The
@@ -346,6 +407,9 @@ raise SystemExit(worker.main())
         stop = threading.Event()
         gateway_path = fixture / "fixture.sock"
         group = None
+        display_lease = None
+        display_parent = None
+        display_group_root = None
         gateway = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         gateway.bind(str(gateway_path))
         os.chmod(gateway_path, 0o600)
@@ -388,7 +452,43 @@ raise SystemExit(worker.main())
             gateway_thread = threading.Thread(target=deny_gateway, daemon=True)
             gateway_thread.start()
             with (fixture / "xpra.log").open("wb") as log:
-                if args.xvfb_fixture:
+                if immutable:
+                    from potbot.domain.auth import WorkspaceContext
+                    from potbot.tools.native_owner_approvals import NativeOwnerScope
+                    from potbot.tools.native_owner_cgroup import NativeOwnerCgroup
+                    from potbot.tools.native_owner_display import NativeOwnerDisplayLease
+
+                    suffix = uuid4().hex[:8]
+                    display_root = Path("/run") / ("potbot-native-immutable-" + suffix)
+                    display_root.mkdir(mode=0o700)
+                    display_parent = Path("/sys/fs/cgroup") / ("potbot-native-immutable-" + suffix)
+                    display_parent.mkdir(mode=0o700)
+                    (display_parent / "cgroup.subtree_control").write_text("+memory +pids")
+                    display_group_root = display_parent / "potbot-native-owner"
+                    display_group_root.mkdir(mode=0o700)
+                    (display_group_root / "cgroup.subtree_control").write_text("+memory +pids")
+                    scope = NativeOwnerScope(
+                        WorkspaceContext(uuid4(), uuid4()),
+                        uuid4(),
+                        uuid4(),
+                        "a" * 64,
+                        "fixture.example",
+                        ("fixture.example",),
+                    )
+                    display_lease = NativeOwnerDisplayLease(
+                        scope=scope,
+                        operator_root=display_root,
+                        xpra_sha256=args.fixture_xpra_sha256,
+                        join_sha256=args.fixture_join_sha256,
+                        resources=NativeOwnerCgroup(display_group_root),
+                        still_approved=lambda: not stop.is_set(),
+                    )
+                    display_lease.start()
+                    assert display_lease.healthy()
+                    display, auth = display_lease.display, display_lease.authority
+                    x_socket = Path(f"/tmp/.X11-unix/X{display}")
+                    env.update(DISPLAY=f":{display}", XAUTHORITY=str(auth))
+                elif args.xvfb_fixture:
                     # Fresh private cookie, never an existing display or host credential.
                     subprocess.run(
                         ["xauth", "-f", str(auth)],
@@ -453,14 +553,15 @@ raise SystemExit(worker.main())
                         stdout=log,
                         stderr=log,
                     )
-                for _ in range(80):
-                    if xpra.poll() is not None:
-                        raise RuntimeError("fixture display server exited")
-                    if x_socket.is_socket() and auth.stat().st_size:
-                        break
-                    time.sleep(0.25)
-                else:
-                    raise RuntimeError("fixture display server did not start")
+                if not immutable:
+                    for _ in range(80):
+                        if xpra.poll() is not None:
+                            raise RuntimeError("fixture display server exited")
+                        if x_socket.is_socket() and auth.stat().st_size:
+                            break
+                        time.sleep(0.25)
+                    else:
+                        raise RuntimeError("fixture display server did not start")
                 subprocess.run(
                     ["xdpyinfo"],
                     env=env,
@@ -471,23 +572,24 @@ raise SystemExit(worker.main())
                 )
                 # Synchronize only the fixture's ephemeral authority with the
                 # new UTS namespace, never existing Potbot/browser credentials.
-                result = subprocess.run(
-                    ["xauth", "-f", str(auth), "nlist", f":{display}"],
-                    env=env,
-                    capture_output=True,
-                    check=True,
-                    timeout=5,
-                )
-                line = next(line for line in result.stdout.splitlines() if line.strip())
-                subprocess.run(
-                    ["xauth", "-f", str(auth), "nmerge", "-"],
-                    input=b"ffff" + line[4:] + b"\n",
-                    env=env,
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    check=True,
-                    timeout=5,
-                )
+                if not immutable:
+                    result = subprocess.run(
+                        ["xauth", "-f", str(auth), "nlist", f":{display}"],
+                        env=env,
+                        capture_output=True,
+                        check=True,
+                        timeout=5,
+                    )
+                    line = next(line for line in result.stdout.splitlines() if line.strip())
+                    subprocess.run(
+                        ["xauth", "-f", str(auth), "nmerge", "-"],
+                        input=b"ffff" + line[4:] + b"\n",
+                        env=env,
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        check=True,
+                        timeout=5,
+                    )
                 fd = _seccomp_fd(
                     private_owner_browser_ipc=True,
                     private_owner_chromium_nested=args.native_nesting,
@@ -537,9 +639,7 @@ raise SystemExit(worker.main())
                             "--ro-bind",
                             str(gateway_path),
                             "/home/.tmp/.potbot-connect/egress.sock",
-                            "--ro-bind",
-                            str(code),
-                            "/home/.tmp/.fixture",
+                            *([] if immutable else ["--ro-bind", str(code), "/home/.tmp/.fixture"]),
                             "--clearenv",
                             "--setenv",
                             "DISPLAY",
@@ -559,7 +659,9 @@ raise SystemExit(worker.main())
                             str(fd),
                             "--",
                             "/opt/potbot/browser/bin/python",
-                            "/home/.tmp/.fixture/diagnostic.py"
+                            "/opt/potbot/native_owner_browser_worker.py"
+                            if immutable
+                            else "/home/.tmp/.fixture/diagnostic.py"
                             if args.diagnose_startup
                             else "/home/.tmp/.fixture/sandbox_status.py"
                             if args.sandbox_status_output is not None
@@ -716,6 +818,13 @@ raise SystemExit(worker.main())
                 print(
                     json.dumps(
                         {
+                            "immutable_worker_executed": immutable,
+                            "exclusive_native_display": display_lease is not None
+                            and display_lease.healthy(),
+                            "xpra_sha256": args.fixture_xpra_sha256,
+                            "join_sha256": args.fixture_join_sha256,
+                            "worker_sha256": args.immutable_worker_sha256,
+                            "fixture_overlay_used": not immutable,
                             "fixture_xpra": not args.xvfb_fixture,
                             "fixture_xvfb": args.xvfb_fixture,
                             "diagnostic_only": args.diagnose_startup,
@@ -747,22 +856,63 @@ raise SystemExit(worker.main())
                     else 1
                 )
         finally:
-            terminate(browser)
+            # Independently attempt each retirement. A transient browser-leaf
+            # EBUSY must not skip the private display or gateway fence.
+            failures = []
+            try:
+                terminate(browser)
+            except (OSError, subprocess.SubprocessError):
+                failures.append("browser_process")
+            browser_retired = group is None
             if group is not None:
-                # Reap only processes in the unique, nondelegated fixture leaf.
-                if (group / "cgroup.procs").read_text().strip():
-                    (group / "cgroup.kill").write_text("1")
-                    for _ in range(20):
-                        if not (group / "cgroup.procs").read_text().strip():
-                            break
-                        time.sleep(0.1)
-                if not (group / "cgroup.procs").read_text().strip():
-                    group.rmdir()
-            terminate(xpra)
+                try:
+                    browser_retired = retire_fixture_cgroup(group)
+                except (OSError, ValueError):
+                    browser_retired = False
+                if not browser_retired:
+                    failures.append("browser_cgroup")
             stop.set()
+            try:
+                terminate(xpra)
+            except (OSError, subprocess.SubprocessError):
+                failures.append("legacy_display")
+            if display_lease is not None:
+                retired = display_lease.retire()
+                if retired and display_group_root is not None and display_parent is not None:
+                    try:
+                        display_group_root.rmdir()
+                        display_parent.rmdir()
+                    except OSError:
+                        retired = False
+                if not retired:
+                    failures.append("exclusive_display")
+                print(
+                    json.dumps(
+                        {
+                            "exclusive_native_display_retired": retired,
+                            "exclusive_display_failure_phase": display_lease.failure_phase,
+                            "display_cgroup_root_removed": display_parent is not None
+                            and not display_parent.exists(),
+                        }
+                    ),
+                    flush=True,
+                )
             gateway.close()
             if gateway_thread is not None:
                 gateway_thread.join(timeout=3)
+                if gateway_thread.is_alive():
+                    failures.append("gateway_thread")
+            print(
+                json.dumps(
+                    {
+                        "browser_fixture_cgroup_retired": browser_retired,
+                        "fixture_cleanup_failures": failures,
+                    }
+                ),
+                flush=True,
+            )
+            if failures:
+                raise RuntimeError("Synthetic fixture retirement incomplete")
 
 
 if __name__ == "__main__":
