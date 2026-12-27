@@ -1,0 +1,214 @@
+{
+  "changed_encoder_tensors": 101,
+  "changed_tensors": 103,
+  "checkpoint_bytes": 90880544,
+  "checkpoint_recovery": [
+    {
+      "bytes": 271586345,
+      "completed_epoch": 1,
+      "file": "recovery-epoch1.pt",
+      "initial_tensor_hashes_sha256": "7b5a7dd289d00a62a38976f570f6bea08680899da7beb60b2a158de767c07be1",
+      "recovery_runner_sha256": "f892da2055574c86ef5a947009e68973807e06b52a27bc1163fceec9081f2b83",
+      "sha256": "396b78827a9611830d74abe9751080a0cf2c8ef17783b7b1f540e865e5269f30",
+      "steps": 59,
+      "train_correct": 557,
+      "train_mean_loss": 1.4748343464390385,
+      "train_rows": 933
+    },
+    {
+      "bytes": 271590121,
+      "completed_epoch": 2,
+      "file": "recovery-epoch2.pt",
+      "initial_tensor_hashes_sha256": "7b5a7dd289d00a62a38976f570f6bea08680899da7beb60b2a158de767c07be1",
+      "recovery_runner_sha256": "f892da2055574c86ef5a947009e68973807e06b52a27bc1163fceec9081f2b83",
+      "sha256": "b209199b6da2193efe2a165396d33375c3c336166cda23279af0d9395a494b1b",
+      "steps": 118,
+      "train_correct": 883,
+      "train_mean_loss": 0.32282184992316965,
+      "train_rows": 933
+    },
+    {
+      "bytes": 271593897,
+      "completed_epoch": 3,
+      "file": "recovery-epoch3.pt",
+      "initial_tensor_hashes_sha256": "7b5a7dd289d00a62a38976f570f6bea08680899da7beb60b2a158de767c07be1",
+      "recovery_runner_sha256": "f892da2055574c86ef5a947009e68973807e06b52a27bc1163fceec9081f2b83",
+      "sha256": "d7d82bfdf95be76e97a180fac235ecfa947cf7d8b22f857c8ce2c16120873d38",
+      "steps": 177,
+      "train_correct": 927,
+      "train_mean_loss": 0.0917019615387035,
+      "train_rows": 933
+    }
+  ],
+  "checkpoint_sha256": "fb741cd1efe5dcc6a4ff1be345ea394f3f1fe9d51ec0111e9efed30506789a1e",
+  "epoch": [
+    {
+      "correct": 557,
+      "epoch": 1,
+      "mean_loss": 1.4748343464390385,
+      "rows": 933,
+      "steps": 59
+    },
+    {
+      "correct": 883,
+      "epoch": 2,
+      "mean_loss": 0.32282184992316965,
+      "rows": 933,
+      "steps": 59
+    },
+    {
+      "correct": 927,
+      "epoch": 3,
+      "mean_loss": 0.0917019615387035,
+      "rows": 933,
+      "steps": 59
+    }
+  ],
+  "holdout_stop": "two errors: mathematically impossible >=562/563",
+  "prior_restart": {
+    "attempt": "original fixed training",
+    "evaluation_dispatched": 0,
+    "observed_last_loss": 1.8233,
+    "observed_running_accuracy": 0.334,
+    "observed_steps": 20,
+    "observed_training_rows": 320,
+    "result": "cloud reset erased workspace and incomplete optimizer state; restart exact frozen recipe from base, no reconstructed outputs"
+  },
+  "qualification": false,
+  "results": {
+    "dev": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 3
+        },
+        "classification": {
+          "classification": 3
+        },
+        "coding": {
+          "coding": 3
+        },
+        "evaluation": {
+          "evaluation": 3
+        },
+        "extraction": {
+          "extraction": 3
+        },
+        "planning": {
+          "planning": 3
+        },
+        "reasoning": {
+          "reasoning": 3
+        },
+        "research": {
+          "research": 3
+        },
+        "steering": {
+          "steering": 3
+        },
+        "tool_selection": {
+          "tool_selection": 3
+        }
+      },
+      "correct": 30,
+      "dispatch": 30,
+      "errors": [],
+      "median_s": 0.06433315949993812,
+      "terminal": 30,
+      "untouched": 0
+    },
+    "holdout": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 3
+        },
+        "classification": {
+          "classification": 1
+        },
+        "coding": {
+          "classification": 1,
+          "coding": 3
+        },
+        "evaluation": {
+          "evaluation": 1
+        },
+        "extraction": {
+          "extraction": 2
+        },
+        "planning": {
+          "planning": 4
+        },
+        "research": {
+          "research": 3
+        },
+        "steering": {
+          "steering": 3
+        },
+        "tool_selection": {
+          "coding": 1,
+          "tool_selection": 2
+        }
+      },
+      "correct": 22,
+      "dispatch": 24,
+      "errors": [
+        {
+          "expected": "coding",
+          "family": "coding-5",
+          "id": "ft-holdout-1-17",
+          "predicted": "classification",
+          "text": "Generate a script that renames each survey map according to the specified naming rule, not a list of names."
+        },
+        {
+          "expected": "tool_selection",
+          "family": "tool_selection-3",
+          "id": "ft-holdout-7-13",
+          "predicted": "coding",
+          "text": "Identify the function whose declared input can accept a committee note; do not call that function."
+        }
+      ],
+      "median_s": 0.0545617664998872,
+      "terminal": 24,
+      "untouched": 539
+    },
+    "screen": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 1
+        },
+        "classification": {
+          "classification": 1
+        },
+        "coding": {
+          "coding": 2
+        },
+        "evaluation": {
+          "evaluation": 1
+        },
+        "extraction": {
+          "extraction": 1
+        },
+        "planning": {
+          "planning": 1
+        },
+        "reasoning": {
+          "reasoning": 1
+        },
+        "research": {
+          "research": 2
+        },
+        "steering": {
+          "steering": 1
+        },
+        "tool_selection": {
+          "tool_selection": 1
+        }
+      },
+      "correct": 12,
+      "dispatch": 12,
+      "errors": [],
+      "median_s": 0.1159436430000369,
+      "terminal": 12,
+      "untouched": 0
+    }
+  }
+}
