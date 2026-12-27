@@ -1,0 +1,22 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "candidate_sha256": "8f82e0506457dbfd1c3da239923a487d089443dac8422addb1320f473ddd49fa",
+  "exact_recipe_sha256": "d0e200a853c9bb1af8cd665fbb6e1aec849bc32fd406209f1d90e6ea1598fd51",
+  "source_sha256": {
+    "scripts/qualify_native_owner_qt.py": "af0c3ece26f6a58db402a9858aaa581ea10cd7850ceeccd0cbbe50cf55b14a0a",
+    "scripts/assemble_native_owner_broker_evidence.py": "38e23eb925de3cbcfea208181d5c1a80ff3b2ce89e5533fcd92ef26b46973609"
+  },
+  "receipt_sha256": {
+    "concrete-broker-backend-pass.json": "ebd19d9711c6b05ec20223dab9bb663e7484491dedad2740bae118585c1a88b7",
+    "concrete-broker-client-pass.json": "54f158858b72a589a0ddf67361fc6006e5b635faa9b00eb4d175506c670ad0b9",
+    "fixture-candidate-v3.json": "8f82e0506457dbfd1c3da239923a487d089443dac8422addb1320f473ddd49fa",
+    "independent-private-proxy-tls-pass.json": "06a2092c5a74464793e0e03aa279886200d71c01dbb5a10576658f9330847633",
+    "signed-qt-backend-pass.json": "7912893911e285ad4afbe4a537480a5c8066b6353c6caa00f803d59f8930ba7d",
+    "signed-qt-client-pass.json": "bb4f1f49a8a00ca66415826f0a8ffa6096e0d89fb737a58dbece67a2fd199bcc"
+  },
+  "both_process_exit_zero": true,
+  "actual_signed_browser_root_custodied": true,
+  "actual_root_to_unprivileged_bridge": true,
+  "external_requests": 0
+}

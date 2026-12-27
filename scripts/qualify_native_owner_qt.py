@@ -27,7 +27,11 @@ JOIN_SHA = "3474b6812a9db4b76fcf70c02d822f2b98e792fe66defecab5ed8c2ad7e8fb19"
 
 
 def serve(
-    port: int, token: str, signed_rootfs: Path | None = None, factory_candidate: Path | None = None
+    port: int,
+    token: str,
+    signed_rootfs: Path | None = None,
+    factory_candidate: Path | None = None,
+    broker: bool = False,
 ) -> int:
     from pathlib import PurePosixPath
 
@@ -397,6 +401,236 @@ def serve(
             app_process = reserved._adapter._process
         retired = reserved._retirement is True
 
+    if broker:
+        # Root-only test fixture: use the real host policy loader, exact
+        # read-only pin ledger, root listener and unprivileged ASGI process.
+        # Inject only the inert local TLS peer in the root test process.
+        assert (
+            actual_factory is not None
+            and factory_candidate is not None
+            and signed_rootfs is not None
+        )
+        import pwd
+        import sys
+
+        from qualify_native_owner_xpra import fixture_sandbox_evidence
+
+        from potbot.tools import native_owner_operator_channel as channel_module
+        from potbot.tools.native_owner_broker_service import load_host_configuration, root_listener
+
+        ident = pwd.getpwnam("synoperator")
+        channel_root = Path("/run") / ("potbot-native-qt-broker-" + uuid4().hex[:8])
+        channel_root.mkdir(mode=0o750)
+        os.chown(channel_root, 0, ident.pw_gid)
+        channel_root.chmod(0o750)
+        endpoint = channel_root / "controller.sock"
+        status_file = channel_root / "fixture-status.json"
+        key_file = pin_root / "fixture-key"
+        policy_file = pin_root / "host-policy.json"
+
+        def private_write(path, data):
+            with os.fdopen(os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb") as f:
+                f.write(data)
+
+        private_write(key_file, key.encode("ascii"))
+        config = {
+            "workspaceId": str(owner.workspace_id),
+            "principalId": str(owner.principal_id),
+            "controllerUid": ident.pw_uid,
+            "controllerGid": ident.pw_gid,
+            "approvalKeyFile": str(key_file),
+            "socket": str(endpoint),
+            "ledger": str(pin_root / "fixture-ledger.sqlite"),
+            "runtime": {
+                "imageDigest": image,
+                "qualificationSha256": factory_pin_sha,
+                "rootfs": str(signed_rootfs),
+                "home": str(home),
+            },
+            "displayRoot": str(root),
+            "cgroupRoot": str(group),
+            "qualification": str(qualification),
+            "qualificationSha256": factory_pin_sha,
+            "joinSha256": JOIN_SHA,
+            "xpraSha256": XPRA_SHA,
+        }
+        private_write(policy_file, json.dumps(config).encode())
+        ep, uid, gid, configured_owner, configured_key, actual_factory = load_host_configuration(
+            policy_file
+        )
+        assert ep == endpoint and configured_owner == owner and configured_key == key
+        original_life = channel_module.NativeOwnerLifecycle
+
+        def synthetic_lifecycle(inbox_, scope_, url_, factory_):
+            assert (
+                scope_ == scope
+                and url_ == "https://fixture.example/"
+                and factory_ is actual_factory
+            )
+            return original_life(
+                inbox_, scope_, url_, factory_, gateway_factory=SyntheticTlsGateway
+            )
+
+        channel_module.NativeOwnerLifecycle = synthetic_lifecycle
+        child = None
+        session = None
+        thread = None
+
+        def snapshot():
+            nonlocal renderer_evidence
+            sync_actual_factory()
+            if (
+                app_process is not None
+                and app_process.poll() is None
+                and browser_group is not None
+                and not renderer_evidence.get("native_browser_sandbox_verified")
+            ):
+                renderer_evidence = fixture_sandbox_evidence(
+                    app_process.pid, browser_group._root / browser_group._name
+                )
+            return {
+                "workspace": str(owner.workspace_id),
+                "events": [],
+                "retired": retired,
+                "gateway_closed": gateway_closed,
+                "app_retired": app_process is not None and app_process.poll() is not None,
+                "synthetic_tls_client_hellos": tls_hellos,
+                "signed_browser": True,
+                "renderer_evidence": renderer_evidence,
+            }
+
+        def write_status():
+            tmp = channel_root / "fixture-status.tmp"
+            tmp.write_text(json.dumps(snapshot()), encoding="utf8")
+            os.chown(tmp, 0, ident.pw_gid)
+            tmp.chmod(0o640)
+            os.replace(tmp, status_file)
+
+        try:
+            with root_listener(endpoint, gid) as listener:
+                listener.settimeout(15)
+                write_status()
+                scope_payload = {
+                    "confirm": True,
+                    "workspaceId": str(owner.workspace_id),
+                    "principalId": str(owner.principal_id),
+                    "sessionId": scope.session.hex,
+                    "accountId": str(scope.account),
+                    "taskSha256": scope.task_sha256,
+                    "primaryHost": scope.primary_host,
+                    "hosts": list(scope.hosts),
+                    "url": "https://fixture.example/",
+                }
+                child = subprocess.Popen(
+                    (
+                        "/usr/sbin/runuser",
+                        "-u",
+                        ident.pw_name,
+                        "--",
+                        "/usr/bin/env",
+                        f"PYTHONPATH={Path(__file__).resolve().parents[1] / 'src'}",
+                        sys.executable,
+                        "-B",
+                        str(Path(__file__).resolve()),
+                        "--bridge-child",
+                        "--port",
+                        str(port),
+                        "--token",
+                        token,
+                        "--broker-socket",
+                        str(endpoint),
+                        "--status-file",
+                        str(status_file),
+                        "--fixture-key",
+                        key,
+                        "--scope-json",
+                        json.dumps(scope_payload),
+                    ),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+                channel, _ = listener.accept()
+                session = channel_module.NativeOwnerOperatorSession(
+                    owner, actual_factory, controller_uid=uid, approval_key=key
+                )
+                thread = threading.Thread(target=session.serve, args=(channel,))
+                thread.start()
+                deadline = time.monotonic() + 170
+                while child.poll() is None and time.monotonic() < deadline:
+                    write_status()
+                    time.sleep(0.1)
+                if child.poll() is None:
+                    child.terminate()
+                out, err = child.communicate(timeout=10)
+                thread.join(timeout=15)
+                assert child.returncode == 0 and not thread.is_alive(), (
+                    child.returncode,
+                    err.decode(errors="replace")[-1000:],
+                )
+                child_evidence = json.loads(out.splitlines()[-1])
+                assert (
+                    child_evidence["unprivileged_bridge"]
+                    and child_evidence["actual_http_prepare_approve"]
+                )
+                write_status()
+                assert (
+                    retired
+                    and gateway_closed
+                    and app_process is not None
+                    and app_process.poll() is not None
+                )
+                assert not session.inbox.list(owner) and not session.active.is_set()
+                group.rmdir()
+                parent.rmdir()
+                print(
+                    json.dumps(
+                        {
+                            "fixture_only": True,
+                            "production_qualified": False,
+                            "exact_recipe_sha256": recipe_sha256(),
+                            "fixture_pin_sha256": factory_pin_sha,
+                            "concrete_factory_admitted": True,
+                            "actual_host_policy_loader": True,
+                            "actual_unprivileged_http_bridge": True,
+                            "actual_root_listener": True,
+                            "actual_root_operator_channel": True,
+                            "rootfs_verified": rootfs_verified,
+                            "renderer_evidence": renderer_evidence,
+                            "synthetic_tls_client_hellos": tls_hellos,
+                            "gateway_closed": gateway_closed,
+                            "fixture_display_retired": retired,
+                            "browser_cgroup_retired": retired,
+                            "separate_display_browser_groups": lease is not None
+                            and browser_group is not None,
+                            "fixture_cgroup_root_removed": not parent.exists(),
+                            "app_retired": app_process.poll() is not None,
+                            "external_requests": 0,
+                        }
+                    ),
+                    flush=True,
+                )
+            return 0
+        finally:
+            channel_module.NativeOwnerLifecycle = original_life
+            if child is not None and child.poll() is None:
+                child.terminate()
+                child.wait(timeout=10)
+            if session is not None:
+                session.authority.shutdown()
+            if thread is not None:
+                thread.join(timeout=15)
+            # Explicit fixture metadata only; never remove a live runtime root.
+            for path in (status_file, channel_root / "fixture-status.tmp"):
+                path.unlink(missing_ok=True)
+            if channel_root.exists():
+                channel_root.rmdir()
+            sync_actual_factory()
+            # Only remove verified empty exact cgroup directories.
+            if retired or lease is None:
+                for path in (group, parent):
+                    if path.exists():
+                        path.rmdir()
+
     life = NativeOwnerLifecycle(
         inbox,
         scope,
@@ -543,6 +777,158 @@ def serve(
             flush=True,
         )
     return 0 if retired else 1
+
+
+def bridge_child(
+    port: int, token: str, endpoint: Path, status_file: Path, key: str, scope: dict
+) -> int:
+    """Actual unprivileged production bridge plus fixture-only metadata endpoints."""
+    import sys
+
+    sys.path.append("/usr/lib/python3/dist-packages")
+    from uuid import UUID
+
+    import uvicorn
+    from fastapi import Header, HTTPException
+    from fastapi.testclient import TestClient
+
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.tools.browser_approval_proof import (
+        sign_native_owner_approval,
+        sign_native_owner_preparation,
+        sign_native_owner_viewer,
+    )
+    from potbot.tools.native_owner_operator_channel import NativeOwnerOperatorClient
+    from potbot.tools.x11_workspace_server import create_app
+    from potbot.tools.xpra_app_sessions import XpraApplicationSupervisor
+
+    assert os.geteuid() != 0
+    owner = WorkspaceContext(UUID(scope["workspaceId"]), UUID(scope["principalId"]))
+    remote = NativeOwnerOperatorClient.connect(endpoint, owner, approval_key=key)
+
+    class Display:
+        workspace_id = owner.workspace_id
+        readonly_mode = True
+
+        def environment(self):
+            return {}
+
+    class Apps:
+        principal_id = owner.principal_id
+        operator_attachment = None
+        _stop = threading.Event()
+        native_owner_operator = remote
+        native_owner_viewers = remote
+        list_native_owner_approvals = XpraApplicationSupervisor.list_native_owner_approvals
+        decide_native_owner_approval = XpraApplicationSupervisor.decide_native_owner_approval
+        prepare_native_owner_approval = XpraApplicationSupervisor.prepare_native_owner_approval
+
+    api = create_app(Display(), token, ORIGIN, Apps(), browser_approval_key=key)
+    h = {"Authorization": "Bearer " + token, "Origin": ORIGIN}
+    base = "/v1/xpra/native-owner-approvals"
+    client = TestClient(api)
+
+    def auth(value):
+        if value != "Bearer " + token:
+            raise HTTPException(401)
+
+    def signed_headers(issued, proof):
+        return {**h, "X-Potbot-Approval-Time": str(issued), "X-Potbot-Approval-Proof": proof}
+
+    try:
+        issued = int(time.time())
+        proof = sign_native_owner_preparation(key, owner, scope, issued)
+        pending = client.post(base + "/prepare", json=scope, headers=signed_headers(issued, proof))
+        assert pending.status_code == 200, pending.status_code
+        row = pending.json()["result"]
+
+        def decide(row, decision):
+            issued = int(time.time())
+            proof = sign_native_owner_approval(
+                key, owner, row["id"], row["revision"], row["scopeSha256"], decision, issued
+            )
+            response = client.post(
+                base + "/" + row["id"],
+                headers=signed_headers(issued, proof),
+                json={
+                    "confirm": True,
+                    "decision": decision,
+                    "revision": row["revision"],
+                    "scopeSha256": row["scopeSha256"],
+                },
+            )
+            assert response.status_code == 200, response.status_code
+            return response.json()["result"]
+
+        active = decide(row, "approve-opaque-host-scope")
+        server = uvicorn.Server(
+            uvicorn.Config(
+                api,
+                host="127.0.0.1",
+                port=port,
+                log_level="error",
+                access_log=False,
+                timeout_graceful_shutdown=8,
+            )
+        )
+
+        @api.get("/fixture/status")
+        def status(authorization: str | None = Header(default=None)):
+            auth(authorization)
+            rows = remote.list()
+            deadline = time.monotonic() + 4
+            while True:
+                meta = json.loads(status_file.read_bytes())
+                if rows or meta["retired"] or time.monotonic() > deadline:
+                    break
+                time.sleep(0.05)
+            return {**meta, "rows": rows}
+
+        @api.post("/fixture/proof")
+        def proof(authorization: str | None = Header(default=None)):
+            auth(authorization)
+            issued = int(time.time())
+            nonce = uuid4().hex
+            return {
+                "nonce": nonce,
+                "issued": issued,
+                "proof": sign_native_owner_viewer(
+                    key,
+                    owner,
+                    active["id"],
+                    active["revision"],
+                    active["scopeSha256"],
+                    nonce,
+                    issued,
+                ),
+            }
+
+        @api.post("/fixture/revoke")
+        def revoke(authorization: str | None = Header(default=None)):
+            auth(authorization)
+            return decide(active, "revoke-native-owner")
+
+        @api.post("/fixture/stop")
+        def stop(authorization: str | None = Header(default=None)):
+            auth(authorization)
+            server.should_exit = True
+            return {"stopping": True}
+
+        watchdog = threading.Timer(150, lambda: setattr(server, "should_exit", True))
+        watchdog.daemon = True
+        watchdog.start()
+        try:
+            server.run()
+        finally:
+            watchdog.cancel()
+        print(
+            json.dumps({"unprivileged_bridge": True, "actual_http_prepare_approve": True}),
+            flush=True,
+        )
+    finally:
+        client.close()
+        remote.shutdown()
+    return 0
 
 
 def desktop(port: int, token: str, signed_browser: bool = False) -> int:
@@ -770,14 +1156,29 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--serve", action="store_true")
     mode.add_argument("--desktop", action="store_true")
+    mode.add_argument("--bridge-child", action="store_true")
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--token", required=True)
     parser.add_argument("--signed-rootfs", type=Path)
     parser.add_argument("--signed-browser", action="store_true")
     parser.add_argument("--factory-candidate", type=Path)
+    parser.add_argument("--broker", action="store_true")
+    parser.add_argument("--broker-socket", type=Path)
+    parser.add_argument("--status-file", type=Path)
+    parser.add_argument("--fixture-key")
+    parser.add_argument("--scope-json")
     args = parser.parse_args()
     raise SystemExit(
-        serve(args.port, args.token, args.signed_rootfs, args.factory_candidate)
+        serve(args.port, args.token, args.signed_rootfs, args.factory_candidate, args.broker)
         if args.serve
+        else bridge_child(
+            args.port,
+            args.token,
+            args.broker_socket,
+            args.status_file,
+            args.fixture_key,
+            json.loads(args.scope_json),
+        )
+        if args.bridge_child
         else desktop(args.port, args.token, args.signed_browser)
     )

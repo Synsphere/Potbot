@@ -1,0 +1,27 @@
+{
+  "button_verified": false,
+  "fixture_only": true,
+  "input_enabled": true,
+  "key_verified": false,
+  "native_renderer_sandbox_verified": true,
+  "one_use_ticket": true,
+  "production_qualified": false,
+  "qt_decoder": true,
+  "remote_origin_rejected": true,
+  "rendered_pixels": true,
+  "revoke_verified": true,
+  "signed_browser": true,
+  "synthetic_canvas_observation": [
+    945,
+    1060,
+    "Input enabled \u00b7 Workspace d39cbdf3 \u00b7 Private sign-in\nObserved 0 fps \u00b7 target 60 fps",
+    137722,
+    [
+      248,
+      249,
+      251,
+      255
+    ]
+  ],
+  "synthetic_tls_client_hello_verified": true
+}

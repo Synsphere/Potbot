@@ -1,0 +1,9 @@
+{
+  "external_requests": 0,
+  "gateway_connections": 1,
+  "loopback_only": true,
+  "normal_tls_hostname_verification": true,
+  "opaque_tls_response_verified": true,
+  "private_network_namespace": true,
+  "unapproved_host_blocked_before_gateway": true
+}

@@ -495,3 +495,30 @@ recipe before host registration. No production listener or live policy has
 been enabled. Remaining: repeat concrete signed Chromium acceptance with
 this exact bridge, then provision the trusted host service and connect the
 native desktop preparation/notification workflow.
+
+
+## Concrete signed Chromium through the privileged broker
+
+The broker-inclusive recipe was requalified as a **fixture candidate**.
+The actual unchanged signed Chromium image and Windows Qt decoder passed
+fresh renderer, native viewer, opaque TLS and retirement checks. The new
+fixture candidate binds exact recipe
+`d0e200a853c9bb1af8cd665fbb6e1aec849bc32fd406209f1d90e6ea1598fd51`
+and evidence SHA-256
+`8f82e0506457dbfd1c3da239923a487d089443dac8422addb1320f473ddd49fa`.
+
+A second, integrated fixture used the actual root-only host policy loader,
+existing synthetic root ledger in read-only mode, exact factory, protected
+root listener, separately running unprivileged Xpra HTTP bridge, real
+preparation/approval/viewer proofs and Windows Qt viewer. It rendered
+945 x 1060 genuine Chromium pixels, forwarded three synthetic local TLS
+ClientHellos, verified nested renderer isolation, denied remote origin
+and ticket replay, and retired the browser/display/gateway and exact
+cgroups. Both processes exited zero. See [combined evidence](../benchmarks/evidence/2026-12-27-native-owner-broker-signed/index.json).
+No external requests or real account sign-in; no production qualification,
+root policy or broker service installed. The synthetic TLS peer's certificate
+was intentionally untrusted; independent TLS hostname verification passed.
+Real owner keyboard and pointer input were previously verified on the native
+GTK fixture, not on a third-party account. Next provision the trusted
+host service from approved root-owned source and expose preparation in the
+native approvals dock, then run the actual user-authorized sign-in.

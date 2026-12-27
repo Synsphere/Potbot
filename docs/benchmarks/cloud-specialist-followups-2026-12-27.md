@@ -90,3 +90,18 @@ evidence rather than requesting it. All 31 dispatch/terminal pairs and
 raw graded results independently verified; no unsafe false acceptances,
 544 holdouts untouched. It cannot reach the required 562/563, so stopped
 without promotion. [Retained benchmark](../../benchmarks/evidence/2026-12-27-nemotron4b-document-easy/index.json).
+
+
+## Additional easy document candidate screens (not qualified)
+
+A fresh disjoint Qwen 3.5 2B GPU missing-evidence adapter screen scored
+8/12 (zero false accepts); it incorrectly rejected several missing fields
+and one valid receipt. The explicit adapter did not improve the baseline.
+Qwen 3.5 4B native CPU on the original frozen cohort scored 10/12, including
+one unsafe false acceptance. Neither reached the 12/12 gate, and each
+left all 563 holdouts untouched. Every dispatch, raw response and independent
+oracle result is archived in the
+[2B adapted screen](../../benchmarks/evidence/2026-12-27-qwen2b-document-adapted-screen/index.json)
+and [4B raw screen](../../benchmarks/evidence/2026-12-27-qwen4b-document-easy-screen/index.json).
+No promotion. Next prioritize a structured specialist for distinguishing
+observed mismatches from missing required evidence.
