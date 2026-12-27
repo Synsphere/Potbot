@@ -8196,6 +8196,108 @@
         "benchmarks/evidence/2026-12-27-cloud-browser-gui-medium-dynamic-chromium-cart/screenshots.sha256.json": "bbcdca96ed07a3be12a475eb9682e880ce01261ed1a8ee322567ba8a6f26552d"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "potbot-distilbert-direct-intent-specialist-v2",
+      "artifact": {
+        "kind": "checkpoint",
+        "sha256": "171eb5e4091ff0e73709894644e2434980315665b6a3dd8bda2f3c41fc5e1d31",
+        "revision": "e3d6b4a068292c9757664ddfaf250a4f23b0f581"
+      },
+      "role": "classification",
+      "specialization": "classification:trained-direct-intent-distilbert-upper4-v2",
+      "difficulty": "simple",
+      "scope": "Offline ten-way classification of the explicitly requested immediate operation in a clear synthetic text request (reasoning, coding, evaluation, research, extraction, planning, steering, tool_selection, classification, adjudication). Actual native CPU tokenizer/DistilBERT attention-mask mean pooling/linear head/argmax. Scope exact checkpoint and preprocessing, not arbitrary ambiguous dialogue, difficulty estimation, task execution, or live routing.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "81ef5b719f969ef59b2e8b7ca66fbc36a6871010e39ed80e90eb6084c8ea3728",
+      "evidence_sha256": "f7a219c5a3df7004c3fb00dea86bbcbc8106f2a34940507a02ccb9c65332003f",
+      "runtime": {
+        "target": {
+          "id": "cpu-potbot-distilbert-direct-intent-specialist-v2",
+          "model": "potbot-distilbert-direct-intent-specialist-v2",
+          "backend": "offline_pytorch_distilbert_meanpool_classifier_v1",
+          "roles": [
+            "classification"
+          ],
+          "revision": "e3d6b4a068292c9757664ddfaf250a4f23b0f581",
+          "revision_kind": "checkpoint-content-sha1",
+          "checkpoint_sha256": "171eb5e4091ff0e73709894644e2434980315665b6a3dd8bda2f3c41fc5e1d31",
+          "base_specialist_sha256": "e470a285e88d4e02bb401821fd8376a047d614907f9c716952c701d66abf89b8",
+          "official_backbone_model": "distilbert/distilbert-base-uncased",
+          "official_backbone_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+          "official_backbone_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+          "license": "Apache-2.0",
+          "config_sha256": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+          "tokenizer_sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+          "tokenizer_config_sha256": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+          "vocab_sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "adapter_source_sha256": "5e1db61733616b2a024ebfa1f23b5140f9bfe31e3d0505415b7d889fc358dbe7",
+          "audit_source_sha256": "b42f412bf323d7fcbde5807410b3a6f12d25af83d423e546971b1f1e06f3f5ea",
+          "training_plan_sha256": "e8ade6357df07a50b40bbcf67574bda29bf6433dc6142363538c163158253db4",
+          "checkpoint_identity_sha256": "d89046e38b07617a13b685d25fa2eda098636323876236c00aa6068ba909daaa",
+          "device": "cpu",
+          "parameters": {
+            "threads": 4,
+            "max_length": 96,
+            "tokenizer": "native pinned AutoTokenizer; local_files_only; no remote code; padding/truncation",
+            "pooling": "attention-mask mean",
+            "head": "learned linear ten-role classifier",
+            "decision": "first argmax over exact role list",
+            "role_order": [
+              "reasoning",
+              "coding",
+              "evaluation",
+              "research",
+              "extraction",
+              "planning",
+              "steering",
+              "tool_selection",
+              "classification",
+              "adjudication"
+            ]
+          },
+          "runtime": {
+            "pytorch": "2.8.0+cpu",
+            "transformers": "4.55.4",
+            "safetensors": "0.6.2"
+          },
+          "contract": "Offline ten-way classification of the explicitly requested immediate operation in a clear synthetic text request (reasoning, coding, evaluation, research, extraction, planning, steering, tool_selection, classification, adjudication). Actual native CPU tokenizer/DistilBERT attention-mask mean pooling/linear head/argmax. Scope exact checkpoint and preprocessing, not arbitrary ambiguous dialogue, difficulty estimation, task execution, or live routing."
+        },
+        "device": "cpu",
+        "io_profile": "exact pinned DistilBERT tokenizer, attention-mask mean pooling, ten-way linear classifier and argmax",
+        "live_admission": false,
+        "development": "30/30",
+        "screen": "12/12",
+        "training_records": 1200,
+        "training_new_families": 200,
+        "training_anchor_records": 1000,
+        "training_epochs": 2,
+        "optimizer_steps": 100,
+        "changed_tensors": 66,
+        "changed_encoder_tensors": 64,
+        "holdout_families": 80,
+        "median_holdout_model_seconds": 0.01676960899999358,
+        "prior_accepted_exact_normalized_overlaps": 0,
+        "raw_holdout_logits_sha256": "055a1d6c0970e43a02b1cbda636f76ced4e51e55983279eea61b5241c3daf16d",
+        "raw_holdout_dispatch_sha256": "58150618116f7d970aeb10d3ecc9d1fad9fe933979fa2cee47ac1a1db108e809"
+      },
+      "limitations": [
+        "Clear synthetic direct operation requests with exactly one of ten predefined labels. Eight independently authored template families per role, domain-instantiated variations; case-level fixed 563 horizon and Wilson lower bound, not an independent clustered or arbitrary natural dialogue distribution guarantee.",
+        "Exact training/development/screen/holdout prompt bytes and normalized hashes disjoint; zero overlap with hash-only prior accepted medium/complex/paired-source prompts across all four new splits. Two of 80 ordinary heldout topic phrases occur in three training texts; no exact prompt/family duplication, not full domain disjointness.",
+        "Only exact checkpoint, tokenizer/config, mean pooling, role ordering and argmax qualify. Source archive includes every raw logit and dispatch receipt; independent regrade all 563, no indeterminate dispatch. Actual standalone replay requires pinned weights.",
+        "No live model admission, availability, arbitrary ambiguous instructions, difficulty estimation, tool execution, authority or production routing granted by this offline evidence."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-distilbert-continued-direct-intent-qualified/evidence.zip": "f7a219c5a3df7004c3fb00dea86bbcbc8106f2a34940507a02ccb9c65332003f",
+        "benchmarks/evidence/2026-12-27-cloud-distilbert-continued-direct-intent-qualified/index.json": "1315c6cf7517b6f4508b8e4f6b4837a3d06c4fe712f25f975603bd791bd6fd0d",
+        "benchmarks/evidence/2026-12-27-cloud-distilbert-continued-direct-intent-qualified/prior-accepted-collision-audit.json": "0491a07cd9e3a2da5afad7e47863bf624e8616e128e69a263a5c6b6876e7f00b",
+        "benchmarks/evidence/2026-12-27-cloud-distilbert-continued-direct-intent-qualified/domain-audit.json": "91a971ac0a5e12730b4fbc4aad9eac0ecf210068c1f0a4f502c4dd4cd5fd90e6"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

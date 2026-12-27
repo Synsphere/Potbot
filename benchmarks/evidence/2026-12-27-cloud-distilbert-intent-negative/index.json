@@ -1,0 +1,297 @@
+{
+  "base_official_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+  "changed_encoder_tensors": 48,
+  "changed_tensors": 50,
+  "checkpoint_bytes": 265494304,
+  "checkpoint_recovery": [
+    {
+      "bytes": 435779229,
+      "completed_epoch": 1,
+      "file": "recovery-epoch1.pt",
+      "initial_tensor_hashes_sha256": "7dc7071295f8eb9825a6cf699e0105907c330b7b2f40efa40ade010efb18e1e4",
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "71aa959cd72f5634b38dcfdb2e6652dc11c6c54a55f790805dfd7a8991fb0ae2",
+      "steps": 119,
+      "train_correct": 2291,
+      "train_mean_loss": 0.6781135419037809,
+      "train_rows": 2833
+    },
+    {
+      "bytes": 435786909,
+      "completed_epoch": 2,
+      "file": "recovery-epoch2.pt",
+      "initial_tensor_hashes_sha256": "7dc7071295f8eb9825a6cf699e0105907c330b7b2f40efa40ade010efb18e1e4",
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "e301c01da2971137676c3ddda6b64c9072485f1c837f7478c72db45e04fd74a8",
+      "steps": 238,
+      "train_correct": 2809,
+      "train_mean_loss": 0.042869258917732696,
+      "train_rows": 2833
+    }
+  ],
+  "checkpoint_sha256": "e470a285e88d4e02bb401821fd8376a047d614907f9c716952c701d66abf89b8",
+  "epoch": [
+    {
+      "correct": 2291,
+      "epoch": 1,
+      "mean_loss": 0.6781135419037809,
+      "rows": 2833,
+      "steps": 119
+    },
+    {
+      "correct": 2809,
+      "epoch": 2,
+      "mean_loss": 0.042869258917732696,
+      "rows": 2833,
+      "steps": 119
+    }
+  ],
+  "family_counts": {
+    "dev": 30,
+    "holdout": 80,
+    "screen": 12,
+    "train": 1393
+  },
+  "qualification": false,
+  "recovery_steps": [
+    {
+      "bytes": 435778400,
+      "epoch_index": 0,
+      "file": "recovery-step100.pt",
+      "next_pos": 2400,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "b4f2b26254ddcc90fcb9f4f7d0b0b1092372b7b30591e3be36a58c2d5e2d00e8",
+      "steps": 100
+    },
+    {
+      "bytes": 435779680,
+      "epoch_index": 1,
+      "file": "recovery-step120.pt",
+      "next_pos": 24,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "6e47740a19002805730250322323e2d8c9b451ae02fdc1aaf94fa0649220479a",
+      "steps": 120
+    },
+    {
+      "bytes": 435781024,
+      "epoch_index": 1,
+      "file": "recovery-step140.pt",
+      "next_pos": 504,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "adfc1a9696b26f6f495dab4be31dbebf40dc77ed695a9e6ab5138cfe4758343a",
+      "steps": 140
+    },
+    {
+      "bytes": 435782304,
+      "epoch_index": 1,
+      "file": "recovery-step160.pt",
+      "next_pos": 984,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "93e5bdab4bb68f124b5a22f70d59cc4291ab765a7651830840e6d8124db982d0",
+      "steps": 160
+    },
+    {
+      "bytes": 435783584,
+      "epoch_index": 1,
+      "file": "recovery-step180.pt",
+      "next_pos": 1464,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "0e064912fa5b71dbd17071ecd0832e2b06ae9622356247153e7a203430b4e000",
+      "steps": 180
+    },
+    {
+      "bytes": 435773021,
+      "epoch_index": 0,
+      "file": "recovery-step20.pt",
+      "next_pos": 480,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "691a2be2019e866aefb1dea8425268cb5480c56b9a9e44e8121466a500d02400",
+      "steps": 20
+    },
+    {
+      "bytes": 435784864,
+      "epoch_index": 1,
+      "file": "recovery-step200.pt",
+      "next_pos": 1944,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "fdcc59381775330570e643fc72118562aa82f9709393a0ffb4f9b1d07fbbd3bf",
+      "steps": 200
+    },
+    {
+      "bytes": 435786144,
+      "epoch_index": 1,
+      "file": "recovery-step220.pt",
+      "next_pos": 2424,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "cbbe35d4123c8416f757dfcecb7ccff718bb00fa4ef81bb14e000d27b99f0eaf",
+      "steps": 220
+    },
+    {
+      "bytes": 435774301,
+      "epoch_index": 0,
+      "file": "recovery-step40.pt",
+      "next_pos": 960,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "82cb851907539f5f15e8a79d8e6373149281fc16f2bbf68f3d16d780595018a9",
+      "steps": 40
+    },
+    {
+      "bytes": 435775581,
+      "epoch_index": 0,
+      "file": "recovery-step60.pt",
+      "next_pos": 1440,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "1059efe7834e9971198db6be4d32f4869e399add23102fa75256ce48244fb488",
+      "steps": 60
+    },
+    {
+      "bytes": 435776861,
+      "epoch_index": 0,
+      "file": "recovery-step80.pt",
+      "next_pos": 1920,
+      "recovery_runner_sha256": "e97d23a8e881da8c45ff48345d2c8e86f516d1fad9da26ca53564a95e6253a8c",
+      "sha256": "9c476c3f2d4e438f7ccc3cf7003b46ca479b7edd39c3e49ed0a53a407a385523",
+      "steps": 80
+    }
+  ],
+  "results": {
+    "dev": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 3
+        },
+        "classification": {
+          "classification": 3
+        },
+        "coding": {
+          "coding": 3
+        },
+        "evaluation": {
+          "evaluation": 3
+        },
+        "extraction": {
+          "extraction": 3
+        },
+        "planning": {
+          "planning": 3
+        },
+        "reasoning": {
+          "reasoning": 3
+        },
+        "research": {
+          "research": 3
+        },
+        "steering": {
+          "steering": 3
+        },
+        "tool_selection": {
+          "tool_selection": 3
+        }
+      },
+      "correct": 30,
+      "dispatch": 30,
+      "errors": [],
+      "median_s": 0.01693785999998454,
+      "terminal": 30,
+      "untouched": 0
+    },
+    "holdout": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 30
+        },
+        "classification": {
+          "classification": 30
+        },
+        "coding": {
+          "coding": 29
+        },
+        "evaluation": {
+          "evaluation": 24
+        },
+        "extraction": {
+          "extraction": 21
+        },
+        "planning": {
+          "planning": 30
+        },
+        "reasoning": {
+          "evaluation": 2,
+          "reasoning": 24
+        },
+        "research": {
+          "research": 25
+        },
+        "steering": {
+          "steering": 23
+        },
+        "tool_selection": {
+          "tool_selection": 32
+        }
+      },
+      "correct": 268,
+      "dispatch": 270,
+      "errors": [
+        {
+          "expected": "reasoning",
+          "family": "distil-holdout:reasoning:1",
+          "id": "distil-holdout-reasoning-17",
+          "predicted": "evaluation",
+          "text": "The rule says no garden tool is approved unless age is true. The record says it is false. Determine if it qualifies."
+        },
+        {
+          "expected": "reasoning",
+          "family": "distil-holdout:reasoning:1",
+          "id": "distil-holdout-reasoning-49",
+          "predicted": "evaluation",
+          "text": "The rule says no fabric roll is approved unless shape is true. The record says it is false. Determine if it qualifies."
+        }
+      ],
+      "median_s": 0.016614028500043787,
+      "terminal": 270,
+      "untouched": 293
+    },
+    "screen": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 1
+        },
+        "classification": {
+          "classification": 1
+        },
+        "coding": {
+          "coding": 2
+        },
+        "evaluation": {
+          "evaluation": 2
+        },
+        "extraction": {
+          "extraction": 1
+        },
+        "planning": {
+          "planning": 1
+        },
+        "reasoning": {
+          "reasoning": 1
+        },
+        "research": {
+          "research": 1
+        },
+        "steering": {
+          "steering": 1
+        },
+        "tool_selection": {
+          "tool_selection": 1
+        }
+      },
+      "correct": 12,
+      "dispatch": 12,
+      "errors": [],
+      "median_s": 0.015832866499977172,
+      "terminal": 12,
+      "untouched": 0
+    }
+  },
+  "stop": "second heldout error, >=562/563 impossible",
+  "unchanged_lower_encoder_tensors": 52
+}

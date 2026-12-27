@@ -1,0 +1,10 @@
+{
+  "all_topic_phrases_used": true,
+  "heldout_topics": 80,
+  "limitation": "Domain-varied synthetic prompts; not fully domain-disjoint; two ordinary noun phrases recur in three train prompts. Exact prompt identity and family definitions remain separate; no claim of independent real-world distribution or cluster-level confidence.",
+  "literal_topic_phrase_overlap": {
+    "public release note": 1,
+    "quality review": 2
+  },
+  "literal_topic_phrases_absent_in_training": 78
+}

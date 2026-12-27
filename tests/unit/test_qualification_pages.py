@@ -42,7 +42,8 @@ class QualificationPagesTests(unittest.TestCase):
             self.assertEqual(html.count("data-role-row"), payload["role_count"])
             self.assertEqual(html.count("data-cell data-difficulty="), payload["cell_count"])
             self.assertEqual(html.count('class="qualification"'), len(load_catalogue(CATALOGUE)))
-            self.assertIn("No qualifying configuration recorded", html)
+            self.assertEqual(html.count("No qualifying configuration recorded"), payload["gaps"])
+            self.assertEqual(payload["gaps"], 0)
             self.assertIn("Offline evidence, not live permission", html)
             for c in payload["cells"]:
                 for q in c["qualifications"]:
@@ -52,6 +53,20 @@ class QualificationPagesTests(unittest.TestCase):
             (out / "private.txt").write_text("private", encoding="utf-8")
             with self.assertRaises(ValueError):
                 build(out, CATALOGUE, self.revision)
+
+    def test_sparse_catalogue_still_renders_gap(self):
+        value = json.loads(CATALOGUE.read_bytes())
+        value["entries"] = [
+            r
+            for r in value["entries"]
+            if (r["role"], r["difficulty"]) != ("classification", "simple")
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalogue.json"
+            path.write_text(json.dumps(value), encoding="utf-8")
+            payload = public_matrix(path, self.revision)
+            self.assertEqual(payload["gaps"], 1)
+            self.assertEqual(render_html(payload).count("No qualifying configuration recorded"), 1)
 
     def test_html_escapes_catalogue_text(self):
         payload = public_matrix(CATALOGUE, self.revision)

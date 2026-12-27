@@ -1,0 +1,278 @@
+{
+  "base_sha256": "fb741cd1efe5dcc6a4ff1be345ea394f3f1fe9d51ec0111e9efed30506789a1e",
+  "changed_encoder_tensors": 101,
+  "changed_tensors": 103,
+  "checkpoint_bytes": 90880544,
+  "checkpoint_recovery": [
+    {
+      "bytes": 271592105,
+      "completed_epoch": 1,
+      "file": "recovery-epoch1.pt",
+      "initial_tensor_hashes_sha256": "0e0938f129ddc690e65f14f1f5146b21f0cd2945d41421d34996d09750590567",
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "4a323b274b1c9dd391fc3741dcca44e3814125a96e47b69f4d884dc548ebc141",
+      "steps": 88,
+      "train_correct": 2050,
+      "train_mean_loss": 0.12090296355741365,
+      "train_rows": 2100
+    },
+    {
+      "bytes": 271597801,
+      "completed_epoch": 2,
+      "file": "recovery-epoch2.pt",
+      "initial_tensor_hashes_sha256": "0e0938f129ddc690e65f14f1f5146b21f0cd2945d41421d34996d09750590567",
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "3fe753e9487be104994287df99c0556c93028614236c4e2bd597a1e004a6d06d",
+      "steps": 176,
+      "train_correct": 2099,
+      "train_mean_loss": 0.025740535727569035,
+      "train_rows": 2100
+    }
+  ],
+  "checkpoint_sha256": "81249bf56ea9769e0ca0664d5c68b82bec621ee5386be805d7a991229c9ae47d",
+  "epoch": [
+    {
+      "correct": 2050,
+      "epoch": 1,
+      "mean_loss": 0.12090296355741365,
+      "rows": 2100,
+      "steps": 88
+    },
+    {
+      "correct": 2099,
+      "epoch": 2,
+      "mean_loss": 0.025740535727569035,
+      "rows": 2100,
+      "steps": 88
+    }
+  ],
+  "family_counts": {
+    "dev": 30,
+    "holdout": 80,
+    "screen": 12,
+    "train": 161
+  },
+  "holdout_stop": "two errors: mathematically impossible >=562/563",
+  "prior_restart": {
+    "attempt": "first continuation",
+    "checkpoint_exists": false,
+    "eval_dispatches": 0,
+    "observed_steps": 6,
+    "observed_training_rows": 144,
+    "result": "cloud transport disconnected; after reattach workspace and partial six steps retained, process vanished, no optimizer checkpoint; restart exact immutable base once"
+  },
+  "qualification": false,
+  "recovery_steps": [
+    {
+      "bytes": 271593486,
+      "epoch_index": 1,
+      "file": "recovery-step100.pt",
+      "next_pos": 288,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "0b114fcb5bff8c922aed17befe9b93d26edaba55244ff3f1f15db08e271617f6",
+      "steps": 100
+    },
+    {
+      "bytes": 271594766,
+      "epoch_index": 1,
+      "file": "recovery-step120.pt",
+      "next_pos": 768,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "33ea05a89ca7e84ac95b53c1b34d550ec689976aa0ab0cee25fe70a5ef11c00e",
+      "steps": 120
+    },
+    {
+      "bytes": 271596046,
+      "epoch_index": 1,
+      "file": "recovery-step140.pt",
+      "next_pos": 1248,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "6a240f47185307b4de05919b861435c44c6b5956478f0070c646cfd06f5da1da",
+      "steps": 140
+    },
+    {
+      "bytes": 271597326,
+      "epoch_index": 1,
+      "file": "recovery-step160.pt",
+      "next_pos": 1728,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "9e6185c33cfc1e098d0c5c51954d5ddac31170074c99078d9fcf6f2c1a0dd814",
+      "steps": 160
+    },
+    {
+      "bytes": 271587881,
+      "epoch_index": 0,
+      "file": "recovery-step20.pt",
+      "next_pos": 480,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "c1adfe89056ae7210f93ea3f08f2fafc650c4aca4a06005c2cb9524b304c3a23",
+      "steps": 20
+    },
+    {
+      "bytes": 271589161,
+      "epoch_index": 0,
+      "file": "recovery-step40.pt",
+      "next_pos": 960,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "eb3c761ed40f17239375da24ca90f3b608f527b4d7d31cd9806edd348906130c",
+      "steps": 40
+    },
+    {
+      "bytes": 271590441,
+      "epoch_index": 0,
+      "file": "recovery-step60.pt",
+      "next_pos": 1440,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "97b11b5cf8bce80251379fd49df159e12adc9fe8f3a35e5b22dddabde4a90bf0",
+      "steps": 60
+    },
+    {
+      "bytes": 271591721,
+      "epoch_index": 0,
+      "file": "recovery-step80.pt",
+      "next_pos": 1920,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "22f290fda64687797baf1d3741bbc4669468da5c775cb2111d1d582a15476c7e",
+      "steps": 80
+    }
+  ],
+  "results": {
+    "dev": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 3
+        },
+        "classification": {
+          "classification": 3
+        },
+        "coding": {
+          "coding": 3
+        },
+        "evaluation": {
+          "evaluation": 3
+        },
+        "extraction": {
+          "extraction": 3
+        },
+        "planning": {
+          "planning": 3
+        },
+        "reasoning": {
+          "reasoning": 3
+        },
+        "research": {
+          "research": 3
+        },
+        "steering": {
+          "steering": 3
+        },
+        "tool_selection": {
+          "tool_selection": 3
+        }
+      },
+      "correct": 30,
+      "dispatch": 30,
+      "errors": [],
+      "median_s": 0.007610640999985208,
+      "terminal": 30,
+      "untouched": 0
+    },
+    "holdout": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 14
+        },
+        "classification": {
+          "classification": 19
+        },
+        "coding": {
+          "coding": 14
+        },
+        "evaluation": {
+          "classification": 1,
+          "evaluation": 18
+        },
+        "extraction": {
+          "extraction": 16
+        },
+        "planning": {
+          "planning": 5
+        },
+        "reasoning": {
+          "reasoning": 15
+        },
+        "research": {
+          "evaluation": 1,
+          "research": 11
+        },
+        "steering": {
+          "steering": 12
+        },
+        "tool_selection": {
+          "tool_selection": 19
+        }
+      },
+      "correct": 143,
+      "dispatch": 145,
+      "errors": [
+        {
+          "expected": "research",
+          "family": "continued-holdout:research:7",
+          "id": "ct-holdout-3-15",
+          "predicted": "evaluation",
+          "text": "Consult external documentation to establish which grade values are valid for the kayak paddle."
+        },
+        {
+          "expected": "evaluation",
+          "family": "continued-holdout:evaluation:7",
+          "id": "ct-holdout-2-39",
+          "predicted": "classification",
+          "text": "Provide an appraisal of the submitted seashell collection rather than assign it a subject category."
+        }
+      ],
+      "median_s": 0.006541306000031,
+      "terminal": 145,
+      "untouched": 418
+    },
+    "screen": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 1
+        },
+        "classification": {
+          "classification": 1
+        },
+        "coding": {
+          "coding": 1
+        },
+        "evaluation": {
+          "evaluation": 2
+        },
+        "extraction": {
+          "extraction": 1
+        },
+        "planning": {
+          "planning": 1
+        },
+        "reasoning": {
+          "reasoning": 1
+        },
+        "research": {
+          "research": 1
+        },
+        "steering": {
+          "steering": 1
+        },
+        "tool_selection": {
+          "tool_selection": 2
+        }
+      },
+      "correct": 12,
+      "dispatch": 12,
+      "errors": [],
+      "median_s": 0.006660305500020058,
+      "terminal": 12,
+      "untouched": 0
+    }
+  }
+}

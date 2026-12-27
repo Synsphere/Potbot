@@ -1,0 +1,311 @@
+{
+  "base_official_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+  "base_specialist_sha256": "e470a285e88d4e02bb401821fd8376a047d614907f9c716952c701d66abf89b8",
+  "case_horizon": 563,
+  "changed_encoder_tensors": 64,
+  "changed_tensors": 66,
+  "checkpoint_bytes": 265494304,
+  "checkpoint_recovery": [
+    {
+      "bytes": 492486333,
+      "completed_epoch": 1,
+      "file": "recovery-epoch1.pt",
+      "initial_tensor_hashes_sha256": "ef68a211a93db2e4f23bc0a6b286475cb67e8fc7d0ff46e57898092c12b4d40a",
+      "recovery_runner_sha256": "5e1db61733616b2a024ebfa1f23b5140f9bfe31e3d0505415b7d889fc358dbe7",
+      "sha256": "0a28406301f94c13530d6db5c8fc1e9e7b513188709d41a233b929efe547cf2d",
+      "steps": 50,
+      "train_correct": 1185,
+      "train_mean_loss": 0.03580779460258782,
+      "train_rows": 1200
+    },
+    {
+      "bytes": 492489533,
+      "completed_epoch": 2,
+      "file": "recovery-epoch2.pt",
+      "initial_tensor_hashes_sha256": "ef68a211a93db2e4f23bc0a6b286475cb67e8fc7d0ff46e57898092c12b4d40a",
+      "recovery_runner_sha256": "5e1db61733616b2a024ebfa1f23b5140f9bfe31e3d0505415b7d889fc358dbe7",
+      "sha256": "617fb3d1380b36853fe44df40759b3f5513b0593135ec39321221135105985ba",
+      "steps": 100,
+      "train_correct": 1200,
+      "train_mean_loss": 0.010997048951685429,
+      "train_rows": 1200
+    }
+  ],
+  "checkpoint_sha256": "171eb5e4091ff0e73709894644e2434980315665b6a3dd8bda2f3c41fc5e1d31",
+  "epoch": [
+    {
+      "correct": 1185,
+      "epoch": 1,
+      "mean_loss": 0.03580779460258782,
+      "rows": 1200,
+      "steps": 50
+    },
+    {
+      "correct": 1200,
+      "epoch": 2,
+      "mean_loss": 0.010997048951685429,
+      "rows": 1200,
+      "steps": 50
+    }
+  ],
+  "family_counts": {
+    "dev": 30,
+    "holdout": 80,
+    "screen": 12,
+    "train": 210
+  },
+  "prior_supervised_exact_collision_checks": {
+    "cloud-intent-distilbert/dev.json": {
+      "entries": 30,
+      "exact_normalized_overlaps": 0,
+      "sha256": "9566db39763a3ce531cf48df8efce4e6fdbdb3924309f374e8fe10da5dcfbbdd"
+    },
+    "cloud-intent-distilbert/holdout.json": {
+      "entries": 563,
+      "exact_normalized_overlaps": 0,
+      "sha256": "237808b93d5ce39920cf8e3fe4ed1f3752134328a54e7b8717000f26ed095fbd"
+    },
+    "cloud-intent-distilbert/screen.json": {
+      "entries": 12,
+      "exact_normalized_overlaps": 0,
+      "sha256": "884fa206fccda978363285ad51533f5d540817898cfdfbea2b60ae2b216ce8a3"
+    },
+    "cloud-intent-finetune-v2/dev.json": {
+      "entries": 30,
+      "exact_normalized_overlaps": 0,
+      "sha256": "3cc9f449c33f4e30d4319c21936c8a572aba1832a846099ad304fdc0481c37a9"
+    },
+    "cloud-intent-finetune-v2/holdout.json": {
+      "entries": 563,
+      "exact_normalized_overlaps": 0,
+      "sha256": "ef63d06e41b3f25d8d514bdc7eb07dd75f5ec93138895558369dfe3747a7c0be"
+    },
+    "cloud-intent-finetune-v2/screen.json": {
+      "entries": 12,
+      "exact_normalized_overlaps": 0,
+      "sha256": "23550e174b4fc45bd7b53d18a6bca984c575c4d92cbb883c7b7c11986446a430"
+    },
+    "cloud-intent-finetune-v3/dev.json": {
+      "entries": 30,
+      "exact_normalized_overlaps": 0,
+      "sha256": "32f78c4c2ea04a628274c155b48d11e41d4b268b1a24ecae8f8c2bee3fa138cf"
+    },
+    "cloud-intent-finetune-v3/holdout.json": {
+      "entries": 563,
+      "exact_normalized_overlaps": 0,
+      "sha256": "cb2cce7071cd06afd01327b80f9f4e6669d16cec4fe98f4aef1feabc0dd46531"
+    },
+    "cloud-intent-finetune-v3/screen.json": {
+      "entries": 12,
+      "exact_normalized_overlaps": 0,
+      "sha256": "17c9285b8e7672d79e2bbd0787561fc4b2141f0b30dc850a20e08caf86d66916"
+    },
+    "cloud-intent-finetune/dev.json": {
+      "entries": 30,
+      "exact_normalized_overlaps": 0,
+      "sha256": "d1d2506fa18f9625075a942d05029ae137120e2c3e726baee8472902de7ada30"
+    },
+    "cloud-intent-finetune/holdout.json": {
+      "entries": 563,
+      "exact_normalized_overlaps": 0,
+      "sha256": "a0d5c8d80232628714f968156a0f131155f303ee9dd669f29d113035722e4ecf"
+    },
+    "cloud-intent-finetune/screen.json": {
+      "entries": 12,
+      "exact_normalized_overlaps": 0,
+      "sha256": "bf813b2c03d01d4becddc2598d19aec64587974058c231883e064cfff475a5d7"
+    }
+  },
+  "qualification": true,
+  "recovery_steps": [
+    {
+      "bytes": 492485181,
+      "epoch_index": 0,
+      "file": "recovery-step30.pt",
+      "next_pos": 720,
+      "recovery_runner_sha256": "5e1db61733616b2a024ebfa1f23b5140f9bfe31e3d0505415b7d889fc358dbe7",
+      "sha256": "cac5be4621c02a26bf8b484e779fe74bc9fc3001645776ab4a5e97735dca9966",
+      "steps": 30
+    },
+    {
+      "bytes": 492487037,
+      "epoch_index": 1,
+      "file": "recovery-step60.pt",
+      "next_pos": 240,
+      "recovery_runner_sha256": "5e1db61733616b2a024ebfa1f23b5140f9bfe31e3d0505415b7d889fc358dbe7",
+      "sha256": "5c6f1d0546dfa6e25be0cee35461352ab607554c1efd52e48544f3df6cb2c818",
+      "steps": 60
+    },
+    {
+      "bytes": 492488957,
+      "epoch_index": 1,
+      "file": "recovery-step90.pt",
+      "next_pos": 960,
+      "recovery_runner_sha256": "5e1db61733616b2a024ebfa1f23b5140f9bfe31e3d0505415b7d889fc358dbe7",
+      "sha256": "32239fe24812a3d79229223c51d5d9db3512042505a75cc6f171bb81b66e8e3d",
+      "steps": 90
+    }
+  ],
+  "results": {
+    "dev": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 3
+        },
+        "classification": {
+          "classification": 3
+        },
+        "coding": {
+          "coding": 3
+        },
+        "evaluation": {
+          "evaluation": 3
+        },
+        "extraction": {
+          "extraction": 3
+        },
+        "planning": {
+          "planning": 3
+        },
+        "reasoning": {
+          "reasoning": 3
+        },
+        "research": {
+          "research": 3
+        },
+        "steering": {
+          "steering": 3
+        },
+        "tool_selection": {
+          "tool_selection": 3
+        }
+      },
+      "correct": 30,
+      "dispatch": 30,
+      "errors": [],
+      "median_s": 0.016687237499922958,
+      "per_role": {
+        "adjudication": 3,
+        "classification": 3,
+        "coding": 3,
+        "evaluation": 3,
+        "extraction": 3,
+        "planning": 3,
+        "reasoning": 3,
+        "research": 3,
+        "steering": 3,
+        "tool_selection": 3
+      },
+      "terminal": 30,
+      "untouched": 0
+    },
+    "holdout": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 56
+        },
+        "classification": {
+          "classification": 56
+        },
+        "coding": {
+          "coding": 57
+        },
+        "evaluation": {
+          "evaluation": 57
+        },
+        "extraction": {
+          "extraction": 56
+        },
+        "planning": {
+          "planning": 56
+        },
+        "reasoning": {
+          "reasoning": 57
+        },
+        "research": {
+          "research": 56
+        },
+        "steering": {
+          "steering": 56
+        },
+        "tool_selection": {
+          "tool_selection": 56
+        }
+      },
+      "correct": 563,
+      "dispatch": 563,
+      "errors": [],
+      "median_s": 0.01676960899999358,
+      "per_role": {
+        "adjudication": 56,
+        "classification": 56,
+        "coding": 57,
+        "evaluation": 57,
+        "extraction": 56,
+        "planning": 56,
+        "reasoning": 57,
+        "research": 56,
+        "steering": 56,
+        "tool_selection": 56
+      },
+      "terminal": 563,
+      "untouched": 0
+    },
+    "screen": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 1
+        },
+        "classification": {
+          "classification": 1
+        },
+        "coding": {
+          "coding": 1
+        },
+        "evaluation": {
+          "evaluation": 2
+        },
+        "extraction": {
+          "extraction": 1
+        },
+        "planning": {
+          "planning": 1
+        },
+        "reasoning": {
+          "reasoning": 1
+        },
+        "research": {
+          "research": 2
+        },
+        "steering": {
+          "steering": 1
+        },
+        "tool_selection": {
+          "tool_selection": 1
+        }
+      },
+      "correct": 12,
+      "dispatch": 12,
+      "errors": [],
+      "median_s": 0.015737519000026623,
+      "per_role": {
+        "adjudication": 1,
+        "classification": 1,
+        "coding": 1,
+        "evaluation": 2,
+        "extraction": 1,
+        "planning": 1,
+        "reasoning": 1,
+        "research": 2,
+        "steering": 1,
+        "tool_selection": 1
+      },
+      "terminal": 12,
+      "untouched": 0
+    }
+  },
+  "scope": "synthetic direct requested-operation/intent classification; exact 10 roles and model/preprocessing only; repeated domain-instantiated families, not arbitrary naturally distributed requests or live grants",
+  "target": 0.99,
+  "unchanged_lower_encoder_tensors": 36,
+  "wilson_lower_95": 0.9932230454196377
+}

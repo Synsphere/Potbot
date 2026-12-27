@@ -1,0 +1,78 @@
+{
+  "inventory_sha256": "42a7f127d511878f903e99d53e7dae4b36a3c73aad572a9738c2418f66d30281",
+  "new_split_counts": {
+    "dev": 30,
+    "holdout": 563,
+    "screen": 12,
+    "train": 1200
+  },
+  "normalization": "Unicode NFKC casefold collapsed whitespace, UTF8 SHA256",
+  "sources": {
+    "nemotron-complex": {
+      "cases": 65,
+      "overlaps": {
+        "dev": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "holdout": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "screen": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "train": {
+          "exact": 0,
+          "normalized": 0
+        }
+      },
+      "source_manifest_sha256": "e424f3db1a7ed083bd746188a5b7790238e945a657e72301c42c291506ecb1f6"
+    },
+    "nemotron-paired-source": {
+      "cases": 65,
+      "overlaps": {
+        "dev": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "holdout": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "screen": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "train": {
+          "exact": 0,
+          "normalized": 0
+        }
+      },
+      "source_manifest_sha256": "8f9ed90dc3c89b9def14ef96ccc2d30f9237545f19f194f8b091c44c78bf15d9"
+    },
+    "v5-medium": {
+      "cases": 122,
+      "overlaps": {
+        "dev": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "holdout": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "screen": {
+          "exact": 0,
+          "normalized": 0
+        },
+        "train": {
+          "exact": 0,
+          "normalized": 0
+        }
+      },
+      "source_manifest_sha256": "405cc2956645c63d8dbafbc6f056d26121926e230c4e95d4e29c05f096d6cd3a"
+    }
+  }
+}

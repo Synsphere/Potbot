@@ -21,9 +21,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_bundled_scoped_records_without_installation(self):
         # The accepted catalogue is append-only; later independent qualifications
         # must not erase or alter any of these already-reviewed results.
-        self.assertGreaterEqual(len(self.records), 112)
+        self.assertGreaterEqual(len(self.records), 113)
         self.assertEqual(
-            [(r["role"], r["difficulty"], r["passed"]) for r in self.records[:112]],
+            [(r["role"], r["difficulty"], r["passed"]) for r in self.records[:113]],
             [
                 ("reasoning", "simple", 563),
                 ("coding", "simple", 562),
@@ -137,6 +137,7 @@ class OfflineQualificationsTests(unittest.TestCase):
                 ("layout_understanding", "complex", 53),
                 ("browser_gui_operation", "simple", 563),
                 ("browser_gui_operation", "standard", 110),
+                ("classification", "simple", 563),
             ],
         )
         self.assertTrue(all("installation_status" not in r for r in self.records))
@@ -290,9 +291,9 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_coverage_reports_every_gap_and_narrow_scope(self):
         matrix = coverage(self.records)
         self.assertEqual(matrix["cell_count"], 33)
-        self.assertGreaterEqual(matrix["cells_with_scoped_qualification"], 32)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 33)
         missing = {(c["role"], c["difficulty"]) for c in matrix["cells"] if c["status"] == "gap"}
-        self.assertLessEqual(missing, {("classification", "simple")})
+        self.assertFalse(missing)
         self.assertEqual(matrix["gaps"], len(missing))
         self.assertEqual(
             matrix["gaps_by_difficulty"], {"simple": len(missing), "standard": 0, "complex": 0}
@@ -578,12 +579,42 @@ class OfflineQualificationsTests(unittest.TestCase):
         )
         self.assertEqual(cell["live_admission"], "separate_required")
 
+    def test_distilbert_simple_direct_intent_is_exact_scoped_checkpoint(self):
+        rows = [
+            r
+            for r in self.records
+            if r["model"] == "potbot-distilbert-direct-intent-specialist-v2"
+            and r["role"] == "classification"
+            and r["difficulty"] == "simple"
+        ]
+        self.assertEqual(len(rows), 1)
+        row = rows[0]
+        self.assertEqual((row["passed"], row["case_count"]), (563, 563))
+        self.assertEqual(row["artifact"]["kind"], "checkpoint")
+        self.assertEqual(
+            row["artifact"]["sha256"],
+            "171eb5e4091ff0e73709894644e2434980315665b6a3dd8bda2f3c41fc5e1d31",
+        )
+        self.assertGreaterEqual(row["wilson_lower_95"], 0.99)
+        self.assertEqual(row["runtime"]["target"]["roles"], ["classification"])
+        self.assertEqual(len(row["runtime"]["target"]["parameters"]["role_order"]), 10)
+        self.assertEqual(row["runtime"]["prior_accepted_exact_normalized_overlaps"], 0)
+        self.assertFalse(row["runtime"]["live_admission"])
+        cell = next(
+            c
+            for c in coverage(self.records)["cells"]
+            if c["role"] == "classification" and c["difficulty"] == "simple"
+        )
+        self.assertEqual(cell["status"], "scoped_offline_qualification")
+        self.assertEqual(cell["deployment_availability"], "not_checked")
+        self.assertEqual(cell["live_admission"], "separate_required")
+
     def test_expanded_coverage_is_audit_only_and_counts_vision_cells_once(self):
         matrix = coverage(self.records, expanded=True)
         self.assertEqual(matrix["cell_count"], 90)
-        self.assertGreaterEqual(matrix["cells_with_scoped_qualification"], 89)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 90)
         missing = {(c["role"], c["difficulty"]) for c in matrix["cells"] if c["status"] == "gap"}
-        self.assertLessEqual(missing, {("classification", "simple")})
+        self.assertFalse(missing)
         self.assertEqual(matrix["gaps"], len(missing))
         self.assertEqual(matrix["cells_with_scoped_qualification"] + matrix["gaps"], 90)
         # Every actual row must appear once in the expanded audit-only matrix.

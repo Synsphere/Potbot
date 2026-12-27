@@ -1,0 +1,173 @@
+{
+  "base_sha256": "81249bf56ea9769e0ca0664d5c68b82bec621ee5386be805d7a991229c9ae47d",
+  "changed_encoder_tensors": 101,
+  "changed_tensors": 103,
+  "checkpoint_bytes": 90880544,
+  "checkpoint_recovery": [
+    {
+      "bytes": 271587561,
+      "completed_epoch": 1,
+      "file": "recovery-epoch1.pt",
+      "initial_tensor_hashes_sha256": "77f1fd6ff89c89cb46daa3d8b3659fd7be632897f6ac2edf26f6b50442f960f8",
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "66fbd2a61cbb24fe9b3016afa314b34df4b1f5aea5c1c25590357897aae80d4d",
+      "steps": 55,
+      "train_correct": 1287,
+      "train_mean_loss": 0.05007615056748574,
+      "train_rows": 1300
+    },
+    {
+      "bytes": 271591145,
+      "completed_epoch": 2,
+      "file": "recovery-epoch2.pt",
+      "initial_tensor_hashes_sha256": "77f1fd6ff89c89cb46daa3d8b3659fd7be632897f6ac2edf26f6b50442f960f8",
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "7f7f99cb47a9f1d832dc84374bf2f7392352c0dc7ae55fc0f258d9676bacbebf",
+      "steps": 110,
+      "train_correct": 1295,
+      "train_mean_loss": 0.02580388027888078,
+      "train_rows": 1300
+    }
+  ],
+  "checkpoint_sha256": "8916e1b50af0c3d249398d841b730447a9dc42176396bc236ad9fdbd1402eb4b",
+  "epoch": [
+    {
+      "correct": 1287,
+      "epoch": 1,
+      "mean_loss": 0.05007615056748574,
+      "rows": 1300,
+      "steps": 55
+    },
+    {
+      "correct": 1295,
+      "epoch": 2,
+      "mean_loss": 0.02580388027888078,
+      "rows": 1300,
+      "steps": 55
+    }
+  ],
+  "family_counts": {
+    "dev": 30,
+    "holdout": 100,
+    "screen": 12,
+    "train": 310
+  },
+  "qualification": false,
+  "recovery_steps": [
+    {
+      "bytes": 271591054,
+      "epoch_index": 1,
+      "file": "recovery-step100.pt",
+      "next_pos": 1080,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "daa370768883208d8575835e1987ac05ec0304585dd06f72bc36404706e5b7d4",
+      "steps": 100
+    },
+    {
+      "bytes": 271585449,
+      "epoch_index": 0,
+      "file": "recovery-step20.pt",
+      "next_pos": 480,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "c21ca1702b7e513df58736191954499b35fc157269e9a9da6267e5d3090060cb",
+      "steps": 20
+    },
+    {
+      "bytes": 271586729,
+      "epoch_index": 0,
+      "file": "recovery-step40.pt",
+      "next_pos": 960,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "1be3562eab5b8d20b340180f08143709d18e4749ca97a8942f94a775e0a37751",
+      "steps": 40
+    },
+    {
+      "bytes": 271588073,
+      "epoch_index": 1,
+      "file": "recovery-step60.pt",
+      "next_pos": 120,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "71d8adade32e9eddef93717aeb06a5cea703ad8efe623490b02857b0686a173b",
+      "steps": 60
+    },
+    {
+      "bytes": 271589353,
+      "epoch_index": 1,
+      "file": "recovery-step80.pt",
+      "next_pos": 600,
+      "recovery_runner_sha256": "374f57eda4de725c65f3ff5cd9657ef47b8429f401a5b6ec0ef5e1c2489ad00d",
+      "sha256": "52e3d9c1cdad5151b2911f03a3577c79547da499e5504b7f8a59989c8b64d869",
+      "steps": 80
+    }
+  ],
+  "results": {
+    "dev": {
+      "confusion": {
+        "adjudication": {
+          "adjudication": 3
+        },
+        "classification": {
+          "classification": 3
+        },
+        "coding": {
+          "coding": 3
+        },
+        "evaluation": {
+          "evaluation": 3
+        },
+        "extraction": {
+          "extraction": 3
+        },
+        "planning": {
+          "planning": 3
+        },
+        "reasoning": {
+          "reasoning": 2,
+          "tool_selection": 1
+        },
+        "research": {
+          "research": 3
+        },
+        "steering": {
+          "steering": 3
+        },
+        "tool_selection": {
+          "tool_selection": 3
+        }
+      },
+      "correct": 29,
+      "dispatch": 30,
+      "errors": [
+        {
+          "expected": "reasoning",
+          "family": "natural-dev:reasoning:1",
+          "id": "natural-dev-reasoning-1",
+          "predicted": "tool_selection",
+          "text": "The lamp requires either switch to be enabled, but neither is enabled. Can it light under the stated rules?"
+        }
+      ],
+      "median_s": 0.007221786999991764,
+      "terminal": 30,
+      "untouched": 0
+    },
+    "holdout": {
+      "confusion": {},
+      "correct": 0,
+      "dispatch": 0,
+      "errors": [],
+      "median_s": null,
+      "terminal": 0,
+      "untouched": 563
+    },
+    "screen": {
+      "confusion": {},
+      "correct": 0,
+      "dispatch": 0,
+      "errors": [],
+      "median_s": null,
+      "terminal": 0,
+      "untouched": 12
+    }
+  },
+  "stop": "strict perfect dev gate failed; no screen or holdout dispatch"
+}

@@ -42,7 +42,14 @@ class QualificationQueueTests(unittest.TestCase):
             Trial(target(), "extraction", "simple", fixture="document_extraction"),
             Trial(target(), "adjudication", "standard", width=10),
         ]
-        report = prepare_queue(trials, self.root, catalogue=self.catalogue)
+        # A deliberately sparse catalogue exercises gap priority even after
+        # the bundled audit matrix is fully covered.
+        sparse = [
+            r
+            for r in self.catalogue
+            if (r["role"], r["difficulty"]) != ("classification", "simple")
+        ]
+        report = prepare_queue(trials, self.root, catalogue=sparse)
         self.assertEqual(
             [e["role"] for e in report["entries"]],
             [
@@ -66,6 +73,16 @@ class QualificationQueueTests(unittest.TestCase):
         self.assertTrue(judge["has_scoped_cell_evidence"])
         # The two-way receipt is not admission for the ten-way trial.
         self.assertFalse(judge["live_graph_qualified"])
+
+    def test_complete_catalogue_does_not_qualify_a_new_classification_configuration(self):
+        trial = Trial(target(), "classification", "simple")
+        report = prepare_queue([trial], self.root, catalogue=self.catalogue)
+        self.assertFalse(report["unplanned_gaps"])
+        entry = report["next"]
+        self.assertEqual(entry["role"], "classification")
+        self.assertEqual(entry["stage"], "screen")
+        self.assertTrue(entry["has_scoped_cell_evidence"])
+        self.assertFalse(entry["live_graph_qualified"])
 
     def test_all_live_roles_are_ordered_and_synthesis_advances(self):
         self.assertCountEqual(PRIORITY, MODEL_ROLES)
