@@ -372,3 +372,18 @@ The qualification recipe now includes the relay and proof source hashes.
 The relay is covered by socketpair and UI contract tests; a real native Xpra
 protocol handshake and signed image acceptance remain required before registration
 of a live runtime factory.
+
+## Actual private Xpra protocol acceptance
+
+`python scripts/qualify_native_owner_display.py --protocol` extends the
+Linux isolation fixture with a synthetic network-isolated GTK target. The
+actual Xpra client negotiates an encoder, receives the announced window and
+rendered pixels, acknowledges damage and sends keyboard and pointer events.
+The application independently records the exact two expected input events.
+Two independent Dragon scopes passed all checks including revocation and
+resource retirement. The first pointer timeout is preserved. See
+[receipts](../benchmarks/evidence/2026-12-27-native-owner-protocol/index.json).
+The actual native display protocol and the separate authenticated binary
+relay are now tested; the end-to-end Qt/WebSocket decoder, new signed
+immutable worker image and complete live browser lifecycle still require
+acceptance before production registration.

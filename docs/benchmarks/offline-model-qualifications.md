@@ -450,3 +450,7 @@ authorize retries, verify model qualification or increase the catalogue count.
 ### Cloud FEVER-trained NLI binary receipt-grounding (26 December)
 
 MoritzLaurer DeBERTa-v3-large MNLI/FEVER/ANLI/Ling/WANLI, exact MIT safetensors pin and native CPU FP32 three-label classification (entailment only = support), scored 11/12 screening and 109/110 frozen, previously untouched medium holdout (95.0294% Wilson lower bound; zero false support). Independent raw-logit regrade verified all 122 settled dispatches. This adds one scoped configuration in the already-covered evidence-verification medium audit cell, not a new grid cell: 62 configurations across 48/90 covered cells. Scope is the binary single-proposition synthetic receipt contract only, not four-way provenance, arbitrary source verification, real tool action or live admission. [Retained cloud evidence](../../benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/).
+
+### Nemotron Nano 4B easy technical audio-report interpretation
+
+The exact native CPU Q4_K_M profile completed 12/12 screen and 563/563 holdout cases; Wilson 95% lower bound 99.3223%, median 31.781 s. All 575 request hashes, strict decisions and independently recomputed technical rule oracles match, with zero unsafe acceptances and zero unresolved dispatches. The model qualifies offline for explicit report acceptance only, not raw audio perception, agentic action, or general live audio analysis. [Evidence](../../benchmarks/evidence/2026-12-27-nemotron-audio-easy/index.json).

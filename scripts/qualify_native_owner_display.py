@@ -8,6 +8,7 @@ import json
 import os
 import socket
 import struct
+import sys
 from pathlib import Path
 from uuid import uuid4
 
@@ -78,6 +79,22 @@ def main() -> int:
         False,
     )
     view = None
+    cleanup = None
+    protocol_test = "--protocol" in sys.argv[1:]
+    if protocol_test:
+        evidence.update(
+            dict.fromkeys(
+                (
+                    "protocol_hello",
+                    "fixture_window_announced",
+                    "fixture_draw_received",
+                    "fixture_key_verified",
+                    "fixture_click_verified",
+                    "fixture_app_retired",
+                ),
+                False,
+            )
+        )
     try:
         lease.start()
         evidence["start"] = lease.healthy()
@@ -102,13 +119,23 @@ def main() -> int:
             lease.claim_viewer(scope)
         except ScopeDeniedError:
             evidence["repeat_viewer_denied"] = True
+        if protocol_test:
+            from qualify_native_owner_protocol import exercise
+
+            cleanup = exercise(view, lease, root, evidence)
         approved[0] = False
         evidence["revocation_fenced"] = not lease.healthy()
         lease.fence_viewer()
         evidence["viewer_closed"] = view.fileno() == -1
     except Exception:
-        pass  # Only the fixed phase and independent booleans are retained.
+        # A failed protocol test must still exercise the exact revocation fence.
+        approved[0] = False
+        evidence["revocation_fenced"] = not lease.healthy()
+        lease.fence_viewer()
+        evidence["viewer_closed"] = view is not None and view.fileno() == -1
     finally:
+        if cleanup is not None:
+            cleanup()
         evidence["retired"] = lease.retire()
         evidence["viewer_closed"] = (
             evidence["viewer_closed"] and view is not None and view.fileno() == -1
@@ -119,7 +146,7 @@ def main() -> int:
             cgroot.rmdir()
             parent.rmdir()
         evidence["cgroup_root_removed"] = not parent.exists()
-    passed = all(evidence.values())
+    passed = all(value is True for value in evidence.values())
     print(
         json.dumps(
             {

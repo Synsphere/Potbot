@@ -60,3 +60,7 @@ quotes, withdrawn preferences and ambiguous source or temporal scope. Compare
 the typed controller-gated protocol with an ungated baseline on the same
 untouched cohort. Do not promote from these failed screens or let the model
 authorize durable writes.
+
+## Controller-provenance ModernBERT follow-up (not qualified)
+
+An independent typed controller-bound difficult memory advisory cohort compared the same model with and without verified eligibility masking. Screen gated 12/12 (raw 10/12); fresh holdout gated 45/47 (raw 37/47), with false durable recommendations reduced from seven to one. Six holdout cases were never dispatched; maximum attainable lower bound 87.2457%. All 59 completed cases and 177 physical NLI pairs independently regraded; no unresolved dispatches. One false durable remained where broad future consideration was permitted but the actual content was current-only. No production qualification, memory write or permission grant. Retained archive `Potbot-cloud-ModernBERT-memory-provenance-complex-20261227.zip`, 53,631 bytes, SHA256 `1c07edb295afc8d1200d5f8277edfa29afc0a7035ebe8bfdb48af28ba5f54e76`. Next experiment: candidate-specific independently verified lasting scope, not just broad permission to consider; use a fresh blinded cohort.

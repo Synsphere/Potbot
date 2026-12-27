@@ -4360,6 +4360,65 @@
         "benchmarks/evidence/2026-12-26-cloud-fever-nli-medium/verify.py": "eb2e97b191c1f0ab0e15e4c705fd86918c36fc9ca7f9e048de7f25bf3d166b75"
       },
       "recorded": "2026-12-26"
+    },
+    {
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "artifact": {
+        "kind": "ollama_manifest",
+        "sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197"
+      },
+      "role": "audio_understanding",
+      "specialization": "audio_understanding:explicit-technical-report-acceptance-v2",
+      "difficulty": "simple",
+      "scope": "easy explicit technical audio-report interpretation/acceptance only; unique evidence records across eight correlated rule families, no audio perception or live action",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "aa4baac4c097fb3619d15a3d5e392a1e72275aa5f640e8bfabe924e5cc0b5761",
+      "evidence_sha256": "c50163bbca1472009bfae471225e76827c5f6715ebc2e572a00941600659d131",
+      "runtime": {
+        "backend": "ollama",
+        "device": "cpu",
+        "lane": "local",
+        "observed_port": 11455,
+        "exact_native_profile": {
+          "num_gpu": 0,
+          "num_thread": 2,
+          "num_ctx": 4096,
+          "num_predict": 2048,
+          "temperature": 0,
+          "seed": 839,
+          "think": true,
+          "native_api": true,
+          "request_timeout_seconds": 180
+        },
+        "response_contract": "strict-json-one-decision-v1",
+        "screen": {
+          "case_count": 12,
+          "passed": 12
+        },
+        "system_sha256": "c71f87f4d1d3b4298e4ff2c250387a24eaefb1f7da480f60ae2d6f493b393a5a",
+        "schema_sha256": "9add8297167089283af809f84335bd53a34ed013bca42dbba996a211916fe82c",
+        "manifest_sha256": "aa4baac4c097fb3619d15a3d5e392a1e72275aa5f640e8bfabe924e5cc0b5761"
+      },
+      "limitations": [
+        "Offline qualification only for explicit acceptance rules over supplied synthetic technical audio reports, not audio perception, unrestricted audio analysis, permission, tool authority or live routing.",
+        "All 575 exact native request/terminal pairs, strict responses and independent rule oracles regraded; CPU-only residency recorded. Distinct lineages across eight correlated rule families."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/manifest.json.gz": "0aa3fbb90f1e887e7fd5370ebff371d6d27a32dc8bfa19c80a9d106feefb354a",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/journal.jsonl.gz": "8b572aacf5572fb43bd179ab6c89990f69a78f919caff242741ea2e8d81849c8",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/report.json.gz": "ae99d0c7478f176559913ccbce58305048363e56688e4736453630a8c9edbdde",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/controller.py.gz": "9282002380bb8ac12c8c821732b9002b030ba8d0dc8c848b406162c02396d9de",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/controller-resume-readonly-backoff.py.gz": "f9291cde6cb20b5539b13996b120353d52cc1ebb0e361128755da14f78308691",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/independent-regrade.py.gz": "855189dffb73e6a7a767059a05c49712412794ad4cc2b240f7aaea98a1d6a91f",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/independent-regrade.json.gz": "de2f144cda6313416c36b9963082885e023cb801dc781d0e57dd05771e672946",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/readonly-backoff-validation.json.gz": "8cbbc6d932a02f789dc50ab4db31eb3f8d85a84a192b3fe6d8894c22c78f9124",
+        "benchmarks/evidence/2026-12-27-nemotron-audio-easy/index.json": "7a52e96081418abcc8631debc30cc75eb3834f36e76f469a174ab0481a499976"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

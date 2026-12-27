@@ -1,0 +1,16 @@
+{
+  "fixture_only": true,
+  "actual_native_xpra_version": "6.5.5",
+  "native_wire_receipts": {
+    "first-click-timeout.json": "c2be6b8cc9a236a104b773b852f358e8af21276d90258afc10cd8e2313e3bc4b",
+    "keyboard-and-pointer-pass-1.json": "e3f810bc35f16dec24bf00baa95710fa4619f4c45b28b8e395c0744e6fc210ad",
+    "keyboard-and-pointer-pass-2.json": "c918cf23c05515f80aa86f57af95c1fc530f9d7a6327ee949358d1a487df131d"
+  },
+  "source_sha256": {
+    "scripts/qualify_native_owner_display.py": "02eb2d312fb16291a55d2a207d9ef1b45d1cc9691ebe04a77a3eeb1907e513b9",
+    "scripts/qualify_native_owner_protocol.py": "6bcf71502e8571cccc56c25428d06c9732598bf70dc7f70d48684de9c7729239"
+  },
+  "production_qualified": false,
+  "actual_signed_image": false,
+  "actual_desktop_websocket_decoder": false
+}
