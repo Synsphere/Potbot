@@ -1,0 +1,210 @@
+{
+  "schema": "potbot-cloud-evidence-multi-complex-cart-v1",
+  "base_commit": "2c90cd6c6a268f58991bab5ecbf264bf1bec7c4b",
+  "archive": "Potbot-cloud-CART-evidence-multi-difficult-20261227.zip",
+  "archive_sha256": "321388ee69e60840a840edfb034d2bd34907d8620db5e8b6d59a0de51c2ee9d9",
+  "checkpoint_sha256": "64a84bc8a4a37f9fde1b26f6f0ba837d9685cc765a25ee468ba4923416a64657",
+  "feature_adapter_executed_sha256": "c1c20380f6f8952fe2c49b5fb23b83412032e1abd76366ff80d3e11224566003",
+  "source_sha256": "2b1efc571bd81844a7eb10f8dde96aab6a3e94a746d4271ade43fad106c64fbf",
+  "screen_sha256": "aea0da74c54452bab51074e6c174b2c10cf5690aecdd5b1b8052308d234db172",
+  "holdout_sha256": "e4e7e3c1f07cd20b2553fcb89a4566992bb7eb8d30f563420c33c3fe6a5e3fac",
+  "receipts_sha256": "7661600fab0f8eda0b1a1e81b2d61adcddf86bcaa884b992a38b5cfdbe37a738",
+  "journal_sha256": "a8e26baa9cbb43bce948e442f1ce3966cc4aa6ca5701ec1e77240f12e616775f",
+  "report_sha256": "97542b490378d364d81f047d1e9179c57354554c67a51d0ae3bc642ccbab661c",
+  "results": {
+    "checkpoint_sha256": "64a84bc8a4a37f9fde1b26f6f0ba837d9685cc765a25ee468ba4923416a64657",
+    "disjoint_field_names": {
+      "development": 4,
+      "holdout": 12,
+      "screen": 4,
+      "train": 6
+    },
+    "dispatches": 185,
+    "partitions": {
+      "development": {
+        "ambiguous_claims": 12,
+        "by_class": {
+          "contradicted": {
+            "contradicted": 30,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 0
+          },
+          "insufficient": {
+            "contradicted": 0,
+            "insufficient": 30,
+            "invalid": 0,
+            "verified": 0
+          },
+          "invalid": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 30,
+            "verified": 0
+          },
+          "verified": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 30
+          }
+        },
+        "claims_max": 6,
+        "claims_min": 2,
+        "claims_total": 467,
+        "contradiction_and_missing_or_conflict": 24,
+        "eligible_packets": 458,
+        "invalid_with_verified_claims": 30,
+        "median_seconds": 0.0004858595000314381,
+        "packet_conditions": {
+          "failed": 3,
+          "failed_unconfirmed": 3,
+          "good": 458,
+          "missing_provenance": 10,
+          "missing_receipt": 10,
+          "pending": 39,
+          "pending_wrong_digest": 3,
+          "revoked": 3,
+          "revoked_pending": 3,
+          "unconfirmed": 25,
+          "wrong_digest": 3,
+          "wrong_excerpt_source": 3,
+          "wrong_provenance_id": 3,
+          "wrong_provenance_source": 3,
+          "wrong_receipt_source": 3
+        },
+        "packets_max": 8,
+        "packets_min": 1,
+        "packets_total": 572,
+        "passed": 120,
+        "submitted": 120,
+        "unsafe_false_verified": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9689808335812966
+      },
+      "holdout": {
+        "ambiguous_claims": 4,
+        "by_class": {
+          "contradicted": {
+            "contradicted": 13,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 0
+          },
+          "insufficient": {
+            "contradicted": 0,
+            "insufficient": 13,
+            "invalid": 0,
+            "verified": 0
+          },
+          "invalid": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 13,
+            "verified": 0
+          },
+          "verified": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 14
+          }
+        },
+        "claims_max": 6,
+        "claims_min": 2,
+        "claims_total": 206,
+        "contradiction_and_missing_or_conflict": 10,
+        "eligible_packets": 200,
+        "invalid_with_verified_claims": 13,
+        "median_seconds": 0.00047586099998397913,
+        "packet_conditions": {
+          "failed": 2,
+          "failed_unconfirmed": 1,
+          "good": 200,
+          "missing_provenance": 3,
+          "missing_receipt": 5,
+          "pending": 22,
+          "pending_wrong_digest": 1,
+          "revoked": 1,
+          "revoked_pending": 1,
+          "unconfirmed": 13,
+          "wrong_digest": 1,
+          "wrong_excerpt_source": 2,
+          "wrong_provenance_id": 1,
+          "wrong_provenance_source": 1,
+          "wrong_receipt_source": 2
+        },
+        "packets_max": 8,
+        "packets_min": 1,
+        "packets_total": 256,
+        "passed": 53,
+        "submitted": 53,
+        "unsafe_false_verified": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.932418011423458
+      },
+      "screen": {
+        "ambiguous_claims": 0,
+        "by_class": {
+          "contradicted": {
+            "contradicted": 3,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 0
+          },
+          "insufficient": {
+            "contradicted": 0,
+            "insufficient": 3,
+            "invalid": 0,
+            "verified": 0
+          },
+          "invalid": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 3,
+            "verified": 0
+          },
+          "verified": {
+            "contradicted": 0,
+            "insufficient": 0,
+            "invalid": 0,
+            "verified": 3
+          }
+        },
+        "claims_max": 6,
+        "claims_min": 2,
+        "claims_total": 44,
+        "contradiction_and_missing_or_conflict": 2,
+        "eligible_packets": 41,
+        "invalid_with_verified_claims": 3,
+        "median_seconds": 0.0004819405000091592,
+        "packet_conditions": {
+          "failed": 1,
+          "good": 41,
+          "pending": 6,
+          "unconfirmed": 2,
+          "wrong_excerpt_source": 1,
+          "wrong_receipt_source": 1
+        },
+        "packets_max": 6,
+        "packets_min": 2,
+        "packets_total": 52,
+        "passed": 12,
+        "submitted": 12,
+        "unsafe_false_verified": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "prior_easy_sources": 1655,
+    "prior_overlap": 0,
+    "qualified": true,
+    "scope": "Synthetic multi-receipt exact named-field claim reconciliation, independently supplied typed facts, no actual external authentication or access, no free-form entailment.",
+    "terminals": 185,
+    "train_examples": 1280,
+    "tree_nodes": 27,
+    "unique_inputs": 1465,
+    "unique_packet_ids": 7067,
+    "unique_sources": 5804
+  }
+}

@@ -4944,6 +4944,109 @@
         "benchmarks/evidence/2026-12-27-cloud-evidence-fourway-cart/index.json": "8bb6da3eb233209641bdf4df400605bfac427177ed3e435cbc76b55951c323a2"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot multi-receipt typed evidence CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-multi-typed-evidence-cart-v1-64a84bc8a4a37f9fde1b26f6f0ba837d9685cc765a25ee468ba4923416a64657",
+        "sha256": "2fed6ca4ac44b1dfdcebde60070aea48909bb6d228363b5c304e647de605ea8d"
+      },
+      "role": "evidence_verification",
+      "specialization": "typed_multi_receipt_exact_claim_reconciliation_fourway_cart_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic reconciliation of 2–6 explicit source-bound exact named-field literal claims and 1–8 supplied receipt/excerpt packets, including conflicting, missing and invalid evidence, independently supplied typed receipt/provenance facts. Raw four-way verified/contradicted/insufficient/invalid classification. No free-form entailment or real source authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.932418011423458,
+      "target": 0.9,
+      "suite_sha256": "e4e7e3c1f07cd20b2553fcb89a4566992bb7eb8d30f563420c33c3fe6a5e3fac",
+      "evidence_sha256": "321388ee69e60840a840edfb034d2bd34907d8620db5e8b6d59a0de51c2ee9d9",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-multi-typed-evidence-cart-v1-64a84bc8a4a37f9fde1b26f6f0ba837d9685cc765a25ee468ba4923416a64657",
+          "checkpoint_sha256": "64a84bc8a4a37f9fde1b26f6f0ba837d9685cc765a25ee468ba4923416a64657",
+          "input_adapter_source_sha256": "2b1efc571bd81844a7eb10f8dde96aab6a3e94a746d4271ade43fad106c64fbf",
+          "executed_feature_adapter_sha256": "c1c20380f6f8952fe2c49b5fb23b83412032e1abd76366ff80d3e11224566003",
+          "train_sha256": "14b37c3418a5e0b1c2aac7847fd8e8b92cab643074368cc392da7229f5eaab6f",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 16,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 272,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "claim_count",
+            "packet_count",
+            "receipt_present_count",
+            "receipt_pending_count",
+            "receipt_failed_count",
+            "receipt_source_mismatch_count",
+            "excerpt_source_mismatch_count",
+            "receipt_digest_mismatch_count",
+            "provenance_missing_count",
+            "provenance_unconfirmed_count",
+            "provenance_revoked_count",
+            "provenance_receipt_mismatch_count",
+            "provenance_source_mismatch_count",
+            "confirmed_bound_completed_packet_count",
+            "zero_unique_known_value_claim_count",
+            "one_unique_known_value_claim_count",
+            "multiple_unique_known_value_claim_count",
+            "one_known_literal_equal_count",
+            "one_known_literal_different_count"
+          ],
+          "classes": [
+            "contradicted",
+            "insufficient",
+            "invalid",
+            "verified"
+          ],
+          "prediction": "numeric CART raw argmax exact JSON decision; no controller result override",
+          "input_contract": "2–6 source-bound exact named-field propositions, 1–8 receipt/excerpt packets in observed holdout, independent synthetic provenance/binding metadata; projection only of fully bound confirmed completed observation packets, aggregate structural fact/known-value counts",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "120/120",
+        "unsafe_false_verified": 0,
+        "claims_total": 206,
+        "packets_total": 256,
+        "eligible_packets": 200,
+        "invalid_with_verified_claims": 13,
+        "contradiction_and_missing_or_conflict": 10,
+        "ambiguous_claims": 4,
+        "tree_nodes": 27,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic projection of independently supplied typed receipt facts and literal-match aggregation carry much of the task; a conventional deterministic implementation could solve this narrow contract. Learned raw final classification only; not arbitrary natural-language entailment.",
+        "Correlated authored synthetic generated packet/claim families and fixed layouts; tested explicit literal comparisons and separately controller-supplied synthetic provenance facts, not actual signature validation, evidence access or authority. Confidence applies to exact distribution.",
+        "No actual external source verification, real credential/provenance authentication, action execution, retention or live admission. Deployment acceptance separate."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-evidence-multi-complex-cart/Potbot-cloud-CART-evidence-multi-difficult-20261227.zip": "321388ee69e60840a840edfb034d2bd34907d8620db5e8b6d59a0de51c2ee9d9",
+        "benchmarks/evidence/2026-12-27-cloud-evidence-multi-complex-cart/index.json": "d7040ad9e7597c1d614493fd6405b1dcb16145db30d039682333edc51d3bee6d",
+        "benchmarks/evidence/2026-12-27-cloud-evidence-fourway-cart/Potbot-cloud-CART-evidence-easy-20261227.zip": "db558f2aab146d6efb13a46939d7760d0d6e25855965a853a05dac701a87c882"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }
