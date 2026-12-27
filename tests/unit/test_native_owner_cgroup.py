@@ -121,3 +121,36 @@ def test_join_claim_is_single_use_and_checks_empty_controls(monkeypatch):
     with pytest.raises(CapabilityUnavailableError):
         lease._claim_join_path()
     assert not writes and not removed
+
+
+def test_retirement_retries_only_transient_busy_after_custody_and_empty_check(monkeypatch):
+    import errno
+
+    lease, writes, _ = synthetic_lease(monkeypatch, {"cgroup.events": b"populated 0"})
+    attempted = []
+    checks = []
+    monkeypatch.setattr(lease, "_check", lambda: checks.append(True))
+
+    def busy_then_remove(name, **kwargs):
+        attempted.append((name, kwargs))
+        if len(attempted) == 1:
+            raise OSError(errno.EBUSY, "synthetic kernel reference")
+
+    monkeypatch.setattr(group.os, "rmdir", busy_then_remove)
+    assert lease.retire(dispatch_fenced=True)
+    assert len(attempted) == 2 and len(checks) >= 3 and not writes and lease._closed
+
+
+def test_retirement_does_not_retry_unexpected_child(monkeypatch):
+    import errno
+
+    lease, _, _ = synthetic_lease(monkeypatch, {"cgroup.events": b"populated 0"})
+    attempted = []
+
+    def unexpected(name, **kwargs):
+        attempted.append(name)
+        raise OSError(errno.ENOTEMPTY, "synthetic unexpected child")
+
+    monkeypatch.setattr(group.os, "rmdir", unexpected)
+    assert not lease.retire(dispatch_fenced=True)
+    assert len(attempted) == 1 and not lease._closed

@@ -1,0 +1,19 @@
+{
+  "authenticatedOwnerViewerVerified": true,
+  "exclusiveOwnerDisplayVerified": true,
+  "externalRequests": 0,
+  "imageDigest": "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108",
+  "joinSha256": "3474b6812a9db4b76fcf70c02d822f2b98e792fe66defecab5ed8c2ad7e8fb19",
+  "metadataOnlyCgroupVerified": true,
+  "nativeRendererSandboxVerified": true,
+  "noBrowserInstrumentation": true,
+  "opaqueTlsVerified": true,
+  "recipeSha256": "4f80ad44e1a3f81039190f1c3b8b0e414f8908cfa402adfc9e692774955736bc",
+  "retirementVerified": true,
+  "schema": "potbot.native-owner-runtime-qualification/v3",
+  "separateDisplayBrowserGroupsVerified": true,
+  "signedImageVerified": true,
+  "unmodifiedRootfs": true,
+  "workerSha256": "8c9bcc44837f4e07e5b86d77e825e98426ffe48ca8e2a273e3672efd01ef693f",
+  "xpraSha256": "9ad9efcd5d4ea37d4a9282d2677eb6221e95ec34c87f455acdd5e3769cdbe89b"
+}

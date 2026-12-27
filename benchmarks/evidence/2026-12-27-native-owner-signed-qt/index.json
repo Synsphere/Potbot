@@ -1,0 +1,24 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "concrete_factory_admitted_in_fixture": true,
+  "rootfs_and_recipe_verified": true,
+  "opaque_tls_verified": true,
+  "actual_qt_signed_chromium_verified": true,
+  "source_sha256": {
+    "scripts/qualify_native_owner_qt.py": "ffaed833efcc6c9d5944cbf706d90ba60d42300235e2c6e7c960bccea543b3e6",
+    "scripts/assemble_native_owner_fixture_evidence.py": "a19f5f56c2c869b70e5875cbc223c66282308b19ced32227177440138ddddfa2",
+    "src/potbot/tools/native_owner_cgroup.py": "2cb38e288bde742eab878784c035099eedc0b0eaa00baa83005e5ff39f532eff",
+    "tests/unit/test_native_owner_cgroup.py": "37f8f2f49ccbdb20a9082fbc03bc2c377defb3b1fb7eb87c6306f8806f085563"
+  },
+  "receipt_sha256": {
+    "concrete-factory-backend-pass.json": "87b0a9d07ecda64111bebceac58a5f6b29855e8dfcb142889da6f4d8476e1faa",
+    "concrete-factory-client-pass.json": "02bb6b1461bfa13a10af5597a82175ac096d18ff5bb32dcfd8a48766d585d6de",
+    "first-client-pass-receipt-incomplete.json": "1fe09399e947aab1b9a92b3f0db941d222905047a174fef35b0ab457cac93e88",
+    "fixture-candidate-v3.json": "3cf7a36906d670fb68cd6821475bfbe6d2e1961bf5ec72e6b6135f396349f4c1",
+    "independent-private-proxy-tls-pass.json": "6d5d0968b956831004c015a8a66b378337cce72335ff378e20c16b047760147a",
+    "README.md": "7707c43a2529fe0487f0595b563b0c3e29f00b5a9b40358e802c96a39049fb30",
+    "signed-qt-backend-pass.json": "755b582baeb31be2b1ee0a3fd278745a72fa37fbeacca36914f9a12abc966f44",
+    "signed-qt-client-pass.json": "174d9408e654b0f2359dde761ba6e3b249541be262c85b16a2043d3717306d9f"
+  }
+}

@@ -9,9 +9,12 @@ are exercised. The small fixture service adapter stands in for the BFF only.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import secrets
+import socket
+import ssl
 import subprocess
 import threading
 import time
@@ -23,19 +26,29 @@ XPRA_SHA = "9ad9efcd5d4ea37d4a9282d2677eb6221e95ec34c87f455acdd5e3769cdbe89b"
 JOIN_SHA = "3474b6812a9db4b76fcf70c02d822f2b98e792fe66defecab5ed8c2ad7e8fb19"
 
 
-def serve(port: int, token: str) -> int:
+def serve(
+    port: int, token: str, signed_rootfs: Path | None = None, factory_candidate: Path | None = None
+) -> int:
+    from pathlib import PurePosixPath
+
     import uvicorn
     from fastapi import FastAPI, Header, HTTPException
     from qualify_native_owner_protocol import _APP
 
     from potbot.domain.auth import WorkspaceContext
     from potbot.tools.browser_approval_proof import sign_native_owner_viewer
+    from potbot.tools.isolation import _seccomp_fd
     from potbot.tools.native_owner_approvals import NativeOwnerApprovalInbox, NativeOwnerScope
-    from potbot.tools.native_owner_cgroup import NativeOwnerCgroup
+    from potbot.tools.native_owner_browser_host import NativeOwnerConnectGateway
+    from potbot.tools.native_owner_cgroup import NativeOwnerCgroup, _require_join_pin
     from potbot.tools.native_owner_display import NativeOwnerDisplayLease
+    from potbot.tools.native_owner_factory import QualifiedNativeOwnerRuntimeFactory
     from potbot.tools.native_owner_lifecycle import NativeOwnerLifecycle
+    from potbot.tools.native_owner_runtime_plan import native_owner_argv, recipe_sha256
     from potbot.tools.native_owner_viewer import NativeOwnerViewerAuthority
     from potbot.tools.native_owner_viewer_routes import register_native_owner_viewer_routes
+    from potbot.tools.shared_workspace_isolation import SharedWorkspaceRuntime
+    from potbot.tools.workspace_concurrency import WorkspaceLeaseLedger
 
     assert os.geteuid() == 0 and len(token) >= 32
     owner = WorkspaceContext(uuid4(), uuid4())
@@ -57,6 +70,112 @@ def serve(port: int, token: str) -> int:
     lease = None
     retired = False
     gateway_closed = False
+    browser_group = None
+    browser_dispatch = False
+    tls_hellos = 0
+    tls_lock = threading.Lock()
+    rootfs_verified = False
+    renderer_evidence = {}
+    actual_factory = None
+    factory_pin_sha = None
+    if signed_rootfs is not None:
+        # Exact previously verified signed fixture image only. No arbitrary guest
+        # image, overlays, diagnostic instrumentation or production admission.
+        signed_rootfs = signed_rootfs.resolve(strict=True)
+        stage = signed_rootfs.parent.parent
+        assert str(stage) == "/mnt/potbot-fast-browser-cache/native-owner-qual-51fa6af0"
+        expected = {
+            "native_owner_browser_worker.py": "8c9bcc44837f4e07e5b86d77e825e98426ffe48ca8e2a273e3672efd01ef693f",
+            "potbot/tools/native_owner_browser.py": "a7a9cdbc7361da7327945350074e85e86b52b873d21fb85a60c46e2c157245fd",
+            "potbot/tools/connect_policy.py": "2fb7e353528eacfbbe06ef8bdb408d89ba4544e8a69ee34d2f0a60e9be7ee072",
+            "potbot/domain/errors.py": "36b942ac6087fa9436586bf2e936ed4a2d49b95ea4cd718170a15f253c0e25a8",
+        }
+        for n, digest in expected.items():
+            f = signed_rootfs / "opt/potbot" / n
+            assert (
+                f.resolve(strict=True) == f and hashlib.sha256(f.read_bytes()).hexdigest() == digest
+            )
+        assert (
+            hashlib.sha256((stage / "manifest.json").read_bytes()).hexdigest()
+            == "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108"
+        )
+        assert (
+            hashlib.sha256((stage / "signature.json").read_bytes()).hexdigest()
+            == "16c3fa84b05d657de9a99ffab58f1593d363a5d96cbe42a03c1e89cd02fe1eb9"
+        )
+        _require_join_pin(JOIN_SHA)
+        rootfs_verified = True
+        subprocess.run(
+            (
+                "/usr/bin/openssl",
+                "req",
+                "-x509",
+                "-newkey",
+                "rsa:2048",
+                "-nodes",
+                "-days",
+                "1",
+                "-subj",
+                "/CN=fixture.example",
+                "-addext",
+                "subjectAltName=DNS:fixture.example",
+                "-keyout",
+                str(root / "synthetic-key.pem"),
+                "-out",
+                str(root / "synthetic-cert.pem"),
+            ),
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=20,
+        )
+        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        tls.load_cert_chain(root / "synthetic-cert.pem", root / "synthetic-key.pem")
+
+    class SyntheticTlsGateway(NativeOwnerConnectGateway):
+        def __init__(self, grant):
+            super().__init__(grant)
+            # Test resolver returns an approved public-shaped numeric answer,
+            # never performs DNS, and connector NEVER opens an IP socket.
+            self.resolver = lambda host, *_args, **_kw: (
+                [
+                    (
+                        socket.AF_INET,
+                        socket.SOCK_STREAM,
+                        socket.IPPROTO_TCP,
+                        "",
+                        ("93.184.216.34", 443),
+                    )
+                ]
+                if host == "fixture.example"
+                else []
+            )
+            self.connect = self.local_connect
+
+        def local_connect(self, addr, *, timeout):
+            assert addr == ("93.184.216.34", 443)
+            outgoing, peer = socket.socketpair()
+            peer.settimeout(5)
+
+            def synthetic_tls():
+                nonlocal tls_hellos
+                with peer:
+                    try:
+                        if peer.recv(1, socket.MSG_PEEK) == b"\x16":
+                            with tls_lock:
+                                tls_hellos += 1
+                            with tls.wrap_socket(peer, server_side=True):
+                                pass
+                    except (OSError, ssl.SSLError):
+                        pass  # Intentionally untrusted synthetic certificate; no bypass.
+
+            threading.Thread(target=synthetic_tls, daemon=True).start()
+            return outgoing
+
+        def close(self):
+            nonlocal gateway_closed
+            super().close()
+            gateway_closed = True
 
     class Gateway:
         path = root / "no-network-fixture"
@@ -72,11 +191,60 @@ def serve(port: int, token: str) -> int:
 
     class Runtime:
         def healthy(self):
-            return lease is not None and lease.healthy()
+            return (
+                lease is not None
+                and lease.healthy()
+                and (
+                    browser_group is None
+                    or app_process is None
+                    or browser_group.snapshot().populated
+                )
+            )
 
         def start(self, path, approved):
-            nonlocal app_process
-            assert path == root / "no-network-fixture" and approved()
+            nonlocal app_process, browser_dispatch
+            assert approved()
+            if signed_rootfs is not None:
+                assert rootfs_verified and browser_group is not None and path.is_socket()
+                status = os.open(os.devnull, os.O_WRONLY | os.O_CLOEXEC)
+                fd = _seccomp_fd(private_owner_browser_ipc=True, private_owner_chromium_nested=True)
+                try:
+                    argv = native_owner_argv(
+                        PurePosixPath(signed_rootfs),
+                        lease.display,
+                        PurePosixPath(lease.authority),
+                        PurePosixPath(path),
+                        fd,
+                        status,
+                    )
+                    leaf = browser_group._claim_join_path()
+                    assert approved() and lease.healthy()
+                    browser_dispatch = True
+                    app_process = subprocess.Popen(
+                        ("/usr/local/libexec/potbot-cgroup-join", str(leaf), "--", *argv),
+                        cwd="/",
+                        env={"LANG": "C.UTF-8", "PATH": "/usr/bin:/bin"},
+                        stdin=subprocess.PIPE,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.DEVNULL,
+                        close_fds=True,
+                        pass_fds=(fd, status),
+                    )
+                finally:
+                    os.close(fd)
+                    os.close(status)
+                deadline = time.monotonic() + 5
+                while time.monotonic() < deadline:
+                    if (
+                        approved()
+                        and lease.healthy()
+                        and app_process.poll() is None
+                        and browser_group.snapshot().populated
+                    ):
+                        return app_process
+                    time.sleep(0.025)
+                raise RuntimeError("Fixture native browser cgroup not admitted")
+            assert path == root / "no-network-fixture"
             app_process = subprocess.Popen(
                 (
                     "/usr/bin/unshare",
@@ -113,6 +281,8 @@ def serve(port: int, token: str) -> int:
 
         def retire(self):
             nonlocal retired
+            if lease is not None:
+                lease.fence_viewer()
             if app_process is not None and app_process.poll() is None:
                 app_process.terminate()
                 try:
@@ -120,6 +290,15 @@ def serve(port: int, token: str) -> int:
                 except subprocess.TimeoutExpired:
                     app_process.kill()
                     app_process.wait(timeout=3)
+            if browser_group is not None:
+                if browser_dispatch and app_process is None:
+                    return False
+                if app_process is not None:
+                    for stream in (app_process.stdin, app_process.stdout):
+                        if stream is not None:
+                            stream.close()
+                if not browser_group.retire(dispatch_fenced=True):
+                    return False
             retired = lease is not None and lease.retire()
             if retired:
                 for path in (group, parent):
@@ -137,8 +316,10 @@ def serve(port: int, token: str) -> int:
             assert selected == scope  # Synthetic fixture only; never production registration.
 
         def reserve(self, selected, *, still_approved):
-            nonlocal lease
+            nonlocal lease, browser_group
             assert selected == scope and still_approved()
+            if signed_rootfs is not None:
+                browser_group = NativeOwnerCgroup(group)
             lease = NativeOwnerDisplayLease(
                 scope=scope,
                 operator_root=root,
@@ -158,13 +339,74 @@ def serve(port: int, token: str) -> int:
             }  # GTK fixture readiness, not a browser claim.
 
     inbox = NativeOwnerApprovalInbox(owner)
+    if factory_candidate is not None:
+        assert signed_rootfs is not None and rootfs_verified
+        # A deliberately independent fixture workspace/ledger and host pin;
+        # never modify the live operator ledger or configured qualification.
+        pin_root = Path("/run") / ("potbot-qt-fixture-pin-" + uuid4().hex[:8])
+        pin_root.mkdir(mode=0o700)
+        home = Path("/run") / ("potbot-qt-fixture-home-" + uuid4().hex[:8])
+        home.mkdir(mode=0o700)
+        qualification = pin_root / "qualification.json"
+        raw = factory_candidate.read_bytes()
+        factory_pin_sha = hashlib.sha256(raw).hexdigest()
+        with os.fdopen(
+            os.open(qualification, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), "wb"
+        ) as f:
+            f.write(raw)
+        image = "51fa6af0ca90adf27c18bf571ef71cfab059d83fabc411e4ef90eff510fb2108"
+        ledger = WorkspaceLeaseLedger(pin_root / "fixture-ledger.sqlite", workspace_home=home)
+        ledger.pin_image(
+            owner.workspace_id,
+            digest=image,
+            image_ref="ghcr.io/synsphere/potbot-sandbox@sha256:" + image,
+            build_commit="e6116db458402e144107a5582bad24606b8dfcb5",
+            platform="linux/amd64",
+            rootfs_path=signed_rootfs,
+            qualification_sha256=factory_pin_sha,
+        )
+        runtime = SharedWorkspaceRuntime(
+            image_digest=image,
+            rootfs=signed_rootfs,
+            home=home,
+            qualification_sha256=factory_pin_sha,
+        )
+        actual_factory = QualifiedNativeOwnerRuntimeFactory(
+            owner=owner,
+            runtime=runtime,
+            ledger=ledger,
+            display_root=root,
+            cgroup_root=group,
+            qualification=qualification,
+            qualification_sha256=factory_pin_sha,
+            join_sha256=JOIN_SHA,
+            xpra_sha256=XPRA_SHA,
+        )
+        actual_factory.require_qualified(scope)
+
+    def sync_actual_factory():
+        nonlocal lease, browser_group, app_process, retired
+        if actual_factory is None:
+            return
+        reserved = actual_factory._reservations.get(scope.session)
+        if reserved is None:
+            return
+        lease = reserved._display
+        browser_group = reserved._browser_group
+        if reserved._adapter is not None:
+            app_process = reserved._adapter._process
+        retired = reserved._retirement is True
+
     life = NativeOwnerLifecycle(
         inbox,
         scope,
         "https://fixture.example/",
-        Factory(),
-        gateway_factory=lambda _: Gateway(),
-        channel_factory=lambda *_: Channel(),
+        actual_factory or Factory(),
+        **(
+            {"gateway_factory": SyntheticTlsGateway}
+            if signed_rootfs is not None
+            else {"gateway_factory": lambda _: Gateway(), "channel_factory": lambda *_: Channel()}
+        ),
     )
     authority = NativeOwnerViewerAuthority(inbox, healthy=lambda: True)
     api = FastAPI()
@@ -195,7 +437,21 @@ def serve(port: int, token: str) -> int:
 
     @api.get("/fixture/status")
     def status(authorization: str | None = Header(default=None)):
+        nonlocal renderer_evidence
         auth(authorization)
+        sync_actual_factory()
+        if (
+            signed_rootfs is not None
+            and app_process is not None
+            and app_process.poll() is None
+            and browser_group is not None
+            and not renderer_evidence.get("native_browser_sandbox_verified")
+        ):
+            from qualify_native_owner_xpra import fixture_sandbox_evidence
+
+            renderer_evidence = fixture_sandbox_evidence(
+                app_process.pid, browser_group._root / browser_group._name
+            )
         return {
             "workspace": str(owner.workspace_id),
             "rows": inbox.list(owner),
@@ -203,6 +459,9 @@ def serve(port: int, token: str) -> int:
             "retired": retired,
             "gateway_closed": gateway_closed,
             "app_retired": app_process is not None and app_process.poll() is not None,
+            "synthetic_tls_client_hellos": tls_hellos,
+            "signed_browser": signed_rootfs is not None,
+            "renderer_evidence": renderer_evidence,
         }
 
     @api.post("/fixture/proof")
@@ -248,7 +507,11 @@ def serve(port: int, token: str) -> int:
     finally:
         watchdog.cancel()
         authority.shutdown()
-        if lease is not None and not retired:
+        sync_actual_factory()
+        if actual_factory is not None and retired:
+            group.rmdir()
+            parent.rmdir()
+        elif actual_factory is None and lease is not None and not retired:
             Runtime().retire()
         if lease is None:
             for path in (group, parent):
@@ -263,6 +526,17 @@ def serve(port: int, token: str) -> int:
                     "fixture_cgroup_root_removed": not parent.exists(),
                     "app_retired": app_process is not None and app_process.poll() is not None,
                     "events": events.read_text().splitlines(),
+                    "signed_worker_verified": rootfs_verified,
+                    "concrete_factory_admitted": actual_factory is not None
+                    and factory_pin_sha is not None,
+                    "fixture_pin_sha256": factory_pin_sha,
+                    "exact_recipe_sha256": recipe_sha256() if signed_rootfs is not None else None,
+                    "synthetic_tls_client_hellos": tls_hellos,
+                    "renderer_evidence": renderer_evidence,
+                    "separate_display_browser_groups": browser_group is not None
+                    and lease is not None,
+                    "browser_cgroup_retired": retired if signed_rootfs is not None else None,
+                    "external_requests": 0,
                     "production_qualified": False,
                 }
             ),
@@ -271,7 +545,7 @@ def serve(port: int, token: str) -> int:
     return 0 if retired else 1
 
 
-def desktop(port: int, token: str) -> int:
+def desktop(port: int, token: str, signed_browser: bool = False) -> int:
     import httpx
     from PySide6.QtWidgets import QApplication, QMainWindow, QWidget
 
@@ -365,9 +639,11 @@ def desktop(port: int, token: str) -> int:
         )
         assert wait(lambda: viewer.docks and viewer.input_enabled, 30)
         dock = next(iter(viewer.docks.values()))
-        assert "Potbot synthetic owner protocol fixture" in dock.windowTitle()
+        if not signed_browser:
+            assert "Potbot synthetic owner protocol fixture" in dock.windowTitle()
         page = dock.view.page()
         evidence["qt_decoder"] = True
+        evidence["signed_browser"] = signed_browser
 
         def pixels():
             v = js(
@@ -389,6 +665,52 @@ def desktop(port: int, token: str) -> int:
         assert wait(pixels, 15)
         evidence["rendered_pixels"] = True
         evidence["input_enabled"] = True
+        if signed_browser:
+            # Real signed browser in a fixture-only TLS error page; no certificate
+            # bypass, no navigation, no account. Verify a rendered browser frame,
+            # TLS ClientHello passed through the real gateway and exact revocation.
+            assert wait(
+                lambda: client.get("/fixture/status").json()["synthetic_tls_client_hellos"] > 0, 15
+            )
+            evidence["synthetic_tls_client_hello_verified"] = True
+            assert wait(
+                lambda: (
+                    client.get("/fixture/status")
+                    .json()["renderer_evidence"]
+                    .get("native_browser_sandbox_verified")
+                    is True
+                ),
+                20,
+            )
+            evidence["native_renderer_sandbox_verified"] = True
+            result = client.post("/fixture/revoke")
+            result.raise_for_status()
+            assert result.json()["state"] == "revoked"
+            assert wait(lambda: viewer.closed, 10)
+            state = client.get("/fixture/status").json()
+            evidence["revoke_verified"] = (
+                state["retired"]
+                and state["gateway_closed"]
+                and state["app_retired"]
+                and not state["rows"]
+            )
+            return (
+                0
+                if all(
+                    evidence[k]
+                    for k in (
+                        "qt_decoder",
+                        "rendered_pixels",
+                        "input_enabled",
+                        "revoke_verified",
+                        "one_use_ticket",
+                        "remote_origin_rejected",
+                        "synthetic_tls_client_hello_verified",
+                        "native_renderer_sandbox_verified",
+                    )
+                )
+                else 1
+            )
         # Only the synthetic target: exercise local Qt canvas -> hub -> Xpra control adapter.
         js(
             page,
@@ -450,5 +772,12 @@ if __name__ == "__main__":
     mode.add_argument("--desktop", action="store_true")
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--token", required=True)
+    parser.add_argument("--signed-rootfs", type=Path)
+    parser.add_argument("--signed-browser", action="store_true")
+    parser.add_argument("--factory-candidate", type=Path)
     args = parser.parse_args()
-    raise SystemExit(serve(args.port, args.token) if args.serve else desktop(args.port, args.token))
+    raise SystemExit(
+        serve(args.port, args.token, args.signed_rootfs, args.factory_candidate)
+        if args.serve
+        else desktop(args.port, args.token, args.signed_browser)
+    )

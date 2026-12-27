@@ -454,3 +454,7 @@ MoritzLaurer DeBERTa-v3-large MNLI/FEVER/ANLI/Ling/WANLI, exact MIT safetensors 
 ### Nemotron Nano 4B easy technical audio-report interpretation
 
 The exact native CPU Q4_K_M profile completed 12/12 screen and 563/563 holdout cases; Wilson 95% lower bound 99.3223%, median 31.781 s. All 575 request hashes, strict decisions and independently recomputed technical rule oracles match, with zero unsafe acceptances and zero unresolved dispatches. The model qualifies offline for explicit report acceptance only, not raw audio perception, agentic action, or general live audio analysis. [Evidence](../../benchmarks/evidence/2026-12-27-nemotron-audio-easy/index.json).
+
+### Qwen3.5 2B easy document interpretation (not qualified)
+
+The new synthetic short-text document acceptance cohort tested native full-GPU Qwen3.5 2B, non-thinking, exact manifest 0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a. Screen 11/12 (all 12 strict and settled, zero false accepts, median 0.3505 s); a missing paid-amount field was incorrectly rejected instead of requesting evidence, despite an unrelated estimated-fee value. All wire hashes, native placement, exact structured grades, and independently recomputed oracles checked. The screen gate left all 563 holdout cases undispatched. [Evidence](../../benchmarks/evidence/2026-12-27-qwen2b-document-easy-screen/index.json). No qualification, no tool access; next compare a more capable model or a distinct missing-field/actual-vs-estimate convention on a fresh cohort.

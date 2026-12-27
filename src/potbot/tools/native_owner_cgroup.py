@@ -7,6 +7,7 @@ Only a root-owned dedicated subtree is accepted; each lease owns a fresh leaf.
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import os
 import platform
@@ -264,8 +265,20 @@ class NativeOwnerCgroup:
                     if time.monotonic() >= deadline:
                         return False
                     time.sleep(0.025)
-                self._check()
-                os.rmdir(self._name, dir_fd=self._root_fd)
+                # Linux may briefly retain an empty leaf while kernel references
+                # drain. Recheck custody and recursive population on every retry.
+                # Never remove another directory or accept repopulation.
+                while True:
+                    self._check()
+                    if self._is_populated():
+                        return False
+                    try:
+                        os.rmdir(self._name, dir_fd=self._root_fd)
+                        break
+                    except OSError as error:
+                        if error.errno != errno.EBUSY or time.monotonic() >= deadline:
+                            return False
+                        time.sleep(min(0.05, max(0.0, deadline - time.monotonic())))
             except (OSError, CapabilityUnavailableError):
                 return False
             self._closed = True

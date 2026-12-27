@@ -420,3 +420,24 @@ fences immediately and shuts down once off-thread. See [actual relay
 receipts](../benchmarks/evidence/2026-12-27-native-owner-qt-relay/index.json).
 The BFF and browser startup were isolated fixture adapters. No account
 was used and production qualification is not yet granted.
+
+## Concrete factory and signed viewer acceptance
+
+The actual signed Chromium worker, exact canonical sandbox recipe, real
+owner approval lifecycle and distinct native Qt relay have now run together
+in an isolated Dragon fixture. A local synthetic TLS peer received real
+Chromium ClientHellos, the renderer sandbox checks passed, the Qt decoder
+rendered a real browser frame, and revocation retired browser/display groups
+and the gateway. A separate private-network TLS fixture independently
+verified hostname validation and opaque bidirectional exchange. The prior
+GTK receipt covers exact keyboard/pointer delivery on the same native relay.
+
+A derived, exact v3 **fixture candidate** was validated and pinned only in a
+new synthetic workspace ledger. The real `QualifiedNativeOwnerRuntimeFactory`
+independently admitted the signed image; the subsequent actual Qt and
+concrete-factory end-to-end fixture passed. The existing production workspace
+ledger, live image pin, and account remained untouched. See
+[combined receipts](../benchmarks/evidence/2026-12-27-native-owner-signed-qt/index.json).
+This is concrete runtime acceptance, not real third-party sign-in or live
+registration. The approved host-only registration and actual BFF preparation
+path remain to be wired and independently verified.
