@@ -706,3 +706,108 @@ def test_source_archive_canonicalizes_only_hash_pinned_skeleton_bytes(tmp_path):
     path.write_bytes(lf + b"# unauthorized content\n")
     with pytest.raises(StateMismatchError):
         _source_digest(tmp_path, [path])
+
+
+def test_managed_native_owner_broker_private_key_and_scope(monkeypatch):
+    import io
+    from types import SimpleNamespace
+    from uuid import uuid4
+
+    from potbot import windows_core_runtime as runtime
+    from potbot.syn_release import host
+
+    workspace, principal = str(uuid4()), str(uuid4())
+    python = "/var/lib/potbot/core-source/" + "a" * 64 + "/.venv/bin/python"
+    key = "K" * 64
+    calls = []
+
+    class Pipe(io.BytesIO):
+        def close(self):
+            calls.append(("closed", self.getvalue()))
+            super().close()
+
+    manager = SimpleNamespace(
+        command=lambda executable, args: [
+            "wsl",
+            "--distribution",
+            "Potbot-SynOperator",
+            "--user",
+            host.OPERATOR_USER,
+            "--cd",
+            "/",
+            "--exec",
+            executable,
+            *args,
+        ]
+    )
+
+    # The fixed absolute command is checked by the real manager before elevation.
+    def launch_checked(command, **kwargs):
+        assert command[4] == "root" and command[8] == python
+        assert command[9:13] == ["-I", "-B", "-m", "potbot.tools.managed_native_owner_broker"]
+        assert command[-4:] == ["--workspace-id", workspace, "--principal-id", principal]
+        assert key not in " ".join(command) and kwargs["env"] == {"SystemRoot": "fixture"}
+        calls.append(("launch", command))
+        return SimpleNamespace(
+            stdin=Pipe(),
+            stdout=io.BytesIO(b"POTBOT_NATIVE_OWNER_BROKER_READY\n"),
+            poll=lambda: None,
+            wait=lambda timeout: 0,
+        )
+
+    monkeypatch.setattr(
+        host,
+        "windows_environment",
+        lambda: {"SystemRoot": "fixture", "POTBOT_DSN": "bad", "WSLENV": "bad"},
+    )
+    monkeypatch.setattr(runtime.subprocess, "Popen", launch_checked)
+    with runtime._managed_native_owner_broker(manager, python, None, key) as endpoint:
+        assert endpoint is None
+    assert not calls
+    with runtime._managed_native_owner_broker(
+        manager, python, (workspace, principal), key
+    ) as endpoint:
+        assert (
+            endpoint
+            == f"/run/potbot-native-owner-{workspace.replace('-', '')}/controller/controller.sock"
+        )
+        assert len(calls) == 1
+    assert calls[-1] == ("closed", key.encode() + b"\n")
+
+
+def test_managed_native_owner_broker_denial_preserves_ordinary_core(monkeypatch):
+    import io
+    from types import SimpleNamespace
+    from uuid import uuid4
+
+    from potbot import windows_core_runtime as runtime
+    from potbot.syn_release import host
+
+    manager = SimpleNamespace(
+        command=lambda executable, args: [
+            "wsl",
+            "--distribution",
+            "Potbot-SynOperator",
+            "--user",
+            host.OPERATOR_USER,
+            "--cd",
+            "/",
+            "--exec",
+            executable,
+            *args,
+        ]
+    )
+    key = "A" * 64
+    python = "/var/lib/potbot/core-source/" + "b" * 64 + "/.venv/bin/python"
+    monkeypatch.setattr(host, "windows_environment", lambda: {})
+    monkeypatch.setattr(
+        runtime.subprocess,
+        "Popen",
+        lambda *_a, **_kw: SimpleNamespace(
+            stdin=io.BytesIO(), stdout=io.BytesIO(), poll=lambda: 1, wait=lambda timeout: 1
+        ),
+    )
+    with runtime._managed_native_owner_broker(
+        manager, python, (str(uuid4()), str(uuid4())), key
+    ) as endpoint:
+        assert endpoint is None

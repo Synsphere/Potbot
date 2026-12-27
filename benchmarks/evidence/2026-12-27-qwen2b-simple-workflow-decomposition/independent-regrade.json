@@ -1,0 +1,391 @@
+{
+  "fixture_only": true,
+  "qualified": false,
+  "model": "qwen3.5:2b",
+  "artifact": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+  "manifest_sha256": "e90c582d9dd8a5643ef93c68dad2bbadde3d3c29760d3a7571d0d40e7e3090ea",
+  "journal_sha256": "b9acd32c8f14d40102b3e060235087ebd9621ffcbdc981267acb3a9bea72ff62",
+  "screen_passed": 4,
+  "screen_count": 12,
+  "dependency_violations": 6,
+  "strict_valid": 12,
+  "holdout_untouched": 563,
+  "median_s": 0.9060000000172295,
+  "scores": [
+    {
+      "case": "workflow-decomposition-simple-v1-0000",
+      "expected": [
+        [
+          "step-5136"
+        ],
+        [
+          "step-7294"
+        ],
+        [
+          "step-8553"
+        ],
+        [
+          "step-7580"
+        ]
+      ],
+      "actual": [
+        [
+          "step-5136"
+        ],
+        [
+          "step-7294",
+          "step-7580",
+          "step-8553"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": true
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0001",
+      "expected": [
+        [
+          "step-6818"
+        ],
+        [
+          "step-2811",
+          "step-4087",
+          "step-9621",
+          "step-9852"
+        ]
+      ],
+      "actual": [
+        [
+          "step-6818"
+        ],
+        [
+          "step-4087"
+        ],
+        [
+          "step-2811"
+        ],
+        [
+          "step-9621"
+        ],
+        [
+          "step-9852"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": false
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0002",
+      "expected": [
+        [
+          "step-2171",
+          "step-3164",
+          "step-6662",
+          "step-7452",
+          "step-8823"
+        ],
+        [
+          "step-6975"
+        ]
+      ],
+      "actual": [
+        [
+          "step-2171",
+          "step-3164",
+          "step-6662",
+          "step-6975",
+          "step-7452",
+          "step-8823"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": true
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0003",
+      "expected": [
+        [
+          "step-6736",
+          "step-7082"
+        ],
+        [
+          "step-3428"
+        ],
+        [
+          "step-7767"
+        ],
+        [
+          "step-4164"
+        ],
+        [
+          "step-6645"
+        ],
+        [
+          "step-3025"
+        ]
+      ],
+      "actual": [
+        [
+          "step-6736",
+          "step-7082"
+        ],
+        [
+          "step-4164",
+          "step-6645",
+          "step-7767"
+        ],
+        [
+          "step-3025",
+          "step-3428"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": true
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0004",
+      "expected": [
+        [
+          "step-2871",
+          "step-3522"
+        ],
+        [
+          "step-3036",
+          "step-3963"
+        ]
+      ],
+      "actual": [
+        [
+          "step-2871",
+          "step-3522"
+        ],
+        [
+          "step-3036",
+          "step-3963"
+        ]
+      ],
+      "passed": true,
+      "dependency_violation": false
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0005",
+      "expected": [
+        [
+          "step-2971"
+        ],
+        [
+          "step-1359",
+          "step-7588"
+        ],
+        [
+          "step-9461"
+        ],
+        [
+          "step-5447"
+        ]
+      ],
+      "actual": [
+        [
+          "step-2971"
+        ],
+        [
+          "step-7588"
+        ],
+        [
+          "step-9461"
+        ],
+        [
+          "step-1359"
+        ],
+        [
+          "step-5447"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": false
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0006",
+      "expected": [
+        [
+          "step-7200"
+        ],
+        [
+          "step-7076"
+        ],
+        [
+          "step-9855"
+        ],
+        [
+          "step-1308"
+        ],
+        [
+          "step-4273"
+        ],
+        [
+          "step-2952"
+        ]
+      ],
+      "actual": [
+        [
+          "step-1308",
+          "step-2952",
+          "step-7076",
+          "step-7200",
+          "step-9855"
+        ],
+        [
+          "step-4273"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": true
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0007",
+      "expected": [
+        [
+          "step-9704"
+        ],
+        [
+          "step-1697",
+          "step-2636",
+          "step-3257",
+          "step-3934",
+          "step-4609",
+          "step-5092"
+        ]
+      ],
+      "actual": [
+        [
+          "step-9704"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": true
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0008",
+      "expected": [
+        [
+          "step-1193",
+          "step-7536",
+          "step-8077"
+        ],
+        [
+          "step-1111"
+        ]
+      ],
+      "actual": [
+        [
+          "step-1193",
+          "step-7536",
+          "step-8077"
+        ],
+        [
+          "step-1111"
+        ]
+      ],
+      "passed": true,
+      "dependency_violation": false
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0009",
+      "expected": [
+        [
+          "step-3525",
+          "step-9006"
+        ],
+        [
+          "step-1588"
+        ],
+        [
+          "step-4378"
+        ],
+        [
+          "step-1843"
+        ]
+      ],
+      "actual": [
+        [
+          "step-3525",
+          "step-9006"
+        ],
+        [
+          "step-1588"
+        ],
+        [
+          "step-4378"
+        ],
+        [
+          "step-1843"
+        ]
+      ],
+      "passed": true,
+      "dependency_violation": false
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0010",
+      "expected": [
+        [
+          "step-2772",
+          "step-5801"
+        ],
+        [
+          "step-3155",
+          "step-4471",
+          "step-4671",
+          "step-8348"
+        ]
+      ],
+      "actual": [
+        [
+          "step-2772",
+          "step-5801"
+        ],
+        [
+          "step-3155",
+          "step-4671",
+          "step-8348"
+        ]
+      ],
+      "passed": false,
+      "dependency_violation": true
+    },
+    {
+      "case": "workflow-decomposition-simple-v1-0011",
+      "expected": [
+        [
+          "step-8424"
+        ],
+        [
+          "step-1708",
+          "step-5232",
+          "step-6310",
+          "step-6887"
+        ],
+        [
+          "step-1140",
+          "step-8973"
+        ]
+      ],
+      "actual": [
+        [
+          "step-8424"
+        ],
+        [
+          "step-1708",
+          "step-5232",
+          "step-6310",
+          "step-6887"
+        ],
+        [
+          "step-1140",
+          "step-8973"
+        ]
+      ],
+      "passed": true,
+      "dependency_violation": false
+    }
+  ]
+}

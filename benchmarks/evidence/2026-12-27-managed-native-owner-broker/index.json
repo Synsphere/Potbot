@@ -1,0 +1,19 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "fixture_candidate_sha256": "8f82e0506457dbfd1c3da239923a487d089443dac8422addb1320f473ddd49fa",
+  "source_sha256": {
+    "src/potbot/tools/managed_native_owner_broker.py": "3eaa004f72113a0ebcc9a70968c95ade282564a754992f3668ca16722b50c6a5",
+    "src/potbot/windows_core_runtime.py": "ba996427bb7b5846c162293104c37a0c6dcf129bc366a224b366ffaac39bd394",
+    "src/potbot/wsl_core_runtime.py": "67d29630cd650c1c131eb4529fd316fd737f80ce077324783195877a18412cc7",
+    "src/potbot/service.py": "4f8175649699a35f41239920222d0227b177090c2e0d3025e2e50863408c6a8c",
+    "src/potbot/tools/xpra_app_sessions.py": "6e51d8edd514b8fc37262718cdb9623bcb4b23fcf49f831b53577c1bad61edc6",
+    "scripts/qualify_managed_native_owner_broker.py": "3dc8deb3feb40f73be739d65ced16a2a3d60b609a019202009319d423a721824",
+    "tests/unit/test_windows_core_runtime.py": "5c0fc8b7338230d7529d39de32f301cc32b894378cffc098a4217f9a678c6543"
+  },
+  "receipt_sha256": "6e81f9ff913886d6652208e2743c4776c689fe4b8b448ddaa497d560443568bc",
+  "windows_tests_passed": 57,
+  "linux_only_skipped": 11,
+  "first_fixture_negative": "Root qualification correctly rejected overlap of synthetic guest home and root policy; subsequent separate-home fixture passed.",
+  "live_policy_installed": false
+}

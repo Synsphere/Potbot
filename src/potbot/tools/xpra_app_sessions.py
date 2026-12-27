@@ -2444,11 +2444,18 @@ def load_operator_application_policy(path: Path, server: Any) -> XpraApplication
             key = os.environ.get("POTBOT_XPRA_APPROVAL_KEY")
             if not key:
                 raise ScopeDeniedError("Native owner broker host key missing")
-            remote_owner = NativeOwnerOperatorClient.connect(
-                Path(owner_spec["socket"]),
-                WorkspaceContext(server.workspace_id, principal),
-                approval_key=key,
-            )
+            try:
+                remote_owner = NativeOwnerOperatorClient.connect(
+                    Path(owner_spec["socket"]),
+                    WorkspaceContext(server.workspace_id, principal),
+                    approval_key=key,
+                )
+            except DomainError:
+                # A failed optional broker cannot authorize a native session.
+                # Ordinary Xpra remains usable; preparation fails closed.
+                print(
+                    "[Potbot] Native owner broker unavailable; native sign-in disabled.", flush=True
+                )
         try:
             return XpraApplicationSupervisor(
                 workspace_id=server.workspace_id,

@@ -115,3 +115,16 @@ exact model digest, frozen manifest, raw dispatch/terminal records and
 independent oracle regrade are in the
 [Granite screen archive](../../benchmarks/evidence/2026-12-27-granite3b-document-easy-screen/index.json).
 No qualification.
+
+
+## Easy GPU workflow decomposition (not qualified)
+
+Qwen 3.5 2B GPU scored 4/12 on a newly frozen typed dependency-round
+cohort, with six prerequisite/order/completeness violations. All raw replies
+were structurally parseable, but no execution authorization or real tool
+calls were made. The first dispatch settled before a local loop-variable
+shadowing error; the controller resumed after independent journal
+verification with no repeated or unresolved request. All 563 holdouts
+remain untouched; [independently regraded archive](../../benchmarks/evidence/2026-12-27-qwen2b-simple-workflow-decomposition/index.json).
+Next consider a more capable model or a typed graph-specific learned
+specialist, without promoting invalid schedules.

@@ -63,6 +63,7 @@ class ServiceConfig:
     frontend_enabled: bool = False
     workflow_revalidation: bool = False
     inventory_profile: str | None = None
+    native_owner_browser: bool = False
 
     @classmethod
     def load(cls, path: Path) -> ServiceConfig:
@@ -106,6 +107,10 @@ class ServiceConfig:
             ):
                 raise ValueError
             if type(self.log_content) is not bool or type(self.workflow_revalidation) is not bool:
+                raise ValueError
+            if type(self.native_owner_browser) is not bool or (
+                self.native_owner_browser and (sys.platform != "win32" or not self.frontend_enabled)
+            ):
                 raise ValueError
             if type(self.frontend_enabled) is not bool or (
                 self.frontend_enabled and self.host not in {"localhost", "127.0.0.1", "::1"}
@@ -1192,6 +1197,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "revalidation", help="configure the scoped revalidation worker"
     )
     revalidation.add_argument("setting", choices=("enable", "disable"))
+    native_owner = commands.add_parser(
+        "native-owner",
+        help="opt in to the separately provisioned native owner broker on next startup",
+    )
+    native_owner.add_argument("setting", choices=("enable", "disable"))
+
     for command in ("start", "stop", "status", "uninstall", "run", "logs"):
         commands.add_parser(command)
     args = parser.parse_args(argv)
@@ -1208,6 +1219,24 @@ def main(argv: Sequence[str] | None = None) -> int:
             scope = (config.workspace_id, config.principal_id, f"http://{host}:{config.port}")
             selected = service_inventory.review(*scope, args.profile if not args.disable else None)
             result = service_inventory.apply(*scope, selected)
+        elif args.command == "native-owner":
+            config, expected = _configuration_snapshot()
+            if config.credential_profile != credential_profile():
+                raise InvalidInputError(
+                    "Service credential profile does not match the running user."
+                )
+            enabled = args.setting == "enable"
+            changed = config.native_owner_browser != enabled
+            if changed:
+                _atomic_configuration(
+                    replace(config, native_owner_browser=enabled), expected_sha256=expected
+                )
+            result = {
+                "native_owner_browser_configured": enabled,
+                "changed": changed,
+                "applies_on_next_start": True,
+                "root_policy_required": enabled,
+            }
         elif args.command == "revalidation":
             config, expected = _configuration_snapshot()
             if config.credential_profile != credential_profile():
@@ -1254,6 +1283,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 config = ServiceConfig.load(config_path())
                 result["api_base_url"] = f"http://{config.host}:{config.port}/v1"
                 result["workflow_revalidation_configured"] = config.workflow_revalidation
+                result["native_owner_browser_configured"] = config.native_owner_browser
                 result["home_rebenchmark_configured"] = (
                     service_home() / "rebenchmark.json"
                 ).is_file()

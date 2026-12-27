@@ -544,3 +544,40 @@ installed main service was found offline. Do not claim live sign-in.
 Deployment must bind the per-start host approval key to the broker and
 establish the root-owned trusted image/qualification pin before enabling
 the broker socket.
+
+
+## Managed Windows/WSL host startup
+
+The separately qualified native broker is now an explicit optional managed
+service capability. Configure it using `potbot service native-owner enable`
+(and disable with the corresponding command) for the next startup, **only
+after** the host operator provisions the trusted root policy and exact
+authoritative image pin. The default remains off. The Windows supervisor
+launches only the fixed broker module from the protected managed WSL core
+installation, after validating the exact registered WSL distribution. Its
+ephemeral approval key is delivered once through the private parent stdin
+pipe, never in the broker arguments or environment. The same key is already
+inherited by the ordinary unprivileged Xpra bridge.
+
+The broker accepts only the fixed scope-bound root-private policy
+`/etc/potbot/native-owner/<workspace UUID without hyphens>/host-policy.json`.
+It creates a unique generation under `/run/potbot-native-owner-<workspace>`
+and an exact cgroup subtree, fails closed on stale custody, and removes only
+its own key and verified empty runtime paths. Parent EOF before connection
+or during a prepared owner request fences the entire scope; uncertain
+retirement requires host reconciliation, not silent replacement. The
+unprivileged bridge receives only the exact root-owned socket path. If the
+optional broker is unavailable, ordinary Xpra is preserved and native
+preparation fails closed.
+
+The actual isolated root launcher passed both before-controller EOF and
+cross-UID prepared-request EOF tests with the independently verified signed
+factory preflight. The private key was removed and both generations retired;
+no external requests or website access. The initial fixture correctly
+rejected a guest-home/root-policy overlap, which was corrected in the
+disposable fixture. [Receipts](../benchmarks/evidence/2026-12-27-managed-native-owner-broker/index.json).
+57 focused Windows startup tests passed (11 Linux-only skips) with the
+actual Potbot environment. This module is an independently tested host
+startup wrapper; the existing signed browser and runtime recipe are
+unchanged. The live root policy remains absent. Provision the exact
+approved root pin and trusted deployment before enabling the flag.

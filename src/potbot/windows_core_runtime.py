@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from queue import Empty, Full, Queue
 from typing import TYPE_CHECKING, TextIO
+from uuid import UUID
 
 from potbot.dependencies import project_root
 from potbot.domain.errors import CapabilityUnavailableError, DomainError, StateMismatchError
@@ -457,8 +458,10 @@ class WindowsCoreRuntime:
     environment: dict[str, str]
 
 
-def _supervisor_command(python: str, state: str) -> tuple[str, ...]:
-    return (
+def _supervisor_command(
+    python: str, state: str, native_owner: tuple[str, str] | None = None
+) -> tuple[str, ...]:
+    result = (
         sys.executable,
         "-I",
         "-B",
@@ -470,6 +473,10 @@ def _supervisor_command(python: str, state: str) -> tuple[str, ...]:
         "--state",
         state,
     )
+    if native_owner is not None:
+        workspace, principal = (str(UUID(x)) for x in native_owner)
+        result += ("--native-owner-workspace", workspace, "--native-owner-principal", principal)
+    return result
 
 
 def _source_files(root: Path) -> list[Path]:
@@ -941,7 +948,9 @@ def _probe_wsl_database(
     )
 
 
-def _supervise_windows_core_runtime(python: str, state: str) -> int:
+def _supervise_windows_core_runtime(
+    python: str, state: str, native_owner: tuple[str, str] | None = None
+) -> int:
     if os.name != "nt":
         raise CapabilityUnavailableError("Windows core runtime supervisor requires Windows")
     if not python.startswith("/") or not state.startswith("/home/synoperator/"):
@@ -952,7 +961,9 @@ def _supervise_windows_core_runtime(python: str, state: str) -> int:
 
     manager = WslOperatorHost()
     with _keep_guest_running(manager):
-        return _run_owned_core(manager, python, state, token, application_dsn)
+        return _run_owned_core(
+            manager, python, state, token, application_dsn, native_owner=native_owner
+        )
 
 
 @contextmanager
@@ -985,8 +996,124 @@ def _keep_guest_running(manager: WslOperatorHost) -> Iterator[None]:
             keeper.wait(timeout=5)
 
 
+@contextmanager
+def _managed_native_owner_broker(
+    manager: WslOperatorHost, python: str, native_owner: tuple[str, str] | None, key: str | None
+) -> Iterator[str | None]:
+    if native_owner is None:
+        yield None
+        return
+    from potbot.syn_release.host import OPERATOR_USER, windows_environment
+
+    workspace, principal = (UUID(x) for x in native_owner)
+    if (
+        not re.fullmatch(r"/var/lib/potbot/core-source/[a-f0-9]{64}/\.venv/bin/python", python)
+        or not key
+        or not re.fullmatch(r"[A-Za-z0-9_-]{43,128}", key)
+    ):
+        raise StateMismatchError("Managed native owner startup identity unavailable")
+    arguments = [
+        "-I",
+        "-B",
+        "-m",
+        "potbot.tools.managed_native_owner_broker",
+        "--workspace-id",
+        str(workspace),
+        "--principal-id",
+        str(principal),
+    ]
+    # manager.command verifies the exact owned distribution registration.
+    # Elevate only this fixed broker entry point, not an arbitrary program.
+    command = manager.command(python, arguments)
+    index = command.index("--user") + 1
+    if command[index] != OPERATOR_USER:
+        raise StateMismatchError("Unexpected WSL controller identity")
+    command[index] = "root"
+    env = windows_environment()
+    env.pop("WSLENV", None)
+    env = {k: v for k, v in env.items() if not k.startswith("POTBOT_")}
+    process = None
+    ready = False
+    try:
+        try:
+            process = subprocess.Popen(
+                command,
+                env=env,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
+            assert process.stdin is not None and process.stdout is not None
+            process.stdin.write(key.encode("ascii") + b"\n")
+            process.stdin.flush()
+        except OSError:
+            # Missing/denied policy may close stdin before the first write.
+            print(
+                "[Potbot startup] Native owner broker unavailable; ordinary Xpra remains available.",
+                flush=True,
+            )
+            yield None
+            return
+        lines: Queue[bytes] = Queue(maxsize=1)
+
+        def read_ready():
+            try:
+                lines.put_nowait(process.stdout.readline(128))
+            except (OSError, Full):
+                pass
+
+        threading.Thread(target=read_ready, daemon=True).start()
+        try:
+            ready = (
+                lines.get(timeout=20).strip() == b"POTBOT_NATIVE_OWNER_BROKER_READY"
+                and process.poll() is None
+            )
+        except Empty:
+            pass
+        if not ready:
+            if process.stdin is not None:
+                try:
+                    process.stdin.close()
+                except OSError:
+                    pass
+            print(
+                "[Potbot startup] Native owner broker unavailable; ordinary Xpra remains available.",
+                flush=True,
+            )
+        else:
+            print("[Potbot startup] Qualified native owner broker listening.", flush=True)
+        yield (
+            f"/run/potbot-native-owner-{workspace.hex}/controller/controller.sock"
+            if ready
+            else None
+        )
+    finally:
+        if process is not None:
+            if process.stdin is not None:
+                try:
+                    process.stdin.close()
+                except OSError:
+                    pass
+            try:
+                process.wait(timeout=25)
+            except subprocess.TimeoutExpired:
+                # Do not kill a root broker with unconfirmed browser retirement.
+                print(
+                    "[Potbot startup] Native owner broker retirement pending; recovery required.",
+                    flush=True,
+                )
+            if process.stdout is not None:
+                process.stdout.close()
+
+
 def _run_owned_core(
-    manager: WslOperatorHost, python: str, state: str, token: str, application_dsn: str
+    manager: WslOperatorHost,
+    python: str,
+    state: str,
+    token: str,
+    application_dsn: str,
+    *,
+    native_owner: tuple[str, str] | None = None,
 ) -> int:
     from potbot.syn_release.windows_custody import windows_host_custody
 
@@ -998,37 +1125,43 @@ def _run_owned_core(
             if approval_key:
                 environment["POTBOT_XPRA_APPROVAL_KEY"] = approval_key
                 environment["WSLENV"] += ":POTBOT_XPRA_APPROVAL_KEY/u"
-            print("POTBOT_CORE_STAGE=wsl-launch", flush=True)
-            process = subprocess.Popen(
-                manager.command(
-                    python,
-                    [
-                        "-I",
-                        "-B",
-                        "-m",
-                        "potbot.wsl_core_runtime",
-                        "run",
-                        "--state",
-                        state,
-                        "--parent-stdin",
-                    ],
-                ),
-                env=environment,
-                stdin=subprocess.PIPE,
-            )
-            try:
-                # This pipe carries no requests, credentials or other payload.
-                # Its closure tells the guest to stop its children. Keep the
-                # database relay and custody alive until that cleanup finishes.
-                return process.wait()
-            finally:
-                if process.stdin is not None:
-                    process.stdin.close()
+            with _managed_native_owner_broker(
+                manager, python, native_owner, approval_key
+            ) as broker_socket:
+                if broker_socket is not None:
+                    environment["POTBOT_NATIVE_OWNER_SOCKET"] = broker_socket
+                    environment["WSLENV"] += ":POTBOT_NATIVE_OWNER_SOCKET/u"
+                print("POTBOT_CORE_STAGE=wsl-launch", flush=True)
+                process = subprocess.Popen(
+                    manager.command(
+                        python,
+                        [
+                            "-I",
+                            "-B",
+                            "-m",
+                            "potbot.wsl_core_runtime",
+                            "run",
+                            "--state",
+                            state,
+                            "--parent-stdin",
+                        ],
+                    ),
+                    env=environment,
+                    stdin=subprocess.PIPE,
+                )
                 try:
-                    process.wait(timeout=25)
-                except subprocess.TimeoutExpired:
-                    process.terminate()
-                    process.wait(timeout=5)
+                    # This pipe carries no requests, credentials or other payload.
+                    # Its closure tells the guest to stop its children. Keep the
+                    # database relay and custody alive until that cleanup finishes.
+                    return process.wait()
+                finally:
+                    if process.stdin is not None:
+                        process.stdin.close()
+                    try:
+                        process.wait(timeout=25)
+                    except subprocess.TimeoutExpired:
+                        process.terminate()
+                        process.wait(timeout=5)
 
 
 def _owned_distribution_running(manager: WslOperatorHost) -> bool:
@@ -1293,7 +1426,11 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
 
     application_dsn = resolve_postgres_dsn("application")
     return WindowsCoreRuntime(
-        command=_supervisor_command(python, state),
+        command=_supervisor_command(
+            python,
+            state,
+            (config.workspace_id, config.principal_id) if config.native_owner_browser else None,
+        ),
         environment=_runtime_secret_environment(token, application_dsn),
     )
 
@@ -1306,10 +1443,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     supervise = commands.add_parser("supervise")
     supervise.add_argument("--python", required=True)
     supervise.add_argument("--state", required=True)
+    supervise.add_argument("--native-owner-workspace")
+    supervise.add_argument("--native-owner-principal")
     args = parser.parse_args(argv)
     try:
         if args.action == "supervise":
-            return _supervise_windows_core_runtime(args.python, args.state)
+            if bool(args.native_owner_workspace) != bool(args.native_owner_principal):
+                raise StateMismatchError(
+                    "Native owner workspace and principal must be specified together"
+                )
+            owner = (
+                (args.native_owner_workspace, args.native_owner_principal)
+                if args.native_owner_workspace
+                else None
+            )
+            return _supervise_windows_core_runtime(args.python, args.state, owner)
     except (DomainError, OSError, ValueError, subprocess.TimeoutExpired) as error:
         print(
             "Managed WSL startup operation timed out"

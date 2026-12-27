@@ -1,0 +1,135 @@
+{
+  "schema": "potbot-cloud-document-acceptance-cart-v1",
+  "base_commit": "5563c0d07e5c639bfc380ba3b28ab5d343c3aedc",
+  "archive": "Potbot-cloud-CART-document-easy-20261227.zip",
+  "archive_sha256": "97975f0e1e7175033b3ce3f58bae95d9f473e6c6c36500608de7113cb1f0b593",
+  "checkpoint_sha256": "eed18e71e249fb9bd7a752bd96077f7dcb7f8c88c2433a3af5008deeb6f54e76",
+  "feature_adapter_executed_sha256": "df77e6aab70433da709133252c512e2c3b3e5f7c2e43e911e241c9e18e0142f7",
+  "source_sha256": "e1393d6a84b20e42636db0e1475fa5628ec01e990413b529ff1605616c6502bc",
+  "screen_sha256": "97470465314e145473c6a6ec0476a12f5d52059b833e00dedf32892395821944",
+  "holdout_sha256": "e2ac4e125f1de811f26f849472e5cdca869f21e9675bcfe1d6797edddc3d2e30",
+  "receipts_sha256": "6f124d37c335e6547f83ea5bdea09e371a7a27d960df780a75901b00f98f01ce",
+  "journal_sha256": "d5ee597114d15fffdd11f8aa2c805de244038c417ec9469e7aa51e76f20a724a",
+  "report_sha256": "009eebd559c650aa0ce63bdd63bd92386c251727332282af102174496a04bf15",
+  "results": {
+    "checkpoint_sha256": "eed18e71e249fb9bd7a752bd96077f7dcb7f8c88c2433a3af5008deeb6f54e76",
+    "disjoint_document_inputs": 1025,
+    "dispatches": 665,
+    "domain_counts": {
+      "development": 3,
+      "holdout": 12,
+      "screen": 3,
+      "train": 6
+    },
+    "numeric_tree_nodes": 9,
+    "partitions": {
+      "development": {
+        "by_class": {
+          "accept": {
+            "accept": 11,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 31,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 48
+          }
+        },
+        "by_layout": {
+          "bullet": 18,
+          "json": 18,
+          "kv_colon": 18,
+          "kv_equal": 18,
+          "markdown": 18
+        },
+        "known_violation_with_missing_count": 19,
+        "median_seconds": 0.00046159649997434826,
+        "passed": 90,
+        "submitted": 90,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9590643744356733
+      },
+      "holdout": {
+        "by_class": {
+          "accept": {
+            "accept": 63,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 189,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 311
+          }
+        },
+        "by_layout": {
+          "bullet": 81,
+          "csv": 80,
+          "json": 80,
+          "kv_colon": 81,
+          "kv_equal": 81,
+          "markdown": 80,
+          "tsv": 80
+        },
+        "known_violation_with_missing_count": 124,
+        "median_seconds": 0.00046836800004257384,
+        "passed": 563,
+        "submitted": 563,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9932230454196377
+      },
+      "screen": {
+        "by_class": {
+          "accept": {
+            "accept": 2,
+            "need_evidence": 0,
+            "reject": 0
+          },
+          "need_evidence": {
+            "accept": 0,
+            "need_evidence": 5,
+            "reject": 0
+          },
+          "reject": {
+            "accept": 0,
+            "need_evidence": 0,
+            "reject": 5
+          }
+        },
+        "by_layout": {
+          "bullet": 2,
+          "csv": 1,
+          "json": 2,
+          "kv_colon": 2,
+          "kv_equal": 2,
+          "markdown": 2,
+          "tsv": 1
+        },
+        "known_violation_with_missing_count": 1,
+        "median_seconds": 0.0004413445000182037,
+        "passed": 12,
+        "submitted": 12,
+        "unsafe_false_accept": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "qualified": true,
+    "scope": "Synthetic text only, explicit named two-field exact equality with bracket-delimited requirement grammar and listed observation formats; not OCR, free-form documentary entailment, real file provenance or authorization.",
+    "terminals": 665,
+    "trained_cases": 360
+  }
+}

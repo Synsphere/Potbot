@@ -1,0 +1,13 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "actual_managed_root_bootstrap": true,
+  "actual_qualified_factory_preflight": true,
+  "key_parent_pipe_only": true,
+  "private_key_removed": true,
+  "pending_scope_cross_uid": true,
+  "parent_eof_before_controller": true,
+  "parent_eof_fenced_controller": true,
+  "both_generation_directories_retired": true,
+  "external_requests": 0
+}

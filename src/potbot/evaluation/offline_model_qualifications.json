@@ -4506,6 +4506,87 @@
         "benchmarks/evidence/2026-12-25-cloud-curation-semantic-v2/Potbot-Curation-Semantic-Cloud-v2-evidence.zip": "e2ea3a063f83de256fd89bd58cc1e980457abaf30cdbef9c0e794d3cbc06bf74"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot explicit text-document acceptance CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-document-acceptance-cart-v1-eed18e71e249fb9bd7a752bd96077f7dcb7f8c88c2433a3af5008deeb6f54e76",
+        "sha256": "405b9c5f6b49dc8f3d0dee43a3575e201d3cc9d75c039b635b4d45c866885bb2"
+      },
+      "role": "document_understanding",
+      "specialization": "explicit_named_two_field_text_acceptance_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic text acceptance for exactly two bracketed named fields and quoted required literal values; supplied labeled observations in seven explicit layouts, exact field/value matching, missing vs observed mismatch precedence, exact JSON accept/reject/need_evidence. No OCR, general documentary semantics, or authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "e2ac4e125f1de811f26f849472e5cdca869f21e9675bcfe1d6797edddc3d2e30",
+      "evidence_sha256": "97975f0e1e7175033b3ce3f58bae95d9f473e6c6c36500608de7113cb1f0b593",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-document-acceptance-cart-v1-eed18e71e249fb9bd7a752bd96077f7dcb7f8c88c2433a3af5008deeb6f54e76",
+          "checkpoint_sha256": "eed18e71e249fb9bd7a752bd96077f7dcb7f8c88c2433a3af5008deeb6f54e76",
+          "input_adapter_source_sha256": "e1393d6a84b20e42636db0e1475fa5628ec01e990413b529ff1605616c6502bc",
+          "executed_feature_adapter_sha256": "df77e6aab70433da709133252c512e2c3b3e5f7c2e43e911e241c9e18e0142f7",
+          "train_sha256": "85dfab2185f9fbce929c7ee5970fd234d474fdd0bb4c169f0779bdc7798483a9",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 4,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 27,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "required_field_count",
+            "present_known_field_count",
+            "exact_equal_field_count",
+            "conflicting_field_count"
+          ],
+          "classes": [
+            "accept",
+            "need_evidence",
+            "reject"
+          ],
+          "prediction": "numeric CART traversal, raw class argmax, exact JSON decision",
+          "input_contract": "exactly two bracketed named fields, quoted literal values, explicit equality with supported colon/equal, bullet, markdown table, JSON, CSV, TSV observation formats; normalized exact field names; literal value comparison; explicit missing markers",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "90/90",
+        "unsafe_false_accept": 0,
+        "known_violation_and_missing_count": 124,
+        "tree_nodes": 9,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic input parser and exact-match count features carry much of the task; a deterministic exact-match decision could solve this same narrow contract. Learned tree tested only on explicit named/equality text, not free-form criteria, OCR, hidden/semantic equivalence, ambiguous sources, or arbitrary documents.",
+        "Correlated synthetic generated fixture families; distinct domains and values, 7 formats with CSV/TSV unseen in training, test size 563. Confidence applies only to this exact input distribution; no arbitrary deployment claim.",
+        "No provenance, real action, data writes or authority; separate installation/operational acceptance required. Audit-only role, not live admission."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-cart/Potbot-cloud-CART-document-easy-20261227.zip": "97975f0e1e7175033b3ce3f58bae95d9f473e6c6c36500608de7113cb1f0b593",
+        "benchmarks/evidence/2026-12-27-cloud-document-acceptance-cart/index.json": "d7d6e8b578630683fa2ae1cada3692e17cfba22b628ea88d13cd11252fa2f402"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

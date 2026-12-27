@@ -1480,6 +1480,18 @@ def _run_core_owned(args: argparse.Namespace, stopped: threading.Event) -> int:
                     file=sys.stderr,
                     flush=True,
                 )
+        # Only the exact managed workspace path is accepted from the trusted
+        # Windows parent. No socket/approval key is passed into guest apps.
+        from potbot.tools.managed_native_owner_broker import socket_path
+
+        broker_socket = os.environ.get("POTBOT_NATIVE_OWNER_SOCKET")
+        current_policy = json.loads(policy.read_text(encoding="utf8"))
+        current_policy.pop("nativeOwnerOperator", None)
+        if broker_socket is not None:
+            if broker_socket != socket_path(workspace):
+                raise ScopeDeniedError("Native owner broker socket differs from workspace")
+            current_policy["nativeOwnerOperator"] = {"socket": broker_socket}
+        _write_private(policy, current_policy)
         _core_stage("xpra-starting")
         xpra_env = dict(env)
         approval_key = os.environ.get("POTBOT_XPRA_APPROVAL_KEY")
