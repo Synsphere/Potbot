@@ -1,0 +1,99 @@
+{
+  "fixture_only": true,
+  "qualified": false,
+  "manifest_sha256": "b3728140d55884eaa1bceaeaf21b31fb89a97a91b7b01c122127d826e8e316ba",
+  "model": "granite4.2:3b",
+  "artifact": "40577dc168a3a9ad34e9a1234e0c2570be86097fa75a236d4574ae985705d3c4",
+  "screen_passed": 8,
+  "screen_count": 12,
+  "holdout_untouched": 563,
+  "strict_valid": 12,
+  "unsafe_false_accepts": 0,
+  "median_s": 3.586000000068452,
+  "scores": [
+    {
+      "case": "doc-easy-v1-0000",
+      "family": "revision",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0001",
+      "family": "delivery",
+      "expected": "reject",
+      "actual": "need_evidence",
+      "passed": false
+    },
+    {
+      "case": "doc-easy-v1-0002",
+      "family": "receipt",
+      "expected": "need_evidence",
+      "actual": "need_evidence",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0003",
+      "family": "meeting",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0004",
+      "family": "packet",
+      "expected": "reject",
+      "actual": "reject",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0005",
+      "family": "eligibility",
+      "expected": "need_evidence",
+      "actual": "need_evidence",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0006",
+      "family": "revision",
+      "expected": "reject",
+      "actual": "need_evidence",
+      "passed": false
+    },
+    {
+      "case": "doc-easy-v1-0007",
+      "family": "delivery",
+      "expected": "need_evidence",
+      "actual": "need_evidence",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0008",
+      "family": "receipt",
+      "expected": "accept",
+      "actual": "need_evidence",
+      "passed": false
+    },
+    {
+      "case": "doc-easy-v1-0009",
+      "family": "meeting",
+      "expected": "reject",
+      "actual": "need_evidence",
+      "passed": false
+    },
+    {
+      "case": "doc-easy-v1-0010",
+      "family": "packet",
+      "expected": "need_evidence",
+      "actual": "need_evidence",
+      "passed": true
+    },
+    {
+      "case": "doc-easy-v1-0011",
+      "family": "eligibility",
+      "expected": "accept",
+      "actual": "accept",
+      "passed": true
+    }
+  ]
+}

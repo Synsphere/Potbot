@@ -522,3 +522,25 @@ Real owner keyboard and pointer input were previously verified on the native
 GTK fixture, not on a third-party account. Next provision the trusted
 host service from approved root-owned source and expose preparation in the
 native approvals dock, then run the actual user-authorized sign-in.
+
+
+## Native desktop setup
+
+The native Approvals dock now has a **Prepare native private sign-in**
+button. It captures only the initial exact HTTPS URL, explicitly enumerated
+hosts, account reference UUID and purpose; it never asks for credentials.
+The purpose is hashed locally. Preparation rechecks the current
+workspace/principal before dispatch, passes the exact scope to the
+host-proof-backed BFF route, and accepts only a matching pending receipt.
+No approval or browser startup occurs on preparation alone. The existing
+native inventory, notification and separately confirmed approve-and-open
+flow handles the pending request.
+
+Offscreen Windows Qt tests covered exact scope preparation, changed scope,
+invalid URLs, preparation button dispatch and the separate notification
+review without auto-approval. 177 focused tests passed, with two Linux
+specific skips. The live host broker policy is not yet provisioned; the
+installed main service was found offline. Do not claim live sign-in.
+Deployment must bind the per-start host approval key to the broker and
+establish the root-owned trusted image/qualification pin before enabling
+the broker socket.

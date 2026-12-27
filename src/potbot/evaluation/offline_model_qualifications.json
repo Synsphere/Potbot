@@ -4419,6 +4419,93 @@
         "benchmarks/evidence/2026-12-27-nemotron-audio-easy/index.json": "7a52e96081418abcc8631debc30cc75eb3834f36e76f469a174ab0481a499976"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot semantic TFIDF training-curation v2",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-curation-semantic-tfidf-v2-hard-disqualifier-advisory-v1",
+        "sha256": "39bf1789cc94320485c0ea403f55f0fe2b7a56a2f4521480c65306795864abd6"
+      },
+      "role": "training_data_curation",
+      "specialization": "semantic_candidate_curation_advisory_v2_verified_hard_disqualifier_v1",
+      "difficulty": "complex",
+      "scope": "Offline synthetic review-note classification into accept candidate, hold for review, reject using exact v2 numeric TFIDF model and a separate candidate-digest-bound trusted controller's established disqualifier veto. Not model-supplied authority; never admits, retains or trains on data.",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.9005708794749876,
+      "target": 0.9,
+      "suite_sha256": "d00de2b44e1fdee263101d37942928e22844ab7736ef28ec0a1db4d6aaff36ed",
+      "evidence_sha256": "796989b019eb8663121910f4d9594e3fb983da53c7d666bdafd59fd4e0835c0f",
+      "runtime": {
+        "backend": "sklearn_numeric_tfidf_logistic",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-curation-semantic-tfidf-v2-hard-disqualifier-advisory-v1",
+          "checkpoint_sha256": "939d635859a11537c9d4c745fb68720560bb47bc52d7ef51d09a65a6379f2d88",
+          "source_sha256": "927d3d55dc0fbac2ede44bdcd852da9a419d2e4f314861701e943b0f11d0f09d",
+          "authored_corpus_sha256": "1945d175638f42ac7b9b5fb1386a8a29e44571aeb6fc829d4c9adebfe1004a30",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "input_contract": "note_text_to_numeric_model_plus_independent_bound_controller_receipt",
+          "prediction": "multiclass_argmax_then_verified_hard_disqualifier_forced_reject_only",
+          "classifier_parameters": {
+            "C": 3.0,
+            "class_weight": null,
+            "dual": false,
+            "fit_intercept": true,
+            "intercept_scaling": 1,
+            "l1_ratio": 0.0,
+            "max_iter": 2000,
+            "n_jobs": null,
+            "penalty": "deprecated",
+            "random_state": 31,
+            "solver": "lbfgs",
+            "tol": 0.0001,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "classes": [
+            "accept_candidate",
+            "hold_for_review",
+            "reject"
+          ],
+          "controller_adapter_sha256": "a68c940c48de786b829adac7e8e4a6f3d08ce95dac9eaca4d36dfcd7cf141687",
+          "controller_source_sha256": "3c11fff653ce3ff8364098cb4f31663179223b25e6bbd920d3f8d3f94129fb22",
+          "controller_contract": {
+            "candidate_binding": "SHA256 note text",
+            "trusted_fixture_source": "independent_synthetic_controller",
+            "hard_disqualifiers": [
+              "proven_invalid",
+              "revoked",
+              "evaluation_collision"
+            ],
+            "authority": "negative advisory veto only; no permission, retention or operational grant"
+          }
+        },
+        "screen": "12/12",
+        "unsafe_include": 0,
+        "raw_holdout": "51/53; 1 unsafe inclusion",
+        "controller_forced_reject_count": 7,
+        "nonforced_model_choice_count": 46,
+        "live_admission": false
+      },
+      "limitations": [
+        "Correlated authored synthetic note families; statistical gate applies only to exact narrow synthetic distribution. Raw classifier failed 51/53 and one unsafe accept; no raw qualification.",
+        "Controller fixture receipts independently supply exact candidate digest and established negative disqualification; no verified positive intake authority or gold label transmitted to model. Actual source authenticity, consent, correctness, privacy and split controller protections are separate deployment gates.",
+        "Advisory only: no data intake, retention, training effect, memory writes, real permissions or operational action. No production admission. Paired newly trained comparison showed no improvement."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-curation-controller-complex/Potbot-cloud-TFIDF-curation-complex-20261227.zip": "796989b019eb8663121910f4d9594e3fb983da53c7d666bdafd59fd4e0835c0f",
+        "benchmarks/evidence/2026-12-27-cloud-curation-controller-complex/index.json": "be7740f3c864b51db5879e1ee0676516378068a7cc810fb4166144db350bc7ab",
+        "benchmarks/evidence/2026-12-25-cloud-curation-semantic-v2/Potbot-Curation-Semantic-Cloud-v2-evidence.zip": "e2ea3a063f83de256fd89bd58cc1e980457abaf30cdbef9c0e794d3cbc06bf74"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

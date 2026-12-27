@@ -6,9 +6,89 @@ import logging
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
 from typing import Any
+from uuid import uuid4
 
 from potbot.api.home_viewer import open_native_owner_approval, open_private_approval
 from potbot.api.native_approvals import Approval, Approvals, Inbox
+
+
+def native_setup_dialog(parent: Any, service: Approvals) -> Any:
+    """Native-only setup form: no credentials, no implicit authorization."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import (
+        QDialog,
+        QDialogButtonBox,
+        QFormLayout,
+        QLabel,
+        QLineEdit,
+        QVBoxLayout,
+    )
+
+    dialog = QDialog(parent)
+    dialog.setWindowTitle("Prepare native private sign-in")
+    dialog.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, True)
+    layout = QVBoxLayout(dialog)
+    description = QLabel(
+        "Create a pending owner-only HTTPS sign-in request. Only list the exact hosts needed. "
+        "This does not grant access or start a browser. Review and approve the opaque host scope separately. "
+        "Do not enter passwords, passkeys, tokens or account credentials here."
+    )
+    description.setTextFormat(Qt.TextFormat.PlainText)
+    description.setWordWrap(True)
+    layout.addWidget(description)
+    form = QFormLayout()
+    url = QLineEdit()
+    url.setMaxLength(2048)
+    url.setPlaceholderText("https://example.com/signin/")
+    hosts = QLineEdit()
+    hosts.setMaxLength(2048)
+    hosts.setPlaceholderText("example.com, accounts.example.com")
+    account = QLineEdit(str(uuid4()))
+    account.setMaxLength(36)
+    purpose = QLineEdit()
+    purpose.setMaxLength(1024)
+    purpose.setPlaceholderText("Read my release list after approved sign-in")
+    for name, field in (
+        ("Initial HTTPS URL", url),
+        ("Exact permitted hosts", hosts),
+        ("Account reference (UUID)", account),
+        ("Purpose", purpose),
+    ):
+        form.addRow(name, field)
+    layout.addLayout(form)
+    error = QLabel("")
+    error.setTextFormat(Qt.TextFormat.PlainText)
+    error.setWordWrap(True)
+    layout.addWidget(error)
+    buttons = QDialogButtonBox(
+        QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+    )
+    buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Create pending request")
+    layout.addWidget(buttons)
+    result = []
+
+    def accept():
+        try:
+            result.append(
+                service.native_setup(
+                    url=url.text().strip(),
+                    hosts=tuple(x.strip() for x in hosts.text().split(",")),
+                    account=account.text().strip(),
+                    purpose=purpose.text().strip(),
+                )
+            )
+        except Exception:
+            error.setText(
+                "Check the exact HTTPS URL, comma-separated hosts, account UUID and purpose."
+            )
+            return
+        dialog.accept()
+
+    buttons.accepted.connect(accept)
+    buttons.rejected.connect(dialog.reject)
+    if dialog.exec() == QDialog.DialogCode.Accepted and result:
+        return result[0]
+    return None
 
 
 def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> Any:
@@ -69,6 +149,9 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
             buttons = QHBoxLayout()
             self.refresh = QPushButton("Refresh approvals")
             self.refresh.clicked.connect(self.load)
+            self.prepare_button = QPushButton("Prepare native private sign-in")
+            self.prepare_button.clicked.connect(self.prepare_native)
+            layout.addWidget(self.prepare_button)
             self.approve = QPushButton("Approve")
             self.approve.clicked.connect(lambda: self.confirm("approve"))
             self.always = QPushButton("Always approve exact read-only host")
@@ -184,6 +267,16 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                 )
             )
             self.refresh.setEnabled(idle)
+            self.prepare_button.setEnabled(
+                bool(
+                    idle
+                    and self.viewer is None
+                    and not self.reviewing
+                    and callable(getattr(service, "prepare_native", None))
+                    and self.inbox is not None
+                    and "browser" not in self.inbox.unavailable
+                )
+            )
             self.always.setVisible(
                 bool(row and not private and not native and not tool and not standing)
             )
@@ -301,6 +394,26 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
         def load(self) -> None:
             if self.online and self.future is None:
                 self.submit("list", service.inventory)
+
+        def prepare_native(self) -> None:
+            if not self.prepare_button.isEnabled():
+                return
+            self.reviewing = True
+            self.poll.stop()
+            self.controls()
+            try:
+                setup = native_setup_dialog(self, service)
+            finally:
+                self.reviewing = False
+                self.poll.start(5000)
+                self.controls()
+            if setup is None or not self.prepare_button.isEnabled():
+                return
+            self.warning = ""
+            self.status.setText(
+                "Creating a pending native owner sign-in request; no automatic retry."
+            )
+            self.submit("prepare-native", lambda: service.prepare_native(setup, confirmed=True))
 
         def review_notification(self) -> None:
             """A tray click requests a fresh native confirmation, not approval."""
@@ -567,6 +680,13 @@ def create_approvals_widget(parent: Any, *, client: Approvals | None = None) -> 
                             self.inbox.unavailable,
                         )
                         self.begin_view(self.inbox.workspace, result)
+                    elif action == "prepare-native":
+                        self.warning = ""
+                        self.status.setText(
+                            "Native sign-in request created. Review the separate approval."
+                        )
+                        self.review_requested = True
+                        self.load()
                     elif action == "input":
                         self.status.setText(
                             "Input sent. Check the original page before another action."

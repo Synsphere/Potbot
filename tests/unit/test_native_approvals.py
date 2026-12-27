@@ -585,3 +585,132 @@ def test_native_viewer_rejects_generic_agent_ticket():
     before = relay.client.inventory()
     with pytest.raises(ApplicationError):
         relay.client.open_native(WORK, before.rows[0], confirmed=True)
+
+
+def _native_prepared_row(setup):
+    return {
+        "mode": "owner-native-connect-v1",
+        "workspaceId": setup.workspace,
+        "sessionId": setup.session,
+        "accountId": setup.account,
+        "taskSha256": setup.task_digest,
+        "primaryHost": setup.primary_host,
+        "hosts": list(setup.hosts),
+        "tlsPort": 443,
+        "ownerOnly": True,
+        "opaqueTls": True,
+        "pathAndMethodRestrictions": False,
+        "remember": False,
+        "agentAccess": False,
+        "expiresAt": time.time() + 300,
+        "id": "d" * 32,
+        "scopeSha256": "f" * 64,
+        "revision": 0,
+        "state": "pending",
+    }
+
+
+def test_native_prepare_exact_scope_is_pending_only():
+    from potbot.api.native_approvals import Approvals
+
+    principal = str(uuid4())
+    account = str(uuid4())
+    sent = []
+
+    def transport(method, url, headers, body):
+        sent.append((method, url, headers, json.loads(body)))
+        assert url == WEB_UI_URL + "/api/ui/approvals/prepare-native-owner"
+        assert method == "POST" and "Authorization" not in headers
+        return 200, json.dumps(_native_prepared_row(setup)).encode()
+
+    service = Approvals(lambda: WORK, transport, lambda: principal)
+    setup = service.native_setup(
+        url="https://fixture.example/login",
+        hosts=("fixture.example", "auth.fixture.example"),
+        account=account,
+        purpose="Read the release list",
+    )
+    assert not sent and setup.workspace == WORK and setup.principal == principal
+    assert "Read the release list" not in repr(setup)
+    with pytest.raises(ApplicationError):
+        service.prepare_native(setup, confirmed=False)
+    assert not sent
+    row = service.prepare_native(setup, confirmed=True)
+    assert row.state == "pending" and row.kind == "browser.native_owner" and len(sent) == 1
+    assert sent[0][3] == setup.command()
+    service.principal = lambda: str(uuid4())
+    with pytest.raises(ApplicationError):
+        service.prepare_native(setup, confirmed=True)
+    assert len(sent) == 1
+
+
+@pytest.mark.parametrize(
+    "url,hosts",
+    [
+        ("https://fixture.example/login?secret=x", ("fixture.example",)),
+        ("https://fixture.example/login", ("auth.fixture.example",)),
+        ("http://fixture.example/", ("fixture.example",)),
+        ("https://127.0.0.1/", ("127.0.0.1",)),
+    ],
+)
+def test_native_setup_rejects_nonexact_destination(url, hosts):
+    client = Approvals(
+        lambda: WORK, lambda *_: pytest.fail("unexpected request"), lambda: str(uuid4())
+    )
+    with pytest.raises(ApplicationError):
+        client.native_setup(url=url, hosts=hosts, account=str(uuid4()), purpose="Read account")
+
+
+def test_native_setup_button_queues_review_without_approval(monkeypatch):
+    from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+
+    from potbot.api.native_approvals import Inbox, parse_native_owner
+    from potbot.desktop_approvals import create_approvals_widget
+
+    app = QApplication.instance() or QApplication([])
+    window = QMainWindow()
+    principal = str(uuid4())
+    builder = Approvals(
+        lambda: WORK, lambda *_: pytest.fail("unexpected transport"), lambda: principal
+    )
+    setup = builder.native_setup(
+        url="https://fixture.example/login",
+        hosts=("fixture.example",),
+        account=str(uuid4()),
+        purpose="Read account",
+    )
+    row = parse_native_owner(_native_prepared_row(setup), WORK)
+    prepared = []
+    decisions = []
+    notifications = []
+
+    def prepare(record, *, confirmed):
+        assert confirmed and record == setup
+        prepared.append(record)
+        return row
+
+    client = SimpleNamespace(
+        prepare_native=prepare,
+        inventory=lambda: Inbox(WORK, (row,) if prepared else (), ()),
+        decide=lambda *args, **kwargs: decisions.append((args, kwargs)),
+    )
+    monkeypatch.setattr("potbot.desktop_approvals.native_setup_dialog", lambda *_: setup)
+    monkeypatch.setattr(QMessageBox, "exec", lambda _: QMessageBox.StandardButton.No)
+    panel = create_approvals_widget(window, client=client)
+    window.setCentralWidget(panel)
+    panel.pendingFound.connect(lambda: notifications.append(True))
+    panel.online = True
+    panel.display(Inbox(WORK, (), ()))
+    assert panel.prepare_button.isEnabled()
+    panel.prepare_button.click()
+    deadline = time.monotonic() + 3
+    while not notifications and time.monotonic() < deadline:
+        panel.tick()
+        app.processEvents()
+        time.sleep(0.01)
+    app.processEvents()
+    assert prepared == [setup] and notifications == [True] and not decisions
+    assert panel.selected() == row and panel.approve.text() == "Approve and open native sign-in"
+    assert panel.viewer is None
+    panel.close()
+    window.close()

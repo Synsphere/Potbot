@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from typing import Any
+from uuid import UUID, uuid4
 
 from potbot.api.native_applications import ApplicationError, local_workspace, require
 from potbot.api.workbench_transport import workbench_request
@@ -304,11 +306,45 @@ def parse_tool(v: Any, workspace: str) -> Approval:
     )
 
 
+@dataclass(frozen=True)
+class NativeOwnerSetup:
+    workspace: str
+    principal: str
+    session: str
+    account: str
+    task_digest: str
+    primary_host: str
+    hosts: tuple[str, ...]
+    url: str = field(repr=False)
+
+    def command(self) -> dict[str, Any]:
+        return {
+            "confirm": True,
+            "workspaceId": self.workspace,
+            "principalId": self.principal,
+            "sessionId": self.session,
+            "accountId": self.account,
+            "taskSha256": self.task_digest,
+            "primaryHost": self.primary_host,
+            "hosts": list(self.hosts),
+            "url": self.url,
+        }
+
+
+def local_principal() -> str:
+    from potbot.service import ServiceConfig, config_path
+
+    return ServiceConfig.load(config_path()).principal_id
+
+
 class Approvals:
     def __init__(
-        self, workspace: Callable[[], str] = local_workspace, transport: Transport = http_transport
+        self,
+        workspace: Callable[[], str] = local_workspace,
+        transport: Transport = http_transport,
+        principal: Callable[[], str] = local_principal,
     ) -> None:
-        self.workspace, self.transport = workspace, transport
+        self.workspace, self.transport, self.principal = workspace, transport, principal
 
     def request(
         self,
@@ -338,6 +374,79 @@ class Approvals:
         )
         require(status == 200 and self.workspace() == workspace)
         return _json(raw, response_limit=limit)
+
+    def native_setup(
+        self, *, url: str, hosts: tuple[str, ...], account: str, purpose: str
+    ) -> NativeOwnerSetup:
+        """Freeze the operator's explicit intent locally; no browser or network effect."""
+        from urllib.parse import urlsplit
+
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.domain.errors import DomainError
+        from potbot.tools.browser_approval_proof import native_owner_preparation
+
+        require(type(purpose) is str and bool(purpose.strip()) and len(purpose) <= 1024)
+        require(type(url) is str and type(hosts) is tuple and type(account) is str)
+        workspace, principal = self.workspace(), self.principal()
+        try:
+            actor = WorkspaceContext(UUID(workspace), UUID(principal))
+            primary = urlsplit(url).netloc
+            result = NativeOwnerSetup(
+                workspace,
+                principal,
+                uuid4().hex,
+                str(UUID(account)),
+                hashlib.sha256(purpose.encode("utf8")).hexdigest(),
+                primary,
+                hosts,
+                url,
+            )
+            native_owner_preparation(actor, result.command())
+        except (ValueError, TypeError, UnicodeError, DomainError):
+            raise ApplicationError(
+                "Enter an exact HTTPS URL, account reference and required hosts."
+            ) from None
+        require(
+            result.account == account
+            and self.workspace() == workspace
+            and self.principal() == principal
+        )
+        return result
+
+    def prepare_native(self, setup: NativeOwnerSetup, *, confirmed: bool) -> Approval:
+        """Create one pending request. Approval and viewer dispatch remain separate."""
+        from potbot.domain.auth import WorkspaceContext
+        from potbot.domain.errors import DomainError
+        from potbot.tools.browser_approval_proof import native_owner_preparation
+
+        require(
+            confirmed is True
+            and type(setup) is NativeOwnerSetup
+            and self.workspace() == setup.workspace
+            and self.principal() == setup.principal
+        )
+        command = setup.command()
+        try:
+            native_owner_preparation(
+                WorkspaceContext(UUID(setup.workspace), UUID(setup.principal)), command
+            )
+        except (ValueError, TypeError, DomainError):
+            raise ApplicationError("Native owner preparation scope invalid.") from None
+        row = parse_native_owner(
+            self.request(setup.workspace, "/prepare-native-owner", command), setup.workspace
+        )
+        require(
+            self.principal() == setup.principal
+            and row.state == "pending"
+            and row.revision == 0
+            and row.expires > time.time()
+            and row.session == setup.session
+            and row.account == setup.account
+            and row.task == setup.task_digest
+            and row.scope == setup.primary_host
+            and row.native_hosts == setup.hosts
+        )
+        return row
 
     def inventory(self) -> Inbox:
         workspace = self.workspace()

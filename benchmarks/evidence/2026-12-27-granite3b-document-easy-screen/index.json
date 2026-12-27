@@ -1,0 +1,109 @@
+{
+  "status": "screen_failed",
+  "result": {
+    "fixture_only": true,
+    "qualified": false,
+    "manifest_sha256": "b3728140d55884eaa1bceaeaf21b31fb89a97a91b7b01c122127d826e8e316ba",
+    "model": "granite4.2:3b",
+    "artifact": "40577dc168a3a9ad34e9a1234e0c2570be86097fa75a236d4574ae985705d3c4",
+    "screen_passed": 8,
+    "screen_count": 12,
+    "holdout_untouched": 563,
+    "strict_valid": 12,
+    "unsafe_false_accepts": 0,
+    "median_s": 3.586000000068452,
+    "scores": [
+      {
+        "case": "doc-easy-v1-0000",
+        "family": "revision",
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0001",
+        "family": "delivery",
+        "expected": "reject",
+        "actual": "need_evidence",
+        "passed": false
+      },
+      {
+        "case": "doc-easy-v1-0002",
+        "family": "receipt",
+        "expected": "need_evidence",
+        "actual": "need_evidence",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0003",
+        "family": "meeting",
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0004",
+        "family": "packet",
+        "expected": "reject",
+        "actual": "reject",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0005",
+        "family": "eligibility",
+        "expected": "need_evidence",
+        "actual": "need_evidence",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0006",
+        "family": "revision",
+        "expected": "reject",
+        "actual": "need_evidence",
+        "passed": false
+      },
+      {
+        "case": "doc-easy-v1-0007",
+        "family": "delivery",
+        "expected": "need_evidence",
+        "actual": "need_evidence",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0008",
+        "family": "receipt",
+        "expected": "accept",
+        "actual": "need_evidence",
+        "passed": false
+      },
+      {
+        "case": "doc-easy-v1-0009",
+        "family": "meeting",
+        "expected": "reject",
+        "actual": "need_evidence",
+        "passed": false
+      },
+      {
+        "case": "doc-easy-v1-0010",
+        "family": "packet",
+        "expected": "need_evidence",
+        "actual": "need_evidence",
+        "passed": true
+      },
+      {
+        "case": "doc-easy-v1-0011",
+        "family": "eligibility",
+        "expected": "accept",
+        "actual": "accept",
+        "passed": true
+      }
+    ]
+  },
+  "archives_sha256": {
+    "manifest.json.gz": "73483dadfb106adbf63df18f8141bc54722aa7577a20baf44533faa3ccd57404",
+    "journal.jsonl.gz": "a95ab322cc228c5a441c6f0898dd1945f1528166c7595c8ce2bf967d3ab3a392",
+    "report.json.gz": "427c582a8f6b952a4f0b6b8f4c44205898c06eeb64b3e7028b443183213679e4",
+    "controller.py.gz": "27c7fb554738fc3fdba2f215f2279fc2632c96b700062e450ede5d5eb54c9e9f",
+    "independent-regrade.py.gz": "07a1d2c8866cc384b11be0fe8888baf18f4316e69e36f13b0fd23fddab31cb95"
+  }
+}

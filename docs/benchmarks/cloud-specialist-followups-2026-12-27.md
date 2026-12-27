@@ -105,3 +105,13 @@ oracle result is archived in the
 and [4B raw screen](../../benchmarks/evidence/2026-12-27-qwen4b-document-easy-screen/index.json).
 No promotion. Next prioritize a structured specialist for distinguishing
 observed mismatches from missing required evidence.
+
+
+## Granite 4.2 3B CPU document screen (not qualified)
+
+The final installed CPU comparison on the same six original document families
+scored 8/12, with no unsafe accepts; all 563 holdouts untouched. The
+exact model digest, frozen manifest, raw dispatch/terminal records and
+independent oracle regrade are in the
+[Granite screen archive](../../benchmarks/evidence/2026-12-27-granite3b-document-easy-screen/index.json).
+No qualification.
