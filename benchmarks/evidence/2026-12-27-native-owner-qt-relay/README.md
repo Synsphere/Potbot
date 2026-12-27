@@ -1,0 +1,9 @@
+# Native owner Qt relay acceptance on Dragon
+
+Windows QtWebEngine 6.11.2 and websockets 17.1 connected through the actual Potbot off-the-record native Qt viewer, pinned offline Xpra decoder bundle, HomeServer binary forwarding, separate HMAC and one-use native-owner ticket route, authenticated WebSocket relay, Linux native Xpra 6.5.5 and exclusive synthetic GTK app. The BFF and runtime startup were deliberately fixture-only adapters; the actual approval inbox, native owner lifecycle and display lease were used, not an enabled production factory. No external website or user account was accessed. This is a real decoder/transport test, not a mock canvas.
+
+The initial run presented a native dock but got stuck closing; its GTK application and display were already retired. Websockets 17.1 sync shutdown waits for handler threads, so invoking it inside a handler can self-join and invoking it synchronously on Qt can deadlock. Listener closure is now fenced immediately and performed at most once by an independent background thread; the handler never joins itself and Qt does not wait for it. No reconnect or renewal was added.
+
+The corrected run presented a 320x160 canvas with actual opaque synthetic pixels, enabled input, sent synthetic key `a` and button 1 events from the actual Qt canvas JS control handlers, and the original GTK target independently recorded exactly `key:97` and `button:1`. Foreign origin and replayed ticket issuance denied. Revocation disconnected the Qt window, retired the gateway and exact display cgroup, and stopped the app. The offscreen decoder reported a transient GPU context warning, then rendered the frame and accepted input. Static rendering is not a claimed frame-rate benchmark.
+
+Both evidence processes exited zero. No production qualification or OAuth success is asserted; exact BFF host proof and signed browser lifecycle integration remain required.

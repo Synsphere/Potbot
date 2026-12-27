@@ -200,3 +200,33 @@ def test_ready_key_press_and_release_share_one_bounded_rpc(relay, monkeypatch, e
     assert exchanges == ([b""] if empty_flood else [b"pressrelease"])
     assert len(reads) == (32 if empty_flood else 3)
     assert api.calls.count("detach") == 1 and gone.is_set()
+
+
+def test_shutdown_is_once_off_ui_thread_and_does_not_block_on_handler(monkeypatch):
+    server = ViewerServer(scope="Synthetic shutdown", changed=lambda _: None, lost=lambda: None)
+    entered = threading.Event()
+    release = threading.Event()
+    shutdown_threads = []
+    original = server.server.shutdown
+
+    def delayed_shutdown():
+        shutdown_threads.append(threading.current_thread())
+        entered.set()
+        assert release.wait(3)
+        original()
+
+    monkeypatch.setattr(server.server, "shutdown", delayed_shutdown)
+    try:
+        server.close()
+        assert entered.wait(1)
+        assert server.stopped.is_set()
+        assert shutdown_threads == [server.shutdown_thread]
+        assert server.shutdown_thread is not threading.current_thread()
+        server.close()
+        assert len(shutdown_threads) == 1
+    finally:
+        release.set()
+        server.shutdown_thread.join(5)
+        server.thread.join(5)
+    assert not server.shutdown_thread.is_alive()
+    assert not server.thread.is_alive()

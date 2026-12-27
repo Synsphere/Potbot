@@ -120,7 +120,7 @@ class HomeServer(ViewerServer):
             self.connection = None
             self.stopped.set()
             channel.close()
-            self.server.shutdown()
+            self.request_shutdown()
             self.retired.set()
             self.lost()
 

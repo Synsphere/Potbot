@@ -405,3 +405,18 @@ additional seccomp, zero effective capabilities and complete resource
 retirement with no cleanup failures. See [signed fixture receipts](../benchmarks/evidence/2026-12-27-signed-native-owner-worker/index.json).
 This supports the signed-image startup component only, not live OAuth
 qualification or the actual Qt binary relay and session handoff.
+
+## Actual authenticated desktop viewer acceptance
+
+On Dragon, the native off-the-record QtWebEngine window and pinned offline
+Xpra decoder connected through HomeServer's binary stream, the separate
+HMAC-bound one-use owner ticket, and the real Linux native Xpra relay. The
+rendered 320x160 synthetic GTK target recorded exactly one keyboard press
+and one mouse press from the native canvas input handlers; foreign origins
+and ticket replay were denied. Revocation removed the viewer, stopped the
+application and retired the exact private display cgroup. The initial run
+exposed a self-join/shutdown hang with websockets 17.1; the listener now
+fences immediately and shuts down once off-thread. See [actual relay
+receipts](../benchmarks/evidence/2026-12-27-native-owner-qt-relay/index.json).
+The BFF and browser startup were isolated fixture adapters. No account
+was used and production qualification is not yet granted.

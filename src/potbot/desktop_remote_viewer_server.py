@@ -66,6 +66,8 @@ class ViewerServer:
         self.stopped = threading.Event()
         self.controls: SimpleQueue[bool] = SimpleQueue()
         self.claim_lock = threading.Lock()
+        self.shutdown_lock = threading.Lock()
+        self.shutdown_thread: threading.Thread | None = None
         self.claimed = False
         self.detached = False
         self.retired = threading.Event()
@@ -244,7 +246,7 @@ class ViewerServer:
             try:
                 channel.close()
             finally:
-                self.server.shutdown()
+                self.request_shutdown()
                 self.retired.set()
                 self.lost()
 
@@ -261,13 +263,36 @@ class ViewerServer:
         finally:
             self.retired.set()
 
+    def request_shutdown(self) -> None:
+        """Retire listener outside both its own handler and the Qt UI thread.
+
+        Newer websockets sync shutdown joins connection handlers; invoking it
+        from a handler can self-join and invoking it on the UI can deadlock
+        a simultaneous disconnect. Fence immediately and retire once off-thread.
+        """
+        self.stopped.set()
+        with self.shutdown_lock:
+            if self.shutdown_thread is not None:
+                return
+            channel = self.connection
+
+            def retire_listener() -> None:
+                try:
+                    if channel is not None:
+                        channel.close()
+                finally:
+                    self.server.shutdown()
+
+            self.shutdown_thread = threading.Thread(
+                target=retire_listener, name="potbot-native-viewer-shutdown", daemon=True
+            )
+            self.shutdown_thread.start()
+
     def close(self) -> None:
         self.stopped.set()
-        self.server.shutdown()
         channel = self.connection
-        if channel is not None:
-            channel.close()
-        elif self.remote is not None and self.api is not None:
+        self.request_shutdown()
+        if channel is None and self.remote is not None and self.api is not None:
             # No browser ever claimed the ticket. Retire only the viewer on a
             # bounded background call; the application's process is untouched.
             self.detach_thread = threading.Thread(

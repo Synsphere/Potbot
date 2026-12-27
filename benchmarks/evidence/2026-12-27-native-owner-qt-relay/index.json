@@ -1,0 +1,20 @@
+{
+  "fixture_only": true,
+  "production_qualified": false,
+  "actual_qt_decoder_verified": true,
+  "actual_binary_relay_verified": true,
+  "scope_revoke_verified": true,
+  "fixture_bff_and_startup_adapter": true,
+  "source_sha256": {
+    "scripts/qualify_native_owner_qt.py": "55468022fed830a9a0ac95a6cdaff590c210b230535a744e09970c6aa3bf0c3b",
+    "src/potbot/api/home_viewer.py": "59a2c4e7a6023c6b05d644a7556df6f4e0451533b96466f944ca6430b08d38b7",
+    "src/potbot/desktop_remote_viewer_server.py": "6d4a07d15ac851b3a84df66e41b46c5a10c4d75bbc880c191883c84e2f0ae86a",
+    "tests/unit/test_native_viewer_server.py": "26c2241fc729e4b96fad4d7a12d6e3eb4ea457cc489448a9bec83d63333f99fd"
+  },
+  "receipt_sha256": {
+    "first-qt-shutdown-hang.json": "ebefba5a9fb4595bb84515f673efb5b5edec2daa8e6974d887aa6ca5e5c6e11d",
+    "linux-backend-pass.json": "c82c268a22139afb709dc536ad4a614f46d15d24bca985fa616083f2c8be8b63",
+    "qt-client-pass.json": "a665968ffa92298778266304d4c3f337225e282a93ace9d0b07963f8dff78a2e",
+    "README.md": "a19d7f40eaee776a8c2fd2a669cff29deeb3dc10f35ea3b849113e575202a853"
+  }
+}
