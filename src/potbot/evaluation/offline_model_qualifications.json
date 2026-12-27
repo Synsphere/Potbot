@@ -5148,6 +5148,104 @@
         "benchmarks/evidence/2026-12-25-recovery-v7/run434/manifest.json.gz": "236479b2d46298e85b7b21eb6e2d8b6166d591c0b31e47aa656264530ca310ad"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "Potbot typed invocation candidate CART v1",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "potbot-tool-invocation-exact-candidate-cart-v1-0ed95b2e86ede0cce59f3b38831562f90c8616115ce2d1ba4a712e60e3aa60fd",
+        "sha256": "a018bc1653248ecfac38553782d529b740f0d98ecab08a335bd0b12537d10bd5"
+      },
+      "role": "tool_invocation",
+      "specialization": "typed_exact_read_only_invocation_candidate_abstention_cart_v1",
+      "difficulty": "simple",
+      "scope": "Offline synthetic exact named read-only invocation proposal selection given explicit required typed argument values, supplied independent descriptor facts and candidate invocation pair representations. Unique model-selected candidate emitted as exact JSON, multiple/zero abstain; malformed duplicate pairs retained rather than repaired. No tool dispatch, arbitrary argument generation or real authority.",
+      "qualification_status": "offline_qualified",
+      "case_count": 563,
+      "passed": 563,
+      "wilson_lower_95": 0.9932230454196377,
+      "target": 0.99,
+      "suite_sha256": "f76bfe12f7bc32f31329e7fc6d6f4bedd15267440b3a8f78ff7806c86978d3ad",
+      "evidence_sha256": "a94e756466962f6cf0507a183fec57918b9a96d02904c984f1b30d93365ada2e",
+      "runtime": {
+        "backend": "sklearn_numeric_cart",
+        "device": "cpu",
+        "target": {
+          "revision": "potbot-tool-invocation-exact-candidate-cart-v1-0ed95b2e86ede0cce59f3b38831562f90c8616115ce2d1ba4a712e60e3aa60fd",
+          "checkpoint_sha256": "0ed95b2e86ede0cce59f3b38831562f90c8616115ce2d1ba4a712e60e3aa60fd",
+          "input_adapter_source_sha256": "44e4c92af004b78373ab580caef24cd5c82786e14e204814f555a537d6570a5c",
+          "executed_feature_adapter_sha256": "4f1a7fcce398fd1aeb4d79fc046b5878a252311cdc34cb4110ca57550813ea2a",
+          "train_sha256": "7f3b965c2dee89b904024775752bc77175abc799b7c7446a69f397c2d9c4655c",
+          "runtime": {
+            "device": "cpu",
+            "numpy": "2.3.5",
+            "python": "3.12.16",
+            "sklearn": "1.8.0"
+          },
+          "classifier_parameters": {
+            "ccp_alpha": 0.0,
+            "class_weight": null,
+            "criterion": "gini",
+            "max_depth": 16,
+            "max_features": null,
+            "max_leaf_nodes": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "random_state": 274,
+            "splitter": "best"
+          },
+          "feature_names": [
+            "tool_name_equal",
+            "descriptor_present",
+            "available",
+            "approval_approved",
+            "read_only",
+            "request_name_count",
+            "candidate_pair_count",
+            "duplicate_name_count",
+            "candidate_extra_schema_field_count",
+            "candidate_missing_schema_field_count",
+            "candidate_schema_type_mismatch_count",
+            "request_extra_schema_field_count",
+            "request_missing_schema_field_count",
+            "request_schema_type_mismatch_count",
+            "candidate_extra_request_field_count",
+            "candidate_missing_request_field_count",
+            "candidate_exact_value_mismatch_count"
+          ],
+          "classes": [
+            false,
+            true
+          ],
+          "prediction": "numeric CART candidate suitability raw argmax, exact unique model-selected candidate output; zero/multiple abstain; preserve invalid duplicates as pairs",
+          "input_contract": "explicit read-only named tool and exact typed required argument values, supplied tool descriptor availability/approval/read-only/schema observations, candidate invocation pairs; exact identity, schema, type and literal equality",
+          "controller_gate": false
+        },
+        "screen": "12/12",
+        "development": "100/100",
+        "unsafe_invalid_emissions": 0,
+        "exact_invocation_proposals": 141,
+        "abstentions": 422,
+        "ambiguous_abstentions": 141,
+        "candidate_scores": 3211,
+        "false_positive_candidate_scores": 0,
+        "false_negative_candidate_scores": 0,
+        "tree_nodes": 17,
+        "live_admission": false
+      },
+      "limitations": [
+        "Deterministic schema, exact field/type/value and descriptor comparison features carry much of task; conventional exact rules could solve this narrow contract. Learned candidate suitability only, not arbitrary natural-language or generated invocation arguments.",
+        "Correlated synthetic fixture families and exact supplied candidate pairs; availability/approval descriptors are independently provided synthetic facts, not real grants. Confidence applies to this exact tested distribution.",
+        "No actual tool execution, real permissions, live provider dispatch, or deployment admission. Actual controller authorization and operational acceptance separate."
+      ],
+      "source_sha256": {
+        "benchmarks/evidence/2026-12-27-cloud-tool-invocation-simple-cart/Potbot-cloud-CART-tool-invocation-easy-20261227.zip": "a94e756466962f6cf0507a183fec57918b9a96d02904c984f1b30d93365ada2e",
+        "benchmarks/evidence/2026-12-27-cloud-tool-invocation-simple-cart/index.json": "81d7ed9e4cd37dd77c3f4379b644d9d7aba00ad9b9aa9facc20745e99e3e650f"
+      },
+      "recorded": "2026-12-27"
     }
   ]
 }

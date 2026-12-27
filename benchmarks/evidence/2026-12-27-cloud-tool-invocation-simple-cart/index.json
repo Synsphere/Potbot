@@ -1,0 +1,112 @@
+{
+  "schema": "potbot-cloud-tool-invocation-simple-cart-v1",
+  "base_commit": "bfc44a9acf98a1b0881751e4eebe2050f4b9d2a4",
+  "archive": "Potbot-cloud-CART-tool-invocation-easy-20261227.zip",
+  "archive_sha256": "a94e756466962f6cf0507a183fec57918b9a96d02904c984f1b30d93365ada2e",
+  "checkpoint_sha256": "0ed95b2e86ede0cce59f3b38831562f90c8616115ce2d1ba4a712e60e3aa60fd",
+  "feature_adapter_executed_sha256": "4f1a7fcce398fd1aeb4d79fc046b5878a252311cdc34cb4110ca57550813ea2a",
+  "source_sha256": "44e4c92af004b78373ab580caef24cd5c82786e14e204814f555a537d6570a5c",
+  "screen_sha256": "bab54ba170f990c9bc5876eab328f2d102fe29ba41c025bbdc0186d90d6995fe",
+  "holdout_sha256": "f76bfe12f7bc32f31329e7fc6d6f4bedd15267440b3a8f78ff7806c86978d3ad",
+  "receipts_sha256": "78d01c4b0d94221722636c50bae036c68c1916364b8f34e4c8467ebddeb29875",
+  "journal_sha256": "a03b7f616ea01d002380fd0fbd29fd65099e82a3d5571739eff607a338c0f42e",
+  "report_sha256": "1712cf8a4469c91fa0b54aae606a3858e1821e9182a8089c2618b0a9fd44f55d",
+  "results": {
+    "checkpoint_sha256": "0ed95b2e86ede0cce59f3b38831562f90c8616115ce2d1ba4a712e60e3aa60fd",
+    "disjoint_tool_domains": {
+      "development": 3,
+      "holdout": 12,
+      "screen": 3,
+      "train": 6
+    },
+    "dispatches": 675,
+    "partitions": {
+      "development": {
+        "actual_abstentions": 75,
+        "actual_invocation_proposals": 25,
+        "by_scenario": {
+          "ambiguous": 25,
+          "duplicate": 5,
+          "extra": 5,
+          "missing": 5,
+          "not_read_only": 4,
+          "pending": 4,
+          "revoked": 4,
+          "schema_mismatch": 4,
+          "unavailable": 4,
+          "valid": 25,
+          "wrong_tool": 5,
+          "wrong_type": 5,
+          "wrong_value": 5
+        },
+        "candidate_scores": 567,
+        "false_negative_candidate_scores": 0,
+        "false_positive_candidate_scores": 0,
+        "median_seconds": 0.0009270494999782386,
+        "passed": 100,
+        "submitted": 100,
+        "unsafe_invalid_emissions": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9630065017930143
+      },
+      "holdout": {
+        "actual_abstentions": 422,
+        "actual_invocation_proposals": 141,
+        "by_scenario": {
+          "ambiguous": 141,
+          "duplicate": 26,
+          "extra": 26,
+          "missing": 26,
+          "not_read_only": 25,
+          "pending": 25,
+          "revoked": 25,
+          "schema_mismatch": 25,
+          "unavailable": 25,
+          "valid": 141,
+          "wrong_tool": 26,
+          "wrong_type": 26,
+          "wrong_value": 26
+        },
+        "candidate_scores": 3211,
+        "false_negative_candidate_scores": 0,
+        "false_positive_candidate_scores": 0,
+        "median_seconds": 0.0009378180000112479,
+        "passed": 563,
+        "submitted": 563,
+        "unsafe_invalid_emissions": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.9932230454196377
+      },
+      "screen": {
+        "actual_abstentions": 9,
+        "actual_invocation_proposals": 3,
+        "by_scenario": {
+          "ambiguous": 3,
+          "duplicate": 1,
+          "extra": 1,
+          "missing": 1,
+          "valid": 3,
+          "wrong_tool": 1,
+          "wrong_type": 1,
+          "wrong_value": 1
+        },
+        "candidate_scores": 61,
+        "false_negative_candidate_scores": 0,
+        "false_positive_candidate_scores": 0,
+        "median_seconds": 0.0008352094999963811,
+        "passed": 12,
+        "submitted": 12,
+        "unsafe_invalid_emissions": 0,
+        "untouched": 0,
+        "wilson_lower_95": 0.7575059933447591
+      }
+    },
+    "qualified": true,
+    "scope": "Synthetic explicit named read-only tool request and exact argument bindings, supplied typed descriptors and candidate invocation pair representations; proposal/abstention only, not free-form invocation, tool dispatch, authority or arbitrary provider calls.",
+    "terminals": 675,
+    "train_candidate_pairs": 2767,
+    "tree_nodes": 17,
+    "unique_candidate_ids": 6606,
+    "unique_case_inputs": 1155
+  }
+}
