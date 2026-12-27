@@ -1,0 +1,11 @@
+{
+  "fixture_only": true,
+  "actual_root_nonroot_unix_seqpacket": true,
+  "runtime": "synthetic socketpair and launch process; not Chromium",
+  "source_sha256": {
+    "src/potbot/tools/native_owner_operator_channel.py": "a376c8ceeae7c8377edcc392e4fbb53fb42dda724c3f5fb6d6ecd04bd579750e",
+    "scripts/qualify_native_owner_operator_channel.py": "aa07b9ab94e36b1681a37433e223acbf9aa3eafe92ce8d6d3c681cef866529ee"
+  },
+  "receipt_sha256": "8f9533e8741c9a9a4e38f0130a3791cb2101bd8a4c73f72fb2914f52b9523b61",
+  "production_qualified": false
+}

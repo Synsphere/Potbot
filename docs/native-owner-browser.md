@@ -441,3 +441,24 @@ ledger, live image pin, and account remained untouched. See
 This is concrete runtime acceptance, not real third-party sign-in or live
 registration. The approved host-only registration and actual BFF preparation
 path remain to be wired and independently verified.
+
+
+## Privileged controller channel acceptance
+
+A separate root-side controller channel now preserves the unprivileged Xpra
+supervisor boundary. Its one-use challenge authenticates the exact controller
+UID and workspace/owner scope over a local Unix sequenced-packet socket.
+The broker independently verifies approval and viewer proofs, transfers only
+the authorized viewer descriptor, fences on ambiguous RPC delivery, and
+retires the controller's approval scope on disconnect.
+
+The disposable Dragon Linux cross-UID fixture passed twice, including a
+forged owner proof rejection, replay denial, actual SCM_RIGHTS descriptor
+transfer and byte exchange, explicit release, and retirement of both scoped
+runtimes after controller disconnect. No external requests were made. See
+[receipt and exact source digests](../benchmarks/evidence/2026-12-27-native-owner-operator-channel/index.json).
+The runtime in this component test was synthetic; signed Chromium/Qt
+acceptance is independently recorded above. This patch neither starts a
+production broker nor grants live qualification. Remaining work is the
+root-owned service bootstrap, live-controller connection and native
+preparation path.
