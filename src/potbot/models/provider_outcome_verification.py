@@ -136,12 +136,12 @@ def _sha(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
-def verify_scoped_provider_outcomes(
+def _verified_scoped_provider_findings(
     expected_scope: ExpectedActionScope,
     authority: IndependentOutcomeAuthority | None,
     *,
     now: int,
-) -> tuple[VerifiedReceiptBinding, ...]:
+) -> tuple[EvidenceFinding, ...]:
     """Verify complete independently authenticated outcome snapshot, or abstain.
 
     Positive bindings are impossible without a trusted host authority providing
@@ -301,17 +301,32 @@ def verify_scoped_provider_outcomes(
             previous = payload["ledger_seq"]
         if authority.consume_verified(admission, tuple(verified), now=now) is not True:
             return ()
-        return tuple(
-            VerifiedReceiptBinding(
-                "external_tools",
-                finding.receipt_ref,
-                finding.source_ref,
-                finding.source_sha256,
-                _sha(finding.excerpt.encode("utf-8")),
-            )
-            for finding in pending
-        )
+        return tuple(pending)
     except Exception:  # noqa: BLE001 - third-party authority must fail closed
         # Unavailable, invalid, expired or ambiguous authenticated custody is
         # always unverified; do not expose private error/message details.
         return ()
+
+
+def _binding_for_verified_finding(finding: EvidenceFinding) -> VerifiedReceiptBinding:
+    """Bind literal finding bytes after independent snapshot verification only."""
+    return VerifiedReceiptBinding(
+        "external_tools",
+        finding.receipt_ref,
+        finding.source_ref,
+        finding.source_sha256,
+        _sha(finding.excerpt.encode("utf-8")),
+    )
+
+
+def verify_scoped_provider_outcomes(
+    expected_scope: ExpectedActionScope,
+    authority: IndependentOutcomeAuthority | None,
+    *,
+    now: int,
+) -> tuple[VerifiedReceiptBinding, ...]:
+    """Legacy binding-only API, with unchanged complete-snapshot custody check."""
+    return tuple(
+        _binding_for_verified_finding(finding)
+        for finding in _verified_scoped_provider_findings(expected_scope, authority, now=now)
+    )

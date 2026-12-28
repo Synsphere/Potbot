@@ -15,7 +15,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal, Protocol, cast
+from typing import TYPE_CHECKING, Any, Literal, Protocol, cast
 from uuid import UUID
 
 from potbot.controller.reasoning_budget import ReasoningBudgetJournal
@@ -44,6 +44,12 @@ from potbot.models.prompt_compiler import ReasoningRole, compile_reasoning_promp
 from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER, ProviderAPIError
 from potbot.models.providers.ollama_cpu import ollama_output_budget
 from potbot.tools.temporary import create_directory
+
+if TYPE_CHECKING:
+    from potbot.controller.home_evidence_answer import HomeEvidenceAnswer
+    from potbot.domain.auth import WorkspaceContext
+    from potbot.models.action_receipt_projection import ExpectedActionScope
+    from potbot.models.provider_outcome_verification import IndependentOutcomeAuthority
 
 SearchChannel = Literal["external_libraries", "external_tools", "internal_workflows"]
 _CHANNELS: frozenset[SearchChannel] = frozenset(
@@ -358,6 +364,7 @@ class ReasoningInvestigator:
         steering_inbox: Any | None = None,
         budget_journal: ReasoningBudgetJournal | None = None,
         policy: HostedPolicy | None = None,
+        scoped_outcome_authority: IndependentOutcomeAuthority | None = None,
     ) -> None:
         if type(max_hypotheses) is not int or not 1 <= max_hypotheses <= 12:
             raise InvalidInputError("hypothesis budget is invalid")
@@ -382,10 +389,29 @@ class ReasoningInvestigator:
             raise InvalidInputError("Evidence gateway factory must be an independent host binding")
         self.gateway = gateway or EvidenceGateway()
         self.gateway_factory = gateway_factory
+        self._scoped_outcome_authority = scoped_outcome_authority
         self.max_hypotheses = max_hypotheses
         self.max_tool_calls = max_tool_calls
         self.token_budget = token_budget
         self.steering_inbox = steering_inbox or SteeringInbox(self.root)
+
+    def answer_scoped_action(
+        self,
+        *,
+        actor: WorkspaceContext,
+        expected_scope: ExpectedActionScope,
+        now: int,
+    ) -> HomeEvidenceAnswer:
+        """Explicit host-only Home readback path; no model/tool action dispatch.
+
+        Call only with independently selected authorized typed scope. The authority
+        is installed in this controller by trusted host assembly, never by a
+        request option, user text, prompt, model or arbitrary receipt mapping.
+        Ordinary run() routing remains unchanged.
+        """
+        from potbot.controller.home_evidence_answer import answer_scoped_action
+
+        return answer_scoped_action(actor, expected_scope, self._scoped_outcome_authority, now=now)
 
     def run(
         self,
