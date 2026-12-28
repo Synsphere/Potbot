@@ -47,7 +47,11 @@ from potbot.tools.temporary import create_directory
 
 if TYPE_CHECKING:
     from potbot.controller.home_evidence_answer import HomeEvidenceAnswer
-    from potbot.controller.home_ordinary_answer import OrdinaryFactAnswer, SuppliedFactRequest
+    from potbot.controller.home_ordinary_answer import (
+        OrdinaryFactAnswer,
+        SuppliedFactPlan,
+        SuppliedFactRequest,
+    )
     from potbot.domain.auth import WorkspaceContext
     from potbot.models.action_receipt_projection import ExpectedActionScope
     from potbot.models.provider_outcome_verification import IndependentOutcomeAuthority
@@ -395,6 +399,22 @@ class ReasoningInvestigator:
         self.max_tool_calls = max_tool_calls
         self.token_budget = token_budget
         self.steering_inbox = steering_inbox or SteeringInbox(self.root)
+
+    def plan_supplied_fact(
+        self,
+        *,
+        actor: WorkspaceContext,
+        request: SuppliedFactRequest,
+    ) -> SuppliedFactPlan:
+        """Resolve independently verified uncertainty before any model dispatch.
+
+        Unknown returns the controller answer and no model payload. Verified
+        facts may be sent only by an independently admitted synthesis route.
+        This host-only plan neither grants qualification nor dispatches.
+        """
+        from potbot.controller.home_ordinary_answer import plan_supplied_fact
+
+        return plan_supplied_fact(actor, request)
 
     def answer_supplied_fact(
         self,

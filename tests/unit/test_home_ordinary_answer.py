@@ -116,7 +116,7 @@ def test_actual_missing_field_and_wrong_missing_field(tmp_path, actor):
         actor=actor, request=req, candidate_raw=slot(None, "color"), finish_reason="stop"
     )
     assert (
-        result.candidate_status == "matched"
+        result.candidate_status == "rejected"
         and result.central_record["slot"]["status"] == "unknown"
     )
     assert (
@@ -125,7 +125,7 @@ def test_actual_missing_field_and_wrong_missing_field(tmp_path, actor):
     bad = host.answer_supplied_fact(
         actor=actor, request=req, candidate_raw=slot(None, "quantity"), finish_reason="stop"
     )
-    assert bad.candidate_status == "rejected" and bad.text is None
+    assert bad.candidate_status == "rejected" and "could not be determined" in bad.text
 
 
 @pytest.mark.parametrize(
@@ -208,7 +208,7 @@ def test_independently_derive_logic_slot_before_synthesis(tmp_path, actor, logic
     result = host.answer_supplied_fact(
         actor=actor, request=req, candidate_raw=model_slot, finish_reason="stop"
     )
-    assert result.candidate_status == "matched"
+    assert result.candidate_status == ("rejected" if expected is None else "matched")
     assert result.central_record["slot"]["answer"] == expected
     assert result.central_record["derivation_status"] == reason
     if expected is None:
