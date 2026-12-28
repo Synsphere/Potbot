@@ -315,3 +315,56 @@ or video adds no diagnostic detail to this text-only error.
 For an operator-selected local model, see [offline registered generation](local-generation.md).
 Its process diagram shows the boundary between private connection setup, actual
 generation and independent verification.
+
+### Managed additional local Ollama runners (Windows Home)
+
+The existing provisioned CPU endpoint on port 11438 is unchanged. Potbot can
+also supervise independently provisioned policy-owned local Ollama listeners.
+For each nondefault runner explicitly declared in the provider policy, create
+`.potbot/local-runners/<port>.json` in the **same project checkout**. No default
+profile is generated, compiled into the application or inferred from another
+process's port. The following is a schema example; replace every illustrative
+path and digest with the operator's verified local values:
+
+```json
+{
+  "runner": {"port": 11455, "device": "gpu"},
+  "binary_sha256": "929941de0cd0ef8fb95f9f2c7fe8f9645897942a6492539915a5383066b47207",
+  "model_store": "C:/Users/example/approved-models",
+  "models": [
+    {
+      "name": "example:latest",
+      "source_manifest_sha256": "<exact provider policy digest>",
+      "local_manifest_sha256": "<exact installed manifest digest>"
+    }
+  ]
+}
+```
+
+The store must be an existing absolute canonical directory. List every exact
+model rule assigned to that runner, with no wildcard or duplicate tag. Use the
+source digest already pinned in its provider rule. Verify the v2 source file
+under `manifests-v2/ollama.com/library/<family>/<tag>`. If a legacy wrapper
+exists in `manifests/registry.ollama.ai/library/<family>/<tag>`, separately
+pin that installed file as `local_manifest_sha256`; otherwise use the same
+v2 source digest for both fields. The manager checks both representations,
+the referenced layer sizes, and any wrapped source manifest blob's SHA-256. It
+also verifies the built-in approved Windows Ollama binary. Full weight hashing
+belongs to the original installation/qualification, not every service startup.
+
+Only profiles that match explicitly configured nondefault policy runners are
+supervised. They start as separate owned child processes without automatically
+loading or downloading a model or inheriting service credentials. A disagreeing
+profile or occupied port is deferred with bounded exponential back-off; Potbot
+never takes over or terminates an external listener. Restarting Potbot rereads
+the profiles; each child restart rechecks the exact policy and pins. The CUDA
+visibility for the GPU device is restricted to device 0, while CPU explicitly
+disables GPU runtimes. The checked provider still verifies the reported digest,
+actual residency, and exact generation profile, and grants stay separate.
+
+Starting the listener alone does **not** admit a cold GPU model. The existing
+`gpu_model_not_preloaded` routing fence deliberately prevents unverified cold
+placement during a scan. GPU warming requires separate resource-safe admission
+on the exact qualified runtime; the listener supervisor does not bypass this
+fence. An occupied or unavailable runner, missing qualification receipt, or
+insufficient RAM/VRAM may therefore still leave Home chat unavailable.

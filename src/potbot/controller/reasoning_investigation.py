@@ -1095,6 +1095,7 @@ class ReasoningInvestigator:
             candidates = route_node(role, payload) if route_node else [model]
             if not candidates and route_forks is None:
                 raise CapabilityUnavailableError("No qualified model for this reasoning node")
+            completed_invalid = False
             for candidate in candidates[:8]:
                 stopped()
                 try:
@@ -1110,6 +1111,7 @@ class ReasoningInvestigator:
                     if route_node is None:
                         raise
                 except CompletedInvalidAnswer:
+                    completed_invalid = True
                     emit(
                         "reasoning.node.invalid_answer",
                         run_id=run_id,
@@ -1136,13 +1138,18 @@ class ReasoningInvestigator:
                     # Only confirmed invalid replies may advance to another approved recipe.
                     try:
                         return model_fork(fork, role, payload, parent, final)
-                    except (CompletedInvalidFork, CandidateNotStarted):
+                    except (CompletedInvalidFork, CandidateNotStarted) as error:
+                        completed_invalid |= isinstance(error, CompletedInvalidFork)
                         emit(
                             "reasoning.fork.invalid_answer",
                             run_id=run_id,
                             role=role,
                             recipe_sha256=fork.approval.recipe.digest,
                         )
+            if completed_invalid:
+                raise CompletedInvalidAnswer(
+                    "No qualified candidate satisfied the node output contract"
+                )
             raise InvalidInputError("No qualified candidate satisfied the node output contract")
 
         def steering_actor() -> Any:
@@ -1566,6 +1573,7 @@ class ReasoningInvestigator:
             if len(hypotheses) >= self.max_hypotheses or not selected:
                 break
             added = 0
+            expansion_invalid = False
             available = self.max_hypotheses - len(hypotheses)
             for source in selected[:2]:
                 if added >= available:
@@ -1575,18 +1583,33 @@ class ReasoningInvestigator:
                 if tree.depth(parent) >= tree.max_depth - 1:
                     continue
                 model = preferred[(round_number + added) % len(preferred)]
-                raw = model_call(
-                    model,
-                    "hypothesis_generator",
-                    {
-                        "round": round_number,
-                        "focus_branch": source,
-                        "instruction": "Propose falsifiable refinements or alternatives to this branch, not repetitions.",
-                        "existing_hypotheses": list(seen)[: self.max_hypotheses],
-                        "task_revision": tree.revision,
-                    },
-                    parent,
-                )
+                try:
+                    raw = model_call(
+                        model,
+                        "hypothesis_generator",
+                        {
+                            "round": round_number,
+                            "focus_branch": source,
+                            "instruction": "Propose falsifiable refinements or alternatives to this branch, not repetitions.",
+                            "existing_hypotheses": list(seen)[: self.max_hypotheses],
+                            "task_revision": tree.revision,
+                        },
+                        parent,
+                    )
+                except CompletedInvalidAnswer:
+                    # This is optional research after a successful critique.
+                    # Rejected output has already been accounted for and cannot
+                    # enter synthesis. Do not swallow uncertain dispatch, stale
+                    # context or absent required qualifications.
+                    expansion_invalid = True
+                    emit(
+                        "reasoning.branches.expansion_skipped",
+                        run_id=run_id,
+                        round=round_number,
+                        parent_id=parent,
+                        reason="completed_invalid_answer",
+                    )
+                    break
                 for hypothesis in parse_hypotheses(raw):
                     normalized = " ".join(hypothesis.hypothesis.casefold().split())
                     if normalized in seen or added >= available:
@@ -1606,6 +1629,8 @@ class ReasoningInvestigator:
             if drain_steering():
                 investigate_pending()
                 selected = evaluate()
+            if expansion_invalid:
+                break
         synthesis_model = generators[-1]
         last_revision = tree.revision
         answer = model_call(

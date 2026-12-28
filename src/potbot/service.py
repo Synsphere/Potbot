@@ -785,6 +785,23 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             + ["potbot.models.ollama_service", "--provider-policy", policy],
             **commands,
         }
+    if os.name == "nt" and config.operator_manifest is None:
+        from potbot.models.ollama_managed import configured_ports
+
+        commands = {
+            **{
+                f"ollama-managed-{port}": _service_command()[:2]
+                + [
+                    "potbot.models.ollama_managed",
+                    "--provider-policy",
+                    policy,
+                    "--port",
+                    str(port),
+                ]
+                for port in configured_ports(project_root(), Path(policy))
+            },
+            **commands,
+        }
     if config.workflow_revalidation:
         commands["workflow-revalidation"] = _service_command()[:2] + [
             "potbot.startup",
