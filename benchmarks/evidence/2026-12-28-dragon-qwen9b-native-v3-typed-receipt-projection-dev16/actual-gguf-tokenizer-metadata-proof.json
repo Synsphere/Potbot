@@ -1,0 +1,17 @@
+{
+  "bytes_read_extent": 10942739,
+  "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "kv_count": 41,
+  "per_key_sha256": {
+    "tokenizer.ggml.add_bos_token": "e16ab60aa1eeb7074ca590e8a95bc4ce6264aa74f4f79359e580ede60b892bbe",
+    "tokenizer.ggml.eos_token_id": "2b0547c6fd6bc4dd9d5f3566dc0921aba18beb176bd8a830ed548053ff846530",
+    "tokenizer.ggml.merges": "7f25b97883a9768c07745d8c6c2ea8bcf732391d28db490ea3308472e5906e01",
+    "tokenizer.ggml.model": "35b5fa96b5f7fc8c0addda0366ee9029c0e3f4c0fb1b604032bc88054dc127a6",
+    "tokenizer.ggml.padding_token_id": "f099a39272b432c161b735a5509b9bec426cc05f9057cb03faa5c83904ff1bb7",
+    "tokenizer.ggml.pre": "0eec5afe652b51a6f219feb6fd8f3975d782abde075ba8c55cd875280dd21355",
+    "tokenizer.ggml.token_type": "4bddc4d296effefebabd3a691aae0da83cfda957a7609e395a20ee1e6b5dc018",
+    "tokenizer.ggml.tokens": "869290532de410966a10d91ac7ae4732e0b2cd4e922526eb80721e2cb9c12e63"
+  },
+  "tensor_count": 427,
+  "tokenizer_sha256": "198a86819576b3dcfc43aeeb0f34104a2e47dde36340b9aed9ee707635242af2"
+}

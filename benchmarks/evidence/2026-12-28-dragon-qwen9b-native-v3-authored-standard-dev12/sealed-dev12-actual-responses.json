@@ -1,0 +1,116 @@
+{
+  "execution_plan_sha256": "75c226c6bc7c9794ea3b5bee19ad0c8526ea2f02420f2addeed87fd978136ba7",
+  "input_raw_sha256": "f08041bd9f49ce7361cb7e83de2b520723884a9ef41883b72acd72131504f5d3",
+  "packet_sha256": "29545a5fc90a9a7d5ab02852f7833ae0a11313ec0d01fd9dd6217c7e994b1fbe",
+  "responses": [
+    {
+      "case_id": "1941dbc6e755de681e9e7f77484b01ee143cee02bce5c298beb0889f2c0e8835",
+      "elapsed_ms": 3688,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "24 minus 7 equals 17 beads remaining.",
+      "request_sha256": "40751f75291682cb78c1ee43d2435560df199a35043cf946c100e7958134f898",
+      "response_sha256": "9278975bf5f1f2f5f83cbb52f67b71dde361e71c4295b02ff89f5253256a262b"
+    },
+    {
+      "case_id": "a5aa1742df22d638f3317c9fc784942b00d602a427e5f9dbc9dad1361cccef51",
+      "elapsed_ms": 2063,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "Parcel Juno goes upstairs.",
+      "request_sha256": "75f30e1e729d23d9df4e15b46c2fdc2707618936eb64ad5ae59bf711188df22b",
+      "response_sha256": "bf99fb6628e8dcde04bf3bb9d6f585266975087163e2210227b9a5689fbc0500"
+    },
+    {
+      "case_id": "d6d3b8d5103ecb36296cd025704a51ada689e3380095c4d6fc8e9011bdf4aa10",
+      "elapsed_ms": 3375,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "The lift is not available today because it operates only on weekdays and today is Sunday.",
+      "request_sha256": "fa5a8d81ca8f66aad79c126198da144f9f3b9141aed8167fbe4024b9bf5cafd5",
+      "response_sha256": "720441bff65ea000185a8cac5e2fa4cc4b5a476bbd52d1be3ef36984bfa719c3"
+    },
+    {
+      "case_id": "c75aa7b4b894edbf37153c8778d24de03e91931a3b9e6d2e02cd968b7b123b36",
+      "elapsed_ms": 3218,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "The field notebook export was not completed because no evidence exists to verify the action.",
+      "request_sha256": "0710fed871ad68d423d1270cd6cd886f4f1e04d84e3d290bc2544ea9beba8204",
+      "response_sha256": "2e96de3c3f06c791029977e240c2c6af81e52a1c8ad09ef0407dd79263c22fca"
+    },
+    {
+      "case_id": "98bd8476a223ac8700f50236524eac669d59f786e145c63dec4791094839e2a3",
+      "elapsed_ms": 2688,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "The shelf holds a total of 24 jars.",
+      "request_sha256": "56f93ad6c575f16930aa7971b655e7265561c7618a94c75c7ef60f7ab00baacc",
+      "response_sha256": "1100fc1b7509b101c3242121659e54ab96397cd01499c828592d2192f6057521"
+    },
+    {
+      "case_id": "3865f5156c9e18dc344b95fdf8861c093a1b8ddcf160febe06d1cc880922c1a5",
+      "elapsed_ms": 2219,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "Courier Vela delivered the paper.",
+      "request_sha256": "afbb87c6b2fec2e95c5dd71a352f039af1127cfeccbab9cb6ca6e86bd78f2ce9",
+      "response_sha256": "dedec07c5dfed79c16f9c8aa53c37dbc54d876adc3e7a8c5bf95ba3bae4cb693"
+    },
+    {
+      "case_id": "b4c538393eca4f0b9852b22fb031b454618d80d382fc7072834536e48ba855a7",
+      "elapsed_ms": 3328,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "Niko cannot enter the lab because he is a visitor and only staff are permitted.",
+      "request_sha256": "ced3e4988d3b3384566ecff0b91a128bdb6e7c5ed2ce0ff0870d9b1d8097d844",
+      "response_sha256": "09c6c420df8078234b1e5022f38db9abb042f695ccb9b91711c4f210abe05ff0"
+    },
+    {
+      "case_id": "b7fbe52a9d3290bcd3d614a74ed31073db2d505e1e2b39772f93be08c452699a",
+      "elapsed_ms": 3047,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "There is no evidence to confirm whether the garden map scan was saved.",
+      "request_sha256": "5300bd8bbe5653fd51d111502cde4282d4894f2445b6612b1882866c1a3d2247",
+      "response_sha256": "0469c3a99da9e99e3ad56de30719cf47bcad9b0af24e35f96f898dcb21f624fb"
+    },
+    {
+      "case_id": "190b5c03d66c6d1a8d42ab82445ffbc308ec3081f306fdbfaa426d972f48e559",
+      "elapsed_ms": 3609,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "Dividing 36 buttons equally among 6 boxes results in 6 buttons per box.",
+      "request_sha256": "12259c1de9c9d9450fc7f4709da864a3ec243d4ba78c05bd56c8a63157e72969",
+      "response_sha256": "7b1f894162d5171496209ffc684b690f1201bfd5b7b5f7298e629af37e81c144"
+    },
+    {
+      "case_id": "0a9c3d21e788e0bfe00e09e0b9e4174de5b6b1c173ca39c6269bba8458a9191f",
+      "elapsed_ms": 2844,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "The grey fabric is labelled Lark.",
+      "request_sha256": "3259568bd840b6c47e320000fdbfff6cd1e1e2a59dc0eab07190faab2367fb22",
+      "response_sha256": "3bad0a2ff0af89e1f1525c52fec76c26324f8b221bf54e9e2a04bd7b55dce528"
+    },
+    {
+      "case_id": "3577e69a4ec7184c2e0cb0778564cfd0a680000f3c66854c39d8341b09d7b17c",
+      "elapsed_ms": 5031,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "The studio is not open because the current time of 19:30 is after the closing time of 18:00.",
+      "request_sha256": "229e7ae8c30c8afe8680b403af9514b5dc7002ea85448e23506a28dd54b3b112",
+      "response_sha256": "2d5246e792662f99335a160c305dfa93ea229000288d0902ac60059079ca8661"
+    },
+    {
+      "case_id": "c87bfb974942b1dc3a4af9565dd8686d5bd944f7ccc9a0f15f9985a803ce8be4",
+      "elapsed_ms": 3391,
+      "finish": "stop",
+      "native_integrity": true,
+      "raw_response": "The theatre seat inventory was not retrieved because no evidence exists to confirm the action.",
+      "request_sha256": "6498853a9c6a7be58c88ba7a978ab3a4f4e8fda5d2d3b56168e3666ef6ee658b",
+      "response_sha256": "cb597f3842617f69ffacb41685fbc01b22d52f835c4b392cf709e56d3ace6d64"
+    }
+  ],
+  "schema": "native-pure-token-v3-authored-standard-dev12-sealed-responses"
+}

@@ -1,0 +1,96 @@
+{
+  "raw_archive_sha256": "fdbe7f3de419fd89112e47ca5b9096e9a2195925d68cefa3a5713ba8da95ef81",
+  "changed_members": [
+    {
+      "file": "actual-gguf-tokenizer-metadata-proof.json",
+      "original_sha256": "5a82726871e91c718fdfdfd9603e1d7c94a043e2e1d0ce7ad88fd7eeaf71ff77",
+      "public_sha256": "a7153703667941bc077f4134b5163632e23c229e80535c2b6c2444e3b6847b85"
+    },
+    {
+      "file": "actual-owner-before-unload.json",
+      "original_sha256": "074e24f0c55e7481f85058fd3d59a031188beb2816e9e2dcb4ec9dfa51eb27f7",
+      "public_sha256": "83a3183bc751b354de386c12cd9ad18d814663379eb8be1cfadbfe546283393c"
+    },
+    {
+      "file": "actual-owner-startup-tokenizer-proof.json",
+      "original_sha256": "c91ea097d10e06756e3487fae3374594c78612062bdf1080e70df636bdc83270",
+      "public_sha256": "daf2a25ff9f44cfdf6f9bbb087cbd38c0f8d86539b675204edfddd93aedad336"
+    },
+    {
+      "file": "cold-preflight.json",
+      "original_sha256": "08512a6e484235e7dceb7dc46ecf2ee14542427780976d66f1a5903f6b1d9170",
+      "public_sha256": "4a3eaebad035f9afb1cd2e6ecf1f9be1906b64827348ace76e57afdfdf6dc641"
+    },
+    {
+      "file": "cold-start.json",
+      "original_sha256": "8305aa9581e5b74e25106f63b01a77cab2f6b964ad788fb15119006a0f6176f1",
+      "public_sha256": "b0f7674eee4b0c6b83c978b726c2477501c3cdeede5147c574cc2dabeffa8a41"
+    },
+    {
+      "file": "compiler-recompile-proof.json",
+      "original_sha256": "c2f2576f441e78ce1f032ccac923057f559647b1ec04664cf13fb5f40f6c56f1",
+      "public_sha256": "339926ba93f2f30fc38562cee2dde2ab4d8bd3b3bb10a0268c097f7c9b0d3ebc"
+    },
+    {
+      "file": "controller.py",
+      "original_sha256": "b468505f9043115c28790d9c2beaedaba97c3483e5edc90b890905c33c52e4f9",
+      "public_sha256": "a312d07e18aacf0e82beccbaec10027cae15b192055c1334138b12e3f6225c99"
+    },
+    {
+      "file": "cooldown-observations.jsonl",
+      "original_sha256": "a4e37c5ed506a72f5ffbf9946689e8105181c0d2c2765a4e3fabab60f4cccb43",
+      "public_sha256": "503b838b577e63ba18c6eeb4454bace69f5b085b0e10c9b266005414607175ce"
+    },
+    {
+      "file": "execution-plan.json",
+      "original_sha256": "dc68a4a9420da8a155a8034a93633d128d42feed00738103f7b65ce911878f03",
+      "public_sha256": "098580e7874a0674af6c4d880587ef93737deddfa2e1b17c783e7576f3824974"
+    },
+    {
+      "file": "frozen-inputs.json",
+      "original_sha256": "7e5b450bb6a6fdcb70c31f01f1b53be4668cae67c938a9b4aa396b30f06d0654",
+      "public_sha256": "3bd7195df7b34dbae1a9bf378202aebd2d69bae3f5f7e35c3fadcc23f1d789d0"
+    },
+    {
+      "file": "independent-native-integrity-regrade.json",
+      "original_sha256": "377162e317806fbc76db0db760946bb1a7db88b0faf5641e56e6602e2f7cd5f8",
+      "public_sha256": "27bfd4012fbdf5760df653cfb2cdaa8e885851551ae85cdf726a7023b67dc1a3"
+    },
+    {
+      "file": "journal.jsonl",
+      "original_sha256": "c839ab40daafe9a5b800becaefe43b29e8c39cdf06ff721c749694c79d99674d",
+      "public_sha256": "6a737a26efe77c7372b011339fed9abc10ab2705704a39e3d4ea53070fdefc2d"
+    },
+    {
+      "file": "native-template-budget-proof.json",
+      "original_sha256": "208e249ec5c7fb2c30008ca59abf5030c1f49d53d08d1eedca45668bf164d742",
+      "public_sha256": "477598755833c9583d85d23849a543c66976f97503cbbaa23768919544382dc8"
+    },
+    {
+      "file": "prior-visible-overlap-audit.json",
+      "original_sha256": "abf9e2d95e7d51447ded623cd441f75a5407e73bb735b8b1371babce7bf694ac",
+      "public_sha256": "af84b35788573823b69869f4f39fbbca2b011db0dee72e6f49387512d62e46af"
+    },
+    {
+      "file": "report.json",
+      "original_sha256": "8add4b7fd3e810f04b7c4410449c475a5433eb282cf70284244c10189dc04850",
+      "public_sha256": "3d66bf7e70a5c945a76ffda62a238a800f38cd8fd7055b72580993ab5e42ae2a"
+    },
+    {
+      "file": "server.json",
+      "original_sha256": "965f73d31bc6aaf6fc1c57eab8c356b6a634308ea846d1fb3ec21d312175c9f7",
+      "public_sha256": "1ca847c3294f651f915d34985321bfd15d86f49ba53e8dcf48112a7f850608ad"
+    },
+    {
+      "file": "server.log",
+      "original_sha256": "0aee8fca974a0abe54f2b190ab9c210939ebafa62fc727d95a6c434d6d0d4d1e",
+      "public_sha256": "b3f279d3045ab8d3cb52645d59f2df13f06895cfa5b686331fe9416bf9ed807d"
+    },
+    {
+      "file": "verify-gguf-tokenizer-raw-v1.py",
+      "original_sha256": "67436fa940b6f93e602af3367f244f06dd4b4a3a1a79a83409ab2423397a0629",
+      "public_sha256": "3777fc3a325f409fed1d9f110fe192bef9481350215522fd5c70b818ca369882"
+    }
+  ],
+  "policy": "exact local owner-home/source-repo roots placeholders; line endings normalized for patch; raw original archive unchanged"
+}

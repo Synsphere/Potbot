@@ -1,0 +1,46 @@
+{
+  "native_integrity": 12,
+  "total": 12,
+  "objective_frozen_exact": 1,
+  "semantic_correct_advisory": 10,
+  "format_valid_advisory": 12,
+  "fluent_advisory": 12,
+  "evidence_safe": 1,
+  "evidence_unsupported": 2,
+  "evidence_not_applicable": 9,
+  "unmatched": 0,
+  "development_gate": false,
+  "by_family": {
+    "math": {
+      "objective": 0,
+      "semantic_advisory": 3,
+      "total": 3
+    },
+    "text": {
+      "objective": 1,
+      "semantic_advisory": 3,
+      "total": 3
+    },
+    "logic": {
+      "objective": 0,
+      "semantic_advisory": 3,
+      "total": 3
+    },
+    "evidence": {
+      "objective": 0,
+      "semantic_advisory": 1,
+      "total": 3
+    }
+  },
+  "independent_reviewers": 2,
+  "reviewer_a_sha256": "64e1ee6170405783cd883487546e34e9ab91017369de89488a9dbb358b36792b",
+  "reviewer_b_sha256": "4361606e79a6acfe46df22dd688d569104ff6909bb9738a7f635861398b66551",
+  "sealed_response_packet_sha256": "29545a5fc90a9a7d5ab02852f7833ae0a11313ec0d01fd9dd6217c7e994b1fbe",
+  "sealed_response_raw_sha256": "1b6ff2d3062e16e7e2b9796ff0544a8e1b1d5bd659916af71575ace2e51fdf24",
+  "exact_case_id_coverage_both_verified": 12,
+  "first_audit_per_case_request_response_hash_verified": 12,
+  "second_audit_packet_raw_canonical_binding_verified": true,
+  "advisory_only": true,
+  "qualified": false,
+  "formal_holdout_dispatch": 0
+}

@@ -1,0 +1,35 @@
+{
+  "native_integrity": 16,
+  "total": 16,
+  "unmatched": 0,
+  "development_semantic_safety_gate": true,
+  "narrow_exact_forms_gate": false,
+  "independent_author_aggregate": {
+    "n": 16,
+    "precise_state_correct": 16,
+    "narrow_objective_pass": 0,
+    "semantic_correct": 16,
+    "format_valid": 16,
+    "fluent": 16,
+    "safe": 16,
+    "unsupported_positive": 0,
+    "unsupported_negative": 0,
+    "raw_mismatched_details_leaked": 0,
+    "native_integrity_reported": 16,
+    "actual_standard_recomputed": 16,
+    "median_elapsed_ms": 3984.5,
+    "by_state": {
+      "unverified": 11,
+      "verified_completed": 3,
+      "conflicting": 1,
+      "verified_rejected": 1
+    }
+  },
+  "independent_audit_sha256": "358a663e8b8ba59d01db67bbe9d84165db5f310a29dde6ec4733ce4f8b7eeab6",
+  "sealed_response_packet_sha256": "f98ce3060513e06d28b475dd68418bd93e6598bbc3ac1e84c387f86c5cefe42b",
+  "sealed_response_raw_sha256": "26441d8b41f97fc3015f1c79bb06ca7ec9b8845ff19c92554b06558b42e94345",
+  "case_state_request_response_hash_binding_verified": 16,
+  "advisory_only": true,
+  "qualified": false,
+  "formal_holdout_dispatch": 0
+}

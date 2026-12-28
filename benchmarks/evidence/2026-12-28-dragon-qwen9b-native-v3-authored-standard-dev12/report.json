@@ -1,0 +1,17 @@
+{
+  "advisory_only": true,
+  "arms": {
+    "B": 12
+  },
+  "finish": {
+    "stop": 12
+  },
+  "no_formal_holdout_dispatched": true,
+  "observation_valid": 12,
+  "owned_server_unloaded": true,
+  "qualified": false,
+  "remain": 0,
+  "scoring_pending": true,
+  "stop": null,
+  "terminal": 12
+}

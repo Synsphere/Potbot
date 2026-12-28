@@ -1,0 +1,16 @@
+{
+  "exact_case_id_overlap": 0,
+  "exact_user_packet_overlap": 0,
+  "inference_only": true,
+  "prior_file_sha256": {
+    "run595-qwen9b-role-routed-arithmetic-dev": "49258eb22db7b3bb1ed31dd8995e33d829421ca28259130c50776e53bd8ebbd8",
+    "run600-qwen9b-native-pure-token-v3-authored-standard-dev12": "fe49c692add2525dfb0ba8d458b4eac6e32ab84138e8a225f602dd9af697884a",
+    "run601-qwen9b-native-v3-evidence-status-paired-dev12": "f43936d454147869367244e43267c1ca3b6fa3d5b88974cb9efe7e74ed317e1f"
+  },
+  "projection_states": {
+    "conflicting": 1,
+    "unverified": 11,
+    "verified_completed": 3,
+    "verified_rejected": 1
+  }
+}

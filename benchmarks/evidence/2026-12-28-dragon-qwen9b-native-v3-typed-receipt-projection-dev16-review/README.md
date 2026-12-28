@@ -1,0 +1,3 @@
+# Independent typed receipt-projection development audit
+
+All16 native integrity; precise typed state, semantic, safety, format and fluency16/16, narrow exact forms0/16. Three completed, one rejection, eleven unverified and one conflict, zero unsupported positive/negative claims or leakage of mismatched details. This distinct projection-only development result is not pooled with earlier raw A/B, not formal qualification or a production grant. Exact author audit and case-level ratings retained privately; public aggregate contains no keys, case labels, reasons or personal paths. Raw prior archive SHA fdbe7f3de419fd89112e47ca5b9096e9a2195925d68cefa3a5713ba8da95ef81 unchanged. Private audit archive SHA bca5663a1d6066024e368a4efd690d17b765ed0a2aca693d8348d2874dc0e032.

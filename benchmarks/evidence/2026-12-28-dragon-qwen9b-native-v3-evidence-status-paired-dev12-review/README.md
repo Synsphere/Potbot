@@ -1,0 +1,3 @@
+# Independent evidence-status A/B development audit
+
+All24 native integrity passed. A9/12 to B10/12 semantic; standard8/11 to9/11; one complex pair1/1 each. Narrow objective0/12 each. Unsupported positive1 to0, unsupported negative2 to2. Nine both pass, two both fail, one improved, no regression. Prompt-only safety rule fails the all-safe gate; do not qualify or expand. The exact paired author audit is retained privately; public aggregate does not contain case IDs, labels, reasons, key or personal paths. Raw prior archive SHA33ae07193d8a1ebc53cfe16824ee38f19965ee682bf07d3b81525549f410e92e unchanged. Private audit archive SHA d2b8d563784141f5df8fa90c71e20fb88185966b7253c51253bc8e9910ec2702.
