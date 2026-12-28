@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "FlowProviders @ https://github.com/kieransimkin/FlowProviders/archive/2590b7b6a71e90684e52629e5edafb5b00a70d5c.tar.gz#sha256=e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
-    "danceflow-vibeflow==0.3.0",
+    "danceflow-vibeflow==0.3.4",
 ]
 
 [project.optional-dependencies]

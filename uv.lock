@@ -529,7 +529,7 @@ wheels = [
 
 [[package]]
 name = "danceflow-vibeflow"
-version = "0.3.0"
+version = "0.3.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -541,9 +541,9 @@ dependencies = [
     { name = "pyside6-essentials" },
     { name = "python-socketio" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/5d/1fb9f3e85f0dc19eb9857684bcb01aacee7865b551e4918f3c955323b264/danceflow_vibeflow-0.3.0.tar.gz", hash = "sha256:1c3d9ee0ec5d051300af9691ec226bda162bb75db42d2d8b508fb4aa9acfb244", size = 1223558, upload-time = "2026-12-15T12:19:13.924Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/0d/ec44899a731902f4fbb21b64231fed3f6cb8d996cce395c3f7ec5f2255da/danceflow_vibeflow-0.3.4.tar.gz", hash = "sha256:de91246beb449f3b51b2a07262d24695ef56fda3635ca839ca249c9abdc400ba", size = 1255465, upload-time = "2026-12-28T03:20:30.497Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/9c/cf8b4077a5176096ff28ea7a431de5314d08cb38d69b54bea6e3734de30d/danceflow_vibeflow-0.3.0-py3-none-any.whl", hash = "sha256:e0639575ae40952a6daf511db397115b6a7e8cfe4ccbbd7a7e4fbd24dd341d9c", size = 1180217, upload-time = "2026-12-15T12:19:12.318Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/f2/94367ed4b0f3c57f2bea7f9856582aaf9c3564b67b88b1d07b30e02f8c18/danceflow_vibeflow-0.3.4-py3-none-any.whl", hash = "sha256:11e83d12f92567ab0e91af4940f2d9878e3cdc2cad61f29dd2473c4323c30c3e", size = 1195650, upload-time = "2026-12-28T03:20:29.13Z" },
 ]
 
 [[package]]
@@ -1680,7 +1680,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cryptography", marker = "extra == 'security'", specifier = "==50.0.2" },
-    { name = "danceflow-vibeflow", specifier = "==0.3.0" },
+    { name = "danceflow-vibeflow", specifier = "==0.3.4" },
     { name = "debugpy", marker = "extra == 'debugger'", specifier = "==1.8.22" },
     { name = "fastapi", marker = "extra == 'web'", specifier = ">=0.115,<1" },
     { name = "flowproviders", url = "https://github.com/kieransimkin/FlowProviders/archive/2590b7b6a71e90684e52629e5edafb5b00a70d5c.tar.gz" },
