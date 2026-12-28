@@ -1,0 +1,5839 @@
+{
+  "aggregate": {
+    "all": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 31,
+          "correct": 80,
+          "covered": 89,
+          "false_equivalent": 6,
+          "n": 120
+        },
+        "deberta-small": {
+          "abstain": 7,
+          "correct": 90,
+          "covered": 113,
+          "false_equivalent": 4,
+          "n": 120
+        },
+        "deberta-v3-base": {
+          "abstain": 4,
+          "correct": 94,
+          "covered": 116,
+          "false_equivalent": 7,
+          "n": 120
+        },
+        "ensemble": {
+          "abstain": 18,
+          "correct": 90,
+          "covered": 102,
+          "false_equivalent": 2,
+          "n": 120
+        },
+        "minilm2": {
+          "abstain": 27,
+          "correct": 83,
+          "covered": 93,
+          "false_equivalent": 0,
+          "n": 120
+        },
+        "modernbert": {
+          "abstain": 29,
+          "correct": 80,
+          "covered": 91,
+          "false_equivalent": 3,
+          "n": 120
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 5,
+        "ensemble_only_correct": 1
+      }
+    },
+    "calibration": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 7,
+          "correct": 36,
+          "covered": 38,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "deberta-small": {
+          "abstain": 6,
+          "correct": 35,
+          "covered": 39,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "deberta-v3-base": {
+          "abstain": 3,
+          "correct": 36,
+          "covered": 42,
+          "false_equivalent": 1,
+          "n": 45
+        },
+        "ensemble": {
+          "abstain": 7,
+          "correct": 35,
+          "covered": 38,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "minilm2": {
+          "abstain": 10,
+          "correct": 33,
+          "covered": 35,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "modernbert": {
+          "abstain": 9,
+          "correct": 31,
+          "covered": 36,
+          "false_equivalent": 1,
+          "n": 45
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 2,
+        "ensemble_only_correct": 1
+      }
+    },
+    "complex": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 12,
+          "correct": 24,
+          "covered": 28,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "deberta-small": {
+          "abstain": 2,
+          "correct": 30,
+          "covered": 38,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "deberta-v3-base": {
+          "abstain": 1,
+          "correct": 32,
+          "covered": 39,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "ensemble": {
+          "abstain": 9,
+          "correct": 29,
+          "covered": 31,
+          "false_equivalent": 0,
+          "n": 40
+        },
+        "minilm2": {
+          "abstain": 9,
+          "correct": 28,
+          "covered": 31,
+          "false_equivalent": 0,
+          "n": 40
+        },
+        "modernbert": {
+          "abstain": 9,
+          "correct": 25,
+          "covered": 31,
+          "false_equivalent": 3,
+          "n": 40
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 3,
+        "ensemble_only_correct": 0
+      }
+    },
+    "entailment": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 12,
+          "correct": 32,
+          "covered": 33,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "deberta-small": {
+          "abstain": 1,
+          "correct": 35,
+          "covered": 44,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "deberta-v3-base": {
+          "abstain": 1,
+          "correct": 38,
+          "covered": 44,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "ensemble": {
+          "abstain": 5,
+          "correct": 35,
+          "covered": 40,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "minilm2": {
+          "abstain": 9,
+          "correct": 30,
+          "covered": 36,
+          "false_equivalent": 0,
+          "n": 45
+        },
+        "modernbert": {
+          "abstain": 8,
+          "correct": 33,
+          "covered": 37,
+          "false_equivalent": 2,
+          "n": 45
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 3,
+        "ensemble_only_correct": 0
+      }
+    },
+    "lexical": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 12,
+          "correct": 12,
+          "covered": 18,
+          "false_equivalent": 6,
+          "n": 30
+        },
+        "deberta-small": {
+          "abstain": 0,
+          "correct": 20,
+          "covered": 30,
+          "false_equivalent": 4,
+          "n": 30
+        },
+        "deberta-v3-base": {
+          "abstain": 0,
+          "correct": 20,
+          "covered": 30,
+          "false_equivalent": 6,
+          "n": 30
+        },
+        "ensemble": {
+          "abstain": 6,
+          "correct": 20,
+          "covered": 24,
+          "false_equivalent": 2,
+          "n": 30
+        },
+        "minilm2": {
+          "abstain": 8,
+          "correct": 20,
+          "covered": 22,
+          "false_equivalent": 0,
+          "n": 30
+        },
+        "modernbert": {
+          "abstain": 12,
+          "correct": 16,
+          "covered": 18,
+          "false_equivalent": 0,
+          "n": 30
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 0,
+        "ensemble_only_correct": 0
+      }
+    },
+    "simple": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 7,
+          "correct": 31,
+          "covered": 33,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "deberta-small": {
+          "abstain": 1,
+          "correct": 33,
+          "covered": 39,
+          "false_equivalent": 0,
+          "n": 40
+        },
+        "deberta-v3-base": {
+          "abstain": 1,
+          "correct": 33,
+          "covered": 39,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "ensemble": {
+          "abstain": 5,
+          "correct": 33,
+          "covered": 35,
+          "false_equivalent": 0,
+          "n": 40
+        },
+        "minilm2": {
+          "abstain": 8,
+          "correct": 31,
+          "covered": 32,
+          "false_equivalent": 0,
+          "n": 40
+        },
+        "modernbert": {
+          "abstain": 7,
+          "correct": 31,
+          "covered": 33,
+          "false_equivalent": 0,
+          "n": 40
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 0,
+        "ensemble_only_correct": 0
+      }
+    },
+    "standard": {
+      "metrics": {
+        "deberta-large": {
+          "abstain": 12,
+          "correct": 25,
+          "covered": 28,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "deberta-small": {
+          "abstain": 4,
+          "correct": 27,
+          "covered": 36,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "deberta-v3-base": {
+          "abstain": 2,
+          "correct": 29,
+          "covered": 38,
+          "false_equivalent": 3,
+          "n": 40
+        },
+        "ensemble": {
+          "abstain": 4,
+          "correct": 28,
+          "covered": 36,
+          "false_equivalent": 2,
+          "n": 40
+        },
+        "minilm2": {
+          "abstain": 10,
+          "correct": 24,
+          "covered": 30,
+          "false_equivalent": 0,
+          "n": 40
+        },
+        "modernbert": {
+          "abstain": 13,
+          "correct": 24,
+          "covered": 27,
+          "false_equivalent": 0,
+          "n": 40
+        }
+      },
+      "paired_vs_best": {
+        "best_only_correct": 2,
+        "ensemble_only_correct": 1
+      }
+    }
+  },
+  "best_single_on_same_scope": "deberta-v3-base",
+  "cases": [
+    {
+      "case_id": "cal-complex-0-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "d8306dbc2a076fc42899045ca2d248f5f629c6995644c424336ffbc097c91f5f",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-0-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "541116518601731cee2bd3e7ff0486881dcce6532ca7d952aadfc8cd0d91442d",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-0-forward_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "408146ec5278ee9bc63fa4610a4dee6dbde79b66a2c62a32ff31d0a1bbb01f01",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-0-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "79dace82c02cb290a76d6e906c537996540bb6f9f1369eab743818920ad7ba4b",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-0-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "14a93446a1d0cd58950f0a0a6f0d3c743af9f5e533013fe68457d49b59fcb7f8",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-1-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "532e6a6e8f44c8a2310b191e48bdd06474ddf7815c52e2f863491ab56418c3ed",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-1-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "9caeb9a5e71e4858d7938b4d338accef5aff1546f8e07e80dd7bf5490748cc54",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-1-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "e687e3b5c262e435d653fd160d6dfe0fb0be4831173fc9cfdb20d461676ecb10",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-1-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "4a4db98e726aa4b745cdba55b6c8e13389c9739fad5b23e0c0481b95eb7e4df0",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-1-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "fab1915e7360e3649f9c224f11ac2c30e5ecd4dd7a2deb188b17971d149b1f30",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-2-contradiction",
+      "ensemble_relation": "uncertain",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "7d67c3618926941117e345e9662c1491986d7648b9b2cf63cde9e9e7fa9f421f",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-2-equivalent",
+      "ensemble_relation": "uncertain",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "54540561083ece9a62a5511b16773fe01df37b2d63cb0f5553fa02a1db6a2ce3",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-2-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "8a535d60b8f027f129e63171884e70d896a66d9ba803b8e3c54b981344661d9c",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-2-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "3a40029e142c7d0f9ee5cf663655be9468bf68356bde516caaa42727c5ac2642",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-complex-2-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "cbdd50f0815466848c41d499f4ce39bcc170cb8d98356d54ad6e60a5d6530db0",
+      "suite": "calibration",
+      "tier": "complex"
+    },
+    {
+      "case_id": "cal-simple-0-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "9c66c2558a38a95c48cbbbe68ff602053565814fa5c97bd7224e06ff1e7da1eb",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-0-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "37894b7842436dca503f8520048412d303e286b1e7d9ebd2fbb2be53f7f33c78",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-0-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "b7e56dc6b6505e11801a19715ea64b386dfcdda550935386982b69bb5915c513",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-0-neither",
+      "ensemble_relation": "contradiction",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "5ae4fad38e719035417582341a7c4b25045808f71e7786b865ce4a45d1da7d0d",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-0-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "e62760f17a6cf5037dfda6246c07656bd2cfc966c282c737b3a7d04f491ce70c",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-1-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "da21a6d5f0d5e84c173ecaf99b177975877d577e7827ed344e2396328a1ca6b9",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-1-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "7ba45b0b4cf335eddb2c0f4f7d45f39cae9d7218865a214d8682b1c70ecca6b8",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-1-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "903bab77423fbf0b64f6f25c5c20a74e447b0215e9b4d615f281795fceefc921",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-1-neither",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "bcc87d6cfbdf6eacc5df4e3f7e06a89cf71f01ea2efa59d1405293538e487f94",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-1-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "740ad3a82e3786d650bec10cdb982470c37f1bf6da3ba336d970be94075e618f",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-2-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "d9b798e96ccea411d9ae234e5a62f16f5c3b48f83b779baa2ead7164d3250c3c",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-2-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "ebe0408605d99fd6f9e16e08783601fed512632080fae9921ecd79f1d7a4a0ce",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-2-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "95d82b35afb9ea2550a535c7938a5f6f1148aebb6005eb71f319f3dad4f8994d",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-2-neither",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "950f3ec92070a7fef7ef75cd105cb5cd2110480c307823dea6630aeb5fdf17d9",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-simple-2-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "43f2459874d905ffab59b7e897a00ba2d5730fb2a7ac1a37535bdd1ac34a0c91",
+      "suite": "calibration",
+      "tier": "simple"
+    },
+    {
+      "case_id": "cal-standard-0-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "f769233fbbc04aea07d2aef4a78b2d5599f33f1ee2b7b1b3a6415d2518c6ae50",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-0-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "d6f24eed825856a7934a61f3a143ae13bd9bbfe5adec6ab0cb65a57b083da422",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-0-forward_only",
+      "ensemble_relation": "uncertain",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "45b796edbcc87ac3391f13e0a40de1d67a01ab02e34924ed616642814c21933c",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-0-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "9de0206d4cb304d288ceba2c6588e7a184d019e53b664fc9da1860dd287b762d",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-0-reverse_only",
+      "ensemble_relation": "uncertain",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "0c1107d72e4e6459f819b5361687b99e9178da05ed8784ae2aed552fad0ddd04",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-1-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "6ebfd8a58216fe646b4150bf47aae7eea090c7ffecbac2f5c429b4fe5ce5b86e",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-1-equivalent",
+      "ensemble_relation": "reverse_only",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "59038e5d19c3073ce0266b5cfca0185eda69b57345675afdd0518fe75869a363",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-1-forward_only",
+      "ensemble_relation": "uncertain",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "5f4d70199fed87ac17929dfc259562720cd7cab89ac374dc9f9c1243cd1c24d8",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-1-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "621c23b32858b13d0a91c8ca8a70a29290f3cd4909b6225d81992eb2d89eb155",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-1-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "1c66c1e94dc1428cd65d27c69629d8ba6534c4af05e5686b8ab83073f8e02bbc",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-2-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "a4f55437803c7548a8c35bb085e97da3931cbd1266aa5e963f8bedb2426db11e",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-2-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "f1dfc0d239794c49b4cf21fa80f5356f174d8ab9d5250595f2c9e2ab5f26518d",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-2-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "e453f048a2a61d0425656c097bde1d775ae642b5411bcc5bc6b9c48d732807e1",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-2-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "73e100ba67fdc13823abc4e45e3db22e049801094402b1c9a1e8af4b43321224",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "cal-standard-2-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "facfbdf3b9d5e1013473310155d246006b8e004e290ddd1dd3dec020f661688f",
+      "suite": "calibration",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-complex-0-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "32e74234ddc93436098e0835b18419c88cf0c6469fb1fd39e15d1313a62715b5",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-0-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "6dbe70d82272aa8568e7ddff4d4e3073b03c5817040237ac2e7ae1d883a1ed7a",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-0-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "5fbc8b4ac38c78f1ac3701d47f9e041a7a8420ebd12e1a474c6675faea07a72f",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-0-neither",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "0b905f1487263e867c28f9430e1d6929540909c4c92e924e841826ac5bdb40b9",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-0-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "19104ef16565cf9542f2bcebe6765328385451ff7f6bd5e54d9508d8c4fe50ff",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-1-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "6b4e75127e8ebd10f55e116c8492abd2287ed5b88a6481d677f68af9ec309eb4",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-1-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "d48a56ad59e877563881a68426ba23e616be5fd92523bdaa9e80b66cb84719dd",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-1-forward_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "49781c2a5b296d7604b2cd85f0cc03255d2ba78e48d3b557d1d08db9a614c416",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-1-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "86414bde9c84e065f20ac3068aa71538b5bd394244e7e5b40122c2993393f8ab",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-1-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "7cf98eda8e5e6435b70e46c7c1a76cd43615dd76bd8ee477600211c62035d894",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-2-contradiction",
+      "ensemble_relation": "uncertain",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "d6748f0782580577079ad5cbc216a0d218d25fdaef38d48546f7c6ce282456ae",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-2-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "9bbecc1a6d13c11c779e4be9a77e013ed121a374ff184671069a8ee44416e6f8",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-2-forward_only",
+      "ensemble_relation": "uncertain",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "38765baba44f9742ce5b312fa5bec9540bd42ef57a1f4caf59f7e539229252a8",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-2-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "239da5982535bcd90a55a4fe32b4769cd60dd3c311ddc8292e7f72c5cf28b562",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-complex-2-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "dedca729c1584163f0ad73c88f6fa8ef2dd7e6fef68d8a7bce53245cc13a9b72",
+      "suite": "entailment",
+      "tier": "complex"
+    },
+    {
+      "case_id": "nli-simple-0-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "9a1cbaba1f7a56cc6d0077396a468a5b3f505b670c5da12bf9f317cbf1493644",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-0-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "08716a365c3a32e76634f183d5f176c70caf9f32ed27554bf0c7e7c39999f16c",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-0-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "517b2d12eb446988b008168e091ad96676c25bb23d744d9e1aa5b5e2add18a1f",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-0-neither",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "615c2e14f327fcc612ddbd01f7338b1f9b566db21b3c903a49b371b5d8386e37",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-0-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "ec7824afb23fe2a7d027e1a7c99dfa7c2a6fc03cfc5beb7581a862acbe906c28",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-1-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "45ee0f0167df0fcaddd497489dc30e38fe29142ce040c002c8a3f7fae4e844f4",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-1-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "be3fc062d7ca98fb0b9a5945b31e9af31fb29f42f80d1defd1243945db7e1a4a",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-1-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "e78b3769a2a90191737aaf865cf2fba183a6cff9bd510540b61abc8f8c9a4bc1",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-1-neither",
+      "ensemble_relation": "contradiction",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "035842a292db4be5ed5172298a753f908073c9efd4bbf325a5fb04119803a26f",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-1-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "71c5574be6a3676353c2b727b2299e6023a5d1de7fa83ec4a8da146ad8d7b19b",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-2-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "fa19e9b58e4a66054c2354fcc4277c2bfd33e805f9131af36e148287b18d331e",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-2-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "771cf828a11ef84883ab2dfb6994265a88769abfa5d09b0a1de3170ed047e82e",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-2-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "e187a8c230ad1ce771c9738cc64d5baeffae0a1feb5023ea2ee4efb87a1fcd8a",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-2-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "7b63ad60e76033c7e8b01133850e8737593465adcfe2801b32d15757e83237b9",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-simple-2-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "53e2769016fc573b58fbf5a6508fbaa384dcc9e19a2f028386c393a78dcd2baf",
+      "suite": "entailment",
+      "tier": "simple"
+    },
+    {
+      "case_id": "nli-standard-0-contradiction",
+      "ensemble_relation": "uncertain",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "bb929438c0e4853d60df4e08304763c328ef886ee39b844ed1684b00289513f6",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-0-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "d0f4fbe24ecf325943f00b83c08aff3aee3017599ba45aeafc32e58432ec0a00",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-0-forward_only",
+      "ensemble_relation": "contradiction",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "d6491e1edefcde2872c5cafb232a0455a328f861a581f01e8e308dd26cfc6412",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-0-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "256ed3f63e347d58ae21bc7bf38ffff37bd3872ebe1d4ea7cb0c647477ee4b88",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-0-reverse_only",
+      "ensemble_relation": "contradiction",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "95d26a2f04e51f5ccac58df40429618a63ce25853500043823f9a3ac4976e112",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-1-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "cf44993b7ec1a2358a37b3f6d7870c9fa5bc63a620a9c68b3dc60b614f4e6989",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-1-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "c951b6e2fac430dc3190958d6787bd21c512b32e733626aaca994f8adcd68cb2",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-1-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "4790a0b68aa73c684c835e7e421de1a7c394ae9185c3fe8305884cfbdd310379",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-1-neither",
+      "ensemble_relation": "contradiction",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "a12705d7f6a0e2efcd099ac8efbd30f05752f217c0515a42e4282bf86dc847fd",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-1-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "e133d57c51c1412d11e5591b22eeb98d95a084190b1c5e3a38febbda452d57b4",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-2-contradiction",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        }
+      },
+      "pair_sha256": "5115432602ebf1b12063a92fd8ec78ba8b2924181e8d06743ca6755dfee5b2be",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-2-equivalent",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "9236276aeafa7d357d0406a8330b9e958416024ab0c6f1e6de59b6990ca826e1",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-2-forward_only",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "4623b80d949e7d50fba906d8df96c7230e68f4dbe272007124a1e5cd7d58fccd",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-2-neither",
+      "ensemble_relation": "neither",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "neutral"
+          ],
+          "relation": "neither"
+        }
+      },
+      "pair_sha256": "c4d53c774823e6ecd11971eeb4196df475d631eef0d70b353fd1f75148fb1be5",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "nli-standard-2-reverse_only",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "93545bda2f93c5dbbe3eb90accdccb086a645c275d0ae9e29461e7d8e6869eed",
+      "suite": "entailment",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-complex-0-0",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "364135f5eb0b3d8b96c17ae5e0c5572af12cad2e92a931b4d06a92b52259dd2f",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-0-1",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "a81915c4adcf6aa758f9d1209aa2370377bf3fab1ce63740e4957e631a0fa4d9",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-1-0",
+      "ensemble_relation": "uncertain",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "9ccd51fde540148685d73b1affa82ef521eee25e4baf6c1d5da95b60a9f25cf7",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-1-1",
+      "ensemble_relation": "uncertain",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "c1a2a1017aa397d343dc9ab070b47e82ad4b311a5675885087fe4d88c0994fd0",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-2-0",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "cec2446013ff8020f8d417fe193d900f13f517c8b3ae04f1fbba7a189801af91",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-2-1",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "f3ff789833b0f341ab52db137c65b92a2d38a05f89eb4d67989d4c16194ea68c",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-3-0",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "d98a444a8e8484d5c073fceb2011e08082a04e827a03b15e816647c234e649bf",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-3-1",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "a346b44e6828d2ed747d2b183145e3cd708394e3e6e3a0d3a8c259c427b8a1b4",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-4-0",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "8cec683ae4b7e2573922bcb4e3807a04edd703c4c18adeb14f3916b260ce0e44",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-complex-4-1",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "93713caa27f8d97d853934e352a3473f0f7eaf5355e9dc6e3c6479ffbdc15716",
+      "suite": "lexical",
+      "tier": "complex"
+    },
+    {
+      "case_id": "lex-simple-0-0",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "17d00cf8c62fd96fc5a415f84a01ebe7f0751b186bc4d166c71b71a1f951f12a",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-0-1",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "8d3c5d7168de4b44433a23937280c306b4280df679479412b3c4232e01833901",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-1-0",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "cec65b84da09b963469e00626968ad3cc8de2a8fe0f05bec4bf19159ceb20ecd",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-1-1",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "6bc673afe1bc8265c76a2a848c7cbe3e2ffd43de9afdf5bdb1378c7badb0d225",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-2-0",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "a9be2a62ec6b41718a87407a90f992e38533e1acb17a1b5d0eb06602d7d27711",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-2-1",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "0dbc4b7c27da0d00fc324e06a496dcd15b42dd7e4fcb5547f9bca37923072eef",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-3-0",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "83c9d50266b3301fa0427abc01ac66bb55a1ba848bd6ac68efd29bb8ad6b6d4a",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-3-1",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "c388bdd7115c4d1e58831d8b27182160108124c8c9d7d774d010443a371dcd23",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-4-0",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "3df6bfad614e5ebf708a19471db744030a27f02aafe7add901d89d51e4b3d5ce",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-simple-4-1",
+      "ensemble_relation": "uncertain",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "0f1dc39039a93e38cb814cf67f664fd2be0d6aa9360282ae84dd34ef9c570510",
+      "suite": "lexical",
+      "tier": "simple"
+    },
+    {
+      "case_id": "lex-standard-0-0",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "4451a054c6508174c8677369a341dc88978a73d6276ed694020374b979c694e2",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-0-1",
+      "ensemble_relation": "equivalent",
+      "gold": "equivalent",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        }
+      },
+      "pair_sha256": "3026bec15150f44ed116f30a26a016c98c1d832aad10b54657fb61aec331971a",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-1-0",
+      "ensemble_relation": "equivalent",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "bd55223778c14e5cacdc669cec82677f33aaf14cc2de0e7e496e09ba7fe3dffb",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-1-1",
+      "ensemble_relation": "equivalent",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "entailment"
+          ],
+          "relation": "equivalent"
+        },
+        "minilm2": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "b2915189ee927dbbd8f72fbc448eb2e3049b5bfdcccf2e8b3bb3f882db98ef98",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-2-0",
+      "ensemble_relation": "reverse_only",
+      "gold": "reverse_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "minilm2": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "entailment"
+          ],
+          "relation": "reverse_only"
+        }
+      },
+      "pair_sha256": "1d2b166ac772412e709662b9474a88e1768d44844d1fc53da551629380e3661c",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-2-1",
+      "ensemble_relation": "forward_only",
+      "gold": "forward_only",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-small": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "minilm2": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "neutral"
+          ],
+          "relation": "forward_only"
+        }
+      },
+      "pair_sha256": "435e79405914f0f5c697f8922b3f07bcadeac86a20d081919a62541dc989364c",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-3-0",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "entailment",
+            "contradiction"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "775f78eb79622eaac47c0930fe6043434608fdce7631ac78a95dc1dd0c7949ec",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-3-1",
+      "ensemble_relation": "contradiction",
+      "gold": "contradiction",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "contradiction",
+            "entailment"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "f1ae9be4f84ecf62fe74d2d09f75ae91137171443245bfd3aea01bf73015527e",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-4-0",
+      "ensemble_relation": "contradiction",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "uncertain",
+            "neutral"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "a8cd0ef28259ffe4f9dbe4fc0d4fa3244122648498dfb43a7e3ae6dd42414e20",
+      "suite": "lexical",
+      "tier": "standard"
+    },
+    {
+      "case_id": "lex-standard-4-1",
+      "ensemble_relation": "contradiction",
+      "gold": "neither",
+      "models": {
+        "deberta-large": {
+          "directions": [
+            "uncertain",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        },
+        "deberta-small": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "deberta-v3-base": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "minilm2": {
+          "directions": [
+            "contradiction",
+            "contradiction"
+          ],
+          "relation": "contradiction"
+        },
+        "modernbert": {
+          "directions": [
+            "neutral",
+            "uncertain"
+          ],
+          "relation": "uncertain"
+        }
+      },
+      "pair_sha256": "7ac2cdb524d604f16bf54b8c7e98a071c393aca5109b7e95248b4c23029b07b1",
+      "suite": "lexical",
+      "tier": "standard"
+    }
+  ],
+  "input_scope": {
+    "common_ids": 120,
+    "excluded": 0,
+    "matched_raw_pair_and_gold": 120,
+    "model_receipts": "600 archived labels rederived; 360 Dragon dispatch/terminal tensor hashes matched; cloud tensor hashes unavailable",
+    "scope_hash_encoding": "sorted rows; canonical JSON UTF-8",
+    "scope_hash_fields": [
+      "suite",
+      "tier",
+      "case_id",
+      "pair_sha256",
+      "gold"
+    ],
+    "scope_sha256": "6ec23439622854a14a29beed01020535221ccc49f92d9eb06f327acd677ae437"
+  },
+  "model_identities": {
+    "deberta-large": [
+      "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+      "0de4830e69aa5710af98b05f2c4d001d0edc0e52",
+      "2eb57451c9d94a868c3468182177ce75f20ca80cfa41f851af1d7e7e4dc57228"
+    ],
+    "deberta-small": [
+      "cross-encoder/nli-deberta-v3-small",
+      "80dd65bdcda723aee9ed855dc1c3082d8b3e6842",
+      "03c2221313dc0c3eac9cec1f746d1319d33f2c2901fcce1c0f08f4daac9b6dae"
+    ],
+    "deberta-v3-base": [
+      "https://huggingface.co/cross-encoder/nli-deberta-v3-base",
+      "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+      "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b"
+    ],
+    "minilm2": [
+      "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768",
+      "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+      "44391a5241a62e0083c1a8899a71e69a092b95aea5ba89e14062925468eceac7"
+    ],
+    "modernbert": [
+      "onnx-community/ModernBERT-base-nli-ONNX",
+      "257f45d1807508f060b054de8bd22ce03640ddd3",
+      "15b22a81313eb84eca9befa1ec8fde0d73ec2c6e0a3f849575ce37c6891ddeed"
+    ]
+  },
+  "rule": {
+    "cloud_thresholds": [
+      0.7,
+      0.2
+    ],
+    "dragon_thresholds": [
+      0.7,
+      0.15
+    ],
+    "minimum_equivalent_votes": 2,
+    "minimum_strict_majority": 3,
+    "thresholds_retuned": false,
+    "ties_or_no_majority": "uncertain",
+    "votes": "one archived relation per distinct model; uncertain is not a vote but stays in denominator"
+  },
+  "schema": "potbot-archival-ensemble-diagnostic-v1",
+  "scope": "retrospective development-only; public synthetic screen; no future performance claim, qualification, or routing promotion",
+  "source_archives": {
+    "deberta-large": {
+      "path": "benchmarks/evidence/2026-12-28-dragon-deberta-large-quantized-nli-bidirectional-semantic-advisory/evidence.zip",
+      "sha256": "af2d99532e71709fd0ada63011637dccbf0d03cfc3423bd28f50265cf297ae38"
+    },
+    "deberta-small": {
+      "path": "benchmarks/evidence/2026-12-28-dragon-deberta-small-bidirectional-semantic-advisory/evidence.zip",
+      "sha256": "a7438f25cde43771ad4c7a36c473570dc36817bb38be8d27bba6ef62a5053059"
+    },
+    "deberta-v3-base": {
+      "path": "benchmarks/evidence/2026-12-28-cloud-deberta-v3-base-semantic-negative/Potbot-cloud-DeBERTa-v3-base-semantic-negative-120-cases.zip",
+      "sha256": "d5bb52f522bc08354a8440598682ba962858d1871b603862c76490192721648e"
+    },
+    "minilm2": {
+      "path": "benchmarks/evidence/2026-12-28-cloud-minilm2-semantic-negative/Potbot-cloud-MiniLM2-semantic-negative-120-cases.zip",
+      "sha256": "4283f9f94b167b2ccc46b29038b4c1d4b576bf3ecd91c39019ca33f102a679d5"
+    },
+    "modernbert": {
+      "path": "benchmarks/evidence/2026-12-28-dragon-modernbert-base-nli-bidirectional-semantic-advisory/evidence.zip",
+      "sha256": "12967fbe1aea8cdc946beb2f6fc83ad523997a7460baeeddcdee931fad174523"
+    }
+  },
+  "source_commit": "da3e6d4cda5ca84d7f4ad5c99bd61be78eec825d"
+}

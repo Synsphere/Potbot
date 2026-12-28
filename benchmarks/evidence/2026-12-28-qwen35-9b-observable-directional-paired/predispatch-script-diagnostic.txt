@@ -1,0 +1,1 @@
+Initial controller generation had a quoting syntax error; compile failed before any freeze/load/dispatch. Corrected before actual immutable plan. No replay or additional load.

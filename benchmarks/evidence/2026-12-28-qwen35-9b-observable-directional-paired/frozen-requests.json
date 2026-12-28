@@ -1,0 +1,1172 @@
+[
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The tourist photographed a peer.\nB: The tourist photographed a pier.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-9-1",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "58c81c4ea4d43327bc5ae5736be4b0a10f7031e693de3045bb1685efc8a8c23d",
+    "request_sha256": "52230f3e11da3104ba9367fdc0660168a792d11501ea6871ef4cd0bdbb48e068"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The tourist photographed a peer.\nB: The tourist photographed a pier.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-9-1",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "fc037277452f916d7abbaf5478c8090aa602fe4566d0a92bfb12ea8d4fdafd50",
+    "request_sha256": "47bfd9324fc219a1d6ffb02251d0fdf2973b37823acd61f126e5872431b4a92a"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The number is positive.\nB: The number is negative.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-8-0",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "8dcfd181daadd215e47f246e419dc2c29fb3888b67b1b0410c55afb252a31192",
+    "request_sha256": "73a72a766793661648d50d09caca9504d12eeb263c552f651649f4e310b855fb"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The number is positive.\nB: The number is negative.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-8-0",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "f894d6de0f8a93619e4059a33ff55b1926901d31e7af15c8453cea80e2b78e9e",
+    "request_sha256": "7debf21a222e9b0a4d456fc2674e650e0d8035e84012a62ddf4ebc8eb3722f4f"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The driver parked a vehicle.\nB: The driver parked a minibus.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-6-1",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "0351e59864cfbc732775463d49451a4a5f9eafe071cfdacc40072b987d66b7ad",
+    "request_sha256": "9e18a1eb6ef2418019fb77ad7d8fbf5905953b3938b8b5ea7de038579bccfa07"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The driver parked a vehicle.\nB: The driver parked a minibus.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-6-1",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "c431ef383f13da1c753306e2b0a4909a5b6947855b21136f9746530d58c3f34f",
+    "request_sha256": "4852722278c930efcebd82ca50d36cc6c41bdefcc6831c1c079811428d546342"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The tourist photographed a pier.\nB: The tourist photographed a peer.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-9-0",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "d6770f9c3a393c50b1d3b0507f53602b960909eb1f98238018205f9e5a9d2bce",
+    "request_sha256": "cd8bd4e9f2ce51cb15abd8a2289ff94d4656a7d4b8d943addffb6fb1ae1c8063"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The tourist photographed a pier.\nB: The tourist photographed a peer.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-9-0",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "5e30b53c40a86e8008c3d02c0ccc56c55de5c3feacd6c23916744a0a505ee3f9",
+    "request_sha256": "7faebb066abf1efa3f510eccaeffa81fcb182f0d8b39c89ea9a1603fea239bce"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The number is negative.\nB: The number is positive.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-8-1",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "f15848768551db32f43313b165e1b6d4ed4ad6c30d3ce9475f015f159cf67267",
+    "request_sha256": "ef9288573c4780e1f146d1ed948725c7b6aefbb1afc060dafd338f4ef07c1ad9"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The number is negative.\nB: The number is positive.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-8-1",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "0be3dc658750a8695195c7aa69dc0d97cd2b491a10ac62921bd46579590fd56c",
+    "request_sha256": "45f12de6721b022b01aee73366d766516e5196637168f4b709b20bc684c4db85"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The archivist hid the document.\nB: The archivist concealed the document.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-5-1",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "8e6041f96c4684b5cf695778c5e07800b153803c01cba4cee4205a185fa5ff9e",
+    "request_sha256": "ef4acfe81422cb2a331ab6531653ad1281ff7e6e9db17408241df05b521bfaa7"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The archivist hid the document.\nB: The archivist concealed the document.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-5-1",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "98f4c00b2d8c56210a467b9f24e15c6519784245ba4b65640b7f4dac8ea88126",
+    "request_sha256": "307ff5fa6b6d062c6ab7f66d1c7ed7965c4c15128d5188b89457b06f67870388"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The witness whispered during the meeting.\nB: The witness spoke during the meeting.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-7-1",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "6d7c914bb965903702d8a30dca15abdb9af3960d8c0a9b3f5aa238d4808d0416",
+    "request_sha256": "7c44dd49898e4d57ace2f8ad2619b970353e9a4d59e1c3bbbbbc166c6d072103"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The witness whispered during the meeting.\nB: The witness spoke during the meeting.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-7-1",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "c1b01217a10c97304301c794e5e620e7e83dc87aded5c36db77a762c54492479",
+    "request_sha256": "e2070dd29ca7c211bc3a7f02247e74f4cb88955c19e4da2f19bd642d0c94b077"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The driver parked a minibus.\nB: The driver parked a vehicle.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-6-0",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "101cb635e2ba46383d2c320b22acdc1a0e4b356b715f7c67d917183b1eb3f689",
+    "request_sha256": "56384d4d4e2b1d2236df5226a33406f9000ae032a327b538a29e91734d33b1a4"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The driver parked a minibus.\nB: The driver parked a vehicle.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-6-0",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "a798797d1f8c5f47893786625fbc1a6f596b523775a8b0554766433eb4feaf49",
+    "request_sha256": "40c93868909594b806bd117629792b75fe3ed7291f9a387bbfe3b709b6d5633d"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The archivist concealed the document.\nB: The archivist hid the document.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-5-0",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "3e04e0b49b9a22b1422451e5b8d7e7e1538938336dc4c7e46eb845846efaadb4",
+    "request_sha256": "d4afecdd3081a32da8186c5ec2a9a4e1924d925b72d60391202b13c2b573bf08"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The archivist concealed the document.\nB: The archivist hid the document.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-5-0",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "e467108f66b686272bc353c285e5e2a486f09f3ce66ca02bf836a19046893aed",
+    "request_sha256": "5e4746937499bf9c204b19345cae7560e7771371b792bd2e2cfa3314a1ab8baf"
+  },
+  {
+    "arm": "observable",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.\nBefore answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with exactly three string fields forward, reverse, compatible; each must be yes, no, or uncertain.\nA: The witness spoke during the meeting.\nB: The witness whispered during the meeting.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "compatible": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "forward": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              },
+              "reverse": {
+                "enum": [
+                  "yes",
+                  "no",
+                  "uncertain"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "forward",
+              "reverse",
+              "compatible"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-7-0",
+    "config_sha256": "bc5ec0c9b07fe9aa3b9523903b8888e5cc776589b54873cc1328bf7337dc155f",
+    "packet_sha256": "620960353d1b28ae6ac41e4d43f7769a82ebe29ee90628879a87f57096586bfe",
+    "request_sha256": "2fe07581e4b389fa95777b0d1487867f71f99eba792f5c65b34445c9b49d57c2"
+  },
+  {
+    "arm": "original",
+    "body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 96,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The witness spoke during the meeting.\nB: The witness whispered during the meeting.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_semantic_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "case_id": "lex-standard-7-0",
+    "config_sha256": "42a749bc5a71678e4448c66fac7e89ab1108bc8aa4daa3f90b68c65f61c5801a",
+    "packet_sha256": "a8c5ad21f88a3d3d87ac6f9359c456ea92719442ff7f199c96523d39570423db",
+    "request_sha256": "273b5735c695b494f1ae7db900a92ea3df46c545b82e14270f69b7233eba2511"
+  }
+]

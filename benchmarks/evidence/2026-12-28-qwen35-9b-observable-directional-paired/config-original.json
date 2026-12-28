@@ -1,0 +1,28 @@
+{
+  "adapter": null,
+  "arm": "original",
+  "mapping": null,
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "relation": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "relation"
+    ],
+    "type": "object"
+  },
+  "shared": {
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_tokens": 96,
+    "model": "qwen3.5:9b-q4_K_M",
+    "seed": 839,
+    "stream": false,
+    "temperature": 0
+  }
+}

@@ -1,0 +1,3 @@
+# 9B paired observable directional adapter
+
+Actual one-owned residency, explicit16/33 CUDA, two immutable configs and 10 never-previously-attempted extended cases per arm (20 terminal). Original8/10, observable7/10; one repair, two regressions, 6 both correct and 1 both wrong. Median3180ms original,4492ms observable. Strict wrapper yes/no/uncertain fields and deterministic mapping, no answer injection. No missing requests, no new qualification. Temporary guard consumed and owned process unloaded. Five pairs original-first, five observable-first; order grouped by arm despite randomized case order. Advisory only.

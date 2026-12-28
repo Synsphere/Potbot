@@ -1,0 +1,28 @@
+{
+  "advisory_only": true,
+  "correct_to_wrong": 2,
+  "owned_server_unloaded": true,
+  "paired": 10,
+  "qualified": false,
+  "remaining": 0,
+  "stop": null,
+  "summaries": {
+    "observable": {
+      "median_ms": 4492.0,
+      "outcomes": {
+        "correct": 7,
+        "meaning_changed": 3
+      },
+      "terminal": 10
+    },
+    "original": {
+      "median_ms": 3180.0,
+      "outcomes": {
+        "correct": 8,
+        "meaning_changed": 2
+      },
+      "terminal": 10
+    }
+  },
+  "wrong_to_correct": 1
+}

@@ -1,0 +1,59 @@
+{
+  "adapter": "Before answering, evaluate whether A entails B and whether B entails A independently. Preserve who did what to whom, relation direction, narrower versus broader sense, quantities, negation and modality. A narrower sense may entail a broader sense without the inverse. Independently evaluate whether the two statements can both be true in the same situation. Use uncertain when a judgment cannot be made. Return only the requested JSON object, without prose.",
+  "arm": "observable",
+  "mapping": {
+    "any_positive_entailment_and_incompatible": "invalid_format",
+    "forward=no,reverse=no,compatible=no": "contradiction",
+    "forward=no,reverse=no,compatible=yes": "neither",
+    "forward=no,reverse=yes,compatible=yes": "reverse_only",
+    "forward=yes,reverse=no,compatible=yes": "forward_only",
+    "forward=yes,reverse=yes,compatible=yes": "equivalent",
+    "uncertain_in_any_field": "uncertain"
+  },
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "compatible": {
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ],
+        "type": "string"
+      },
+      "forward": {
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ],
+        "type": "string"
+      },
+      "reverse": {
+        "enum": [
+          "yes",
+          "no",
+          "uncertain"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "forward",
+      "reverse",
+      "compatible"
+    ],
+    "type": "object"
+  },
+  "shared": {
+    "cache_prompt": false,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_tokens": 96,
+    "model": "qwen3.5:9b-q4_K_M",
+    "seed": 839,
+    "stream": false,
+    "temperature": 0
+  }
+}
