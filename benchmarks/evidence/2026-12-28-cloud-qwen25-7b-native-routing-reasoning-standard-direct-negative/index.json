@@ -1,0 +1,236 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "869500e88bfa3be372020f2445057858821bbfff3f9fc1e204eb76bf025311ee",
+  "errors": [
+    {
+      "expected": 30,
+      "finish": "stop",
+      "id": "reasoning-routing-standard-0564",
+      "prompt": "Pack 117 items into boxes of capacity 4. What is the minimum number of boxes?\nReturn only the decimal integer, without explanation.",
+      "raw": "29"
+    },
+    {
+      "expected": 3,
+      "finish": "stop",
+      "id": "reasoning-routing-standard-0565",
+      "prompt": "You have 117 tickets, receive 10, then give away as many full sets of 4 as possible. How many remain?\nReturn only the decimal integer, without explanation.",
+      "raw": "12"
+    },
+    {
+      "expected": 10,
+      "finish": "stop",
+      "id": "reasoning-routing-standard-0566",
+      "prompt": "What is the middle number when ordering 117, 4, 10 from low to high?\nReturn only the decimal integer, without explanation.",
+      "raw": "4"
+    },
+    {
+      "expected": 4,
+      "finish": "stop",
+      "id": "reasoning-routing-standard-0569",
+      "prompt": "You have 11 tickets, receive 4, then give away as many full sets of 11 as possible. How many remain?\nReturn only the decimal integer, without explanation.",
+      "raw": "5"
+    },
+    {
+      "expected": 11,
+      "finish": "stop",
+      "id": "reasoning-routing-standard-0570",
+      "prompt": "What is the middle number when ordering 11, 11, 4 from low to high?\nReturn only the decimal integer, without explanation.",
+      "raw": "4"
+    },
+    {
+      "expected": 4,
+      "finish": "stop",
+      "id": "reasoning-routing-standard-0573",
+      "prompt": "You have 54 tickets, receive 15, then give away as many full sets of 5 as possible. How many remain?\nReturn only the decimal integer, without explanation.",
+      "raw": "6"
+    }
+  ],
+  "plan": {
+    "benchmark_role": "reasoning routing",
+    "checkpoint_bytes": 4431390848,
+    "checkpoint_manifest_sha256": "9faa4feb8e66fe249fcf0c011142b5029f92f5d86142e23e8f30a929787c515f",
+    "checkpoint_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+    "checkpoint_shards": [
+      {
+        "bytes": 3983228352,
+        "filename": "qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2"
+      },
+      {
+        "bytes": 448162496,
+        "filename": "qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+        "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+      }
+    ],
+    "cold_min_ram_gib": 8,
+    "context_size": 1024,
+    "difficulty": "standard",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 64,
+    "min_ram_gib": 1.5,
+    "model_repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "model_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "native_wire": "Jinja ChatML native nonthinking; syntax-only integer GBNF or shape-only JSON schema; actual strict raw-v1 grading",
+    "paired_diagnostic": "same fixed source standard case contents and prompts as previous 4B/8B profiles; different official model and direct profile, separate receipts no pooling or same-run replay",
+    "profile": "raw-v1",
+    "qualification_gate": "110 terminal, >=109 exact and Wilson>=.95, stop after two failures",
+    "reasoning_budget": 0,
+    "request_timeout_s": 60,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_gate": "12/12 exact raw-v1 direct outputs",
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "aae89d87c21efbe9cdbaf8d811a75868a9ad4391959ee5b17a8c408f66dee5b5",
+        "identity": "9cd2262dcd780e933398e46d5a9ec743119a13b4138505ec0c5d02e9a3ebde39",
+        "plan_file_sha256": "a626dc13dd03d32eb99534e4a4027a8034885184c8d805c2714e92002aea3b46"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "57207710c912150149ab9cf3310037edd8c7f81b7d26b429c85becefb5f28033",
+        "identity": "c5237ee84369da901900d9a91e96295b74fc90f6ca74d24c6884acd99f1ee894",
+        "plan_file_sha256": "d71d7676f70e443ef0ce1ad0798c9ad1cc665b7a397b4392fc496d7eec608034"
+      }
+    },
+    "syntax_only_contracts": {
+      "integer": "root ::= \"0\" | [1-9] [0-9]? [0-9]?",
+      "object": "AnswerContract schema names/types only, no reference values"
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen25-7b-raw-direct-standard-64",
+      "max_output_tokens": 64,
+      "model": "qwen2.5:7b",
+      "provider": null,
+      "revision": "sha256:09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+      "roles": [
+        "hypothesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "24b5f8b85f7c4e8fb1d63718f23e31eb8d60a3e2619843256d7c77fc1c94154d",
+  "qualification": false,
+  "regrade": {
+    "qualification": {
+      "count": 110,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 110
+    },
+    "qualification_pass": false,
+    "screen": {
+      "correct": 6,
+      "count": 12,
+      "dispatched": 12,
+      "length": 0,
+      "lower_bound": 0.2537815976337061,
+      "median_seconds": 0.645303501500166,
+      "rows": [
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0564",
+          "latency_s": 1.0156352389994936,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0565",
+          "latency_s": 0.6768431660002534,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0566",
+          "latency_s": 0.5255573559998084,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0567",
+          "latency_s": 1.086649746999683,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0568",
+          "latency_s": 0.5278875079993668,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0569",
+          "latency_s": 0.5937904450001952,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0570",
+          "latency_s": 0.4692850510000426,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0571",
+          "latency_s": 1.0012174920002508,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0572",
+          "latency_s": 0.6137638370000786,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0573",
+          "latency_s": 0.7969562569996924,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0574",
+          "latency_s": 0.5256363560001773,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0575",
+          "latency_s": 1.0946041979996153,
+          "reasoning_chars": 0
+        }
+      ],
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}

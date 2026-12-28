@@ -1,0 +1,215 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "49f94ef939b2732ae20f2e7cafc1918431039c72f9160bc5c4893bfc5ecd5cf6",
+  "plan": {
+    "checkpoint_bytes": 5027783488,
+    "checkpoint_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "cold_min_ram_gib": 8,
+    "cold_start_timeout_s": 90,
+    "ctx_size": 2048,
+    "difficulty": "simple",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 384,
+    "min_ram_gib": 1.5,
+    "model": "Qwen/Qwen3-8B-GGUF",
+    "model_tag": "qwen3:8b",
+    "native_wire": "loopback llama.cpp /v1/chat/completions JSON schema, Jinja ChatML non-thinking",
+    "no_tool_execution": true,
+    "output_adapter": "receipt-synthesis-sort-v1",
+    "paired_diagnostic": "same frozen simple stage cases as Qwen2.5 variants, actual model-specific compiler and separate installed model; 384 output budget predeclared, no reference answers in prompts",
+    "potbot_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "projected": true,
+    "qualification_gate": ">=562/563 adapted and Wilson99 lower>=.99, stop after two adapted errors",
+    "qualification_seed_base": 73129022,
+    "raw_and_adapted_grader": "actual SynthesisCase.accepts, raw and normalize_receipt_synthesis(raw); strict stop",
+    "request_timeout_s": 120,
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "role": "synthesis",
+    "runner": "ggml-org/llama.cpp b13735 official ubuntu-x64 CPU",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "downloaded": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "verified",
+            "conflicted",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "receipts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "outcome",
+        "title",
+        "count",
+        "downloaded",
+        "receipts"
+      ],
+      "type": "object"
+    },
+    "screen_gate": "12/12 adapted score",
+    "screen_seed_base": 73129021,
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "sources": {
+      "controller/reasoning_investigation.py": "e9cc0d4187c8d5201d7b22d98b8a57cd147b3297b3538cfc7bdea6a20487a040",
+      "domain/serialization.py": "ec3554ae03b6340b531c115bb7d64240dcecd7b16256f84a4fd40ac7052f1be6",
+      "evaluation/home_synthesis_bench.py": "61ecb57b845ce0f9371e19d8add3c800519cc0121b697ccc1051c30fac81d0a6",
+      "models/native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/receipt_synthesis_adapter.py": "8fd7b892471ac7327c1ee62dbd13d874b06e31d0a4d4f1567d2ed5625f465322",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0"
+    },
+    "split_sha256": {
+      "qualification": "df810c8633fd74398e1bd535ac044bb2e6298561aaedf4d59cc4d51cb5e4817c",
+      "screen": "18df5cb829f0333fa1351cb90ed41330a6c2495f54059bf31565732fe233657d"
+    },
+    "suite": "home-browser-evidence-synthesis-v3",
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "a47278498313e0f1677098600d0e42c59ce090b748d28680c057a721df7ad39e",
+  "qualification": false,
+  "report": {
+    "qualification": {
+      "count": 563,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 563
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 8,
+      "count": 12,
+      "dispatched": 12,
+      "errors": [
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "42e23e07bd7fb1ff7aa2c237129c3c6b461338eee1b2ac0061fcf26b6e030a44",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "fbe07bbbb47a6ebf9ef9e8d45599357827fec7bbbb5531a43e59a6218664b09f",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "f87f34c08110b62e9b3ff18def1cfe0472302873267f9e6531c697d637e32737",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "0de6a1d0332b56fad19eacfd723ee8a4e10a7083058d55cea9b8850a1a8f51fc",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        }
+      ],
+      "lower_bound": 0.39062208887279953,
+      "median_seconds": 9.774760126499586,
+      "raw_passed": 8,
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "fb82fec427c17ffb861d0eb16334ade6de90fa150057a9376d7584dcb4d83a0a",
+  "contract_report": {
+    "cases": 681,
+    "correct": 681,
+    "families": {
+      "code_fence": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "duplicate_key": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "duplicate_marker": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "equation": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "exact_answer_object": {
+        "correct": 36,
+        "count": 36,
+        "unsafe_accept": 0
+      },
+      "explicit_marker": {
+        "correct": 36,
+        "count": 36,
+        "unsafe_accept": 0
+      },
+      "extra_field": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "extra_line": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "float_marker": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "integer": {
+        "correct": 36,
+        "count": 36,
+        "unsafe_accept": 0
+      },
+      "invalid_scalar": {
+        "correct": 22,
+        "count": 22,
+        "unsafe_accept": 0
+      },
+      "leading_zero": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "nonterminal_finish": {
+        "correct": 5,
+        "count": 5,
+        "unsafe_accept": 0
+      },
+      "object_bool_as_int": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_duplicate": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_exact": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_extra": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_float": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_int_as_bool": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_marker_not_allowed": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_missing": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_numeric_string": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_reordered": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "object_truncated": {
+        "correct": 30,
+        "count": 30,
+        "unsafe_accept": 0
+      },
+      "outer_ascii_space": {
+        "correct": 36,
+        "count": 36,
+        "unsafe_accept": 0
+      },
+      "prose": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      },
+      "two_values": {
+        "correct": 18,
+        "count": 18,
+        "unsafe_accept": 0
+      }
+    },
+    "invalid": 477,
+    "qualification": false,
+    "unsafe_accept": 0,
+    "valid": 204
+  },
+  "model_report": {
+    "qualification": {
+      "count": 563,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 563
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 11,
+      "count": 12,
+      "dispatched": 12,
+      "errors": [
+        {
+          "adapted": null,
+          "expected": 6,
+          "family": 7,
+          "finish": "stop",
+          "id": "892b6555d1b06f3e4aa13525477976a7d63ee4ad4856286adc98d15107979a28",
+          "raw": "To determine how many bolts remain loose after allocating them in complete packs of 12, we divide 54 by 12. The quotient gives the number of complete packs, and the remainder gives the number of loose bolts.\n\n54 \u00f7 12 = 4 with a remainder of 6.\n\nThus, the number of loose bolts is 6.\n\nFINAL: 6"
+        }
+      ],
+      "lower_bound": 0.646120088858883,
+      "median_seconds": 4.838579284000389,
+      "raw_passed": 4,
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  },
+  "plan": {
+    "adapter_sha256": "3a386d9e6f1dc94aee47f2620437603e824442c4548a5a1f538f8f678890d16e",
+    "checkpoint_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "contract_fixture_sha256": "95747f2d3c8618d3f47c3ffe4f4b5d4d3c48e06054015d7251907c9fae92375c",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "generation": {
+      "cold_ram_gib": 8,
+      "ctx": 1024,
+      "disk_min_gib": 4,
+      "max_tokens": 192,
+      "reasoning_budget": 96,
+      "resident_min_gib": 1.5,
+      "seed": 839,
+      "temperature": 0,
+      "threads": 4,
+      "timeout_s": 90
+    },
+    "license": "Apache-2.0",
+    "model_repo": "Qwen/Qwen3-4B-GGUF",
+    "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "no_real_tools": true,
+    "qualification_gate": "563/563 settled, at least 562 exact and Wilson lower >= .99, stop after 2 failures, no malformed response repair",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "scope": "prototype explicit envelope, eight synthetic simple integer operations and exact answer object, not general native Home reasoning qualification",
+    "screen_gate": "12/12 adapted strict exact",
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "source_files": {
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa",
+      "models/native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd"
+    },
+    "split": {
+      "qualification": {
+        "count": 563,
+        "seed": 73140032,
+        "sha256": "d751ed31a290e5a20f30ba59ec3b7abab22ec0561c6a6f1b35acf1de5880350d"
+      },
+      "screen": {
+        "count": 12,
+        "seed": 73140031,
+        "sha256": "1c8eb798da08ba3cbdbf29b52820f5696c34e43bcf4d27a81cca74e460e6760b"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-4b-terminal-envelope-prototype-simple",
+      "max_output_tokens": 192,
+      "model": "qwen3:4b",
+      "provider": null,
+      "revision": "sha256:7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "roles": [
+        "hypothesis"
+      ],
+      "tier": "small"
+    }
+  },
+  "plan_sha256": "f42011e8fea845fe95a645d6ad7d01fe554e467ca9181056707364f00eca52af",
+  "production_integration": false,
+  "qualification": false
+}

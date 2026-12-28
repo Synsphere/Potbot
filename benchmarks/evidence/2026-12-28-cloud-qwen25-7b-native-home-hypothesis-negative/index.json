@@ -1,0 +1,59 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "8891dc1b331cc8d82fd8575788a37c230ee86b2e17a39d91f900b6812ee16bc9",
+  "plan": {
+    "checkpoint_bytes": 4431390848,
+    "checkpoint_manifest_sha256": "9faa4feb8e66fe249fcf0c011142b5029f92f5d86142e23e8f30a929787c515f",
+    "checkpoint_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+    "checkpoint_shards": [
+      {
+        "bytes": 3983228352,
+        "filename": "qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2"
+      },
+      {
+        "bytes": 448162496,
+        "filename": "qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+        "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+      }
+    ],
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "frozen_sha256": "ad2c38c29534eea1768e9e34a576199e4b644447dcf45ad901d86853277c8fbe",
+    "gate": "12/12 native contract and grounded; diagnostic only, not a qualification difficulty cell",
+    "generation": {
+      "cold_min_ram_gib": 8,
+      "ctx_size": 4096,
+      "max_tokens": 384,
+      "min_ram_gib": 1.5,
+      "native_json_schema": true,
+      "reasoning": "off",
+      "request_timeout_s": 120,
+      "seed": 839,
+      "temperature": 0,
+      "threads": 4
+    },
+    "license": "Apache-2.0",
+    "model": "qwen2.5:7b",
+    "model_repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "model_revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "prepared": false,
+    "role": "hypothesis_generator",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "scope": "fresh unprepared actual native Home hypothesis screen, no difficulty qualification or live grant",
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "source_sha256": "191e151d4137c822eb3bdd25a802df7d4e5ebeacb78fde7667bddb1316f543b8",
+    "stage_seed": 73129112
+  },
+  "plan_sha256": "5743be9ce188ae1d376f4d90db83dd57c2c8c9720f6346b5de2c2813211fed6a",
+  "qualification": false,
+  "regrade": {
+    "actual_tool_dispatch": 0,
+    "contract": 12,
+    "grounded": 0,
+    "median_s": 7.090045545499834,
+    "qualification": false,
+    "terminal": 12,
+    "unneeded_question_cases": 12
+  }
+}
