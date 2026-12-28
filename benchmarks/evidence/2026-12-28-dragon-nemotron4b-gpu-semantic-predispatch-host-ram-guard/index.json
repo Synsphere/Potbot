@@ -1,0 +1,147 @@
+{
+  "advisory_only": true,
+  "archive_bytes": 18638,
+  "archive_sha256": "83521edacb5721f51ffbcd2274d4243ccd4de0cd3a427d0fe1f3527f709d4b0f",
+  "plan": {
+    "advisory_only": true,
+    "argv": [
+      "C:\\Users\\Kieran\\AppData\\Local\\potbot\\qualification-20261221-free\\llamacpp-b12977-cuda124-portable\\runtime\\llama-server.exe",
+      "-m",
+      "C:\\Users\\Kieran\\AppData\\Local\\potbot\\qualification-20261221-free\\run274-promising-small-gpu-models\\ollama-models\\blobs\\sha256-527db2cf6c705d8fabb95693d038d9c06b4a2b0b8b0a4bbdbd01212d37242970",
+      "--alias",
+      "nemotron-3-nano:4b-q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "11457",
+      "--device",
+      "CUDA0",
+      "-ngl",
+      "999",
+      "--fit",
+      "off",
+      "-lv",
+      "4",
+      "--offline",
+      "--no-webui",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-c",
+      "2048",
+      "-np",
+      "1",
+      "--jinja",
+      "--reasoning",
+      "off"
+    ],
+    "artifact_sha256_verified_preflight": "527db2cf6c705d8fabb95693d038d9c06b4a2b0b8b0a4bbdbd01212d37242970",
+    "bank_sha256": null,
+    "cold_and_resident_guard_gib": 12,
+    "cold_vram_mib": 4800,
+    "context": 2048,
+    "device": "CUDA0",
+    "disk_guard_c_gib": 10,
+    "disk_guard_z_gib": 0.3,
+    "fit": false,
+    "gpu_layers": 999,
+    "manifest_sha256": "0392850e6e1e7c062c9c5b8defba7640b60b6162a0a09f8b2a06df5923e07986",
+    "max_tokens": 96,
+    "registry_manifest_sha256": "6cc467f054393a55e98a74098abde0c762ffb6d1d8cd64becf30458f38886197",
+    "resident_vram_mib": 1500,
+    "runner_binary": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+    "runner_impl": "fd7c81480923c46db32404818229bf215fb0d98f3e074f9fa7c767d49d896cb4",
+    "runtime_receipt": "93248f36c7ce5bb128b670ccc974853a03f408e73bba73babcd2a78725f573da",
+    "scope": "direct pinned CUDA llama.cpp lexical advisory, not native Ollama profile",
+    "screen_only": true,
+    "seed": 839,
+    "source_commit": "896b72158b8fc2a73dc61cd563d7aca44ca25e06",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/lexical_confusion_probes.py": "b338c2eb99d14feb76e209ba8eb9d0bf36bc69a4dd76659c0b78e12da8f2c4ac",
+      "evaluation/paraphrase_benchmark.py": "9c37a056e7de0593e3f418719509b0ab09fc6d7cc72ada4b47398abca60878df",
+      "evaluation/paraphrase_probes.py": "713390c615eaa94d73f4aea39539e380f0c8a39fe1647086011055cc166fe121",
+      "evaluation/semantic_probes.py": "9dffc38cba3b2bbf44e7a79e94f8f516a682c1e0dc4a0239c5fa517b4c25ce47",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "extended": {
+        "count": 10,
+        "sha256": "beb13a72bd1c5b09cb17d43717e63f743c5cd82ee47925b2dfa6352df13881d4"
+      },
+      "screen": {
+        "count": 10,
+        "sha256": "d0883a6e10ce99915c623641f4816fafb80557648290cc39edee8ac6c1030640"
+      }
+    },
+    "suite": "potbot-contextual-lexical-v1",
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:11457/v1",
+      "id": "dragon-nemotron4b-gpu-lexical-standard",
+      "max_output_tokens": 96,
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "provider": null,
+      "revision": "sha256:527db2cf6c705d8fabb95693d038d9c06b4a2b0b8b0a4bbdbd01212d37242970",
+      "roles": [
+        "synthesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 2,
+    "unit": "clause"
+  },
+  "predispatch_stop": {
+    "C_free_bytes": 33100410880,
+    "Z_free_bytes": 1504399360,
+    "actual_cuda_residency": {
+      "all_layers_cuda": true,
+      "baseline": {
+        "free_mib": 4838.0,
+        "temp": 41.73,
+        "used_mib": 3112.0,
+        "util": 8.0
+      },
+      "gpu_log_lines": [
+        "0.00.275.136 I cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 4060 Ti (8187 MiB, 7075 MiB free)",
+        "0.00.327.931 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Ti) (0000:01:00.0) - 7075 MiB free",
+        "0.00.755.037 I load_tensors: offloaded 43/43 layers to GPU",
+        "0.00.755.042 I load_tensors:   CPU_Mapped model buffer size =   269.50 MiB",
+        "0.00.755.043 I load_tensors:        CUDA0 model buffer size =  2428.65 MiB",
+        "0.03.377.363 I llama_context:  CUDA_Host  output buffer size =     0.50 MiB",
+        "0.03.379.340 I llama_kv_cache:      CUDA0 KV buffer size =    32.00 MiB",
+        "0.03.382.138 I llama_memory_recurrent:      CUDA0 RS buffer size =    81.09 MiB",
+        "0.03.390.900 I sched_reserve:      CUDA0 compute buffer size =   113.81 MiB",
+        "0.03.390.906 I sched_reserve:  CUDA_Host compute buffer size =    26.52 MiB"
+      ],
+      "offloaded_layers": [
+        [
+          "43",
+          "43"
+        ]
+      ],
+      "resident": {
+        "free_mib": 2055.0,
+        "temp": 43.58,
+        "used_mib": 5895.0,
+        "util": 2.0
+      }
+    },
+    "advisory_only": true,
+    "dispatched": 0,
+    "extended_untouched": 10,
+    "guard": "resident_host_ram_below_12_GiB",
+    "minimum_ram_bytes": 12884901888,
+    "owned_server_unloaded": true,
+    "qualified": false,
+    "ram_bytes": 11560148992,
+    "screen_untouched": 10,
+    "terminal": 0,
+    "utc_epoch": 1798429753.7131338
+  },
+  "qualified": false
+}

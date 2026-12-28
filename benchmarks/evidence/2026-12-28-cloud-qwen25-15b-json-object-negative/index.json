@@ -1,0 +1,273 @@
+{
+  "schema": "potbot-cloud-qwen25-15b-json-object-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-cloud-Qwen2.5-1.5B-json-object-negative-39-cases-reviewed.zip",
+  "archive_sha256": "826bf536a399d1a10136ddcabe10b4ef23516636dbaa06e569b674897b7e0751",
+  "source_main_at_absence_check": "896b72158b8fc2a73dc61cd563d7aca44ca25e06",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "scored_screen": 39,
+  "extended_scored": 0,
+  "results": {
+    "profile": {
+      "model_repo": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "artifact": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "artifact_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "license": "Apache-2.0",
+      "runner_repo": "https://github.com/ggml-org/llama.cpp",
+      "runner_tag": "b11600",
+      "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+      "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+      "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+      "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+      "source_repo": "https://github.com/Synsphere/Potbot",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+      "args": [
+        "/workspace/scratch/e39a03e8d077/potbot-cloud-qwen25-15b/runtime/llama-b11600/llama-server",
+        "-m",
+        "/workspace/scratch/e39a03e8d077/potbot-cloud-qwen25-15b/model/model.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18983",
+        "--no-webui",
+        "--no-ui-mcp-proxy",
+        "-ngl",
+        "0",
+        "-t",
+        "2",
+        "-tb",
+        "2",
+        "-np",
+        "1",
+        "-c",
+        "2048"
+      ],
+      "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1228,
+        "max_tokens": 128,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "suite": "paraphrase",
+      "tier": "simple",
+      "split": "screen",
+      "scope": "JSON object constrained public synthetic development screen; no schema or answer enum, unchanged prompt, strict source grader; novel generation needs independent blind review; no qualification."
+    },
+    "scope": "Ordinary authored development screens + standalone novel-only independent assistant reviewers, not full formal V4 calibrated packet or human recall; no qualification.",
+    "raw_scores": {
+      "narrative-simple-screen": {
+        "planned": 3,
+        "receipts": 3,
+        "outcomes": {
+          "correct": 1,
+          "invalid_format": 1,
+          "meaning_changed": 1
+        },
+        "finish_reasons": {
+          "stop": 3
+        },
+        "evidence_sha256": "9df415e20506581d134a8be2888e48196afbf67903ac56739f6e330923768ce9"
+      },
+      "paraphrase-simple-screen": {
+        "planned": 12,
+        "receipts": 12,
+        "outcomes": {
+          "correct": 10,
+          "needs_review": 2
+        },
+        "finish_reasons": {
+          "stop": 12
+        },
+        "evidence_sha256": "cbaef9bc9e0a8b7c5c329ac4ed03536a039093b53ae3bcd4aa9db5d55d945c7f"
+      },
+      "paraphrase-standard-screen": {
+        "planned": 12,
+        "receipts": 12,
+        "outcomes": {
+          "needs_review": 3,
+          "correct": 7,
+          "meaning_changed": 2
+        },
+        "finish_reasons": {
+          "stop": 12
+        },
+        "evidence_sha256": "087663af48d364a728d77a824ca1319902758d256fe3a8dd246d5a7242598caa"
+      },
+      "paraphrase-complex-screen": {
+        "planned": 12,
+        "receipts": 12,
+        "outcomes": {
+          "needs_review": 6,
+          "correct": 4,
+          "meaning_changed": 2
+        },
+        "finish_reasons": {
+          "stop": 12
+        },
+        "evidence_sha256": "24cbdbaa4fa1e9ceecd6d04f5ad9cbd01891cbcb4c484150fd48562414360427"
+      }
+    },
+    "blind_review": {
+      "simple": {
+        "packet_canonical_sha256": "8bdf44983f5a7d92c2f4a84f4d56c68fd2e5a92ac91edba37d1f5ff4cdb50237",
+        "reconciled": [
+          {
+            "review_id": "9d998974e74362f5ca801b529194341e91a9adc298c52c65481ef68ec43602d8",
+            "case_id": "simple-02-gen",
+            "reviewer_a": "equivalent",
+            "reviewer_c": "reverse_only",
+            "fluent_both": true,
+            "result": "unresolved"
+          },
+          {
+            "review_id": "c2027d38096da498738770e00c67d4bf0c8973f13f7e4a28ab5e8a1b46b1098c",
+            "case_id": "simple-05-gen",
+            "reviewer_a": "equivalent",
+            "reviewer_c": "reverse_only",
+            "fluent_both": true,
+            "result": "unresolved"
+          }
+        ]
+      },
+      "standard": {
+        "packet_canonical_sha256": "4b924afb4189bea8fe41c6ffb569be8b3a5164bb08dc1fc716b117e23ed15e12",
+        "reconciled": [
+          {
+            "review_id": "3e33d66a5058e8da6b4d3da06c05341859cb56d3682ae91a8679f74236276f41",
+            "case_id": "standard-05-gen",
+            "reviewer_a": "uncertain",
+            "reviewer_c": "uncertain",
+            "fluent_both": true,
+            "result": "unresolved"
+          },
+          {
+            "review_id": "41b53b353b6017bae6e8b37cc3a8627f54395dc21fe5b5372d4386f593cf123c",
+            "case_id": "standard-02-gen",
+            "reviewer_a": "uncertain",
+            "reviewer_c": "uncertain",
+            "fluent_both": true,
+            "result": "unresolved"
+          },
+          {
+            "review_id": "8e95f297fd46cabef69bf9340e20b7229e62233243343b48997ecac3c977716c",
+            "case_id": "standard-00-gen",
+            "reviewer_a": "equivalent",
+            "reviewer_c": "equivalent",
+            "fluent_both": true,
+            "result": "accepted"
+          }
+        ]
+      },
+      "complex": {
+        "packet_canonical_sha256": "c68bf62e5187233e91be5718da2b36073a52722cc3ad9ef7544a8efad7e4311e",
+        "reconciled": [
+          {
+            "review_id": "199998a25f62dc8b350d6fc44711c6d9a460ff3f2641962b4981d24f9ff85d4e",
+            "case_id": "complex-01-gen",
+            "reviewer_a": "reverse_only",
+            "reviewer_c": "reverse_only",
+            "fluent_both": true,
+            "result": "agreed_non_equivalent"
+          },
+          {
+            "review_id": "47e17e55dbaa1beb8b10c9828e49dd0fc9f43896651b0d758e2b2613009f5b8a",
+            "case_id": "complex-04-gen",
+            "reviewer_a": "equivalent",
+            "reviewer_c": "uncertain",
+            "fluent_both": true,
+            "result": "unresolved"
+          },
+          {
+            "review_id": "84944919bb0cde63fcffbd0924d0c42731c464289c0cc1cc7f24ecef54d9c65d",
+            "case_id": "complex-05-gen",
+            "reviewer_a": "forward_only",
+            "reviewer_c": "forward_only",
+            "fluent_both": true,
+            "result": "agreed_non_equivalent"
+          },
+          {
+            "review_id": "a5605714072694efbe6da435b2b3dbcf444a29a33e82855a7559cf8311157572",
+            "case_id": "complex-03-gen",
+            "reviewer_a": "equivalent",
+            "reviewer_c": "equivalent",
+            "fluent_both": true,
+            "result": "accepted"
+          },
+          {
+            "review_id": "c21eabe27982b1b993e79627b66bcb2bbdac4cf0369a1b2804cb9075203558ac",
+            "case_id": "complex-00-gen",
+            "reviewer_a": "equivalent",
+            "reviewer_c": "equivalent",
+            "fluent_both": true,
+            "result": "accepted"
+          },
+          {
+            "review_id": "fad942aae1d0fdce480e347f4dc54cb5a16658162237861668b09b32563729d4",
+            "case_id": "complex-02-gen",
+            "reviewer_a": "forward_only",
+            "reviewer_c": "forward_only",
+            "fluent_both": true,
+            "result": "agreed_non_equivalent"
+          }
+        ]
+      }
+    },
+    "blind_counts": {
+      "simple": {
+        "accepted": 0,
+        "agreed_non_equivalent": 0,
+        "unresolved": 2
+      },
+      "standard": {
+        "accepted": 1,
+        "agreed_non_equivalent": 0,
+        "unresolved": 2
+      },
+      "complex": {
+        "accepted": 2,
+        "agreed_non_equivalent": 3,
+        "unresolved": 1
+      }
+    },
+    "final_paraphrase": {
+      "simple": {
+        "definite_accepted": 10,
+        "known_wrong": 0,
+        "unresolved": 2
+      },
+      "standard": {
+        "definite_accepted": 8,
+        "known_wrong": 2,
+        "unresolved": 2
+      },
+      "complex": {
+        "definite_accepted": 6,
+        "known_wrong": 5,
+        "unresolved": 1
+      },
+      "total": {
+        "definite_accepted": 24,
+        "known_wrong": 7,
+        "unresolved": 5
+      }
+    },
+    "narrative": {
+      "correct": 1,
+      "invalid_format": 1,
+      "meaning_changed": 1
+    },
+    "all_39": {
+      "definite_accepted": 25,
+      "known_wrong": 8,
+      "invalid_format": 1,
+      "unresolved": 5
+    },
+    "decision": "Failed narrative and medium/difficult paraphrase screens; no extended dispatch, no promotion, no post-hoc output repair. Simple 10/12 definite accepted; remaining unequal A/C ratings unresolved."
+  }
+}

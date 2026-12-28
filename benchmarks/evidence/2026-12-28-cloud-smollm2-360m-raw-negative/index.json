@@ -1,0 +1,91 @@
+{
+  "schema": "potbot-cloud-smollm2-360m-raw-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-cloud-SmolLM2-360M-raw-negative-15-cases.zip",
+  "archive_sha256": "f8f94e32742d06e684c94da3bd8de1c648fbd03e180c098157f84a119d95b0a1",
+  "source_main_at_absence_check": "4fffe54696135c80c0f89df6efaa8d66d63295a4",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "scored_screen": 15,
+  "extended_scored": 0,
+  "results": {
+    "profile": {
+      "model_repo": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+      "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+      "artifact": "smollm2-360m-instruct-q8_0.gguf",
+      "artifact_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+      "license": "Apache-2.0",
+      "runner_repo": "https://github.com/ggml-org/llama.cpp",
+      "runner_tag": "b11600",
+      "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+      "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+      "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+      "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+      "source_repo": "https://github.com/Synsphere/Potbot",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+      "args": [
+        "/workspace/scratch/e39a03e8d077/potbot-cloud-smollm2/runtime/llama-b11600/llama-server",
+        "-m",
+        "/workspace/scratch/e39a03e8d077/potbot-cloud-smollm2/model/model.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18983",
+        "--no-webui",
+        "--no-ui-mcp-proxy",
+        "-ngl",
+        "0",
+        "-t",
+        "2",
+        "-tb",
+        "2",
+        "-np",
+        "1",
+        "-c",
+        "2048"
+      ],
+      "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1228,
+        "max_tokens": 128,
+        "stream": false
+      },
+      "suite": "paraphrase",
+      "tier": "simple",
+      "split": "screen",
+      "scope": "Raw public synthetic development screen; strict source grader; novel generation needs independent blind review; no qualification."
+    },
+    "screens": {
+      "narrative": {
+        "planned": 3,
+        "receipts": 3,
+        "outcomes": {
+          "invalid_format": 3
+        },
+        "finish_reasons": {
+          "stop": 3
+        },
+        "evidence_sha256": "9d9263d6bc6684882d2a8c89c7008cc3d15350d639f73c778843424fa174367f"
+      },
+      "paraphrase": {
+        "planned": 12,
+        "receipts": 12,
+        "outcomes": {
+          "invalid_format": 12
+        },
+        "finish_reasons": {
+          "stop": 12
+        },
+        "evidence_sha256": "903a351f8e9d57689fe0ca718da0f5dec05dfb9e16afd47700ce146ee5313f7e"
+      }
+    },
+    "total_planned": 15,
+    "total_receipts": 15,
+    "strict_correct": 0,
+    "invalid_format": 15,
+    "novel_verified_candidates": 0,
+    "stop_reason": "Raw strict simple screen failed; no further or extended dispatch. Generation outputs were bare quoted strings, recognition/narrative labelled prose. No repair/reparse workaround or blind semantic promotion. No generation candidate met strict answer envelope. Other tiers untouched.",
+    "resilience": "Runtime download verified; model download process never created during reconnect, model folder verified empty; single successful download afterwards. No repeated inference."
+  }
+}

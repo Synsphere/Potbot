@@ -1,0 +1,3 @@
+# Nemotron 4B direct GPU semantic predispatch host-RAM guard
+
+Exact pre-existing read-only GGUF SHA527db2cf and official llama.cpp b12977 explicit CUDA0, GPU layers requested all and fit disabled; actual 43/43 layers offloaded, VRAM used3112 to5895MiB (delta2783), available2055MiB after cold4.031s load. Cold GPU4838MiB admitted but physical RAM after load 11560148992B below 12GiB guard. Stopped owned server before any benchmark request; all10 screen and10 extended cases untouched, no scoring/qualification. No automatic CPU fallback, no live endpoint or mutable model store writes. Exact raw residency logs and guard receipt archived. This direct profile is not a native Ollama qualification.

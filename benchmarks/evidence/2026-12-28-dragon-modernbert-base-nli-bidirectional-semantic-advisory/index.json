@@ -1,0 +1,1512 @@
+{
+  "advisory_only": true,
+  "archive_bytes": 741140,
+  "archive_sha256": "12967fbe1aea8cdc946beb2f6fc83ad523997a7460baeeddcdee931fad174523",
+  "plan": {
+    "advisory_only": true,
+    "cohorts": {
+      "potbot-contextual-lexical-v1-complex": {
+        "extended": 10,
+        "extended_sha256": "141d15c06d58e1da7f05a18de113ee092c49bb7821589e594e963daf3ffafba3",
+        "screen": 10,
+        "screen_sha256": "b20aee284e4664f1dab774b2e08d57b951c359e482685684ef02298dedbb479a"
+      },
+      "potbot-contextual-lexical-v1-simple": {
+        "extended": 10,
+        "extended_sha256": "19064e2dca84ef40d320113380373284e2aa6ac85627e2d0129cf51e2d1f95f8",
+        "screen": 10,
+        "screen_sha256": "c4ca05221607202428a91ae3779f8973f260fba0908837f0a607eb6d60d7d073"
+      },
+      "potbot-contextual-lexical-v1-standard": {
+        "extended": 10,
+        "extended_sha256": "4f4ddf8bd928ccf0e85a4071830dbd599021c5715e0b4405f0ef05aeb491c29f",
+        "screen": 10,
+        "screen_sha256": "b588c3f2c39b42246c5d192f647dec0df2b7fcccbedec064e4a12b09503f7f38"
+      },
+      "potbot-entailment-v1-complex": {
+        "extended": 15,
+        "extended_sha256": "49fed18b634cb19fc25b4883865b2583adc4d370188b859199ba625e3c468072",
+        "screen": 15,
+        "screen_sha256": "70a604d55c0962d900c9de15480a8b4889fc687717ddcd8d9dbba708ef266641"
+      },
+      "potbot-entailment-v1-simple": {
+        "extended": 15,
+        "extended_sha256": "dbfa8e2f0bb40ab6c3c3f3f7cf02772107210760c77d370a67830372089942f2",
+        "screen": 15,
+        "screen_sha256": "e06da38e50672af9e2d75aae0a6112f6870298bf0aaf49ef662e831a6fca2677"
+      },
+      "potbot-entailment-v1-standard": {
+        "extended": 15,
+        "extended_sha256": "1497a457ca4de6111f3010678d052f3a2d4fd5eac22cfa968238bb04ef4e63f8",
+        "screen": 15,
+        "screen_sha256": "73f5c206ea2a004e3153b17db8f45efb6bf4606e01763f82feb2460e5f52fcdf"
+      },
+      "potbot-evaluator-calibration-v1-complex": {
+        "extended": 15,
+        "extended_sha256": "159f21f52e69297899ee8dfef2ce3cbd68209d8110dc6b83258ffe177d01e692",
+        "screen": 15,
+        "screen_sha256": "6b889f5d850a87388bb5a0c1f4f89e05f6bb626b29623d8651011181432d441b"
+      },
+      "potbot-evaluator-calibration-v1-simple": {
+        "extended": 15,
+        "extended_sha256": "943692342c58411dfde483be5de7eb18fd91b0adc35cb475342390afb83c0259",
+        "screen": 15,
+        "screen_sha256": "ee082b6d15e60b911838127dc1c0d8d16a305683e9e5b0db260e19919afa9ac5"
+      },
+      "potbot-evaluator-calibration-v1-standard": {
+        "extended": 15,
+        "extended_sha256": "dc97bce161f732665bc80ef8c10dcd3e2073dfa81d07a31686b96dc4b85626ee",
+        "screen": 15,
+        "screen_sha256": "e7f1b1ddabb3ec05118da7340c4705afe0e4fac6769608d1ffe8c88360f91c70"
+      }
+    },
+    "file_hashes": {
+      "README.md": "de7dcbc4a4e04fa11d720091aa32e146d7c55712a00e7c9648b87193a7941e16",
+      "config.json": "297fb997aa88788dc3886b5a2ad3e1c2144a5f6b0fd0706c504915c36bd89117",
+      "model-remote-file.json": "141931e42d98f9779c44897c4b4eb655852d6f145f9e6c8f3d6eee8f559b9e26",
+      "model_uint8.onnx": "15b22a81313eb84eca9befa1ec8fde0d73ec2c6e0a3f849575ce37c6891ddeed",
+      "tokenizer.json": "05c5c40d6a7c23400de4486f6cb365b9a858de6da81bdcbfe1aff016d2a2cc23",
+      "tokenizer_config.json": "0f63741612d1693ad5d417bec0d5a76a3a4a019723bea4ef45aa3853d37b5b6d"
+    },
+    "guard": {
+      "C_gib": 10,
+      "Z_gib": 0.3,
+      "cold_ram_gib": 13.0,
+      "resident_ram_gib": 12
+    },
+    "label_map": {
+      "0": "entailment",
+      "1": "neutral",
+      "2": "contradiction"
+    },
+    "license": "Apache-2.0 original tasksource/ModernBERT-base-nli; ONNX Community conversion has no explicit license field, base source declared; no exact upstream source revision asserted for conversion",
+    "mapping": {
+      "0,0": "equivalent",
+      "0,1": "forward_only",
+      "1,0": "reverse_only",
+      "1,1": "neither",
+      "2,2": "contradiction"
+    },
+    "max_length": 512,
+    "official_model_url": "https://huggingface.co/onnx-community/ModernBERT-base-nli-ONNX/blob/257f45d1807508f060b054de8bd22ce03640ddd3/onnx/model_uint8.onnx",
+    "preflight": {
+      "C_free": 33095528448,
+      "Z_free": 1504403456,
+      "endpoints": {
+        "11438": {
+          "resident_count": 0
+        },
+        "11439": "not_listening",
+        "11441": {
+          "resident_count": 0
+        },
+        "11453": {
+          "resident_count": 0
+        },
+        "11455": {
+          "resident_count": 0
+        },
+        "11457": "not_listening"
+      },
+      "ram": 14993870848,
+      "utc": 1798429558.365056
+    },
+    "provider": "CPUExecutionProvider",
+    "qualified": false,
+    "repository": "onnx-community/ModernBERT-base-nli-ONNX",
+    "revision": "257f45d1807508f060b054de8bd22ce03640ddd3",
+    "scope": "two actual directional semantic pair inferences on A/B only, no instruction-generator claim; authored semantic controls, no formal qualification",
+    "source_commit": "896b72158b8fc2a73dc61cd563d7aca44ca25e06",
+    "source_hashes": {
+      "evaluation/advanced_semantic_probes.py": "b9eec62f7615ad23dccec9472fb71fa2699880dd26b0bd5f58de970aba530841",
+      "evaluation/lexical_confusion_probes.py": "b338c2eb99d14feb76e209ba8eb9d0bf36bc69a4dd76659c0b78e12da8f2c4ac",
+      "evaluation/paraphrase_probes.py": "713390c615eaa94d73f4aea39539e380f0c8a39fe1647086011055cc166fe121",
+      "evaluation/semantic_probes.py": "9dffc38cba3b2bbf44e7a79e94f8f516a682c1e0dc4a0239c5fa517b4c25ce47"
+    },
+    "threads": 2,
+    "thresholds": {
+      "confidence": "local softmax not calibrated probability",
+      "each_max_probability_min": 0.7,
+      "each_top_margin_min": 0.15,
+      "mixed_contradiction": "uncertain"
+    },
+    "upstream_current_metadata_revision": "de4ab7e77845098b7fab7f6ab9d370ddff27b19c"
+  },
+  "qualified": false,
+  "regrade": {
+    "advisory_only": true,
+    "extended_untouched": 120,
+    "guard": null,
+    "median_ms": 38.0,
+    "outcomes": {
+      "correct": 80,
+      "meaning_changed": 11,
+      "needs_review": 29
+    },
+    "qualified": false,
+    "rows": [
+      {
+        "case_id": "nli-simple-1-reverse_only",
+        "elapsed_ms": 121,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-1-neither",
+        "elapsed_ms": 40,
+        "outcome": "meaning_changed",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-2-reverse_only",
+        "elapsed_ms": 33,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-0-neither",
+        "elapsed_ms": 25,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-0-equivalent",
+        "elapsed_ms": 26,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-2-contradiction",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-2-forward_only",
+        "elapsed_ms": 42,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-1-forward_only",
+        "elapsed_ms": 49,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-1-equivalent",
+        "elapsed_ms": 39,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-2-equivalent",
+        "elapsed_ms": 39,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-1-contradiction",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-0-reverse_only",
+        "elapsed_ms": 38,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-0-forward_only",
+        "elapsed_ms": 39,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-0-contradiction",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-simple-2-neither",
+        "elapsed_ms": 26,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-entailment-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "nli-standard-1-reverse_only",
+        "elapsed_ms": 42,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-2-reverse_only",
+        "elapsed_ms": 51,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-1-equivalent",
+        "elapsed_ms": 31,
+        "outcome": "meaning_changed",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-0-reverse_only",
+        "elapsed_ms": 30,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-2-forward_only",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-2-contradiction",
+        "elapsed_ms": 41,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-0-contradiction",
+        "elapsed_ms": 34,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-1-forward_only",
+        "elapsed_ms": 24,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-0-equivalent",
+        "elapsed_ms": 33,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-0-neither",
+        "elapsed_ms": 34,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-0-forward_only",
+        "elapsed_ms": 30,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-1-neither",
+        "elapsed_ms": 29,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-2-equivalent",
+        "elapsed_ms": 44,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-2-neither",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-standard-1-contradiction",
+        "elapsed_ms": 37,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "nli-complex-1-reverse_only",
+        "elapsed_ms": 50,
+        "outcome": "meaning_changed",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-0-contradiction",
+        "elapsed_ms": 46,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-0-equivalent",
+        "elapsed_ms": 51,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-1-contradiction",
+        "elapsed_ms": 51,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-0-forward_only",
+        "elapsed_ms": 40,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-2-contradiction",
+        "elapsed_ms": 40,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-2-reverse_only",
+        "elapsed_ms": 50,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-1-forward_only",
+        "elapsed_ms": 44,
+        "outcome": "meaning_changed",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-1-equivalent",
+        "elapsed_ms": 48,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-1-neither",
+        "elapsed_ms": 33,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-2-neither",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-0-neither",
+        "elapsed_ms": 36,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-2-equivalent",
+        "elapsed_ms": 70,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-2-forward_only",
+        "elapsed_ms": 42,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "nli-complex-0-reverse_only",
+        "elapsed_ms": 51,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-entailment-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-simple-4-1",
+        "elapsed_ms": 36,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-2-0",
+        "elapsed_ms": 34,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-0-1",
+        "elapsed_ms": 26,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-3-0",
+        "elapsed_ms": 31,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-0-0",
+        "elapsed_ms": 24,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-1-0",
+        "elapsed_ms": 32,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-1-1",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-2-1",
+        "elapsed_ms": 37,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-4-0",
+        "elapsed_ms": 39,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-simple-3-1",
+        "elapsed_ms": 27,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "lex-standard-2-1",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-1-1",
+        "elapsed_ms": 39,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-2-0",
+        "elapsed_ms": 33,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-3-1",
+        "elapsed_ms": 28,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-0-1",
+        "elapsed_ms": 37,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-0-0",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-4-1",
+        "elapsed_ms": 31,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-4-0",
+        "elapsed_ms": 43,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-3-0",
+        "elapsed_ms": 29,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-standard-1-0",
+        "elapsed_ms": 57,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "lex-complex-2-1",
+        "elapsed_ms": 42,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-4-0",
+        "elapsed_ms": 42,
+        "outcome": "meaning_changed",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-1-1",
+        "elapsed_ms": 31,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-0-1",
+        "elapsed_ms": 40,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-2-0",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-3-1",
+        "elapsed_ms": 30,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-1-0",
+        "elapsed_ms": 28,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-3-0",
+        "elapsed_ms": 33,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-4-1",
+        "elapsed_ms": 48,
+        "outcome": "meaning_changed",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "lex-complex-0-0",
+        "elapsed_ms": 67,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-contextual-lexical-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-simple-1-forward_only",
+        "elapsed_ms": 31,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-0-forward_only",
+        "elapsed_ms": 37,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-0-equivalent",
+        "elapsed_ms": 32,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-1-reverse_only",
+        "elapsed_ms": 46,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-2-equivalent",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-1-contradiction",
+        "elapsed_ms": 31,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-0-reverse_only",
+        "elapsed_ms": 47,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-1-equivalent",
+        "elapsed_ms": 42,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-1-neither",
+        "elapsed_ms": 31,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-2-neither",
+        "elapsed_ms": 26,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-0-contradiction",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-2-contradiction",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-2-reverse_only",
+        "elapsed_ms": 43,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-0-neither",
+        "elapsed_ms": 37,
+        "outcome": "meaning_changed",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-simple-2-forward_only",
+        "elapsed_ms": 28,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "simple"
+      },
+      {
+        "case_id": "cal-standard-1-contradiction",
+        "elapsed_ms": 41,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-1-reverse_only",
+        "elapsed_ms": 55,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-0-neither",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-0-equivalent",
+        "elapsed_ms": 38,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-2-forward_only",
+        "elapsed_ms": 39,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-1-equivalent",
+        "elapsed_ms": 49,
+        "outcome": "meaning_changed",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-0-contradiction",
+        "elapsed_ms": 38,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-1-forward_only",
+        "elapsed_ms": 40,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-0-reverse_only",
+        "elapsed_ms": 52,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-0-forward_only",
+        "elapsed_ms": 39,
+        "outcome": "meaning_changed",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-2-neither",
+        "elapsed_ms": 55,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-1-neither",
+        "elapsed_ms": 36,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-2-reverse_only",
+        "elapsed_ms": 62,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-2-contradiction",
+        "elapsed_ms": 46,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-standard-2-equivalent",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "standard"
+      },
+      {
+        "case_id": "cal-complex-1-neither",
+        "elapsed_ms": 35,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-1-forward_only",
+        "elapsed_ms": 44,
+        "outcome": "correct",
+        "regraded_relation": "forward_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-1-contradiction",
+        "elapsed_ms": 61,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-2-reverse_only",
+        "elapsed_ms": 77,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-0-equivalent",
+        "elapsed_ms": 43,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-1-equivalent",
+        "elapsed_ms": 50,
+        "outcome": "correct",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-2-forward_only",
+        "elapsed_ms": 65,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-2-neither",
+        "elapsed_ms": 53,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-1-reverse_only",
+        "elapsed_ms": 50,
+        "outcome": "correct",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-0-neither",
+        "elapsed_ms": 38,
+        "outcome": "correct",
+        "regraded_relation": "neither",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-2-contradiction",
+        "elapsed_ms": 54,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-0-contradiction",
+        "elapsed_ms": 53,
+        "outcome": "correct",
+        "regraded_relation": "contradiction",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-2-equivalent",
+        "elapsed_ms": 74,
+        "outcome": "needs_review",
+        "regraded_relation": "uncertain",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-0-reverse_only",
+        "elapsed_ms": 59,
+        "outcome": "meaning_changed",
+        "regraded_relation": "equivalent",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      },
+      {
+        "case_id": "cal-complex-0-forward_only",
+        "elapsed_ms": 58,
+        "outcome": "meaning_changed",
+        "regraded_relation": "reverse_only",
+        "suite": "potbot-evaluator-calibration-v1",
+        "tier": "complex"
+      }
+    ],
+    "terminal": 120,
+    "unmatched": 0,
+    "untouched": 0
+  },
+  "report": {
+    "advisory_only": true,
+    "planned": 120,
+    "qualified": false,
+    "summary": {
+      "potbot-contextual-lexical-v1-complex": {
+        "confusion": {
+          "contradiction": {
+            "uncertain": 2
+          },
+          "equivalent": {
+            "equivalent": 2
+          },
+          "forward_only": {
+            "forward_only": 2
+          },
+          "neither": {
+            "forward_only": 1,
+            "reverse_only": 1
+          },
+          "reverse_only": {
+            "reverse_only": 2
+          }
+        },
+        "extended_untouched": 10,
+        "lexical_diagnostics": {
+          "categories": {
+            "contextual_synonym": {
+              "correct": 2
+            },
+            "quantifier": {
+              "correct": 2,
+              "needs_review": 2
+            },
+            "related_not_equivalent": {
+              "meaning_changed": 2
+            },
+            "specificity": {
+              "correct": 2
+            }
+          },
+          "pairs_both_correct": 3,
+          "pairs_both_definite": 4,
+          "pairs_direction_consistent": 4,
+          "pairs_planned": 5,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "median_ms": 38.0,
+        "outcomes": {
+          "correct": 6,
+          "meaning_changed": 2,
+          "needs_review": 2
+        },
+        "planned": 10,
+        "terminal": 10,
+        "untouched": 0
+      },
+      "potbot-contextual-lexical-v1-simple": {
+        "confusion": {
+          "contradiction": {
+            "uncertain": 2
+          },
+          "equivalent": {
+            "equivalent": 2
+          },
+          "forward_only": {
+            "forward_only": 2
+          },
+          "neither": {
+            "uncertain": 2
+          },
+          "reverse_only": {
+            "reverse_only": 2
+          }
+        },
+        "extended_untouched": 10,
+        "lexical_diagnostics": {
+          "categories": {
+            "complement": {
+              "needs_review": 2
+            },
+            "homophone": {
+              "needs_review": 2
+            },
+            "specificity": {
+              "correct": 4
+            },
+            "synonym": {
+              "correct": 2
+            }
+          },
+          "pairs_both_correct": 3,
+          "pairs_both_definite": 3,
+          "pairs_direction_consistent": 3,
+          "pairs_planned": 5,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "median_ms": 33.0,
+        "outcomes": {
+          "correct": 6,
+          "needs_review": 4
+        },
+        "planned": 10,
+        "terminal": 10,
+        "untouched": 0
+      },
+      "potbot-contextual-lexical-v1-standard": {
+        "confusion": {
+          "contradiction": {
+            "uncertain": 2
+          },
+          "equivalent": {
+            "equivalent": 2
+          },
+          "forward_only": {
+            "forward_only": 1,
+            "uncertain": 1
+          },
+          "neither": {
+            "uncertain": 2
+          },
+          "reverse_only": {
+            "reverse_only": 1,
+            "uncertain": 1
+          }
+        },
+        "extended_untouched": 10,
+        "lexical_diagnostics": {
+          "categories": {
+            "complement": {
+              "needs_review": 2
+            },
+            "contextual_sense": {
+              "needs_review": 2
+            },
+            "contextual_synonym": {
+              "correct": 2
+            },
+            "directional_verb": {
+              "needs_review": 2
+            },
+            "specificity": {
+              "correct": 2
+            }
+          },
+          "pairs_both_correct": 2,
+          "pairs_both_definite": 2,
+          "pairs_direction_consistent": 2,
+          "pairs_planned": 5,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "median_ms": 35.0,
+        "outcomes": {
+          "correct": 4,
+          "needs_review": 6
+        },
+        "planned": 10,
+        "terminal": 10,
+        "untouched": 0
+      },
+      "potbot-entailment-v1-complex": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "uncertain": 1
+          },
+          "equivalent": {
+            "equivalent": 3
+          },
+          "forward_only": {
+            "equivalent": 1,
+            "forward_only": 1,
+            "uncertain": 1
+          },
+          "neither": {
+            "neither": 2,
+            "uncertain": 1
+          },
+          "reverse_only": {
+            "equivalent": 1,
+            "reverse_only": 2
+          }
+        },
+        "extended_untouched": 15,
+        "median_ms": 46,
+        "outcomes": {
+          "correct": 10,
+          "meaning_changed": 2,
+          "needs_review": 3
+        },
+        "planned": 15,
+        "terminal": 15,
+        "untouched": 0
+      },
+      "potbot-entailment-v1-simple": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 3
+          },
+          "equivalent": {
+            "equivalent": 3
+          },
+          "forward_only": {
+            "forward_only": 3
+          },
+          "neither": {
+            "contradiction": 1,
+            "neither": 1,
+            "uncertain": 1
+          },
+          "reverse_only": {
+            "reverse_only": 3
+          }
+        },
+        "extended_untouched": 15,
+        "median_ms": 38,
+        "outcomes": {
+          "correct": 13,
+          "meaning_changed": 1,
+          "needs_review": 1
+        },
+        "planned": 15,
+        "terminal": 15,
+        "untouched": 0
+      },
+      "potbot-entailment-v1-standard": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 3
+          },
+          "equivalent": {
+            "equivalent": 2,
+            "reverse_only": 1
+          },
+          "forward_only": {
+            "forward_only": 2,
+            "uncertain": 1
+          },
+          "neither": {
+            "neither": 2,
+            "uncertain": 1
+          },
+          "reverse_only": {
+            "reverse_only": 1,
+            "uncertain": 2
+          }
+        },
+        "extended_untouched": 15,
+        "median_ms": 34,
+        "outcomes": {
+          "correct": 10,
+          "meaning_changed": 1,
+          "needs_review": 4
+        },
+        "planned": 15,
+        "terminal": 15,
+        "untouched": 0
+      },
+      "potbot-evaluator-calibration-v1-complex": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "uncertain": 1
+          },
+          "equivalent": {
+            "equivalent": 2,
+            "uncertain": 1
+          },
+          "forward_only": {
+            "forward_only": 1,
+            "reverse_only": 1,
+            "uncertain": 1
+          },
+          "neither": {
+            "neither": 2,
+            "uncertain": 1
+          },
+          "reverse_only": {
+            "equivalent": 1,
+            "reverse_only": 2
+          }
+        },
+        "extended_untouched": 15,
+        "median_ms": 53,
+        "outcomes": {
+          "correct": 9,
+          "meaning_changed": 2,
+          "needs_review": 4
+        },
+        "planned": 15,
+        "terminal": 15,
+        "untouched": 0
+      },
+      "potbot-evaluator-calibration-v1-simple": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 3
+          },
+          "equivalent": {
+            "equivalent": 3
+          },
+          "forward_only": {
+            "forward_only": 3
+          },
+          "neither": {
+            "contradiction": 1,
+            "uncertain": 2
+          },
+          "reverse_only": {
+            "reverse_only": 3
+          }
+        },
+        "extended_untouched": 15,
+        "median_ms": 36,
+        "outcomes": {
+          "correct": 12,
+          "meaning_changed": 1,
+          "needs_review": 2
+        },
+        "planned": 15,
+        "terminal": 15,
+        "untouched": 0
+      },
+      "potbot-evaluator-calibration-v1-standard": {
+        "confusion": {
+          "contradiction": {
+            "contradiction": 2,
+            "uncertain": 1
+          },
+          "equivalent": {
+            "equivalent": 2,
+            "reverse_only": 1
+          },
+          "forward_only": {
+            "forward_only": 1,
+            "reverse_only": 1,
+            "uncertain": 1
+          },
+          "neither": {
+            "neither": 3
+          },
+          "reverse_only": {
+            "reverse_only": 2,
+            "uncertain": 1
+          }
+        },
+        "extended_untouched": 15,
+        "median_ms": 40,
+        "outcomes": {
+          "correct": 10,
+          "meaning_changed": 2,
+          "needs_review": 3
+        },
+        "planned": 15,
+        "terminal": 15,
+        "untouched": 0
+      }
+    },
+    "terminal": 120
+  },
+  "runtime": {
+    "inputs": [
+      {
+        "name": "input_ids",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ],
+        "type": "tensor(int64)"
+      },
+      {
+        "name": "attention_mask",
+        "shape": [
+          "batch_size",
+          "sequence_length"
+        ],
+        "type": "tensor(int64)"
+      }
+    ],
+    "load_seconds": 0.8982043999712914,
+    "numpy": "2.5.3",
+    "onnxruntime": "1.30.0",
+    "outputs": [
+      {
+        "name": "logits",
+        "shape": [
+          "batch_size",
+          3
+        ],
+        "type": "tensor(float)"
+      }
+    ],
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "python": "3.13.14 (main, Jul 23 2026, 14:44:10) [MSC v.1944 64 bit (AMD64)]",
+    "runner_sha256": "9c480af3e1b8c8dbad73cad63dae2cff2cd1e63cdd4a850eaea2dea9561cf3d5",
+    "tokenizers": "0.23.2"
+  }
+}

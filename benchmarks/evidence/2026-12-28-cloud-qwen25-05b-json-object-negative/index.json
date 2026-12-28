@@ -1,0 +1,153 @@
+{
+  "schema": "potbot-cloud-qwen25-05b-json-object-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-cloud-Qwen2.5-0.5B-json-object-negative-15-cases-reviewed.zip",
+  "archive_sha256": "f17aa788c109f91c91af244ebb760fe0bd7e5310220b04aa4adf19e343b4d48a",
+  "source_main_at_absence_check": "4fffe54696135c80c0f89df6efaa8d66d63295a4",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "scored_screen": 15,
+  "extended_scored": 0,
+  "results": {
+    "profile": {
+      "model_repo": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "artifact": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "artifact_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "license": "Apache-2.0",
+      "runner_repo": "https://github.com/ggml-org/llama.cpp",
+      "runner_tag": "b11600",
+      "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+      "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+      "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+      "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+      "source_repo": "https://github.com/Synsphere/Potbot",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+      "args": [
+        "/workspace/scratch/e39a03e8d077/potbot-cloud-qwen25-05b/runtime/llama-b11600/llama-server",
+        "-m",
+        "/workspace/scratch/e39a03e8d077/potbot-cloud-qwen25-05b/model/model.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18983",
+        "--no-webui",
+        "--no-ui-mcp-proxy",
+        "-ngl",
+        "0",
+        "-t",
+        "2",
+        "-tb",
+        "2",
+        "-np",
+        "1",
+        "-c",
+        "2048"
+      ],
+      "decoding": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "seed": 1228,
+        "max_tokens": 128,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "suite": "paraphrase",
+      "tier": "simple",
+      "split": "screen",
+      "scope": "JSON object constrained public synthetic development screen; no schema or answer enum, unchanged prompt, strict source grader; novel generation needs independent blind review; no qualification."
+    },
+    "screens": {
+      "narrative": {
+        "planned": 3,
+        "receipts": 3,
+        "outcomes": {
+          "invalid_format": 3
+        },
+        "finish_reasons": {
+          "stop": 3
+        },
+        "evidence_sha256": "3dd2996a48b015a1890a490656215775c4400cfc3d7cf6c4d2b6bc5bf2cb8c46"
+      },
+      "paraphrase": {
+        "planned": 12,
+        "receipts": 12,
+        "outcomes": {
+          "correct": 5,
+          "needs_review": 4,
+          "meaning_changed": 3
+        },
+        "finish_reasons": {
+          "stop": 12
+        },
+        "evidence_sha256": "924c6a415da775b4d5fe5d38f0d109ec4f4695a883b7a8aaa5fda104746fdae5"
+      }
+    },
+    "total_planned": 15,
+    "total_receipts": 15,
+    "authored_correct": 5,
+    "invalid_format": 3,
+    "authored_meaning_changed": 3,
+    "needs_independent_review": 4,
+    "blind_packet_canonical_sha256": "3a3c637a7f7832e1bb94af2790c74935816264d59a5de87f9ac19efb050dc7fb",
+    "stop_reason": "Simple screen definitively failed strict narrative and authored paraphrase semantics; no further dispatch. Generic JSON object constraint documented before launch, no exact answer schema or enum. Novel outputs remain unscored pending independent blinded ratings; no post-hoc repair or qualification. Other tiers untouched.",
+    "resilience": "Previous download approval changed before artifact write, folder confirmed empty; one authorized retry completed verified model. No repeated inference.",
+    "blind_review": {
+      "scope": "Standalone novel-only blinded packet; not full formal V4 calibrated packet; two independent assistant reviewers, not human recall or qualification. Raters did not receive model identity or private mappings.",
+      "rating_records_origin": "Parent relayed both independent review ratings unchanged; exact packet digest and full IDs verified.",
+      "reconciled": [
+        {
+          "review_id": "0c792e0983ab0b4daefbea4e3007ec0171415f591ad5c6dcdcdd33a123f47199",
+          "case_id": "simple-01-gen",
+          "reviewer_a": "uncertain",
+          "reviewer_c": "forward_only",
+          "fluent_both": true,
+          "result": "unresolved"
+        },
+        {
+          "review_id": "9d3be792b0324e333129c5f110c1d8f40dfbb5ecbb18cd10bdc4f8899f1bd64e",
+          "case_id": "simple-05-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "unanimous_equivalent"
+        },
+        {
+          "review_id": "d08382dead0fbe448ce0e88953108a37eb2a3813429c8e63771e253fa3d69372",
+          "case_id": "simple-02-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "unanimous_equivalent"
+        },
+        {
+          "review_id": "ee2ce827e4796c88e0ec697bd421893c403c8f99534e2bb7c0c322668ee11bc2",
+          "case_id": "simple-04-gen",
+          "reviewer_a": "uncertain",
+          "reviewer_c": "forward_only",
+          "fluent_both": true,
+          "result": "unresolved"
+        }
+      ],
+      "unanimously_equivalent_fluent": 2,
+      "unresolved": 2
+    },
+    "final_screen_receipts": {
+      "authored_correct": 5,
+      "novel_unanimously_equivalent": 2,
+      "authored_meaning_changed": 3,
+      "invalid_format": 3,
+      "unresolved_novel": 2,
+      "total": 15
+    },
+    "paraphrase_final": {
+      "accepted_authored": 5,
+      "accepted_novel": 2,
+      "meaning_changed_authored": 3,
+      "unresolved_novel": 2,
+      "total": 12
+    }
+  }
+}
