@@ -34,6 +34,8 @@ POST_REVIEW = "potbot.home-structured-native-post-output-owner-review/1"
 JOURNAL = "potbot.home-structured-native-journal-event/1"
 SOCKET = "potbot.home-structured-native-socket-observation/1"
 PROCESS = "potbot.home-structured-native-process-observation/1"
+PROCESS_OPENMP = "potbot.home-structured-native-process-observation/2"
+SOCKET_OPENMP = "potbot.home-structured-native-socket-observation/2"
 RECEIPT_DRAFT = "potbot.home-structured-native-offline-quality-draft/1"
 ROUTES = frozenset(("/apply-template", "/tokenize", "/v1/chat/completions", "/detokenize"))
 
@@ -44,6 +46,7 @@ def _sha(text: str) -> str:
 
 def process_identity(profile: dict[str, Any], descriptor: object) -> str:
     """Check a retained independently observed process incarnation descriptor."""
+    openmp = profile["schema"] == plan.PROFILE_OPENMP
     d = fields(
         descriptor,
         {
@@ -56,12 +59,13 @@ def process_identity(profile: dict[str, Any], descriptor: object) -> str:
             "gguf_sha256",
             "tokenizer_sha256",
             "template_sha256",
-        },
+        }
+        | ({"runtime_environment_witness_sha256"} if openmp else set()),
         "structured observed process",
     )
     p = profile["base_native_profile"]
     require(
-        d["schema"] == PROCESS
+        d["schema"] == (PROCESS_OPENMP if openmp else PROCESS)
         and type(d["pid"]) is int
         and d["pid"] > 0
         and type(d["creation_ticks"]) is int
@@ -74,6 +78,8 @@ def process_identity(profile: dict[str, Any], descriptor: object) -> str:
         and d["template_sha256"] == p["model"]["chat_template_sha256"],
         "Observed process identity does not match exact native profile",
     )
+    if openmp:
+        plan._digest(d["runtime_environment_witness_sha256"])
     return content_hash(d)
 
 
@@ -101,6 +107,7 @@ def capture_socket_witness(
     wire_json: str,
     connection_nonce: str,
     observed_at: str,
+    environment_witness_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Build a data-minimized witness from an actually connected socket's table.
 
@@ -123,8 +130,19 @@ def capture_socket_witness(
     require(pid == descriptor["pid"], "Observed established socket has a different process")
     plan._digest(connection_nonce)
     native._utc(observed_at)
+    openmp = profile["schema"] == plan.PROFILE_OPENMP
+    require(
+        (environment_witness_sha256 is not None) == openmp,
+        "Missing or unexpected runtime environment witness",
+    )
+    if openmp:
+        require(
+            environment_witness_sha256 == descriptor["runtime_environment_witness_sha256"],
+            "Runtime environment witness differs from process identity",
+        )
     return {
-        "schema": SOCKET,
+        "schema": SOCKET_OPENMP if openmp else SOCKET,
+        **({"runtime_environment_witness_sha256": environment_witness_sha256} if openmp else {}),
         "source": "independent_owner_bound_runtime",
         "owner_identity_sha256": owner,
         "connection_nonce": connection_nonce,
@@ -151,6 +169,7 @@ def _socket(
     latest: datetime,
     seen: set[str],
 ) -> dict[str, Any]:
+    openmp = profile["schema"] == plan.PROFILE_OPENMP
     s = fields(
         raw,
         {
@@ -167,11 +186,17 @@ def _socket(
             "creation_ticks",
             "tcp_table_sha256",
             "observed_at",
-        },
+        }
+        | ({"runtime_environment_witness_sha256"} if openmp else set()),
         "owner-bound socket observation",
     )
     require(
-        s["schema"] == SOCKET
+        s["schema"] == (SOCKET_OPENMP if openmp else SOCKET)
+        and (
+            not openmp
+            or s["runtime_environment_witness_sha256"]
+            == descriptor["runtime_environment_witness_sha256"]
+        )
         and s["source"] == "independent_owner_bound_runtime"
         and process_identity(profile, descriptor) == owner == s["owner_identity_sha256"]
         and s["server_pid"] == descriptor["pid"]
@@ -719,6 +744,7 @@ def verify_structured_native_run(
     owner_reviews: dict[str, object],
     journal_events: Sequence[object],
     run_end_envelope: object,
+    runtime_proofs: object = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Verify the full structured cohort and prepare an *unsigned* quality draft if eligible.
@@ -740,6 +766,16 @@ def verify_structured_native_run(
         adapter_audit=adapter_audit,
         now=current,
     )
+    if manifest["profile"]["schema"] == plan.PROFILE_OPENMP:
+        from potbot.evaluation.home_structured_observer_collect import validate_actual_proofs
+
+        require(
+            runtime_proofs is not None,
+            "Exact OpenMP runtime proofs required for final verification",
+        )
+        validate_actual_proofs(manifest, observer_envelope, runtime_proofs)
+    else:
+        require(runtime_proofs is None, "Unexpected v2 runtime proof for v1 profile")
     rebuilt, wires = plan.prepare_manifest(
         manifest["profile"],
         mapping_rows,

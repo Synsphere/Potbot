@@ -42,6 +42,7 @@ from potbot.evaluation.routing_probes import difficulty
 from potbot.models.prompt_compiler import compile_reasoning_prompt
 
 PROFILE = "potbot.home-structured-native-v3-profile/1"
+PROFILE_OPENMP = "potbot.home-structured-native-v3-profile/2"
 MANIFEST = "potbot.home-structured-native-predispatch-manifest/1"
 AUTHORITY = "potbot.home-structured-native-predispatch-trust/1"
 ATTESTATION = "potbot.home-structured-native-owner-observation/1"
@@ -197,13 +198,17 @@ def project_fixture_receipts(scope: object, rows: object) -> dict[str, Any]:
 def structured_native_profile(raw: object) -> dict[str, Any]:
     p = fields(raw, {"schema", "base_native_profile", "system_suffix_sha256"}, "structured profile")
     require(
-        p["schema"] == PROFILE and p["system_suffix_sha256"] == SUFFIX_SHA,
+        p["schema"] in (PROFILE, PROFILE_OPENMP) and p["system_suffix_sha256"] == SUFFIX_SHA,
         "Wrong structured prompt/profile identity",
     )
     native = direct_profile(p["base_native_profile"])
     require(native["schema"] == PROFILE_V3, "Only independently pinned pure native v3 supported")
     # Reuse exact existing runtime constraints, not its legacy prompt/grade identity.
-    return {"schema": PROFILE, "base_native_profile": native, "system_suffix_sha256": SUFFIX_SHA}
+    return {
+        "schema": p["schema"],
+        "base_native_profile": native,
+        "system_suffix_sha256": SUFFIX_SHA,
+    }
 
 
 def _task(scope: dict[str, Any]) -> str:
@@ -303,6 +308,7 @@ def _source_hashes() -> dict[str, str]:
         home_direct_qualification,
         home_structured_native_receipts,
         home_structured_observer_collect,
+        home_structured_openmp,
         home_structured_signing,
         home_structured_state_review,
         routing_probes,
@@ -314,6 +320,7 @@ def _source_hashes() -> dict[str, str]:
         home_structured_state_review,
         home_structured_native_receipts,
         home_structured_observer_collect,
+        home_structured_openmp,
         home_structured_signing,
         routing_probes,
         prompt_compiler,

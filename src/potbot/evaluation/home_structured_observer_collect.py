@@ -31,6 +31,7 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation import home_direct_qualification as native
 from potbot.evaluation import home_structured_formal_plan as plan
 from potbot.evaluation import home_structured_native_receipts as receipts
+from potbot.evaluation import home_structured_openmp as omp
 from potbot.evaluation.agentic_qualification_policy import fields, require
 from potbot.evaluation.home_direct_signing import (
     _canonical_file,
@@ -153,33 +154,38 @@ def validate_profile_records(profile: dict[str, Any], raw: object) -> None:
         plan._digest(mod["file_sha256"])
         require(identity not in identities, "Duplicate loaded module identity")
         identities.add(identity)
-    env = fields(
-        records["child_environment"],
-        {"source", "explicit_allowlist_names", "observed_entries"},
-        "exact child environment",
-    )
-    require(
-        type(env["explicit_allowlist_names"]) is list
-        and type(env["observed_entries"]) is list
-        and 0 < len(env["explicit_allowlist_names"]) <= 64,
-        "Invalid explicit child environment inventory",
-    )
-    names = []
-    for value in env["observed_entries"]:
-        entry = fields(value, {"name", "value_sha256"}, "sanitized actual child environment entry")
-        name = entry["name"]
-        require(
-            type(name) is str
-            and re.fullmatch(r"[A-Z_][A-Z0-9_]{0,127}", name) is not None
-            and name in SAFE_CHILD_ENV_NAMES,
-            "Unbounded child environment variable name",
+    if profile["schema"] == plan.PROFILE_OPENMP:
+        omp.validate_record(records["child_environment"], deps["modules"])
+    else:
+        env = fields(
+            records["child_environment"],
+            {"source", "explicit_allowlist_names", "observed_entries"},
+            "exact child environment",
         )
-        names.append(name)
-        plan._digest(entry["value_sha256"])
-    require(
-        names == sorted(SAFE_CHILD_ENV_NAMES) and names == env["explicit_allowlist_names"],
-        "Actual child environment differs from explicit approved allowlist",
-    )
+        require(
+            type(env["explicit_allowlist_names"]) is list
+            and type(env["observed_entries"]) is list
+            and 0 < len(env["explicit_allowlist_names"]) <= 64,
+            "Invalid explicit child environment inventory",
+        )
+        names = []
+        for value in env["observed_entries"]:
+            entry = fields(
+                value, {"name", "value_sha256"}, "sanitized actual child environment entry"
+            )
+            name = entry["name"]
+            require(
+                type(name) is str
+                and re.fullmatch(r"[A-Z_][A-Z0-9_]{0,127}", name) is not None
+                and name in SAFE_CHILD_ENV_NAMES,
+                "Unbounded child environment variable name",
+            )
+            names.append(name)
+            plan._digest(entry["value_sha256"])
+        require(
+            names == sorted(SAFE_CHILD_ENV_NAMES) and names == env["explicit_allowlist_names"],
+            "Actual child environment differs from explicit approved allowlist",
+        )
     renderer = fields(
         records["renderer"],
         {
@@ -252,7 +258,10 @@ def validate_actual_proofs(
         },
         "actual runtime proof records",
     )
-    require(records["schema"] == PROOFS, "Wrong runtime proof schema")
+    openmp = manifest["profile"]["schema"] == plan.PROFILE_OPENMP
+    require(
+        records["schema"] == (omp.PROOFS_V2 if openmp else PROOFS), "Wrong runtime proof schema"
+    )
     for name in (
         "artifact_verification",
         "tokenizer_template_verification",
@@ -323,7 +332,8 @@ def validate_actual_proofs(
             "explicit_child_environment_verified",
             "native_log_identity_sha256",
             "actual_profile_records",
-        },
+        }
+        | ({"runtime_environment_witness"} if openmp else set()),
         "observed owner process proof",
     )
     d = own["descriptor"]
@@ -338,6 +348,16 @@ def validate_actual_proofs(
     )
     plan._digest(own["native_log_identity_sha256"])
     validate_profile_records(manifest["profile"], own["actual_profile_records"])
+    if openmp:
+        witness = omp.validate_witness(
+            own["actual_profile_records"]["child_environment"],
+            d,
+            own["runtime_environment_witness"],
+        )
+        require(
+            content_hash(witness) == d["runtime_environment_witness_sha256"],
+            "OpenMP runtime witness differs from exact process identity",
+        )
     return d, startup
 
 
@@ -469,6 +489,7 @@ class ObserverHTTP:
         binary: Path,
         *,
         approved_completion_wire_hashes: frozenset[str],
+        runtime_environment: dict[str, Any] | None = None,
     ):
         self.profile, self.descriptor, self.binary = profile, descriptor, _canonical_file(binary)
         receipts.process_identity(profile, descriptor)
@@ -477,9 +498,33 @@ class ObserverHTTP:
             and 1 <= len(approved_completion_wire_hashes) <= 110,
             "Missing exact completion allowlist",
         )
+        require(
+            (profile["schema"] == plan.PROFILE_OPENMP) == (runtime_environment is not None),
+            "Exact runtime environment proof required for this profile",
+        )
+        self.runtime_environment = runtime_environment
         self.approved = frozenset(plan._digest(h) for h in approved_completion_wire_hashes)
         self.consumed: set[str] = set()
         self.failed = False
+
+    def _recheck_environment(self) -> str | None:
+        if self.runtime_environment is None:
+            return None
+        own = self.runtime_environment
+        actual = own["actual_profile_records"]
+        witness = own["runtime_environment_witness"]
+        digest = omp.recheck_live(
+            actual["child_environment"],
+            self.descriptor,
+            witness,
+            actual["loaded_dependencies"]["modules"],
+            self.binary,
+        )
+        require(
+            digest == self.descriptor["runtime_environment_witness_sha256"],
+            "Live OpenMP environment witness changed",
+        )
+        return digest
 
     def request(
         self,
@@ -534,6 +579,7 @@ class ObserverHTTP:
                     "Wrong loopback owner",
                 )
                 _exclusive_pid(raw, client, server, d["pid"])
+                environment_digest = self._recheck_environment()
                 witness = receipts.capture_socket_witness(
                     self.profile,
                     d,
@@ -544,12 +590,20 @@ class ObserverHTTP:
                     wire_json=wire,
                     connection_nonce=hashlib.sha256(uuid4().bytes).hexdigest(),
                     observed_at=_now(),
+                    environment_witness_sha256=environment_digest,
                 )
                 if before_send is not None:
                     before_send(witness)
                 # Reconfirm exact same established socket after potentially slow durable/signature operation.
                 _exclusive_pid(_tcp_table(), client, server, d["pid"])
                 require(alive(), "Owner exited before request")
+                require(
+                    self._recheck_environment() == environment_digest,
+                    "Runtime environment changed before send",
+                )
+                if environment_digest is not None:
+                    _exclusive_pid(_tcp_table(), client, server, d["pid"])
+                    require(alive(), "Owner exited after runtime environment recheck")
                 sock.settimeout(_remaining(deadline))
                 header = (
                     f"POST {route} HTTP/1.1\r\nHost: 127.0.0.1:{PORT}\r\nConnection: close\r\n"
@@ -583,6 +637,10 @@ class ObserverHTTP:
                     require(
                         response.length in (None, 0) and 0 < len(body) <= MAX_HTTP and alive(),
                         "Incomplete native response or changed owner",
+                    )
+                    require(
+                        self._recheck_environment() == environment_digest,
+                        "Runtime environment changed during request",
                     )
                     _remaining(deadline)
                     raw_text = body.decode("utf-8", "strict")
@@ -702,6 +760,11 @@ def collect_approved_plan(
         d,
         binary,
         approved_completion_wire_hashes=frozenset(row["wire_sha256"] for row in manifest["plan"]),
+        **(
+            {"runtime_environment": proofs["native_owner_observation"]}
+            if manifest["profile"]["schema"] == plan.PROFILE_OPENMP
+            else {}
+        ),
     )
     owner = receipts.process_identity(manifest["profile"], d)
     previous = native._utc(owner_release["statement"]["released_at"])
