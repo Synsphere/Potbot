@@ -156,11 +156,14 @@ class Bridge:
         return int(size)
 
     def unload(self) -> None:
+        if self.engine is not None and self.lib.pb_unload(self.engine) != 1:
+            raise ValueError("unload_failed")
+        # Keep the verified CPU backend/DLL set alive for the child lifetime;
+        # release the context and model only. ggml's process-global terminate
+        # handler must never point into a DLL unloaded mid-process.
+
+    def close(self) -> None:
         if self.engine is not None:
-            if self.lib.pb_unload(self.engine) != 1:
-                raise ValueError("unload_failed")
-            # Release backend state too. No claim about physical release until the
-            # manager's independent resource observer has settled.
             self.lib.pb_destroy(self.engine)
             self.engine = None
 
@@ -393,7 +396,10 @@ def _run_locked(path: Path, locks: ExitStack, *, probe_only: bool) -> None:
             sys.stdout.buffer.write(wire)
             sys.stdout.buffer.flush()
     finally:
-        worker.close_model()
+        try:
+            worker.close_model()
+        finally:
+            engine.close()
 
 
 if __name__ == "__main__":

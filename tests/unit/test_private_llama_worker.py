@@ -190,3 +190,19 @@ def test_non_gguf_with_correct_hash_is_rejected(fixture):
     with pytest.raises(ValueError, match="invalid_gguf_magic"):
         call(worker, load)
     mock.load.assert_not_called()
+
+
+def test_native_bridge_unload_releases_weights_without_destroying_runtime():
+    bridge = module.Bridge.__new__(module.Bridge)
+    bridge.engine = 123
+    bridge.lib = Mock()
+    bridge.lib.pb_unload.return_value = 1
+    bridge.unload()
+    bridge.unload()
+    assert bridge.engine == 123
+    assert bridge.lib.pb_unload.call_count == 2
+    bridge.lib.pb_destroy.assert_not_called()
+    bridge.close()
+    bridge.close()
+    bridge.lib.pb_destroy.assert_called_once_with(123)
+    assert bridge.engine is None

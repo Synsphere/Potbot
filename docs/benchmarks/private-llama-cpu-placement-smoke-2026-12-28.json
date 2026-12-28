@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "scope": "isolated functional smoke, not qualification or production authority",
+  "runtime_profile": "private-llamacpp-b12977-cpu-v1",
+  "runtime_artifact_pins": [
+    {
+      "name": "distinct-fixed-manifest.json",
+      "sha256": "42e5eb0eb29ec3c47a181cd1d1854f35bda645e6faaebb6958c60ed38f5640cd"
+    },
+    {
+      "name": "worker.py",
+      "sha256": "fd363358dcc1d238d601795d64731fc4c16fa41598870baaff3c4ee5c719c344"
+    },
+    {
+      "name": "bridge.dll",
+      "sha256": "6dd1b5b70013f15928cc02f9331ef0cfaff751665ae491a4bb8cd46521ea70db"
+    },
+    {
+      "name": "ggml.dll",
+      "sha256": "8d9e6adfdc1487c62e729402cf6f4647f2a6adf323f7fd96aaf77ff3a2b2112e"
+    },
+    {
+      "name": "ggml-cpu-x64.dll",
+      "sha256": "781d113b75a4c09ae71fbca659fd34122b4eb350ca5df6cc257f007f80c3a9ee"
+    },
+    {
+      "name": "libomp.dll",
+      "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+    },
+    {
+      "name": "llama.dll",
+      "sha256": "cb05b45b711db2a108badc576c64f27252e4ad8d570c5f83487c6728f3a18a8d"
+    },
+    {
+      "name": "ggml-base.dll",
+      "sha256": "1197154fccbceb288ef002e27b5901b034c9c3cb2ce488e125ba26599aae6636"
+    }
+  ],
+  "model_sha256": "889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f",
+  "model_bytes": 811843520,
+  "generation_profile": {
+    "context_tokens": 2048,
+    "cpu_threads": 2,
+    "gpu_layers": null,
+    "think": false,
+    "seed": 839,
+    "qualification_output_tokens": 48,
+    "qualification_timeout_seconds": 120,
+    "qualification_adapter": null,
+    "minimum_vram_fraction": null
+  },
+  "source_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+  "upstream_diagnosis_source": "https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/ggml/src/ggml.cpp",
+  "old_attempt": {
+    "initial_ram_gib": 16.63602066040039,
+    "before_load_ram_gib": 16.614910125732422,
+    "minimum_load_ram_gib": 16.575790405273438,
+    "owner_exit_code": 3221226505,
+    "load_receipt": "uncertain",
+    "generation_sent": false,
+    "unload_sent": false,
+    "receipt_sha256": "10175ffcf7dba4d5535f612ca635346db158b9ac798c8debc2104f4a9d4f7e69",
+    "ledger_sha256": "3cd40d21cf066f445216a3cbe6e3f70aeb33ec6f4fa0843b77ad3a3ecd2a53c7",
+    "ledger_unchanged_after_distinct_attempt": true
+  },
+  "diagnostics": {
+    "old_plugin_only": {
+      "exit_code": 3,
+      "stderr_assertion": "GGML_ASSERT(prev != ggml_uncaught_exception) failed",
+      "weights_loaded": false,
+      "receipt_sha256": "1d32e4c1cc23a2d9fc551bd3e0f51a4dfb183bd5e71835889bf46246d9df4b85"
+    },
+    "rebuilt_plugin_only": {
+      "exit_code": 0,
+      "bridge_sha256": "6dd1b5b70013f15928cc02f9331ef0cfaff751665ae491a4bb8cd46521ea70db",
+      "steps": [
+        "two ABI probes",
+        "one CPU plugin create",
+        "live ABI probe",
+        "two empty unloads",
+        "destroy",
+        "post-destroy ABI probe",
+        "duplicate create denied"
+      ],
+      "weights_loaded": false,
+      "receipt_sha256": "aebd9d97e4e0aee89c78b9ba086b5bc012c7a50e0cf8367db226c0b5303f3dee"
+    }
+  },
+  "distinct_fixed_attempt": {
+    "cold_guard_gib": 14.5,
+    "resident_guard_gib": 12,
+    "initial_ram_gib": 15.895092010498047,
+    "before_load_ram_gib": 15.786888122558594,
+    "minimum_load_ram_gib": 15.088798522949219,
+    "load_returned": {
+      "model": "private-llamacpp:qwen35-08b-smoke",
+      "done": true,
+      "done_reason": "load"
+    },
+    "loaded_model_size_bytes": 800881920,
+    "reported_vram_bytes": 0,
+    "owner_gpu_process_absent": true,
+    "generation_returned": {
+      "model": "private-llamacpp:qwen35-08b-smoke",
+      "done": true,
+      "done_reason": "length",
+      "message": {
+        "role": "assistant",
+        "content": "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n"
+      },
+      "prompt_eval_count": 15,
+      "eval_count": 16
+    },
+    "expected_exact_answer": "OK",
+    "exact_answer_match": false,
+    "idle_elapsed_seconds": 61.22099781036377,
+    "unload_returned": {
+      "model": "private-llamacpp:qwen35-08b-smoke",
+      "done": true,
+      "done_reason": "unload"
+    },
+    "unload_inventory": {
+      "models": []
+    },
+    "physical_baseline": {
+      "working_set_bytes": 19144704,
+      "private_commit_bytes": 12017664
+    },
+    "physical_loaded": {
+      "working_set_bytes": 983052288,
+      "private_commit_bytes": 537571328
+    },
+    "physical_released": {
+      "working_set_bytes": 32092160,
+      "private_commit_bytes": 27758592
+    },
+    "owner_closed": true,
+    "owner_pid_absent": true,
+    "post_cleanup_model_listener_count": 0,
+    "post_cleanup_physical_free_gib": 15.748970031738281,
+    "owned_teardown_exit_code": 1,
+    "broker_receipts": [
+      [
+        "load",
+        "returned"
+      ],
+      [
+        "generation",
+        "returned"
+      ],
+      [
+        "unload",
+        "returned"
+      ]
+    ],
+    "receipt_sha256": "fde8a457bcfa3f682ebf87d510c461c60f2f004e2588b6dce896c35ecbe33172",
+    "ledger_sha256": "1da11be9d147c77b6a5faf607aab96903426673b3e3daff9226bfeb6b0745c75"
+  },
+  "functional_lifecycle_pass": true,
+  "semantic_qualification_pass": false,
+  "production_activation": false
+}

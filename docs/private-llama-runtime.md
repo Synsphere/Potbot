@@ -167,3 +167,63 @@ were additionally fenced by the preliminary strict preflight and refined
 in the controller. No model was loaded, no request dispatched, no benchmark
 attempt consumed, and the qualification lane was released. The runtime is
 still not qualified.
+
+## First real owner-bound lifecycle observed, 2026-12-28
+
+See the [sanitized functional receipt](benchmarks/private-llama-cpu-placement-smoke-2026-12-28.json).
+With the local benchmark lane explicitly reserved, Potbot stopped, all known
+model ports unbound, and sufficient physical RAM, an initial real private
+broker load failed before weight placement returned: the child exited with
+Windows fail-fast 0xc0000409. The unique load receipt remained uncertain; no
+generation or unload was dispatched, and the old ledger was preserved.
+
+A separate model-free native plugin diagnostic reproduced ggml's duplicate
+uncaught-exception-handler assertion between ABI probe and CPU backend setup.
+[The exact upstream source](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/ggml/src/ggml.cpp)
+registers a process-global terminate handler on DLL load. The old probe
+unloaded DLLs and then created an engine using another load of those DLLs.
+The repaired bridge uses one process-lifetime exact DLL set, allows a single
+engine creation, and retains that backend across explicit weight/context
+unloads. It refuses duplicate create and verifies CPU registration/devices
+before calling upstream backend initialization, which otherwise discovers
+all backends when the registry is empty. No assertion is suppressed.
+The native bridge API is called serially by one private child thread, as
+designed; no alternate ingress or concurrent DLL lifecycle is supported.
+
+An independent model-free regression with the rebuilt bridge resolved the
+failure: two ABI probes, one actual x64 CPU plugin create, an ABI probe with
+the backend active, two empty unloads, engine destroy, another ABI probe,
+and duplicate creation denial all passed. No model path or weights were
+supplied to that diagnostic. Twenty focused synthetic tests passed.
+
+A separately authorized distinct real functional smoke used a new owner
+child, manifest, and ledger, never replaying the old uncertain load. It
+observed real private model residency, generation, and the coordinator's
+actual idle-unload path:
+
+- Cold physical RAM was 15.79 GiB immediately before dispatch; the measured
+  minimum stayed above the 12 GiB resident reserve.
+- Logical model size 800,881,920 bytes, reported VRAM 0. The owner was absent
+  from the NVIDIA compute list at the recorded placement observation.
+- Independent working set increased from 19.1 MB to 983.1 MB, private commit
+  12.0 MB to 537.6 MB.
+- One generation returned terminal length (15 prompt tokens, 16 generated
+  tokens). The actual content began a thinking trace instead of the
+  requested exact word OK. This does **not** qualify the model, nonthinking
+  chat template, or production response contract.
+- After an actual ~61-second coordinator idle interval, unload returned
+  successfully and owner residency was empty. Working set fell to 32.1 MB
+  and private commit to 27.8 MB.
+- The existing private backend's owner-only close terminated the already
+  unloaded child (exit code 1). Independent process/listener readback confirmed
+  its PID absent and no model listeners, and free physical RAM returned to
+  15.75 GiB. No graceful child lifecycle claim is made from the exit code.
+- The broker recorded exactly one load, one generation, and one unload,
+  all returned. The distinct first attempt's uncertain ledger remained
+  unchanged.
+
+This is concrete automatic load/generation/idle-unload functional evidence
+for the isolated CPU private worker, not a new qualified specialization or
+production registration. The exact nonthinking template/adapter must be
+verified and independently qualified; no previous qualification transfers.
+Potbot remained stopped throughout.

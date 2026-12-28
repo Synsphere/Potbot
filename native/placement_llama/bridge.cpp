@@ -43,6 +43,7 @@ struct Api {
     PB_SYMBOL(llama_sampler_sample);
     PB_SYMBOL(llama_sampler_free);
     PB_SYMBOL(ggml_backend_load);
+    PB_SYMBOL(ggml_backend_reg_count);
     PB_SYMBOL(ggml_backend_dev_count);
     PB_SYMBOL(ggml_backend_dev_get);
     PB_SYMBOL(ggml_backend_dev_type);
@@ -79,21 +80,48 @@ struct Api {
         PB_BIND(llama, llama_sampler_sample);
         PB_BIND(llama, llama_sampler_free);
         PB_BIND(ggml, ggml_backend_load);
+        PB_BIND(ggml, ggml_backend_reg_count);
         PB_BIND(ggml, ggml_backend_dev_count);
         PB_BIND(ggml, ggml_backend_dev_get);
         PB_BIND(ggml_base, ggml_backend_dev_type);
 #undef PB_BIND
         return true;
     }
-    ~Api() {
-        if (llama) FreeLibrary(llama);
-        if (ggml) FreeLibrary(ggml);
-        if (ggml_base) FreeLibrary(ggml_base);
-    }
+    // ggml registers a process-global C++ terminate callback on DLL load.
+    // Unloading it while the callback survives leaves a dangling address;
+    // reloading can trip ggml's duplicate-handler assertion. This reviewed
+    // child uses one exact DLL set for its lifetime; the OS releases it at
+    // child exit. Do not FreeLibrary between probe/load/unload.
+    ~Api() = default;
 };
 
+static Api * shared_api = nullptr;
+static std::wstring shared_llama, shared_ggml, shared_base;
+static bool engine_created = false;
+
+static Api * acquire_api(const wchar_t * llama, const wchar_t * ggml, const wchar_t * base) {
+    if (!llama || !ggml || !base) return nullptr;
+    if (shared_api) {
+        return shared_llama == llama && shared_ggml == ggml && shared_base == base
+            ? shared_api : nullptr;
+    }
+    // A failed bind is terminal for the child; do not unload/retry a partially
+    // initialized DLL set. Keep the single bridge instance process-private.
+    static bool binding_attempted = false;
+    if (binding_attempted) return nullptr;
+    binding_attempted = true;
+    auto * api = new Api;
+    if (!api->bind(llama, ggml, base)) return nullptr;
+    shared_llama = llama;
+    shared_ggml = ggml;
+    shared_base = base;
+    shared_api = api;
+    return shared_api;
+}
+
 struct Engine {
-    Api api;
+    Api &api;
+    explicit Engine(Api &shared) : api(shared) {}
     bool initialized = false;
     llama_model *model = nullptr;
     llama_context *ctx = nullptr;
@@ -113,27 +141,31 @@ struct Engine {
 // ABI probe resolves every symbol and calls the two struct-return defaults.
 // No backend init, device discovery, model or weight loading.
 PB_EXPORT int pb_probe(const wchar_t *llama, const wchar_t *ggml, const wchar_t *base) {
-    Api api;
-    if (!api.bind(llama, ggml, base)) return 0;
-    auto m = api.llama_model_default_params_p();
-    auto c = api.llama_context_default_params_p();
+    auto * api = acquire_api(llama, ggml, base);
+    if (!api) return 0;
+    auto m = api->llama_model_default_params_p();
+    auto c = api->llama_context_default_params_p();
     return !m.vocab_only && !m.no_alloc && c.n_batch > 0 && c.n_ubatch > 0 ? 1 : 0;
 }
 
 PB_EXPORT Engine *pb_create_cpu(const wchar_t *llama, const wchar_t *ggml, const wchar_t *base,
                                 const char *cpu_backend) {
     try {
-        auto e = std::make_unique<Engine>();
-        if (!e->api.bind(llama, ggml, base)) return nullptr;
+        auto * api = acquire_api(llama, ggml, base);
+        if (!api || engine_created) return nullptr;
+        engine_created = true;
+        auto e = std::make_unique<Engine>(*api);
         // Exactly one explicitly selected CPU plugin, never auto-discover CUDA/RPC.
-        if (!e->api.ggml_backend_load_p(cpu_backend)) return nullptr;
-        e->api.llama_backend_init_p();
-        e->initialized = true;
+        if (!e->api.ggml_backend_load_p(cpu_backend) || e->api.ggml_backend_reg_count_p() == 0) return nullptr;
         auto n = e->api.ggml_backend_dev_count_p();
         if (n == 0) return nullptr;
         for (size_t i = 0; i < n; ++i)
             if (e->api.ggml_backend_dev_type_p(e->api.ggml_backend_dev_get_p(i))
                 != GGML_BACKEND_DEVICE_TYPE_CPU) return nullptr;
+        // Upstream initializes all backends if the registration list is empty.
+        // The explicitly loaded CPU backend was independently verified above.
+        e->api.llama_backend_init_p();
+        e->initialized = true;
         return e.release();
     } catch (...) { return nullptr; }
 }
