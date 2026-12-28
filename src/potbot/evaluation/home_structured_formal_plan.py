@@ -303,6 +303,7 @@ def _source_hashes() -> dict[str, str]:
         home_direct_qualification,
         home_structured_native_receipts,
         home_structured_observer_collect,
+        home_structured_signing,
         home_structured_state_review,
         routing_probes,
     )
@@ -313,6 +314,7 @@ def _source_hashes() -> dict[str, str]:
         home_structured_state_review,
         home_structured_native_receipts,
         home_structured_observer_collect,
+        home_structured_signing,
         routing_probes,
         prompt_compiler,
         owner_bound_transport,
@@ -560,25 +562,15 @@ def _signed(envelope: object, pin: str, expected: dict[str, Any]) -> None:
     _verify(entry["proof"], pin, signing_message(expected), "structured Home predispatch")
 
 
-def verify_predispatch_release(
+def verify_private_manifest(
     manifest: dict[str, Any],
-    trust: object,
-    observer_envelope: object,
-    owner_envelope: object,
     *,
     mapping_rows: Sequence[object],
     sealed_references: Sequence[object],
     validation_records: Sequence[object],
     adapter_audit: object,
-    now: datetime | None = None,
-) -> dict[str, Any]:
-    """Verify exact rederived manifest and signed predispatch bindings.
-
-    Load trust from an independent registered owner/observer authority.
-    The separately audited adapter must bind the actual raw source materials;
-    a signature cannot itself establish narrative validity or human authorship.
-    No model dispatch, real provider authority or qualification grant.
-    """
+) -> None:
+    """Re-derive the exact private cohort before operator authority."""
     require(
         type(manifest) is dict
         and all(
@@ -608,25 +600,43 @@ def verify_predispatch_release(
         canonical_json(expected_manifest) == canonical_json(manifest),
         "Manifest is not exact rederived structured cohort",
     )
-    return verify_signed_predispatch_bindings(
-        manifest, trust, observer_envelope, owner_envelope, now=now
-    )
 
 
-def verify_signed_predispatch_bindings(
+def verify_predispatch_release(
     manifest: dict[str, Any],
     trust: object,
     observer_envelope: object,
     owner_envelope: object,
     *,
+    mapping_rows: Sequence[object],
+    sealed_references: Sequence[object],
+    validation_records: Sequence[object],
+    adapter_audit: object,
     now: datetime | None = None,
 ) -> dict[str, Any]:
-    """Verify the public signed bindings for a collector with no sealed labels.
+    """Verify exact rederived manifest and signed predispatch bindings.
 
-    This never replaces full private manifest rederivation at final verification.
-    Independent registered authority must have verified private proofs before
-    signing the exact manifest hash. No dispatch or quality grant is issued.
+    Load trust from an independent registered owner/observer authority.
+    The separately audited adapter must bind the actual raw source materials;
+    a signature cannot itself establish narrative validity or human authorship.
+    No model dispatch, real provider authority or qualification grant.
     """
+    verify_private_manifest(
+        manifest,
+        mapping_rows=mapping_rows,
+        sealed_references=sealed_references,
+        validation_records=validation_records,
+        adapter_audit=adapter_audit,
+    )
+    return verify_signed_predispatch_bindings(
+        manifest, trust, observer_envelope, owner_envelope, now=now
+    )
+
+
+def validate_registered_scope(
+    manifest: dict[str, Any], trust: object, *, now: datetime | None = None
+) -> tuple[dict[str, Any], datetime, datetime]:
+    """Validate the exact registered manifest and independent signer scope."""
     require(
         type(manifest) is dict and manifest.get("source_sha256") == _source_hashes(),
         "Current structured collector/source pins differ",
@@ -673,8 +683,15 @@ def verify_signed_predispatch_bindings(
     )
     reg = _utc(t["registered_at"])
     require(current - timedelta(days=30) <= reg <= current, "Trust stale or future")
+    return t, reg, current
+
+
+def observer_statement(
+    manifest: dict[str, Any], trust: object, raw: object, *, now: datetime | None = None
+) -> dict[str, Any]:
+    t, reg, current = validate_registered_scope(manifest, trust, now=now)
     observation = fields(
-        fields(observer_envelope, {"statement", "proof"}, "observer envelope")["statement"],
+        raw,
         {
             "schema",
             "trust_sha256",
@@ -706,9 +723,29 @@ def verify_signed_predispatch_bindings(
         "native_owner_observation_sha256",
     ):
         expected[k] = _digest(observation[k])
-    _signed(observer_envelope, observer, expected)
+    require(canonical_json(observation) == canonical_json(expected), "Observer statement differs")
+    return expected
+
+
+def release_statement(
+    manifest: dict[str, Any],
+    trust: object,
+    observer_envelope: object,
+    raw: object,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    t, _, current = validate_registered_scope(manifest, trust, now=now)
+    observed_statement = observer_statement(
+        manifest,
+        t,
+        fields(observer_envelope, {"statement", "proof"}, "observer envelope")["statement"],
+        now=current,
+    )
+    _signed(observer_envelope, t["registered_observer_signer_sha256"], observed_statement)
+    observed = _utc(observed_statement["observed_at"])
     release = fields(
-        fields(owner_envelope, {"statement", "proof"}, "owner envelope")["statement"],
+        raw,
         {
             "schema",
             "trust_sha256",
@@ -741,7 +778,35 @@ def verify_signed_predispatch_bindings(
         "horizon": HORIZON,
         "released_at": release["released_at"],
     }
-    _signed(owner_envelope, owner, expected_release)
+    require(
+        canonical_json(release) == canonical_json(expected_release), "Release statement differs"
+    )
+    return expected_release
+
+
+def verify_signed_predispatch_bindings(
+    manifest: dict[str, Any],
+    trust: object,
+    observer_envelope: object,
+    owner_envelope: object,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Verify the public signed bindings for a collector with no sealed labels.
+
+    This never replaces full private manifest rederivation at final verification.
+    Independent registered authority must have verified private proofs before
+    signing the exact manifest hash. No dispatch or quality grant is issued.
+    """
+    t, _, current = validate_registered_scope(manifest, trust, now=now)
+    expected_release = release_statement(
+        manifest,
+        t,
+        observer_envelope,
+        fields(owner_envelope, {"statement", "proof"}, "owner envelope")["statement"],
+        now=current,
+    )
+    _signed(owner_envelope, t["registered_owner_signer_sha256"], expected_release)
     return {
         "manifest_sha256": t["manifest_sha256"],
         "profile_sha256": t["profile_sha256"],
