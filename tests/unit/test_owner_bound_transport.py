@@ -46,6 +46,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
     def do_GET(self):
+        if self.path == '/api/version': self.answer({'version': '0.40.17'}); return
         if mode == 'placement': self.answer({'models': [row] if self.path == '/api/tags' or resident else []})
         else: self.answer({'models': [], 'fixture': True})
     def do_POST(self):
@@ -128,11 +129,12 @@ def _load():
 
 def test_actual_child_established_pid_before_bounded_read_and_empty_post(child):
     assert _call(child, child.pin, "GET", "/api/tags") == {"models": [], "fixture": True}
+    assert _call(child, child.pin, "GET", "/api/version") == {"version": "0.40.17"}
     data = _load()
     assert _call(child, child.pin, "POST", "/api/chat", data) == data
     unload = {"model": "fixture:latest", "messages": [], "stream": False, "keep_alive": 0}
     assert _call(child, child.pin, "POST", "/api/chat", unload) == unload
-    assert len(child.marker.read_text().splitlines()) == 3
+    assert len(child.marker.read_text().splitlines()) == 4
 
 
 def test_actual_wrong_alive_process_cannot_send_to_child(child):
@@ -153,7 +155,7 @@ def test_wrong_birth_or_binary_never_writes(child, change):
 @pytest.mark.parametrize(
     ("method", "path", "data"),
     [
-        ("GET", "/api/version", None),
+        ("GET", "/api/show", None),
         ("POST", "/api/chat", {**_load(), "messages": [{"role": "user", "content": "fixture"}]}),
         ("POST", "/api/chat", {**_load(), "model": "unknown:latest"}),
         (

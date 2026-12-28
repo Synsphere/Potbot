@@ -258,7 +258,7 @@ class _DeadlineSocket:
 
 
 def _body(pin: OwnerPin, method: str, path: str, data: dict[str, Any] | None) -> bytes:
-    if method == "GET" and path in ("/api/tags", "/api/ps") and data is None:
+    if method == "GET" and path in ("/api/tags", "/api/ps", "/api/version") and data is None:
         return b""
     if method != "POST" or path != "/api/chat" or type(data) is not dict:
         raise ProbeDeferred("owner_transport_operation_denied")

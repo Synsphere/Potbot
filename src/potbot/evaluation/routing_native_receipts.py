@@ -12,7 +12,8 @@ import json
 import math
 import re
 import time
-from dataclasses import asdict, dataclass
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -59,6 +60,7 @@ def _unique(items: list[tuple[str, Any]]) -> dict[str, Any]:
 class NativeQuality(PortableQuality):
     runner_origin: str
     runner_version: str
+    version_observer: Callable[[str], str] | None = field(default=None, compare=False, repr=False)
 
     def current(self) -> bool:
         try:
@@ -66,9 +68,10 @@ class NativeQuality(PortableQuality):
                 self.expires_at > time.time()
                 and not self.path.is_symlink()
                 and hashlib.sha256(_read(self.path)).hexdigest() == self.file_sha256
-                and _runner_version(self.runner_origin) == self.runner_version
+                and (self.version_observer or _runner_version)(self.runner_origin)
+                == self.runner_version
             )
-        except (OSError, InvalidInputError, ValueError, httpx.HTTPError):
+        except (OSError, DomainError, ValueError, httpx.HTTPError):
             return False
 
     def view(self) -> dict[str, Any]:
@@ -550,9 +553,11 @@ def load_native_quality(
     candidates: list[Candidate],
     settings: Settings,
     policy: HostedPolicy,
+    *,
+    version_observer: Callable[[str], str] | None = None,
 ) -> tuple[dict[tuple[Candidate, str, str], NativeQuality], dict[str, str]]:
-    accepted = {}
-    held = {}
+    accepted: dict[tuple[Candidate, str, str], NativeQuality] = {}
+    held: dict[str, str] = {}
     if not settings.specialized_routing or not settings.native_quality_trust:
         return accepted, held
     by_runtime = {
@@ -578,7 +583,9 @@ def load_native_quality(
             role, level, passed, total, lower, expiry = regrade(bundle, target, policy, context)
             origin = policy.local_runner(target.name).origin
             if origin not in versions:
-                versions[origin] = _runner_version(origin)
+                versions[origin] = (version_observer or _runner_version)(origin)
+                if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", versions[origin]):
+                    raise InvalidInputError("Unknown native runner version")
             source_runner = json.loads(bundle["execution_settings_text"])["runner"]
             if not source_runner.startswith("ollama-" + versions[origin] + "-"):
                 held[key] = "native_runner_version_changed"
@@ -590,7 +597,17 @@ def load_native_quality(
                 held[key] = "native_target_memory_measurement_required"
                 continue
             value = NativeQuality(
-                path, pin, pin, passed, total, lower, 0, expiry, origin, versions[origin]
+                path,
+                pin,
+                pin,
+                passed,
+                total,
+                lower,
+                0,
+                expiry,
+                origin,
+                versions[origin],
+                version_observer,
             )
             k = (target, role, level)
             if k not in accepted or value.lower_95 > accepted[k].lower_95:

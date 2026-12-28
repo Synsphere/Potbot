@@ -388,3 +388,13 @@ def test_reviewed_legacy_mixed_receipt_requires_all_raw_cases_and_exact_live_wir
     monkeypatch.setattr(native, "_runner_version", lambda _origin: "0.40.18")
     scores, held = native.load_native_quality(tmp_path, actor, [candidate], settings, policy)
     assert not scores and held == {"native:legacy.json": "native_runner_version_changed"}
+
+    # Verified owner observation overrides the bare endpoint probe, and is
+    # retained in the receipt current check.
+    observed = ["0.40.17"]
+    scores, held = native.load_native_quality(
+        tmp_path, actor, [candidate], settings, policy, version_observer=lambda origin: observed[0]
+    )
+    assert not held and scores[(candidate, "reasoning", "complex")].current()
+    observed[0] = "0.40.18"
+    assert not scores[(candidate, "reasoning", "complex")].current()
