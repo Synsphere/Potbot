@@ -1,0 +1,175 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "4ba9ecb8d91ffed2c118ade48326dc021eee3d11adde6d893c8bf45572fa77c3",
+  "plan": {
+    "benchmark_role": "reasoning routing",
+    "checkpoint_bytes": 5027783488,
+    "checkpoint_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "cold_min_ram_gib": 8,
+    "context_size": 4096,
+    "difficulty": "complex",
+    "distinct_profile": "native complex difficulty; same pinned model/generation as prior incomplete standard but distinct source case ids and exact input text, no replay",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 384,
+    "min_ram_gib": 1.5,
+    "model_repo": "Qwen/Qwen3-8B-GGUF",
+    "model_revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "native_wire": "Jinja ChatML /v1/chat/completions native thinking on, separate deepseek reasoning_content, no generation grammar; exact final decimal integer grading",
+    "profile": "raw-v1",
+    "qualification_gate": "53 terminal, >=52 exact and Wilson>=.90, stop after two failures",
+    "reasoning_budget": 256,
+    "request_timeout_s": 180,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_gate": "12/12 with actual separated reasoning",
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 53,
+        "frozen_sha256": "51db0dc0c052637164c7e68e4979d74cf0f2b7f16ddd483d449c98f655fa843d",
+        "identity": "55dcd65f565587a3ed06a25e131ebef56e07ba428a4392acb9c1460ba7683e14",
+        "plan_file_sha256": "f312a100099b1f3b9b0ba3303ca03fe2578e11823e2edc513ea94eabab1fd6c4"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "da58c097f68c0509cf75a6a4ceaa945499760894cceacbe5b5c82553f2af8389",
+        "identity": "f778a67de8269f1e6577e903778b2794fc41df45486d4f0b488c3a0278e68a1d",
+        "plan_file_sha256": "14449c59db88b18363e394b2353fa44692583c63573416bb71aa66f7890d5504"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-8b-raw-thinking-complex-384",
+      "max_output_tokens": 384,
+      "model": "qwen3:8b",
+      "provider": null,
+      "revision": "sha256:d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "roles": [
+        "hypothesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "f0ed4ba005aafdbc31144999999ac80032cd734127dda5e8b0051053e3e45cc5",
+  "qualification": false,
+  "regrade": {
+    "qualification": {
+      "count": 53,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 53
+    },
+    "qualification_pass": false,
+    "screen": {
+      "correct": 3,
+      "count": 12,
+      "dispatched": 12,
+      "length": 3,
+      "lower_bound": 0.08894166839405473,
+      "median_seconds": 28.18425168649992,
+      "rows": [
+        {
+          "correct": false,
+          "finish": "length",
+          "id": "reasoning-routing-complex-0564",
+          "latency_s": 33.57162741299999,
+          "reasoning_chars": 805
+        },
+        {
+          "correct": false,
+          "finish": "length",
+          "id": "reasoning-routing-complex-0565",
+          "latency_s": 37.99815958399995,
+          "reasoning_chars": 703
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0566",
+          "latency_s": 27.774867919999906,
+          "reasoning_chars": 910
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0567",
+          "latency_s": 21.01917562499989,
+          "reasoning_chars": 876
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0568",
+          "latency_s": 26.712955615000055,
+          "reasoning_chars": 704
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0569",
+          "latency_s": 25.468724430999828,
+          "reasoning_chars": 769
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0570",
+          "latency_s": 22.54396448100033,
+          "reasoning_chars": 960
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0571",
+          "latency_s": 27.420901005999895,
+          "reasoning_chars": 1004
+        },
+        {
+          "correct": false,
+          "finish": "length",
+          "id": "reasoning-routing-complex-0572",
+          "latency_s": 37.68891857399967,
+          "reasoning_chars": 931
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0573",
+          "latency_s": 40.050107146999835,
+          "reasoning_chars": 805
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0574",
+          "latency_s": 31.04131039599997,
+          "reasoning_chars": 864
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-complex-0575",
+          "latency_s": 28.593635452999933,
+          "reasoning_chars": 871
+        }
+      ],
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}

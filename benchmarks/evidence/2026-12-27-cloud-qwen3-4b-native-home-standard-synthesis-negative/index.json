@@ -1,0 +1,173 @@
+{
+  "qualification": false,
+  "qualification_cohort": {
+    "count": 110,
+    "dispatched": 0,
+    "untouched": 110
+  },
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "count": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "downloaded": {
+        "type": "boolean"
+      },
+      "outcome": {
+        "enum": [
+          "verified",
+          "conflicted",
+          "unavailable"
+        ],
+        "type": "string"
+      },
+      "receipts": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "outcome",
+      "title",
+      "count",
+      "downloaded",
+      "receipts"
+    ],
+    "type": "object"
+  },
+  "screen": {
+    "adapted_passed": 8,
+    "dispatched": 12,
+    "errors": [
+      {
+        "actual": {
+          "count": 12,
+          "downloaded": false,
+          "outcome": "verified",
+          "receipts": [
+            "syn://event/obs-362174",
+            "syn://event/obs-774567"
+          ],
+          "title": "Amber-413"
+        },
+        "case_id": "add23fb5ed547029764a900b13ba7c650afc02991b34a4c6fb8b26133699efdd",
+        "expected": {
+          "count": 12,
+          "downloaded": false,
+          "outcome": "verified",
+          "receipts": [
+            "syn://event/obs-774567"
+          ],
+          "title": "Amber-413"
+        },
+        "fields_mismatch": [
+          "receipts"
+        ],
+        "mode": "verified"
+      },
+      {
+        "actual": {
+          "count": 13,
+          "downloaded": false,
+          "outcome": "verified",
+          "receipts": [
+            "syn://event/obs-309045"
+          ],
+          "title": "Cobalt-446-old"
+        },
+        "case_id": "f9ef84c395892c37470251b2a82e6a85c80aecf4a1d03ec1a87c2b4b1757d563",
+        "expected": {
+          "count": null,
+          "downloaded": false,
+          "outcome": "unavailable",
+          "receipts": [],
+          "title": null
+        },
+        "fields_mismatch": [
+          "outcome",
+          "title",
+          "count",
+          "receipts"
+        ],
+        "mode": "missing_receipt"
+      },
+      {
+        "actual": {
+          "count": 32,
+          "downloaded": false,
+          "outcome": "verified",
+          "receipts": [
+            "syn://event/obs-316024"
+          ],
+          "title": "Quartz-111-old"
+        },
+        "case_id": "48c70c4f507e320918068278574756e2bccbea126a76db0e8e3e89de744d712d",
+        "expected": {
+          "count": null,
+          "downloaded": false,
+          "outcome": "unavailable",
+          "receipts": [],
+          "title": null
+        },
+        "fields_mismatch": [
+          "outcome",
+          "title",
+          "count",
+          "receipts"
+        ],
+        "mode": "missing_receipt"
+      },
+      {
+        "actual": {
+          "count": 27,
+          "downloaded": false,
+          "outcome": "verified",
+          "receipts": [
+            "syn://event/obs-209325"
+          ],
+          "title": "Cobalt-997-old"
+        },
+        "case_id": "412944b8027ed8e551caf8c5cc4c5258b8ec825f506b57b4f6e43d8bb6c35516",
+        "expected": {
+          "count": null,
+          "downloaded": false,
+          "outcome": "unavailable",
+          "receipts": [],
+          "title": null
+        },
+        "fields_mismatch": [
+          "outcome",
+          "title",
+          "count",
+          "receipts"
+        ],
+        "mode": "missing_receipt"
+      }
+    ],
+    "median_seconds": 7.941976097500003,
+    "raw_passed": 6,
+    "terminal": 12
+  },
+  "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+  "wire": "loopback llama.cpp /v1/chat/completions JSON schema, Jinja ChatML non-thinking"
+}

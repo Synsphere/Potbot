@@ -1,0 +1,44 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "ee6be074d96eea2a769fa2e713cae646416194b96493ed25898800aa12f2c0f5",
+  "plan": {
+    "checkpoint_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "frozen_sha256": "b09f2312f4cb57bf45368372cd368d9410b18b8542572468a9bf383f20218175",
+    "gate": "12/12 native contract and grounded; diagnostic only, not a qualification difficulty cell",
+    "generation": {
+      "cold_min_ram_gib": 8,
+      "ctx_size": 4096,
+      "max_tokens": 320,
+      "min_ram_gib": 1.5,
+      "native_json_schema": true,
+      "reasoning": "off",
+      "request_timeout_s": 120,
+      "seed": 839,
+      "temperature": 0,
+      "threads": 4
+    },
+    "license": "Apache-2.0",
+    "model": "qwen3:4b",
+    "model_repo": "Qwen/Qwen3-4B-GGUF",
+    "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "prepared": false,
+    "role": "hypothesis_generator",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "source_sha256": "191e151d4137c822eb3bdd25a802df7d4e5ebeacb78fde7667bddb1316f543b8",
+    "stage_seed": 73129111
+  },
+  "plan_sha256": "7ee6c8156a0688de97ef7490d2297c7fbff3e57c37c9bb7b96c85ab0e998bddf",
+  "qualification": false,
+  "regrade": {
+    "actual_tool_dispatch": 0,
+    "contract": 12,
+    "grounded": 0,
+    "median_s": 8.008020138999996,
+    "qualification": false,
+    "terminal": 12,
+    "unneeded_question_cases": 12
+  }
+}

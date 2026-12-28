@@ -1,0 +1,61 @@
+{
+  "checkpoint_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+  "paired_same_screen": true,
+  "profiles": [
+    {
+      "archive": "qwen3-4b-native-reasoning-standard-96-negative.zip",
+      "archive_sha256": "9d5c3641f3f6b91d8d2d2c8cbb9ca8b117ab12bee061d8f200334386596a6b7e",
+      "context": 1024,
+      "correct": 3,
+      "length": 8,
+      "max_output": 96,
+      "median_seconds": 5.022707605999983,
+      "not_qualified": true,
+      "plan_sha256": "993fbe7f827a09024615d2aab7e1efb8cf90af7a55281679d7bb943abc12d950",
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "4aa97ecc8d97976fbb6c1cb846baa3f094d6b1c93df8b41aaf0233126be00aef",
+        "identity": "85eb536e12929b57dbb547713a766f557c37df9ce419115cb40173a5b8c9b401",
+        "plan_file_sha256": "7b5724954f694080c296ce075fdeb012a536ebb58bd0d5243e0977bbf9da5b83"
+      },
+      "reasoning_budget": 64,
+      "scored": 12,
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "3fd72c866a29d26991825e734642877608e9be36680306bb4e2e36b1c3de0007",
+        "identity": "61bcda114b7485cc108f196a61b06e932cf04a9828cc3761d5225f9015a6705e",
+        "plan_file_sha256": "7b5beaac4e8ea8c446df6ab96ba59430b801fbfc06edd025c49584c453750a88"
+      },
+      "untouched": 110
+    },
+    {
+      "archive": "qwen3-4b-native-reasoning-standard-384-negative.zip",
+      "archive_sha256": "ee59dfc60e724d0d4671d13d5c08501dd75b63de3ce356128726a9c70615423f",
+      "context": 4096,
+      "correct": 10,
+      "length": 1,
+      "max_output": 384,
+      "median_seconds": 11.126334920500028,
+      "not_qualified": true,
+      "plan_sha256": "9e07c4ec693b870b1a32e98a1a347730db876c2ec0dfc60220639c61a5341903",
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "4aa97ecc8d97976fbb6c1cb846baa3f094d6b1c93df8b41aaf0233126be00aef",
+        "identity": "bb9bebaacbf95f26a03a56a0ccfeeded24a4d2d62240bd1f8bb9090397c5767d",
+        "plan_file_sha256": "e48d39ed4953e9e4338849f9865f23947c3b10880ea6a7c53e6452c1be742415"
+      },
+      "reasoning_budget": 256,
+      "scored": 12,
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "3fd72c866a29d26991825e734642877608e9be36680306bb4e2e36b1c3de0007",
+        "identity": "488a2cd85a0ad12f6b5bd0fd5ab7865d481ed6785670f5aebfa0cc80fe130f57",
+        "plan_file_sha256": "30d2aadadc51c07bca6dca6b87c5562b396057549904c7b80a923b2fe62f6d9d"
+      },
+      "untouched": 110
+    }
+  ],
+  "qualification": false,
+  "runner": "official llama.cpp b13735 CPU",
+  "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9"
+}

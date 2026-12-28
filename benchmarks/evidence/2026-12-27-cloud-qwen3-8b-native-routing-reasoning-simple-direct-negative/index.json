@@ -1,0 +1,361 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "819dfb6db8572f3e8dcdb263f38329f285ca820441eb54693c9a5d6c0ea6a70c",
+  "errors": [
+    {
+      "expected": 69,
+      "id": "reasoning-routing-simple-0004",
+      "prompt": "A bag has 57 coins. Add 12. How many now?\nReturn only the decimal integer, without explanation.",
+      "raw": "70"
+    },
+    {
+      "expected": 80,
+      "id": "reasoning-routing-simple-0022",
+      "prompt": "A queue has 94 people. 14 leave. How many remain?\nReturn only the decimal integer, without explanation.",
+      "raw": "79"
+    }
+  ],
+  "plan": {
+    "benchmark_role": "reasoning routing",
+    "checkpoint_bytes": 5027783488,
+    "checkpoint_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "cold_min_ram_gib": 8,
+    "context_size": 1024,
+    "difficulty": "simple",
+    "distinct_profile": "simple actual routing case; direct nonthinking syntax-constrained output, no answer leakage; different difficulty IDs and prompts",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 64,
+    "min_ram_gib": 1.5,
+    "model_repo": "Qwen/Qwen3-8B-GGUF",
+    "model_revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "native_wire": "Jinja ChatML native nonthinking; syntax-only integer GBNF or shape-only JSON schema; actual strict raw-v1 grading",
+    "profile": "raw-v1",
+    "qualification_gate": "563 terminal, >=562 exact and Wilson>=.99, stop after two failures",
+    "reasoning_budget": 0,
+    "request_timeout_s": 60,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_gate": "12/12 exact raw-v1 direct outputs",
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 563,
+        "frozen_sha256": "cc2e71c60178841ba21ee8ef9ccda53330a6b8d2749b7442e561c13c6111787c",
+        "identity": "b167ebfe145d5255ef878aff21d83f5b80e652ea0f57d136b72d135858e031b0",
+        "plan_file_sha256": "528f1378eb145869770bfe71bd4b795c772252782e01bfdf5fc5746bcb1234b5"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "47d34d0d79f7c74c5d9ecab8bf9082881b49dec29bdabd53660cf29a137bd961",
+        "identity": "19814a73dea191f1fe87db9132e0d79cbd80ac89abf2b48462eb9fefa9c6d931",
+        "plan_file_sha256": "78c6862eb3c23501d9cbcdcccdbc4529334cec82b1db3cee305d9ec400e5c869"
+      }
+    },
+    "syntax_only_contracts": {
+      "integer": "root ::= \"0\" | [1-9] [0-9]? [0-9]?",
+      "object": "AnswerContract.schema names and types only, no reference value"
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-8b-raw-direct-simple-64",
+      "max_output_tokens": 64,
+      "model": "qwen3:8b",
+      "provider": null,
+      "revision": "sha256:d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "roles": [
+        "hypothesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "a8389546ef9dacc519f4fd1a005a978350c7b5156020d71044a2020d9e57bcd5",
+  "qualification": false,
+  "regrade": {
+    "qualification": {
+      "correct": 21,
+      "count": 563,
+      "dispatched": 23,
+      "length": 0,
+      "lower_bound": 0.7320401892425633,
+      "median_seconds": 0.9821106549998149,
+      "rows": [
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0000",
+          "latency_s": 1.043863214999874,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0001",
+          "latency_s": 0.8184355680000408,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0002",
+          "latency_s": 0.8284108899997591,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0003",
+          "latency_s": 1.1374851729997317,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0004",
+          "latency_s": 0.9214386490002653,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0005",
+          "latency_s": 0.785316241000146,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0006",
+          "latency_s": 0.789242579999609,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0007",
+          "latency_s": 1.160237441999925,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0008",
+          "latency_s": 1.0330988050000087,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0009",
+          "latency_s": 0.9462380969998776,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0010",
+          "latency_s": 1.059148080000341,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0011",
+          "latency_s": 1.5449858540000605,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0012",
+          "latency_s": 1.1803639079998902,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0013",
+          "latency_s": 0.9896907070001362,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0014",
+          "latency_s": 0.9821106549998149,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0015",
+          "latency_s": 1.551859370999864,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0016",
+          "latency_s": 0.8059772190003969,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0017",
+          "latency_s": 0.6179513580000275,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0018",
+          "latency_s": 0.7588361590001114,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0019",
+          "latency_s": 1.0787101649998476,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0020",
+          "latency_s": 1.019815319999907,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0021",
+          "latency_s": 0.9536716100001286,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0022",
+          "latency_s": 0.9506297909997556,
+          "reasoning_chars": 0
+        }
+      ],
+      "terminal": 23,
+      "unmatched": 0,
+      "untouched": 540
+    },
+    "qualification_pass": false,
+    "screen": {
+      "correct": 12,
+      "count": 12,
+      "dispatched": 12,
+      "length": 0,
+      "lower_bound": 0.7575059933447591,
+      "median_seconds": 1.2060248269999647,
+      "rows": [
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0564",
+          "latency_s": 2.0942009139998845,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0565",
+          "latency_s": 1.4083744869999464,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0566",
+          "latency_s": 1.2728362580000976,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0567",
+          "latency_s": 2.005683488000159,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0568",
+          "latency_s": 1.1392133959998318,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0569",
+          "latency_s": 0.8975925019999522,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0570",
+          "latency_s": 0.948581471000125,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0571",
+          "latency_s": 1.4526832860001377,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0572",
+          "latency_s": 0.9238568179998765,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0573",
+          "latency_s": 0.7788211929996578,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0574",
+          "latency_s": 0.8873119009999755,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-simple-0575",
+          "latency_s": 1.3804773409997324,
+          "reasoning_chars": 0
+        }
+      ],
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}

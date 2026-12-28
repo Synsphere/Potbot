@@ -1,0 +1,169 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "5843d50480b53df650594fdd98aa575cbf7cb9052c782cda9e4812f72a8223b3",
+  "plan": {
+    "benchmark_role": "reasoning routing",
+    "checkpoint_bytes": 5027783488,
+    "checkpoint_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "cold_min_ram_gib": 8,
+    "context_size": 4096,
+    "difficulty": "standard",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 384,
+    "min_ram_gib": 1.5,
+    "model_repo": "Qwen/Qwen3-8B-GGUF",
+    "model_revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "native_wire": "Jinja ChatML /v1/chat/completions native thinking on, separate deepseek reasoning_content, no generation grammar; exact final decimal integer grading",
+    "paired_diagnostic": "same screen and holdout cases/system/user as 4B 384 output /256 reasoning profile; change exact model only",
+    "profile": "raw-v1",
+    "qualification_gate": "110 terminal, >=109 exact and Wilson>=.95, stop after two failures",
+    "reasoning_budget": 256,
+    "request_timeout_s": 180,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_gate": "12/12 with actual separated reasoning",
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "cc618769d3b559e265b64d4df3fd28719166debc0f5b6403a4aef6c26347b3f0",
+        "identity": "5d518c02d031f139654e4d1ad6ed82af45cce11d6335dbff0fb911291338b1ba",
+        "plan_file_sha256": "bf6703b462ca0629b46860be0e92018ce11af9f4090fa83d88f62cae4d1e9b54"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "6db38701b52f1df8bb658f0b0ceebda7c9926f38c9f45c7811f7bffc4ced6f2c",
+        "identity": "9bc996a4a00f3ffbcbf5fdbd12bf6b0a85315c8b5a185fff525d24a305ca9347",
+        "plan_file_sha256": "34d61a5f40954d97d5b6d1e341be088629acb470fee83992e8d06cfe0e67bb43"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-8b-raw-thinking-standard-384",
+      "max_output_tokens": 384,
+      "model": "qwen3:8b",
+      "provider": null,
+      "revision": "sha256:d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "roles": [
+        "hypothesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "a4514024127b3b3ba24d73369e5671ebf5e6a076c9dae05659d5554b9d0a6827",
+  "qualification": false,
+  "regrade": {
+    "qualification": {
+      "count": 110,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 110
+    },
+    "qualification_pass": false,
+    "screen": {
+      "correct": 11,
+      "count": 12,
+      "dispatched": 12,
+      "length": 0,
+      "lower_bound": 0.7411670330319683,
+      "median_seconds": 18.87575100900017,
+      "rows": [
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0564",
+          "latency_s": 20.251229872000067,
+          "reasoning_chars": 815
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0565",
+          "latency_s": 18.616998233999993,
+          "reasoning_chars": 692
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0566",
+          "latency_s": 17.12034609600005,
+          "reasoning_chars": 717
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0567",
+          "latency_s": 20.250567729000068,
+          "reasoning_chars": 890
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0568",
+          "latency_s": 19.03802405900001,
+          "reasoning_chars": 969
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0569",
+          "latency_s": 17.493813444999887,
+          "reasoning_chars": 728
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0570",
+          "latency_s": 19.078780197000015,
+          "reasoning_chars": 915
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0571",
+          "latency_s": 18.87575100900017,
+          "reasoning_chars": 878
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0572",
+          "latency_s": 17.575429744999838,
+          "reasoning_chars": 906
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0573",
+          "latency_s": 20.5624582490002,
+          "reasoning_chars": 724
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0574",
+          "latency_s": 15.647096016999967,
+          "reasoning_chars": 644
+        }
+      ],
+      "terminal": 11,
+      "unmatched": 1,
+      "untouched": 0
+    }
+  },
+  "unmatched_case": "reasoning-routing-standard-0575"
+}
