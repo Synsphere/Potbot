@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.domain.model_specialization import MODEL_ROLES
+from potbot.evaluation.qualification_scope_catalogue import new_scope_cells
 
 SCHEMA = "potbot-offline-qualification-catalogue-v1"
 # Proposed audit-only specialities. Do not add these to MODEL_ROLES or the
@@ -245,6 +246,12 @@ def coverage(rows: Sequence[dict[str, Any]], *, expanded: bool = False) -> dict[
                     "live_admission": "separate_required",
                 }
             )
+    legacy_cells = list(cells)
+    if expanded:
+        cells.extend(new_scope_cells(POLICY))
+    eligible = [c for c in cells if c.get("eligible", True)]
+    covered = [c for c in eligible if c["status"] == "scoped_offline_qualification"]
+    open_cells = [c for c in eligible if c["status"] != "scoped_offline_qualification"]
     unmapped = [
         {"model": row["model"], "role": row["role"], "difficulty": row["difficulty"]}
         for row in rows
@@ -253,12 +260,30 @@ def coverage(rows: Sequence[dict[str, Any]], *, expanded: bool = False) -> dict[
     return {
         "cells": cells,
         "cell_count": len(cells),
-        "cells_with_scoped_qualification": sum(c["status"] != "gap" for c in cells),
-        "gaps": sum(c["status"] == "gap" for c in cells),
+        "cells_with_scoped_qualification": len(covered),
+        "gaps": len(open_cells),
         "gaps_by_difficulty": {
-            level: sum(c["status"] == "gap" and c["difficulty"] == level for c in cells)
+            level: sum(c["difficulty"] == level for c in open_cells)
             for level in POLICY
         },
+        **({
+            "eligible_cell_count": len(eligible),
+            "excluded_cell_count": len(cells) - len(eligible),
+            "excluded_by_status": {
+                status: sum(c["status"] == status for c in cells)
+                for status in ("not_applicable", "unreachable", "draft_not_tiered")
+            },
+            "legacy_expanded_coverage": {
+                "covered": sum(c["status"] == "scoped_offline_qualification" for c in legacy_cells),
+                "total": len(legacy_cells),
+            },
+            "advisory_cells": sum(c["status"] == "advisory_only" for c in eligible),
+            "new_scope_eligible_cells": sum(c.get("scope_kind") == "benchmark_scope" for c in eligible),
+            "new_scope_strict_qualified_cells": 0,
+            "new_scope_unqualified_cells": sum(c.get("scope_kind") == "benchmark_scope" for c in open_cells),
+            "new_scope_without_advisory_cells": sum(c["status"] == "unqualified" for c in eligible),
+            "production_admission_checked": False,
+        } if expanded else {}),
         "unmapped_qualifications": unmapped,
         "note": "Offline evidence of a scoped contract is not a broad role grant.",
     }
@@ -275,7 +300,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--expanded-coverage",
         action="store_true",
-        help="List all 90 audit-only speciality/difficulty cells, including PixelCue",
+        help="List legacy scoped cells plus implemented benchmark scopes, applicability and advisory evidence",
     )
     args = parser.parse_args(argv)
     try:

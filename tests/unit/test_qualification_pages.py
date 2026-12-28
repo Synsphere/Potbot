@@ -1,6 +1,9 @@
 """Static public qualification projection; no provider installation required."""
 
+import ast
 import copy
+import hashlib
+import subprocess
 import json
 import tempfile
 import unittest
@@ -43,7 +46,14 @@ class QualificationPagesTests(unittest.TestCase):
             self.assertEqual(html.count("data-cell data-difficulty="), payload["cell_count"])
             self.assertEqual(html.count('class="qualification"'), len(load_catalogue(CATALOGUE)))
             self.assertEqual(html.count("No qualifying configuration recorded"), payload["gaps"])
-            self.assertEqual(payload["gaps"], 0)
+            self.assertEqual(payload["gaps"], 27)
+            self.assertEqual(payload["legacy_expanded_coverage"], {"covered": 90, "total": 90})
+            self.assertEqual(payload["eligible_cell_count"], 117)
+            self.assertEqual(payload["excluded_cell_count"], 12)
+            self.assertEqual(payload["advisory_cells"], 26)
+            self.assertIn("90/117", html)
+            self.assertIn("90/90", html)
+            self.assertIn("draft_not_tiered".replace("_", " "), html)
             self.assertIn("Offline evidence, not live permission", html)
             for c in payload["cells"]:
                 for q in c["qualifications"]:
@@ -65,8 +75,70 @@ class QualificationPagesTests(unittest.TestCase):
             path = Path(tmp) / "catalogue.json"
             path.write_text(json.dumps(value), encoding="utf-8")
             payload = public_matrix(path, self.revision)
-            self.assertEqual(payload["gaps"], 1)
-            self.assertEqual(render_html(payload).count("No qualifying configuration recorded"), 1)
+            self.assertEqual(payload["gaps"], 28)
+            self.assertEqual(render_html(payload).count("No qualifying configuration recorded"), 28)
+
+    def test_new_scopes_are_distinct_never_implicitly_qualified(self):
+        payload = public_matrix(CATALOGUE, self.revision)
+        rows = {(c["role"], c["difficulty"]): c for c in payload["cells"]}
+        new = [c for c in rows.values() if c["role_kind"] == "benchmark_scope"]
+        self.assertEqual(len(new), 39)
+        self.assertTrue(all(not c["qualifications"] and not c["production_qualified"] for c in new))
+        self.assertEqual(payload["new_scope_strict_qualified_cells"], 0)
+        self.assertEqual(payload["new_scope_unqualified_cells"], 27)
+        self.assertEqual(payload["new_scope_without_advisory_cells"], 1)
+        self.assertFalse(payload["production_admission_checked"])
+        self.assertEqual(rows["home_native_free_text_synthesis", "simple"]["status"], "unreachable")
+        self.assertEqual(rows["home_native_free_text_synthesis", "standard"]["horizon"], 110)
+        self.assertEqual(rows["home_native_free_text_synthesis", "complex"]["horizon"], 53)
+        self.assertEqual(rows["home_native_free_text_synthesis", "complex"]["status"], "unqualified")
+        self.assertEqual(rows["home_native_free_text_synthesis", "standard"]["development_evidence"]["correct"], 5)
+        for role in ("semantic_paraphrase_generation", "semantic_paraphrase_recognition"):
+            self.assertEqual(rows[role, "simple"]["planned_cases"]["screen"], 6)
+            self.assertEqual(rows[role, "complex"]["formal_status"], "human_authenticated_holdout_pending")
+        for role in ("bytefables_clause_diversity", "bytefables_story_diversity",
+                     "bytefables_clause_repeat", "bytefables_story_repeat"):
+            self.assertEqual(rows[role, "simple"]["status"], "not_applicable")
+            self.assertEqual(rows[role, "complex"]["status"], "not_applicable")
+            self.assertEqual(rows[role, "standard"]["planned_cases"]["screen"], 48)
+        for tier in ("simple", "standard", "complex"):
+            self.assertEqual(rows["pragmatic_paraphrase", tier]["status"], "draft_not_tiered")
+            self.assertEqual(rows["pragmatic_paraphrase", tier]["planned_cases"]["untiered_total_exposed_draft_cases"], 14)
+
+    def test_later_catalogue_row_cannot_auto_qualify_benchmark_scope(self):
+        value = json.loads(CATALOGUE.read_bytes())
+        row = copy.deepcopy(value["entries"][0])
+        row["role"] = "semantic_paraphrase_generation"
+        value["entries"].append(row)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalogue.json"
+            path.write_text(json.dumps(value), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unmapped"):
+                public_matrix(path, self.revision)
+
+    def test_scope_evidence_sources_are_exact_committed_reports(self):
+        from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
+
+        root = CATALOGUE.parents[3]
+        for path, digest in {(v["source_path"], v["source_sha256"]) for v in DEVELOPMENT_EVIDENCE.values()}:
+            # CI has the complete checkout; a sparse developer checkout can
+            # verify the committed blob without writing any archived evidence.
+            source = root / path
+            raw = source.read_bytes() if source.is_file() else subprocess.check_output(
+                ["git", "show", "HEAD:" + path], cwd=root,
+            )
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertTrue(all(not v["qualification"] for v in DEVELOPMENT_EVIDENCE.values()))
+
+    def test_home_horizons_track_actual_source_constants_without_runtime_import(self):
+        from potbot.evaluation.qualification_scope_catalogue import HOME_HORIZONS, HOME_TARGETS
+
+        module = ast.parse(CATALOGUE.with_name("home_free_text_bench.py").read_text(encoding="utf-8"))
+        constants = {node.targets[0].id: ast.literal_eval(node.value)
+                     for node in module.body if isinstance(node, ast.Assign)
+                     and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                     and node.targets[0].id in {"HORIZONS", "TARGETS"}}
+        self.assertEqual(constants, {"HORIZONS": HOME_HORIZONS, "TARGETS": HOME_TARGETS})
 
     def test_html_escapes_catalogue_text(self):
         payload = public_matrix(CATALOGUE, self.revision)

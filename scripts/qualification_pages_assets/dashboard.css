@@ -111,3 +111,9 @@ footer a { margin-left: 8px; }
 }
 .profile { color: var(--muted); font-size: .72rem; overflow-wrap: anywhere; }
 progress::-webkit-progress-bar { background: var(--border); border-radius: 99px; } progress::-webkit-progress-value { background: var(--accent); border-radius: 99px; } progress::-moz-progress-bar { background: var(--accent); border-radius: 99px; }
+
+/* New scopes remain visibly distinct from offline passes. */
+.badge.advisory { color: var(--gap); background: var(--surface-alt); border: 1px solid var(--gap); }
+.badge.excluded { color: var(--muted); border: 1px solid var(--border); }
+.matrix-cell.excluded { opacity: .78; }
+.scope-meta { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }

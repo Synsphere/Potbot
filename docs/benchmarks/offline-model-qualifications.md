@@ -1,5 +1,35 @@
 # Offline qualification catalogue
 
+## Current expanded matrix and strict/advisory boundary
+
+The previous 30-category audit matrix remains **90/90 scoped offline cells**;
+that is a historical scope denominator, not general model readiness. The
+`--expanded-coverage` CLI and CI-generated public dashboard now include 13
+additional benchmark scope rows (43 total), with 117 eligible cells across
+129 displayed grid positions. At this catalogue revision, 90/117 eligible
+cells have legacy scoped offline evidence, 27 new eligible cells have no
+strict receipt, 26 of those have selected advisory results, and 12 positions
+are excluded rather than counted as gaps.
+
+True native Home free-text synthesis is separate from the existing scoped
+`free_text_synthesis` and `synthesis` catalogue rows. Its actual standard
+(110 case) and complex (53 case) holdout horizons are separate gates; simple
+is unreachable after the mandatory projection, and the easy-intent diagnostic
+is not an easy qualification. Strict paraphrase generation and recognition
+have separate counts. Entailment, contextual lexical relations, evaluator
+calibration, narrative ordering, ByteFables clause/story diversity and repeat,
+and the step-specialization classifier each have visible independent scope
+and evidence status. ByteFables plan only defines standard; repeated attempts
+are not independent texts. Pragmatic paraphrase is a 14-exposed-case,
+untiered development draft, excluded from strict coverage.
+
+Development evidence is a selected committed summary, pinned by SHA-256;
+its score denominator is not the formal holdout denominator. No semantic
+scope is automatically qualified from legacy records, advisory AI votes,
+authored screens, or the draft. Formal independently human-authenticated
+semantic evidence and exact runtime receipts remain separate. No production
+admission, model installation, router role, or permission changes.
+
 An earned model qualification is independent of installation availability.
 `potbot offline-qualifications` reports the bundled record of exact model
 artifacts, role and difficulty, fixed-horizon score, confidence threshold,
@@ -324,9 +354,10 @@ GPT-OSS 20B completed a fresh 110-case independent medium holdout: screen 12/12 
 Qwen 4B difficult tool-argument simulation failed its screen (7/12, incorrectly abstaining on all five valid requests), no holdout or promotion. The stronger GPT-OSS candidate is queued separately.
 
 The proposed expanded 30-category audit matrix has 90 cells. PixelCue RapidOCR text and refined spatial each now pass all three difficulties, giving 38 covered cells including the 32 of 33 original text-model roles. Ten scoped vision configurations are preserved separately from live model roles. See the documented neural OCR holdout and exact evidence.
-The expanded audit-only coverage can be inspected using
-potbot offline-qualifications --expanded-coverage. It includes 30 categories
-and 90 difficulty cells, without adding new roles to the live router. The
+At that point the original expanded audit grid contained 30 categories
+and 90 difficulty cells, without adding new roles to the live router.
+The current expanded grid is available through
+`potbot offline-qualifications --expanded-coverage` (see the current summary above). The
 six qualified vision cells come from raw and refined PixelCue OCR evidence.
 
 The first trained recovery-cause classifier (500 authored synthetic training

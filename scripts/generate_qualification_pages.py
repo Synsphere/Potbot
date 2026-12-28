@@ -86,15 +86,23 @@ def public_matrix(catalogue: Path, revision: str) -> dict[str, Any]:
         cells.append(
             {
                 "role": cell["role"],
-                "role_label": label(cell["role"]),
+                "role_label": cell.get("role_label") or (
+                    "Free text synthesis (legacy scoped)" if cell["role"] == "free_text_synthesis"
+                    else label(cell["role"])
+                ),
                 "role_kind": "existing_model_role"
                 if cell["role"] in MODEL_ROLES
-                else "expanded_audit_only",
+                else cell.get("scope_kind", "expanded_audit_only"),
                 "difficulty": cell["difficulty"],
                 "difficulty_label": LEVELS[cell["difficulty"]],
                 "horizon": cell["horizon"],
                 "target": cell["target"],
                 "status": cell["status"],
+                "eligible": cell.get("eligible", True),
+                **({k: cell[k] for k in (
+                    "suite", "mode", "unit", "scope", "formal_status", "planned_cases",
+                    "development_evidence", "production_qualified",
+                )} if cell.get("scope_kind") == "benchmark_scope" else {}),
                 "qualifications": qualifications,
                 "deployment_availability": "not_checked",
                 "live_admission": "separate_required",
@@ -112,6 +120,13 @@ def public_matrix(catalogue: Path, revision: str) -> dict[str, Any]:
         "cell_count": expanded["cell_count"],
         "covered_cells": expanded["cells_with_scoped_qualification"],
         "gaps": expanded["gaps"],
+        **{key: expanded[key] for key in (
+            "eligible_cell_count", "excluded_cell_count", "excluded_by_status",
+            "legacy_expanded_coverage", "advisory_cells", "new_scope_eligible_cells",
+            "new_scope_strict_qualified_cells", "new_scope_unqualified_cells",
+            "new_scope_without_advisory_cells",
+            "production_admission_checked",
+        )},
         "qualified_configurations": len(records),
         "existing_roles_coverage": {
             "covered": original["cells_with_scoped_qualification"],
@@ -160,22 +175,57 @@ def render_qualification(q: dict[str, Any]) -> str:
       </article>"""
 
 
-def render_cell(cell: dict[str, Any]) -> str:
+def render_cell(cell: dict[str, Any], revision: str) -> str:
     qualified = bool(cell["qualifications"])
     entries = "".join(render_qualification(q) for q in cell["qualifications"])
-    if not qualified:
+    scope_status = cell["status"]
+    eligible = cell.get("eligible", True)
+    if not qualified and eligible:
         entries = '<p class="gap-text">No qualifying configuration recorded</p>'
+    if not eligible:
+        entries = f'<p class="gap-text">{esc(scope_status.replace("_", " ").capitalize())}; excluded from eligible coverage.</p>'
+    if cell["role_kind"] == "benchmark_scope":
+        entries += f'<p class="gap-text">{esc(cell["scope"])}</p>'
+        entries += f'<p class="scope-meta"><code>{esc(cell["suite"])}</code> &middot; {esc(cell["mode"])}'
+        if cell["unit"] is not None:
+            entries += f' &middot; {esc(cell["unit"])}'
+        entries += '</p>'
+        if eligible:
+            entries += f'<p class="scope-meta">Formal evidence: {esc(cell["formal_status"].replace("_", " "))}</p>'
+        counts = cell["planned_cases"]
+        public_counts = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in counts.items()
+                                  if type(v) is int)
+        if public_counts:
+            entries += f'<p class="scope-meta">Planned: {esc(public_counts)}</p>'
+        evidence = cell["development_evidence"]
+        if evidence:
+            path = evidence["source_path"]
+            detail = ", ".join(f"{k.replace('_', ' ')}: {evidence[k]}" for k in
+                               ("false_equivalent", "abstained", "needs_review", "invalid_evidence_answers")
+                               if k in evidence)
+            entries += (
+                f'<p class="scope-meta"><strong>Advisory {evidence["correct"]}/{evidence["scored"]}</strong>'
+                f' scored ({evidence["scored"]}/{evidence["planned"]} planned); {esc(evidence["model"])}.'
+                f' {esc(evidence["method"])}. {esc(detail)} '
+                f'<a href="https://github.com/Synsphere/Potbot/blob/{esc(revision)}/{esc(path)}">Evidence index</a></p>'
+            )
     searchable = " ".join(
-        [cell["role"], cell["role_label"], cell["difficulty_label"]]
+        [cell["role"], cell["role_label"], cell["difficulty_label"], cell.get("scope", ""),
+         cell.get("suite", ""), (cell.get("development_evidence") or {}).get("model", "")]
         + [" ".join((q["model"], q["specialization"], q["scope"])) for q in cell["qualifications"]]
     ).lower()
-    status = "qualified" if qualified else "gap"
+    status = ("qualified" if qualified else
+              "excluded" if not eligible else
+              "advisory" if scope_status == "advisory_only" else "gap")
+    badge = (f'{len(cell["qualifications"])} qualified configuration'
+             f'{"s" if len(cell["qualifications"]) != 1 else ""}' if qualified else
+             {"excluded": scope_status.replace("_", " "), "advisory": "Advisory only",
+              "gap": "Unqualified"}[status])
     return f"""
       <td class="matrix-cell {status}" data-cell data-difficulty="{esc(cell["difficulty"])}"
-          data-status="{status}" data-search="{esc(searchable)}">
+          data-status="{status}" data-open="{str(eligible and not qualified).lower()}" data-search="{esc(searchable)}">
         <div class="cell-label">{esc(cell["difficulty_label"])}</div>
-        <span class="badge {status}">{len(cell["qualifications"])} qualified
-          configuration{"s" if len(cell["qualifications"]) != 1 else ""}</span>
+        <span class="badge {status}">{esc(badge)}</span>
         {entries}
       </td>"""
 
@@ -190,25 +240,28 @@ def render_html(payload: dict[str, Any]) -> str:
         kind = (
             "Existing model role"
             if role["role_kind"] == "existing_model_role"
-            else "Proposed audit speciality"
+            else "Implemented benchmark scope" if role["role_kind"] == "benchmark_scope"
+            else "Legacy audit speciality"
         )
         qualified = sum(bool(cell["qualifications"]) for cell in cells)
+        eligible_count = sum(cell.get("eligible", True) for cell in cells)
         rows.append(f"""
     <tr data-role-row>
       <th scope="row" class="role-name">
         <span>{esc(role["role_label"])}</span>
-        <small>{kind} &middot; {qualified}/3</small>
+        <small>{kind} &middot; {qualified}/{eligible_count} eligible</small>
       </th>
-      {"".join(render_cell(cell) for cell in cells)}
+      {"".join(render_cell(cell, payload["source_commit"]) for cell in cells)}
     </tr>""")
     heads = "".join(
         f'<th scope="col" data-difficulty="{key}">{esc(value["label"])}'
         f"<small>{value['case_count']} cases &middot; {percent(value['wilson_lower_95_target'])} LB</small></th>"
         for key, value in payload["policy"].items()
     )
-    total = payload["cell_count"]
+    total = payload["eligible_cell_count"]
     covered = payload["covered_cells"]
     original = payload["existing_roles_coverage"]
+    legacy = payload["legacy_expanded_coverage"]
     revision = payload["source_commit"]
     return f"""<!doctype html>
 <html lang="en">
@@ -226,35 +279,42 @@ def render_html(payload: dict[str, Any]) -> str:
     <header class="hero">
       <p class="eyebrow">POTBOT / BENCHMARK EVIDENCE</p>
       <h1>Model qualification matrix</h1>
-      <p class="subtitle">Every identified speciality, every difficulty, every recorded passing configuration.</p>
-      <p class="metadata">Source commit <a href="https://github.com/kieransimkin/potbot/commit/{revision}"><code>{revision[:12]}</code></a>
+      <p class="subtitle">Legacy scoped records and implemented benchmark scopes, with applicability and advisory evidence shown separately.</p>
+      <p class="metadata">Source commit <a href="https://github.com/Synsphere/Potbot/commit/{revision}"><code>{revision[:12]}</code></a>
       &middot; Last recorded {esc(payload["recorded_through"] or "none")}</p>
       <div class="hero-actions">
         <a class="button" href="qualification-matrix.json" download>Download matrix JSON</a>
-        <a class="source-link" href="https://github.com/kieransimkin/potbot/blob/{revision}/src/potbot/evaluation/offline_model_qualifications.json">Audited source catalogue &#8599;</a>
+        <a class="source-link" href="https://github.com/Synsphere/Potbot/blob/{revision}/src/potbot/evaluation/offline_model_qualifications.json">Audited source catalogue &#8599;</a>
       </div>
     </header>
     <section class="metrics" aria-label="Qualification totals">
-      <div class="metric primary"><span>{covered}/{total}</span><small>Covered difficulty cells</small>
+      <div class="metric primary"><span>{covered}/{total}</span><small>Scoped offline passes / eligible cells</small>
         <progress value="{covered}" max="{total}">{covered} of {total}</progress></div>
       <div class="metric"><span>{payload["qualified_configurations"]}</span><small>Scoped configurations</small></div>
       <div class="metric"><span>{payload["role_count"]}</span><small>Identified specialities</small></div>
-      <div class="metric missing"><span>{payload["gaps"]}</span><small>Open difficulty cells</small></div>
+      <div class="metric missing"><span>{payload["gaps"]}</span><small>Open eligible cells</small></div>
     </section>
     <aside class="boundary"><strong>Offline evidence, not live permission.</strong>
       {esc(payload["scope_note"])} Existing-model-role coverage: {original["covered"]}/{original["total"]}.
+      Legacy expanded coverage: {legacy["covered"]}/{legacy["total"]}.
+      New benchmark scopes: {payload["new_scope_strict_qualified_cells"]}/{payload["new_scope_eligible_cells"]} strict scoped passes;
+      {payload["advisory_cells"]} cells have selected development evidence;
+      {payload["excluded_cell_count"]} grid cells are excluded (unreachable, not applicable, or untiered draft).
+      No live production admission is asserted.
       The lower bound (LB) is a two-sided 95% Wilson confidence bound, not the raw score.
     </aside>
     <section aria-label="Qualification matrix controls" class="toolbar" id="filters" hidden>
       <label class="search">Find a speciality or model<input id="search" type="search" placeholder="e.g. recovery, Qwen, OCR"></label>
-      <label>Coverage<select id="status"><option value="all">All cells</option><option value="qualified">Qualified</option><option value="gap">Gaps</option></select></label>
+      <label>Coverage<select id="status"><option value="all">All cells</option><option value="qualified">Qualified</option><option value="gap">All open eligible</option><option value="advisory">Advisory only</option><option value="unqualified">No development result / legacy gap</option><option value="excluded">Excluded / draft</option></select></label>
       <label>Difficulty<select id="difficulty"><option value="all">All difficulties</option><option value="simple">Easy</option><option value="standard">Medium</option><option value="complex">Difficult</option></select></label>
       <button id="reset" type="button">Reset filters</button>
       <p id="filter-summary" role="status" aria-live="polite"></p>
     </section>
     <section id="matrix" class="matrix-section" aria-label="All speciality and difficulty qualifications">
       <p class="legend"><span class="badge qualified">Qualified</span> Meets the fixed confidence gate
-        <span class="badge gap">Gap</span> No scoped passing record</p>
+        <span class="badge gap">Unqualified</span> No scoped passing record
+        <span class="badge advisory">Advisory</span> Development evidence only
+        <span class="badge excluded">Excluded</span> Not an eligible difficulty cell</p>
       <p id="no-results" hidden>No speciality matches these filters.</p>
       <div class="table-wrap">
         <table>
@@ -265,9 +325,9 @@ def render_html(payload: dict[str, Any]) -> str:
       </div>
     </section>
     <footer>
-      Generated from the validated repository catalogue by CI. Catalogue SHA-256:
+      Generated from the validated scoped catalogue and separate benchmark-scope inventory by CI. Catalogue SHA-256:
       <code>{payload["catalogue_sha256"]}</code>.
-      <a href="https://github.com/kieransimkin/potbot">Potbot on GitHub</a>
+      <a href="https://github.com/Synsphere/Potbot">Potbot on GitHub</a>
     </footer>
   </main>
 </body>
@@ -307,6 +367,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 for key in (
                     "role_count",
                     "cell_count",
+                    "eligible_cell_count",
+                    "excluded_cell_count",
+                    "advisory_cells",
                     "covered_cells",
                     "gaps",
                     "qualified_configurations",

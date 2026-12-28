@@ -21,7 +21,9 @@ function applyFilters() {
       const visibleDifficulty = difficulty.value === "all" || cell.dataset.difficulty === difficulty.value;
       cell.hidden = !visibleDifficulty;
       const cellMatch = visibleDifficulty &&
-        (status.value === "all" || cell.dataset.status === status.value) &&
+        (status.value === "all" || (status.value === "gap" && cell.dataset.open === "true") ||
+          (status.value === "unqualified" && cell.dataset.status === "gap") ||
+          cell.dataset.status === status.value) &&
         (query === "" || cell.dataset.search.includes(query));
       cell.classList.toggle("muted-cell", !cellMatch && visibleDifficulty);
       if (cellMatch) {
