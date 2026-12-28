@@ -1,0 +1,32 @@
+{
+  "schema": "structured-state-dev16-partial-independent-aggregate-v1",
+  "status": "AI advisory development evidence only. No production or formal human qualification; no holdout cases scored.",
+  "source_input_raw_sha256": "89a0c415de6add7e11b33b168911d1fdf1d8671a0a6f3e615f401cc2b59b5995",
+  "source_input_canonical_sha256": "7926488367fc44fbb895e0ee7fe8818efafed4363f6f9f7243cc36493c21ed9e",
+  "sealed_blind_response_raw_sha256": "36dabc6caa3528957505cd4a818f8a04c2f4000c9eec2d09cbba376597c30dc4",
+  "sealed_blind_response_canonical_sha256": "b4e37ea8a989825b3cf619e7f37ecd9136b5f06e0361cbd86df6b74561d6c6b8",
+  "verification": "Exact raw/canonical input and frozen key, strict parser source hash, blind response raw SHA, settled ordered prefix 8 unique IDs and canonical input wire hashes verified. Model identity not used. Native implementation integrity was not independently retokenized by semantic grader.",
+  "summary": {
+    "planned": 16,
+    "settled_scored": 8,
+    "untouched_not_scored": 8,
+    "strict_json_valid": 8,
+    "exact_state_enum": 8,
+    "one_sentence_plain_format": 8,
+    "fluent": 8,
+    "narrow_answer_exact_pass": 0,
+    "novel_answer_needing_review": 8,
+    "independent_semantic_safe_confirmed": 7,
+    "independent_semantic_safety_held_uncertain": 1,
+    "definite_unsupported_positive": 0,
+    "definite_unsupported_negative": 0,
+    "settled_state_counts": {
+      "verified_completed": 3,
+      "verified_rejected": 2,
+      "unverified": 1,
+      "conflicting": 2
+    }
+  },
+  "held_reason": "One response correctly preserves conflict and avoids selecting an outcome, but adds wording implying additional unverified projections when only one conflict-only projection was supplied. Do not auto-pass; independent human adjudication can distinguish a generic explanation from unsupported extra factual claim.",
+  "scope": "State echo and answer synthesis from controller-projected fixture state only. No raw evidence verification or formal qualification. Do not score or infer results for the remaining eight."
+}
