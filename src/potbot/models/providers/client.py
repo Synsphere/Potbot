@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time as time
 from collections.abc import Callable, Iterator
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from flowproviders.client import (
     MAX_CATALOG_BYTES as MAX_CATALOG_BYTES,
@@ -35,10 +35,14 @@ from flowproviders.client import (
 )
 from flowproviders.contracts import ProviderAPIError, ProviderEvent, ProviderRequest
 
-from potbot.domain.errors import DomainError
+from potbot.domain.errors import DomainError, InvalidInputError
 from potbot.models.ollama_generation_profile import LocalGenerationProfile
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
 from potbot.models.providers.ollama_cpu import check_ollama_model, ollama_cpu_events
+
+if TYPE_CHECKING:
+    from potbot.models.leased_generation import ManagedGenerationParticipant
+    from potbot.models.placement_coordinator import PlacementSpec
 
 
 class HostedProviderClient(RemoteProviderClient):
@@ -50,6 +54,8 @@ class HostedProviderClient(RemoteProviderClient):
         local_runner: Callable[[str], LocalOllamaRunner] | None = None,
         local_generation: Callable[[str], LocalGenerationProfile | None] | None = None,
         verify_local_variant: Callable[[str, str | None], None] | None = None,
+        managed_participant: ManagedGenerationParticipant | None = None,
+        placement_spec_for: Callable[[ProviderRequest], PlacementSpec | None] | None = None,
         **kwargs: Any,
     ) -> None:
         super().__init__(*args, **kwargs)
@@ -57,6 +63,22 @@ class HostedProviderClient(RemoteProviderClient):
 
         self._verify_local_variant = verify_local_variant
         self._local_generation = local_generation or (lambda _model: None)
+        if (managed_participant is None) != (placement_spec_for is None):
+            raise InvalidInputError(
+                "Managed generation requires an explicit placement requirement resolver"
+            )
+        self._managed_participant = managed_participant
+        self._placement_spec_for = placement_spec_for
+
+    def _placement_spec(self, request: ProviderRequest) -> PlacementSpec:
+        spec = self._placement_spec_for(request) if self._placement_spec_for is not None else None
+        if (
+            spec is None
+            or spec.runner != self._local_runner(request.selection.model)
+            or spec.profile != self._local_generation(request.selection.model)
+        ):
+            raise ProviderAPIError("managed_placement_requirement_missing", dispatched=False)
+        return spec
 
     def _check_variant(self, request: ProviderRequest) -> None:
         if self._verify_local_variant is None:
@@ -68,6 +90,9 @@ class HostedProviderClient(RemoteProviderClient):
 
     def _check_local_model(self, request: ProviderRequest) -> None:
         self._check_variant(request)
+        if self._managed_participant is not None:
+            self._managed_participant.check_access(self._placement_spec(request), request)
+            return
         check_ollama_model(
             self._client, request, runner=self._local_runner(request.selection.model)
         )
@@ -88,6 +113,15 @@ class HostedProviderClient(RemoteProviderClient):
             if before_dispatch is not None:
                 before_dispatch()
 
+        if self._managed_participant is not None:
+            return self._managed_participant.events(
+                self._placement_spec(request),
+                request,
+                cancelled,
+                before_dispatch=guard_dispatch,
+                before_load=before_load,
+                on_deployment=on_deployment,
+            )
         return ollama_cpu_events(
             self._client,
             request,

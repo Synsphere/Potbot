@@ -230,17 +230,27 @@ def _remaining(deadline: float) -> float:
 class _DeadlineRaw(io.RawIOBase):
     """Every actual receive checks the same monotonic absolute deadline."""
 
-    def __init__(self, sock: socket.socket, deadline: float, maximum: int):
+    def __init__(
+        self, sock: socket.socket, deadline: float, maximum: int, cancelled: Callable[[], bool]
+    ):
         super().__init__()
         self.sock, self.deadline, self.maximum = sock, deadline, maximum
+        self.cancelled = cancelled
         self.total = 0
 
     def readable(self) -> bool:
         return True
 
     def readinto(self, buffer: Any) -> int:
-        self.sock.settimeout(_remaining(self.deadline))
-        count = self.sock.recv_into(buffer)
+        while True:
+            if self.cancelled():
+                raise ProbeDeferred("owner_transport_cancelled")
+            self.sock.settimeout(min(1.0, _remaining(self.deadline)))
+            try:
+                count = self.sock.recv_into(buffer)
+                break
+            except TimeoutError:
+                continue
         self.total += count
         if self.total > self.maximum:
             raise ProbeDeferred("owner_transport_response_limit")
@@ -248,13 +258,18 @@ class _DeadlineRaw(io.RawIOBase):
 
 
 class _DeadlineSocket:
-    def __init__(self, sock: socket.socket, deadline: float, maximum: int):
+    def __init__(
+        self, sock: socket.socket, deadline: float, maximum: int, cancelled: Callable[[], bool]
+    ):
         self.sock, self.deadline, self.maximum = sock, deadline, maximum
+        self.cancelled = cancelled
 
     def makefile(self, mode: str) -> io.BufferedReader:
         if mode != "rb":
             raise InvalidInputError("Unexpected HTTP socket mode")
-        return io.BufferedReader(_DeadlineRaw(self.sock, self.deadline, self.maximum))
+        return io.BufferedReader(
+            _DeadlineRaw(self.sock, self.deadline, self.maximum, self.cancelled)
+        )
 
 
 def _body(pin: OwnerPin, method: str, path: str, data: dict[str, Any] | None) -> bytes:
@@ -318,6 +333,33 @@ class WindowsOwnerTransport:
         if pin is None or pin.runner != runner or pin.identity != owner:
             raise ProbeDeferred("owner_pin_unverified")
         payload = _body(pin, method, path, data)
+        return self._exchange(pin, method, path, payload, deadline, maximum)
+
+    def _exchange(
+        self,
+        pin: OwnerPin,
+        method: str,
+        path: str,
+        payload: bytes,
+        deadline: float,
+        maximum: int,
+        *,
+        before_send: Callable[[], None] | None = None,
+        on_attempt: Callable[[], None] | None = None,
+        cancelled: Callable[[], bool] = lambda: False,
+    ) -> dict[str, Any]:
+        """Internal socket exchange; generation caller must consume an active lease."""
+        runner = pin.runner
+        if (
+            sys.platform != "win32"
+            or not math.isfinite(deadline)
+            or not 1 <= maximum <= 32 * 1024 * 1024
+            or deadline - time.monotonic() > 3600
+            or len(payload) > 16 * 1024 * 1024
+        ):
+            raise ProbeDeferred("owner_transport_bounds")
+        if self.current_pin(runner) != pin or cancelled():
+            raise ProbeDeferred("owner_pin_unverified_or_cancelled")
         try:
             with _process(pin.pid) as (birth, image, alive):
                 if (
@@ -349,12 +391,26 @@ class WindowsOwnerTransport:
                         header += f"Content-Type: application/json\r\nContent-Length: {len(payload)}\r\n".encode(
                             "ascii"
                         )
+                    if before_send is not None:
+                        before_send()
+                        # The lease check may have taken time; recheck the same
+                        # established socket and incumbent before any user bytes.
+                        if (
+                            _server_pid(_tcp_table(), client, server) != pin.pid
+                            or not alive()
+                            or self.current_pin(runner) != pin
+                        ):
+                            raise ProbeDeferred("owner_connected_socket_unverified")
+                    if cancelled():
+                        raise ProbeDeferred("owner_transport_cancelled")
                     sock.settimeout(_remaining(deadline))
+                    if on_attempt is not None:
+                        on_attempt()
                     sock.sendall(header + b"\r\n" + payload)
                     response = http.client.HTTPResponse(
                         cast(
                             socket.socket,
-                            _DeadlineSocket(sock, deadline, maximum + _HEADER_OVERHEAD),
+                            _DeadlineSocket(sock, deadline, maximum + _HEADER_OVERHEAD, cancelled),
                         ),
                         method=method,
                     )
@@ -381,6 +437,7 @@ class WindowsOwnerTransport:
                             or len(raw) > maximum
                             or not alive()
                             or self.current_pin(runner) != pin
+                            or cancelled()
                         ):
                             raise ProbeDeferred("owner_transport_response_unverified")
                         _remaining(deadline)

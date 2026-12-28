@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
@@ -44,6 +44,8 @@ from potbot.vibeflow import notify_event, publish_result
 
 if TYPE_CHECKING:
     from potbot.evaluation.routing_evidence import Candidate
+    from potbot.models.leased_generation import ManagedGenerationParticipant
+    from potbot.models.placement_coordinator import PlacementSpec
 
 
 class CompatibilityError(Exception):
@@ -252,6 +254,10 @@ class OpenAICompatibility:
         reasoning_investigator: ReasoningInvestigator | None = None,
         select_forks: Callable[[WorkspaceContext, str, str, dict[str, Any], int], list[LiveFork]]
         | None = None,
+        managed_participant: ManagedGenerationParticipant | None = None,
+        placement_spec_for: Callable[[str, str, str], PlacementSpec | None] | None = None,
+        managed_candidates: Callable[[WorkspaceContext, str, str], Sequence[PlacementSpec]]
+        | None = None,
     ) -> None:
         if not 1 <= max_potbot_calls <= 3:
             raise ValueError("potbot reasoning calls must be bounded")
@@ -264,6 +270,15 @@ class OpenAICompatibility:
         self.embedding_encoder = embedding_encoder
         self.reasoning_investigator = reasoning_investigator
         self.select_forks = select_forks
+        if (managed_participant is None) != (placement_spec_for is None) or (
+            managed_candidates is not None and managed_participant is None
+        ):
+            raise InvalidInputError(
+                "Managed routing requires explicit participant and node requirement resolver"
+            )
+        self.managed_participant = managed_participant
+        self.placement_spec_for = placement_spec_for
+        self.managed_candidates = managed_candidates
 
     @staticmethod
     def _embedding_installed() -> bool:
@@ -447,7 +462,59 @@ class OpenAICompatibility:
             )
         records = self._eligible(context) if records is None else records
         routes: list[dict[str, Any]] = []
+        from potbot.evaluation.routing_probes import difficulty
+
+        level = difficulty(query) if query is not None else None
+        managed_names: set[str] = set()
+
+        def add_managed(spec: PlacementSpec) -> None:
+            if (
+                self.managed_participant is None
+                or level is None
+                or spec.role != role
+                or spec.level != level
+                or spec.model in managed_names
+                or len(routes) >= 8
+            ):
+                return
+            try:
+                rule = self.policy.rule("ollama", spec.model, role)
+            except ScopeDeniedError:
+                return
+            if (
+                rule.ollama_manifest_sha256 != spec.manifest
+                or rule.ollama_runner != spec.runner
+                or rule.ollama_generation != spec.profile
+                or rule.input_microunits_per_million
+                or rule.output_microunits_per_million
+                or self.managed_participant.coordinator.authority.permitted(spec) is not True
+            ):
+                return
+            # Cold-qualified demand candidates are not placed or advertised as
+            # live by discovery. The managed participant admits actual use.
+            routes.append(
+                {
+                    "provider": "ollama",
+                    "model": spec.model,
+                    "protocol": rule.protocol,
+                    "ollama_manifest_sha256": spec.manifest,
+                    "roles": [role],
+                    "_placement_requirement": {
+                        "role": role,
+                        "difficulty": level,
+                        "identity": spec.identity,
+                        "scope": spec.scope,
+                    },
+                }
+            )
+            managed_names.add(spec.model)
+
+        if self.managed_candidates is not None and level is not None:
+            for spec in self.managed_candidates(context, role, level)[:8]:
+                add_managed(spec)
         for candidate in self.select(context, role, query):
+            if len(routes) >= 8:
+                break
             if not candidate.granted or role not in candidate.roles:
                 continue
             if local_only is True and not candidate.local:
@@ -461,6 +528,12 @@ class OpenAICompatibility:
                 continue
             if candidate.local:
                 if rule.ollama_manifest_sha256 != candidate.revision:
+                    continue
+                if self.managed_participant is not None:
+                    if self.placement_spec_for is not None and level is not None:
+                        spec = self.placement_spec_for(candidate.name, role, level)
+                        if spec is not None:
+                            add_managed(spec)
                     continue
                 routes.append(
                     {
@@ -512,9 +585,32 @@ class OpenAICompatibility:
                 raise OperationCancelledError("Automatic inference cancelled")
             # Return codes from _invoke are known completions. Exceptions may
             # hide a sent invocation and must never cause a blind retry.
-            text, usage, finish = self._invoke(
-                route, system, prompt, options, lambda _: None, operation_id, cancelled
-            )
+            try:
+                text, usage, finish = self._invoke(
+                    route, system, prompt, options, lambda _: None, operation_id, cancelled
+                )
+            except ProviderAPIError as error:
+                # Only the managed participant proves that no user bytes were
+                # attempted. Never generalize this to legacy/hosted errors.
+                if (
+                    self.managed_participant is not None
+                    and "_placement_requirement" in route
+                    and error.dispatched is False
+                    and error.provider_error_code
+                    in {
+                        "managed_local_generation_unconfirmed",
+                        "managed_placement_not_qualified",
+                        "managed_placement_requirement_missing",
+                    }
+                ):
+                    self.log.emit(
+                        "routing.placement_held",
+                        run_id=operation_id,
+                        model=route["model"],
+                        provider=route["provider"],
+                    )
+                    continue
+                raise
             for key in total:
                 total[key] += usage[key]
             valid = finish == "stop" and bool(text.strip())
@@ -610,10 +706,41 @@ class OpenAICompatibility:
                 code="budget_exceeded",
             )
         # Secrets stay in the resolver and the client; never appear in events.
+        managed_options: dict[str, Any] = {}
+        if provider == "ollama" and self.managed_participant is not None:
+            requirement = model.get("_placement_requirement")
+            if (
+                self.placement_spec_for is None
+                or not isinstance(requirement, dict)
+                or set(requirement) != {"role", "difficulty", "identity", "scope"}
+            ):
+                raise CompatibilityError(
+                    "Managed route lacks an exact node requirement.",
+                    status=503,
+                    code="model_unavailable",
+                )
+            spec = self.placement_spec_for(
+                model["model"], requirement["role"], requirement["difficulty"]
+            )
+            if (
+                spec is None
+                or spec.identity != requirement["identity"]
+                or spec.scope != requirement["scope"]
+                or spec.role != requirement["role"]
+                or spec.level != requirement["difficulty"]
+            ):
+                raise CompatibilityError(
+                    "Managed placement requirement changed.", status=503, code="model_unavailable"
+                )
+            managed_options = {
+                "managed_participant": self.managed_participant,
+                "placement_spec_for": lambda _request: spec,
+            }
         client = self.client_factory(
             resolve,
             authorize=self.policy.authorize,
             **self.policy.transport_options(),
+            **managed_options,
         )
         output: list[str] = []
         usage: dict[str, int] = _usage(None)
@@ -696,6 +823,8 @@ class OpenAICompatibility:
             and self.specialized_routing
             and self.reasoning_investigator is not None
             and self.select_forks is not None
+            and self.managed_participant
+            is None  # Atomic multi-lease fork admission is a separate requirement.
         )
         try:
             routes = self._route(

@@ -15,6 +15,7 @@ import time
 from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
+from hashlib import sha256
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -87,7 +88,9 @@ class PlacementSpec:
 
     @property
     def scope(self) -> str:
-        return content_hash([self.identity, self.role, self.level])
+        return content_hash(
+            [self.identity, self.role, self.level, self.ram_floor_mib, self.vram_floor_mib]
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -106,6 +109,7 @@ class PlacementLease:
     owner: str
     scope: str
     token: str = field(repr=False)
+    preloaded: bool = False
 
 
 class Authority(Protocol):
@@ -189,6 +193,10 @@ class PlacementCoordinator:
                     idle_since REAL NOT NULL)""")
                 db.execute("""CREATE TABLE IF NOT EXISTS placement_backoff (
                     port INTEGER PRIMARY KEY, failures INTEGER NOT NULL, retry_after REAL NOT NULL)""")
+                db.execute("""CREATE TABLE IF NOT EXISTS placement_dispatch (
+                    token_sha256 TEXT PRIMARY KEY, binding TEXT NOT NULL, identity TEXT NOT NULL,
+                    scope TEXT NOT NULL, owner TEXT NOT NULL, port INTEGER NOT NULL,
+                    role TEXT NOT NULL, level TEXT NOT NULL, state TEXT NOT NULL, observed_at REAL NOT NULL)""")
                 yield db
 
     def _owner(self, spec: PlacementSpec, expected: str | None = None) -> str:
@@ -352,7 +360,9 @@ class PlacementCoordinator:
             and message.get("thinking", "") in (None, "")
         )
 
-    def acquire(self, spec: PlacementSpec) -> PlacementLease:
+    def acquire(
+        self, spec: PlacementSpec, *, before_load: Callable[[], None] | None = None
+    ) -> PlacementLease:
         """Load exactly one cold model or reuse its own idle allocation; lease inference."""
         with self._locked() as db:
             port = spec.runner.port
@@ -390,6 +400,8 @@ class PlacementCoordinator:
                 self._guard(spec, cold=not resident)
                 token = secrets.token_hex(32)
                 if not resident:
+                    if before_load is not None:
+                        before_load()
                     self._write(db, spec, owner, "uncertain", token)
                     operation_id = secrets.token_hex(16)
                     self._notice(operation_id, spec, "load", "started")
@@ -418,7 +430,9 @@ class PlacementCoordinator:
                 db.execute("DELETE FROM placement_backoff WHERE port=?", (port,))
                 if operation_id is not None:
                     self._notice(operation_id, spec, "load", "completed")
-                return PlacementLease(spec.runner, spec.identity, owner, spec.scope, token)
+                return PlacementLease(
+                    spec.runner, spec.identity, owner, spec.scope, token, resident
+                )
             except Exception:
                 if operation_id is not None:
                     self._notice(operation_id, spec, "load", "uncertain")
@@ -446,6 +460,121 @@ class PlacementCoordinator:
                 raise ProbeDeferred("placement_not_resident")
             self._guard(spec, cold=False)
 
+    @staticmethod
+    def _dispatch_token(lease: PlacementLease) -> str:
+        return sha256(lease.token.encode("ascii")).hexdigest()
+
+    def begin_dispatch(self, spec: PlacementSpec, lease: PlacementLease, binding: str) -> None:
+        """Consume the exact active lease once; commit request binding before bytes."""
+        if not isinstance(binding, str) or not _SHA.fullmatch(binding):
+            raise InvalidInputError("Invalid placement dispatch binding")
+        with self._locked() as db:
+            row = self._row(db, spec.runner.port)
+            if (
+                row is None
+                or not self._exact(row, spec, lease.owner)
+                or row["state"] != "active"
+                or lease.runner != spec.runner
+                or lease.identity != spec.identity
+                or lease.scope != spec.scope
+                or row["scope"] != spec.scope
+                or row["token"] != lease.token
+            ):
+                raise ProbeDeferred("placement_lease_mismatch")
+            self._owner(spec, lease.owner)
+            self._tag(spec, lease.owner)
+            if not self._resident(spec, lease.owner):
+                raise ProbeDeferred("placement_not_resident")
+            self._guard(spec, cold=False)
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                db.execute(
+                    "INSERT INTO placement_dispatch VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    (
+                        self._dispatch_token(lease),
+                        binding,
+                        lease.identity,
+                        lease.scope,
+                        lease.owner,
+                        lease.runner.port,
+                        spec.role,
+                        spec.level,
+                        "dispatching",
+                        time.time(),
+                    ),
+                )
+                self._write(db, spec, lease.owner, "dispatching", lease.token)
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+
+    def settle_dispatch(
+        self, spec: PlacementSpec, lease: PlacementLease, binding: str, status: str
+    ) -> None:
+        """Only the request-bound receipt can settle; an unknown send remains fenced."""
+        if status not in ("terminal", "unsent", "uncertain"):
+            raise InvalidInputError("Invalid placement dispatch settlement")
+        with self._locked() as db:
+            row = self._row(db, spec.runner.port)
+            receipt = db.execute(
+                "SELECT * FROM placement_dispatch WHERE token_sha256=?",
+                (self._dispatch_token(lease),),
+            ).fetchone()
+            if (
+                row is None
+                or receipt is None
+                or not self._exact(row, spec, lease.owner)
+                or row["state"] != "dispatching"
+                or row["token"] != lease.token
+                or row["scope"] != spec.scope
+                or lease.scope != spec.scope
+                or lease.runner != spec.runner
+                or receipt["binding"] != binding
+                or receipt["state"] != "dispatching"
+                or receipt["identity"] != spec.identity
+                or receipt["owner"] != lease.owner
+                or receipt["scope"] != spec.scope
+                or receipt["port"] != spec.runner.port
+                or receipt["role"] != spec.role
+                or receipt["level"] != spec.level
+            ):
+                raise ProbeDeferred("placement_dispatch_receipt_mismatch")
+            # Fence durably before any owner/inventory read. An ambiguous
+            # settlement cannot implicitly permit another placement.
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                db.execute(
+                    "UPDATE placement_dispatch SET state='uncertain', observed_at=? WHERE token_sha256=?",
+                    (time.time(), self._dispatch_token(lease)),
+                )
+                self._write(db, spec, lease.owner, "uncertain", lease.token)
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+            if status == "uncertain":
+                return
+            self._owner(spec, lease.owner)
+            self._tag(spec, lease.owner)
+            resident = self._resident(spec, lease.owner)
+            if status == "terminal" and not resident:
+                raise ProbeDeferred("placement_terminal_residency_unverified")
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                db.execute(
+                    "UPDATE placement_dispatch SET state=?, observed_at=? WHERE token_sha256=?",
+                    (status, time.time(), self._dispatch_token(lease)),
+                )
+                if resident:
+                    self._write(db, spec, lease.owner, "idle", "")
+                else:
+                    db.execute("DELETE FROM placement WHERE port=?", (spec.runner.port,))
+                db.execute("COMMIT")
+            except BaseException:
+                db.execute("ROLLBACK")
+                raise
+
     def finish(self, spec: PlacementSpec, lease: PlacementLease, *, terminal: bool) -> None:
         """Only the exact token may settle. Unknown dispatch leaves a durable fence."""
         with self._locked() as db:
@@ -469,7 +598,13 @@ class PlacementCoordinator:
                 else:
                     db.execute("DELETE FROM placement WHERE port=?", (spec.runner.port,))
 
-    def unload_idle(self, spec: PlacementSpec, *, minimum_idle_seconds: int = 60) -> bool:
+    def unload_idle(
+        self,
+        spec: PlacementSpec,
+        *,
+        minimum_idle_seconds: int = 60,
+        switch_to: PlacementSpec | None = None,
+    ) -> bool:
         """Unload only exact coordinator-owned idle weights, never an active lease."""
         if type(minimum_idle_seconds) is not int or minimum_idle_seconds < 60:
             raise InvalidInputError("Idle model release requires a bounded age")
@@ -479,7 +614,7 @@ class PlacementCoordinator:
                 row is None
                 or row["state"] != "idle"
                 or row["identity"] != spec.identity
-                or time.time() - row["idle_since"] < minimum_idle_seconds
+                or (switch_to is None and time.time() - row["idle_since"] < minimum_idle_seconds)
             ):
                 return False
             owner = self._owner(spec, row["owner"])
@@ -489,6 +624,26 @@ class PlacementCoordinator:
             ):
                 return False
             self._tag(spec, owner)
+            if switch_to is not None:
+                # Immediate demand-bound switch only of our exact, independently
+                # proven idle allocation. No age-based evictions of other work.
+                if (
+                    switch_to.identity == spec.identity
+                    or not (
+                        switch_to.runner == spec.runner
+                        or (switch_to.runner.device == "gpu" and spec.runner.device == "gpu")
+                    )
+                    or self.authority.permitted(switch_to) is not True
+                ):
+                    return False
+                next_owner = self._owner(switch_to)
+                if switch_to.runner != spec.runner and (
+                    self._row(db, switch_to.runner.port) is not None
+                    or self.authority.runner_idle(switch_to.runner, next_owner) is not True
+                    or self._inventory(switch_to, next_owner, resident=True)
+                ):
+                    return False
+                self._guard(spec, cold=False)
             if self._resident(spec, owner):
                 self._write(db, spec, owner, "uncertain", "")
                 operation_id = secrets.token_hex(16)
@@ -535,6 +690,10 @@ class PlacementCoordinator:
                 spec, owner, resident=True
             ):
                 return False
+            db.execute(
+                "UPDATE placement_dispatch SET state='uncertain', observed_at=? WHERE port=? AND owner=? AND state='dispatching'",
+                (time.time(), spec.runner.port, row["owner"]),
+            )
             db.execute("DELETE FROM placement WHERE port=?", (spec.runner.port,))
             db.execute("DELETE FROM placement_backoff WHERE port=?", (spec.runner.port,))
             return True
